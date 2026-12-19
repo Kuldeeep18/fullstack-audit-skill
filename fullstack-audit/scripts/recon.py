@@ -521,8 +521,6 @@ def rls_gaps(root: Path, files: list[Path], texts: dict[Path, str]) -> list[str]
     return [f"{t} (created at {loc})" for t, loc in sorted(created.items()) if t not in enabled]
 
 
-# Words that mark an env file as a safe placeholder (".env.example", "sample.env", ".env.local.template").
-# Matched as whole name parts, so ".env.production" or ".env.redistribution" are still flagged.
 ENV_TEMPLATE_WORDS = {"example", "examples", "sample", "template", "tmpl", "tpl", "dist", "default", "defaults", "schema"}
 
 
