@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+        node-version: ["18", "20"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Compile and lint the Python scripts
+        run: |
+          python -m py_compile fullstack-audit/scripts/recon.py scripts/ci_checks.py
+          python -m pip install ruff
+          ruff check fullstack-audit/scripts/ scripts/ tests/
+
+      - name: Syntax-check the browser script
+        run: node --check fullstack-audit/scripts/browser_check.mjs
+
+      # Frontmatter, .skill sync and the recon smoke run. No Playwright
+      # browser download needed for any of these.
+      - name: Skill checks
+        run: python scripts/ci_checks.py
