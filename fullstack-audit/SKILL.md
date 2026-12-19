@@ -50,6 +50,7 @@ Take trust from what the code enforces, not from what documents say.
 
 Load the stack reference that matches the recon result. Each one lists traps specific to that framework, including common false positives:
 - Next.js / React / Vue / Angular / SPA: `references/stacks/nextjs-react.md`
+- SvelteKit / Nuxt / Remix (React Router framework mode): `references/stacks/sveltekit-nuxt-remix.md`
 - Node (Express, Fastify, NestJS, Hono, Koa): `references/stacks/node-express.md`
 - Supabase / Firebase / other BaaS: `references/stacks/supabase-firebase.md`
 - Python (Django, Flask, FastAPI): `references/stacks/python-web.md`
