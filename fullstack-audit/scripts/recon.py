@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 try:
@@ -668,6 +669,9 @@ def main() -> int:
         print(md)
     if args.json_out:
         data = {
+            "schema_version": "1.0",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "target": root.as_posix(),
             "stack": stack,
             "inventory": {"total": len(files), "by_dir": dict(by_dir), "skipped": sorted(skipped_seen)},
             "routes": routes,
