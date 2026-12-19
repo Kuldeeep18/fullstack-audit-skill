@@ -12,12 +12,15 @@ Hotspots are LEADS, not findings. Each one must be traced and verified by hand.
 Secret values are redacted in the output.
 
 Usage:
-  python recon.py <repo-root> [--out report.md] [--json report.json] [--max-per-rule 30]
+  python recon.py <repo-root> [--out report.md] [--json report.json]
+                              [--sarif report.sarif] [--max-per-rule 30]
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+from urllib.parse import quote as url_quote
 import os
 import re
 import subprocess
@@ -626,11 +629,123 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
     return "\n".join(out) + "\n"
 
 
+# --------------------------------------------------------------------------------------
+# SARIF 2.1.0 export (GitHub Code Scanning / VS Code SARIF viewer / CI annotations)
+# --------------------------------------------------------------------------------------
+# Hotspots are leads, not confirmed findings, so nothing maps above "error" and the
+# message says so. Categories that are usually real exposure when the pattern fires
+# (secrets, injection sinks) get "error"; frontend quality leads get "note"; the
+# rest stay "warning" until a human traces source -> control -> sink.
+SARIF_ERROR_CATEGORIES = {
+    "Hard-coded secret", "Secret exposure", "SQL injection", "NoSQL injection",
+    "Command injection", "Code injection", "Template injection", "BaaS rules",
+}
+SARIF_NOTE_PREFIXES = ("Frontend:",)
+SARIF_SECURITY_SEVERITY = {"error": "8.0", "warning": "5.0", "note": "2.0"}
+
+
+def sarif_level(category: str) -> str:
+    if category in SARIF_ERROR_CATEGORIES:
+        return "error"
+    if category.startswith(SARIF_NOTE_PREFIXES):
+        return "note"
+    return "warning"
+
+
+def _sarif_rule(rid: str, category: str, note: str) -> dict:
+    level = sarif_level(category)
+    return {
+        "id": rid,
+        "name": "".join(part.capitalize() for part in re.split(r"[^A-Za-z0-9]+", rid) if part),
+        "shortDescription": {"text": f"{category} lead ({rid})"},
+        "fullDescription": {"text": note},
+        "defaultConfiguration": {"level": level},
+        "properties": {
+            "category": category,
+            "tags": ["security", category],
+            "security-severity": SARIF_SECURITY_SEVERITY[level],
+        },
+    }
+
+
+def _sarif_result(rid: str, category: str, note: str, uri: str, line_no: int, snippet: str) -> dict:
+    # Fingerprint lets Code Scanning dedupe the same lead across runs even when
+    # unrelated edits shift it to a different line.
+    fingerprint = hashlib.sha256(f"{rid}\0{uri}\0{snippet.strip()}".encode("utf-8")).hexdigest()
+    region = {"startLine": max(1, line_no)}
+    if snippet.strip():
+        region["snippet"] = {"text": snippet.strip()}
+    return {
+        "ruleId": rid,
+        "level": sarif_level(category),
+        "message": {"text": f"{category} lead, not a confirmed finding: {note}"},
+        "locations": [{
+            "physicalLocation": {
+                # SARIF artifact URIs are relative, forward-slashed and
+                # percent-encoded, so spaces/# in a path still resolve.
+                "artifactLocation": {
+                    "uri": url_quote(uri.replace("\\", "/"), safe="/:@!$&'()*+,;=-._~")
+                },
+                "region": region,
+            }
+        }],
+        "partialFingerprints": {"fullstackAuditLead/v1": fingerprint},
+    }
+
+
+def build_sarif(hs: dict, rls: list[str], env_tracked: list[str]) -> dict:
+    """Map scan_hotspots() output (+ RLS gaps, tracked .env files) to SARIF 2.1.0."""
+    hits, meta = hs["hits"], hs["meta"]
+    rules: dict[str, dict] = {}
+    results: list[dict] = []
+
+    for rid in sorted(hits):
+        category, note = meta[rid]
+        rules[rid] = _sarif_rule(rid, category, note)
+        for hit in hits[rid]:
+            uri, _, line = hit["loc"].rpartition(":")
+            results.append(_sarif_result(
+                rid, category, note, uri or hit["loc"],
+                int(line) if line.isdigit() else 1, hit.get("line", ""),
+            ))
+
+    if rls:
+        rid, category = "rls-not-enabled", "BaaS rules"
+        note = "Table created without `enable row level security` in the repo SQL."
+        rules[rid] = _sarif_rule(rid, category, note)
+        for gap in rls:  # "table (created at path:line)"
+            m = re.search(r"\(created at (.+):(\d+)\)$", gap)
+            uri, line_no = (m.group(1), int(m.group(2))) if m else (gap, 1)
+            results.append(_sarif_result(rid, category, f"{note} {gap}", uri, line_no, gap))
+
+    if env_tracked:
+        rid, category = "env-file-tracked", "Secret exposure"
+        note = ".env file tracked by git: check its contents and history."
+        rules[rid] = _sarif_rule(rid, category, note)
+        for uri in env_tracked:
+            results.append(_sarif_result(rid, category, note, uri, 1, ""))
+
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [{
+            "tool": {"driver": {
+                "name": "fullstack-audit-recon",
+                "informationUri": "https://github.com/Kuldeeep18/fullstack-audit-skill",
+                "rules": [rules[rid] for rid in sorted(rules)],
+            }},
+            "results": results,
+        }],
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Read-only recon for fullstack-audit")
     ap.add_argument("root", help="repository root")
     ap.add_argument("--out", help="write markdown report here (default: stdout)")
     ap.add_argument("--json", dest="json_out", help="also write machine-readable JSON here")
+    ap.add_argument("--sarif", dest="sarif_out",
+                    help="also write SARIF 2.1.0 here (GitHub Code Scanning / IDEs)")
     ap.add_argument("--max-per-rule", type=int, default=30)
     args = ap.parse_args()
 
@@ -674,6 +789,10 @@ def main() -> int:
             "env_files_tracked": env_tracked,
         }
         Path(args.json_out).write_text(json.dumps(data, indent=2), encoding="utf-8")
+    if args.sarif_out:
+        sarif = build_sarif(hs, rls, env_tracked)
+        Path(args.sarif_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.sarif_out).write_text(json.dumps(sarif, indent=2), encoding="utf-8")
     return 0
 
 
