@@ -52,6 +52,7 @@ Take trust from what the code enforces, not from what documents say.
 
 Load the stack reference that matches the recon result. Each one lists traps specific to that framework, including common false positives:
 - Next.js / React / Vue / Angular / SPA: `references/stacks/nextjs-react.md`
+- SvelteKit / Nuxt / Remix (React Router framework mode): `references/stacks/sveltekit-nuxt-remix.md`
 - Node (Express, Fastify, NestJS, Hono, Koa): `references/stacks/node-express.md`
 - Supabase / Firebase / other BaaS: `references/stacks/supabase-firebase.md`
 - Python (Django, Flask, FastAPI): `references/stacks/python-web.md`
@@ -96,6 +97,20 @@ Then exercise the core flows the script cannot infer (sign-up/login, the main fo
 **Static pass.** Read components for bugs one render won't show: missing error/loading/empty states, unhandled promise rejections, effects without cleanup, stale closures, index keys on reorderable lists, request races, double submission, client-only validation, dead links, and hydration mismatches.
 
 If the app cannot run (missing env vars or services), say exactly what blocked it, do the static pass, and list the rendered checks as untested in the report.
+
+### 3c. Dependencies: advisories, not findings
+
+Run the ecosystem's audit tool when it is installed and the environment allows it, from the folder that holds the lockfile:
+- **Node:** `npm audit --omit=dev` (shipped runtime only). Run plain `npm audit` separately and label those results dev-only.
+- **Python:** `pip-audit` (add `-r requirements.txt` when there is no active virtualenv).
+- **PHP:** `composer audit`
+- **Ruby:** `bundle-audit check --update`
+
+Triage before you report:
+- **Runtime or build-only:** an advisory in a package that ships or is imported at runtime outranks one in a test, lint or build tool. Say which it is in the finding. Build-only advisories are usually false positives for the deployed app.
+- **Reachability:** report an advisory as "reachability unverified" unless you traced that the vulnerable function is used (see "What makes an audit bad").
+- **Offline or blocked:** these tools fetch an advisory database. If they cannot, write "dependency audit not run: <reason>" in the report. Never write "no vulnerable dependencies".
+- **Keep it short:** group by package and keep the advisory ID and the fixed version. Do not paste the tool's full output.
 
 ## Phase 4: Verify (try to disprove every candidate)
 

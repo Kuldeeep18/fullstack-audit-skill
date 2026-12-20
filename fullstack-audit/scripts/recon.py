@@ -109,7 +109,8 @@ def looks_minified(text: str) -> bool:
 JS_DEPS = {
     "next": "Next.js", "react": "React", "vue": "Vue", "nuxt": "Nuxt", "svelte": "Svelte",
     "@sveltejs/kit": "SvelteKit", "@angular/core": "Angular", "astro": "Astro", "solid-js": "Solid",
-    "@remix-run/node": "Remix", "@remix-run/react": "Remix", "react-router": "React Router", "vite": "Vite",
+    "@remix-run/node": "Remix", "@remix-run/react": "Remix", "react-router": "React Router",
+    "@react-router/dev": "React Router", "@react-router/node": "React Router", "vite": "Vite",
     "express": "Express", "fastify": "Fastify", "koa": "Koa", "@nestjs/core": "NestJS", "hono": "Hono",
     "@hapi/hapi": "hapi", "socket.io": "Socket.IO", "ws": "WebSockets (ws)", "graphql": "GraphQL",
     "@apollo/server": "Apollo Server", "apollo-server": "Apollo Server", "@trpc/server": "tRPC",
@@ -170,7 +171,7 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
                 for dep, ver in (data.get(section) or {}).items():
                     if dep in JS_DEPS:
                         add(JS_DEPS[dep], rel)
-                        if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit"):
+                        if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit", "@remix-run/node", "@remix-run/react"):
                             versions.setdefault(dep, str(ver))
         elif name in ("requirements.txt", "requirements-prod.txt", "pyproject.toml", "pipfile", "setup.py", "setup.cfg"):
             text = read_text(p).lower()
@@ -203,7 +204,7 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
             add("Netlify deploy config", rel)
         elif name in ("dockerfile", "docker-compose.yml", "docker-compose.yaml"):
             add("Docker", rel)
-        elif name.startswith(("next.config", "nuxt.config", "vite.config", "svelte.config", "astro.config")):
+        elif name.startswith(("next.config", "nuxt.config", "vite.config", "svelte.config", "astro.config", "remix.config", "react-router.config")):
             add("Framework config", rel)
         elif rel.startswith(".github/workflows/"):
             add("GitHub Actions CI", rel)
@@ -257,6 +258,41 @@ def fs_route(rel: str, marker: str) -> str:
     return "/" + "/".join(segs)
 
 
+REMIX_LOADER = re.compile(r"export\s+(?:async\s+)?(?:function|const)\s+(loader|clientLoader)\b")
+REMIX_ACTION = re.compile(r"export\s+(?:async\s+)?(?:function|const)\s+(action|clientAction)\b")
+
+
+def remix_route(rel: str) -> str:
+    """URL for a Remix / React Router framework-mode route file (app/routes/).
+
+    Dots separate segments, ``$id`` is a param, ``_index`` is the index route,
+    a leading ``_`` segment is a pathless layout, and a trailing ``_`` opts a
+    segment out of nesting. ``[.]`` style escapes keep literal characters.
+    """
+    parts = rel.split("/")
+    name = parts[-1].rsplit(".", 1)[0]
+    if name == "route" and len(parts) > 1:
+        # Folder convention: app/routes/notes.$id/route.tsx - the folder
+        # name carries the route, the file is always just route.tsx.
+        name = parts[-2]
+    # Escaped literals ([.], [$], [_]) are not separators/params/layouts.
+    for i, esc in enumerate(("[.]", "[$]", "[_]")):
+        name = name.replace(esc, chr(i))
+    segs = []
+    for seg in name.split("."):
+        if seg == "_index" or (seg.startswith("_") and len(seg) > 1):
+            continue  # index route / pathless layout segment
+        seg = seg.rstrip("_")
+        if seg.startswith("(") and seg.endswith(")"):
+            seg = seg[1:-1]  # optional segment, e.g. ($lang)
+        seg = re.sub(r"\[(.)\]", r"\1", seg)
+        if seg.startswith("$"):
+            seg = ":" + seg[1:] if len(seg) > 1 else "*"
+        seg = seg.replace("\x00", ".").replace("\x01", "$").replace("\x02", "_")
+        segs.append(seg)
+    return "/" + "/".join(segs)
+
+
 def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
     backend, pages, actions = [], [], []
     for p in files:
@@ -275,6 +311,21 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 backend.append({"kind": "next pages api", "route": "/api" + "/" + rel.split("pages/api/")[1].rsplit(".", 1)[0], "methods": ["*"], "file": rel})
             elif "/app/" in f"/{rel}" and stem == "page":
                 pages.append({"route": fs_route(rel, "app") or "/", "file": rel})
+            elif "/app/routes/" in f"/{rel}":
+                # Remix / React Router: loader = GET data endpoint, action = POST handler
+                methods = []
+                if REMIX_LOADER.search(text):
+                    methods.append("GET (loader)")
+                if REMIX_ACTION.search(text):
+                    methods.append("POST (action)")
+                if methods:
+                    backend.append({"kind": "remix loader/action", "route": remix_route(rel), "methods": methods, "file": rel})
+                if re.search(r"export\s+default\b", text) or not methods:
+                    pages.append({"route": remix_route(rel), "file": rel})
+            elif "/app/pages/" in f"/{rel}" and not stem.startswith("_"):
+                # Nuxt 4 pages live under app/pages/ (Nuxt 3: pages/, handled below)
+                r = "/" + rel.split("app/pages/", 1)[1].rsplit(".", 1)[0]
+                pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
             elif rel.startswith(("pages/", "src/pages/")) and "pages/api/" not in rel and not stem.startswith("_"):
                 r = "/" + rel.split("pages/", 1)[1].rsplit(".", 1)[0]
                 pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
@@ -282,8 +333,18 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 backend.append({"kind": "sveltekit endpoint", "route": fs_route(rel, "routes"), "methods": sorted(set(NEXT_METHOD.findall(text))) or ["?"], "file": rel})
             elif stem in ("+page.server", "+layout.server"):
                 backend.append({"kind": "sveltekit load/actions", "route": fs_route(rel, "routes"), "methods": ["load/actions"], "file": rel})
+            elif stem in ("+page", "+layout") and ext in (".ts", ".js"):
+                backend.append({"kind": "sveltekit universal load", "route": fs_route(rel, "routes"), "methods": ["load"], "file": rel})
+            elif stem == "+page" and ext == ".svelte":
+                pages.append({"route": fs_route(rel, "routes") or "/", "file": rel})
+            elif p.name in ("hooks.server.ts", "hooks.server.js"):
+                backend.append({"kind": "sveltekit hooks", "route": "/*", "methods": ["*"], "file": rel})
+            elif "/server/middleware/" in f"/{rel}":
+                backend.append({"kind": "nuxt/nitro middleware", "route": "/*", "methods": ["*"], "file": rel})
             elif "/server/api/" in f"/{rel}" or "/server/routes/" in f"/{rel}":
-                backend.append({"kind": "nuxt/nitro server route", "route": "/" + rel.split("server/", 1)[1].rsplit(".", 1)[0], "methods": ["*"], "file": rel})
+                r = "/" + rel.split("server/", 1)[1].rsplit(".", 1)[0]
+                r = re.sub(r"\.(get|post|put|patch|delete|head|options)$", "", r)
+                backend.append({"kind": "nuxt/nitro server route", "route": re.sub(r"/?index$", "", r) or "/", "methods": ["*"], "file": rel})
             elif rel.startswith("supabase/functions/") and stem == "index":
                 backend.append({"kind": "supabase edge function", "route": "/functions/v1/" + rel.split("/")[2], "methods": ["*"], "file": rel})
             if USE_SERVER.search(text):
@@ -387,6 +448,12 @@ RULES = [
     # --- Webhooks / payments ---
     ("webhook", "Webhooks", JS | PY | PHP, R(r"webhook|constructEvent\(|x-hub-signature|stripe-signature|x-twilio-signature|svix-signature", I), "Webhook handler: signature verified on the raw body? replay protection?"),
     ("client-price", "Business logic", JS | PY | PHP, R(r"(?:req\.body|request\.(?:data|json|POST)|\$request->input\(|\$_POST)\s*(?:\.|\[\s*['\"]|\(\s*['\"])(?:price|amount|total|discount|unit_price|unitPrice|cost)\b"), "Price/amount taken from the client."),
+    # --- SvelteKit / Nuxt / Remix ---
+    ("sveltekit-csrf-off", "CSRF", JS | CONF, R(r"checkOrigin\s*:\s*false"), "SvelteKit form-action origin check disabled: CSRF defense gone unless replaced by hand."),
+    ("nuxt-public-runtime-secret", "Secret exposure", JS, R(r"public\s*:\s*\{[^}]*\b\w*(?:secret|private|password|api[_-]?key|access[_-]?token)\w*\s*:", I), "Secret-looking key under runtimeConfig.public: that block is shipped to the browser."),
+    ("server-only-in-component", "Secret exposure", {".svelte"}, R(r"(?:from|import)\s+['\"](?:\$lib/server|\$env/(?:static|dynamic)/private)"), "Server-only module imported into a .svelte component: the build should reject it, verify no secret reaches the client bundle."),
+    ("remix-open-redirect", "Open redirect", JS, R(r"(?<![\w.])redirect\(\s*(?:String\(\s*)?(?:[\w$]+\.)?(?:get\(|formData|searchParams|params\.|request\.)|(?<![\w.])redirect\(\s*(?:next|returnTo|redirectTo|returnUrl)\b"), "Remix redirect() target from request data: allowlisted, or an open redirect after login/forms?", R(r"@remix-run/|react-router")),
+    ("cookie-weak-flags", "Auth / sessions", JS, R(r"\b(?:secure|httpOnly)\s*:\s*false"), "Cookie created with secure/httpOnly off: is it a session cookie, and is that deliberate?", R(r"createCookie|createSessionStorage|cookies\.set|setCookie")),
     # --- Frontend bug leads ---
     ("fe-img-no-alt", "Frontend: a11y", JS | MARKUP, R(r"<img\b(?![^>]*\balt\s*=)[^>]*>"), "Image without alt attribute."),
     ("fe-click-div", "Frontend: a11y", JS | MARKUP, R(r"<(?:div|span|li|td)\b[^>]*\bon[Cc]lick\s*="), "Click handler on a non-interactive element (keyboard users?)."),
@@ -524,17 +591,28 @@ def rls_gaps(root: Path, files: list[Path], texts: dict[Path, str]) -> list[str]
     return [f"{t} (created at {loc})" for t, loc in sorted(created.items()) if t not in enabled]
 
 
+ENV_TEMPLATE_WORDS = {"example", "examples", "sample", "template", "tmpl", "tpl", "dist", "default", "defaults", "schema"}
+
+
+def is_env_template(name: str) -> bool:
+    return bool(set(re.split(r"[.\-_]", name.lower())) & ENV_TEMPLATE_WORDS)
+
+
 def git_tracked_env(root: Path) -> list[str]:
+    """Real env files committed to git (.env, .env.local, .env.production ...), skipping templates.
+    Returns [] when the folder isn't a git repo or git isn't installed."""
     if not (root / ".git").exists():
         return []
     try:
-        out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, timeout=30).stdout
-    except Exception:
+        proc = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if proc.returncode != 0:
         return []
     bad = []
-    for f in out.splitlines():
+    for f in proc.stdout.split("\0"):
         name = f.rsplit("/", 1)[-1]
-        if is_env_file(name) and not re.search(r"example|sample|template|dist|defaults?$", name, re.I):
+        if f and is_env_file(name) and not is_env_template(name):
             bad.append(f)
     return bad
 
@@ -545,7 +623,7 @@ def git_tracked_env(root: Path) -> list[str]:
 CATEGORY_ORDER = [
     "Prompt injection (text aimed at AI tools)", "Hard-coded secret", "Secret exposure", "BaaS rules", "Access control (lead)", "Mass assignment",
     "SQL injection", "NoSQL injection", "Command injection", "Code injection", "Template injection", "XSS",
-    "SSRF", "Path traversal", "Path traversal / LFI", "File upload", "Open redirect", "Auth / JWT", "Auth (WordPress)",
+    "SSRF", "Path traversal", "Path traversal / LFI", "File upload", "Open redirect", "Auth / JWT", "Auth / sessions", "Auth (WordPress)",
     "CSRF", "CORS", "Webhooks", "Business logic", "Insecure deserialization", "XXE", "Prototype pollution",
     "Weak crypto", "Misconfiguration", "Info disclosure", "Client storage", "postMessage",
     "Frontend: error states", "Frontend: leaks", "Frontend: React", "Frontend: a11y", "Frontend: responsive",
