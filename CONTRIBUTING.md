@@ -1,0 +1,82 @@
+# Contributing to fullstack-audit
+
+Thanks for helping! This project participates in Winter of Code Social (WOCS) 2026.
+
+## Contribution workflow: Star → Issue → PR → Merge
+
+1. **Star** this repository. We require starring before merging PRs across our repos.
+2. **Issue:** either
+   - claim an existing open issue by commenting `/assign` (max 1 open assigned
+     issue at a time), or
+   - open a new issue describing your change.
+3. **PR:** fork the repo, create a branch from `main`, make your change, and open
+   a PR against `main` that references the issue with `Closes #<issue-number>`.
+4. **Merge:** a maintainer reviews and merges. Each contributor can have at most
+   2 merged PRs per day.
+
+For WOCS 2026, register at https://woc.codesocial.tech. Eligible issues carry the
+`wocs` label plus a level label.
+
+To create your branch:
+
+    git checkout -b my-change
+
+## Requirements
+
+- Python 3.9+ (for `recon.py`)
+- Node 18+ with Playwright and Chromium (for `browser_check.mjs`)
+
+Install Playwright and Chromium:
+
+    npm i -g playwright
+    npx playwright install chromium
+
+## Run the scripts locally
+
+### recon.py
+
+    python fullstack-audit/scripts/recon.py path/to/repo --out recon.md
+
+Writes a Markdown report with the detected stack, an inventory of routes and
+handlers, and a list of hotspots (risky code patterns). Hotspots are leads to
+investigate, not confirmed findings.
+
+Try it on a bundled test app:
+
+    python fullstack-audit/scripts/recon.py fullstack-audit/evals/full-audit-shop-app/files --out recon.md
+
+### browser_check.mjs
+
+    node fullstack-audit/scripts/browser_check.mjs http://localhost:3000 --routes /,/login,/dashboard --out ./audit-browser
+
+Runs Playwright smoke checks against a running site at desktop and mobile
+sizes (errors, overflow, accessibility, headers, screenshots). Start the app
+you want to test first and pass its URL.
+
+## Pull request rules
+
+- Open your PR against `main` and link the issue with `Closes #<issue-number>`.
+- Keep each PR small and focused on one issue.
+- Fill in the PR template checklist.
+- If you change anything in `fullstack-audit/`, repackage `fullstack-audit.skill`
+  (see below).
+
+## Add a new stack reference
+
+1. Create `fullstack-audit/references/stacks/<stack-name>.md`. Existing examples:
+   `nextjs-react.md`, `node-express.md`, `php-laravel-wordpress.md`,
+   `python-web.md`, `supabase-firebase.md`.
+2. Cover framework-specific traps and common false positives.
+3. Add the stack to the README if it lists supported stacks.
+4. Repackage the skill.
+
+## Repackage `fullstack-audit.skill`
+
+From the repo root:
+
+    zip -r -FS fullstack-audit.skill fullstack-audit -x "fullstack-audit/evals/*"
+
+## Test fixtures
+
+The apps under `fullstack-audit/evals/*/files/` are deliberately vulnerable.
+Don't deploy them and never put a real secret anywhere in this repo.
