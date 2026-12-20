@@ -588,17 +588,28 @@ def rls_gaps(root: Path, files: list[Path], texts: dict[Path, str]) -> list[str]
     return [f"{t} (created at {loc})" for t, loc in sorted(created.items()) if t not in enabled]
 
 
+ENV_TEMPLATE_WORDS = {"example", "examples", "sample", "template", "tmpl", "tpl", "dist", "default", "defaults", "schema"}
+
+
+def is_env_template(name: str) -> bool:
+    return bool(set(re.split(r"[.\-_]", name.lower())) & ENV_TEMPLATE_WORDS)
+
+
 def git_tracked_env(root: Path) -> list[str]:
+    """Real env files committed to git (.env, .env.local, .env.production ...), skipping templates.
+    Returns [] when the folder isn't a git repo or git isn't installed."""
     if not (root / ".git").exists():
         return []
     try:
-        out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, timeout=30).stdout
-    except Exception:
+        proc = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if proc.returncode != 0:
         return []
     bad = []
-    for f in out.splitlines():
+    for f in proc.stdout.split("\0"):
         name = f.rsplit("/", 1)[-1]
-        if is_env_file(name) and not re.search(r"example|sample|template|dist|defaults?$", name, re.I):
+        if f and is_env_file(name) and not is_env_template(name):
             bad.append(f)
     return bad
 
