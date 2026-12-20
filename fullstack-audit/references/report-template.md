@@ -43,8 +43,10 @@ Date: <yyyy-mm-dd> · Mode: <Full | Security | Frontend QA | Diff (<base>..HEAD)
 |---|---|---|
 
 ## Dependency advisories (reachability unverified unless stated)
-| Package | Version | Advisory | Reachable? |
-|---|---|---|---|
+**Audit run:** <command and date, e.g. `npm audit --omit=dev`, or "not run: offline">
+| Package | Version | Scope | Advisory | Fixed in | Reachable? |
+|---|---|---|---|---|---|
+| <package> | <installed version> | runtime / dev-only | <GHSA or CVE id, severity> | <fixed version> | unverified / yes: <file:line> / no: <why> |
 
 ## QA checks
 | Route | Viewport | Identity | Not blank | No overlay | Console | Network | Interaction | Result |
