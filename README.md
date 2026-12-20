@@ -34,11 +34,16 @@ Clone the repo, copy the `fullstack-audit` folder into your Claude skills direct
 
 ```bash
 git clone https://github.com/Kuldeeep18/fullstack-audit-skill.git
+cd fullstack-audit-skill
+./install.sh          # macOS / Linux / Git Bash
+# .\install.ps1       # Windows PowerShell
 ```
+
+The installer copies the skill (without `evals/`) into `~/.claude/skills/fullstack-audit/`, respecting `CLAUDE_CONFIG_DIR` when set, and asks before overwriting an existing install. For a single project instead: `./install.sh --project <path>` (PowerShell: `.\install.ps1 -Project <path>`) installs into `<path>/.claude/skills/fullstack-audit/`. Or copy the folder by hand:
 
 - Personal (all projects): `~/.claude/skills/fullstack-audit/` (or the `skills/` folder of your Claude config directory if you set `CLAUDE_CONFIG_DIR`)
 - One project only: `<project>/.claude/skills/fullstack-audit/`
-- Claude.ai: upload `fullstack-audit.skill` under Settings → Capabilities → Skills, if your plan allows it
+- Claude.ai: download `fullstack-audit.skill` from the [latest release](https://github.com/Kuldeeep18/fullstack-audit-skill/releases/latest) and upload it under Settings → Capabilities → Skills, if your plan allows it
 
 ## Use
 

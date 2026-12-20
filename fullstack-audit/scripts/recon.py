@@ -418,6 +418,9 @@ PLACEHOLDER = re.compile(r"(?i)(process\.env|os\.environ|getenv|env\(|\$\{|<[^>]
 
 def redact(value: str) -> str:
     v = value.strip()
+    if len(v) <= 2:
+        # Showing a 2-char prefix would show the whole value.
+        return "...[redacted]"
     if len(v) <= 8:
         return v[:2] + "...[redacted]"
     return v[:6] + "...[redacted]"
