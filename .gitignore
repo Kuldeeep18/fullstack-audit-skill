@@ -21,3 +21,6 @@ recon.md
 Thumbs.db
 .vscode/
 .idea/
+
+# Built .skill package (scripts/package_skill.py)
+dist/
