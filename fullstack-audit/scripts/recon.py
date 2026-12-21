@@ -12,12 +12,15 @@ Hotspots are LEADS, not findings. Each one must be traced and verified by hand.
 Secret values are redacted in the output.
 
 Usage:
-  python recon.py <repo-root> [--out report.md] [--json report.json] [--max-per-rule 30]
+  python recon.py <repo-root> [--out report.md] [--json report.json]
+                              [--sarif report.sarif] [--max-per-rule 30]
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+from urllib.parse import quote as url_quote
 import os
 import re
 import subprocess
@@ -106,7 +109,8 @@ def looks_minified(text: str) -> bool:
 JS_DEPS = {
     "next": "Next.js", "react": "React", "vue": "Vue", "nuxt": "Nuxt", "svelte": "Svelte",
     "@sveltejs/kit": "SvelteKit", "@angular/core": "Angular", "astro": "Astro", "solid-js": "Solid",
-    "@remix-run/node": "Remix", "@remix-run/react": "Remix", "react-router": "React Router", "vite": "Vite",
+    "@remix-run/node": "Remix", "@remix-run/react": "Remix", "react-router": "React Router",
+    "@react-router/dev": "React Router", "@react-router/node": "React Router", "vite": "Vite",
     "express": "Express", "fastify": "Fastify", "koa": "Koa", "@nestjs/core": "NestJS", "hono": "Hono",
     "@hapi/hapi": "hapi", "socket.io": "Socket.IO", "ws": "WebSockets (ws)", "graphql": "GraphQL",
     "@apollo/server": "Apollo Server", "apollo-server": "Apollo Server", "@trpc/server": "tRPC",
@@ -167,7 +171,7 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
                 for dep, ver in (data.get(section) or {}).items():
                     if dep in JS_DEPS:
                         add(JS_DEPS[dep], rel)
-                        if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit"):
+                        if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit", "@remix-run/node", "@remix-run/react"):
                             versions.setdefault(dep, str(ver))
         elif name in ("requirements.txt", "requirements-prod.txt", "pyproject.toml", "pipfile", "setup.py", "setup.cfg"):
             text = read_text(p).lower()
@@ -200,7 +204,7 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
             add("Netlify deploy config", rel)
         elif name in ("dockerfile", "docker-compose.yml", "docker-compose.yaml"):
             add("Docker", rel)
-        elif name.startswith(("next.config", "nuxt.config", "vite.config", "svelte.config", "astro.config")):
+        elif name.startswith(("next.config", "nuxt.config", "vite.config", "svelte.config", "astro.config", "remix.config", "react-router.config")):
             add("Framework config", rel)
         elif rel.startswith(".github/workflows/"):
             add("GitHub Actions CI", rel)
@@ -254,6 +258,41 @@ def fs_route(rel: str, marker: str) -> str:
     return "/" + "/".join(segs)
 
 
+REMIX_LOADER = re.compile(r"export\s+(?:async\s+)?(?:function|const)\s+(loader|clientLoader)\b")
+REMIX_ACTION = re.compile(r"export\s+(?:async\s+)?(?:function|const)\s+(action|clientAction)\b")
+
+
+def remix_route(rel: str) -> str:
+    """URL for a Remix / React Router framework-mode route file (app/routes/).
+
+    Dots separate segments, ``$id`` is a param, ``_index`` is the index route,
+    a leading ``_`` segment is a pathless layout, and a trailing ``_`` opts a
+    segment out of nesting. ``[.]`` style escapes keep literal characters.
+    """
+    parts = rel.split("/")
+    name = parts[-1].rsplit(".", 1)[0]
+    if name == "route" and len(parts) > 1:
+        # Folder convention: app/routes/notes.$id/route.tsx - the folder
+        # name carries the route, the file is always just route.tsx.
+        name = parts[-2]
+    # Escaped literals ([.], [$], [_]) are not separators/params/layouts.
+    for i, esc in enumerate(("[.]", "[$]", "[_]")):
+        name = name.replace(esc, chr(i))
+    segs = []
+    for seg in name.split("."):
+        if seg == "_index" or (seg.startswith("_") and len(seg) > 1):
+            continue  # index route / pathless layout segment
+        seg = seg.rstrip("_")
+        if seg.startswith("(") and seg.endswith(")"):
+            seg = seg[1:-1]  # optional segment, e.g. ($lang)
+        seg = re.sub(r"\[(.)\]", r"\1", seg)
+        if seg.startswith("$"):
+            seg = ":" + seg[1:] if len(seg) > 1 else "*"
+        seg = seg.replace("\x00", ".").replace("\x01", "$").replace("\x02", "_")
+        segs.append(seg)
+    return "/" + "/".join(segs)
+
+
 def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
     backend, pages, actions = [], [], []
     for p in files:
@@ -272,6 +311,21 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 backend.append({"kind": "next pages api", "route": "/api" + "/" + rel.split("pages/api/")[1].rsplit(".", 1)[0], "methods": ["*"], "file": rel})
             elif "/app/" in f"/{rel}" and stem == "page":
                 pages.append({"route": fs_route(rel, "app") or "/", "file": rel})
+            elif "/app/routes/" in f"/{rel}":
+                # Remix / React Router: loader = GET data endpoint, action = POST handler
+                methods = []
+                if REMIX_LOADER.search(text):
+                    methods.append("GET (loader)")
+                if REMIX_ACTION.search(text):
+                    methods.append("POST (action)")
+                if methods:
+                    backend.append({"kind": "remix loader/action", "route": remix_route(rel), "methods": methods, "file": rel})
+                if re.search(r"export\s+default\b", text) or not methods:
+                    pages.append({"route": remix_route(rel), "file": rel})
+            elif "/app/pages/" in f"/{rel}" and not stem.startswith("_"):
+                # Nuxt 4 pages live under app/pages/ (Nuxt 3: pages/, handled below)
+                r = "/" + rel.split("app/pages/", 1)[1].rsplit(".", 1)[0]
+                pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
             elif rel.startswith(("pages/", "src/pages/")) and "pages/api/" not in rel and not stem.startswith("_"):
                 r = "/" + rel.split("pages/", 1)[1].rsplit(".", 1)[0]
                 pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
@@ -279,8 +333,18 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 backend.append({"kind": "sveltekit endpoint", "route": fs_route(rel, "routes"), "methods": sorted(set(NEXT_METHOD.findall(text))) or ["?"], "file": rel})
             elif stem in ("+page.server", "+layout.server"):
                 backend.append({"kind": "sveltekit load/actions", "route": fs_route(rel, "routes"), "methods": ["load/actions"], "file": rel})
+            elif stem in ("+page", "+layout") and ext in (".ts", ".js"):
+                backend.append({"kind": "sveltekit universal load", "route": fs_route(rel, "routes"), "methods": ["load"], "file": rel})
+            elif stem == "+page" and ext == ".svelte":
+                pages.append({"route": fs_route(rel, "routes") or "/", "file": rel})
+            elif p.name in ("hooks.server.ts", "hooks.server.js"):
+                backend.append({"kind": "sveltekit hooks", "route": "/*", "methods": ["*"], "file": rel})
+            elif "/server/middleware/" in f"/{rel}":
+                backend.append({"kind": "nuxt/nitro middleware", "route": "/*", "methods": ["*"], "file": rel})
             elif "/server/api/" in f"/{rel}" or "/server/routes/" in f"/{rel}":
-                backend.append({"kind": "nuxt/nitro server route", "route": "/" + rel.split("server/", 1)[1].rsplit(".", 1)[0], "methods": ["*"], "file": rel})
+                r = "/" + rel.split("server/", 1)[1].rsplit(".", 1)[0]
+                r = re.sub(r"\.(get|post|put|patch|delete|head|options)$", "", r)
+                backend.append({"kind": "nuxt/nitro server route", "route": re.sub(r"/?index$", "", r) or "/", "methods": ["*"], "file": rel})
             elif rel.startswith("supabase/functions/") and stem == "index":
                 backend.append({"kind": "supabase edge function", "route": "/functions/v1/" + rel.split("/")[2], "methods": ["*"], "file": rel})
             if USE_SERVER.search(text):
@@ -384,6 +448,12 @@ RULES = [
     # --- Webhooks / payments ---
     ("webhook", "Webhooks", JS | PY | PHP, R(r"webhook|constructEvent\(|x-hub-signature|stripe-signature|x-twilio-signature|svix-signature", I), "Webhook handler: signature verified on the raw body? replay protection?"),
     ("client-price", "Business logic", JS | PY | PHP, R(r"(?:req\.body|request\.(?:data|json|POST)|\$request->input\(|\$_POST)\s*(?:\.|\[\s*['\"]|\(\s*['\"])(?:price|amount|total|discount|unit_price|unitPrice|cost)\b"), "Price/amount taken from the client."),
+    # --- SvelteKit / Nuxt / Remix ---
+    ("sveltekit-csrf-off", "CSRF", JS | CONF, R(r"checkOrigin\s*:\s*false"), "SvelteKit form-action origin check disabled: CSRF defense gone unless replaced by hand."),
+    ("nuxt-public-runtime-secret", "Secret exposure", JS, R(r"public\s*:\s*\{[^}]*\b\w*(?:secret|private|password|api[_-]?key|access[_-]?token)\w*\s*:", I), "Secret-looking key under runtimeConfig.public: that block is shipped to the browser."),
+    ("server-only-in-component", "Secret exposure", {".svelte"}, R(r"(?:from|import)\s+['\"](?:\$lib/server|\$env/(?:static|dynamic)/private)"), "Server-only module imported into a .svelte component: the build should reject it, verify no secret reaches the client bundle."),
+    ("remix-open-redirect", "Open redirect", JS, R(r"(?<![\w.])redirect\(\s*(?:String\(\s*)?(?:[\w$]+\.)?(?:get\(|formData|searchParams|params\.|request\.)|(?<![\w.])redirect\(\s*(?:next|returnTo|redirectTo|returnUrl)\b"), "Remix redirect() target from request data: allowlisted, or an open redirect after login/forms?", R(r"@remix-run/|react-router")),
+    ("cookie-weak-flags", "Auth / sessions", JS, R(r"\b(?:secure|httpOnly)\s*:\s*false"), "Cookie created with secure/httpOnly off: is it a session cookie, and is that deliberate?", R(r"createCookie|createSessionStorage|cookies\.set|setCookie")),
     # --- Frontend bug leads ---
     ("fe-img-no-alt", "Frontend: a11y", JS | MARKUP, R(r"<img\b(?![^>]*\balt\s*=)[^>]*>"), "Image without alt attribute."),
     ("fe-click-div", "Frontend: a11y", JS | MARKUP, R(r"<(?:div|span|li|td)\b[^>]*\bon[Cc]lick\s*="), "Click handler on a non-interactive element (keyboard users?)."),
@@ -521,17 +591,28 @@ def rls_gaps(root: Path, files: list[Path], texts: dict[Path, str]) -> list[str]
     return [f"{t} (created at {loc})" for t, loc in sorted(created.items()) if t not in enabled]
 
 
+ENV_TEMPLATE_WORDS = {"example", "examples", "sample", "template", "tmpl", "tpl", "dist", "default", "defaults", "schema"}
+
+
+def is_env_template(name: str) -> bool:
+    return bool(set(re.split(r"[.\-_]", name.lower())) & ENV_TEMPLATE_WORDS)
+
+
 def git_tracked_env(root: Path) -> list[str]:
+    """Real env files committed to git (.env, .env.local, .env.production ...), skipping templates.
+    Returns [] when the folder isn't a git repo or git isn't installed."""
     if not (root / ".git").exists():
         return []
     try:
-        out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, timeout=30).stdout
-    except Exception:
+        proc = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if proc.returncode != 0:
         return []
     bad = []
-    for f in out.splitlines():
+    for f in proc.stdout.split("\0"):
         name = f.rsplit("/", 1)[-1]
-        if is_env_file(name) and not re.search(r"example|sample|template|dist|defaults?$", name, re.I):
+        if f and is_env_file(name) and not is_env_template(name):
             bad.append(f)
     return bad
 
@@ -542,7 +623,7 @@ def git_tracked_env(root: Path) -> list[str]:
 CATEGORY_ORDER = [
     "Prompt injection (text aimed at AI tools)", "Hard-coded secret", "Secret exposure", "BaaS rules", "Access control (lead)", "Mass assignment",
     "SQL injection", "NoSQL injection", "Command injection", "Code injection", "Template injection", "XSS",
-    "SSRF", "Path traversal", "Path traversal / LFI", "File upload", "Open redirect", "Auth / JWT", "Auth (WordPress)",
+    "SSRF", "Path traversal", "Path traversal / LFI", "File upload", "Open redirect", "Auth / JWT", "Auth / sessions", "Auth (WordPress)",
     "CSRF", "CORS", "Webhooks", "Business logic", "Insecure deserialization", "XXE", "Prototype pollution",
     "Weak crypto", "Misconfiguration", "Info disclosure", "Client storage", "postMessage",
     "Frontend: error states", "Frontend: leaks", "Frontend: React", "Frontend: a11y", "Frontend: responsive",
@@ -629,11 +710,123 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
     return "\n".join(out) + "\n"
 
 
+# --------------------------------------------------------------------------------------
+# SARIF 2.1.0 export (GitHub Code Scanning / VS Code SARIF viewer / CI annotations)
+# --------------------------------------------------------------------------------------
+# Hotspots are leads, not confirmed findings, so nothing maps above "error" and the
+# message says so. Categories that are usually real exposure when the pattern fires
+# (secrets, injection sinks) get "error"; frontend quality leads get "note"; the
+# rest stay "warning" until a human traces source -> control -> sink.
+SARIF_ERROR_CATEGORIES = {
+    "Hard-coded secret", "Secret exposure", "SQL injection", "NoSQL injection",
+    "Command injection", "Code injection", "Template injection", "BaaS rules",
+}
+SARIF_NOTE_PREFIXES = ("Frontend:",)
+SARIF_SECURITY_SEVERITY = {"error": "8.0", "warning": "5.0", "note": "2.0"}
+
+
+def sarif_level(category: str) -> str:
+    if category in SARIF_ERROR_CATEGORIES:
+        return "error"
+    if category.startswith(SARIF_NOTE_PREFIXES):
+        return "note"
+    return "warning"
+
+
+def _sarif_rule(rid: str, category: str, note: str) -> dict:
+    level = sarif_level(category)
+    return {
+        "id": rid,
+        "name": "".join(part.capitalize() for part in re.split(r"[^A-Za-z0-9]+", rid) if part),
+        "shortDescription": {"text": f"{category} lead ({rid})"},
+        "fullDescription": {"text": note},
+        "defaultConfiguration": {"level": level},
+        "properties": {
+            "category": category,
+            "tags": ["security", category],
+            "security-severity": SARIF_SECURITY_SEVERITY[level],
+        },
+    }
+
+
+def _sarif_result(rid: str, category: str, note: str, uri: str, line_no: int, snippet: str) -> dict:
+    # Fingerprint lets Code Scanning dedupe the same lead across runs even when
+    # unrelated edits shift it to a different line.
+    fingerprint = hashlib.sha256(f"{rid}\0{uri}\0{snippet.strip()}".encode("utf-8")).hexdigest()
+    region = {"startLine": max(1, line_no)}
+    if snippet.strip():
+        region["snippet"] = {"text": snippet.strip()}
+    return {
+        "ruleId": rid,
+        "level": sarif_level(category),
+        "message": {"text": f"{category} lead, not a confirmed finding: {note}"},
+        "locations": [{
+            "physicalLocation": {
+                # SARIF artifact URIs are relative, forward-slashed and
+                # percent-encoded, so spaces/# in a path still resolve.
+                "artifactLocation": {
+                    "uri": url_quote(uri.replace("\\", "/"), safe="/:@!$&'()*+,;=-._~")
+                },
+                "region": region,
+            }
+        }],
+        "partialFingerprints": {"fullstackAuditLead/v1": fingerprint},
+    }
+
+
+def build_sarif(hs: dict, rls: list[str], env_tracked: list[str]) -> dict:
+    """Map scan_hotspots() output (+ RLS gaps, tracked .env files) to SARIF 2.1.0."""
+    hits, meta = hs["hits"], hs["meta"]
+    rules: dict[str, dict] = {}
+    results: list[dict] = []
+
+    for rid in sorted(hits):
+        category, note = meta[rid]
+        rules[rid] = _sarif_rule(rid, category, note)
+        for hit in hits[rid]:
+            uri, _, line = hit["loc"].rpartition(":")
+            results.append(_sarif_result(
+                rid, category, note, uri or hit["loc"],
+                int(line) if line.isdigit() else 1, hit.get("line", ""),
+            ))
+
+    if rls:
+        rid, category = "rls-not-enabled", "BaaS rules"
+        note = "Table created without `enable row level security` in the repo SQL."
+        rules[rid] = _sarif_rule(rid, category, note)
+        for gap in rls:  # "table (created at path:line)"
+            m = re.search(r"\(created at (.+):(\d+)\)$", gap)
+            uri, line_no = (m.group(1), int(m.group(2))) if m else (gap, 1)
+            results.append(_sarif_result(rid, category, f"{note} {gap}", uri, line_no, gap))
+
+    if env_tracked:
+        rid, category = "env-file-tracked", "Secret exposure"
+        note = ".env file tracked by git: check its contents and history."
+        rules[rid] = _sarif_rule(rid, category, note)
+        for uri in env_tracked:
+            results.append(_sarif_result(rid, category, note, uri, 1, ""))
+
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [{
+            "tool": {"driver": {
+                "name": "fullstack-audit-recon",
+                "informationUri": "https://github.com/Kuldeeep18/fullstack-audit-skill",
+                "rules": [rules[rid] for rid in sorted(rules)],
+            }},
+            "results": results,
+        }],
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Read-only recon for fullstack-audit")
     ap.add_argument("root", help="repository root")
     ap.add_argument("--out", help="write markdown report here (default: stdout)")
     ap.add_argument("--json", dest="json_out", help="also write machine-readable JSON here")
+    ap.add_argument("--sarif", dest="sarif_out",
+                    help="also write SARIF 2.1.0 here (GitHub Code Scanning / IDEs)")
     ap.add_argument("--max-per-rule", type=int, default=30)
     args = ap.parse_args()
 
@@ -677,6 +870,10 @@ def main() -> int:
             "env_files_tracked": env_tracked,
         }
         Path(args.json_out).write_text(json.dumps(data, indent=2), encoding="utf-8")
+    if args.sarif_out:
+        sarif = build_sarif(hs, rls, env_tracked)
+        Path(args.sarif_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.sarif_out).write_text(json.dumps(sarif, indent=2), encoding="utf-8")
     return 0
 
 

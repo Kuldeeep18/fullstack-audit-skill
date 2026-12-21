@@ -138,3 +138,62 @@ def test_node_modules_is_skipped(tmp_path):
     assert secret not in json.dumps(data)
     walked = [p.relative_to(app) for p in recon.walk(app)]
     assert not any("node_modules" in p.parts for p in walked)
+
+
+# --- git_tracked_env: real env files vs. safe templates ---------------------------------
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize("name, flagged", [
+    (".env", True),
+    (".env.local", True),
+    (".env.production", True),
+    (".env.staging", True),
+    (".env.development.local", True),
+    ("production.env", True),
+    (".env.example", False),
+    (".env.sample", False),
+    (".env.template", False),
+    (".env.schema", False),
+    (".env.local.example", False),
+    ("example.env", False),
+    (".env.dist", False),
+])
+def test_env_file_vs_template(name, flagged):
+    assert (recon.is_env_file(name) and not recon.is_env_template(name)) is flagged
+
+
+def _git(repo: Path, *args):
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+
+def test_git_tracked_env_flags_only_real_env_files(tmp_path):
+    for name in (".env", ".env.production", ".env.example", ".env.sample", "app.py"):
+        (tmp_path / name).write_text("X=1\n")
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / ".env.local").write_text("X=1\n")
+    (tmp_path / ".env.staging").write_text("X=1\n")       # on disk but never committed
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", ".env", ".env.production", ".env.example", ".env.sample", "app.py", "config/.env.local")
+    assert sorted(recon.git_tracked_env(tmp_path)) == [".env", ".env.production", "config/.env.local"]
+
+
+def test_git_tracked_env_non_git_folder(tmp_path):
+    (tmp_path / ".env").write_text("X=1\n")
+    assert recon.git_tracked_env(tmp_path) == []
+
+
+def test_git_tracked_env_without_git_installed(tmp_path, monkeypatch):
+    (tmp_path / ".git").mkdir()
+
+    def no_git(*args, **kwargs):
+        raise FileNotFoundError("git")
+
+    monkeypatch.setattr(recon.subprocess, "run", no_git)
+    assert recon.git_tracked_env(tmp_path) == []
+
+
+def test_git_tracked_env_broken_repo(tmp_path):
+    (tmp_path / ".git").mkdir()                            # looks like a repo, but git can't read it
+    assert recon.git_tracked_env(tmp_path) == []
