@@ -64,6 +64,22 @@ python fullstack-audit/scripts/recon.py path/to/repo --out recon.md
 node fullstack-audit/scripts/browser_check.mjs http://localhost:3000 --routes /,/login,/dashboard --out ./audit-browser
 ```
 
+To exclude generated files or folders from recon's source inventory, routes,
+and hotspot scans, supply repeatable or comma-separated patterns:
+
+```bash
+python fullstack-audit/scripts/recon.py path/to/repo --exclude generated,*.tmp.js --exclude packages/web/migrations --out recon.md
+```
+
+The project root may also contain an optional `.auditignore` with one pattern
+per line, blank lines, and comments beginning with `#`. Its exclusions are
+combined with the CLI flags and the built-in skipped directories. Bare names
+or globs match at any depth; patterns containing `/` match root-relative POSIX
+paths (use forward slashes, e.g. `packages/web/migrations`). Matching folders
+are pruned entirely. Patterns are case-sensitive shell-style globs, not full
+gitignore syntax (no negation or re-inclusion). Recon lists active patterns in
+the report; the separate check for git-tracked environment files still runs.
+
 ## Safety rules built in
 
 - Only code and environments you own or are authorized to test; localhost or staging by default, with explicit confirmation before touching a deployed URL.

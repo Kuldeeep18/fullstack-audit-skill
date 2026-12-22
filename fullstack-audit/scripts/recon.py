@@ -14,6 +14,7 @@ Secret values are redacted in the output.
 Usage:
   python recon.py <repo-root> [--out report.md] [--json report.json]
                               [--sarif report.sarif] [--max-per-rule 30]
+                              [--exclude PATTERN[,PATTERN...]]
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 try:
@@ -74,16 +76,40 @@ def want_file(p: Path) -> bool:
     return ext in SOURCE or ext in CONF or is_env_file(name) or name.lower() in SPECIAL_NAMES
 
 
-def walk(root: Path):
+def load_exclusions(root: Path, cli_excludes: list[str]) -> list[str]:
+    """Read one pattern per .auditignore line and repeatable/comma-separated CLI patterns."""
+    try:
+        lines = (root / ".auditignore").read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        lines = []
+    patterns = [line.strip() for line in lines
+                if line.strip() and not line.lstrip().startswith("#")]
+    patterns.extend(part.strip() for group in cli_excludes for part in group.split(","))
+    # Normalize optional ./ and trailing slash for directory prefixes.
+    return list(dict.fromkeys(pattern for raw in patterns
+                              if (pattern := raw.removeprefix("./").rstrip("/"))))
+
+
+def is_excluded(rel: str, patterns: list[str]) -> bool:
+    """Match bare names at any depth and path patterns relative to the root."""
+    name = rel.rsplit("/", 1)[-1]
+    return any(fnmatchcase(rel if "/" in pattern else name, pattern)
+               for pattern in patterns)
+
+
+def walk(root: Path, exclude_patterns: list[str] | None = None):
+    exclude_patterns = exclude_patterns or []
     for dirpath, dirnames, filenames in os.walk(root):
-        rel_dir = Path(dirpath).relative_to(root).as_posix()
+        rel_dir = Path(dirpath).relative_to(root)
         dirnames[:] = [
             d for d in dirnames
-            if d not in SKIP_DIRS and f"{rel_dir}/{d}".lstrip("./") not in SKIP_DIRS
+            if d not in SKIP_DIRS
+            and (rel_dir / d).as_posix() not in SKIP_DIRS
+            and not is_excluded((rel_dir / d).as_posix(), exclude_patterns)
         ]
         for f in filenames:
             p = Path(dirpath) / f
-            if want_file(p):
+            if not is_excluded((rel_dir / f).as_posix(), exclude_patterns) and want_file(p):
                 try:
                     if p.stat().st_size <= MAX_BYTES:
                         yield p
@@ -649,6 +675,8 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
 
     w("## Inventory")
     w(f"- Files scanned: {inventory['total']}  (skipped folders: {', '.join(sorted(inventory['skipped_seen'])) or 'none'})")
+    if inventory.get("exclude_patterns"):
+        w("- Custom exclusions: " + ", ".join(inventory["exclude_patterns"]))
     for d, c in inventory["by_dir"].most_common(25):
         w(f"  - `{d}/`: {c}")
     if env_tracked:
@@ -828,6 +856,8 @@ def main() -> int:
     ap.add_argument("--sarif", dest="sarif_out",
                     help="also write SARIF 2.1.0 here (GitHub Code Scanning / IDEs)")
     ap.add_argument("--max-per-rule", type=int, default=30)
+    ap.add_argument("--exclude", action="append", default=[], metavar="PATTERN",
+                    help="exclude a name, relative path, or glob (repeatable, comma-separated)")
     args = ap.parse_args()
 
     root = Path(args.root)
@@ -835,14 +865,20 @@ def main() -> int:
         print(f"not a directory: {root}", file=sys.stderr)
         return 2
 
-    files = list(walk(root))
+    try:
+        exclude_patterns = load_exclusions(root, args.exclude)
+    except (OSError, UnicodeError) as exc:
+        ap.error(f"cannot read .auditignore: {exc}")
+
+    files = list(walk(root, exclude_patterns))
     texts = {p: read_text(p) for p in files}
     by_dir: Counter = Counter()
     for p in files:
         rel = p.relative_to(root).as_posix()
         by_dir[rel.split("/", 1)[0] if "/" in rel else "."] += 1
     skipped_seen = {d for d in SKIP_DIRS if (root / d).exists()}
-    inventory = {"total": len(files), "by_dir": by_dir, "skipped_seen": skipped_seen}
+    inventory = {"total": len(files), "by_dir": by_dir, "skipped_seen": skipped_seen,
+                 "exclude_patterns": exclude_patterns}
 
     stack = detect_stack(root, files)
     routes = find_routes(root, files, texts)
@@ -862,7 +898,8 @@ def main() -> int:
     if args.json_out:
         data = {
             "stack": stack,
-            "inventory": {"total": len(files), "by_dir": dict(by_dir), "skipped": sorted(skipped_seen)},
+            "inventory": {"total": len(files), "by_dir": dict(by_dir), "skipped": sorted(skipped_seen),
+                          "exclude_patterns": exclude_patterns},
             "routes": routes,
             "hotspots": {rid: {"category": hs["meta"][rid][0], "note": hs["meta"][rid][1], "count": hs["counts"][rid], "hits": h}
                          for rid, h in hs["hits"].items()},
