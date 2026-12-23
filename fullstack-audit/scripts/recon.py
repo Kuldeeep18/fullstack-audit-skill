@@ -439,6 +439,8 @@ RULES = [
     ("path-python", "Path traversal", PY, R(r"(?:send_file|FileResponse|open)\(\s*[^)]*request\."), "File access with request data."),
     ("path-php", "Path traversal / LFI", PHP, R(r"\b(?:include|require|include_once|require_once)\s*\(?\s*[^;]*\$_|(?:file_get_contents|fopen|readfile|unlink|file)\(\s*[^)]*\$_(?:GET|POST|REQUEST)"), "File include/access with request data."),
     ("upload", "File upload", JS | PY | PHP, R(r"originalname|getClientOriginalName\(|move_uploaded_file\(|\bmulter\(|request\.FILES|UploadFile\b|formidable\("), "Upload handling: type check, size limit, storage location, filename trust."),
+    ("zip-slip", "Archive extraction", JS | PY, R(r"\.extractall\s*\(|\badm-zip\b|\bunzipper\b|\btar\.x\s*\("), "Archive extraction: are entry paths checked to stay inside the destination folder?"),
+    ("redos-dynamic-regex", "ReDoS", JS | PY, R(r"new\s+RegExp\s*\([^)]*(?:req\.|request\.)|\bre\.compile\s*\([^)]*request\."), "Regex built from request input: can a crafted pattern cause catastrophic backtracking?"),
     # --- Redirect ---
     ("open-redirect", "Open redirect", JS | PY | PHP, R(r"\.redirect\(\s*(?:\d{3}\s*,\s*)?(?:req\.|request\.|params|query|ctx\.query|searchParams|next\b|returnUrl|redirectTo|url\b)|redirect\(\s*request\.(?:GET|args|query_params)|header\(\s*[\"']Location:\s*[\"']?\s*\.\s*\$_|(?:window\.)?location(?:\.href)?\s*=\s*[^;=]*(?:searchParams|location\.search|params\.get|query\.|hash)|['\"]?Location['\"]?\s*:\s*(?![\"'`/])[\w.]+\s*[,}]"), "Redirect target from user input: allowlisted?"),
     # --- Deserialization / XXE / prototype pollution ---
