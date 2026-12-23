@@ -97,7 +97,11 @@ def is_excluded(rel: str, patterns: list[str]) -> bool:
                for pattern in patterns)
 
 
-def walk(root: Path, exclude_patterns: list[str] | None = None):
+def walk(
+    root: Path,
+    exclude_patterns: list[str] | None = None,
+    skipped: dict[str, list[str]] | None = None,
+):
     exclude_patterns = exclude_patterns or []
     for dirpath, dirnames, filenames in os.walk(root):
         rel_dir = Path(dirpath).relative_to(root)
@@ -113,6 +117,8 @@ def walk(root: Path, exclude_patterns: list[str] | None = None):
                 try:
                     if p.stat().st_size <= MAX_BYTES:
                         yield p
+                    elif skipped is not None:
+                        skipped.setdefault("too_large", []).append(p.relative_to(root).as_posix())
                 except OSError:
                     continue
 
@@ -679,6 +685,20 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
         w("- Custom exclusions: " + ", ".join(inventory["exclude_patterns"]))
     for d, c in inventory["by_dir"].most_common(25):
         w(f"  - `{d}/`: {c}")
+    skipped_files = inventory.get("skipped_files") or {}
+    too_large = skipped_files.get("too_large", [])
+    minified = skipped_files.get("minified", [])
+    if too_large or minified:
+        parts = []
+        if too_large:
+            sample = ", ".join(f"`{p}`" for p in too_large[:10])
+            more = f" (+{len(too_large) - 10} more)" if len(too_large) > 10 else ""
+            parts.append(f"oversized (>{MAX_BYTES // 1000}KB): {len(too_large)} [{sample}{more}]")
+        if minified:
+            sample = ", ".join(f"`{p}`" for p in minified[:10])
+            more = f" (+{len(minified) - 10} more)" if len(minified) > 10 else ""
+            parts.append(f"minified: {len(minified)} [{sample}{more}]")
+        w(f"- Files skipped: {'; '.join(parts)}")
     if env_tracked:
         w(f"- **.env files tracked by git:** {', '.join(env_tracked)}  <- check their contents and history")
     w("")
@@ -870,15 +890,24 @@ def main() -> int:
     except (OSError, UnicodeError) as exc:
         ap.error(f"cannot read .auditignore: {exc}")
 
-    files = list(walk(root, exclude_patterns))
+    skipped_files: dict[str, list[str]] = {"too_large": [], "minified": []}
+    files = list(walk(root, exclude_patterns, skipped_files))
     texts = {p: read_text(p) for p in files}
+    for p in files:
+        if looks_minified(texts.get(p, "")):
+            skipped_files["minified"].append(p.relative_to(root).as_posix())
     by_dir: Counter = Counter()
     for p in files:
         rel = p.relative_to(root).as_posix()
         by_dir[rel.split("/", 1)[0] if "/" in rel else "."] += 1
     skipped_seen = {d for d in SKIP_DIRS if (root / d).exists()}
-    inventory = {"total": len(files), "by_dir": by_dir, "skipped_seen": skipped_seen,
-                 "exclude_patterns": exclude_patterns}
+    inventory = {
+        "total": len(files),
+        "by_dir": by_dir,
+        "skipped_seen": skipped_seen,
+        "exclude_patterns": exclude_patterns,
+        "skipped_files": skipped_files,
+    }
 
     stack = detect_stack(root, files)
     routes = find_routes(root, files, texts)
@@ -898,8 +927,13 @@ def main() -> int:
     if args.json_out:
         data = {
             "stack": stack,
-            "inventory": {"total": len(files), "by_dir": dict(by_dir), "skipped": sorted(skipped_seen),
-                          "exclude_patterns": exclude_patterns},
+            "inventory": {
+                "total": len(files),
+                "by_dir": dict(by_dir),
+                "skipped": sorted(skipped_seen),
+                "exclude_patterns": exclude_patterns,
+                "skipped_files": skipped_files,
+            },
             "routes": routes,
             "hotspots": {rid: {"category": hs["meta"][rid][0], "note": hs["meta"][rid][1], "count": hs["counts"][rid], "hits": h}
                          for rid, h in hs["hits"].items()},
