@@ -32,7 +32,7 @@ def run_recon(app: Path, tmp_path: Path):
         capture_output=True, text=True, timeout=60,
     )
     assert proc.returncode == 0, proc.stderr
-    return proc.stdout, json.loads(json_out.read_text())
+    return proc.stdout, json.loads(json_out.read_text(encoding="utf-8"))
 
 
 def fixture_secret() -> str:
@@ -197,3 +197,31 @@ def test_git_tracked_env_without_git_installed(tmp_path, monkeypatch):
 def test_git_tracked_env_broken_repo(tmp_path):
     (tmp_path / ".git").mkdir()                            # looks like a repo, but git can't read it
     assert recon.git_tracked_env(tmp_path) == []
+
+
+def test_json_nested_parent_dir_and_non_ascii_content(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "café.js").write_text(
+        "// café crème — non-ASCII comment\nconst http = require('node:http');\n",
+        encoding="utf-8",
+    )
+    nested_json = tmp_path / "out" / "nested" / "recon.json"
+    proc = subprocess.run(
+        [sys.executable, str(RECON), str(app), "--json", str(nested_json)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert nested_json.is_file()
+    data = json.loads(nested_json.read_text(encoding="utf-8"))
+    assert "Node http server (no framework)" in data["stack"]["technologies"]
+    assert data["inventory"]["total"] == 1
+
+
+def test_git_tracked_env_non_ascii_filename(tmp_path):
+    (tmp_path / "café").mkdir()
+    (tmp_path / "café" / ".env").write_text("SECRET=1\n", encoding="utf-8")
+    (tmp_path / "résumé.py").write_text("print('café')\n", encoding="utf-8")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "-c", "core.quotePath=false", "add", "café/.env", "résumé.py")
+    assert recon.git_tracked_env(tmp_path) == ["café/.env"]
