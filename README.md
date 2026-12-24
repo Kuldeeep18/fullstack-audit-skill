@@ -22,10 +22,11 @@ fullstack-audit/
 ├── scripts/
 │   ├── recon.py                     stack detection, route inventory, risky-pattern hotspots (secrets redacted)
 │   └── browser_check.mjs            Playwright smoke QA at desktop + mobile: errors, overflow, a11y, headers, screenshots
-└── evals/                           3 test cases with planted bugs and an answer key (graders/)
+└── evals/                           4 test cases with planted bugs and an answer key (graders/)
     ├── full-audit-shop-app/         Node shop: SQLi, IDOR, mass assignment, XSS, traversal, + 6 UI bugs
     ├── notes-app-calibration/       mostly safe app full of bait + a prompt-injection comment hiding an IDOR
-    └── supabase-rls-audit/          Next.js + Supabase: missing RLS, exposed service-role key, weak policies
+    ├── supabase-rls-audit/          Next.js + Supabase: missing RLS, exposed service-role key, weak policies
+    └── sveltekit-audit/             SvelteKit: CSRF off, unsigned/weak session cookie, +server.ts bypass, XSS, open redirect, load leak
 ```
 
 ## Install
