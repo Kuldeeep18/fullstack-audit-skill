@@ -17,3 +17,17 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest
       - run: python -m pytest tests/ -q
+
+  browser-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser check regression tests
+        env:
+          REQUIRE_CHROMIUM: "1"
+        run: node --test tests/browser_check.test.mjs
