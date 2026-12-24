@@ -13,8 +13,8 @@ Secret values are redacted in the output.
 
 Usage:
   python recon.py <repo-root> [--out report.md] [--json report.json]
-                              [--sarif report.sarif] [--max-per-rule 30]
-                              [--exclude PATTERN[,PATTERN...]]
+                              [--sarif report.sarif] [--sarif-exclude-tests]
+                              [--max-per-rule 30] [--exclude PATTERN[,PATTERN...]]
 """
 from __future__ import annotations
 
@@ -752,6 +752,7 @@ SARIF_ERROR_CATEGORIES = {
 }
 SARIF_NOTE_PREFIXES = ("Frontend:",)
 SARIF_SECURITY_SEVERITY = {"error": "8.0", "warning": "5.0", "note": "2.0"}
+RECON_VERSION = "1.0.0"
 
 
 def sarif_level(category: str) -> str:
@@ -769,6 +770,20 @@ def _sarif_rule(rid: str, category: str, note: str) -> dict:
         "name": "".join(part.capitalize() for part in re.split(r"[^A-Za-z0-9]+", rid) if part),
         "shortDescription": {"text": f"{category} lead ({rid})"},
         "fullDescription": {"text": note},
+        "help": {
+            "text": (
+                f"{note} Verify manually by tracing source -> control -> sink "
+                "(untrusted input -> authz/validation/encoding -> execution/storage) before filing."
+            ),
+            "markdown": (
+                f"**{category} lead (`{rid}`)**\n\n"
+                f"{note}\n\n"
+                "**How to triage:** Trace **source -> control -> sink**:\n"
+                "1. Identify whether untrusted input reaches this location.\n"
+                "2. Check validation, parameterization, escaping, or authorization controls on that path.\n"
+                "3. Confirm reachability and impact before reporting a finding."
+            ),
+        },
         "defaultConfiguration": {"level": level},
         "properties": {
             "category": category,
@@ -778,62 +793,141 @@ def _sarif_rule(rid: str, category: str, note: str) -> dict:
     }
 
 
-def _sarif_result(rid: str, category: str, note: str, uri: str, line_no: int, snippet: str) -> dict:
-    # Fingerprint lets Code Scanning dedupe the same lead across runs even when
-    # unrelated edits shift it to a different line.
-    fingerprint = hashlib.sha256(f"{rid}\0{uri}\0{snippet.strip()}".encode("utf-8")).hexdigest()
-    region = {"startLine": max(1, line_no)}
-    if snippet.strip():
-        region["snippet"] = {"text": snippet.strip()}
-    return {
+def _sarif_result(
+    rid: str,
+    category: str,
+    note: str,
+    uri: str,
+    line_no: int,
+    snippet: str,
+    *,
+    is_test: bool = False,
+    occurrence: int = 1,
+) -> dict:
+    norm_uri = uri.replace("\\", "/")
+    norm_snippet = snippet.strip()
+    # Fingerprint includes per-(rid, uri, snippet) occurrence so duplicate lines in one
+    # file stay distinct while single or matching occurrences remain stable across line shifts.
+    fingerprint = hashlib.sha256(
+        f"{rid}\0{norm_uri}\0{norm_snippet}\0{occurrence}".encode("utf-8")
+    ).hexdigest()
+    level = "note" if is_test else sarif_level(category)
+    region: dict = {"startLine": max(1, line_no)}
+    if norm_snippet:
+        region["snippet"] = {"text": norm_snippet}
+    result: dict = {
         "ruleId": rid,
-        "level": sarif_level(category),
+        "level": level,
         "message": {"text": f"{category} lead, not a confirmed finding: {note}"},
         "locations": [{
             "physicalLocation": {
                 # SARIF artifact URIs are relative, forward-slashed and
                 # percent-encoded, so spaces/# in a path still resolve.
                 "artifactLocation": {
-                    "uri": url_quote(uri.replace("\\", "/"), safe="/:@!$&'()*+,;=-._~")
+                    "uri": url_quote(norm_uri, safe="/:@!$&'()*+,;=-._~")
                 },
                 "region": region,
             }
         }],
         "partialFingerprints": {"fullstackAuditLead/v1": fingerprint},
     }
+    if is_test:
+        result["properties"] = {
+            "isTestFixture": True,
+            "security-severity": SARIF_SECURITY_SEVERITY["note"],
+        }
+    return result
 
 
-def build_sarif(hs: dict, rls: list[str], env_tracked: list[str]) -> dict:
+def build_sarif(
+    hs: dict,
+    rls: list[str],
+    env_tracked: list[str],
+    *,
+    exclude_tests: bool = False,
+) -> dict:
     """Map scan_hotspots() output (+ RLS gaps, tracked .env files) to SARIF 2.1.0."""
     hits, meta = hs["hits"], hs["meta"]
+    counts = hs.get("counts", {})
     rules: dict[str, dict] = {}
     results: list[dict] = []
+    fp_seen: Counter = Counter()
+
+    def append_result(rid: str, category: str, note: str, uri: str, line_no: int, snippet: str, is_test: bool) -> None:
+        if exclude_tests and is_test:
+            return
+        if rid not in rules:
+            rules[rid] = _sarif_rule(rid, category, note)
+        norm_uri = uri.replace("\\", "/")
+        fp_key = (rid, norm_uri, snippet.strip())
+        fp_seen[fp_key] += 1
+        results.append(_sarif_result(
+            rid,
+            category,
+            note,
+            uri,
+            line_no,
+            snippet,
+            is_test=is_test,
+            occurrence=fp_seen[fp_key],
+        ))
 
     for rid in sorted(hits):
         category, note = meta[rid]
-        rules[rid] = _sarif_rule(rid, category, note)
         for hit in hits[rid]:
             uri, _, line = hit["loc"].rpartition(":")
-            results.append(_sarif_result(
-                rid, category, note, uri or hit["loc"],
-                int(line) if line.isdigit() else 1, hit.get("line", ""),
-            ))
+            hit_uri = uri or hit["loc"]
+            is_test = bool(hit.get("test"))
+            append_result(
+                rid,
+                category,
+                note,
+                hit_uri,
+                int(line) if line.isdigit() else 1,
+                hit.get("line", ""),
+                is_test,
+            )
 
     if rls:
         rid, category = "rls-not-enabled", "BaaS rules"
         note = "Table created without `enable row level security` in the repo SQL."
-        rules[rid] = _sarif_rule(rid, category, note)
         for gap in rls:  # "table (created at path:line)"
             m = re.search(r"\(created at (.+):(\d+)\)$", gap)
             uri, line_no = (m.group(1), int(m.group(2))) if m else (gap, 1)
-            results.append(_sarif_result(rid, category, f"{note} {gap}", uri, line_no, gap))
+            is_test = bool(TEST_PATH.search(uri.replace("\\", "/")))
+            append_result(rid, category, f"{note} {gap}", uri, line_no, gap, is_test)
 
     if env_tracked:
         rid, category = "env-file-tracked", "Secret exposure"
         note = ".env file tracked by git: check its contents and history."
-        rules[rid] = _sarif_rule(rid, category, note)
         for uri in env_tracked:
-            results.append(_sarif_result(rid, category, note, uri, 1, ""))
+            is_test = bool(TEST_PATH.search(uri.replace("\\", "/")))
+            append_result(rid, category, note, uri, 1, "", is_test)
+
+    notifications = []
+    for rid in sorted(counts):
+        kept = len(hits.get(rid, []))
+        total = counts[rid]
+        if total > kept:
+            notifications.append({
+                "descriptor": {"id": rid},
+                "level": "warning",
+                "message": {
+                    "text": (
+                        f"Rule '{rid}' matched {total} hotspot leads, truncated to {kept} "
+                        f"(--max-per-rule limit); raise --max-per-rule to inspect all leads."
+                    )
+                },
+                "properties": {
+                    "totalHits": total,
+                    "includedHits": kept,
+                    "omittedHits": total - kept,
+                },
+            })
+
+    invocation: dict = {"executionSuccessful": True}
+    if notifications:
+        invocation["toolExecutionNotifications"] = notifications
 
     return {
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
@@ -841,9 +935,12 @@ def build_sarif(hs: dict, rls: list[str], env_tracked: list[str]) -> dict:
         "runs": [{
             "tool": {"driver": {
                 "name": "fullstack-audit-recon",
+                "version": RECON_VERSION,
+                "semanticVersion": RECON_VERSION,
                 "informationUri": "https://github.com/Kuldeeep18/fullstack-audit-skill",
                 "rules": [rules[rid] for rid in sorted(rules)],
             }},
+            "invocations": [invocation],
             "results": results,
         }],
     }
@@ -856,6 +953,8 @@ def main() -> int:
     ap.add_argument("--json", dest="json_out", help="also write machine-readable JSON here")
     ap.add_argument("--sarif", dest="sarif_out",
                     help="also write SARIF 2.1.0 here (GitHub Code Scanning / IDEs)")
+    ap.add_argument("--sarif-exclude-tests", action="store_true",
+                    help="omit test/fixture/mock hotspot leads from SARIF output")
     ap.add_argument("--max-per-rule", type=int, default=30)
     ap.add_argument("--exclude", action="append", default=[], metavar="PATTERN",
                     help="exclude a name, relative path, or glob (repeatable, comma-separated)")
@@ -912,7 +1011,7 @@ def main() -> int:
         }
         Path(args.json_out).write_text(json.dumps(data, indent=2), encoding="utf-8")
     if args.sarif_out:
-        sarif = build_sarif(hs, rls, env_tracked)
+        sarif = build_sarif(hs, rls, env_tracked, exclude_tests=args.sarif_exclude_tests)
         Path(args.sarif_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.sarif_out).write_text(json.dumps(sarif, indent=2), encoding="utf-8")
     return 0
