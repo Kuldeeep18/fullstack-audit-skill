@@ -452,6 +452,14 @@ RULES = [
     ("jwt-hardcoded-secret", "Auth / JWT", JS, R(r"jwt\.(?:sign|verify)\([^,]+,\s*[\"'`][^\"'`]+[\"'`]"), "JWT signed/verified with a literal secret."),
     ("weak-hash", "Weak crypto", JS | PY | PHP, R(r"createHash\(\s*[\"'](?:md5|sha1)[\"']\)|hashlib\.(?:md5|sha1)\(|\b(?:md5|sha1)\s*\(\s*\$?\w*pass", I), "MD5/SHA-1: is it used for passwords or tokens?"),
     ("weak-random-token", "Weak crypto", JS | PY | PHP, R(r"(?:token|secret|otp|reset|nonce|session|password|code|key)\w*\s*[:=][^;\n]*(?:Math\.random\(\)|random\.(?:randint|choice|random)\(|\brand\(|mt_rand\()", I), "Predictable randomness for a security value."),
+    ("timing-unsafe-compare", "Weak crypto", JS | PY | PHP | RB, R(
+        # secret-looking name on the left, right side not a literal or Enum.member
+        r"(?<![\w$-])[\w$-]*(?:signature|hmac|digest|token|secret|sig|authorization|auth_?header|api_?key)(?:[-_]?\d+)?\b(?:\([^()]*\)|[\"'][\])])?\s*"
+        r"[!=]==?(?![=\s]*(?:(?:null|undefined|none|nil|true|false)\b|-?\d|[\"'](?!sha\d+=|bearer )|(?-i:[A-Z][a-z]\w*\.)))"
+        # or on the right, left side not a literal, and no property such as .length read from it
+        r"|(?<![!=])(?<!null )(?<!undefined )(?<!none )(?<!nil )(?<!true )(?<!false )(?<!\b[01] )(?<![\"'] )[!=]==?\s*(?:[\w$]+(?:\.|->|[\[(][\"']))*"
+        r"[\w$-]*(?:signature|hmac|digest|token|secret|sig)(?:[-_]?\d+)?\b(?!\.|->|\?\.)", I),
+     "Signature/token compared with == or ===: use a constant-time compare (timingSafeEqual, compare_digest, hash_equals).", R(r"hmac|webhook|signature|secret|authoriz|csrf|headers", I)),
     ("csrf-exempt", "CSRF", PY | PHP | JS, R(r"csrf_exempt|validateCsrfTokens\(\s*except|protected\s+\$except\s*=\s*\[|csrf\s*:\s*false|csrfProtection\s*=\s*false", I), "CSRF protection disabled for some routes."),
     ("wp-nopriv", "Auth (WordPress)", PHP, R(r"wp_ajax_nopriv_|admin_post_nopriv_|['\"]permission_callback['\"]\s*=>\s*['\"]__return_true"), "Unauthenticated WordPress handler: nonce + capability checks?"),
     # --- Access control / mass assignment ---
@@ -466,6 +474,9 @@ RULES = [
     ("error-leak", "Info disclosure", JS | PY, R(r"res\.(?:status\(\d+\)\.)?(?:send|json)\([^)]*(?:err|error|e)\.(?:stack|message)|traceback\.format_exc\(\)"), "Error details returned to the client."),
     ("public-env-secret", "Secret exposure", ANY, R(r"\b(?:NEXT_PUBLIC|VITE|REACT_APP|EXPO_PUBLIC|NUXT_PUBLIC|PUBLIC|GATSBY)_\w*(?:SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|ADMIN)\w*"), "Secret-looking variable with a client-exposed prefix."),
     ("supabase-service-role-client", "Secret exposure", JS, R(r"service_?role", I), "Service-role key referenced: never in client code.", None),
+    # --- GitHub Actions ---
+    ("gha-pr-target-checkout", "CI workflow", {".yml", ".yaml"}, R(r"^\s*(?:-\s+)?(?:ref|repository)\s*:[^#]*(?:github\.(?:event\.pull_request\.(?:head\.|merge_commit_sha\b)|head_ref\b)|refs/pull/\$\{\{)|^[^#]*(?:\bgh pr checkout\b|\bgit fetch\b[^#]*\bpull/\$)"), "pull_request_target job checks out the PR head: does fork code run with this repo's secrets or write token?", R(r"^[^#\n]*\bpull_request_target\b", re.M)),
+    ("gha-script-injection", "CI workflow", {".yml", ".yaml"}, R(r"\$\{\{[^}]*(?:toJSON\(\s*github(?:\.event(?:\.\w+)?)?\s*\)|\bgithub\.(?:head_ref\b|event\.(?:inputs\.|client_payload\.|(?!repository\.|pull_request\.base\.)[\w.*\[\]-]*(?:title|body|message|name|email|ref|label|branch)\b)))"), "Event text pasted into a script before the shell parses it: quoting does not help, pass it through env: instead."),
     # --- Client storage / messaging ---
     ("token-localstorage", "Client storage", JS | MARKUP, R(r"(?:local|session)Storage\.setItem\(\s*[\"'`][^\"'`]*(?:token|jwt|auth|session|access|refresh)", I), "Auth token in Web Storage (readable by any XSS)."),
     ("postmessage", "postMessage", JS | MARKUP, R(r"addEventListener\(\s*[\"']message[\"']|postMessage\([^)]*,\s*[\"']\*[\"']"), "postMessage: origin checked? wildcard target?"),
@@ -496,6 +507,8 @@ FILE_RULES = [
     ("fe-fetch-no-error-handling", "Frontend: error states", JS | MARKUP, R(r"\bfetch\(|axios\.\w+\("), R(r"\.catch\(|\btry\s*\{|onError|isError|error\s*[:=]"), "Network calls with no visible error handling."),
     ("fe-no-viewport-meta", "Frontend: responsive", {".html", ".htm"}, R(r"<head", I), R(r"name\s*=\s*[\"']viewport[\"']", I), "HTML document without a viewport meta tag."),
     ("fe-no-lang", "Frontend: a11y", {".html", ".htm"}, R(r"<html", I), R(r"<html[^>]*\blang\s*=", I), "<html> without lang attribute."),
+    # shortcut: sees only path-string routes verified in the same file, add file-based routes (Next.js) and Django/Laravel if leads are missed
+    ("webhook-no-verification", "Webhooks", JS | PY, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
 ]
 
 SECRET_RULES = [
@@ -526,6 +539,20 @@ def redact(value: str) -> str:
 def clip(line: str, n: int = 170) -> str:
     line = line.strip()
     return line if len(line) <= n else line[: n - 3] + "..."
+
+
+def run_script_lines(lines: list[str]) -> list[str]:
+    """Blank every workflow line outside run:/script: values, keeping line numbers."""
+    out, key_col = [], None
+    for line in lines:
+        if key_col is not None and line.strip() and len(line) - len(line.lstrip()) <= key_col:
+            key_col = None
+        if key_col is None:
+            m = re.match(r"(\s*(?:-\s+)?)(?:run|script)\s*:", line)
+            if m:
+                key_col = len(m.group(1))
+        out.append(line if key_col is not None else "")
+    return out
 
 
 def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per_rule: int) -> dict:
@@ -565,7 +592,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 # only interesting in code that runs in the browser
                 if not re.search(r"['\"]use client['\"]|createBrowserClient|NEXT_PUBLIC_|import\.meta\.env\.VITE_", text):
                     continue
-            for lineno, line in enumerate(lines, 1):
+            for lineno, line in enumerate(run_script_lines(lines) if rid == "gha-script-injection" else lines, 1):
                 if len(line) > 3000:
                     continue
                 if rx.search(line):
@@ -575,6 +602,8 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
             if ext in exts and must.search(text) and not must_not.search(text):
                 needle = re.compile(r"addEventListener\(|setInterval\(|\bfetch\(|axios\.\w+\(|<head|<html", re.I)
                 first = next((i for i, l in enumerate(lines, 1) if needle.search(l)), 1)
+                if rid == "webhook-no-verification":
+                    first = len(text[:must.search(text).start() + 1].splitlines())
                 record(rid, first, lines[first - 1] if lines else "")
 
         specific_values: set[tuple[int, str]] = set()
@@ -649,7 +678,7 @@ def git_tracked_env(root: Path) -> list[str]:
 # --------------------------------------------------------------------------------------
 CATEGORY_ORDER = [
     "Prompt injection (text aimed at AI tools)", "Hard-coded secret", "Secret exposure", "BaaS rules", "Access control (lead)", "Mass assignment",
-    "SQL injection", "NoSQL injection", "Command injection", "Code injection", "Template injection", "XSS",
+    "SQL injection", "NoSQL injection", "Command injection", "CI workflow", "Code injection", "Template injection", "XSS",
     "SSRF", "Path traversal", "Path traversal / LFI", "File upload", "Open redirect", "Auth / JWT", "Auth / sessions", "Auth (WordPress)",
     "CSRF", "CORS", "Webhooks", "Business logic", "Insecure deserialization", "XXE", "Prototype pollution",
     "Weak crypto", "Misconfiguration", "Info disclosure", "Client storage", "postMessage",
@@ -748,7 +777,7 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
 # rest stay "warning" until a human traces source -> control -> sink.
 SARIF_ERROR_CATEGORIES = {
     "Hard-coded secret", "Secret exposure", "SQL injection", "NoSQL injection",
-    "Command injection", "Code injection", "Template injection", "BaaS rules",
+    "Command injection", "CI workflow", "Code injection", "Template injection", "BaaS rules",
 }
 SARIF_NOTE_PREFIXES = ("Frontend:",)
 SARIF_SECURITY_SEVERITY = {"error": "8.0", "warning": "5.0", "note": "2.0"}

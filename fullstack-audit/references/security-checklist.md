@@ -156,7 +156,7 @@ Report only with a concrete gain: brute-forcing short OTPs or reset codes, SMS/e
 
 - Run `npm audit --omit=dev` / `pnpm audit` / `yarn npm audit`, `pip-audit`, `composer audit`, `bundle audit` when available, then check whether the vulnerable function is actually reachable. Report unverified advisories separately as "dependency advisories".
 - Framework versions with known critical issues worth checking explicitly (for example Next.js middleware bypass CVE-2025-29927 in versions before 15.2.3 / 14.2.25 / 13.5.9 / 12.3.5 when auth lives only in middleware).
-- CI: `pull_request_target` workflows that check out PR code with secrets, unpinned third-party actions with write tokens, secrets echoed in logs.
+- CI: `pull_request_target` workflows that check out PR code with secrets, event text (`${{ github.event.issue.title }}`, `${{ github.head_ref }}`) inside `run:`/`script:` (quoting does not help, pass it through `env:`), unpinned third-party actions with write tokens, secrets echoed in logs.
 - Scripts loaded from third-party CDNs without SRI on payment or login pages.
 
 ## 16. Client-side specifics
