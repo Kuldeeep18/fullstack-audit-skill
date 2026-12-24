@@ -660,7 +660,10 @@ def git_tracked_env(root: Path) -> list[str]:
     if not (root / ".git").exists():
         return []
     try:
-        proc = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True, timeout=30)
+        proc = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
+        )
     except (OSError, subprocess.SubprocessError):
         return []
     if proc.returncode != 0:
@@ -1038,6 +1041,7 @@ def main() -> int:
             "rls_gaps": rls,
             "env_files_tracked": env_tracked,
         }
+        Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json_out).write_text(json.dumps(data, indent=2), encoding="utf-8")
     if args.sarif_out:
         sarif = build_sarif(hs, rls, env_tracked, exclude_tests=args.sarif_exclude_tests)
