@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { resolveRouteUrl } from '../fullstack-audit/scripts/browser_check.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const script = path.join(root, 'fullstack-audit/scripts/browser_check.mjs');
@@ -14,7 +15,7 @@ const html = (title, body) => `<!doctype html><html lang="en"><head><meta charse
 const clean = html('Clean fixture', '<h1>Healthy local fixture</h1><p>All controls have accessible names.</p><label for="email">Email</label><input id="email"><button>Save changes</button><a href="/clean">Home</a><img src="/pixel.svg" alt="Decorative test graphic">');
 const broken = html('Broken fixture', `<h1>Broken local fixture</h1><div id="wide" style="width:1600px;height:20px">Overflow fixture</div>
 <img src="/pixel.svg"><button id="unnamed" style="width:35px;height:35px"></button><a id="unnamed-link" href="/clean" style="display:inline-block;width:35px;height:35px"></a><input id="unlabeled" name="account" placeholder="Account"><button id="tiny" style="padding:0;width:12px;height:12px;font-size:8px">Go</button>
-<div id="dup">First</div><div id="dup">Second</div><div id="clickable" onclick="void 0">Click me</div><vite-error-overlay></vite-error-overlay>
+<div id="dup">First</div><div id="dup">Second</div><div id="toString">Proto</div><div id="constructor">Ctor</div><div id="">Empty1</div><div id="  ">Empty2</div><div id="clickable" onclick="void 0">Click me</div><vite-error-overlay></vite-error-overlay>
 <script>console.error('fixture console error'); console.warn('fixture console warning'); localStorage.setItem('authToken','synthetic-only'); fetch('/missing'); fetch('/dropped').catch(() => {}); throw new Error('fixture uncaught exception');</script>`);
 
 function fixtureServer() {
@@ -170,4 +171,11 @@ test('browser_check CLI reports clean and broken routes in desktop and mobile', 
     if (server.listening) await new Promise((resolve, reject) => server.close((e) => e ? reject(e) : resolve()));
     await rm(out, { recursive: true, force: true });
   }
+});
+
+test('resolveRouteUrl preserves sub-path baseUrl prefixes and query/hash', () => {
+  assert.equal(resolveRouteUrl('http://localhost:3000', '/login'), 'http://localhost:3000/login');
+  assert.equal(resolveRouteUrl('http://localhost:3000/app', '/login'), 'http://localhost:3000/app/login');
+  assert.equal(resolveRouteUrl('http://localhost:3000/app/', '/'), 'http://localhost:3000/app/');
+  assert.equal(resolveRouteUrl('http://localhost:3000/app', '/search?q=1#top'), 'http://localhost:3000/app/search?q=1#top');
 });

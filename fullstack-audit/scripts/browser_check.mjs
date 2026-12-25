@@ -21,7 +21,15 @@ import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+export function resolveRouteUrl(baseUrl, route) {
+  const cleanBase = baseUrl.replace(/\/+$/, '');
+  const cleanRoute = route.startsWith('/') ? route : `/${route}`;
+  return new URL(cleanBase + (cleanRoute === '/' ? '/' : cleanRoute)).toString();
+}
+
+async function main() {
 // ---------- args ----------
 const argv = process.argv.slice(2);
 if (!argv[0] || argv[0].startsWith('--')) {
@@ -149,9 +157,12 @@ function inspectPage(expectedWidth) {
     return true;
   }).map((f) => `${describe(f)}${f.name ? `[name=${f.name}]` : ''}${f.placeholder ? ` (placeholder only: "${f.placeholder.slice(0, 30)}")` : ''}`);
   const clickableDivs = [...document.querySelectorAll('div[onclick], span[onclick]')].filter((e) => !e.getAttribute('role') || e.tabIndex < 0).map(describe);
-  const ids = {};
-  document.querySelectorAll('[id]').forEach((e) => { ids[e.id] = (ids[e.id] || 0) + 1; });
-  const dupIds = Object.entries(ids).filter(([, n]) => n > 1).map(([id, n]) => `${id} x${n}`);
+  const ids = new Map();
+  document.querySelectorAll('[id]').forEach((e) => {
+    const id = (e.getAttribute('id') || '').trim();
+    if (id) ids.set(id, (ids.get(id) || 0) + 1);
+  });
+  const dupIds = [...ids.entries()].filter(([, n]) => n > 1).map(([id, n]) => `${id} x${n}`);
   const smallTargets = interactive.filter((el) => {
     const r = el.getBoundingClientRect();
     const inlineText = el.tagName === 'A' && getComputedStyle(el).display === 'inline';
@@ -212,7 +223,7 @@ for (const vpName of viewports) {
     ...(Object.keys(extraHTTPHeaders).length ? { extraHTTPHeaders } : {}),
   });
   for (const route of routes) {
-    const url = new URL(route, baseUrl + '/').toString();
+    const url = resolveRouteUrl(baseUrl, route);
     const page = await context.newPage();
     const consoleMsgs = [];
     const pageErrors = [];
@@ -344,3 +355,9 @@ fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify({ baseUrl, vi
 fs.writeFileSync(path.join(outDir, 'summary.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
 console.log(`\nSaved: ${path.join(outDir, 'summary.md')}, results.json and screenshots in ${outDir}`);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  await main();
+}
