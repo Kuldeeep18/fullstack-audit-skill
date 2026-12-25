@@ -482,7 +482,7 @@ RULES = [
     ("token-localstorage", "Client storage", JS | MARKUP, R(r"(?:local|session)Storage\.setItem\(\s*[\"'`][^\"'`]*(?:token|jwt|auth|session|access|refresh)", I), "Auth token in Web Storage (readable by any XSS)."),
     ("postmessage", "postMessage", JS | MARKUP, R(r"addEventListener\(\s*[\"']message[\"']|postMessage\([^)]*,\s*[\"']\*[\"']"), "postMessage: origin checked? wildcard target?"),
     # --- BaaS rules ---
-    ("supabase-verify-jwt-off", "BaaS rules", {".toml"}, R(r"^[^#]*\bverify_jwt\s*=\s*false\b"), "Edge Function skips JWT verification: does it verify the caller itself?"),
+    ("supabase-verify-jwt-off", "BaaS rules", {".toml"}, R(r"^[^#]*\bverify_jwt[\"\']?\s*=\s*false\b"), "Edge Function skips JWT verification: does it verify the caller itself?"),
     ("firebase-open-rules", "BaaS rules", ANY, R(r"allow\s+[\w\s,]*:\s*if\s+true|\"\.(?:read|write)\"\s*:\s*(?:true|\"true\")|allow\s+[\w\s,]*:\s*if\s+request\.time\s*<|allow\s+[\w\s,]*:\s*if\s+request\.auth\s*!=\s*null\s*;"), "Open or any-signed-in-user Firebase rule."),
     ("supabase-policy", "BaaS rules", SQL, R(r"security\s+definer|user_metadata|using\s*\(\s*true\s*\)|with\s+check\s*\(\s*true\s*\)|auth\.role\(\)", I), "Risky Postgres/RLS construct."),
     # --- Webhooks / payments ---
@@ -677,7 +677,8 @@ def rls_gaps(root: Path, files: list[Path], texts: dict[Path, str]) -> list[str]
 
 
 SQL_TOKEN = re.compile(
-    r"""(?P<comment>--[^\n]*|/\*[\s\S]*?(?:\*/|\Z))"""
+    # COPY data (pg_dump) is not SQL: a lone apostrophe in it would swallow what follows.
+    r"""(?P<comment>--[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|(?mi:^copy [^;'\n]* from stdin\b)[^;\n]*;[\s\S]*?(?:\n\\\.|\Z))"""
     r"""|(?P<string>(?<![\w$])[Ee]'(?:[^'\\]+|\\[\s\S]|'')*'?|'(?:[^']+|'')*'?)"""
     r"""|(?P<ident>"(?:[^"]+|"")*"?)"""
     r"""|(?<![\w$])(?P<tag>\$(?:[A-Za-z_]\w*)?\$)(?P<body>[\s\S]*?)(?P<close>(?P=tag)|\Z)"""
@@ -711,7 +712,7 @@ def mask_sql(text: str, depth: int = 0) -> tuple[str, str]:
         elif m.group("tag"):
             tag, body, close = m.group("tag", "body", "close")
             # The depth cap keeps crafted nesting from exhausting the stack.
-            if depth < 3 and re.search(r"(?i)\bdo(?: language \w+)?\Z", " ".join(words)):
+            if depth < 3 and re.search(r"(?i)\bdo(?: language '?\w+'?)?\Z", " ".join(words)):
                 inner_code, inner_plain = mask_sql(body, depth + 1)
                 c, p = tag + inner_code + close, tag + inner_plain + close
             else:

@@ -38,6 +38,7 @@ def lines(tmp_path, text, rule, name="m.sql"):
 @pytest.mark.parametrize("line", [
     "verify_jwt = false",
     "verify_jwt=false # webhook",
+    '"verify_jwt" = false',
     "functions.hook = { verify_jwt = false }",
 ])
 def test_verify_jwt_off_is_flagged(tmp_path, line):
@@ -203,6 +204,7 @@ ON CONFLICT (id) DO NOTHING;
     "insert into storage.buckets (id, name, public) select 'a', 'a', true where not exists (select 1);",
     "insert into storage.buckets (id, name, public) select 'a', 'a', true from x;",
     "do $$ begin insert into storage.buckets (id, public) values ('a', true); end $$;",
+    "DO LANGUAGE 'plpgsql' $$ begin insert into storage.buckets (id, public) values ('a', true); end $$;",
     "DO LANGUAGE plpgsql $do$ begin insert into storage.buckets (id, public) values ('a', true); end $do$;",
 ])
 def test_select_and_do_block_forms_are_flagged(tmp_path, text):
@@ -233,6 +235,15 @@ def test_select_alias_and_union_branches(tmp_path, text, expected):
 ])
 def test_private_or_out_of_scope_bucket_is_not_flagged(tmp_path, text):
     assert lines(tmp_path, text, BUCKET) == []
+
+
+@pytest.mark.parametrize("data", ["it's\n", "", "insert into storage.buckets (public) values (true);\n"])
+def test_pg_dump_copy_data_is_skipped(tmp_path, data):
+    copy = f"COPY public.t (n) FROM stdin;\n{data}\\.\n"
+    start = copy.count("\n") + 1
+    text = copy + "insert into storage.buckets (public) values (true);\n" + fn("security definer")
+    assert lines(tmp_path, text, BUCKET) == [start]
+    assert lines(tmp_path, text, DEFINER) == [start + 1]
 
 
 # --- shared behaviour ------------------------------------------------------------
