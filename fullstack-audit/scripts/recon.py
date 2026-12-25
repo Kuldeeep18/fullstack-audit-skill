@@ -87,9 +87,11 @@ def load_exclusions(root: Path, cli_excludes: list[str]) -> list[str]:
     patterns = [line.strip() for line in lines
                 if line.strip() and not line.lstrip().startswith("#")]
     patterns.extend(part.strip() for group in cli_excludes for part in group.split(","))
-    # Normalize optional ./ and trailing slash for directory prefixes.
-    return list(dict.fromkeys(pattern for raw in patterns
-                              if (pattern := raw.removeprefix("./").rstrip("/"))))
+    # Normalize Windows backslashes, optional ./, and trailing slashes for prefixes.
+    return list(dict.fromkeys(
+        pattern for raw in patterns
+        if (pattern := raw.replace("\\", "/").removeprefix("./").rstrip("/"))
+    ))
 
 
 def is_excluded(rel: str, patterns: list[str]) -> bool:
@@ -99,16 +101,26 @@ def is_excluded(rel: str, patterns: list[str]) -> bool:
                for pattern in patterns)
 
 
-def walk(root: Path, exclude_patterns: list[str] | None = None):
+def walk(
+    root: Path,
+    exclude_patterns: list[str] | None = None,
+    *,
+    skipped_out: set[str] | None = None,
+):
     exclude_patterns = exclude_patterns or []
     for dirpath, dirnames, filenames in os.walk(root):
         rel_dir = Path(dirpath).relative_to(root)
-        dirnames[:] = [
-            d for d in dirnames
-            if d not in SKIP_DIRS
-            and (rel_dir / d).as_posix() not in SKIP_DIRS
-            and not is_excluded((rel_dir / d).as_posix(), exclude_patterns)
-        ]
+        kept = []
+        for d in dirnames:
+            rel_path = (rel_dir / d).as_posix()
+            if d in SKIP_DIRS or rel_path in SKIP_DIRS:
+                if skipped_out is not None:
+                    skipped_out.add(d if d in SKIP_DIRS else rel_path)
+                continue
+            if is_excluded(rel_path, exclude_patterns):
+                continue
+            kept.append(d)
+        dirnames[:] = kept
         for f in filenames:
             p = Path(dirpath) / f
             if not is_excluded((rel_dir / f).as_posix(), exclude_patterns) and want_file(p):
@@ -179,7 +191,7 @@ PHP_DEPS = {
 }
 
 
-def detect_stack(root: Path, files: list[Path]) -> dict:
+def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = None) -> dict:
     found: dict[str, list[str]] = defaultdict(list)
     versions: dict[str, str] = {}
 
@@ -187,12 +199,18 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
         if why not in found[label]:
             found[label].append(why)
 
+    def get_text(p: Path) -> str:
+        if texts is not None and p in texts:
+            return texts[p]
+        return read_text(p)
+
     for p in files:
         rel = p.relative_to(root).as_posix()
+        parts = rel.split("/")
         name = p.name.lower()
         if name == "package.json":
             try:
-                data = json.loads(read_text(p) or "{}")
+                data = json.loads(get_text(p) or "{}")
             except json.JSONDecodeError:
                 continue
             for section in ("dependencies", "devDependencies", "peerDependencies"):
@@ -202,13 +220,13 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
                         if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit", "@remix-run/node", "@remix-run/react"):
                             versions.setdefault(dep, str(ver))
         elif name in ("requirements.txt", "requirements-prod.txt", "pyproject.toml", "pipfile", "setup.py", "setup.cfg"):
-            text = read_text(p).lower()
+            text = get_text(p).lower()
             for dep, label in PY_DEPS.items():
                 if re.search(rf"(^|[\s\"'\[,]){re.escape(dep)}([\s=<>~!\[\]\"',;]|$)", text, re.M):
                     add(label, rel)
         elif name == "composer.json":
             try:
-                data = json.loads(read_text(p) or "{}")
+                data = json.loads(get_text(p) or "{}")
             except json.JSONDecodeError:
                 continue
             for section in ("require", "require-dev"):
@@ -216,7 +234,7 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
                     if dep in PHP_DEPS:
                         add(PHP_DEPS[dep], rel)
         elif name == "gemfile":
-            if "rails" in read_text(p):
+            if "rails" in get_text(p):
                 add("Ruby on Rails", rel)
         elif name == "go.mod":
             add("Go", rel)
@@ -224,7 +242,7 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
             add("WordPress", rel.split("/wp-content/")[0] + "/wp-content" if "/wp-content/" in f"/{rel}" else rel)
         elif name in ("firebase.json", "firestore.rules", "database.rules.json", "storage.rules"):
             add("Firebase config/rules", rel)
-        elif name == "config.toml" and rel.startswith("supabase/"):
+        elif name == "config.toml" and len(parts) >= 2 and parts[-2] == "supabase":
             add("Supabase project config", rel)
         elif name in ("vercel.json", "vercel.ts"):
             add("Vercel deploy config", rel)
@@ -240,16 +258,26 @@ def detect_stack(root: Path, files: list[Path]) -> dict:
             add("Django", rel)
         elif name == "artisan":
             add("Laravel", rel)
+        for idx in range(len(parts) - 1):
+            if parts[idx] == "supabase" and parts[idx + 1] == "migrations":
+                add("Supabase migrations", "/".join(parts[:idx + 2]) + "/")
     if any(p.name == "package.json" for p in files):
         add("Node.js project", "package.json")
     for p in files:
         if p.suffix.lower() in JS:
-            t = read_text(p)
+            t = get_text(p)
             for mod, label in (("node:sqlite", "SQLite (node:sqlite)"), ("node:http", "Node http server (no framework)"), ("better-sqlite3", "SQLite")):
-                if re.search(rf"(?:require\(|from\s)\s*['\"]{re.escape(mod)}['\"]", t):
+                if re.search(rf"(?:\b(?:require|import)\s*\(|\b(?:from|import)\s)\s*['\"]{re.escape(mod)}['\"]", t):
                     add(label, p.relative_to(root).as_posix())
-    if (root / "supabase" / "migrations").is_dir():
-        add("Supabase migrations", "supabase/migrations/")
+    candidate_bases = {root}
+    for p in files:
+        if p.name == "package.json" or (p.name == "config.toml" and p.parent.name == "supabase"):
+            candidate_bases.add(p.parent.parent if p.parent.name == "supabase" else p.parent)
+    for base in sorted(candidate_bases):
+        mig = base / "supabase" / "migrations"
+        if mig.is_dir():
+            rel_mig = mig.relative_to(root).as_posix().rstrip("/") + "/"
+            add("Supabase migrations", rel_mig)
     return {"technologies": {k: v[:3] for k, v in sorted(found.items())}, "versions": versions}
 
 
@@ -354,7 +382,7 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 # Nuxt 4 pages live under app/pages/ (Nuxt 3: pages/, handled below)
                 r = "/" + rel.split("app/pages/", 1)[1].rsplit(".", 1)[0]
                 pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
-            elif rel.startswith(("pages/", "src/pages/")) and "pages/api/" not in rel and not stem.startswith("_"):
+            elif "/pages/" in f"/{rel}" and "pages/api/" not in f"/{rel}" and not stem.startswith("_"):
                 r = "/" + rel.split("pages/", 1)[1].rsplit(".", 1)[0]
                 pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
             elif stem in ("+server",):
@@ -373,8 +401,11 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 r = "/" + rel.split("server/", 1)[1].rsplit(".", 1)[0]
                 r = re.sub(r"\.(get|post|put|patch|delete|head|options)$", "", r)
                 backend.append({"kind": "nuxt/nitro server route", "route": re.sub(r"/?index$", "", r) or "/", "methods": ["*"], "file": rel})
-            elif rel.startswith("supabase/functions/") and stem == "index":
-                backend.append({"kind": "supabase edge function", "route": "/functions/v1/" + rel.split("/")[2], "methods": ["*"], "file": rel})
+            elif "/supabase/functions/" in f"/{rel}" and stem == "index":
+                fn_part = rel.split("supabase/functions/", 1)[1]
+                fn_segments = fn_part.split("/")
+                if len(fn_segments) == 2 and fn_segments[0] and not fn_segments[0].startswith("_"):
+                    backend.append({"kind": "supabase edge function", "route": f"/functions/v1/{fn_segments[0]}", "methods": ["*"], "file": rel})
             if USE_SERVER.search(text):
                 names = [a or b for a, b in EXPORTED_FN.findall(text)]
                 actions.append({"file": rel, "exports": names[:20]})
@@ -1414,17 +1445,17 @@ def main() -> int:
     except (OSError, UnicodeError) as exc:
         ap.error(f"cannot read .auditignore: {exc}")
 
-    files = list(walk(root, exclude_patterns))
+    skipped_seen: set[str] = set()
+    files = list(walk(root, exclude_patterns, skipped_out=skipped_seen))
     texts = {p: read_text(p) for p in files}
     by_dir: Counter = Counter()
     for p in files:
         rel = p.relative_to(root).as_posix()
         by_dir[rel.split("/", 1)[0] if "/" in rel else "."] += 1
-    skipped_seen = {d for d in SKIP_DIRS if (root / d).exists()}
     inventory = {"total": len(files), "by_dir": by_dir, "skipped_seen": skipped_seen,
                  "exclude_patterns": exclude_patterns}
 
-    stack = detect_stack(root, files)
+    stack = detect_stack(root, files, texts)
     routes = find_routes(root, files, texts)
     hs = scan_hotspots(root, files, texts, args.max_per_rule)
     rls = rls_gaps(root, files, texts)
