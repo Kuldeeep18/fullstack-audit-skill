@@ -511,6 +511,14 @@ FILE_RULES = [
     ("webhook-no-verification", "Webhooks", JS | PY, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
 ]
 
+# Where a FILE_RULES hit is reported. By default that is the first place the rule's own
+# `must_contain` pattern matches. These rules match from a lifecycle hook to the call that
+# leaks, so they point at that call, not at the hook that merely opens the match.
+FILE_RULE_LOCATORS = {
+    "fe-listener-no-cleanup": R(r"addEventListener\("),
+    "fe-interval-no-clear": R(r"setInterval\("),
+}
+
 SECRET_RULES = [
     ("secret-aws", R(r"\b(AKIA[0-9A-Z]{16})\b"), "AWS access key id"),
     ("secret-stripe", R(r"\b((?:sk|rk)_(?:live|test)_[0-9A-Za-z]{10,})"), "Stripe secret/restricted key"),
@@ -599,11 +607,14 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     record(rid, lineno, line)
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
-            if ext in exts and must.search(text) and not must_not.search(text):
-                needle = re.compile(r"addEventListener\(|setInterval\(|\bfetch\(|axios\.\w+\(|<head|<html", re.I)
-                first = next((i for i, l in enumerate(lines, 1) if needle.search(l)), 1)
-                if rid == "webhook-no-verification":
-                    first = len(text[:must.search(text).start() + 1].splitlines())
+            found = must.search(text) if ext in exts else None
+            if found and not must_not.search(text):
+                # Report the line that triggered *this* rule, not whichever line first
+                # matches a token of some other rule (a fetch( above the listener, <html
+                # above <head). The locator search starts where the match began.
+                locator = FILE_RULE_LOCATORS.get(rid)
+                at = (locator.search(text, found.start()) if locator else None) or found
+                first = len(text[:at.start() + 1].splitlines())
                 record(rid, first, lines[first - 1] if lines else "")
 
         specific_values: set[tuple[int, str]] = set()
