@@ -208,3 +208,62 @@ def test_git_tracked_env_without_git_installed(tmp_path, monkeypatch):
 def test_git_tracked_env_broken_repo(tmp_path):
     (tmp_path / ".git").mkdir()                            # looks like a repo, but git can't read it
     assert recon.git_tracked_env(tmp_path) == []
+
+
+# --- hotspot rule false positives (#55) ------------------------------------
+
+def test_path_node_ignores_words_that_end_in_a_file_op(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "routes.js").write_text(
+        "confirm(req.body.msg);\n"
+        "form(body);\n"
+        "transform(params);\n"
+        "fs.rm(req.body.file);\n"
+        "rm(req.params.id);\n",
+        encoding="utf-8",
+    )
+    _, data = run_recon(app, tmp_path)
+    hits = data["hotspots"].get("path-node", {}).get("hits", [])
+    assert len(hits) == 2
+    lines = [h["line"] for h in hits]
+    assert any("fs.rm(req.body.file)" in line for line in lines)
+    assert any("rm(req.params.id)" in line for line in lines)
+    assert not any(word in line for line in lines for word in ("confirm(", "form(", "transform("))
+
+
+def test_cmd_php_ignores_method_calls(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "index.php").write_text(
+        "<?php\n"
+        "$pdo->exec($sql);\n"
+        "DB::exec('DELETE FROM t');\n"
+        "exec($_GET['cmd']);\n"
+        "shell_exec('ls');\n",
+        encoding="utf-8",
+    )
+    _, data = run_recon(app, tmp_path)
+    hits = data["hotspots"].get("cmd-php", {}).get("hits", [])
+    assert len(hits) == 2
+    lines = [h["line"] for h in hits]
+    assert any("exec($_GET['cmd'])" in line for line in lines)
+    assert any("shell_exec('ls')" in line for line in lines)
+    assert not any("->exec(" in line or "::exec(" in line for line in lines)
+
+
+def test_python_eval_is_reported_once(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "views.py").write_text(
+        "eval(user_input)\n"
+        "exec(cmd)\n",
+        encoding="utf-8",
+    )
+    _, data = run_recon(app, tmp_path)
+    code_eval = data["hotspots"].get("code-eval", {})
+    python_exec = data["hotspots"].get("code-python-exec", {})
+    assert code_eval.get("count") == 1
+    assert python_exec.get("count") == 1
+    assert "exec(cmd)" in python_exec["hits"][0]["line"]
+    assert not any("eval(" in h["line"] for h in python_exec["hits"])
