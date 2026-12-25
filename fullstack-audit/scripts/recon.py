@@ -498,6 +498,7 @@ RULES = [
     ("fe-index-key", "Frontend: React", JS, R(r"key\s*=\s*\{\s*(?:index|i|idx)\s*\}"), "Array index as key: wrong item updates if the list reorders/deletes."),
     ("fe-fixed-width", "Frontend: responsive", CSS | JS | MARKUP, R(r"(?<![-\w])(?:min-)?width\s*:\s*['\"]?(?:[6-9]\d{2}|\d{4,})px"), "Large fixed width: horizontal overflow on mobile?"),
     ("fe-100vw", "Frontend: responsive", CSS | JS | MARKUP, R(r"width\s*:\s*['\"]?100vw"), "100vw includes the scrollbar: horizontal overflow on desktop?"),
+    ("fe-target-blank-noopener", "Frontend: security", JS | MARKUP, R(r"<a\b(?![^>]*\brel\s*=\s*[\"'][^\"']*\b(?:noopener|noreferrer)\b)[^>]*\btarget\s*=\s*[\"']_blank[\"'][^>]*>", I), "<a target=\"_blank\"> without rel=\"noopener\" or \"noreferrer\" (reverse tabnabbing / window.opener exposure)."),
 ]
 
 # File-level heuristics: (id, category, exts, must_contain, must_not_contain, note)

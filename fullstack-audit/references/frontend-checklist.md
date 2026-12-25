@@ -43,6 +43,7 @@ Before testing, write one line per flow: `entry route -> user action -> expected
 - Back/forward navigation breaking state, losing a form, or re-submitting.
 - Deep links and refresh on a client-side route returning 404 (missing SPA fallback).
 - Logout that leaves private data visible or still usable via back button.
+- External links using `<a target="_blank">` without `rel="noopener"` or `rel="noreferrer"` (exposes `window.opener` to reverse tabnabbing).
 - Date/time and number formatting wrong across time zones and locales.
 - Race conditions: a slow earlier response overwriting a newer one (search-as-you-type is the classic).
 

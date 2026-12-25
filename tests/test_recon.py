@@ -208,3 +208,19 @@ def test_git_tracked_env_without_git_installed(tmp_path, monkeypatch):
 def test_git_tracked_env_broken_repo(tmp_path):
     (tmp_path / ".git").mkdir()                            # looks like a repo, but git can't read it
     assert recon.git_tracked_env(tmp_path) == []
+
+
+
+def test_fe_target_blank_noopener(tmp_path):
+    proj = tmp_path / "app"
+    proj.mkdir()
+    (proj / "bad.html").write_text('<a href="https://example.com" target="_blank">External</a>\n', encoding="utf-8")
+    (proj / "good.html").write_text(
+        '<a href="https://example.com" target="_blank" rel="noopener noreferrer">Safe</a>\n'
+        '<a href="https://example.com" rel="noopener" target="_blank">Also Safe</a>\n',
+        encoding="utf-8",
+    )
+    _, data = run_recon(proj, tmp_path)
+    hits = data["hotspots"]["fe-target-blank-noopener"]["hits"]
+    assert len(hits) == 1
+    assert hits[0]["loc"] == "bad.html:1"
