@@ -513,6 +513,14 @@ FILE_RULES = [
     ("webhook-no-verification", "Webhooks", JS | PY, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
 ]
 
+# Where a FILE_RULES hit is reported. By default that is the first place the rule's own
+# `must_contain` pattern matches. These rules match from a lifecycle hook to the call that
+# leaks, so they point at that call, not at the hook that merely opens the match.
+FILE_RULE_LOCATORS = {
+    "fe-listener-no-cleanup": R(r"addEventListener\("),
+    "fe-interval-no-clear": R(r"setInterval\("),
+}
+
 SECRET_RULES = [
     ("secret-aws", R(r"\b(AKIA[0-9A-Z]{16})\b"), "AWS access key id"),
     ("secret-stripe", R(r"\b((?:sk|rk)_(?:live|test)_[0-9A-Za-z]{10,})"), "Stripe secret/restricted key"),
@@ -611,11 +619,14 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     record(rid, rel, lineno, line)
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
-            if ext in exts and must.search(text) and not must_not.search(text):
-                needle = re.compile(r"addEventListener\(|setInterval\(|\bfetch\(|axios\.\w+\(|<head|<html", re.I)
-                first = next((i for i, l in enumerate(lines, 1) if needle.search(l)), 1)
-                if rid == "webhook-no-verification":
-                    first = len(text[:must.search(text).start() + 1].splitlines())
+            found = must.search(text) if ext in exts else None
+            if found and not must_not.search(text):
+                # Report the line that triggered *this* rule, not whichever line first
+                # matches a token of some other rule (a fetch( above the listener, <html
+                # above <head). The locator search starts where the match began.
+                locator = FILE_RULE_LOCATORS.get(rid)
+                at = (locator.search(text, found.start()) if locator else None) or found
+                first = len(text[:at.start() + 1].splitlines())
                 record(rid, rel, first, lines[first - 1] if lines else "")
 
         specific_values: set[tuple[int, str]] = set()
@@ -1044,6 +1055,175 @@ def _sarif_rule(rid: str, category: str, note: str) -> dict:
     }
 
 
+def lead_fingerprint(rid: str, uri: str, snippet: str, occurrence: int = 1) -> str:
+    """Return a line-shift-stable SHA-256 fingerprint for a recon lead.
+
+    Occurrence numbers keep duplicate identical lines in one file distinct
+    while single or matching occurrences remain stable when lines move.
+    """
+    norm_uri = uri.replace("\\", "/")
+    norm_snippet = snippet.strip()
+    return hashlib.sha256(
+        f"{rid}\0{norm_uri}\0{norm_snippet}\0{occurrence}".encode("utf-8")
+    ).hexdigest()
+
+
+def _rls_gap_location(gap: str) -> tuple[str, int, str]:
+    """Parse ``table (created at path:line)`` into (uri, line_no, stable_snippet)."""
+    m = re.search(r"\(created at (.+):(\d+)\)$", gap)
+    if not m:
+        return gap, 1, gap
+    uri, line_no = m.group(1), int(m.group(2))
+    # Strip the line number from the fingerprint snippet so shifting CREATE TABLE stays stable.
+    stable = re.sub(r":\d+\)$", ")", gap)
+    return uri, line_no, stable
+
+
+def _baseline_hotspot_fingerprints(hotspots: dict) -> set[str]:
+    seen: Counter = Counter()
+    fps: set[str] = set()
+    for rid in sorted(hotspots):
+        entry = hotspots[rid]
+        hits = entry.get("hits", []) if isinstance(entry, dict) else entry
+        for hit in hits:
+            loc = hit.get("loc", "")
+            uri, _, _ = loc.rpartition(":")
+            norm_uri = (uri or loc).replace("\\", "/")
+            snippet = str(hit.get("line", "")).strip()
+            key = (rid, norm_uri, snippet)
+            seen[key] += 1
+            fps.add(lead_fingerprint(rid, norm_uri, snippet, seen[key]))
+    return fps
+
+
+def _baseline_rls_fingerprints(rls: list[str]) -> set[str]:
+    seen: Counter = Counter()
+    fps: set[str] = set()
+    for gap in rls:
+        uri, _, stable = _rls_gap_location(gap)
+        norm_uri = uri.replace("\\", "/")
+        key = ("rls-not-enabled", norm_uri, stable.strip())
+        seen[key] += 1
+        fps.add(lead_fingerprint("rls-not-enabled", norm_uri, stable, seen[key]))
+    return fps
+
+
+def _baseline_env_fingerprints(env_tracked: list[str]) -> set[str]:
+    seen: Counter = Counter()
+    fps: set[str] = set()
+    for uri in env_tracked:
+        norm_uri = uri.replace("\\", "/")
+        key = ("env-file-tracked", norm_uri, "")
+        seen[key] += 1
+        fps.add(lead_fingerprint("env-file-tracked", norm_uri, "", seen[key]))
+    return fps
+
+
+def load_baseline(path: str) -> dict:
+    """Load and validate a prior ``recon.py --json`` report."""
+    bpath = Path(path)
+    try:
+        data = json.loads(bpath.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot read baseline file {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"baseline file {path} must contain a JSON object")
+    version = data.get("schema_version")
+    if version != "1.0":
+        raise ValueError(
+            f"incompatible baseline schema_version {version!r} in {path} (expected '1.0')"
+        )
+    if not isinstance(data.get("hotspots"), dict):
+        raise ValueError(f"baseline file {path} is missing a valid 'hotspots' object")
+    for field in ("rls_gaps", "env_files_tracked"):
+        if field in data and not isinstance(data[field], list):
+            raise ValueError(f"baseline file {path} field '{field}' must be a list")
+    return data
+
+
+def diff_against_baseline(
+    hs: dict,
+    rls: list[str],
+    env_tracked: list[str],
+    baseline: dict,
+    baseline_path: str,
+) -> tuple[dict, list[str], list[str], dict]:
+    """Filter current recon results to leads absent from ``baseline``."""
+    base_fps = (
+        _baseline_hotspot_fingerprints(baseline.get("hotspots", {}))
+        | _baseline_rls_fingerprints(baseline.get("rls_gaps", []))
+        | _baseline_env_fingerprints(baseline.get("env_files_tracked", []))
+    )
+
+    seen: Counter = Counter()
+    curr_fps: set[str] = set()
+    new_hits: dict[str, list[dict]] = {}
+    new_counts: Counter = Counter()
+    new_count = 0
+    unchanged_count = 0
+    new_non_test = 0
+
+    for rid in sorted(hs["hits"]):
+        for hit in hs["hits"][rid]:
+            uri, _, _ = hit["loc"].rpartition(":")
+            norm_uri = (uri or hit["loc"]).replace("\\", "/")
+            snippet = str(hit.get("line", "")).strip()
+            key = (rid, norm_uri, snippet)
+            seen[key] += 1
+            fp = lead_fingerprint(rid, norm_uri, snippet, seen[key])
+            curr_fps.add(fp)
+            if fp in base_fps:
+                unchanged_count += 1
+            else:
+                new_count += 1
+                if not hit.get("test"):
+                    new_non_test += 1
+                new_hits.setdefault(rid, []).append(hit)
+                new_counts[rid] += 1
+
+    new_rls: list[str] = []
+    for gap in rls:
+        uri, _, stable = _rls_gap_location(gap)
+        norm_uri = uri.replace("\\", "/")
+        key = ("rls-not-enabled", norm_uri, stable.strip())
+        seen[key] += 1
+        fp = lead_fingerprint("rls-not-enabled", norm_uri, stable, seen[key])
+        curr_fps.add(fp)
+        if fp in base_fps:
+            unchanged_count += 1
+        else:
+            new_count += 1
+            if not TEST_PATH.search(norm_uri):
+                new_non_test += 1
+            new_rls.append(gap)
+
+    new_env: list[str] = []
+    for uri in env_tracked:
+        norm_uri = uri.replace("\\", "/")
+        key = ("env-file-tracked", norm_uri, "")
+        seen[key] += 1
+        fp = lead_fingerprint("env-file-tracked", norm_uri, "", seen[key])
+        curr_fps.add(fp)
+        if fp in base_fps:
+            unchanged_count += 1
+        else:
+            new_count += 1
+            if not TEST_PATH.search(norm_uri):
+                new_non_test += 1
+            new_env.append(uri)
+
+    resolved_count = len(base_fps - curr_fps)
+    filtered_hs = {"hits": new_hits, "meta": hs["meta"], "counts": new_counts}
+    summary = {
+        "path": baseline_path,
+        "new": new_count,
+        "unchanged": unchanged_count,
+        "resolved": resolved_count,
+        "new_non_test": new_non_test,
+    }
+    return filtered_hs, new_rls, new_env, summary
+
+
 def _sarif_result(
     rid: str,
     category: str,
@@ -1057,11 +1237,7 @@ def _sarif_result(
 ) -> dict:
     norm_uri = uri.replace("\\", "/")
     norm_snippet = snippet.strip()
-    # Fingerprint includes per-(rid, uri, snippet) occurrence so duplicate lines in one
-    # file stay distinct while single or matching occurrences remain stable across line shifts.
-    fingerprint = hashlib.sha256(
-        f"{rid}\0{norm_uri}\0{norm_snippet}\0{occurrence}".encode("utf-8")
-    ).hexdigest()
+    fingerprint = lead_fingerprint(rid, norm_uri, norm_snippet, occurrence)
     level = "note" if is_test else sarif_level(category)
     region: dict = {"startLine": max(1, line_no)}
     if norm_snippet:
@@ -1206,10 +1382,26 @@ def main() -> int:
                     help="also write SARIF 2.1.0 here (GitHub Code Scanning / IDEs)")
     ap.add_argument("--sarif-exclude-tests", action="store_true",
                     help="omit test/fixture/mock hotspot leads from SARIF output")
+    ap.add_argument("--baseline", metavar="PATH",
+                    help="compare against a prior recon.py --json report and emit only new leads")
+    ap.add_argument("--fail-on-new", action="store_true",
+                    help="exit 1 when new non-test leads exist relative to --baseline")
     ap.add_argument("--max-per-rule", type=int, default=30)
     ap.add_argument("--exclude", action="append", default=[], metavar="PATTERN",
                     help="exclude a name, relative path, or glob (repeatable, comma-separated)")
     args = ap.parse_args()
+
+    if args.fail_on_new and not args.baseline:
+        print("--fail-on-new requires --baseline <recon.json>", file=sys.stderr)
+        return 2
+
+    baseline_data = None
+    if args.baseline:
+        try:
+            baseline_data = load_baseline(args.baseline)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
 
     root = Path(args.root)
     if not root.is_dir():
@@ -1237,7 +1429,22 @@ def main() -> int:
     rls = rls_gaps(root, files, texts)
     env_tracked = git_tracked_env(root)
 
+    baseline_summary = None
+    if baseline_data is not None:
+        hs, rls, env_tracked, baseline_summary = diff_against_baseline(
+            hs, rls, env_tracked, baseline_data, args.baseline
+        )
+
     md = render_md(root, stack, inventory, routes, hs, rls, env_tracked)
+    if baseline_summary is not None:
+        banner = (
+            f"\n## Baseline diff\n\n"
+            f"- **Baseline:** `{baseline_summary['path']}`\n"
+            f"- **New leads:** {baseline_summary['new']} ({baseline_summary['new_non_test']} non-test)\n"
+            f"- **Unchanged leads:** {baseline_summary['unchanged']}\n"
+            f"- **Resolved leads:** {baseline_summary['resolved']}\n"
+        )
+        md = md + banner
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(md, encoding="utf-8")
@@ -1260,11 +1467,15 @@ def main() -> int:
             "rls_gaps": rls,
             "env_files_tracked": env_tracked,
         }
+        if baseline_summary is not None:
+            data["baseline"] = baseline_summary
         Path(args.json_out).write_text(json.dumps(data, indent=2), encoding="utf-8")
     if args.sarif_out:
         sarif = build_sarif(hs, rls, env_tracked, exclude_tests=args.sarif_exclude_tests)
         Path(args.sarif_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.sarif_out).write_text(json.dumps(sarif, indent=2), encoding="utf-8")
+    if args.fail_on_new and baseline_summary is not None and baseline_summary["new_non_test"] > 0:
+        return 1
     return 0
 
 
