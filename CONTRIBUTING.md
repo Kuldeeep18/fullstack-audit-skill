@@ -14,8 +14,32 @@ Thanks for helping! This project participates in Winter of Code Social (WOCS) 20
 4. **Merge:** a maintainer reviews and merges. Each contributor can have at most
    2 merged PRs per day.
 
-For WOCS 2026, register at https://woc.codesocial.tech. Eligible issues carry the
-`wocs` label plus a level label.
+For WOCS 2026, register at https://woc.codesocial.tech and see the full rules in
+[MERGING_RULES.md](MERGING_RULES.md) and the
+[WOCS Guidelines](https://woc.codesocial.tech/guidelines).
+
+### WOCS 2026 Labels & Points
+
+Every eligible PR must carry **`wocs`** and **exactly one** lowercase level label
+**before it is merged** (the leaderboard reads labels at the exact moment of merge,
+and levels are final once merged):
+
+| Exact Label | Difficulty | Points | Scope |
+|---|---|---|---|
+| `wocs` | Required | — | Identifies a Winter of Code Social 2026 contribution |
+| `level 1` | Beginner | 2 pts | Docs, typo fixes, small fixes |
+| `level 2` | Intermediate | 5 pts | Bug fixes, tests, small features |
+| `level 3` | Advanced | 11 pts | Major features, refactors, architecture work |
+
+Variants like `WOCS`, `Wocs`, `LEVEL 1`, `level1`, `Level-2`, `L3`, or extra spaces
+are **not** counted.
+
+### AI Policy (Allowed With Restrictions)
+
+- **Permitted:** using AI tools to explore the codebase, understand errors, draft docs, write tests, or assist with small boilerplate.
+- **Required disclosure:** mention significant AI assistance in your pull request description.
+- **Understand and verify:** you must manually review, run locally, and understand every line you submit so you can explain how it works during review.
+- **Prohibited:** bulk, auto-generated, or unreviewed copy-pasted PRs — these may be closed without review and reported for a WOCS point reset.
 
 To create your branch:
 
@@ -80,9 +104,10 @@ The argument-validation test always runs. The browser test skips only if Playwri
 
 ## Repackage `fullstack-audit.skill`
 
-From the repo root:
+From the repo root (use LF line endings so CI sync checks match):
 
-    zip -r -FS fullstack-audit.skill fullstack-audit -x "fullstack-audit/evals/*"
+    python scripts/package_skill.py fullstack-audit.skill
+    python scripts/ci_checks.py
 
 ## Test fixtures
 
