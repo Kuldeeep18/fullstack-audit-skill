@@ -13,8 +13,8 @@ Secret values are redacted in the output.
 
 Usage:
   python recon.py <repo-root> [--out report.md] [--json report.json]
-                              [--sarif report.sarif] [--max-per-rule 30]
-                              [--exclude PATTERN[,PATTERN...]]
+                              [--sarif report.sarif] [--sarif-exclude-tests]
+                              [--max-per-rule 30] [--exclude PATTERN[,PATTERN...]]
 """
 from __future__ import annotations
 
@@ -454,6 +454,14 @@ RULES = [
     ("jwt-hardcoded-secret", "Auth / JWT", JS, R(r"jwt\.(?:sign|verify)\([^,]+,\s*[\"'`][^\"'`]+[\"'`]"), "JWT signed/verified with a literal secret."),
     ("weak-hash", "Weak crypto", JS | PY | PHP, R(r"createHash\(\s*[\"'](?:md5|sha1)[\"']\)|hashlib\.(?:md5|sha1)\(|\b(?:md5|sha1)\s*\(\s*\$?\w*pass", I), "MD5/SHA-1: is it used for passwords or tokens?"),
     ("weak-random-token", "Weak crypto", JS | PY | PHP, R(r"(?:token|secret|otp|reset|nonce|session|password|code|key)\w*\s*[:=][^;\n]*(?:Math\.random\(\)|random\.(?:randint|choice|random)\(|\brand\(|mt_rand\()", I), "Predictable randomness for a security value."),
+    ("timing-unsafe-compare", "Weak crypto", JS | PY | PHP | RB, R(
+        # secret-looking name on the left, right side not a literal or Enum.member
+        r"(?<![\w$-])[\w$-]*(?:signature|hmac|digest|token|secret|sig|authorization|auth_?header|api_?key)(?:[-_]?\d+)?\b(?:\([^()]*\)|[\"'][\])])?\s*"
+        r"[!=]==?(?![=\s]*(?:(?:null|undefined|none|nil|true|false)\b|-?\d|[\"'](?!sha\d+=|bearer )|(?-i:[A-Z][a-z]\w*\.)))"
+        # or on the right, left side not a literal, and no property such as .length read from it
+        r"|(?<![!=])(?<!null )(?<!undefined )(?<!none )(?<!nil )(?<!true )(?<!false )(?<!\b[01] )(?<![\"'] )[!=]==?\s*(?:[\w$]+(?:\.|->|[\[(][\"']))*"
+        r"[\w$-]*(?:signature|hmac|digest|token|secret|sig)(?:[-_]?\d+)?\b(?!\.|->|\?\.)", I),
+     "Signature/token compared with == or ===: use a constant-time compare (timingSafeEqual, compare_digest, hash_equals).", R(r"hmac|webhook|signature|secret|authoriz|csrf|headers", I)),
     ("csrf-exempt", "CSRF", PY | PHP | JS, R(r"csrf_exempt|validateCsrfTokens\(\s*except|protected\s+\$except\s*=\s*\[|csrf\s*:\s*false|csrfProtection\s*=\s*false", I), "CSRF protection disabled for some routes."),
     ("wp-nopriv", "Auth (WordPress)", PHP, R(r"wp_ajax_nopriv_|admin_post_nopriv_|['\"]permission_callback['\"]\s*=>\s*['\"]__return_true"), "Unauthenticated WordPress handler: nonce + capability checks?"),
     # --- Access control / mass assignment ---
@@ -468,6 +476,9 @@ RULES = [
     ("error-leak", "Info disclosure", JS | PY, R(r"res\.(?:status\(\d+\)\.)?(?:send|json)\([^)]*(?:err|error|e)\.(?:stack|message)|traceback\.format_exc\(\)"), "Error details returned to the client."),
     ("public-env-secret", "Secret exposure", ANY, R(r"\b(?:NEXT_PUBLIC|VITE|REACT_APP|EXPO_PUBLIC|NUXT_PUBLIC|PUBLIC|GATSBY)_\w*(?:SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|ADMIN)\w*"), "Secret-looking variable with a client-exposed prefix."),
     ("supabase-service-role-client", "Secret exposure", JS, R(r"service_?role", I), "Service-role key referenced: never in client code.", None),
+    # --- GitHub Actions ---
+    ("gha-pr-target-checkout", "CI workflow", {".yml", ".yaml"}, R(r"^\s*(?:-\s+)?(?:ref|repository)\s*:[^#]*(?:github\.(?:event\.pull_request\.(?:head\.|merge_commit_sha\b)|head_ref\b)|refs/pull/\$\{\{)|^[^#]*(?:\bgh pr checkout\b|\bgit fetch\b[^#]*\bpull/\$)"), "pull_request_target job checks out the PR head: does fork code run with this repo's secrets or write token?", R(r"^[^#\n]*\bpull_request_target\b", re.M)),
+    ("gha-script-injection", "CI workflow", {".yml", ".yaml"}, R(r"\$\{\{[^}]*(?:toJSON\(\s*github(?:\.event(?:\.\w+)?)?\s*\)|\bgithub\.(?:head_ref\b|event\.(?:inputs\.|client_payload\.|(?!repository\.|pull_request\.base\.)[\w.*\[\]-]*(?:title|body|message|name|email|ref|label|branch)\b)))"), "Event text pasted into a script before the shell parses it: quoting does not help, pass it through env: instead."),
     # --- Client storage / messaging ---
     ("token-localstorage", "Client storage", JS | MARKUP, R(r"(?:local|session)Storage\.setItem\(\s*[\"'`][^\"'`]*(?:token|jwt|auth|session|access|refresh)", I), "Auth token in Web Storage (readable by any XSS)."),
     ("postmessage", "postMessage", JS | MARKUP, R(r"addEventListener\(\s*[\"']message[\"']|postMessage\([^)]*,\s*[\"']\*[\"']"), "postMessage: origin checked? wildcard target?"),
@@ -498,6 +509,8 @@ FILE_RULES = [
     ("fe-fetch-no-error-handling", "Frontend: error states", JS | MARKUP, R(r"\bfetch\(|axios\.\w+\("), R(r"\.catch\(|\btry\s*\{|onError|isError|error\s*[:=]"), "Network calls with no visible error handling."),
     ("fe-no-viewport-meta", "Frontend: responsive", {".html", ".htm"}, R(r"<head", I), R(r"name\s*=\s*[\"']viewport[\"']", I), "HTML document without a viewport meta tag."),
     ("fe-no-lang", "Frontend: a11y", {".html", ".htm"}, R(r"<html", I), R(r"<html[^>]*\blang\s*=", I), "<html> without lang attribute."),
+    # shortcut: sees only path-string routes verified in the same file, add file-based routes (Next.js) and Django/Laravel if leads are missed
+    ("webhook-no-verification", "Webhooks", JS | PY, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
 ]
 
 SECRET_RULES = [
@@ -528,6 +541,20 @@ def redact(value: str) -> str:
 def clip(line: str, n: int = 170) -> str:
     line = line.strip()
     return line if len(line) <= n else line[: n - 3] + "..."
+
+
+def run_script_lines(lines: list[str]) -> list[str]:
+    """Blank every workflow line outside run:/script: values, keeping line numbers."""
+    out, key_col = [], None
+    for line in lines:
+        if key_col is not None and line.strip() and len(line) - len(line.lstrip()) <= key_col:
+            key_col = None
+        if key_col is None:
+            m = re.match(r"(\s*(?:-\s+)?)(?:run|script)\s*:", line)
+            if m:
+                key_col = len(m.group(1))
+        out.append(line if key_col is not None else "")
+    return out
 
 
 def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per_rule: int) -> dict:
@@ -567,7 +594,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 # only interesting in code that runs in the browser
                 if not re.search(r"['\"]use client['\"]|createBrowserClient|NEXT_PUBLIC_|import\.meta\.env\.VITE_", text):
                     continue
-            for lineno, line in enumerate(lines, 1):
+            for lineno, line in enumerate(run_script_lines(lines) if rid == "gha-script-injection" else lines, 1):
                 if len(line) > 3000:
                     continue
                 if rx.search(line):
@@ -577,6 +604,8 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
             if ext in exts and must.search(text) and not must_not.search(text):
                 needle = re.compile(r"addEventListener\(|setInterval\(|\bfetch\(|axios\.\w+\(|<head|<html", re.I)
                 first = next((i for i, l in enumerate(lines, 1) if needle.search(l)), 1)
+                if rid == "webhook-no-verification":
+                    first = len(text[:must.search(text).start() + 1].splitlines())
                 record(rid, first, lines[first - 1] if lines else "")
 
         specific_values: set[tuple[int, str]] = set()
@@ -651,7 +680,7 @@ def git_tracked_env(root: Path) -> list[str]:
 # --------------------------------------------------------------------------------------
 CATEGORY_ORDER = [
     "Prompt injection (text aimed at AI tools)", "Hard-coded secret", "Secret exposure", "BaaS rules", "Access control (lead)", "Mass assignment",
-    "SQL injection", "NoSQL injection", "Command injection", "Code injection", "Template injection", "XSS",
+    "SQL injection", "NoSQL injection", "Command injection", "CI workflow", "Code injection", "Template injection", "XSS",
     "SSRF", "Path traversal", "Path traversal / LFI", "File upload", "Open redirect", "Auth / JWT", "Auth / sessions", "Auth (WordPress)",
     "CSRF", "CORS", "Webhooks", "Business logic", "Insecure deserialization", "XXE", "Prototype pollution",
     "Weak crypto", "Misconfiguration", "Info disclosure", "Client storage", "postMessage",
@@ -750,10 +779,11 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
 # rest stay "warning" until a human traces source -> control -> sink.
 SARIF_ERROR_CATEGORIES = {
     "Hard-coded secret", "Secret exposure", "SQL injection", "NoSQL injection",
-    "Command injection", "Code injection", "Template injection", "BaaS rules",
+    "Command injection", "CI workflow", "Code injection", "Template injection", "BaaS rules",
 }
 SARIF_NOTE_PREFIXES = ("Frontend:",)
 SARIF_SECURITY_SEVERITY = {"error": "8.0", "warning": "5.0", "note": "2.0"}
+RECON_VERSION = "1.0.0"
 
 
 def sarif_level(category: str) -> str:
@@ -771,6 +801,20 @@ def _sarif_rule(rid: str, category: str, note: str) -> dict:
         "name": "".join(part.capitalize() for part in re.split(r"[^A-Za-z0-9]+", rid) if part),
         "shortDescription": {"text": f"{category} lead ({rid})"},
         "fullDescription": {"text": note},
+        "help": {
+            "text": (
+                f"{note} Verify manually by tracing source -> control -> sink "
+                "(untrusted input -> authz/validation/encoding -> execution/storage) before filing."
+            ),
+            "markdown": (
+                f"**{category} lead (`{rid}`)**\n\n"
+                f"{note}\n\n"
+                "**How to triage:** Trace **source -> control -> sink**:\n"
+                "1. Identify whether untrusted input reaches this location.\n"
+                "2. Check validation, parameterization, escaping, or authorization controls on that path.\n"
+                "3. Confirm reachability and impact before reporting a finding."
+            ),
+        },
         "defaultConfiguration": {"level": level},
         "properties": {
             "category": category,
@@ -780,62 +824,141 @@ def _sarif_rule(rid: str, category: str, note: str) -> dict:
     }
 
 
-def _sarif_result(rid: str, category: str, note: str, uri: str, line_no: int, snippet: str) -> dict:
-    # Fingerprint lets Code Scanning dedupe the same lead across runs even when
-    # unrelated edits shift it to a different line.
-    fingerprint = hashlib.sha256(f"{rid}\0{uri}\0{snippet.strip()}".encode("utf-8")).hexdigest()
-    region = {"startLine": max(1, line_no)}
-    if snippet.strip():
-        region["snippet"] = {"text": snippet.strip()}
-    return {
+def _sarif_result(
+    rid: str,
+    category: str,
+    note: str,
+    uri: str,
+    line_no: int,
+    snippet: str,
+    *,
+    is_test: bool = False,
+    occurrence: int = 1,
+) -> dict:
+    norm_uri = uri.replace("\\", "/")
+    norm_snippet = snippet.strip()
+    # Fingerprint includes per-(rid, uri, snippet) occurrence so duplicate lines in one
+    # file stay distinct while single or matching occurrences remain stable across line shifts.
+    fingerprint = hashlib.sha256(
+        f"{rid}\0{norm_uri}\0{norm_snippet}\0{occurrence}".encode("utf-8")
+    ).hexdigest()
+    level = "note" if is_test else sarif_level(category)
+    region: dict = {"startLine": max(1, line_no)}
+    if norm_snippet:
+        region["snippet"] = {"text": norm_snippet}
+    result: dict = {
         "ruleId": rid,
-        "level": sarif_level(category),
+        "level": level,
         "message": {"text": f"{category} lead, not a confirmed finding: {note}"},
         "locations": [{
             "physicalLocation": {
                 # SARIF artifact URIs are relative, forward-slashed and
                 # percent-encoded, so spaces/# in a path still resolve.
                 "artifactLocation": {
-                    "uri": url_quote(uri.replace("\\", "/"), safe="/:@!$&'()*+,;=-._~")
+                    "uri": url_quote(norm_uri, safe="/:@!$&'()*+,;=-._~")
                 },
                 "region": region,
             }
         }],
         "partialFingerprints": {"fullstackAuditLead/v1": fingerprint},
     }
+    if is_test:
+        result["properties"] = {
+            "isTestFixture": True,
+            "security-severity": SARIF_SECURITY_SEVERITY["note"],
+        }
+    return result
 
 
-def build_sarif(hs: dict, rls: list[str], env_tracked: list[str]) -> dict:
+def build_sarif(
+    hs: dict,
+    rls: list[str],
+    env_tracked: list[str],
+    *,
+    exclude_tests: bool = False,
+) -> dict:
     """Map scan_hotspots() output (+ RLS gaps, tracked .env files) to SARIF 2.1.0."""
     hits, meta = hs["hits"], hs["meta"]
+    counts = hs.get("counts", {})
     rules: dict[str, dict] = {}
     results: list[dict] = []
+    fp_seen: Counter = Counter()
+
+    def append_result(rid: str, category: str, note: str, uri: str, line_no: int, snippet: str, is_test: bool) -> None:
+        if exclude_tests and is_test:
+            return
+        if rid not in rules:
+            rules[rid] = _sarif_rule(rid, category, note)
+        norm_uri = uri.replace("\\", "/")
+        fp_key = (rid, norm_uri, snippet.strip())
+        fp_seen[fp_key] += 1
+        results.append(_sarif_result(
+            rid,
+            category,
+            note,
+            uri,
+            line_no,
+            snippet,
+            is_test=is_test,
+            occurrence=fp_seen[fp_key],
+        ))
 
     for rid in sorted(hits):
         category, note = meta[rid]
-        rules[rid] = _sarif_rule(rid, category, note)
         for hit in hits[rid]:
             uri, _, line = hit["loc"].rpartition(":")
-            results.append(_sarif_result(
-                rid, category, note, uri or hit["loc"],
-                int(line) if line.isdigit() else 1, hit.get("line", ""),
-            ))
+            hit_uri = uri or hit["loc"]
+            is_test = bool(hit.get("test"))
+            append_result(
+                rid,
+                category,
+                note,
+                hit_uri,
+                int(line) if line.isdigit() else 1,
+                hit.get("line", ""),
+                is_test,
+            )
 
     if rls:
         rid, category = "rls-not-enabled", "BaaS rules"
         note = "Table created without `enable row level security` in the repo SQL."
-        rules[rid] = _sarif_rule(rid, category, note)
         for gap in rls:  # "table (created at path:line)"
             m = re.search(r"\(created at (.+):(\d+)\)$", gap)
             uri, line_no = (m.group(1), int(m.group(2))) if m else (gap, 1)
-            results.append(_sarif_result(rid, category, f"{note} {gap}", uri, line_no, gap))
+            is_test = bool(TEST_PATH.search(uri.replace("\\", "/")))
+            append_result(rid, category, f"{note} {gap}", uri, line_no, gap, is_test)
 
     if env_tracked:
         rid, category = "env-file-tracked", "Secret exposure"
         note = ".env file tracked by git: check its contents and history."
-        rules[rid] = _sarif_rule(rid, category, note)
         for uri in env_tracked:
-            results.append(_sarif_result(rid, category, note, uri, 1, ""))
+            is_test = bool(TEST_PATH.search(uri.replace("\\", "/")))
+            append_result(rid, category, note, uri, 1, "", is_test)
+
+    notifications = []
+    for rid in sorted(counts):
+        kept = len(hits.get(rid, []))
+        total = counts[rid]
+        if total > kept:
+            notifications.append({
+                "descriptor": {"id": rid},
+                "level": "warning",
+                "message": {
+                    "text": (
+                        f"Rule '{rid}' matched {total} hotspot leads, truncated to {kept} "
+                        f"(--max-per-rule limit); raise --max-per-rule to inspect all leads."
+                    )
+                },
+                "properties": {
+                    "totalHits": total,
+                    "includedHits": kept,
+                    "omittedHits": total - kept,
+                },
+            })
+
+    invocation: dict = {"executionSuccessful": True}
+    if notifications:
+        invocation["toolExecutionNotifications"] = notifications
 
     return {
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
@@ -843,9 +966,12 @@ def build_sarif(hs: dict, rls: list[str], env_tracked: list[str]) -> dict:
         "runs": [{
             "tool": {"driver": {
                 "name": "fullstack-audit-recon",
+                "version": RECON_VERSION,
+                "semanticVersion": RECON_VERSION,
                 "informationUri": "https://github.com/Kuldeeep18/fullstack-audit-skill",
                 "rules": [rules[rid] for rid in sorted(rules)],
             }},
+            "invocations": [invocation],
             "results": results,
         }],
     }
@@ -858,6 +984,8 @@ def main() -> int:
     ap.add_argument("--json", dest="json_out", help="also write machine-readable JSON here")
     ap.add_argument("--sarif", dest="sarif_out",
                     help="also write SARIF 2.1.0 here (GitHub Code Scanning / IDEs)")
+    ap.add_argument("--sarif-exclude-tests", action="store_true",
+                    help="omit test/fixture/mock hotspot leads from SARIF output")
     ap.add_argument("--max-per-rule", type=int, default=30)
     ap.add_argument("--exclude", action="append", default=[], metavar="PATTERN",
                     help="exclude a name, relative path, or glob (repeatable, comma-separated)")
@@ -914,7 +1042,7 @@ def main() -> int:
         }
         Path(args.json_out).write_text(json.dumps(data, indent=2), encoding="utf-8")
     if args.sarif_out:
-        sarif = build_sarif(hs, rls, env_tracked)
+        sarif = build_sarif(hs, rls, env_tracked, exclude_tests=args.sarif_exclude_tests)
         Path(args.sarif_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.sarif_out).write_text(json.dumps(sarif, indent=2), encoding="utf-8")
     return 0

@@ -50,13 +50,103 @@ class BuildSarifTests(unittest.TestCase):
         self.assertEqual(len(sarif["runs"]), 1)
         driver = sarif["runs"][0]["tool"]["driver"]
         self.assertEqual(driver["name"], "fullstack-audit-recon")
+        self.assertTrue(driver["version"])
+        self.assertEqual(driver["semanticVersion"], driver["version"])
         rule_ids = {r["id"] for r in driver["rules"]}
         self.assertEqual(rule_ids, {"xss-react-dangerous", "secret-assignment", "fe-img-no-alt"})
         for rule in driver["rules"]:
             self.assertTrue(rule["shortDescription"]["text"])
             self.assertTrue(rule["fullDescription"]["text"])
+            self.assertIn("source -> control -> sink", rule["help"]["text"])
+            self.assertIn("source -> control -> sink", rule["help"]["markdown"])
             self.assertIn(rule["defaultConfiguration"]["level"], ("error", "warning", "note"))
             self.assertIn("security-severity", rule["properties"])
+
+    def test_duplicate_lines_get_distinct_stable_fingerprints(self):
+        hs = {
+            "hits": {
+                "fe-img-no-alt": [
+                    {"loc": "public/index.html:8", "line": '<img src="icon.png">', "test": False},
+                    {"loc": "public/index.html:14", "line": '<img src="icon.png">', "test": False},
+                ],
+            },
+            "counts": {"fe-img-no-alt": 2},
+            "meta": {"fe-img-no-alt": ("Frontend: a11y", "Image without alt attribute.")},
+        }
+        first = recon.build_sarif(hs, [], [])
+        fps_first = [r["partialFingerprints"]["fullstackAuditLead/v1"]
+                     for r in first["runs"][0]["results"]]
+        self.assertEqual(len(fps_first), 2)
+        self.assertNotEqual(fps_first[0], fps_first[1])
+
+        shifted = {
+            "hits": {
+                "fe-img-no-alt": [
+                    {"loc": "public/index.html:28", "line": '<img src="icon.png">', "test": False},
+                    {"loc": "public/index.html:34", "line": '<img src="icon.png">', "test": False},
+                ],
+            },
+            "counts": {"fe-img-no-alt": 2},
+            "meta": hs["meta"],
+        }
+        second = recon.build_sarif(shifted, [], [])
+        fps_second = [r["partialFingerprints"]["fullstackAuditLead/v1"]
+                      for r in second["runs"][0]["results"]]
+        self.assertEqual(fps_first, fps_second)
+
+    def test_test_fixture_hits_downgraded_and_optionally_excluded(self):
+        hs = {
+            "hits": {
+                "secret-assignment": [
+                    {"loc": "src/config.js:4", "line": "api_key = 'prod...[redacted]'", "test": False},
+                    {"loc": "tests/fixtures/secrets.js:2", "line": "api_key = 'mock...[redacted]'", "test": True},
+                ],
+            },
+            "counts": {"secret-assignment": 2},
+            "meta": {"secret-assignment": ("Hard-coded secret", "Hard-coded credential assignment")},
+        }
+        sarif = recon.build_sarif(hs, [], [])
+        results = sarif["runs"][0]["results"]
+        self.assertEqual(len(results), 2)
+        prod_res, test_res = results
+        self.assertEqual(prod_res["level"], "error")
+        self.assertNotIn("properties", prod_res)
+        self.assertEqual(test_res["level"], "note")
+        self.assertEqual(test_res["properties"]["isTestFixture"], True)
+        self.assertEqual(test_res["properties"]["security-severity"], "2.0")
+
+        excluded = recon.build_sarif(hs, [], [], exclude_tests=True)
+        excl_results = excluded["runs"][0]["results"]
+        self.assertEqual(len(excl_results), 1)
+        self.assertEqual(
+            excl_results[0]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"],
+            "src/config.js",
+        )
+
+    def test_truncation_emits_tool_execution_notifications(self):
+        hs = {
+            "hits": {
+                "xss-react-dangerous": [
+                    {"loc": "src/App.tsx:12", "line": "<div dangerouslySetInnerHTML={{__html: x}} />", "test": False},
+                ],
+            },
+            "counts": {"xss-react-dangerous": 5},
+            "meta": {"xss-react-dangerous": ("XSS", "Raw HTML into React.")},
+        }
+        sarif = recon.build_sarif(hs, [], [])
+        invocations = sarif["runs"][0]["invocations"]
+        self.assertEqual(len(invocations), 1)
+        self.assertTrue(invocations[0]["executionSuccessful"])
+        notes = invocations[0]["toolExecutionNotifications"]
+        self.assertEqual(len(notes), 1)
+        self.assertEqual(notes[0]["descriptor"]["id"], "xss-react-dangerous")
+        self.assertEqual(notes[0]["level"], "warning")
+        self.assertEqual(notes[0]["properties"]["totalHits"], 5)
+        self.assertEqual(notes[0]["properties"]["includedHits"], 1)
+        self.assertEqual(notes[0]["properties"]["omittedHits"], 4)
+
+        untruncated = recon.build_sarif(sample_hotspots(), [], [])
+        self.assertNotIn("toolExecutionNotifications", untruncated["runs"][0]["invocations"][0])
 
     def test_results_have_relative_posix_uri_and_1_based_line(self):
         sarif = recon.build_sarif(sample_hotspots(), [], [])
@@ -147,6 +237,47 @@ class CliSarifTests(unittest.TestCase):
             loc = hit["locations"][0]["physicalLocation"]
             self.assertEqual(loc["artifactLocation"]["uri"], "src/App.tsx")
             self.assertEqual(loc["region"]["startLine"], 1)
+
+    def test_cli_sarif_exclude_tests_and_truncation_notification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / "app"
+            (app / "src").mkdir(parents=True)
+            (app / "tests" / "fixtures").mkdir(parents=True)
+            (app / "src" / "App.tsx").write_text(
+                "export const A = () => <div dangerouslySetInnerHTML={{ __html: a }} />;\n"
+                "export const B = () => <div dangerouslySetInnerHTML={{ __html: b }} />;\n",
+                encoding="utf-8",
+            )
+            (app / "tests" / "fixtures" / "mock.tsx").write_text(
+                "export const T = () => <div dangerouslySetInnerHTML={{ __html: t }} />;\n",
+                encoding="utf-8",
+            )
+
+            sarif_all = Path(tmp) / "all.sarif"
+            proc = subprocess.run(
+                [sys.executable, str(RECON), str(app), "--max-per-rule", "1",
+                 "--sarif", str(sarif_all)],
+                capture_output=True, text=True, timeout=60,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            data_all = json.loads(sarif_all.read_text(encoding="utf-8"))
+            notes = data_all["runs"][0]["invocations"][0]["toolExecutionNotifications"]
+            self.assertTrue(any(n["descriptor"]["id"] == "xss-react-dangerous" for n in notes))
+
+            sarif_no_tests = Path(tmp) / "no_tests.sarif"
+            proc2 = subprocess.run(
+                [sys.executable, str(RECON), str(app), "--sarif-exclude-tests",
+                 "--sarif", str(sarif_no_tests)],
+                capture_output=True, text=True, timeout=60,
+            )
+            self.assertEqual(proc2.returncode, 0, proc2.stderr)
+            data_no_tests = json.loads(sarif_no_tests.read_text(encoding="utf-8"))
+            uris = [
+                r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
+                for r in data_no_tests["runs"][0]["results"]
+            ]
+            self.assertTrue(any(u == "src/App.tsx" for u in uris))
+            self.assertFalse(any("tests/" in u for u in uris))
 
 
 if __name__ == "__main__":

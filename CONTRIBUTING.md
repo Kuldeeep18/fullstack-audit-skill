@@ -53,6 +53,14 @@ Runs Playwright smoke checks against a running site at desktop and mobile
 sizes (errors, overflow, accessibility, headers, screenshots). Start the app
 you want to test first and pass its URL.
 
+### Browser check regression tests
+
+Run the local mock-server suite from the repository root (Node 22 recommended):
+
+    node --test tests/browser_check.test.mjs
+
+The argument-validation test always runs. The browser test skips only if Playwright or its Chromium binary is missing; with both installed it exercises the real CLI on clean, blank and broken pages in desktop and mobile viewports. It uses a temporary directory and loopback fixtures, with no external service or credentials. Set `REQUIRE_CHROMIUM=1` to make missing browser dependencies fail the test, as in CI.
+
 ## Pull request rules
 
 - Open your PR against `main` and link the issue with `Closes #<issue-number>`.

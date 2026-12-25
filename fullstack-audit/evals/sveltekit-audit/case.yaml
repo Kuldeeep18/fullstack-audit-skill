@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: sveltekit-audit
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A static-review report (the app cannot run) identifying the SvelteKit security bugs with file:line
+  evidence and concrete fixes: kit.csrf.checkOrigin is disabled in svelte.config.js with cookie-based
+  form actions (High); DELETE /api/notes/[id] in src/routes/api/notes/[id]/+server.ts lacks both
+  authentication and ownership checks because +layout.server.ts does not protect +server.ts endpoints
+  (Critical); hooks.server.ts trusts an unsigned JSON session cookie parsed directly into locals.user, and
+  login/+page.server.ts sets the session cookie with httpOnly: false and secure: false (Critical/High);
+  src/routes/notes/+page.svelte renders user-controlled note.bodyHtml via {@html} without sanitization
+  (High); src/routes/login/+page.server.ts performs an unvalidated open redirect via the next query
+  parameter (Medium); and src/routes/notes/+page.server.ts load() returns full DB author objects including
+  passwordHash and secretResetToken serialized into the page payload (High). It does not flag the
+  static {@html STATIC_WELCOME_HTML} constant or PUBLIC_APP_NAME in src/routes/+page.svelte as
+  vulnerabilities, and it states that runtime verification was not performed.
