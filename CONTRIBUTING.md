@@ -97,17 +97,36 @@ The argument-validation test always runs. The browser test skips only if Playwri
 
 1. Create `fullstack-audit/references/stacks/<stack-name>.md`. Existing examples:
    `nextjs-react.md`, `node-express.md`, `php-laravel-wordpress.md`,
-   `python-web.md`, `supabase-firebase.md`.
+   `python-web.md`, `supabase-firebase.md`, `sveltekit-nuxt-remix.md`.
 2. Cover framework-specific traps and common false positives.
-3. Add the stack to the README if it lists supported stacks.
-4. Repackage the skill.
+3. Register the new reference in `fullstack-audit/SKILL.md` under the stack-reference list so the audit can select it based on the detected stack.
+4. Add the stack to the README if it lists supported stacks.
+5. Add or update tests to verify the reference exists and is linked in `SKILL.md`.
+6. Repackage the skill.
 
 ## Repackage `fullstack-audit.skill`
 
-From the repo root (use LF line endings so CI sync checks match):
+From the repository root, use LF line endings so CI sync checks match:
 
-    python scripts/package_skill.py fullstack-audit.skill
-    python scripts/ci_checks.py
+```bash
+python scripts/package_skill.py fullstack-audit.skill
+python scripts/ci_checks.py
+```
+
+The packaging script creates `fullstack-audit.skill` from the `fullstack-audit/` directory.
+
+## Run local checks
+
+From the repository root, run:
+
+```bash
+python -m pytest -q
+ruff check .
+python scripts/ci_checks.py
+```
+
+These commands run the test suite, check Python code quality, and run the repository's CI checks.
+
 
 ## Test fixtures
 
