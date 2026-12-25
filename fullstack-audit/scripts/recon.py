@@ -98,18 +98,29 @@ def is_excluded(rel: str, patterns: list[str]) -> bool:
                for pattern in patterns)
 
 
+def _is_within(path: Path, root_resolved: Path) -> bool:
+    try:
+        path.resolve().relative_to(root_resolved)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def walk(root: Path, exclude_patterns: list[str] | None = None):
     exclude_patterns = exclude_patterns or []
+    root_resolved = root.resolve()
     for dirpath, dirnames, filenames in os.walk(root):
         rel_dir = Path(dirpath).relative_to(root)
-        dirnames[:] = [
+        dirnames[:] = sorted(
             d for d in dirnames
             if d not in SKIP_DIRS
             and (rel_dir / d).as_posix() not in SKIP_DIRS
             and not is_excluded((rel_dir / d).as_posix(), exclude_patterns)
-        ]
-        for f in filenames:
+        )
+        for f in sorted(filenames):
             p = Path(dirpath) / f
+            if p.is_symlink() or not _is_within(p, root_resolved):
+                continue
             if not is_excluded((rel_dir / f).as_posix(), exclude_patterns) and want_file(p):
                 try:
                     if p.stat().st_size <= MAX_BYTES:
@@ -988,6 +999,8 @@ def main() -> int:
     ap.add_argument("--exclude", action="append", default=[], metavar="PATTERN",
                     help="exclude a name, relative path, or glob (repeatable, comma-separated)")
     args = ap.parse_args()
+    if args.max_per_rule < 1:
+        ap.error("--max-per-rule must be at least 1")
 
     root = Path(args.root)
     if not root.is_dir():

@@ -208,3 +208,44 @@ def test_git_tracked_env_without_git_installed(tmp_path, monkeypatch):
 def test_git_tracked_env_broken_repo(tmp_path):
     (tmp_path / ".git").mkdir()                            # looks like a repo, but git can't read it
     assert recon.git_tracked_env(tmp_path) == []
+
+
+
+def test_walk_is_deterministic_and_skips_symlinks(tmp_path):
+    proj = tmp_path / "proj"
+    proj.mkdir()
+    outside = tmp_path / "outside.js"
+    outside.write_text('const apiKey = "sk-live-secret-1234567890";\n', encoding="utf-8")
+
+    (proj / "z.js").write_text("export const z = 1;\n", encoding="utf-8")
+    (proj / "a.js").write_text("export const a = 1;\n", encoding="utf-8")
+    sub = proj / "b_dir"
+    sub.mkdir()
+    (sub / "m.js").write_text("export const m = 1;\n", encoding="utf-8")
+
+    try:
+        (proj / "linked.js").symlink_to(outside)
+        (proj / "broken.js").symlink_to(tmp_path / "does_not_exist.js")
+    except OSError:
+        pass  # Windows without Developer Mode / SeCreateSymbolicLinkPrivilege
+
+    rels_first = [p.relative_to(proj).as_posix() for p in recon.walk(proj)]
+    rels_second = [p.relative_to(proj).as_posix() for p in recon.walk(proj)]
+    assert rels_first == ["a.js", "z.js", "b_dir/m.js"]
+    assert rels_first == rels_second
+
+    md, data = run_recon(proj, tmp_path)
+    assert "sk-live-secret" not in md
+    assert "sk-live-secret" not in json.dumps(data)
+
+
+def test_max_per_rule_rejects_non_positive(tmp_path):
+    proj = tmp_path / "proj"
+    proj.mkdir()
+    for bad in ("0", "-1"):
+        proc = subprocess.run(
+            [sys.executable, str(RECON), str(proj), "--max-per-rule", bad],
+            capture_output=True, text=True, timeout=30,
+        )
+        assert proc.returncode == 2
+        assert "--max-per-rule" in proc.stderr
