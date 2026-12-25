@@ -57,7 +57,19 @@ const storageState = opt('storage-state', undefined);
 const headerArgs = [];
 argv.forEach((a, i) => { if (a === '--header' && argv[i + 1]) headerArgs.push(argv[i + 1]); });
 const extraHTTPHeaders = Object.fromEntries(
-  headerArgs.map((h) => [h.slice(0, h.indexOf(':')).trim(), h.slice(h.indexOf(':') + 1).trim()]),
+  headerArgs.map((h) => {
+    const colon = h.indexOf(':');
+    if (colon <= 0) {
+      console.error(`Invalid --header "${h}". Expected "Name: value" format.`);
+      process.exit(2);
+    }
+    const name = h.slice(0, colon).trim();
+    if (!name) {
+      console.error(`Invalid --header "${h}". Header name must not be empty.`);
+      process.exit(2);
+    }
+    return [name, h.slice(colon + 1).trim()];
+  }),
 );
 const VIEWPORTS = {
   desktop: { viewport: { width: 1366, height: 768 }, isMobile: false, hasTouch: false },
@@ -227,7 +239,11 @@ for (const vpName of viewports) {
       if (!/ERR_ABORTED/.test(err) || r.resourceType() === 'document') failed.push({ url: r.url().slice(0, 200), type: r.resourceType(), error: err });
     });
     page.on('response', (r) => {
-      if (r.status() >= 400) badResponses.push({ url: r.url().slice(0, 200), status: r.status(), type: r.request().resourceType(), sameOrigin: r.url().startsWith(baseOrigin) });
+      if (r.status() >= 400) {
+        let sameOrigin = false;
+        try { sameOrigin = new URL(r.url()).origin === baseOrigin; } catch { sameOrigin = false; }
+        badResponses.push({ url: r.url().slice(0, 200), status: r.status(), type: r.request().resourceType(), sameOrigin });
+      }
     });
 
     const rec = { route, viewport: vpName, url };
@@ -255,8 +271,13 @@ for (const vpName of viewports) {
       rec.navigationError = e.message.split('\n')[0];
     }
     const shot = path.join(outDir, `${vpName}-${slug(route)}.png`);
-    await page.screenshot({ path: shot, fullPage }).catch(() => {});
-    rec.screenshot = shot;
+    try {
+      await page.screenshot({ path: shot, fullPage });
+      rec.screenshot = shot;
+    } catch (e) {
+      rec.screenshot = null;
+      rec.screenshotError = e.message.split('\n')[0];
+    }
     rec.console = consoleMsgs;
     rec.pageErrors = pageErrors;
     rec.failedRequests = failed;
@@ -307,7 +328,7 @@ for (const { r, checks } of rows) {
 for (const { r } of rows) {
   md.push(`\n## \`${r.route}\` @ ${r.viewport}`);
   if (r.navigationError) { md.push(`- **Navigation error:** ${r.navigationError}`); continue; }
-  md.push(`- URL: ${r.url} · title: "${r.title}" · load: ${r.loadMs} ms · screenshot: \`${r.screenshot}\``);
+  md.push(`- URL: ${r.url} · title: "${r.title}" · load: ${r.loadMs} ms · screenshot: ${r.screenshot ? `\`${r.screenshot}\`` : `failed (${r.screenshotError || 'unknown error'})`}`);
   if (r.pageErrors.length) md.push(`- **Uncaught exceptions:**\n${r.pageErrors.map((e) => `  - ${e}`).join('\n')}`);
   const ce = r.console.filter((c) => c.type === 'error');
   if (ce.length) md.push(`- **Console errors:**\n${ce.slice(0, 15).map((c) => `  - ${c.text}`).join('\n')}`);

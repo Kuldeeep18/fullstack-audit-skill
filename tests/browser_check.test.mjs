@@ -62,6 +62,12 @@ test('invalid CLI arguments exit 2 and explain the problem', async () => {
   const invalid = await runCli(['ftp://localhost']);
   assert.equal(invalid.code, 2);
   assert.match(invalid.stderr, /Base URL must start with http/);
+  const badHeader = await runCli(['http://127.0.0.1:3000', '--header', 'badheader']);
+  assert.equal(badHeader.code, 2);
+  assert.match(badHeader.stderr, /Invalid --header/);
+  const emptyHeaderName = await runCli(['http://127.0.0.1:3000', '--header', ': value']);
+  assert.equal(emptyHeaderName.code, 2);
+  assert.match(emptyHeaderName.stderr, /Invalid --header/);
 });
 
 test('browser_check CLI reports clean and broken routes in desktop and mobile', { timeout: 90000 }, async (t) => {
