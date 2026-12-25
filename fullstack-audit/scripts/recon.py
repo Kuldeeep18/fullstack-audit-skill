@@ -26,7 +26,8 @@ import os
 import re
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from bisect import bisect_left
+from collections import Counter, defaultdict, deque
 from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -481,6 +482,7 @@ RULES = [
     ("token-localstorage", "Client storage", JS | MARKUP, R(r"(?:local|session)Storage\.setItem\(\s*[\"'`][^\"'`]*(?:token|jwt|auth|session|access|refresh)", I), "Auth token in Web Storage (readable by any XSS)."),
     ("postmessage", "postMessage", JS | MARKUP, R(r"addEventListener\(\s*[\"']message[\"']|postMessage\([^)]*,\s*[\"']\*[\"']"), "postMessage: origin checked? wildcard target?"),
     # --- BaaS rules ---
+    ("supabase-verify-jwt-off", "BaaS rules", {".toml"}, R(r"^[^#]*\bverify_jwt\s*=\s*false\b"), "Edge Function skips JWT verification: does it verify the caller itself?"),
     ("firebase-open-rules", "BaaS rules", ANY, R(r"allow\s+[\w\s,]*:\s*if\s+true|\"\.(?:read|write)\"\s*:\s*(?:true|\"true\")|allow\s+[\w\s,]*:\s*if\s+request\.time\s*<|allow\s+[\w\s,]*:\s*if\s+request\.auth\s*!=\s*null\s*;"), "Open or any-signed-in-user Firebase rule."),
     ("supabase-policy", "BaaS rules", SQL, R(r"security\s+definer|user_metadata|using\s*\(\s*true\s*\)|with\s+check\s*\(\s*true\s*\)|auth\.role\(\)", I), "Risky Postgres/RLS construct."),
     # --- Webhooks / payments ---
@@ -555,6 +557,12 @@ def run_script_lines(lines: list[str]) -> list[str]:
     return out
 
 
+SQL_LEAD_RULES = [
+    ("supabase-definer-no-search-path", "SECURITY DEFINER function without SET search_path: can a caller-controlled schema shadow objects?"),
+    ("supabase-public-bucket", "Storage bucket created as public: are all its files meant to be readable by anyone?"),
+]
+
+
 def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per_rule: int) -> dict:
     hits: dict[str, list[dict]] = defaultdict(list)
     counts: Counter = Counter()
@@ -565,6 +573,13 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         meta[rid] = (cat, note)
     for rid, rx, note in SECRET_RULES:
         meta[rid] = ("Hard-coded secret", note)
+    for rid, note in SQL_LEAD_RULES:
+        meta[rid] = ("BaaS rules", note)
+
+    def record(rid, rel, lineno, line):
+        counts[rid] += 1
+        if len(hits[rid]) < max_per_rule:
+            hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(line), "test": bool(TEST_PATH.search(rel))})
 
     for p in files:
         text = texts.get(p, "")
@@ -576,17 +591,14 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         is_test = bool(TEST_PATH.search(rel))
         lines = text.splitlines()
 
-        def record(rid, lineno, line):
-            counts[rid] += 1
-            if len(hits[rid]) < max_per_rule:
-                hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(line), "test": is_test})
-
         for rid, cat, exts, rx, note, *rest in RULES:
             eff_ext = ext if not is_env else ".env"
             if exts is not None and eff_ext not in exts:
                 continue
             requires = rest[0] if rest else None
             if requires is not None and not requires.search(text):
+                continue
+            if rid == "supabase-verify-jwt-off" and p.name != "config.toml":
                 continue
             if rid == "supabase-service-role-client":
                 # only interesting in code that runs in the browser
@@ -596,7 +608,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 if len(line) > 3000:
                     continue
                 if rx.search(line):
-                    record(rid, lineno, line)
+                    record(rid, rel, lineno, line)
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
             if ext in exts and must.search(text) and not must_not.search(text):
@@ -604,7 +616,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 first = next((i for i, l in enumerate(lines, 1) if needle.search(l)), 1)
                 if rid == "webhook-no-verification":
                     first = len(text[:must.search(text).start() + 1].splitlines())
-                record(rid, first, lines[first - 1] if lines else "")
+                record(rid, rel, first, lines[first - 1] if lines else "")
 
         specific_values: set[tuple[int, str]] = set()
         for rid, rx, note in SECRET_RULES:
@@ -625,6 +637,12 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     counts[rid] += 1
                     if len(hits[rid]) < max_per_rule:
                         hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_env})
+
+    split: dict[Path, list[str]] = {}
+    for rid, p, lineno in supabase_sql_leads(root, files, texts):
+        if p not in split:
+            split[p] = texts[p].split("\n")
+        record(rid, p.relative_to(root).as_posix(), lineno, split[p][lineno - 1])
     return {"hits": hits, "counts": counts, "meta": meta}
 
 
@@ -645,6 +663,210 @@ def rls_gaps(root: Path, files: list[Path], texts: dict[Path, str]) -> list[str]
         for m in re.finditer(r"alter\s+table\s+(?:only\s+)?(?:if\s+exists\s+)?([\w\".]+)\s+enable\s+row\s+level\s+security", text, re.I):
             enabled.add(norm(m.group(1)))
     return [f"{t} (created at {loc})" for t, loc in sorted(created.items()) if t not in enabled]
+
+
+SQL_TOKEN = re.compile(
+    r"""(?P<comment>--[^\n]*|/\*[\s\S]*?(?:\*/|\Z))"""
+    r"""|(?P<string>(?<![\w$])[Ee]'(?:[^'\\]+|\\[\s\S]|'')*'?|'(?:[^']+|'')*'?)"""
+    r"""|(?P<ident>"(?:[^"]+|"")*"?)"""
+    r"""|(?<![\w$])(?P<tag>\$(?:[A-Za-z_]\w*)?\$)(?P<body>[\s\S]*?)(?P<close>(?P=tag)|\Z)"""
+)
+SQL_NAME = r'(?:"[^"]*"|[\w$]+)(?:\s*\.\s*(?:"[^"]*"|[\w$]+))*'
+SQL_ROUTINE = re.compile(
+    rf"\b(?:(?P<verb>create(?:\s+or\s+replace)?|alter)\s+(?:function|procedure|routine)|(?P<drop>drop)\s+(?:function|procedure|routine))(?:\s+if\s+exists)?\s+(?P<name>{SQL_NAME})",
+    re.I,
+)
+SQL_BUCKET_INSERT = re.compile(r'\binsert\s+into\s+"?storage"?\s*\.\s*"?buckets"?(?:\s+as\s+\w+)?\s*\(', re.I)
+
+
+def mask_sql(text: str, depth: int = 0) -> tuple[str, str]:
+    """Return (code, plain), same length and newlines as text.
+
+    plain has comments blanked; code also blanks string contents and dollar bodies.
+    DO blocks are tokenized as SQL instead of blanked.
+    """
+    blank = lambda s: re.sub(r"[^\n]", " ", s)  # noqa: E731
+    code, plain, last, words = [], [], 0, deque(maxlen=3)
+    for m in SQL_TOKEN.finditer(text):
+        token = c = p = m.group()
+        gap = text[last:m.start()]
+        words.extend(gap.split())  # last words outside comments, to tell whether a dollar body is DO's
+        if m.group("comment"):
+            c = p = blank(token)
+        elif m.group("string"):
+            start = token.index("'") + 1
+            end = len(token) - (len(token) > start and token.endswith("'"))
+            c = token[:start] + blank(token[start:end]) + token[end:]
+        elif m.group("tag"):
+            tag, body, close = m.group("tag", "body", "close")
+            # The depth cap keeps crafted nesting from exhausting the stack.
+            if depth < 3 and re.search(r"(?i)\bdo(?: language \w+)?\Z", " ".join(words)):
+                inner_code, inner_plain = mask_sql(body, depth + 1)
+                c, p = tag + inner_code + close, tag + inner_plain + close
+            else:
+                c = tag + blank(body) + close
+        if not m.group("comment"):
+            words.append("$$" if m.group("tag") else token)
+        code += [gap, c]
+        plain += [gap, p]
+        last = m.end()
+    return "".join(code) + text[last:], "".join(plain) + text[last:]
+
+
+def split_sql(code: str, start: int, stop: int, select: bool = False) -> tuple[list[tuple[int, int]], int]:
+    """Spans of the top-level comma-separated items in code[start:stop], and where the list ends."""
+    spans, depth, begin = [], 0, start
+    for m in re.compile(r"[(\[\])\],;]|\b(?:from|where|on|returning|union)\b", re.I).finditer(code, start, stop):
+        t = m.group()
+        if t in "([":
+            depth += 1
+        elif t in ")]" and depth:
+            depth -= 1
+        elif not depth:
+            if t == ",":
+                spans.append((begin, m.start()))
+                begin = m.end()
+            elif select or len(t) == 1:
+                spans.append((begin, m.start()))
+                return spans, m.start()
+    spans.append((begin, stop))
+    return spans, stop
+
+
+def sql_signature(code: str, start: int, stop: int) -> tuple[str, ...]:
+    """Input arguments of a routine as Postgres identifies it: no defaults, no OUT arguments."""
+    args = []
+    for a, b in split_sql(code, start, stop)[0]:
+        arg = " ".join(code[a:b].replace('"', "").lower().split())
+        arg = re.sub(r"\s*(?:\bdefault\b|:?=).*", "", arg)
+        arg = re.sub(r"\bint4?\b", "integer", re.sub(r"\bbool\b", "boolean", arg))
+        if arg and not arg.startswith("out "):
+            args.append(re.sub(r"^in(?:out)? ", "", arg))
+    return tuple(args)
+
+
+def select_branches(code: str, first: re.Match, stop: int) -> list[re.Match]:
+    """The SELECT keyword match, plus one for each top-level UNION branch after it."""
+    branches, depth = [first], 0
+    for m in re.compile(r"[(\[\])\]]|\bunion\s+(?:all\s+|distinct\s+)?(select)\b\s*", re.I).finditer(code, first.end(), stop):
+        if m.group(1):
+            if not depth:
+                branches.append(m)
+        else:
+            depth += 1 if m.group() in "([" else -1
+    return branches
+
+
+def public_bucket_offsets(code: str, plain: str):
+    """Offsets of rows inserted into storage.buckets with public = true."""
+    true = r"\s*(?:true|'(?:true|t)')(?:\s*::\s*bool(?:ean)?)?"
+    value = re.compile(true + r"\s*", re.I)
+    aliased = re.compile(true + r'(?:\s+(?:as\s+)?(?:\w+|"[^"]*"))?\s*', re.I)
+    inserts = list(SQL_BUCKET_INSERT.finditer(code))
+    for m, stop in zip(inserts, [n.start() for n in inserts[1:]] + [len(code)]):
+        # Bounded by ';' or the next insert, so unterminated lists don't scan quadratically.
+        semi = code.find(";", m.end(), stop)
+        stop = semi if semi >= 0 else stop
+        cols, end = split_sql(code, m.end(), stop)
+        names = [plain[a:b].strip().strip('"').lower() for a, b in cols]
+        if "public" not in names:
+            continue
+        col = names.index("public")
+
+        def is_public(items, rx):
+            return col < len(items) and rx.fullmatch(plain[items[col][0]:items[col][1]])
+
+        head = re.compile(r"\)\s*(?:overriding\s+\w+\s+value\s*)?(values|(select))\b\s*", re.I).match(code, end, stop)
+        if not head:
+            continue
+        if head.group(2):
+            # shortcut: no WITH, parenthesised SELECT or SELECT FROM (VALUES ...), parse subqueries if seeds use them
+            branches = select_branches(code, head, stop)
+            for branch, limit in zip(branches, [b.start() for b in branches[1:]] + [stop]):
+                if is_public(split_sql(code, branch.end(), limit, select=True)[0], aliased):
+                    yield branch.start(2 if branch is head else 1)
+            continue
+        pos = head.end()
+        while code.startswith("(", pos):
+            items, end = split_sql(code, pos + 1, stop)
+            if is_public(items, value):
+                yield pos
+            comma = re.compile(r"\)\s*,\s*").match(code, end, stop)
+            if not comma:
+                break
+            pos = comma.end()
+
+
+def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) -> list[tuple[str, Path, int]]:
+    """(rule id, path, line) for definer functions without search_path and public buckets."""
+    leads = []
+    # (dir, name) -> ({args: (order, definer, has_path, path, line)}, {flag index: (order, value)} from ALTER)
+    functions: dict[tuple[Path, str], tuple[dict, dict]] = {}
+    order = 0
+    norm = lambda s: re.sub(r"\s*([(),.])\s*", r"\1", " ".join(s.replace('"', "").split())).lower()  # noqa: E731
+    name_of = lambda s: norm(s).removeprefix("public.")  # noqa: E731
+    security = re.compile(r"\bsecurity\s+(definer|invoker)\b", re.I)
+    set_path = re.compile(r'\bset\s+"?search_path"?\s*(?:=|to\b|from\s+current\b)', re.I)
+    reset_path = re.compile(r'\breset\s+(?:all\b|"?search_path\b)', re.I)
+    # Sorted, because a later migration is how an applied one gets fixed.
+    for p in sorted(files, key=lambda f: f.relative_to(root).as_posix()):
+        if p.suffix.lower() != ".sql":
+            continue
+        text = texts.get(p, "")
+        newlines = [m.start() for m in re.finditer("\n", text)]
+        code, plain = mask_sql(text)
+        leads += [("supabase-public-bucket", p, bisect_left(newlines, pos) + 1) for pos in public_bucket_offsets(code, plain)]
+        routines = list(SQL_ROUTINE.finditer(code))
+        for m, stop in zip(routines, [n.start() for n in routines[1:]] + [len(code)]):
+            # Also stop at the next routine, so files without ';' don't scan quadratically.
+            semi = code.find(";", m.end(), stop)
+            stop = semi if semi >= 0 else stop
+            stmt = code[m.start():stop]
+            key = (p.parent, name_of(m.group("name")))
+            order += 1
+            if m.group("drop"):
+                for a, b in split_sql(code, m.start("name"), stop)[0]:
+                    dropped = re.match(rf"\s*({SQL_NAME})", code[a:b])
+                    if not dropped:
+                        continue
+                    key = (p.parent, name_of(dropped.group(1)))
+                    paren = code.find("(", a + dropped.end(), b)
+                    if paren < 0:
+                        functions.pop(key, None)
+                        continue
+                    # DROP usually lists bare types, CREATE "name type".
+                    want = sql_signature(code, paren + 1, b)
+                    sigs = functions.get(key, ({}, {}))[0]
+                    for have in [s for s in sigs if len(s) == len(want)]:
+                        if all(h == w or h.endswith(" " + w) for h, w in zip(have, want)):
+                            del sigs[have]
+                continue
+            sigs, altered = functions.setdefault(key, ({}, {}))
+            kind = security.search(stmt)
+            definer = bool(kind) and kind.group(1).lower() == "definer"
+            if m.group("verb").lower() == "alter":
+                # shortcut: ALTER matches by name, not overload; compare argument types if overloads get missed
+                if kind:
+                    altered[0] = (order, definer)
+                if set_path.search(stmt):
+                    altered[1] = (order, True)
+                elif reset_path.search(stmt):
+                    altered[1] = (order, False)
+                continue
+            paren = code.find("(", m.end(), stop)
+            # shortcut: only int and bool type aliases are mapped, add others if overrides get missed
+            args = sql_signature(code, paren + 1, stop) if paren >= 0 else ()
+            sigs[args] = (order, definer, bool(set_path.search(stmt)), p, bisect_left(newlines, m.start()) + 1)
+    for sigs, altered in functions.values():
+        for created, definer, has_path, p, line in sigs.values():
+            # An ALTER only applies to what was created before it.
+            definer, has_path = (
+                altered[i][1] if i in altered and altered[i][0] > created else flag
+                for i, flag in enumerate((definer, has_path))
+            )
+            if definer and not has_path:
+                leads.append(("supabase-definer-no-search-path", p, line))
+    return leads
 
 
 ENV_TEMPLATE_WORDS = {"example", "examples", "sample", "template", "tmpl", "tpl", "dist", "default", "defaults", "schema"}
