@@ -174,6 +174,8 @@ JS_DEPS = {
     "marked": "marked", "markdown-it": "markdown-it", "react-markdown": "react-markdown", "rehype-raw": "rehype-raw (raw HTML in markdown)",
     "lodash": "lodash", "node-serialize": "node-serialize (unsafe deserialization)", "ejs": "EJS", "handlebars": "Handlebars", "pug": "Pug",
     "ai": "Vercel AI SDK", "openai": "OpenAI SDK", "@anthropic-ai/sdk": "Anthropic SDK",
+    "langchain": "LangChain (JS)", "@langchain/core": "LangChain Core (JS)",
+    "@google/generative-ai": "Google Gemini SDK (JS)", "@google/genai": "Google GenAI SDK (JS)",
 }
 PY_DEPS = {
     "django": "Django", "djangorestframework": "Django REST Framework", "flask": "Flask", "fastapi": "FastAPI",
@@ -182,6 +184,9 @@ PY_DEPS = {
     "celery": "Celery", "requests": "requests", "httpx": "httpx", "pyyaml": "PyYAML", "jinja2": "Jinja2",
     "lxml": "lxml", "defusedxml": "defusedxml", "supabase": "Supabase (py)", "firebase-admin": "Firebase Admin (py)",
     "stripe": "Stripe (py)", "gunicorn": "gunicorn", "uvicorn": "uvicorn", "pillow": "Pillow",
+    "openai": "OpenAI SDK (py)", "anthropic": "Anthropic SDK (py)", "langchain": "LangChain (py)",
+    "langchain-core": "LangChain Core (py)", "llama-index": "LlamaIndex (py)",
+    "google-genai": "Google GenAI SDK (py)", "google-generativeai": "Google Gemini SDK (py)",
 }
 PHP_DEPS = {
     "laravel/framework": "Laravel", "symfony/symfony": "Symfony", "symfony/http-kernel": "Symfony",
@@ -438,6 +443,18 @@ WEB = JS | MARKUP | PHP | PY | RB
 R = lambda s, f=0: re.compile(s, f)  # noqa: E731
 I = re.I
 
+LLM_FILE_RE = R(
+    r"\b(?:openai|anthropic|langchain\w*|llama_index\w*|google\.genai|generativeai|"
+    r"ChatOpenAI|generateText|streamText|chat\.completions|messages\.create|responses\.create|generate_content)\b",
+    I,
+)
+LLM_OUTPUT_VAR = (
+    r"(?:llm_?(?:output|response|reply|text|result|code|sql|html)|"
+    r"ai_?(?:output|response|reply|text|result|code|sql|html)|"
+    r"model_?(?:output|response|reply|text)|assistant_?(?:reply|response|message|text)|"
+    r"generated_?(?:code|sql|html|text)|completion|choices\[[^\]]*\]|content\[[^\]]*\]\.text|output_text)"
+)
+
 # Each rule: id, category, exts (None = any), regex, note, [file_requires regex], [secret: bool]
 RULES = [
     # --- XSS ---
@@ -531,6 +548,34 @@ RULES = [
     ("fe-index-key", "Frontend: React", JS, R(r"key\s*=\s*\{\s*(?:index|i|idx)\s*\}"), "Array index as key: wrong item updates if the list reorders/deletes."),
     ("fe-fixed-width", "Frontend: responsive", CSS | JS | MARKUP, R(r"(?<![-\w])(?:min-)?width\s*:\s*['\"]?(?:[6-9]\d{2}|\d{4,})px"), "Large fixed width: horizontal overflow on mobile?"),
     ("fe-100vw", "Frontend: responsive", CSS | JS | MARKUP, R(r"width\s*:\s*['\"]?100vw"), "100vw includes the scrollbar: horizontal overflow on desktop?"),
+    # --- AI / LLM ---
+    (
+        "llm-output-sink",
+        "AI / LLM",
+        JS | PY | MARKUP,
+        R(
+            rf"(?:\b(?:eval|exec|mark_safe|Markup|document\.write(?:ln)?|insertAdjacentHTML)\s*\([^)\n]*\b{LLM_OUTPUT_VAR}"
+            rf"|\b(?:os\.system|subprocess\.\w+)\s*\([^)\n]*\b{LLM_OUTPUT_VAR}"
+            rf"|\.(?:inner|outer)HTML\s*\+?=\s*[^;\n]*\b{LLM_OUTPUT_VAR}"
+            rf"|dangerouslySetInnerHTML\s*=\s*\{{\s*\{{\s*__html\s*:[^}}\n]*\b{LLM_OUTPUT_VAR}"
+            rf"|\.execute\s*\(\s*(?:f[\"'][^\"'\n]*\{{[^}}\n]*\b{LLM_OUTPUT_VAR}|{LLM_OUTPUT_VAR}\b)"
+            rf"|\b{LLM_OUTPUT_VAR}\b[^}}\n]*\|\s*safe\b)",
+            I,
+        ),
+        "Model output flows into a code/SQL/HTML sink: escape, parameterize, or validate structure instead of executing raw LLM text.",
+        LLM_FILE_RE,
+    ),
+    (
+        "llm-unsafe-tool-exec",
+        "AI / LLM",
+        JS | PY,
+        R(
+            r"allow_dangerous_(?:code|tools|requests|deserialization)\s*=\s*True"
+            r"|\b(?:ShellTool|PythonREPLTool|BashProcess|create_sql_agent|SQLDatabaseToolkit)\s*\(",
+        ),
+        "LLM agent enabled with dangerous code/shell/SQL execution tool: restrict tools to allowlisted actions with per-user authz and confirmation.",
+        LLM_FILE_RE,
+    ),
 ]
 
 # File-level heuristics: (id, category, exts, must_contain, must_not_contain, note)
@@ -542,6 +587,7 @@ FILE_RULES = [
     ("fe-no-lang", "Frontend: a11y", {".html", ".htm"}, R(r"<html", I), R(r"<html[^>]*\blang\s*=", I), "<html> without lang attribute."),
     # shortcut: sees only path-string routes verified in the same file, add file-based routes (Next.js) and Django/Laravel if leads are missed
     ("webhook-no-verification", "Webhooks", JS | PY, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
+    ("llm-unauthenticated-call", "AI / LLM", JS | PY, R(r"\A(?=[\s\S]*?(?:@\w+\.(?:route|get|post|put)\(\s*['\"]/|\b(?:app|router)\.(?:get|post|put)\(\s*['\"`]/|export\s+(?:async\s+)?function\s+(?:GET|POST)\b))[\s\S]*?\b(?:chat\.completions\.create|messages\.create|responses\.create|generate_content|generateText|streamText)\s*\("), R(r"login_required|auth_required|require_?auth|Depends\s*\(|get_?current_?user|current_user|getServerSession|getSession|verify_?(?:token|api_key)|require_?api_key|x-api-key|Authorization|rate_?limit|limiter\.limit|Ratelimit|throttle", I), "Route calls an LLM provider with no visible auth or rate-limit guard in this file: can anonymous callers exhaust credits?"),
 ]
 
 # Where a FILE_RULES hit is reported. By default that is the first place the rule's own
@@ -550,6 +596,7 @@ FILE_RULES = [
 FILE_RULE_LOCATORS = {
     "fe-listener-no-cleanup": R(r"addEventListener\("),
     "fe-interval-no-clear": R(r"setInterval\("),
+    "llm-unauthenticated-call": R(r"\b(?:chat\.completions\.create|messages\.create|responses\.create|generate_content|generateText|streamText)\s*\("),
 }
 
 SECRET_RULES = [

@@ -208,3 +208,167 @@ def test_git_tracked_env_without_git_installed(tmp_path, monkeypatch):
 def test_git_tracked_env_broken_repo(tmp_path):
     (tmp_path / ".git").mkdir()                            # looks like a repo, but git can't read it
     assert recon.git_tracked_env(tmp_path) == []
+
+
+def test_detect_stack_python_and_js_ai_sdks(tmp_path):
+    req = tmp_path / "requirements.txt"
+    req.write_text(
+        "fastapi>=0.115.0\n"
+        "openai>=1.50.0\n"
+        "anthropic==0.40.0\n"
+        "langchain>=0.3.0\n"
+        "langchain-core>=0.3.0\n"
+        "llama-index>=0.11.0\n"
+        "google-genai>=1.0.0\n",
+        encoding="utf-8",
+    )
+    pkg = tmp_path / "package.json"
+    pkg.write_text(
+        '{"dependencies": {"langchain": "^0.3.0", "@google/generative-ai": "^0.21.0"}}',
+        encoding="utf-8",
+    )
+    files = [req, pkg]
+    texts = {p: p.read_text(encoding="utf-8") for p in files}
+    tech = recon.detect_stack(tmp_path, files, texts)["technologies"]
+
+    for expected in (
+        "FastAPI",
+        "OpenAI SDK (py)",
+        "Anthropic SDK (py)",
+        "LangChain (py)",
+        "LangChain Core (py)",
+        "LlamaIndex (py)",
+        "Google GenAI SDK (py)",
+        "LangChain (JS)",
+        "Google Gemini SDK (JS)",
+    ):
+        assert expected in tech
+
+
+def test_llm_output_sink_positive_and_negative(tmp_path):
+    bad_py = tmp_path / "assistant.py"
+    bad_py.write_text(
+        "from openai import OpenAI\n"
+        "client = OpenAI()\n"
+        "llm_output = client.chat.completions.create(model='gpt-4o', messages=[]).choices[0].message.content\n"
+        "eval(llm_output)\n"
+        "mark_safe(llm_output)\n"
+        "cursor.execute(generated_sql)\n",
+        encoding="utf-8",
+    )
+    bad_js = tmp_path / "chat.ts"
+    bad_js.write_text(
+        "import Anthropic from '@anthropic-ai/sdk';\n"
+        "const model_output = await client.messages.create({});\n"
+        "box.innerHTML = model_output;\n",
+        encoding="utf-8",
+    )
+    safe_py = tmp_path / "safe_assistant.py"
+    safe_py.write_text(
+        "from openai import OpenAI\n"
+        "from markupsafe import escape\n"
+        "llm_output = client.chat.completions.create(model='gpt-4o', messages=[]).choices[0].message.content\n"
+        "safe_html = escape(llm_output)\n"
+        "cursor.execute('INSERT INTO logs (msg) VALUES (%s)', (llm_output,))\n",
+        encoding="utf-8",
+    )
+    non_llm_py = tmp_path / "plain.py"
+    non_llm_py.write_text("eval(user_expr)\n", encoding="utf-8")
+
+    bad_hs = recon.scan_hotspots(
+        tmp_path,
+        [bad_py, bad_js],
+        {bad_py: bad_py.read_text(encoding="utf-8"), bad_js: bad_js.read_text(encoding="utf-8")},
+        50,
+    )
+    assert [h["loc"] for h in bad_hs["hits"]["llm-output-sink"]] == [
+        "assistant.py:4",
+        "assistant.py:5",
+        "assistant.py:6",
+        "chat.ts:3",
+    ]
+
+    safe_hs = recon.scan_hotspots(
+        tmp_path,
+        [safe_py, non_llm_py],
+        {safe_py: safe_py.read_text(encoding="utf-8"), non_llm_py: non_llm_py.read_text(encoding="utf-8")},
+        50,
+    )
+    assert safe_hs["hits"]["llm-output-sink"] == []
+
+
+def test_llm_unsafe_tool_exec_positive_and_negative(tmp_path):
+    risky = tmp_path / "agent.py"
+    risky.write_text(
+        "from langchain_experimental.tools import PythonREPLTool\n"
+        "tool = PythonREPLTool()\n"
+        "agent = create_pandas_dataframe_agent(llm, df, allow_dangerous_code=True)\n",
+        encoding="utf-8",
+    )
+    safe = tmp_path / "safe_agent.py"
+    safe.write_text(
+        "from langchain_core.tools import tool\n"
+        "agent = load_agent(llm, allow_dangerous_code=False)\n",
+        encoding="utf-8",
+    )
+
+    risky_hs = recon.scan_hotspots(tmp_path, [risky], {risky: risky.read_text(encoding="utf-8")}, 50)
+    assert [h["loc"] for h in risky_hs["hits"]["llm-unsafe-tool-exec"]] == [
+        "agent.py:2",
+        "agent.py:3",
+    ]
+
+    safe_hs = recon.scan_hotspots(tmp_path, [safe], {safe: safe.read_text(encoding="utf-8")}, 50)
+    assert safe_hs["hits"]["llm-unsafe-tool-exec"] == []
+
+
+def test_llm_unauthenticated_call_positive_and_negative(tmp_path):
+    open_route = tmp_path / "open_ai.py"
+    open_route.write_text(
+        "from fastapi import FastAPI\n"
+        "from openai import OpenAI\n"
+        "app = FastAPI()\n"
+        "client = OpenAI()\n"
+        "@app.post('/chat')\n"
+        "def chat():\n"
+        "    return client.chat.completions.create(model='gpt-4o-mini', messages=[])\n",
+        encoding="utf-8",
+    )
+    protected_route = tmp_path / "protected_ai.py"
+    protected_route.write_text(
+        "from fastapi import Depends, FastAPI\n"
+        "from openai import OpenAI\n"
+        "app = FastAPI()\n"
+        "client = OpenAI()\n"
+        "@app.post('/chat')\n"
+        "def chat(user=Depends(get_current_user)):\n"
+        "    return client.chat.completions.create(model='gpt-4o-mini', messages=[])\n",
+        encoding="utf-8",
+    )
+    rate_limited_route = tmp_path / "limited_ai.py"
+    rate_limited_route.write_text(
+        "from flask import Flask\n"
+        "from anthropic import Anthropic\n"
+        "app = Flask(__name__)\n"
+        "@app.route('/ask', methods=['POST'])\n"
+        "@limiter.limit('10/minute')\n"
+        "def ask():\n"
+        "    return client.messages.create(model='claude-3-5-sonnet-latest', max_tokens=256, messages=[])\n",
+        encoding="utf-8",
+    )
+
+    open_hs = recon.scan_hotspots(
+        tmp_path, [open_route], {open_route: open_route.read_text(encoding="utf-8")}, 50
+    )
+    assert [h["loc"] for h in open_hs["hits"]["llm-unauthenticated-call"]] == ["open_ai.py:7"]
+
+    ok_hs = recon.scan_hotspots(
+        tmp_path,
+        [protected_route, rate_limited_route],
+        {
+            protected_route: protected_route.read_text(encoding="utf-8"),
+            rate_limited_route: rate_limited_route.read_text(encoding="utf-8"),
+        },
+        50,
+    )
+    assert ok_hs["hits"]["llm-unauthenticated-call"] == []
