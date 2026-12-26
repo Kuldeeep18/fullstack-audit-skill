@@ -553,7 +553,7 @@ FILE_RULE_LOCATORS = {
 }
 
 SECRET_RULES = [
-    ("secret-aws", R(r"\b(AKIA[0-9A-Z]{16})\b"), "AWS access key id"),
+    ("secret-aws", R(r"\b((?:AKIA|ASIA)[0-9A-Z]{16})\b"), "AWS access key id"),
     ("secret-stripe", R(r"\b((?:sk|rk)_(?:live|test)_[0-9A-Za-z]{10,})"), "Stripe secret/restricted key"),
     ("secret-github", R(r"\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})"), "GitHub token"),
     ("secret-slack", R(r"\b(xox[baprs]-[A-Za-z0-9-]{10,})"), "Slack token"),
@@ -564,7 +564,10 @@ SECRET_RULES = [
     ("secret-db-url", R(r"\b((?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss|amqp)://[^:\s/'\"]+:[^@\s/'\"]{3,}@)"), "Database URL with embedded password"),
     ("secret-assignment", R(r"(?i)\b[\w-]*?(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|password|passwd|pwd|private[_-]?key|admin[_-]?key|app[_-]?key)[\w-]*[\"']?\s*[:=]\s*[\"']([^\"'\s]{8,})[\"']"), "Hard-coded credential assignment"),
 ]
-PLACEHOLDER = re.compile(r"(?i)(process\.env|os\.environ|getenv|env\(|\$\{|<[^>]+>|your[_-]|xxx|changeme|change_me|example|placeholder|dummy|sample|test1234|password123|\*{4,}|redacted|replace|todo|fixme|^\.\.\.$)")
+ENV_SECRET_UNQUOTED = R(
+    r"(?i)^\s*(?:export\s+)?[\w.-]*(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|password|passwd|pwd|private[_-]?key|admin[_-]?key|app[_-]?key|stripe[_-]?key)[\w.-]*\s*=\s*([^\s#'\"`]{8,})"
+)
+PLACEHOLDER = re.compile(r"(?i)(process\.env|os\.environ|getenv|env\(|\$\{|<[^>]+>|your[_-]|xxx|changeme|change_me|example|placeholder|dummy|sample|test1234|password123|\*{4,}|redacted|replace|todo|fixme|^\.\.\.$|^\$[A-Za-z_])")
 
 
 def redact(value: str) -> str:
@@ -627,6 +630,8 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         rel = p.relative_to(root).as_posix()
         ext = p.suffix.lower()
         is_env = is_env_file(p.name)
+        is_env_tpl = is_env and is_env_template(p.name)
+        is_real_env = is_env and not is_env_tpl
         is_test = bool(TEST_PATH.search(rel))
         lines = text.splitlines()
 
@@ -641,7 +646,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 continue
             if rid == "supabase-service-role-client":
                 # only interesting in code that runs in the browser
-                if not re.search(r"['\"]use client['\"]|createBrowserClient|NEXT_PUBLIC_|import\.meta\.env\.VITE_", text):
+                if not re.search(r"['\"]use client['\"]|createBrowserClient|(?:NEXT_PUBLIC|VITE|REACT_APP|EXPO_PUBLIC|NUXT_PUBLIC|PUBLIC|GATSBY)_", text):
                     continue
             for lineno, line in enumerate(run_script_lines(lines) if rid == "gha-script-injection" else lines, 1):
                 if len(line) > 3000:
@@ -673,12 +678,35 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                         specific_values.add((lineno, value))
                     if rid == "secret-assignment" and PLACEHOLDER.search(value):
                         continue
-                    if rid == "secret-assignment" and re.fullmatch(r"[a-z_]+", value):
-                        continue  # identifiers, not secrets
+                    if rid == "secret-assignment" and re.fullmatch(r"[a-z_]+", value) and len(value) < 16:
+                        continue  # short identifiers, not secrets
                     shown = line.replace(value, redact(value))
                     counts[rid] += 1
                     if len(hits[rid]) < max_per_rule:
-                        hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_env})
+                        hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
+
+        if is_env:
+            for lineno, line in enumerate(lines, 1):
+                if len(line) > 3000 or line.lstrip().startswith("#"):
+                    continue
+                m = ENV_SECRET_UNQUOTED.search(line)
+                if not m:
+                    continue
+                value = m.group(1)
+                if any(ln == lineno and (v in value or value in v) for ln, v in specific_values):
+                    continue
+                if PLACEHOLDER.search(value):
+                    continue
+                if re.fullmatch(r"[a-z_]+", value) and len(value) < 16:
+                    continue
+                # Skip lines already recorded by quoted secret-assignment.
+                if any(h["loc"] == f"{rel}:{lineno}" for h in hits["secret-assignment"]):
+                    continue
+                specific_values.add((lineno, value))
+                shown = line.replace(value, redact(value))
+                counts["secret-assignment"] += 1
+                if len(hits["secret-assignment"]) < max_per_rule:
+                    hits["secret-assignment"].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
 
     split: dict[Path, list[str]] = {}
     for rid, p, lineno in supabase_sql_leads(root, files, texts):
@@ -1021,7 +1049,7 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
             w(f"- **{rid}**: {meta[rid][1]}  ({counts[rid]} hit{'s' if counts[rid] != 1 else ''})")
             for h in hits[rid]:
                 tag = " `[test/example]`" if h.get("test") else ""
-                tag += " `[.env]`" if h.get("env_file") else ""
+                tag += " `[.env]`" if h.get("env_file") else (" `[.env template]`" if h.get("env_template") else "")
                 w(f"  - `{h['loc']}`{tag}: `{h['line'].replace('`', chr(39))}`")
             if counts[rid] > len(hits[rid]):
                 w(f"  - ... {counts[rid] - len(hits[rid])} more (raise --max-per-rule)")
