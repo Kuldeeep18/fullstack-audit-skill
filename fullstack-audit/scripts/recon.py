@@ -286,6 +286,23 @@ def fs_route(rel: str, marker: str) -> str:
 
 REMIX_LOADER = re.compile(r"export\s+(?:async\s+)?(?:function|const)\s+(loader|clientLoader)\b")
 REMIX_ACTION = re.compile(r"export\s+(?:async\s+)?(?:function|const)\s+(action|clientAction)\b")
+NEXT_MIDDLEWARE = re.compile(r"export\s+(?:default\s+)?(?:async\s+)?(?:function|const)\s+(middleware)\b|export\s*\{\s*middleware\s*\}")
+NEXT_MATCHER = re.compile(r"matcher\s*:\s*(\[([\s\S]*?)\]|['\"]([^'\"\n]+)['\"])", re.I)
+GRAPHQL_RESOLVER_BLOCK = re.compile(
+    r"\b(Query|Mutation|Subscription)\s*:\s*\{([^}]*)\}",
+    re.I,
+)
+GRAPHQL_RESOLVER_FIELD = re.compile(r"(?:^|[,{]\s*)([A-Za-z_][\w]*)\s*:")
+GRAPHQL_SCHEMA_TYPE = re.compile(
+    r"\btype\s+(Query|Mutation|Subscription)\b\s*\{([^}]*)\}",
+    re.I,
+)
+GRAPHQL_SCHEMA_FIELD = re.compile(r"^\s*([A-Za-z_][\w]*)\b[^:\n]*:\s*[^\n]+", re.M)
+TRPC_ROUTER = re.compile(r"(?:createTRPCRouter|router)\s*\(\s*\{([\s\S]*?)\}\s*\)")
+TRPC_PROCEDURE = re.compile(r"(?:^|[,{])\s*([A-Za-z_][\w]*)\s*:")
+SOCKET_EVENT = re.compile(
+    r"(?:\bio\b|\b(?:ws|wss|socket|server)\b)\.on\s*\(\s*['\"]([^'\"]+)['\"]",
+)
 
 
 def remix_route(rel: str) -> str:
@@ -328,6 +345,39 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
         if not text:
             continue
         stem = p.stem.lower()
+        # Next.js middleware and framework auth guard/ middleware files are
+        # entry points even though they do not contain an HTTP route call.
+        is_next_middleware = stem == "middleware" and ext in JS
+        if is_next_middleware or (
+            ext in JS
+            and (
+                re.search(r"(?:^|/)(?:middleware|middlewares|guard|guards)(?:/|\.|$)", f"/{rel}", re.I)
+                or re.search(r"(?:middleware|guard)", stem, re.I)
+            )
+        ):
+            if is_next_middleware and NEXT_MIDDLEWARE.search(text):
+                matchers = []
+                matcher_match = NEXT_MATCHER.search(text)
+                if matcher_match:
+                    if matcher_match.group(2):
+                        matchers = re.findall(r"['\"]([^'\"]+)['\"]", matcher_match.group(2))
+                    elif matcher_match.group(3):
+                        matchers = [matcher_match.group(3)]
+                routes = matchers or ["/*"]
+                for route in routes:
+                    backend.append({
+                        "kind": "next middleware",
+                        "route": route,
+                        "methods": ["*"],
+                        "file": rel,
+                    })
+            elif re.search(r"(?:auth|guard|middleware)", rel, re.I):
+                backend.append({
+                    "kind": "middleware/guard",
+                    "route": "/*",
+                    "methods": ["*"],
+                    "file": rel,
+                })
         # Next.js / SvelteKit / Nuxt file-system routes
         if ext in JS:
             if "/app/" in f"/{rel}" and stem == "route":
@@ -376,6 +426,47 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
             if USE_SERVER.search(text):
                 names = [a or b for a, b in EXPORTED_FN.findall(text)]
                 actions.append({"file": rel, "exports": names[:20]})
+
+            # GraphQL: inventory both resolver maps and fields declared in SDL.
+            graphql_entries = {}
+            for block in GRAPHQL_RESOLVER_BLOCK.finditer(text):
+                operation = block.group(1).lower()
+                for field in GRAPHQL_RESOLVER_FIELD.findall(block.group(2)):
+                    key = (operation, field)
+                    graphql_entries[key] = ("graphql resolver", f"/graphql/{block.group(1)}.{field}", [operation.upper()])
+            for block in GRAPHQL_SCHEMA_TYPE.finditer(text):
+                operation = block.group(1).lower()
+                for field in GRAPHQL_SCHEMA_FIELD.findall(block.group(2)):
+                    key = (operation, field)
+                    graphql_entries.setdefault(key, ("graphql resolver", f"/graphql/{block.group(1)}.{field}", [operation.upper()]))
+            for route_kind, route, methods in graphql_entries.values():
+                backend.append({"kind": route_kind, "route": route, "methods": methods, "file": rel})
+
+            # tRPC: router({ procedure: publicProcedure... }) and
+            # createTRPCRouter({ procedure: ... }) declarations.
+            trpc_entries = set()
+            for router in TRPC_ROUTER.finditer(text):
+                for procedure in TRPC_PROCEDURE.findall(router.group(1)):
+                    trpc_entries.add(procedure)
+            for procedure in sorted(trpc_entries):
+                backend.append({
+                    "kind": "trpc router",
+                    "route": f"/trpc/{procedure}",
+                    "methods": ["*"],
+                    "file": rel,
+                })
+
+            # Socket.IO and ws/WebSocket entry points.
+            for event in dict.fromkeys(SOCKET_EVENT.findall(text)):
+                socket_name = re.search(r"\b(io|ws|wss|socket|server)\.on\s*\(\s*['\"]" + re.escape(event) + r"['\"]", text)
+                emitter = socket_name.group(1).lower() if socket_name else "socket"
+                kind = "websocket" if emitter in ("ws", "wss") else "socket.io"
+                backend.append({
+                    "kind": kind,
+                    "route": f"/{kind}/{event}",
+                    "methods": ["EVENT"],
+                    "file": rel,
+                })
         if ext in (".html", ".htm"):
             route = re.sub(r"^(?:public|static|www|dist|src)/", "", rel)
             route = "/" + re.sub(r"(?:^|/)index\.html?$", "", route)

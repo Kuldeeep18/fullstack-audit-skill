@@ -28,6 +28,20 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "fullstack-audit"
 SKILL_FILE = ROOT / "fullstack-audit.skill"
 MAX_DESCRIPTION = 1024
+TEXT_SUFFIXES = {
+    ".cfg", ".conf", ".css", ".cs", ".go", ".html", ".ini", ".java", ".js",
+    ".json", ".jsx", ".kt", ".md", ".mjs", ".php", ".py", ".rb", ".rs",
+    ".rules", ".sh", ".sql", ".svelte", ".toml", ".ts", ".tsx", ".txt",
+    ".vue", ".xml", ".yaml", ".yml",
+}
+
+
+def normalized_text_bytes(path):
+    """Return platform-independent bytes for packaged text files."""
+    data = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
 
 
 def parse_frontmatter(text):
@@ -97,7 +111,7 @@ def source_files(skill_dir=SKILL_DIR):
             continue
         if rel.name.startswith("._") or rel.suffix in {".pyc", ".pyo"}:
             continue
-        files[f"{skill_dir.name}/{rel.as_posix()}"] = path.read_bytes()
+        files[f"{skill_dir.name}/{rel.as_posix()}"] = normalized_text_bytes(path)
     return files
 
 
@@ -109,7 +123,12 @@ def check_skill_sync(skill_dir=SKILL_DIR, skill_file=SKILL_FILE):
     try:
         with zipfile.ZipFile(skill_file) as archive:
             names = [n for n in archive.namelist() if not n.endswith("/")]
-            packed = {name: archive.read(name) for name in names}
+            packed = {}
+            for name in names:
+                data = archive.read(name)
+                if Path(name).suffix.lower() in TEXT_SUFFIXES:
+                    data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+                packed[name] = data
     except zipfile.BadZipFile:
         return [f"{skill_file} is not a valid zip archive"]
     problems = []

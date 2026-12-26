@@ -22,6 +22,20 @@ DEFAULT_OUT = ROOT / "dist" / "fullstack-audit.skill"
 FIXED_DATE = (1980, 1, 1, 0, 0, 0)
 JUNK_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 JUNK_SUFFIXES = {".pyc", ".pyo"}
+TEXT_SUFFIXES = {
+    ".cfg", ".conf", ".css", ".cs", ".go", ".html", ".ini", ".java", ".js",
+    ".json", ".jsx", ".kt", ".md", ".mjs", ".php", ".py", ".rb", ".rs",
+    ".rules", ".sh", ".sql", ".svelte", ".toml", ".ts", ".tsx", ".txt",
+    ".vue", ".xml", ".yaml", ".yml",
+}
+
+
+def package_bytes(path):
+    """Read stable LF-normalized bytes for packaged text files."""
+    data = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
 
 
 def is_junk(rel):
@@ -66,7 +80,7 @@ def build(skill_dir=SKILL_DIR, out=DEFAULT_OUT):
             # mode, so Windows and Linux builds stay byte-identical.
             mode = 0o755 if Path(arcname).suffix in {".py", ".sh", ".mjs"} else 0o644
             info.external_attr = mode << 16
-            archive.writestr(info, path.read_bytes())
+            archive.writestr(info, package_bytes(path))
     return [arcname for arcname, _ in files]
 
 

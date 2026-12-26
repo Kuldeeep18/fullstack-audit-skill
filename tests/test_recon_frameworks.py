@@ -138,6 +138,39 @@ def test_framework_hotspots_fire(tmp_path):
     assert counts["xss-framework-raw"] == 2  # {@html} and v-html
 
 
+def test_middleware_graphql_trpc_and_socket_entrypoints(tmp_path):
+    write(tmp_path, "src/middleware.ts",
+          'export function middleware(request: Request) { return request; }\n'
+          'export const config = { matcher: ["/admin/:path*", "/api/private"] };\n')
+    write(tmp_path, "src/auth/guard.ts",
+          "export function canActivate() { return true; }\n")
+    write(tmp_path, "src/graphql/schema.ts",
+          "export const typeDefs = `type Query { users: [User!]! } "
+          "type Mutation { deleteUser(id: ID!): Boolean }`;")
+    write(tmp_path, "src/graphql/resolvers.ts",
+          "export const resolvers = { Query: { users: () => [] }, "
+          "Mutation: { deleteUser: () => true } };")
+    write(tmp_path, "src/trpc/router.ts",
+          "export const appRouter = createTRPCRouter({ "
+          "hello: publicProcedure.query(() => 'world'), "
+          "deleteUser: protectedProcedure.mutation(() => true) });")
+    write(tmp_path, "src/socket/server.ts",
+          'io.on("connection", (socket) => { socket.on("chat", () => {}); });\n'
+          'ws.on("message", () => {});')
+
+    _, routes, _ = scan(tmp_path)
+    backend = routes["backend"]
+    assert any(r["kind"] == "next middleware" and r["route"] == "/admin/:path*" for r in backend)
+    assert any(r["kind"] == "next middleware" and r["route"] == "/api/private" for r in backend)
+    assert any(r["kind"] == "middleware/guard" and r["route"] == "/*" for r in backend)
+    kinds = {(r["kind"], r["route"]) for r in backend}
+    assert ("graphql resolver", "/graphql/Query.users") in kinds
+    assert ("graphql resolver", "/graphql/Mutation.deleteUser") in kinds
+    assert ("trpc router", "/trpc/hello") in kinds
+    assert ("trpc router", "/trpc/deleteUser") in kinds
+    assert ("socket.io", "/socket.io/chat") in kinds
+    assert ("websocket", "/websocket/message") in kinds
+
 def test_safe_counterparts_do_not_fire(tmp_path):
     write(tmp_path, "svelte.config.js",
           "export default { kit: { csrf: { checkOrigin: true } } };\n")
