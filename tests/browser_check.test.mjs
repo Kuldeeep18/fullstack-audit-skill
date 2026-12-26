@@ -17,6 +17,48 @@ const broken = html('Broken fixture', `<h1>Broken local fixture</h1><div id="wid
 <div id="dup">First</div><div id="dup">Second</div><div id="clickable" onclick="void 0">Click me</div><vite-error-overlay></vite-error-overlay>
 <script>console.error('fixture console error'); console.warn('fixture console warning'); localStorage.setItem('authToken','synthetic-only'); fetch('/missing'); fetch('/dropped').catch(() => {}); throw new Error('fixture uncaught exception');</script>`);
 
+
+const a11y = html('Accessibility fixture', `<style>
+  body { background: white; color: black; }
+  #low { color: #aaa; }
+  #large { font-size: 24px; color: #949494; }
+  #large-bold { font-size: 19px; font-weight: 700; color: #949494; }
+  #small-bold { font-size: 18px; font-weight: 700; color: #949494; }
+  #layer { background: black; }
+  #alpha-layer { background: rgba(255,255,255,.5); }
+  #layered { color: #aaa; }
+  #alpha-text { color: rgba(0,0,0,.25); }
+  #gradient { background: linear-gradient(white, black); color: #aaa; }
+  #image-bg { background-image: url('/pixel.svg'); color: #aaa; }
+  #opacity { opacity: .5; }
+  #no-focus, #ring, #shadow, #border { outline: none; }
+  #ring:focus-visible { outline: 3px solid blue; }
+  #shadow:focus-visible { box-shadow: 0 0 0 3px blue; }
+  #border:focus-visible { border: 3px solid blue; }
+  #hidden-ring:focus-visible { outline: 3px solid transparent; }
+  .many-low { color: #888; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(1px); } }
+  #motion { animation: slide 1s linear infinite; }
+</style>
+<h1>Accessibility probes fixture</h1><p id="low">Low contrast</p>
+<p id="large">Large normal text</p><p id="large-bold">Large bold text</p>
+<p id="small-bold">Not large enough</p>
+<div id="layer"><div id="alpha-layer"><p id="layered">Layered contrast</p></div></div>
+<p id="alpha-text">Translucent foreground</p>
+<p id="gradient">Gradient background</p><p id="image-bg">Image background</p>
+<p id="opacity">Group opacity</p><div style="opacity:0"><p id="hidden-text" style="color:#fff">Hidden text</p></div>
+<button id="no-focus">Missing ring</button><button id="ring">Visible ring</button>
+<button id="shadow">Visible shadow</button><button id="border">Visible border</button>
+<button id="hidden-ring">Transparent ring</button><button id="native">Native focus</button><p id="motion">Running animation</p>
+${'<p class="many-low">Another low contrast paragraph</p>'.repeat(20)}`);
+const loop = html('Focus loop fixture', `<h1>Keyboard loop fixture</h1>
+<button id="loop-first">First button</button><button id="loop-next">Next button</button>
+<script>document.getElementById('loop-first').addEventListener('keydown', e => {
+  if (e.key === 'Tab') e.preventDefault();
+});</script>`);
+const many = html('Many controls', '<h1>Many keyboard stops</h1>' +
+  Array.from({ length: 60 }, (_, i) => `<button id="stop-${i}">Button ${i}</button>`).join(''));
+
 function fixtureServer() {
   return http.createServer((req, res) => {
     const route = new URL(req.url, 'http://localhost').pathname;
@@ -28,7 +70,7 @@ function fixtureServer() {
     }
     if (route === '/missing') { res.writeHead(404).end('Missing fixture'); return; }
     if (route === '/dropped') { req.socket.destroy(); return; }
-    const pages = { '/clean': clean, '/broken': broken, '/blank': html('Blank fixture', '') };
+    const pages = { '/clean': clean, '/broken': broken, '/blank': html('Blank fixture', ''), '/a11y': a11y, '/loop': loop, '/many': many };
     if (!(route in pages)) { res.writeHead(404).end('Unknown fixture'); return; }
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=utf-8',
@@ -62,6 +104,11 @@ test('invalid CLI arguments exit 2 and explain the problem', async () => {
   const invalid = await runCli(['ftp://localhost']);
   assert.equal(invalid.code, 2);
   assert.match(invalid.stderr, /Base URL must start with http/);
+  for (const args of [['--a11y-tab-limit'], ['--a11y-tab-limit', '0'], ['--a11y-tab-limit', '51'], ['--a11y-tab-limit', '3.5']]) {
+    const invalidLimit = await runCli(['http://localhost', ...args]);
+    assert.equal(invalidLimit.code, 2);
+    assert.match(invalidLimit.stderr, /a11y-tab-limit/);
+  }
 });
 
 test('browser_check CLI reports clean and broken routes in desktop and mobile', { timeout: 90000 }, async (t) => {
@@ -121,6 +168,12 @@ test('browser_check CLI reports clean and broken routes in desktop and mobile', 
       assert.deepEqual(good.a11y.unnamed, []);
       assert.deepEqual(good.a11y.unlabeled, []);
       assert.deepEqual(good.overflowOffenders, []);
+      assert.deepEqual(good.contrastIssues, []);
+      assert.equal(good.contrastUnverifiable, 0);
+      assert.equal(good.contrastProbe.status, 'complete');
+      assert.deepEqual(good.focusIssues, []);
+      assert.equal(good.focusProbe.status, viewport === 'desktop' ? 'complete' : 'disabled');
+      if (viewport === 'desktop') assert.equal(good.reducedMotion.activeAnimations, 0);
       assert.ok(good.docWidth <= good.viewportWidth + 1);
       const blank = records.find((r) => r.route === '/blank');
       assert.equal(blank.bodyTextLength, 0);
@@ -166,6 +219,71 @@ test('browser_check CLI reports clean and broken routes in desktop and mobile', 
     assert.match(summary, /images without alt/);
     assert.ok(!summary.includes('synthetic-only'));
     assert.ok(!JSON.stringify(report).includes('synthetic-only'));
+  } finally {
+    if (server.listening) await new Promise((resolve, reject) => server.close((e) => e ? reject(e) : resolve()));
+    await rm(out, { recursive: true, force: true });
+  }
+});
+
+test('deep accessibility probes report contrast and focus findings, limits and opt-out', { timeout: 90000 }, async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'browser-check-a11y-'));
+  const server = fixtureServer();
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const baseUrl = `http://127.0.0.1:${server.address().port}`;
+    const run = await runCli([baseUrl, '--routes', '/a11y,/loop,/many', '--viewports', 'desktop', '--out', out]);
+    const missingDependency = run.code === 3 && /Playwright not found/.test(run.stderr);
+    const missingBrowser = run.code === 4 && /Could not launch Chromium:.*Executable doesn't exist/.test(run.stderr);
+    if ((missingDependency || missingBrowser) && process.env.REQUIRE_CHROMIUM !== '1') {
+      t.skip(missingDependency ? 'Playwright is not installed' : 'Chromium is not installed');
+      return;
+    }
+    assert.equal(run.code, 0, run.stderr || run.stdout);
+    const report = JSON.parse(await readFile(path.join(out, 'results.json'), 'utf8'));
+    const summary = await readFile(path.join(out, 'summary.md'), 'utf8');
+    const [a, l, m] = report.results;
+    assert.equal(a.contrastProbe.status, 'complete');
+    assert.equal(a.contrastIssues.length, 15);
+    assert.ok(a.contrastProbe.failures > a.contrastIssues.length);
+    assert.ok(a.contrastIssues.every((issue, i, all) => i === 0 || all[i-1].ratio <= issue.ratio));
+    const low = a.contrastIssues.find((issue) => issue.selector === '#low');
+    assert.equal(low.threshold, 4.5);
+    assert.ok(Math.abs(low.ratio - 2.323) < .01);
+    assert.equal(low.fg, 'rgb(170, 170, 170)');
+    assert.equal(low.bg, 'rgb(255, 255, 255)');
+    assert.equal(low.text, 'Low contrast');
+    const layered = a.contrastIssues.find((issue) => issue.selector === '#layered');
+    assert.equal(layered.bg, 'rgb(127.5, 127.5, 127.5)');
+    assert.ok(layered.ratio < 2);
+    assert.ok(a.contrastIssues.some((issue) => issue.selector === '#alpha-text'));
+    assert.ok(a.contrastIssues.some((issue) => issue.selector === '#small-bold' && issue.threshold === 4.5));
+    assert.ok(!a.contrastIssues.some((issue) => ['#large', '#large-bold', '#gradient', '#image-bg', '#opacity', '#hidden-text'].includes(issue.selector)));
+    assert.equal(a.contrastUnverifiable, 3);
+    assert.equal(a.focusProbe.status, 'complete');
+    assert.equal(a.reducedMotion.status, 'complete');
+    assert.equal(a.reducedMotion.activeAnimations, 1);
+    assert.deepEqual(a.focusIssues.filter((issue) => issue.type === 'no-visible-focus-indicator').map((issue) => issue.selector),
+      ['#no-focus', '#hidden-ring']);
+    assert.ok(l.focusIssues.some((issue) => issue.selector === '#loop-first' && issue.type === 'possible-focus-loop'));
+    assert.equal(m.focusProbe.status, 'limited');
+    assert.equal(m.focusProbe.tabStops, 40);
+    assert.match(summary, /text contrast: .* suspected failures/);
+    assert.match(summary, /#low: 2\.323:1 \(requires 4\.5:1\)/);
+    assert.match(summary, /#no-focus: no-visible-focus-indicator/);
+    const limited = await runCli([baseUrl, '--routes', '/many', '--viewports', 'desktop', '--out', out, '--a11y-tab-limit', '3']);
+    assert.equal(limited.code, 0, limited.stderr);
+    const limitedRecord = JSON.parse(await readFile(path.join(out, 'results.json'), 'utf8')).results[0];
+    assert.equal(limitedRecord.focusProbe.tabStops, 3);
+    assert.equal(limitedRecord.focusProbe.status, 'limited');
+    const disabled = await runCli([baseUrl, '--routes', '/a11y', '--viewports', 'desktop', '--out', out, '--no-a11y-deep']);
+    assert.equal(disabled.code, 0, disabled.stderr);
+    const disabledRecord = JSON.parse(await readFile(path.join(out, 'results.json'), 'utf8')).results[0];
+    assert.deepEqual(disabledRecord.contrastIssues, []);
+    assert.deepEqual(disabledRecord.focusIssues, []);
+    assert.equal(disabledRecord.contrastProbe.status, 'disabled');
+    assert.equal(disabledRecord.focusProbe.status, 'disabled');
+    assert.equal(disabledRecord.reducedMotion.status, 'disabled');
   } finally {
     if (server.listening) await new Promise((resolve, reject) => server.close((e) => e ? reject(e) : resolve()));
     await rm(out, { recursive: true, force: true });
