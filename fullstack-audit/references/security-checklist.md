@@ -19,6 +19,7 @@ Use this as a map of where to look, not as a list to tick. For each class: where
 14. Abuse limits (brute force, SMS/email pumping, expensive endpoints)
 15. Dependencies and supply chain
 16. Client-side specifics
+17. AI / LLM integrations
 
 ---
 
@@ -165,3 +166,16 @@ Report only with a concrete gain: brute-forcing short OTPs or reset codes, SMS/e
 - Client-side-only authorization: route guards, hidden buttons, feature flags. The finding is on the API that doesn't enforce it.
 - Sensitive data cached by a service worker or shared CDN cache (authenticated pages cached publicly: `Cache-Control: public` or framework caching on personalized responses).
 - Third-party scripts with full page access on login/payment pages.
+
+## 17. AI / LLM integrations
+**CWE-74, 94, 79, 89, 285, 770** (OWASP LLM01, LLM02, LLM05, LLM06, LLM10)
+
+Where it hides: chat endpoints, RAG pipelines, support/email summarizers, SQL/code assistants, and tool-calling agents.
+
+- **Indirect prompt injection**: untrusted content (uploaded files, web pages, emails, support tickets, database rows, RAG chunks) concatenated into prompts alongside system instructions. Treat external data as untrusted input—never let text inside retrieved documents authorize actions or override system instructions.
+- **Excessive agency and unsafe tool execution**: LLM-selected tool calls invoking state-changing APIs, shell/Python REPL tools (`PythonREPLTool`, `ShellTool`), or raw SQL agents (`create_sql_agent`) without strict tool allowlists, argument schema validation, human confirmation for destructive operations, and server-side per-user authorization inside every tool handler.
+- **Insecure output handling**: passing model output directly into `innerHTML`, `dangerouslySetInnerHTML`, `mark_safe` / `Markup` / `| safe`, raw Markdown-to-HTML renderers, SQL strings, shell commands, or `eval`/`exec` without escaping, sanitizing, or parameterizing.
+- **System-prompt and cross-tenant PII leakage**: secrets, internal rules, or other users' embeddings returned when vector stores lack `tenant_id`/`user_id` filters, caches aren't scoped per tenant, or verbose tool errors reflect prompt context.
+- **Token and cost abuse limits**: unauthenticated or unthrottled AI endpoints, missing `max_tokens`/input-size caps, or unlimited agent loop iterations that allow credit exhaustion.
+
+Kills it: read-only allowlisted tools that enforce caller ownership/tenancy inside the tool backend, HTML/Markdown sanitizers (or framework auto-escaping) on rendered output, parameterized queries instead of generated raw SQL, and authenticated rate-limited routes with bounded `max_tokens`.

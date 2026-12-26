@@ -12,7 +12,7 @@ See `SKILL-RESEARCH.md` for the 1,851 installed skill files that were surveyed a
 fullstack-audit/
 ├── SKILL.md                         workflow: recon → split surface → hunt → verify → severity → report → (fix)
 ├── references/
-│   ├── security-checklist.md        16 vulnerability classes: where they hide, what kills them, safe proofs
+│   ├── security-checklist.md        17 vulnerability classes: where they hide, what kills them, safe proofs
 │   ├── frontend-checklist.md        rendered checks, states, forms, responsive, a11y, Playwright recipes
 │   ├── verification-and-severity.md the refutation test, proof recipes, severity rubric and calibration
 │   ├── report-template.md           report structure and writing rules
