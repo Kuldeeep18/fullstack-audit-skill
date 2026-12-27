@@ -58,6 +58,7 @@ Load the stack reference that matches the recon result. Each one lists traps spe
 - Python (Django, Flask, FastAPI): `references/stacks/python-web.md`
 - PHP (Laravel, WordPress, plain PHP): `references/stacks/php-laravel-wordpress.md`
 - Ruby on Rails: `references/stacks/rails.md`
+- ASP.NET Core (MVC, Web API, Minimal APIs, Razor Pages, Blazor): `references/stacks/aspnet-core.md`
 
 ## Phase 2: Split the attack surface
 

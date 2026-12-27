@@ -54,13 +54,15 @@ SKIP_FILES = {
     "Pipfile.lock", "Gemfile.lock", "bun.lockb", "bun.lock", "go.sum", "Cargo.lock",
 }
 JS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte", ".astro"}
-MARKUP = {".html", ".htm", ".ejs", ".hbs", ".handlebars", ".pug", ".njk", ".jinja", ".jinja2", ".j2", ".twig", ".liquid", ".erb"}
+CS = {".cs"}
+RAZOR = {".cshtml", ".razor"}
+MARKUP = {".html", ".htm", ".ejs", ".hbs", ".handlebars", ".pug", ".njk", ".jinja", ".jinja2", ".j2", ".twig", ".liquid", ".erb", ".cshtml", ".razor"}
 PY = {".py"}
 PHP = {".php", ".phtml"}
 RB = {".rb"}
 SQL = {".sql"}
 CSS = {".css", ".scss", ".sass", ".less"}
-CONF = {".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".xml", ".properties", ".rules", ".tf"}
+CONF = {".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".xml", ".properties", ".rules", ".tf", ".csproj"}
 SOURCE = JS | MARKUP | PY | PHP | RB | SQL | CSS | {".go", ".java", ".kt", ".cs", ".rs"}
 SPECIAL_NAMES = {"dockerfile", "docker-compose.yml", "docker-compose.yaml", "procfile", "makefile", "gemfile", "pipfile", "go.mod"}
 REQUIREMENTS_NAME = re.compile(r"requirements(?:[-_].*)?\.(?:txt|in)$")
@@ -304,6 +306,18 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
                 add("Ruby on Rails", rel)
         elif name == "go.mod":
             add("Go", rel)
+        elif name.endswith(".csproj"):
+            text = get_text(p)
+            if "Microsoft.NET.Sdk.Web" in text or "Microsoft.AspNetCore" in text:
+                add("ASP.NET Core", rel)
+            if "Microsoft.EntityFrameworkCore" in text:
+                add("Entity Framework Core", rel)
+            if "Microsoft.AspNetCore.Identity" in text:
+                add("ASP.NET Core Identity", rel)
+            if "Microsoft.AspNetCore.Authentication.JwtBearer" in text:
+                add("ASP.NET Core JWT Bearer", rel)
+            if "Swashbuckle.AspNetCore" in text or "Microsoft.AspNetCore.OpenApi" in text:
+                add("OpenAPI / Swagger (.NET)", rel)
         elif name == "wp-config.php" or "/wp-content/" in f"/{rel}" or name == "wp-config-sample.php":
             add("WordPress", rel.split("/wp-content/")[0] + "/wp-content" if "/wp-content/" in f"/{rel}" else rel)
         elif name in ("firebase.json", "firestore.rules", "database.rules.json", "storage.rules"):
@@ -479,6 +493,21 @@ def rails_routes(text: str) -> list[tuple[str, str]]:
         if re.search(r"\bdo(\s*\|.*\|)?\s*$", line) or re.match(r"\s*(if|unless|case)\b", line):
             blocks.append(inside)
     return found
+ASPNET_CONTROLLER_ROUTE = re.compile(r"\[Route\(\s*\"([^\"]*)\"")
+ASPNET_HTTP_ATTR = re.compile(r"\[Http(Get|Post|Put|Patch|Delete|Head|Options)(?:\(\s*\"([^\"]*)\"[^)]*\))?\]")
+ASPNET_MINIMAL_API = re.compile(r"\b(?:app|\w*group|builder|routes|endpoints)\.(Map(?:Get|Post|Put|Patch|Delete|Methods))\(\s*\"([^\"]+)\"", re.I)
+
+
+def _join_aspnet_route(prefix: str, suffix: str) -> str:
+    prefix = (prefix or "").strip("/")
+    suffix = (suffix or "").strip("/")
+    if not prefix and not suffix:
+        return "/"
+    if not prefix:
+        return "/" + suffix
+    if not suffix:
+        return "/" + prefix
+    return "/" + prefix + "/" + suffix
 
 
 def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
@@ -544,6 +573,36 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
             if USE_SERVER.search(text):
                 names = [a or b for a, b in EXPORTED_FN.findall(text)]
                 actions.append({"file": rel, "exports": names[:20]})
+        if ext in CS:
+            lines = text.splitlines()
+            ctrl_match = re.search(r"\bclass\s+(\w+)Controller\b", text)
+            ctrl_name = ctrl_match.group(1) if ctrl_match else ""
+            controller_prefix = ""
+            for lineno, line in enumerate(lines, 1):
+                stripped = line.strip()
+                if stripped.startswith("//"):
+                    continue
+                route_attr = ASPNET_CONTROLLER_ROUTE.search(line)
+                if route_attr and ctrl_match and lineno <= text[:ctrl_match.start()].count("\n") + 1:
+                    raw_prefix = route_attr.group(1)
+                    if ctrl_name:
+                        raw_prefix = re.sub(r"\[controller\]", ctrl_name, raw_prefix, flags=re.I)
+                    controller_prefix = raw_prefix
+                    continue
+                http_attr = ASPNET_HTTP_ATTR.search(line)
+                if http_attr:
+                    method = http_attr.group(1).upper()
+                    suffix = http_attr.group(2) or ""
+                    full_route = _join_aspnet_route(controller_prefix, suffix)
+                    backend.append({"kind": "aspnet controller", "route": full_route, "methods": [method], "file": f"{rel}:{lineno}"})
+                    continue
+                if route_attr and not controller_prefix:
+                    backend.append({"kind": "aspnet route", "route": _join_aspnet_route("", route_attr.group(1)), "methods": ["*"], "file": f"{rel}:{lineno}"})
+                minimal = ASPNET_MINIMAL_API.search(line)
+                if minimal:
+                    verb = minimal.group(1).removeprefix("Map").removeprefix("map").upper()
+                    method = "*" if verb == "METHODS" else verb
+                    backend.append({"kind": "aspnet minimal api", "route": minimal.group(2), "methods": [method], "file": f"{rel}:{lineno}"})
         if ext in (".html", ".htm"):
             route = re.sub(r"^(?:public|static|www|dist|src)/", "", rel)
             route = "/" + re.sub(r"(?:^|/)index\.html?$", "", route)
@@ -713,6 +772,14 @@ RULES = [
         "LLM agent enabled with dangerous code/shell/SQL execution tool: restrict tools to allowlisted actions with per-user authz and confirmation.",
         LLM_FILE_RE,
     ),
+    # --- ASP.NET Core ---
+    ("aspnet-allow-anonymous", "Auth / access control", CS, R(r"\[AllowAnonymous\]|\.AllowAnonymous\("), "Explicitly bypasses [Authorize] / fallback auth policy: confirm this endpoint is meant to be public."),
+    ("aspnet-ef-raw-sql", "SQL injection", CS, R(r"\b(?:FromSqlRaw|ExecuteSqlRaw)\(\s*(?:\$[\"']|[^,\n)]*\+\s*\w)"), "EF Core raw SQL built with interpolation or concatenation: use FromSqlInterpolated/FromSql or SqlParameter bindings."),
+    ("aspnet-razor-html-raw", "XSS", CS | RAZOR, R(r"@?Html\.Raw\(|\(MarkupString\)"), "Raw HTML output in Razor/Blazor: verify the value is constant or strictly sanitized."),
+    ("aspnet-ignore-antiforgery", "CSRF", CS, R(r"\[IgnoreAntiforgeryToken\]"), "Antiforgery check disabled: safe only if the endpoint does not rely on cookie authentication."),
+    ("aspnet-cors-permissive", "CORS / misconfig", CS, R(r"SetIsOriginAllowed\s*\([^)]*=>\s*true\)|AllowAnyOrigin\s*\("), "Permissive CORS origin rule: never pair with AllowCredentials() on authenticated APIs."),
+    ("aspnet-jwt-validation-off", "Auth / JWT", CS, R(r"\bValidate(?:IssuerSigningKey|Issuer|Audience|Lifetime)\s*=\s*false\b"), "JWT validation check disabled in TokenValidationParameters: tokens may be forged or replayed."),
+    ("aspnet-tls-bypass", "TLS / misconfig", CS, R(r"ServerCertificateCustomValidationCallback\s*=\s*[^;\n]*=>\s*true"), "TLS certificate validation disabled: susceptible to MITM attacks outside local dev."),
 ]
 
 # Shared fragments for concurrency / TOCTOU file-level leads.
