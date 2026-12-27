@@ -2,7 +2,7 @@
 
 ![WOCS 2026](https://img.shields.io/badge/WOCS-2026-0ea5e9?style=for-the-badge)
 
-Finds real, evidence-backed **security vulnerabilities** (frontend and backend) and **frontend bugs** in web apps you own, then writes a report with proof, severity and a concrete fix for each. It works with React/Next.js/Vue, Node (Express/Nest/Fastify), Python (Django/Flask/FastAPI), PHP (Laravel/WordPress) and Supabase/Firebase.
+Finds real, evidence-backed **security vulnerabilities** (frontend and backend) and **frontend bugs** in web apps you own, then writes a report with proof, severity and a concrete fix for each. It works with React/Next.js/Vue, SvelteKit/Nuxt/Remix, Node (Express/Nest/Fastify), Python (Django/Flask/FastAPI), PHP (Laravel/WordPress) and Supabase/Firebase.
 
 See `SKILL-RESEARCH.md` for the 1,851 installed skill files that were surveyed and what was borrowed from each.
 
@@ -18,7 +18,7 @@ fullstack-audit/
 │   ├── report-template.md           report structure and writing rules
 │   ├── fixing.md                    fix-and-verify contract (only when asked to fix)
 │   └── stacks/                      framework traps + common false positives
-│       ├── nextjs-react.md  node-express.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md
+│       ├── nextjs-react.md  node-express.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md  sveltekit-nuxt-remix.md
 ├── scripts/
 │   ├── recon.py                     stack detection, route inventory, risky-pattern hotspots (secrets redacted)
 │   └── browser_check.mjs            Playwright smoke QA at desktop + mobile: errors, overflow, a11y, headers, screenshots
@@ -26,7 +26,23 @@ fullstack-audit/
     ├── full-audit-shop-app/         Node shop: SQLi, IDOR, mass assignment, XSS, traversal, + 6 UI bugs
     ├── notes-app-calibration/       mostly safe app full of bait + a prompt-injection comment hiding an IDOR
     ├── supabase-rls-audit/          Next.js + Supabase: missing RLS, exposed service-role key, weak policies
+    ├── php-web-audit/               PHP app with planted vulnerabilities and an answer key
+    ├── python-api-audit/            Python API app with planted vulnerabilities and an answer key
     └── sveltekit-audit/             SvelteKit: CSRF off, unsigned/weak session cookie, +server.ts bypass, XSS, open redirect, load leak
+```
+
+Repository root, outside the skill folder:
+
+```
+├── fullstack-audit.skill   packaged skill for Claude.ai (built from fullstack-audit/, evals excluded)
+├── scripts/
+│   ├── package_skill.py    builds fullstack-audit.skill from fullstack-audit/
+│   └── ci_checks.py        CI checks: SKILL.md frontmatter, .skill matches the folder, recon.py smoke test on the eval apps
+├── tests/                  pytest suite for recon.py, the installers and packaging, plus browser_check.test.mjs
+├── install.sh              installer for macOS / Linux / Git Bash
+├── install.ps1             installer for Windows PowerShell
+├── pyproject.toml          ruff lint configuration
+└── MERGING_RULES.md        WOCS contribution, claiming and merge rules
 ```
 
 ## Install
@@ -63,6 +79,31 @@ The scripts also run standalone:
 ```bash
 python fullstack-audit/scripts/recon.py path/to/repo --out recon.md
 node fullstack-audit/scripts/browser_check.mjs http://localhost:3000 --routes /,/login,/dashboard --out ./audit-browser
+```
+
+`recon.py` options:
+
+- `--out FILE`: write the Markdown report to FILE (default: print to stdout)
+- `--json FILE`: also write a machine-readable JSON report
+- `--sarif FILE`: also write SARIF 2.1.0 for GitHub Code Scanning and IDEs; add `--sarif-exclude-tests` to omit leads in test, fixture and mock files
+- `--baseline FILE`: compare against an earlier `--json` report and emit only new leads; add `--fail-on-new` to exit with status 1 when new non-test leads appear (requires `--baseline`)
+- `--max-per-rule N`: limit the hits listed per rule (default 30)
+- `--exclude PATTERN`: skip names, paths or globs (repeatable or comma-separated, see below)
+
+`browser_check.mjs` options:
+
+- `--routes /,/login`: routes to visit
+- `--out DIR`: output folder
+- `--viewports desktop,mobile`: viewports to test
+- `--timeout MS`: per-page timeout in milliseconds (for example `20000`)
+- `--full-page`: capture full-page screenshots
+- `--storage-state state.json`: reuse a saved browser session, for example a logged-in one
+- `--header "Authorization: Bearer x"`: send an extra request header (repeatable)
+
+**Git Bash on Windows:** Git Bash rewrites arguments that start with `/` into Windows paths (`/login` becomes `C:/Program Files/Git/login`). Set `MSYS_NO_PATHCONV=1` before running `browser_check.mjs`, or pass routes without the leading slash:
+
+```bash
+MSYS_NO_PATHCONV=1 node fullstack-audit/scripts/browser_check.mjs http://localhost:3000 --routes /,/login
 ```
 
 The browser check also samples computed text contrast (WCAG AA: 4.5:1 for
@@ -128,4 +169,4 @@ This project participates in **Winter of Code Social (WOCS) 2026**.
   - [`level 2`](https://github.com/Kuldeeep18/fullstack-audit-skill/issues?q=is%3Aissue+is%3Aopen+label%3Awocs+label%3A%22level+2%22): moderate, multi-file changes (5 points)
   - [`level 3`](https://github.com/Kuldeeep18/fullstack-audit-skill/issues?q=is%3Aissue+is%3Aopen+label%3Awocs+label%3A%22level+3%22): complex features or new stack support (11 points)
 
-**Before you start:** comment on an unassigned `wocs` issue to ask for it, and wait until the maintainer assigns you. Work on one issue at a time. Open your PR against `main` and link the issue with `Closes #<number>`. Issues without the `wocs` label are maintainer tasks.
+**Before you start:** star the repository, then comment `/assign` on an unassigned `wocs` issue (or ask for it in a comment) and wait until the maintainer assigns you. Work on one issue at a time: an assigned issue with no linked open PR after 24 hours is unassigned. Open your PR against `main`, link the issue with `Closes #<number>`, and make sure the `wocs` and level labels are on the PR before it merges. See [`MERGING_RULES.md`](MERGING_RULES.md) for the full rules. Issues without the `wocs` label are maintainer tasks.
