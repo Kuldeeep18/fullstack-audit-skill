@@ -101,6 +101,22 @@ Before testing, write one line per flow: `entry route -> user action -> expected
 
 **Angular**: subscriptions never unsubscribed, change detection not triggered by mutations outside the zone.
 
+**Svelte / SvelteKit**
+- `$effect` or `onMount` registering listeners, intervals, or subscriptions without returning a cleanup function.
+- Unkeyed `{#each}` blocks (`{#each items as item}` instead of `(item.id)`) causing stale DOM/state reuse on reorder, filter, or delete.
+- Module-level `writable()` stores shared across SSR requests, leaking one user's state to another.
+- Progressive-enhancement forms (`use:enhance`) without pending/disabled submit state, allowing double submission.
+
+**Nuxt**
+- `useFetch` / `useAsyncData` key collisions returning stale or wrong-entity data across dynamic route params.
+- Module-level shared state instead of SSR-safe `useState()`, leaking state across requests.
+- Hydration mismatches from `v-if` or browser-only globals (`window`, `localStorage`) outside `<ClientOnly>`.
+
+**Remix / React Router**
+- Forms missing `useNavigation().state` pending checks to disable submit buttons during submission.
+- `useFetcher` race conditions or missing/stale error handling when multiple fetchers run concurrently.
+- Client loaders or optimistic UI not rolling back when an `action` returns an error.
+
 **Plain JS / jQuery**: event handlers bound twice after re-render, globals clobbered, `innerHTML` rebuilds losing focus and listeners.
 
 ## 10. Interaction recipes (Playwright, run outside the repo)
