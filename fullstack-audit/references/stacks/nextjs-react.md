@@ -8,7 +8,8 @@
 - **Env vars:** anything prefixed `NEXT_PUBLIC_` is inlined into the client bundle. Private keys there are exposed. Server modules imported into client components can drag secrets along; the `server-only` package prevents this, so its absence in modules that read secrets is a lead.
 - **Caching personalized data:** `fetch` caching, `unstable_cache`, `"use cache"`, `revalidate` or a CDN `Cache-Control: public` on routes that read cookies/session can serve one user's data to another. Check that authenticated responses are dynamic or keyed per user.
 - **`redirect(userInput)`** or `NextResponse.redirect(new URL(param, req.url))` with an absolute user URL is an open redirect.
-- **Image optimizer:** `images.remotePatterns` / `domains` with broad wildcards lets anyone use your server to fetch and resize arbitrary hosts (abuse, sometimes SSRF).
+- **Image optimizer:** `images.remotePatterns` / `domains` with broad wildcards lets anyone use your server to fetch and resize arbitrary hosts (abuse, sometimes SSRF). Setting `images.dangerouslyAllowSVG: true` without `contentDispositionType: 'attachment'` and a strict `contentSecurityPolicy` (e.g. `"default-src 'self'; script-src 'none'; sandbox;"`) allows attackers to serve active inline SVGs (stored XSS) through `/_next/image`.
+- **Server Actions `allowedOrigins`:** `experimental.serverActions.allowedOrigins` (or `serverActions.allowedOrigins`) containing `'*'` or overly broad wildcard host patterns weakens Next.js's built-in Server Action CSRF origin defense.
 - **Rewrites/proxies** to a host built from user input.
 - **`headers()`/`cookies()` trust:** `x-forwarded-for`, `host` and similar headers are attacker-controlled unless your platform overwrites them; don't use them for auth decisions or reset links.
 
@@ -42,6 +43,7 @@
 - Forms with Server Actions: `useFormStatus` not used, so the button stays enabled and double-submits.
 
 ## Common false positives
+- `dangerouslyAllowSVG: true` paired with `contentDispositionType: 'attachment'` and a strict `contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;"` on `images` in `next.config.*`.
 - `dangerouslySetInnerHTML` with a constant string or output of a sanitizer you've verified (DOMPurify on the final HTML).
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_FIREBASE_API_KEY`, Stripe `pk_`: designed to be public.
 - JSX text interpolation `{userInput}`: React escapes it.
