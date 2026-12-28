@@ -658,6 +658,51 @@ def clip(line: str, n: int = 170) -> str:
     return line if len(line) <= n else line[: n - 3] + "..."
 
 
+JWT_LITERAL_SECRET = re.compile(r"""jwt\.(?:sign|verify)\s*\([^);]*?,\s*(["'`])([^"'`]+)\1""")
+
+
+def redact_line(line: str) -> str:
+    """Redact every secret span on a line, not just the one that matched a rule.
+
+    A snippet is emitted per hit, so redacting only the matched value leaks any
+    second secret sharing the line, and RULES hits (e.g. jwt-hardcoded-secret)
+    would print literal credentials verbatim.
+    """
+    spans: list[tuple[int, int, str]] = []
+    for rid, rx, _note in SECRET_RULES:
+        for m in rx.finditer(line):
+            value = m.group(1)
+            if rid == "secret-assignment":
+                if PLACEHOLDER.search(value):
+                    continue
+                if re.fullmatch(r"[a-z_]+", value) and len(value) < 16:
+                    continue  # short identifiers, not secrets
+            spans.append((m.start(1), m.end(1), value))
+    env_match = ENV_SECRET_UNQUOTED.search(line)
+    if env_match and not PLACEHOLDER.search(env_match.group(1)):
+        value = env_match.group(1)
+        if not (re.fullmatch(r"[a-z_]+", value) and len(value) < 16):
+            spans.append((env_match.start(1), env_match.end(1), value))
+    for m in JWT_LITERAL_SECRET.finditer(line):
+        spans.append((m.start(2), m.end(2), m.group(2)))
+    if not spans:
+        return line
+    # Longest span first at each start so overlapping matches (db-url inside an
+    # assignment value) redact once, widest coverage wins.
+    spans.sort(key=lambda s: (s[0], -(s[1] - s[0])))
+    kept: list[tuple[int, int, str]] = []
+    covered_until = -1
+    for start, end, value in spans:
+        if start < covered_until:
+            continue
+        kept.append((start, end, value))
+        covered_until = end
+    out = line
+    for start, end, value in reversed(kept):
+        out = out[:start] + redact(value) + out[end:]
+    return out
+
+
 def run_script_lines(lines: list[str]) -> list[str]:
     """Blank every workflow line outside run:/script: values, keeping line numbers."""
     out, key_col = [], None
@@ -694,7 +739,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
     def record(rid, rel, lineno, line):
         counts[rid] += 1
         if len(hits[rid]) < max_per_rule:
-            hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(line), "test": bool(TEST_PATH.search(rel))})
+            hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(redact_line(line)), "test": bool(TEST_PATH.search(rel))})
 
     for p in files:
         text = texts.get(p, "")
@@ -753,7 +798,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                         continue
                     if rid == "secret-assignment" and re.fullmatch(r"[a-z_]+", value) and len(value) < 16:
                         continue  # short identifiers, not secrets
-                    shown = line.replace(value, redact(value))
+                    shown = redact_line(line)
                     counts[rid] += 1
                     if len(hits[rid]) < max_per_rule:
                         hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
@@ -776,7 +821,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 if any(h["loc"] == f"{rel}:{lineno}" for h in hits["secret-assignment"]):
                     continue
                 specific_values.add((lineno, value))
-                shown = line.replace(value, redact(value))
+                shown = redact_line(line)
                 counts["secret-assignment"] += 1
                 if len(hits["secret-assignment"]) < max_per_rule:
                     hits["secret-assignment"].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
