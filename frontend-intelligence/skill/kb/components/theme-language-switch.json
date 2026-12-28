@@ -1,0 +1,348 @@
+[
+ {
+  "id": "language-menu-glass-code-tick",
+  "name": "Language menu with native names, codes and a ticked white row",
+  "category": "theme-language-switch",
+  "styles": [
+   "glassmorphism",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "language-toggle",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "radix"
+  ],
+  "industries": [
+   "telecom",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "site in four to ten languages",
+   "region or currency choice in a header"
+  ],
+  "avoid_when": "Avoid above about ten languages; use a searchable dialog. Do not use flags for languages.",
+  "purpose": "Lets people find their language by its own name and see which one is active, without leaving the page.",
+  "anatomy": "Trigger: globe icon, two-letter code, chevron. Panel: one row per language with the native name at left and the grey code at right. The active row is a white rounded block with bold text and a red tick after the code.",
+  "layout": "Panel 288px wide and 358px tall for six languages, placed just under the header trigger near the right side of the page. Rows about 56px apart.",
+  "typography_color": "Names about 16px #2d2d32, active name bold. Codes about 12px in grey #96969b. Tick #e31b3b. Panel is a pale translucent fill over the photo; active row #ffffff.",
+  "spacing": "Panel radius about 20px with about 12px padding; active row radius about 12px with about 12px side padding.",
+  "motion": "The trigger chevron rotates 180 degrees over 150ms cubic-bezier(0.4, 0, 0.2, 1). The panel appeared at once in the capture.",
+  "hover": "Trigger fill goes from transparent to rgba(255,255,255,0.1). Row hover was not measured.",
+  "responsive": "At 390px the trigger is not in the bar; it moves into the phone menu, which was not captured.",
+  "implementation": "Render the options as links to the same page in each language with hreflang and lang attributes, so they work without script. Mark the current one with aria-current. Store the choice only after an explicit click and never redirect by IP alone.",
+  "libraries": [
+   {
+    "name": "Radix Dropdown Menu",
+    "why": "Radix is detected on the site; it gives arrow-key movement and focus return for this menu."
+   }
+  ],
+  "customize": "Safe: languages, tick colour, panel tint. Keep native names, keep the code as the quiet element, and keep the active state as a filled row plus a tick.",
+  "a11y_perf": "#96969b on a pale fill is under 3:1, so use #505055 for codes. Do not signal the active row by colour only; the tick covers this. A translucent panel over a photo needs at least 80% fill to keep contrast stable.",
+  "prompt": "Build a language menu for a site header. Trigger: a 36px tall pill button with a 16px globe icon, the current two-letter code and a chevron, white text, white 10% fill on hover, chevron rotated 180 degrees when open (150ms). Panel: 288px wide, 20px radius, 12px padding, white at 85% with a 16px backdrop blur and a soft shadow, 8px below the trigger and aligned so it never leaves the viewport. Inside, one row per language, 56px tall, 12px side padding, 12px radius: the language name written in that language at left (16px, #2d2d32) and its code at right (12px, #505055). The active row has a solid white fill, a bold name and a red #e31b3b tick after the code. Hover and keyboard focus give other rows a white 50% fill. Each row is a link to the same page in that language with lang and hreflang set; the current one has aria-current. Arrow keys move, Enter selects, Escape closes and returns focus to the trigger. Open with a 120ms fade and no movement. On phones show the same list as a full-width group inside the main menu with 48px rows. Do not show flags and do not redirect visitors automatically.",
+  "checks": [
+   "Each language is written in its own language",
+   "The active row has a tick as well as a fill",
+   "Choosing a language keeps the visitor on the same page",
+   "The menu works with arrow keys and Escape",
+   "Codes reach 4.5:1 on the panel"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "language-picker-searchable-native-names-list",
+  "name": "Searchable language picker with native names, English names and a tick",
+  "category": "theme-language-switch",
+  "styles": [
+   "minimal",
+   "monochrome"
+  ],
+  "interactions": [
+   "click-toggle",
+   "typeahead",
+   "keyboard",
+   "language-toggle"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "html-native",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "home-services",
+   "government",
+   "general",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "booking-service",
+   "local-business",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "forms and public services offered in more than six languages",
+   "the same picker shell for long lists such as states or cities"
+  ],
+  "avoid_when": "Avoid with two or three languages; a visible segmented control is faster because every choice can be seen.",
+  "purpose": "Lets people find their language by its own script or by its English name, without a flag and without scrolling a long menu.",
+  "anatomy": "Outlined trigger on the dark panel with a translate icon, the current language and a chevron. It opens a white popover: search field at the top, a divider, then a scrolling list. Each row shows the native name with the English name in small grey type below; the current row has a tinted fill and a blue tick at the right. The same popover shell serves the state field and opens upwards when there is little room below.",
+  "layout": "Trigger 126 by 40px. Popover 280 by 400px, right edge aligned with the trigger, about 6px below it. Rows full width, about 59px tall with two lines and about 44px with one. The region version is 228px wide, equal to its field.",
+  "typography_color": "Trigger 15px 500 white on black 60%. Rows: native name about 16px #1a1916, English name about 13px #6f6a60. Search 16px. Active row #f1efe9, tick #1f55c9, popover #ffffff. Each script uses its Noto Sans family.",
+  "spacing": "Trigger radius 10px, padding 0 10px 0 12px, 1px white 30% border. Popover radius 12px, shadow 0 18px 40px -12px rgba(20,20,20,0.28). Row side padding about 16px.",
+  "motion": "Popover opens with two short animations of 140 and 180ms; exact properties were not captured, so use opacity plus a 4px rise.",
+  "hover": "Trigger border goes from white 30% to white 60%. Row fill #f1efe9 comes from a stylesheet rule, not a measured hover.",
+  "responsive": "At 390px the trigger stays at the top right of the black header. Opening it dims the page with a dark scrim and shows a 400px tall white panel with a title above the search field and rows about 63px tall. The captured panel sits partly off the right edge, which is a fault or a mid-move frame. Do not copy that; use a full-width bottom sheet with the search field above the keyboard.",
+  "implementation": "Use a button with aria-haspopup=\"dialog\", then an input with role combobox that controls a listbox. Filter on native name, English name and ISO code after Unicode normalisation. Load the font for a script only when needed: the names in the list can use one small subset. Keep all typed form values when the language changes, set lang and dir on the root (one listed language is right-to-left), and store the choice. Flip upwards by comparing free space.",
+  "libraries": [],
+  "customize": "Colours, width and row height are free. Keep native name first, English second, the search field, and no flags.",
+  "a11y_perf": "Each row needs its lang attribute so screen readers pronounce it. Return focus to the trigger on close and support Escape, arrows, Home and End. Say how many results remain in a polite live region. Avoid shipping twelve full font families up front.",
+  "prompt": "Build a language picker for a page in twelve languages. Trigger: 40px tall button, radius 10px, 1px border of white 30% on a dark header, translate icon, current language in its own script at 15px medium, chevron; the border goes to white 60% on hover. Click opens a white popover, 280px wide and at most 400px tall, radius 12px, shadow 0 18px 40px -12px rgba(20,20,20,.28), right-aligned to the trigger with a 6px gap; it fades in and rises 4px over 180ms. Inside: a 44px search field with an icon, a divider, then a scrolling list. Every row shows the native name at 16px and the English name below at 13px #6f6a60. The current row has a #f1efe9 fill and a #1f55c9 tick. Typing filters by native name, English name or language code, and an empty result shows one line of text. Arrow keys move, Enter selects, Escape closes and returns focus to the trigger. Selecting changes the text, the lang attribute and the direction (support right-to-left), keeps every value already typed in the page, and saves the choice. If less than 400px is free below, open upwards. At 390px show the same content as a full-width titled bottom sheet over a dark scrim, 24px top corners, sized to the visible viewport so the search field stays above the keyboard. Do not use flags.",
+  "checks": [
+   "At 390px the open picker lies fully inside the viewport",
+   "Typing the English name finds the native row",
+   "Changing language keeps typed form values",
+   "Selecting a right-to-left language sets dir to rtl",
+   "Escape returns focus to the trigger",
+   "On a phone the search field is visible while the keyboard is open"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "language-switch-segmented-pill-native-names",
+  "name": "Always-visible language switch: a segmented pill with each language in its own script",
+  "category": "theme-language-switch",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "language-toggle",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "crm-erp",
+   "manufacturing",
+   "government",
+   "home-services"
+  ],
+  "project_types": [
+   "erp",
+   "internal-tool",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "sign-in and forms used by staff who read different scripts",
+   "any page with two to four languages"
+  ],
+  "avoid_when": "Avoid with more than four languages or long language names; use a searchable list instead.",
+  "purpose": "Shows every language at once, so a person finds their own script without opening a menu.",
+  "anatomy": "White pill container with a thin border and a soft shadow, holding three text buttons. The active one is a dark filled pill with white text. Each button is written in its own script. No flag, icon or label.",
+  "layout": "Top right of the form side, 32px from the top and 56px from the right edge at 1440px. Container about 198 by 42px; active button 72 by 32px. A denser variant is 38px tall with 28px buttons.",
+  "typography_color": "All buttons 14px 500 in the page font, with Noto Sans Gujarati and Noto Sans Devanagari for those scripts. Active: white on #1d1c19 (or #17171a). Inactive: #4a463f (or #4e4e55) on white.",
+  "spacing": "Button padding 4px 12px, full radius. Container inset about 4px, 1px border #e2dfd6 or #e8e7e2, full radius.",
+  "motion": "Text and fill change over 150ms with cubic-bezier(0.4, 0, 0.2, 1). The dark pill does not slide.",
+  "hover": "Inactive button: transparent to #fbfaf6 (white in the denser variant) and text #4a463f to #1d1c19.",
+  "responsive": "At 390px the pill stays at the right, now the first item of the form sheet, 24px from its top and right edges and above the heading.",
+  "implementation": "Use a radio group or a group of buttons with aria-pressed, one per language. On change, swap the text in place, set lang on the root, save the choice and keep typed values. Set a fixed line height so tall scripts do not change the pill height. Load the font of a script when it is chosen; the labels can use a small subset.",
+  "libraries": [],
+  "customize": "Colours, height and position are free. Keep native names, one dark active pill and equal padding.",
+  "a11y_perf": "White on #1d1c19 is 17.04:1 and inactive text on white 9.38:1. Put a lang attribute on every button and name the group in text for screen readers. The 28 to 32px buttons are small for touch; grow the hit area to 44px on phones.",
+  "prompt": "Build a language switch for a page in three languages. Place it at the top right of the content area, 32px from the top and 56px from the right on desktop. Container: white, full radius, 1px #e2dfd6 border, soft small shadow, 4px inner padding. Inside, one button per language, 14px medium text in the native script and name of that language, 32px tall, padding 4px 12px, full radius. Active button: #1d1c19 fill with white text. Inactive: transparent with #4a463f text; on hover the fill becomes #fbfaf6 and the text #1d1c19. Fill and text change over 150ms with cubic-bezier(.4,0,.2,1); nothing slides. Do not use flags, icons or language codes. Expose it as a named group in which exactly one option is pressed, with a lang attribute on each button and a visible 2px focus outline. Choosing a language swaps the text in place without a page reload, updates lang on the root element, saves the choice and keeps every value already typed. Give all buttons one fixed line height so tall scripts do not stretch the pill. At 390px keep it at the top right of the form, 24px from the edges and above the heading, with touch areas of 44px. For more than four languages use a searchable list.",
+  "checks": [
+   "All languages are visible without opening anything",
+   "Changing language keeps typed form values",
+   "The pill height is the same in every language",
+   "Exactly one option is exposed as pressed"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "panel-accessibility-menu-profiles-and-option-tiles",
+  "name": "Accessibility menu with ready-made profiles and single option tiles",
+  "category": "theme-language-switch",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "government",
+   "saas",
+   "general",
+   "finance-lending"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "public service or health site with many older users",
+   "content site where people want to set text size, spacing and motion"
+  ],
+  "avoid_when": "Avoid as a replacement for an accessible site; a menu cannot repair missing labels, contrast or focus order.",
+  "purpose": "Collects reading preferences in one place and offers profiles for people who do not want to try ten switches.",
+  "anatomy": "A round white button with a person icon in the lower left corner. It opens a panel with a tinted head (title, reset, close) and two groups. \"Profiles\" has five tiles: seizure safe, vision impaired, attention friendly, cognitive support, keyboard navigation. \"Options\" has tiles with a name and the current state below: bigger text, text spacing, line height, dyslexia-friendly font, align text, highlight links and more. The body scrolls inside the panel.",
+  "layout": "Button about 52px, about 17px from the corner. Panel 360 x 569px. Two columns of about 163px. Tiles about 72px high.",
+  "typography_color": "Title Arial about 16px 700. Group labels 11px caps #475569. Tile name 13px 700 #020617, state 11px #475569. Button line 2px #0b57d0, icon #0b57d0. Panel white, head #f8fafc.",
+  "spacing": "Panel radius 14px, shadow 0 16px 48px #101828 at 22%. Tile radius about 8px, 1px light line, gaps about 10px.",
+  "motion": "Static. The panel appears at once.",
+  "hover": "Button lifts 1px and its shadow grows from 0 4px 18px to 0 6px 22px of the blue at 35%.",
+  "responsive": "On phones the button is about 38px and stays in the lower left corner, opposite the contact button.",
+  "implementation": "Write each option as a data attribute on the html element and let CSS custom properties do the work (font scale, letter spacing, line height). Store choices in localStorage and apply them before first paint. A profile sets a group of options at once and shows which ones. Map \"seizure safe\" to the same code path as reduced motion.",
+  "libraries": [],
+  "customize": "Change the set of options. Keep the state text on every tile, the reset button and the corner.",
+  "a11y_perf": "Tiles are toggle buttons with aria-pressed. The panel is a non-modal dialog with a label; Escape closes it. The tool must respect system settings first. Load it after the page is interactive.",
+  "prompt": "Build a reading-preferences menu. Trigger: 52px round white button with a 2px #0b57d0 line and a person icon, fixed 17px from the left and bottom edges, label \"Open accessibility menu\". It opens a non-modal dialog above it: 360 x 569px at most, white, radius 14px, shadow 0 16px 48px #101828 at 22%. Head row on #f8fafc: title at 16px bold, a [Reset] and a [Close] button. The body scrolls. Group one \"[Profiles]\": five tiles in two columns, 72px high, 1px light line, radius 8px, 13px bold centred names. Group two \"[Options]\": tiles of the same size with the name and the current value below, such as \"Off\", \"Medium\", \"Large\". A tap on an option steps through its values; a tap on a profile sets several options and marks them. Options: text size, text spacing, line height, reading font, text alignment, link highlight, stop motion, higher contrast. Apply every option through data attributes on the html element and CSS variables, save it in localStorage and apply it before first paint. Pressed tiles get a 2px blue line and a tick. No opening animation. Escape closes and returns focus.",
+  "checks": [
+   "Settings survive a page change and do not flash on load",
+   "Reset returns every tile to its first state",
+   "All tiles work by keyboard and expose their state",
+   "Text at the largest size does not overlap on the main pages"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "switch-theme-night-sky-moon-knob",
+  "name": "Theme switch drawn as a small sky with the moon as its knob",
+  "category": "theme-language-switch",
+  "styles": [
+   "skeuomorphic",
+   "playful",
+   "dark"
+  ],
+  "interactions": [
+   "theme-toggle",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "js-vanilla"
+  ],
+  "industries": [
+   "general",
+   "ai",
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a theme choice in the header of a brand site",
+   "a small playful detail in a strict layout"
+  ],
+  "avoid_when": "Avoid in dense tools, where a plain icon button takes less room, and when a third option \"follow the system\" must be visible.",
+  "purpose": "Shows the current theme as a picture, so the control needs no label to be understood.",
+  "anatomy": "Pill track painted as a dusk sky that gets lighter towards the knob, a few star specks at the far end, two or three soft rings of light around the knob, and a round silver knob with a bevel, which stands for the moon. Only the night state was captured, with the knob at the right.",
+  "layout": "Track about 62px by 31px, knob about 27px with about 2px around it. It stands alone in a 99px wide header cell, centred.",
+  "typography_color": "Track from about #5b7486 at the left through #7d90a1 to about #a0afb6 beside the knob. Knob from about #adadad at the left to #f0f2ef at the right edge. Stars white, 1 to 2px. It stands on the dark bar #0f1d41.",
+  "spacing": "Full radius on track and knob. Rings are about 5px wide each. Stars keep to the first third of the track.",
+  "motion": "Static in the captures. Suggested: the knob travels 31px in 350ms ease-in-out, stars fade out, and the sky and knob change to day colours at the same time.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: the same size, inside a 44px tall target, kept in the header or as the first row of the menu.",
+  "implementation": "Use one button with role=\"switch\" and draw all parts with CSS: a linear gradient for the sky, radial gradients for the stars, box-shadow rings and an inset shadow on the knob. Keep two sets of custom properties, night and day, and switch them with aria-checked. Hard part: apply the stored theme in a small inline script before first paint, otherwise the page and the knob flash. The day state has to be designed, because it was not captured: pale blue sky, a small cloud at the right and a warm yellow knob at the left fit the idea.",
+  "libraries": [],
+  "customize": "Size, sky colours and knob art can change. Keep the 2 to 1 track, the knob side for each theme and one light direction.",
+  "a11y_perf": "Name the switch \"Dark theme\" and set aria-checked; the picture alone says nothing to a screen reader. Give it a 44px target and a focus ring that is visible on both themes. Animate transform and opacity; under reduced motion change at once. Set color-scheme so form controls and scrollbars follow.",
+  "prompt": "Build a theme switch that looks like a small sky. Element: a button with role=\"switch\", the name \"Dark theme\" and aria-checked, 62px by 31px, full radius, inside a 44px tall target. Night state, knob at the right: track gradient from #5b7486 at the left through #7d90a1 to #a0afb6 near the knob; six white star specks of 1 to 2px in the first third; two soft rings around the knob, 5px wide each, made with box-shadow in white at 12%. Knob: 27px round, 2px from the edge, silver gradient #adadad to #f0f2ef with a thin inset highlight on the light side, like a moon. Day state, knob at the left: track gradient from #8ec9f5 to #cfe9fb, no stars, one small white cloud at the right, knob gradient #ffd65a to #f5b02e. Draw everything with CSS gradients and shadows, no images. On press the knob moves 31px in 350ms ease-in-out, the sky crossfades and the stars fade in the first 150ms. Store the choice, and apply it in an inline script before first paint; with no stored choice follow the system setting. Set color-scheme on the root. Focus: 2px ring with a 2px offset, light on dark and dark on light. Under reduced motion both states switch at once. At 390px keep the size and place it in the header or as the first row of the menu.",
+  "checks": [
+   "The switch works with Space and Enter and reports aria-checked",
+   "A reload shows the stored theme with no flash",
+   "The knob stays inside the track in both states",
+   "At 390px the touch target is at least 44px tall",
+   "Under reduced motion the knob does not travel"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:ai-product-suite-seasonal-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ }
+]

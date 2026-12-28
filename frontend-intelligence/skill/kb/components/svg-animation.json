@@ -1,0 +1,937 @@
+[
+ {
+  "id": "background-outline-mark-traces-then-fills",
+  "name": "Oversized outline of the brand mark that traces itself and then fills faintly",
+  "category": "svg-animation",
+  "styles": [
+   "monochrome",
+   "minimal",
+   "dark"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "home-services",
+   "automotive",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "booking-service",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "dark side panel of a sign-up form",
+   "quiet hero background when there is no photo",
+   "title slide or splash panel"
+  ],
+  "avoid_when": "Avoid with detailed marks or wordmarks; more than about five closed shapes turn into noise. Avoid behind small body text.",
+  "purpose": "Gives a plain black panel one branded event on load, then becomes a still texture.",
+  "anatomy": "Black panel with clipped overflow; one inline SVG of the mark, far larger than the text, cropped by the right edge; a thin grey outline and an almost invisible white fill; logo, headline and text on top.",
+  "layout": "Panel 634 by 900px, sticky at top 0 on desktop. Mark about 550px tall in view, starting about 130px from the top and about 300px from the left, cropped at the right. Text sits at the bottom left and overlaps the lower part of the mark.",
+  "typography_color": "Panel #000000. Stroke mid grey about #5a5a5a, about 1px. Final fill white at 3.5%. Headline over it: Archivo wide 60.48/60.48px 700 white, -0.73px tracking; text Noto Sans 17/26.35px white 72%.",
+  "spacing": "Panel padding 44px 56px 56px. The mark ignores the padding and runs off the edge.",
+  "motion": "On load, once: stroke-dashoffset 1 to 0 over 2.2s with cubic-bezier(0.45, 0, 0.2, 1), and fill from white 0% to white 3.5% over 0.9s ease-out. No loop.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the panel becomes a 387px header that scrolls with the page, with a 36.7/37.4px headline; the mark stays large, still cropped at the right, and the form sheet with 24px rounded top corners covers its lowest 24px.",
+  "implementation": "Give every path pathLength=\"1\" and stroke-dasharray 1, then one keyframe works for all shapes regardless of length. Run the fill animation after the trace with a delay near 1.6s and animation-fill-mode both. Use vector-effect: non-scaling-stroke so the line stays 1px at any size. If scripts or animation fail, the default styles must show the finished drawing.",
+  "libraries": [],
+  "customize": "Mark, crop, duration 1.6 to 2.6s and stroke grey are free. Keep the fill under 5%, one run only, and at least a third of the mark outside the panel.",
+  "a11y_perf": "Set aria-hidden and focusable false. Under reduced motion show the finished state. Animating dash offset repaints the SVG, so keep to a few paths and never loop it. Check headline contrast where strokes pass behind it.",
+  "prompt": "Create a black panel (#000000) with an oversized outline of [the brand mark] as its only decoration. Panel: 634px wide, 100dvh high, sticky at the top on desktop, padding 44px 56px 56px, overflow hidden. Place an inline SVG of the mark so about 550px of its height shows, starting 130px from the top and 300px from the left, with at least a third of it cut off by the right edge. Style each path with a 1px #5a5a5a non-scaling stroke and white fill at 0% opacity. Give all paths pathLength 1 and a dash array of 1. On load, run once: dash offset 1 to 0 in 2.2s with cubic-bezier(0.45, 0, 0.2, 1), then the fill rises to white 3.5% over 0.9s ease-out and stays. Put content above it: logo at the top left; at the bottom left a 60/60px bold wide-sans headline in white, max three lines, and 17/26px text at white 72%. The page must look finished if the animation never runs, and reduced motion shows the final frame at once. At 390px the panel becomes a 387px header, headline 36/37px, the mark still cropped at the right, and a white content sheet with 24px rounded top corners overlaps the bottom edge. No loop, no pointer effect, no gradient.",
+  "checks": [
+   "The drawing plays once per load",
+   "With reduced motion the finished mark is visible at first paint",
+   "The stroke stays 1px at every panel size",
+   "The mark does not create sideways scroll at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "background-trade-tool-line-drawings-draw-per-section",
+  "name": "Field of small trade-tool line drawings that draw themselves behind each section",
+  "category": "svg-animation",
+  "styles": [
+   "illustration-led",
+   "handcrafted",
+   "light",
+   "dark"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "intersection-observer"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "home-services",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "text-led brand page without photos",
+   "long page that needs one quiet recurring texture"
+  ],
+  "avoid_when": "Avoid behind long body text, forms or tables, and on pages that already have many pictures.",
+  "purpose": "Fills large quiet areas with hints of the craft and gives each section a small arrival.",
+  "anatomy": "An absolute layer behind the content with 15 to 25 small drawings: tools, buttons, thread, ribbons, zigzag stitches, tiny stars and crosses. Most are ink-coloured, a few gold. They sit near the edges and corners and leave the text column free.",
+  "layout": "Layer fills each 1440 x 900px section with overflow hidden; the listing page uses one 4498px layer behind the grid. Drawings measure about 30 to 140px and are turned at different angles.",
+  "typography_color": "Strokes about 1.5px. Ink #1c1915 at roughly 15 to 25 percent, gold #b8904f at similar strength on #d8d0c3 and #e8e1d5. On the dark footer the same drawings appear in light lines on #2a241f.",
+  "spacing": "At least about 40px between a drawing and any text.",
+  "motion": "Each stroke animates stroke-dashoffset from full length to 0 over 1.7s cubic-bezier(0.55, 0, 0.3, 1); the drawing fades in over 900ms; dashed parts grow by scaleX with the same 1.7s curve. A slow transform of 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) is recorded on one item per section.",
+  "hover": "No hover change measured.",
+  "responsive": "The layer stays on phones with the drawings placed around the text; on narrow screens some touch the text, so reduce the count to about eight.",
+  "implementation": "Set pathLength=\"1\" on every path, so one CSS rule with stroke-dasharray 1 fits all shapes. Keep the drawings as symbols in one sprite and place them with percentages from a small data list. Start with one class per section from an IntersectionObserver.",
+  "libraries": [],
+  "customize": "Draw tools of your own trade. Keep one stroke weight, two colours and low strength.",
+  "a11y_perf": "Mark the layer aria-hidden and pointer-events none. More than 25 animated paths per screen cost paint time on phones. Under reduced motion show finished drawings.",
+  "prompt": "Build a decorative line-drawing layer for page sections. Each section is position relative with isolation; the layer is absolute, inset 0, z-index -1, overflow hidden, pointer-events none and aria-hidden. Fill it with 15 to 20 small SVG drawings from a sprite of about ten [trade tools], for example [tool 1], [tool 2], [tool 3], plus zigzag stitches, small stars and crosses. Sizes 30 to 140px, rotations between -35 and 35 degrees, stroke 1.5px with round ends, no fill. Three quarters use #1c1915 at 20 percent, the rest #b8904f at 45 percent. Place them by percentage near the edges, with at least 40px distance to text. Every path has pathLength 1, stroke-dasharray 1 and stroke-dashoffset 1. When the section is 25 percent visible, add a class: offsets go to 0 over 1.7s cubic-bezier(0.55, 0, 0.3, 1), each drawing also fades in over 900ms, with 40 to 80ms between drawings. Play once. On dark sections switch the ink to #f1ebe1 at 15 percent through a custom property. At 390px show only eight drawings and keep them out of the text column. With reduced motion show them finished from the start.",
+  "checks": [
+   "Drawings never reduce text legibility",
+   "Each section draws only once",
+   "The layer does not catch clicks",
+   "At 390px fewer drawings are shown"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "diagram-audience-product-destination-live-wires",
+  "name": "Three-column wire diagram that runs sample traffic through a product",
+  "category": "svg-animation",
+  "styles": [
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "draw-svg",
+   "pulse",
+   "color-shift"
+  ],
+  "tech": [
+   "svg",
+   "css-grid",
+   "js-vanilla",
+   "canvas-2d"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "infrastructure"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "explaining who uses a product, what it does and where the result goes",
+   "integration or data-flow products"
+  ],
+  "avoid_when": "Avoid with more than about six nodes per side; the wires become noise.",
+  "purpose": "Answers \"what is it\" in one picture with live states instead of static arrows.",
+  "anatomy": "Pale panel with a \"sample\" label and a pause button. Left: audience pills with a state dot. Centre: white product card with a list of functions and small counters. Right: destinations with a code badge, name and local time or live state. Curved wires join them; a wire takes the state colour of its destination. The foot has one ruled line on how to start.",
+  "layout": "Section 1440 by 1081px, panel 1360px. Grid of five tracks: 284.75, 113.9, 379.7, 113.9 and 398.7px; the narrow tracks hold only wires. Wire layer 1291 by 427px.",
+  "typography_color": "Heading 58.24px/61.15px, lead 26px/33.8px. Node text 15px weight 500, notes 12.5 to 14px #514b4d. Idle wire pale beige; active #241e20, live #12793d, failed #d42e22, waiting yellow.",
+  "spacing": "Panel #f4f4f2 radius about 36px, padding about 32px. Card radius 16px with a soft shadow. Rows about 44px high, badges and chips 999px.",
+  "motion": "Wire stroke and opacity change in 260ms; node backgrounds in 320ms; a waiting arc turns on a 3s linear loop. Calls pass through states on a timer; counters go up.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it stacks into one 290px column with 32px gaps, 1927px high; the side wires should be replaced by short vertical links.",
+  "implementation": "Measure node edges and build cubic paths with horizontal handles in one SVG layer behind the nodes. A scheduler starts sample events; each event picks a left node, a function and a destination, and sets states on all three plus the wire.",
+  "libraries": [],
+  "customize": "Change nodes and states. Keep only a few active wires at a time and the pause button.",
+  "a11y_perf": "Give the diagram a text summary. State must be written, not only coloured. Pause on request, off screen and under reduced motion.",
+  "prompt": "Build a live system diagram inside a pale panel, 1360px wide, #f4f4f2, radius 36px. Header row: a green dot with a \"Sample activity\" label at the left and a 36px-high white pause pill at the right. Use a five-track grid: 285px, 114px, 380px, 114px, 399px. The first track lists five audience pills aligned right, each with a small state dot. The third holds a white card titled with the product, containing six function rows of 44px with an icon and a counter chip. The fifth lists six destinations as white rows with a code badge, name and a state chip or local time. In the two narrow tracks draw smooth cubic wires that leave and enter horizontally. Idle wires are thin and pale. Every few seconds start one sample event: darken the wire from an audience to a function, then colour the wire to a destination yellow for waiting, green for active with a running timer, or red for failed, and update the chips and counters. Change colours over 260ms. Allow at most three active routes. End the panel with a ruled line that says how to start, plus a link. At 390px stack the three groups in one column with short vertical connectors. Pause off screen and with reduced motion.",
+  "checks": [
+   "Pause freezes all events",
+   "Each state has a text label as well as a colour",
+   "Wires meet their nodes after a resize",
+   "At 390px no wire crosses text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "infinity-loop-lifecycle-diagram",
+  "name": "Infinity ribbon diagram for a four-stage cycle",
+  "category": "svg-animation",
+  "styles": [
+   "illustration-led",
+   "bold-color",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "pulse"
+  ],
+  "tech": [
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "developer-tools",
+   "telecom"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "continuous improvement or DevOps cycle",
+   "build, deploy, monitor and test loops"
+  ],
+  "avoid_when": "Avoid when the process has a real end or more than six stages; a line of steps is more honest.",
+  "purpose": "Says \"this never stops\" in one shape, which a row of numbered steps cannot do.",
+  "anatomy": "Centred eyebrow, two-line heading and text. Below, a wide ribbon in the shape of an infinity sign with a darker fold where it crosses. Four white discs with icons sit at the top and bottom of each loop, with labels outside the ribbon. Small equaliser bars sit in the empty centre of each loop.",
+  "layout": "Section about 800px high at 1440px. Ribbon about 765px wide and 450px high, stroke about 75px. Discs about 62px. Labels about 30px above or below the ribbon.",
+  "typography_color": "Heading Gilroy 25.6px/30.7px weight 600 #051441. Labels about 18px weight 700 #0036d9. Ribbon runs from bright cyan about #14f0ff on the left through mid blue to #0036d9 on the right.",
+  "spacing": "Discs are white with no border; a thin light line follows the ribbon centre. About 80px between text and figure.",
+  "motion": "The equaliser bars in the loop centres run an endless scaleY and opacity wave, height about 0.44 to 1.09 and opacity 0.46 to 0.93. A small arrow on the ribbon marks direction. The ribbon itself was seen static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the whole figure scales to the screen width, about 310px, with labels near 9px. Section height 523px.",
+  "implementation": "Use one inline SVG: a lemniscate path stroked with a linear gradient, a second short segment on top for the fold with a darker gradient, and a third thin path for the centre line. To show flow, move a dash along the thin path with stroke-dashoffset or animate an arrow with offset-path. Keep labels as SVG text with a separate phone layout.",
+  "libraries": [],
+  "customize": "Gradient colours, icons and labels are free. Keep four stages placed at the loop extremes and the darker fold; the fold is what makes it read as a ribbon.",
+  "a11y_perf": "Phone labels at about 9px are too small: hide them and list the stages as text below. Give the SVG a title that names the cycle. Stop the bars under reduced motion.",
+  "prompt": "Build a lifecycle section around an inline SVG infinity ribbon. Above it, centred: icon plus eyebrow, a two-line heading 26px/31px weight 600 #051441, and two lines of 14px text #40475b. The ribbon is about 765x450px with a stroke near 75px, filled by a horizontal gradient from cyan #14f0ff to blue #0036d9. Where the strands cross, draw the upper strand on top and add a darker shade on the lower one so it looks folded. Run a 1px light line along the ribbon centre with one small arrow that travels the full path every 8s, linear. Place four 62px white discs with blue icons at the top and bottom of each loop. Put stage labels outside the ribbon, 18px weight 700 #0036d9, two above and two below. In the empty centre of each loop show five faint bars that pulse in height. At 390px scale the ribbon to the column width, hide the SVG labels and show the four stages as a two-column text list at 14px below the figure. Under reduced motion stop the arrow and bars. Give the SVG role=img and a title describing the cycle.",
+  "checks": [
+   "The crossing shows one strand clearly above the other",
+   "Labels never overlap the ribbon at 1440px",
+   "At 390px every stage name is at least 14px",
+   "Nothing moves under reduced motion"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/ai-voice-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "location-distance-rings-with-drawn-spokes",
+  "name": "Distance ring diagram: home town in the centre with lines drawn to nearby cities",
+  "category": "svg-animation",
+  "styles": [
+   "minimal",
+   "technical",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade",
+   "scale",
+   "stagger"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "intersection-observer",
+   "react"
+  ],
+  "industries": [
+   "real-estate",
+   "travel-logistics",
+   "hospitality",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "explain where a town or site lies without a map licence",
+   "service area of a local company",
+   "plant or warehouse reach in kilometres"
+  ],
+  "avoid_when": "Avoid when visitors need directions or real roads; use a map for that. Avoid with more than about six places.",
+  "purpose": "Shows how a small town relates to the cities people know, with true direction and straight-line distance, in a drawing of a few lines.",
+  "anatomy": "Left: eyebrow, two-tone title, lead, three ruled facts with label and text, filled button to the full map. Right: SVG with a dotted outer ring, thin concentric rings, a faint cross, an accent dot in the centre with the town name, spokes to four cities with name and distance. Note under it: distances are straight lines, by road it is further.",
+  "layout": "Band 1440x998px on #e7e3d9, padding 144px 0. Left column 535px. Facts as rows 62px high: label column 12rem, text 1fr, gap 24px, hairline on top. Diagram fills the right half, about 480px across.",
+  "typography_color": "Eyebrow 11.52px caps weight 600 #964317. Title 60px/62.4px weight 500 #0a0a0a with grey second part. Fact label 14px weight 600, text 14px weight 500 #6b6b6b. Rings 1px at about 20% ink, spokes #bc6f45, centre dot #bc6f45, names 14px weight 600.",
+  "spacing": "Fact rows padding-top 20px, 24px apart. Button 288x44px, radius 100px.",
+  "motion": "When 40% visible: rings scale and fade in over 1.6s cubic-bezier(0.16,1,0.3,1); spokes draw by stroke-dashoffset over 1.6s cubic-bezier(0.25,1,0.5,1), each a little later; city names fade in over 800ms at the end of their line.",
+  "hover": "From the shipped rules, not measured on the page: hovering the diagram drops all spokes to 25% ink, and the spoke of the hovered city turns #964317.",
+  "responsive": "At 390px it is one column of 350px, text first, facts with label above text, diagram at full width; band 1333px high.",
+  "implementation": "Compute each city from its real bearing and distance: x = sin(b) x r, y = -cos(b) x r, with r on a square-root scale so near places do not collide. Put it in a small build-time function that prints static SVG. Use pathLength 1 for all lines. Place labels by quadrant with text-anchor, so names never cross the spoke.",
+  "libraries": [],
+  "customize": "Places, ring distances and colours are free. Keep ring steps labelled or explained and keep the note about straight-line distance.",
+  "a11y_perf": "Give the SVG role=\"img\" and a text alternative that lists every place with distance and direction. Do not start from opacity 0 without a no-script fallback. Under reduced motion show it complete.",
+  "prompt": "Build a \"where we are\" band on #e7e3d9 with 144px vertical padding. Left column 535px: 11.5px accent caps eyebrow, 60px two-tone title, 20.8px lead, three fact rows with a hairline on top (12rem label column in 14px semi-bold, 14px grey text), and a black pill [Explore the map]. Right: an SVG distance diagram about 480px wide. Centre: a 12px accent dot with [Town] beside it. Around it three thin concentric rings and one dotted outer ring at 20% ink, and a faint cross. Four spokes in the accent colour go to [City, km] at their true compass bearing, length on a square-root scale of the distance; labels sit at the ends, placed by quadrant. When the diagram is 40% visible, fade and scale the rings in over 1.6s, then draw each spoke over 1.6s with a short stagger, then fade in its label over 800ms. On hover dim the other spokes to 25% ink and darken the one under the pointer. Below, a small note says that distances are straight lines. At 390px stack text and diagram, both 350px wide. Provide a text alternative listing all places. Under reduced motion show the finished drawing.",
+  "checks": [
+   "Bearings match the real compass direction of each place",
+   "No label overlaps a line or another label at 390px",
+   "The drawing is complete without script",
+   "The note about straight-line distance is present"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "looping-mini-product-windows-as-illustration",
+  "name": "Small looping mock windows used as service illustrations",
+  "category": "svg-animation",
+  "styles": [
+   "technical",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "draw-svg",
+   "stagger",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp",
+   "ai",
+   "developer-tools"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "illustrating software services without screenshots",
+   "small proof panel beside service copy"
+  ],
+  "avoid_when": "Avoid when real screenshots exist and are clear; a real screen is stronger proof.",
+  "purpose": "Shows what a service produces in a picture that loads as plain HTML and matches the brand.",
+  "anatomy": "Frame with a title bar (three dots, caption) and a body. Variants: 2x2 workflow steps with ticks, phone with a push message, agent trace list with status words, three-column pipeline, web page skeleton with a score ring. Each ends with a metric row and a progress bar.",
+  "layout": "About 320px wide on the home page; in service sections about 470px wide inside a dotted card. Workflow steps in a 2-column grid.",
+  "typography_color": "Caption Inter about 9 to 10px uppercase #5f6570. Step text about 11 to 12px #0b0f15. Metric about 17 to 24px bold. Bars, ticks and ring teal #0aa2b5. Frame #faf9f6 on paper.",
+  "spacing": "Step cards padding 6px 8px, radius 8px, 1px line, sunk fill at 60%. Frame radius about 12px with the float shadow.",
+  "motion": "One 7s loop for the whole window, infinite. Items rise 7px and fade in during the first 8%, tags pop from scale 0.82, the ring draws from dashoffset 100 to 5 between 2 and 24%, the bar slides from -100% to 0 between 3 and 24%, a push message drops from -140% at 5 to 13% and leaves at 62 to 72%.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the frame fills the card width; text sizes do not change.",
+  "implementation": "Give every element the same animation-duration and shift only animation-delay with a --k variable, so the loop stays in step. Use pathLength=100 on the ring. Keyframes hold the final state to 100% and restart, so add a short fade at the loop end if the jump is visible.",
+  "libraries": [],
+  "customize": "Content, number of steps, loop length 6 to 9s. Keep one shared loop and a readable still state for most of the time.",
+  "a11y_perf": "Mark the window as an image with a short label and hide its inner text. Pause off screen and when reduced motion is set, showing the finished state. Endless loops longer than five seconds need a way to stop.",
+  "prompt": "Create a set of small mock product windows in HTML and SVG for use as service illustrations. The frame is 320px wide, background #faf9f6, radius 12px, a soft floating shadow, and a title bar with three grey dots and an 10px uppercase caption. Make four bodies: a 2x2 grid of workflow steps with teal ticks; a trace list where each line gets a status word; a three-column pipeline with small cards; and a page skeleton with a score ring. Each ends with a row holding a small label, a bold metric and a teal progress bar. All parts share one 7s infinite loop. In the first 8% each part fades in and rises 7px, delayed by .11s per item through a CSS variable; tags pop from scale .82; the ring draws with stroke-dashoffset using pathLength 100 until 24%; the bar slides in from -100% until 24%; then everything holds. Use cubic-bezier(.16,1,.3,1). Pause the loop when off screen and show the finished state for prefers-reduced-motion. At 390px the frame stretches to its container.",
+  "checks": [
+   "All parts of one window restart together",
+   "Finished state is visible for at least two thirds of the loop",
+   "Animation pauses when the window is off screen",
+   "Window has one short text alternative"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "page-head-centred-drawn-motif-mark",
+  "name": "Centred inner-page head closed by a small brand motif that draws itself",
+  "category": "svg-animation",
+  "styles": [
+   "minimal",
+   "light",
+   "playful"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade-up"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "pets",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one shared head for booking, login, contact, price and legal pages",
+   "inner pages that need brand character without a photo"
+  ],
+  "avoid_when": "Avoid on pages where the first screen must show the tool itself; the head takes a third of a laptop screen.",
+  "purpose": "Gives every inner page the same calm start and carries the brand with one small moving mark in place of an image.",
+  "anatomy": "Centred stack: page title, two-line lead, then a small mark made of three wavy strokes. No breadcrumb, button or background. The page content starts directly below.",
+  "layout": "Head 333px high at 1440px, right under the 85px sticky header. Lead about 560px wide in up to two lines. Mark about 87px wide and 23px high, centred.",
+  "typography_color": "Satoshi. Title 60.8px/63.2px weight 500, tracking -2.13px, #0c2340. Lead 18px/29.7px #46566b. Strokes in aqua #02acf1 on white.",
+  "spacing": "Padding 92px 0 52px. About 20px between lead and mark. No border, radius or shadow.",
+  "motion": "Title and lead rise 34px and fade over 0.9s, cubic-bezier(0.16, 1, 0.3, 1). The strokes draw once by stroke-dashoffset over 1.2s with the same easing.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the head is 273px high with 52px 0 28px padding, title 36.8px/38.3px, lead in three lines, mark at about the same size.",
+  "implementation": "One component with title and lead as props. Draw the mark as three open paths with pathLength 1 and round caps, dasharray 1 and dashoffset from 1 to 0. Keep the mark in the markup in its finished state and start the drawing from a class, so it is visible without script.",
+  "libraries": [],
+  "customize": "Replace the waves by a line motif of the trade: a stitch, a leaf, a road. Keep it under about 90px wide, in one colour, and at the same place on every page.",
+  "a11y_perf": "The mark is decorative: aria-hidden. Under reduced motion show it complete. No image request, so the title is the LCP element; do not hold it back with a long fade.",
+  "prompt": "Create one reusable head for all inner pages of a service site. White ground, centred text, no image, no button. Padding 92px 0 52px on desktop, so the whole head is about 333px high under an 85px sticky header. Title [page title] as h1 at 60.8px/63px, weight 500, tracking -2.1px, colour #0c2340. Lead [what you can do here, in one or two short sentences] at 18px/29.7px in #46566b, at most 560px wide. About 20px below it place a small line mark, 87px wide and 23px high, made of three open strokes with round caps in the drawing colour #02acf1: three waves, or another simple motif from [the trade]. On load the title and lead rise 34px and fade in over 0.9s with cubic-bezier(0.16, 1, 0.3, 1), and the strokes draw once from left to right by stroke-dashoffset in 1.2s with the same easing. The mark never loops. Use the same head on the booking, login, contact, price and legal pages, so only title and lead change. At 390px use 52px 0 28px padding, a 36.8px title and the same mark. Hide the mark from assistive technology. With reduced motion show the text and the finished mark at once. The page content starts directly below, without a divider.",
+  "checks": [
+   "The head has the same height and mark position on every inner page with a two-line lead",
+   "The strokes draw once and do not loop",
+   "The mark is hidden from screen readers",
+   "At 390px the title is 36.8px and nothing overflows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "seasonal-tree-toy-train-orbit-depth-swap",
+  "name": "Toy train that circles a tree in 2D with a near and a far layer",
+  "category": "svg-animation",
+  "styles": [
+   "seasonal",
+   "playful",
+   "illustration-led"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "rotate",
+   "scale",
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "css-3d"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "hospitality",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "holiday hero ornament",
+   "product or planet orbiting a centre object without WebGL",
+   "loader with items that pass in front and behind"
+  ],
+  "avoid_when": "Avoid next to other looping scenes; it draws the eye all the time.",
+  "purpose": "Gives a flat illustration real depth: the wagons turn, shrink and vanish behind the tree, with nothing but CSS transforms.",
+  "anatomy": "An oval track on a snow disc, presents in the middle, a decorated tree with a glowing star. Engine and wagons are separate images on the same oval. Every wagon exists twice: one copy in a layer behind the tree and one in front. A small white tag beside the star asks the visitor to tap it.",
+  "layout": "Scene about 240px tall in heroes, 368 x 350px on the legal page and 181 x 172px on the comparison page. One unit u is the height divided by 400. The oval has a radius of 172u across and 38u in depth.",
+  "typography_color": "Tag text about 12px 700 #0b1b4d on white with a red dot. Train colours #e5233d, #ffbe2e, #0e7c58, #2f7bff. Snow disc #e0edfd to #f8fbff, shadow #144296 at 13%.",
+  "spacing": "Wagons follow each other by a fixed lag in degrees. The tag has about 8px 12px padding and is turned about 5 degrees.",
+  "motion": "One lap takes 15s linear, endless. Keyframes every 10 degrees: x = 172u * sin(a), y = 38u * cos(a), scale = 1 + 0.1 * cos(a), and scaleX is multiplied by cos(a) so the wagon narrows, turns and shows its other side. The near copy is visible from 0 to 25% and from 75 to 100%, the far copy from 25 to 75%, switched in one step. Tree lights blink between 100% and 28% opacity over 2.8s; smoke puffs rise and grow over 1.8s.",
+  "hover": "No hover change measured.",
+  "responsive": "The scene scales with one height variable, so all parts stay in place at any size. On phones it sits at the lower right of the hero at a smaller size.",
+  "implementation": "Generate the 36 keyframes with a script from the formula above, and give each wagon a negative animation-delay equal to its lag. The switch between layers happens at the left and right ends of the oval, where scaleX is 0, so nobody sees it. Set translate units through calc(var(--u) * n). Three stacking levels are enough: far wagons, tree, near wagons.",
+  "libraries": [],
+  "customize": "Change the centre object, number of wagons and lap time. Keep the layer switch at the points of zero width and one unit for all sizes.",
+  "a11y_perf": "Decorative, so hide it from assistive tech except the button. Only transform and opacity change, so it is cheap; still pause it off-screen. Under reduced motion park the train in front.",
+  "prompt": "Build a flat scene in which a toy train circles a tree and looks three-dimensional. Use images and CSS only. Define --h for the scene height (240px) and --u as --h divided by 400; size everything in --u. Draw an oval track, radius 172u across and 38u in depth, with a tree in the centre. The train has one engine and four wagons. Render every vehicle twice, in a layer behind the tree and in a layer in front of it. Give all of them one 15s linear endless animation with a keyframe every 10 degrees: translate(172u * sin a, 38u * cos a) and scale((1 + 0.1 cos a) * cos a, 1 + 0.1 cos a). Vehicles therefore narrow to zero width at the ends of the oval. Show the front copy for 0 to 25% and 75 to 100% of the lap and the back copy for 25 to 75%, switched without a fade. Space vehicles by negative delays of about 16 degrees each. Add tree lights that blink to 28% opacity over 2.8s and smoke that grows and fades in 1.8s. With reduced motion stop everything with the train in front. The scene must scale by changing --h only.",
+  "checks": [
+   "Wagons pass behind and in front of the tree",
+   "The layer switch is not visible",
+   "Changing one height variable scales the whole scene",
+   "Reduced motion stops lap, lights and smoke"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "spot-illustration-building-lit-windows",
+  "name": "Small line-drawn building in page headers with windows that light up",
+  "category": "svg-animation",
+  "styles": [
+   "illustration-led",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "infrastructure",
+   "home-services"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "real-estate",
+   "booking-service",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "giving plain app pages a shared sign of the brand",
+   "linking an admin area to an illustrated marketing site"
+  ],
+  "avoid_when": "Avoid in screens opened hundreds of times a day, and where the header is short of space; in the record page it squeezes the action buttons.",
+  "purpose": "Repeats one element of the marketing drawing at small size, so the tool feels part of the same product.",
+  "anatomy": "Outline tower with pitched roof and flag, amber door, a grid of 4 by 6 windows, a small letter box and a ground line. A random set of windows is amber, the rest pale. It stands at the right of the page header beside the main button.",
+  "layout": "About 108px by 88px in a 1500px capture, bottom-aligned with the subtitle, about 32px left of the header button. It appears in the header of four pages, always left of the actions; on the record page it is pushed to the middle, about 56px from the first action.",
+  "typography_color": "Stroke about 1.5px #5f6d8c, lit windows #ffb84d, unlit #ffffff to #dfe6f2, flag #0165ff with a white tick.",
+  "spacing": "Windows about 8px by 6px with about 4px gaps; the ground line extends about 15px past the walls on both sides.",
+  "motion": "Inferred: the lit windows differ between the four captures, so they change over time or are set per page; the stills cannot tell which. Suggested: every 1.5 to 3s one window fades in 500ms, never more than one at a time.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested: hide below 900px, and so at 390px, where the header needs the width for title and button.",
+  "implementation": "One SVG component with a window grid from two nested loops. Give each rect its own CSS animation with a long duration (18 to 30s) and a different negative delay; no script is needed. Only animate opacity of an amber overlay rect. Reuse the drawing through a symbol so four pages share one definition.",
+  "libraries": [],
+  "customize": "Change the object to fit the subject (van, shelf, tree). Keep one stroke weight, one lit colour and a size under 110px.",
+  "a11y_perf": "Mark it aria-hidden. Stop it under reduced motion with a fixed set of lit windows. Avoid a script timer in an app that stays open all day.",
+  "prompt": "Make a small header illustration for app pages. Inline SVG, 108 by 88px, aria-hidden, placed at the right of the page header, 32px before the main button and bottom-aligned with the subtitle. Drawing: an outline tower with a flat facade, pitched roof line and a short mast, stroke 1.5px #5f6d8c, white fill, a double door in #ffb84d at the bottom centre, a small blue flag with a white tick at the right side, a tiny letter box at the left, and one ground line that runs 15px past both walls. Facade: a grid of 4 columns and 6 rows of windows, 8 by 6px, 4px gaps, base colour #dfe6f2. Over each window lies an amber #ffb84d rect whose opacity animates between 0 and 1. Give each its own CSS animation of 18 to 30 seconds, with short 500ms changes and a different negative delay, so about a third of the windows are lit at any time and changes never happen together. No script and no layout properties. Use the same symbol on every page so the picture is a constant sign of the product. Under reduced motion show a fixed pattern of eight lit windows. Hide the drawing below 900px width, or when the header holds more than two buttons. Do not repeat it inside cards or empty states on the same page.",
+  "checks": [
+   "The drawing is hidden from screen readers",
+   "Nothing moves under reduced motion",
+   "The header buttons keep their size when the drawing is present",
+   "Below 900px it is not shown"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "svg-animation-service-line-art-loops",
+  "name": "Looping line drawings that act out a service: stamp, tick, fill and rising bars",
+  "category": "svg-animation",
+  "styles": [
+   "illustration-led",
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "draw-svg",
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "docs"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "explaining paperwork services where photos say little",
+   "empty picture slots in feature cards",
+   "a processing or success screen in an app"
+  ],
+  "avoid_when": "Avoid when several loops would run in view together, or when a real product screenshot exists and tells more.",
+  "purpose": "Shows what the service does (sign, check, grow, fund) in one small picture without stock photos.",
+  "anatomy": "One drawing per service on a solid colour panel, made of white 2 to 3px strokes: a form with lines and a stamp, a shield beside a ticked list, a bar chart with an arrow, stacks of coins. Each drawing has one stroke that draws itself and one or two small parts that loop.",
+  "layout": "The drawing is centred in a panel five columns wide (about 480px) and as tall as the card. It takes about half of the panel width, with two status pills above it and one sentence under it.",
+  "typography_color": "Strokes white at full and about 60% strength on #0a56e6. Small accent parts in amber #f5a524. No text inside the drawing.",
+  "spacing": "About 40px of free space around the drawing. Stroke width stays constant with non-scaling strokes.",
+  "motion": "Outline: stroke-dashoffset to 0 in 1.6s cubic-bezier(0.25, 1, 0.5, 1), once. Form lines, 4.5s loop, cubic-bezier(0.25, 1, 0.5, 1): scaleX 0 until 8%, 1 from 35% to 90%, then opacity 0. Stamp, 4.5s loop, cubic-bezier(0.16, 1, 0.3, 1): hidden at 16px up and scale 1.2 until 50%, in place from 60% to 88%. Ticks, 4.5s loop: opacity 0 and scale 0.4 until 15%, shown from 25% to 85%. Bars, 4s loop, cubic-bezier(0.65, 0, 0.35, 1): scaleY 1 to 0.68 to 1.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the drawing keeps its proportions in the panel under the card text; the loops are the same.",
+  "implementation": "Inline SVG with classes on groups. Set transform-box fill-box and a transform-origin on each part, or scale moves it off its place. Use pathLength=\"1\" so dash values are the same for every path. All parts of one story share one duration and use keyframe percentages for order, never separate delays, so they cannot drift apart. Pause loops when the panel leaves the view.",
+  "libraries": [],
+  "customize": "Change the subject, the accent and the loop length (4 to 6s). Keep one story per drawing and a rest of at least 1s in each loop.",
+  "a11y_perf": "Mark decorative drawings aria-hidden. Under reduced motion show the finished state: lines full, stamp placed, ticks on. Only transform, opacity and dash offset change. Loops longer than 5s in total need a way to stop them.",
+  "prompt": "Draw an inline SVG of 240 x 240 units for a solid #0a56e6 panel, white strokes 2.5 units wide, round caps, no fills except white at 12% for paper areas. Subject: {a form that gets approved}.\n\nParts: (1) a sheet outline with a folded corner; (2) four form lines; (3) two small check circles with ticks; (4) a round stamp in #f5a524 at the lower right.\n\nTiming, one shared 4.5s loop:\n- Sheet outline: pathLength 1, stroke-dashoffset 1 to 0 in 1.6s, cubic-bezier(0.25, 1, 0.5, 1), only once when the panel enters the view.\n- Form lines: scaleX 0 from 0 to 8%, 1 from 35% to 90%, then fade out at 100%, transform-origin left, same easing.\n- Ticks: opacity 0 and scale 0.4 until 15%, full from 25% to 85%.\n- Stamp: opacity 0, 16 units up and scale 1.2 until 50%, in place from 60% to 88%, easing cubic-bezier(0.16, 1, 0.3, 1).\n\nPut transform-box: fill-box on every moving part. Use percentages inside the keyframes instead of delays, so the order holds after many loops.\n\nMake a second version with the same rules for {growth}: four bars that breathe between scaleY 1 and 0.68 over 4s with cubic-bezier(0.65, 0, 0.35, 1), and an arrow that draws once.\n\nPause with an IntersectionObserver when off screen. Under prefers-reduced-motion show the finished picture. Mark the SVG aria-hidden and describe the service in the text next to it. At 390px show it 180px wide.",
+  "checks": [
+   "The parts keep their order after ten loops",
+   "Scaled parts stay in place in Safari, Chrome and Firefox",
+   "Reduced motion shows a complete still picture",
+   "No loop runs while its panel is off screen"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "svg-cable-links-sections-down-page",
+  "name": "Drawn cable that hangs between sections and links the page",
+  "category": "svg-animation",
+  "styles": [
+   "playful",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "draw-svg",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "svg",
+   "js-vanilla"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "tying separate demo panels into one story",
+   "a page where the product has a physical metaphor such as a phone, plug or thread"
+  ],
+  "avoid_when": "Avoid on dense text pages: the line crosses copy. On phones the source cable passes over paragraph text, so reroute it through the side margin or hide it there.",
+  "purpose": "Leads the eye from one panel to the next and makes a long page feel like one connected object.",
+  "anatomy": "One absolutely placed layer behind the panels, holding about ten SVG pieces. Each piece leaves the bottom edge of one panel, bends in an S curve through the section gap and ends in a black plug with one accent ring. A soft grey copy of the line sits below it as a shadow.",
+  "layout": "Layer spans the full page width, 1440px, and 10010px of page height, starting under the 76px header. Pieces start and end at different x positions so the line swings left and right. Panels cover the cable ends.",
+  "typography_color": "Cable #f2d32e with a slightly darker #e6c821 lower edge, plug #161213 with one #f2d32e ring, shadow a low-opacity grey. No text.",
+  "spacing": "Cable looks about 10px thick with round caps; plug about 14 by 24px. Section gaps of 123.84px top padding leave room for the curves.",
+  "motion": "The captures show each piece at different drawn lengths while scrolling, with the plug riding on its tip. The exact scroll mapping was not measured; treat it as length tied to scroll progress of the gap.",
+  "hover": "No hover change measured.",
+  "responsive": "On a 390px phone the layer is 10967px high and still drawn. Curves get steeper and run over some copy, which should be fixed.",
+  "implementation": "Draw each piece as one path. Stack three strokes on it: wide shadow, body, thin highlight. Set stroke-dasharray to the path length and move stroke-dashoffset with scroll progress. Place the plug with getPointAtLength and rotate it to the tangent from two nearby points. Rebuild paths on resize from the panel rectangles.",
+  "libraries": [],
+  "customize": "Change colour, plug shape and thickness. Keep one colour for the whole page, round caps and panels that hide both ends; those make it read as one cable.",
+  "a11y_perf": "Set aria-hidden and pointer-events none. Under reduced motion show all pieces fully drawn. Update only the pieces in view, inside one requestAnimationFrame loop.",
+  "prompt": "Add a decorative cable that links the panels of a long page. Put one absolutely positioned SVG layer over the main content, full width, behind the cards but above section backgrounds, with pointer-events none and aria-hidden. For every gap between two panels, build one S-shaped cubic path that starts under the bottom edge of the upper panel and ends a little above or beside the next heading. Alternate the horizontal position so the line swings from side to side. Paint each path three times: a blurred grey shadow offset 6px down, a 10px accent body with round caps, and a thin lighter highlight. At the tip draw a dark plug, about 14 by 24px, with one accent ring, rotated to the path direction. As the gap passes through the viewport, extend the path from 0 to 100 percent by changing stroke-dashoffset, and move the plug with the tip. Recalculate paths from element rectangles on resize. Under 640px keep the cable in the outer 40px of the page so it never crosses text. With reduced motion, draw every piece complete and still. Use one accent colour only.",
+  "checks": [
+   "No cable piece blocks a click on any control",
+   "The plug stays aligned with the path direction while the line grows",
+   "At 390px the cable does not cover body text",
+   "With reduced motion all pieces are complete and still"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "svg-map-node-pulse-network",
+  "name": "Coverage map with looping node pulses",
+  "category": "svg-animation",
+  "styles": [
+   "technical",
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "pulse",
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "svg",
+   "framer-motion",
+   "react"
+  ],
+  "industries": [
+   "finance-lending",
+   "travel-logistics",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "Showing branch or city coverage in a hero panel",
+   "Status visual for a delivery or service network"
+  ],
+  "avoid_when": "Avoid as a real locator: it has no zoom, search or hit targets. Use an actual map when people must find a branch.",
+  "purpose": "Makes a static territory outline feel active by letting city markers pulse at different moments, so the eye reads the network as working now.",
+  "anatomy": "One vector territory in a blue gradient. White-ringed city nodes with small label tags. A larger red marker with a filled label for the head office. Thin warm curves from the head office to other cities. A compass mark in one corner and a one-line legend at the bottom.",
+  "layout": "The map fills a pale panel about 473px by 525px at 1440px. Labels sit beside their nodes; the head office label is the only filled one.",
+  "typography_color": "Territory: blues around #2563eb. Head office marker and curves: red near #ef4444. City tags: white with dark text about 9px. Panel: pale blue-grey. Legend: small grey text.",
+  "spacing": "Panel radius about 24px. City tags have a small radius and tight padding of about 2px 6px. All sizes here are read from the image.",
+  "motion": "Twenty-two circle samples changed continuously. Observed pairs: scale 0.56 with opacity 0.47, scale 1.28 with opacity 0.11, and scale 1.38 with opacity 0.06. The pairs lie on one straight line, which points to a ring that grows from scale 0.5 at opacity 0.5 to scale 1.5 at opacity 0, then restarts; those end points are inferred. One more sample follows a second line, scale 0.83 at opacity 0.97 and scale 1.32 at opacity 0.48, which fits a stronger ring that starts near full opacity, probably on the head office. Duration was not measured; 2s ease-out with a different delay per node is a good start.",
+  "hover": "No hover change measured.",
+  "responsive": "On phones the map keeps its aspect ratio and moves under the copy. Reduce the number of visible city labels at 390px, because 9px tags become unreadable when the drawing scales down.",
+  "implementation": "Give every node two circles: a solid dot and a ring. Animate only the ring with CSS keyframes on transform and opacity, with transform-box: fill-box and transform-origin: center so it scales from its own middle. Set the delay with a custom property per node. The source drives this with script, but CSS runs it on the compositor.",
+  "libraries": [],
+  "customize": "Change the outline, city list and accent. Keep the pulse opacity under 0.5 and one single highlighted origin; many strong pulses turn into noise.",
+  "a11y_perf": "Hide the drawing from assistive technology and list covered cities in text. Pause the animation when the panel is off screen. Under reduced motion show the rings static at about 25% opacity.",
+  "prompt": "Draw an inline SVG coverage map inside a pale blue-grey panel about 473px by 525px with a 24px radius. Fill the outline of [territory] with a blue gradient around #2563eb and thin lighter region borders. Place eight city nodes: each is a 5px solid dot with a white outline and a ring circle behind it, plus a tiny white label tag with 9px dark text. Mark [head office] with a larger red #ef4444 pin and a filled red label, and draw thin warm curves from it to five other nodes. Animate only the rings: transform scale from 0.5 to 1.5 while opacity falls from 0.5 to 0, 2s ease-out, infinite, with a different start delay between 0 and 1.6s for each node. Use transform-box: fill-box and a centre origin so rings grow from their own node. Add a one-line legend at the bottom left explaining the three marker types and a small compass at the top right. The drawing scales with its container; at 390px hide all city tags except the head office and two others. Mark the graphic as decorative and put the covered cities in nearby text. With reduced motion, rings stay still at 25% opacity. Pause the animation while the panel is outside the viewport.",
+  "checks": [
+   "Each ring grows from the centre of its own node, not from the drawing origin",
+   "Nodes do not pulse at the same moment",
+   "Reduced motion shows static rings",
+   "At 390px no more than three city labels are visible"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "svg-promise-icons-looping-line-actions",
+  "name": "Four promises with line icons that act out their promise in a slow loop",
+  "category": "svg-animation",
+  "styles": [
+   "light",
+   "minimal",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "draw-svg",
+   "pulse",
+   "scale",
+   "spring"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "home-services",
+   "finance-lending",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "what is included with every order",
+   "three to five guarantees near a price or a form"
+  ],
+  "avoid_when": "Avoid beside other moving content, and with more than five icons; several small loops at once become restless.",
+  "purpose": "Turns generic promise icons into tiny demonstrations: a shield gets its tick, a certificate is written and sealed, a phone shows a sparkle.",
+  "anatomy": "Headline, then a two-by-two list. Each item: a square tile with a line icon, then the promise in one to three lines. Below the list a short customer quote with the name. At the right a portrait clip with a pause button.",
+  "layout": "Section 1440 x 828px, text on 6 of 12 columns, list block 651 x 229px in two columns, icon tile about 68px. Clip about 385 x 450px at the right edge.",
+  "typography_color": "Headline General Sans 74.6px/73px 300 #2b2420. Promise about 21px/29px 400. Quote 18px/26px 300. Tile #e6ded2, icon strokes #2b2420, moving strokes #a07e48.",
+  "spacing": "Section padding 72px 0. About 20px between tile and text, about 40px between rows. Radius 0.",
+  "motion": "All loops last 4.8s and run endlessly. The icon box pulses once to 1.08. The tick draws with stroke-dashoffset between 10% and 32% and fades out at 94%. Three text lines on the certificate grow from scaleX 0, starting at 8%, 18% and 28%. The seal drops from scale 1.7 to 0.9 to 1 at 42 to 56%. A sparkle flashes at 44%. Everything clears before the loop restarts.",
+  "hover": "The icon tile lifts 4px over 450ms with overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).",
+  "responsive": "At 390px the items form one column with the tile at the left, the quote follows, headline 40px/39px; section height 704px.",
+  "implementation": "Inline SVG with pathLength=\"1\" on every stroke, so one keyframe set works for all paths. Put start, action, hold and clear in the percentages of one keyframe instead of using delays; all icons then stay in step for ever. Set transform-box: fill-box and transform-origin on the seal and the lines.",
+  "libraries": [],
+  "customize": "Change icons and texts. Keep one shared duration, a long hold (about half of the loop) and one accent colour for the moving parts.",
+  "a11y_perf": "Icons are decoration, so hide them from screen readers. Play the loop only while the section is visible. For reduced motion show the finished state with tick, lines and seal.",
+  "prompt": "Build a promise section, 828px tall at 1440px, on #f3f0ea with 72px vertical padding. Left half: headline 75px/73px weight 300 in #2b2420, then four promises in two columns. Each promise has a 68px square tile in #e6ded2 with a 1.5px line icon in #2b2420 and beside it one to three lines at 21px/29px. Below, a short quote at 18px/26px weight 300 with [name, city]. Right: a portrait clip about 385 x 450px with a small pause button. Animate the icons with one shared 4.8s loop in the accent #a07e48: the shield draws its tick (stroke-dashoffset 1 to 0 between 10% and 32%), the certificate writes three lines one after another by scaleX and then a round seal lands from scale 1.7 to 0.9 to 1 at 42 to 56%, the phone flashes a small sparkle at 44%, the speech bubble pulses to 1.08. Hold the finished picture until 86%, clear it by 94%, repeat. Put all timing in keyframe percentages, not in delays. On hover lift the tile 4px over 450ms cubic-bezier(0.34, 1.56, 0.64, 1). At 390px use one column and a 40px headline. Pause the loops outside the viewport and show the finished icons under reduced motion.",
+  "checks": [
+   "All icon loops stay in step after several minutes",
+   "The finished state is visible for about half of each loop",
+   "Reduced motion shows ticks and seal without movement",
+   "At 390px the promises form one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "svg-route-line-inked-by-scroll-stops",
+  "name": "Route that turns from a dashed plan into a solid ink line as the visitor scrolls",
+  "category": "svg-animation",
+  "styles": [
+   "editorial",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "draw-svg",
+   "scroll-scrub",
+   "fade"
+  ],
+  "tech": [
+   "svg",
+   "gsap",
+   "scrolltrigger",
+   "css"
+  ],
+  "industries": [
+   "travel-logistics",
+   "events",
+   "infrastructure",
+   "home-services"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "service area or delivery round without a real map",
+   "journey with four to eight stops"
+  ],
+  "avoid_when": "Avoid when people need real distances or addresses; the drawing is a diagram, not a map. Avoid with fewer than three stops.",
+  "purpose": "Shows that the team travels, using the scroll as the movement, and leaves room for city names that can change.",
+  "anatomy": "Section head with condensed title left and serif paragraph right. Below, a full-width panel between two hairlines with a fine dot grid. A route made of straight parts and round corners runs through it from edge to edge: first as a thin dashed line, over it a thick ink line that ends in a round cyan marker. Pin icons with labels stand at the stops. A figure caption closes the block.",
+  "layout": "Section 734px high at 1440px, panel over the full 1440px and about 410px high, dot spacing about 26px, corner radius of the route about 32px. Caption and head use the 1319px content width.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Paragraph: Source Serif 4 24px/33.12px #34332f. Labels: Libre Franklin about 13px weight 620. Caption: 13px/18.85px italic #5c5b56. Route #121212, dashed plan #5c5b56, marker #00f2fd on #eae9e4.",
+  "spacing": "Ink line 5px, dashed line about 1.5px, marker about 18px with a 2px #121212 outline, pins about 22px by 28px. Panel rules 1px.",
+  "motion": "Scroll-linked: the ink line grows along the path and the marker sits at its end; the marker fades in at the start. Each pin turns from outline to solid when the line reaches it (deduced from two captures). Scrolling back removes the ink.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px a different path is used that runs from top to bottom with side turns in the same dot panel, so the line follows the direction of the thumb. Section height 960px, title 44.8px/40.3px.",
+  "implementation": "Set pathLength to 1 on the ink path and tie stroke-dashoffset to section progress, either with animation-timeline view() or with ScrollTrigger scrub. Place the marker with offset-path on the same path data, or with getPointAtLength. Keep two SVGs, wide and tall, and show one by media query. Draw the dots as a CSS radial gradient.",
+  "libraries": [
+   {
+    "name": "gsap ScrollTrigger",
+    "why": "gives scrubbed progress for line and marker; CSS view timelines can replace it"
+   }
+  ],
+  "customize": "Safe: path, number of stops, marker shape, panel height. Keep the dashed plan visible under the ink; it tells people that more is coming.",
+  "a11y_perf": "Add the stops as a normal list for screen readers and hide the drawing. Under reduced motion show the finished route. Keep the panel out of a pin, so that reading speed is not forced.",
+  "prompt": "Build a journey diagram driven by scroll. Section on #eae9e4. Head in a 1319px content width: condensed title 84px/76px at the left, serif paragraph 24px/33px at the right. Below, a panel over the full viewport width, 410px high, between two 1px #121212 rules, with a grid of tiny dots every 26px. Draw one SVG route from the left edge to the right edge made of straight horizontal and vertical parts with 32px round corners. Draw it twice: a 1.5px dashed line in #5c5b56 that is always visible, and a 5px solid #121212 line on top that is revealed by scroll. Its progress goes from 0 when the panel enters the lower part of the screen to 1 when the panel reaches the upper third. A round cyan #00f2fd marker of 18px with a 2px dark outline stays at the end of the ink. Place four to six pins at the stops with a 13px bold label [stop name]; a pin becomes solid when the line passes it. Scrolling back removes the ink again. The section is not pinned. Under the panel put a 13px serif italic caption. At 390px swap to a tall path that runs from top to bottom with side turns. Add the stops as a visually hidden list. With reduced motion show the complete solid route.",
+  "checks": [
+   "The marker always sits at the end of the solid line",
+   "The dashed route is visible before the ink reaches it",
+   "At 390px the route runs downwards and all pins are inside the screen",
+   "With reduced motion the full route and all stops are visible",
+   "Stops are available as text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ }
+]

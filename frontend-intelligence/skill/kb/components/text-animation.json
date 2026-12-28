@@ -1,0 +1,765 @@
+[
+ {
+  "id": "billboard-letters-tilt-up-with-scroll-offset-lines",
+  "name": "Billboard words whose letters stand up in 3D with scroll",
+  "category": "text-animation",
+  "styles": [
+   "editorial",
+   "bold-color",
+   "light"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "split-text",
+   "rotate",
+   "flip-3d",
+   "scroll-scrub",
+   "stagger",
+   "count-up"
+  ],
+  "tech": [
+   "gsap",
+   "css-3d",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "coworking",
+   "hospitality"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "place or origin statement on an about page",
+   "two-part claim that needs physical weight"
+  ],
+  "avoid_when": "Avoid for more than two short lines or for text that must be readable at the first moment.",
+  "purpose": "Turns a simple origin claim into the visual peak of the page and links it to live facts beside it.",
+  "anatomy": "Paper section. Left: first claim in condensed capitals over two lines. Right: short paragraph. Second row: small text plus a list of five cities with live local times at the left, second claim set right-aligned at the right. Bottom: four ruled number cells.",
+  "layout": "Section 1440x1144px in a 1320px shell. The two claims sit on opposite corners, top left and middle right, which makes a diagonal. Number row is four 330px columns with vertical hairlines, cell padding 24px 16px 24px 0.",
+  "typography_color": "Claims Mona Sans condensed 151.2px/130.032px w800 -1.512px uppercase #0b0f15. Body 16px/25.92px #343b46. City rows about 14px with times in tabular figures. Labels Inter 11.2px w550 uppercase #5f6570.",
+  "spacing": "City rows about 34px high with 1px rgba(11,15,21,0.1) lines. About 24px between the text and the list.",
+  "motion": "38 letters start rotated in 3D and blurred towards grey, about 27 degrees on Y with a small tilt, and turn to flat as the line passes through the viewport, tied to scroll with a left-to-right offset. Number digits roll over 1.7s cubic-bezier(0.2, 0.9, 0.1, 1). City rows enter over 1.05s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px claims are 51.2px/44.03px and left-aligned, the list takes full width, numbers become two columns, and the section is 1300px high.",
+  "implementation": "Split only the display lines into letters, set perspective on each line and transform-origin at the bottom of the letter. Scrub rotateX, rotateY and translateY to zero with a small stagger. Hide the split letters from assistive tech and put the full text in an aria-label or a visually hidden copy. City times come from Intl.DateTimeFormat with a timeZone and update once a minute.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "scrubbed stagger across 38 letters is short to write and easy to tune"
+   }
+  ],
+  "customize": "Words, cities, start angles and stagger. Keep condensed heavy capitals and the diagonal position of the two claims.",
+  "a11y_perf": "Split letters must not be read one by one. Set will-change only while the line is on screen. Under reduced motion show flat letters. Render times on the client to avoid a hydration mismatch.",
+  "prompt": "Build an origin section on paper #f2f0ea, about 1144px high at 1440px, in a 1320px shell. Top left: a claim in heavy condensed capitals, 151px/130px, weight 800, tracking -1.5px, #0b0f15, over two lines. Top right: a 16px/26px paragraph in #343b46. Second row left: one sentence and a list of five cities, each row about 34px high with a 1px rgba(11,15,21,0.1) line, a small dot, the city name and its live local time in tabular figures. Second row right: a second claim in the same type, right-aligned, so the two claims form a diagonal. Bottom: four equal cells with vertical hairlines, each with a big number that rolls its digits over 1.7s and a small uppercase label. Split the claims into letters. Each letter starts rotated about 27 degrees in 3D around its base, slightly lower and grey, and turns flat with scroll progress and a left-to-right stagger. Keep one hidden full-text copy for screen readers. At 390px claims are 51px/44px, everything is one column and the numbers are two columns. Under reduced motion show flat letters and final numbers.",
+  "checks": [
+   "Screen readers read each claim as one phrase",
+   "All letters are flat when the line is at the viewport centre",
+   "City times match their time zones and update each minute",
+   "No sideways scroll at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "heading-cmyk-misregistration-aligns-on-scroll",
+  "name": "Headline with cyan, magenta and yellow plates that slide into register on scroll",
+  "category": "text-animation",
+  "styles": [
+   "editorial",
+   "bold-color",
+   "retro"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "split-text"
+  ],
+  "tech": [
+   "css",
+   "gsap",
+   "scrolltrigger"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "section headings of a print, photo or design brand",
+   "signature motion repeated on every section without video or 3D"
+  ],
+  "avoid_when": "Avoid on body text, on type under about 40px where offsets of 5px destroy the letters, and on interfaces where headings must be read at once.",
+  "purpose": "Turns a printing error into the brand signature: each heading arrives slightly out of register and snaps clean as it reaches reading position.",
+  "anatomy": "One real heading. Behind it, three copies of the same text, one per ink (cyan, magenta, yellow), blended so overlaps look like overprint. The black text on top never moves.",
+  "layout": "The wrapper is inline-size to the text (for example 240px by 76px for a short title). The plates are absolutely placed at the same origin, so they add no height.",
+  "typography_color": "League Gothic 84px/75.6px weight 400, -0.42px tracking. Top text #121212 on light grounds, #f2f1ec on black. Plates #00f2fd, #ff1f8e and #ffe600.",
+  "spacing": "No padding. Offsets are at most about 8px in any direction, close to 7% of the 84px type size.",
+  "motion": "Tied to scroll as the heading enters. Example start offsets: cyan (-5.6px, 5.1px), magenta (-1.1px, -5.3px), yellow (3.4px, 1.1px), all to (0, 0). Other headings use other random offsets, such as cyan (0.7px, -7.5px), magenta (4.4px, 3.1px), yellow (-3.3px, 1.5px). At rest a class marks the heading as registered. The exact scroll range was not measured; the range in the build notes is a suggestion.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px headings are 44.8px/40.3px; scale the offsets with the type (use em) so the effect stays about 7% of the size.",
+  "implementation": "Render the plates as aria-hidden spans created by script from the heading text, or as pseudo-elements that read a data-text attribute. Use mix-blend-mode multiply on light grounds and screen on black. Give each heading a seeded random angle and distance so no two look alike. Map progress from \"heading top at 95% of the viewport\" to \"heading top at 65%\" to 1 minus progress times the offset. When progress reaches 1, remove the plates to save layers. CSS animation-timeline: view() can do the same without script where it is supported.",
+  "libraries": [
+   {
+    "name": "gsap ScrollTrigger",
+    "why": "optional; scrubs three transforms per heading. A view() timeline or a small observer is enough for new builds"
+   }
+  ],
+  "customize": "Safe: plate colours, maximum offset from 4px to 8px, scroll range. Keep the top text fixed and the plates flat; if the black layer moves the heading looks broken and not misprinted.",
+  "a11y_perf": "Hide the copies from assistive tech or the title is read four times. Under reduced motion show the heading in register from the start. Limit will-change to headings close to the viewport. Turn the plates off in forced-colors mode.",
+  "prompt": "Build a reusable section heading that looks like a print out of register and corrects itself on scroll. Markup: one real h2 with [heading text] in a condensed grotesque, 84px/76px, weight 400, tracking -0.42px, colour #121212 on light grounds or #f2f1ec on black. Behind it place three aria-hidden copies of the same text at the same position, coloured cyan #00f2fd, magenta #ff1f8e and yellow #ffe600, blended with multiply on light grounds and screen on black. Give each copy a small random start offset between 1px and 8px, different per heading; for example cyan (-5.6px, 5.1px), magenta (-1.1px, -5.3px), yellow (3.4px, 1.1px). Tie the offsets to scroll: full offset when the top of the heading is at 95% of the viewport height, zero when it is at 65%. The main text never moves. When all offsets are zero, add an \"is-registered\" class and hide the copies. Express offsets in em so that at 390px, where the heading is 45px/40px, they shrink with the type. The wrapper adds no extra height or width and must not cause sideways scrolling. With reduced motion or forced colours, show only the plain heading. Do not apply the effect to text below 40px.",
+  "checks": [
+   "The top text does not move while the plates align",
+   "Screen readers announce the heading once",
+   "Plates have a zero offset by the time the heading is at 65% of the viewport",
+   "With reduced motion the heading is in register from the first frame"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "heading-display-letters-ink-in-by-scroll",
+  "name": "Giant capital statement that inks in letter by letter with scroll, last line in metal",
+  "category": "text-animation",
+  "styles": [
+   "luxury",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "split-text",
+   "fade"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css",
+   "css-scroll-driven",
+   "react"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "agency",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "mission statement on an about page",
+   "pause between two busy sections"
+  ],
+  "avoid_when": "Avoid for more than about ten words, or where the heading must be readable the moment it enters.",
+  "purpose": "Makes a short claim arrive at reading speed, so it gets the attention of a full screen without a picture.",
+  "anatomy": "One full screen: small gold label, three lines of very large condensed capitals, and a short paragraph set to the right below them. Lines one and two are ink, line three has a gold gradient. Wide pale rings and faint tool drawings lie behind.",
+  "layout": "Section 1440 x 900px, padding 108px 49px 54px, content centred vertically. Heading block 1342 x 297px. The paragraph is 543px wide and starts at about 53 percent of the page width.",
+  "typography_color": "Heading Mona Sans condensed 115.2px/99px weight 860, tracking -1.38px, capitals, #1c1915; last line clipped to a #b8904f to #8e6b3d gradient. Label 12.5px 500 #8e6b3d. Ground #d8d0c3.",
+  "spacing": "Side margin 49px. No boxes, no radius.",
+  "motion": "Every letter goes from opacity 0.1 to 1, tied to scroll, in reading order; about three to six letters are in between at any moment. It reverses on scroll up. The label and paragraph rise 28px and fade in over 800ms cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the heading is 48px/41px in the same three lines, the paragraph sits below it at full width and the section is 844px high.",
+  "implementation": "Split into words, then letters, and map the section progress to an index: each letter fades over a short window. With gradient text set background-clip on each letter and spread the background over the line with background-size and position, otherwise every letter repeats the whole gradient.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "one scrubbed stagger over all letters; the source ships it and sets opacity inline. animation-timeline: view() is a lighter route"
+   }
+  ],
+  "customize": "Words, accent line and ground are free. Keep the low start opacity, the strict reading order and only one metallic line.",
+  "a11y_perf": "Keep the sentence as real text and hide the split layer from screen readers. Finish before the heading reaches the middle of the screen. Under reduced motion show it at full strength.",
+  "prompt": "Build a one-screen statement section, 900px high at 1440px, background #d8d0c3, padding 108px 49px 54px, content centred vertically. First a 12.5px weight 500 label in dark gold, then three lines of heavy condensed capitals [short claim of up to eight words] at 115px/99px, weight 860, tracking -1.4px. Lines one and two are #1c1915; line three uses a gradient from #b8904f to #8e6b3d through background-clip text, spread over the whole line. Below, a 15px/24px paragraph, 543px wide, starts at 53 percent of the page width. Split the heading into words and letters. All letters start at opacity 0.1. While the section moves from 80 percent to 35 percent of the viewport height, raise them to 1 strictly in reading order, each over a window of about four letters, so a soft edge travels through the text. Tie this to scroll without a fixed duration, and let it reverse. Behind the text place three wide pale concentric rings at the right. Label and paragraph rise 28px and fade over 800ms cubic-bezier(0.16, 1, 0.3, 1). At 390px use 48px/41px, three lines, paragraph at full width below, section 844px high. Provide the sentence once as plain text for assistive technology and show it complete under reduced motion.",
+  "checks": [
+   "The last letter is at full opacity while the heading is still in the upper two thirds of the screen",
+   "Scrolling back dims the letters again",
+   "The gradient runs once across the last line",
+   "Reduced motion shows the finished heading"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "heading-letters-swap-to-drawn-characters",
+  "name": "Large heading whose single letters turn into small drawn characters",
+  "category": "text-animation",
+  "styles": [
+   "playful",
+   "illustration-led",
+   "light",
+   "dark"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "split-text",
+   "fade",
+   "scale",
+   "spring"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "general",
+   "events",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "short hero headline of a friendly brand",
+   "full-width name in a footer"
+  ],
+  "avoid_when": "Avoid for headings longer than about 20 letters or text people must read quickly; a swapped letter costs legibility.",
+  "purpose": "Hides one small surprise in plain type, so the page stays calm but rewards a visitor who plays with it.",
+  "anatomy": "A normal light headline split into letters. Each letter cell holds two layers: the glyph and an inline drawing shaped like that glyph, for example a ring-shaped sleeping figure in place of an \"e\" or a sitting figure with a raised tail in place of a \"d\". One cell at a time shows its drawing.",
+  "layout": "Two sizes were captured: a hero headline with 19 letter cells and a footer name with nine. The cell keeps the width of its glyph, so nothing beside it moves.",
+  "typography_color": "Hero: General Sans 99px/93px 300, tracking -1.485px, #2b2420. Footer: 292px 300 #f3f0ea on #2b2420. Drawings in flat #cdbea8 and #a07e48.",
+  "spacing": "No extra space between cells. Drawings may reach slightly over the glyph box.",
+  "motion": "The glyph changes opacity and transform over 220ms, cubic-bezier(0.23, 1, 0.32, 1). The drawing comes from opacity 0, scale 0.86 and an offset of about 5% of the letter size, with opacity ease and transform cubic-bezier(0.34, 1.56, 0.64, 1), also 220ms.",
+  "hover": "The trigger was not measured; captures only show different letters swapped at different moments. Use hover for pointers and a tap for touch.",
+  "responsive": "At 390px the hero headline is 52px/49px and the footer name fills the width. A phone capture shows a swapped letter too, so the effect is not limited to desktop.",
+  "implementation": "Wrap words first, then letters, so lines break only between words. Make each letter an inline grid with glyph and SVG in the same cell and toggle one data attribute. Size the SVG in em, so one drawing fits hero and footer. Draw a set of five to eight characters and reuse them for repeated letters.",
+  "libraries": [],
+  "customize": "Drawings, colours and the number of letters that react are free. Keep the 220ms swap, one swapped letter at a time and flat shapes in two tones.",
+  "a11y_perf": "Give the heading its plain text once and hide the split layer from screen readers. Do not make every letter a tab stop. Under reduced motion swap without scale. Inline the SVGs, because a late image would leave a hole in the word.",
+  "prompt": "Build a heading component whose letters can turn into small drawings. Input: a short text of up to 20 letters. Set it in a light grotesque, weight 300, 99px/93px with -1.5px tracking in #2b2420 for a hero, or so large that it fills the container width in a footer. Wrap each word in an inline-block and each letter in an inline grid. In the same grid cell place the glyph and an inline SVG [character] that follows the shape of the glyph, sized in em, in flat #cdbea8 and #a07e48. By default only the glyph is visible. On pointer enter, or on tap for touch screens, the glyph fades out and the drawing appears from opacity 0 and scale 0.86 to 1 over 220ms: opacity with ease, transform with cubic-bezier(0.34, 1.56, 0.64, 1). On leave reverse it with cubic-bezier(0.23, 1, 0.32, 1). Only one letter is swapped at a time; on touch reset it after about 1.5s. The cell width never changes, so neighbours stay still. At 390px the hero size is 52px/49px and words still break as whole words. Put the full text in a visually hidden element and mark the letter layer aria-hidden. With reduced motion switch the two layers without scaling. Use the effect on one heading per screen at most.",
+  "checks": [
+   "Neighbouring letters do not move during a swap",
+   "Screen readers read the heading as whole words",
+   "At 390px no word breaks in the middle",
+   "Reduced motion removes the scale"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "heading-masked-lines-rise-and-straighten",
+  "name": "Section headings that rise line by line from a mask",
+  "category": "text-animation",
+  "styles": [
+   "editorial",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "split-text",
+   "clip-reveal",
+   "stagger",
+   "rotate"
+  ],
+  "tech": [
+   "gsap",
+   "intersection-observer",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "consistent entrance for all section headings",
+   "editorial pages with large type"
+  ],
+  "avoid_when": "Avoid for headings that must be readable at once, such as form titles and error messages.",
+  "purpose": "Gives every heading the same quiet mechanical entrance and marks the start of a section.",
+  "anatomy": "Heading, one clip box per rendered line, one moving inner span per line. The clip box hides the span until it rises, and the full text stays readable for assistive tech.",
+  "layout": "No layout change: clip boxes match the text lines. Works at any width because lines are measured after layout.",
+  "typography_color": "Used on 53.28px/53.28px w700 and on 72 to 77.76px w740 headings, #0b0f15 on paper or #eceae4 on stage.",
+  "spacing": "Each clip box has padding 0.14em 0.1em and the same negative margin, so descenders are not cut and line spacing stays the same.",
+  "motion": "Two versions. Plain: translateY 81px to 0 with opacity 0 to 1 for a 77px heading. Tilted: translateY about 65 to 91px with rotate 1.5deg to 0. The CSS version of the same rise runs 1.25s cubic-bezier(0.16,1,0.3,1); the duration of the scripted version was not measured. The gap between lines was not measured either; about 100ms works. Runs once, at about 75% of the viewport height.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the same motion runs on 30.4px headings; lines are split again after a width change.",
+  "implementation": "Split after fonts load, wrap each line in overflow hidden, move the inner span. Set aria-label on the heading and hide the spans, or use a splitter that keeps text intact. Revert to plain text when the animation ends so wrapping works on resize. The hard part is descenders with line-height 1: padding plus negative margin solves it.",
+  "libraries": [
+   {
+    "name": "GSAP SplitText",
+    "why": "measures rendered lines and reverts cleanly; a small Range-based splitter is enough for simple headings"
+   }
+  ],
+  "customize": "Distance, tilt (0 to 2deg) and stagger. Keep one easing and one direction across the site.",
+  "a11y_perf": "Headings must be visible without JavaScript: apply the hidden state only after the script is ready. Skip the effect under reduced motion. Do not animate the largest paint element of the page this way.",
+  "prompt": "Write a reusable heading reveal. Take any h2, wait for fonts, split it into its rendered lines, and wrap each line in a clip box with overflow hidden. Give each box padding of .14em vertical and .1em horizontal with the same negative margin, so letters like g and y are not cut and spacing does not change. Inside each box move a span from translateY(110%) rotate(1.5deg) to zero over 1.1s with cubic-bezier(.16,1,.3,1), lines 100ms apart, when the heading top reaches 75% of the viewport height. Run once. After it finishes, restore the original text so the heading can wrap again on resize. Keep the accessible name whole. It must work for 53px desktop headings with line-height 1 and tracking -.034em, and for 30px headings at 390px. Without JavaScript or with prefers-reduced-motion, show the heading at once. Provide a single data attribute to switch it on and an optional delay value. Do not use it on the first heading of the page.",
+  "checks": [
+   "Descenders are fully visible at the end of the motion",
+   "Heading text is selectable and wraps correctly after resize",
+   "Screen readers read the heading as one phrase",
+   "No hidden headings when JavaScript is disabled"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "heading-typewriter-suffix-blinking-underscore",
+  "name": "Section title that types and deletes its second half after a fixed first word",
+  "category": "text-animation",
+  "styles": [
+   "minimal",
+   "playful"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "typewriter"
+  ],
+  "tech": [
+   "js-vanilla",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "events",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one section title with two to four short endings",
+   "naming several audiences or channels in the space of one"
+  ],
+  "avoid_when": "Avoid for the main headline, for text that carries a fact the visitor needs, and for more than one title per page.",
+  "purpose": "Adds life to a plain section title and names several topics in one line.",
+  "anatomy": "A fixed light italic word, then a bold italic ending that is typed letter by letter, then an underscore cursor.",
+  "layout": "One centred line. The box needs the height of one line at 60px/44px and the width of the longest ending.",
+  "typography_color": "Inter 60px/44px weight 400 italic tracking 3.6px black for the fixed word; the typed part is bold italic; the cursor is a bold underscore in the same colour.",
+  "spacing": "One normal space between the fixed word and the typed part.",
+  "motion": "The text differed between two captures: only the cursor in one, a partly typed ending in the other. That shows typing; speed, pause and order were not captured. Use 90ms per letter in, 45ms out and a 1.6s hold.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title is 24px/24px on one line.",
+  "implementation": "Keep the full text in the DOM for assistive tech and animate a hidden copy. Step through letters with one timer and pause it when the title is off screen or the tab is hidden. Reserve width with an invisible copy of the longest ending so the fixed word does not slide sideways.",
+  "libraries": [],
+  "customize": "Endings, speed and cursor shape. Keep the first word fixed and endings under about 16 letters.",
+  "a11y_perf": "Set aria-label on the heading with one complete sentence and aria-hidden on the moving copy. Show the first full ending under reduced motion. Stop after two rounds, because endless motion next to text distracts.",
+  "prompt": "Create a section heading with a typed ending. Markup: an h2 with an aria-label such as \"{Fixed word} in {topic A}, {topic B} and {topic C}\", and inside it an aria-hidden span for the moving version.\n\nVisual: one centred line, Inter 60px, line-height 1.1, italic, letter-spacing 3.6px, black. The fixed word has weight 400. The typed ending has weight 700. A bold underscore follows the last letter and blinks between opacity 1 and 0 every 500ms with steps, but stays solid while letters are typed.\n\nBehaviour: type the ending at 90ms per letter, hold 1.6s, delete at 45ms per letter, wait 300ms, go to the next ending. Two to four endings of at most 16 letters. Stop after two full rounds and leave the first ending in place. Start when the heading is 50% in view, pause when it leaves the view or the tab is hidden, and use a single timer that is cleared on unmount.\n\nReserve space: place an invisible copy of the longest ending in the same grid cell and align both to the left, so the fixed word keeps its position and the page never shifts.\n\nAt 390px use 24px text with 1.4px tracking on one line; if the longest ending does not fit, place it on a second line with a reserved height. Under reduced motion or without script show the complete first ending and no cursor.",
+  "checks": [
+   "The fixed word does not move while letters are typed",
+   "A screen reader reads one complete heading once",
+   "The timer stops when the heading is off screen",
+   "Reduced motion shows a full static title"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "statement-words-light-up-by-scroll-accent-terms",
+  "name": "Large statement whose words light up one by one with scroll",
+  "category": "text-animation",
+  "styles": [
+   "dark",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "split-text",
+   "color-shift"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css-scroll-driven",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "creative-portfolio",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "company summary directly after the hero",
+   "one-paragraph positioning statement on an about page"
+  ],
+  "avoid_when": "Avoid for text over about 40 words or for facts people need to scan fast.",
+  "purpose": "Controls reading pace, so the one paragraph that defines the company is read in full.",
+  "anatomy": "Dark band. Top row: accent number, label, year and place, small round down button, all on one baseline. Below: one paragraph set at heading size, with service names in the accent colour. Bottom row: text link with arrow left, list of countries right.",
+  "layout": "Section 1440x664px. Statement is a centred column about 700px wide with left-aligned text. Top row spans the 1320px shell with a hairline under it.",
+  "typography_color": "Statement Mona Sans 43.2px/47.52px w680 -1.296px #eceae4, key terms #0aa2b5. Labels Inter 11.2px/15.68px w550 0.672px uppercase, number in #0aa2b5, others #9aa1ab. Background #0b0f15.",
+  "spacing": "16px gap between the top row items; round button 40x40px. About 80px between top row and statement.",
+  "motion": "Each word goes from opacity 0.16 to 1 as the paragraph moves through the viewport; 24 words, tied to scroll progress with no fixed duration. It reverses on scroll up.",
+  "hover": "Text link: underline grows from 0% to 100% width over 0.5s cubic-bezier(0.16, 1, 0.3, 1). Down button arrow moves over 0.5s.",
+  "responsive": "At 390px the statement is 25.6px/28.16px at full width and the section is 614px high. The effect stays the same.",
+  "implementation": "Wrap each word in a span and map paragraph progress to a per-word window. In supporting browsers use animation-timeline: view() with a delay range per word index; otherwise one scroll handler that sets opacity. Finish the last word when the paragraph centre reaches about 45% of the viewport, so it is complete while still easy to read.",
+  "libraries": [],
+  "customize": "Text, accent terms, start opacity and finish point. Keep the start opacity above 0.12 so the text shape is always visible.",
+  "a11y_perf": "Keep the sentence as real text and hide no words from screen readers. Dim words fail contrast by design, so finish early and show all words at full opacity under reduced motion.",
+  "prompt": "Build a dark statement section, background #0b0f15, about 664px high at 1440px. Top row in a 1320px shell with a hairline below: accent number \"01\", an uppercase label, a year and place, and a 40x40px round button with a down arrow. Labels are 11.2px, weight 550, tracking 0.67px, #9aa1ab. Below, set one paragraph of 20 to 30 words at 43.2px/47.5px, weight 680, tracking -1.3px, colour #eceae4, in a column about 700px wide. Colour three or four key terms #0aa2b5. Wrap each word in a span. Words start at opacity 0.16 and reach 1 one after another, tied to the scroll progress of the paragraph, so the first words light as it enters and the last word is full when the paragraph centre reaches 45% of the viewport height. The effect reverses on scroll up. Bottom row: a text link with an arrow whose underline grows from left to right over 500ms cubic-bezier(.16,1,.3,1), and a small list of locations at the right. At 390px use 25.6px/28.2px and full width. Under reduced motion show all words at full opacity.",
+  "checks": [
+   "The last word is at full opacity before the paragraph leaves the centre of the screen",
+   "Text can be selected and is read as one sentence",
+   "Reduced motion shows the full statement at once"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/careers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "text-dateline-struck-letters-from-form-input",
+  "name": "Large dateline that is struck letter by letter from what the visitor enters",
+  "category": "text-animation",
+  "styles": [
+   "editorial",
+   "retro",
+   "playful"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "typewriter",
+   "stagger",
+   "scale"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "travel-logistics",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "booking-service",
+   "creative-portfolio"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "short availability form that should feel personal",
+   "location or date picker with an immediate large echo"
+  ],
+  "avoid_when": "Avoid for sensitive input such as names of patients or amounts, and for free text that can be very long.",
+  "purpose": "Gives two plain inputs, city and date, a visible result at headline size and leads people to finish the form.",
+  "anatomy": "A single line in condensed capitals ends with a dash, between a heavy and a thin rule: a sample text in grey until the visitor types, then the real values in black. Under it a short serif text at the left and a dashed coupon with select, date, city and button at the right.",
+  "layout": "Section 530px high at 1440px, 128px below. Line box about 120px high over the full 1319px. Coupon about 760px wide with a field grid of 161.6px, 134.7px, 134.7px and 206.3px, gaps 16px by 18px.",
+  "typography_color": "Line: League Gothic 96px/91.2px capitals, tracking 0.48px, sample #5c5b56, entered text #121212. Text: Source Serif 4 17px/26.35px #34332f. Labels 13px weight 620. Ground #eae9e4, button #00f2fd.",
+  "spacing": "Rule above 3px, below 1px. Letters carry small fixed offsets: a turn of about 1deg to 2deg and a vertical shift of a few hundredths of an em, like worn type.",
+  "motion": "Each letter: 280ms, cubic-bezier(0.16, 1, 0.3, 1), from opacity 0, 0.24em above and scale 1.4, to 0.035em below and scale 0.95 at 55%, then to its own offset at scale 1. Letters follow each other (delay not measured).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the coupon has two 148px columns with a full-width select and button. Section height 628px. The line must be allowed to wrap or shrink, since city names vary.",
+  "implementation": "Split the string into spans keyed by position and character, so only changed letters play. Take the random turn and shift from a seeded function of the index; otherwise letters jump on each input. Format the date with Intl.DateTimeFormat. Fit the size with a container query unit and a minimum of about 44px.",
+  "libraries": [],
+  "customize": "Safe: sentence pattern, sample text, offsets, typeface. Keep the grey sample, one line and the dash at the end, which shows that the text is not finished.",
+  "a11y_perf": "Hide the letter spans and give the line one text label that updates politely after a pause of about 500ms. Under reduced motion replace the text without the strike. Limit the city to about 24 characters.",
+  "prompt": "Build a short booking block whose headline is made from the input. Paper #eae9e4, content 1319px. At the top, between a 3px and a 1px #121212 rule, one line in a condensed grotesque, capitals, 96px/91px, tracking 0.005em, in the pattern [CITY], [DATE] followed by a dash. Before any input it shows a sample text in grey #5c5b56; entered values appear in #121212. Every letter has a small fixed offset, a turn between -2 and 2 degrees and a shift of up to 0.03em, so the line looks set with worn type. A changed letter is struck in 280ms with cubic-bezier(0.16, 1, 0.3, 1): from no opacity, 0.24em higher and scale 1.4, to 0.035em lower and scale 0.95 at 55%, then to its place; letters follow each other with about 25ms delay, and letters that did not change stay still. Below at the left a short serif text at 17px/26px. At the right a 760px coupon with a 2px dashed border holds a select, a date, a city field and a cyan #00f2fd button in one row, fields with a 2px bottom line and 13px labels. At 390px the coupon stacks in two 148px columns with full-width select and button, and the line scales down to at least 44px and may wrap. With reduced motion the text changes at once.",
+  "checks": [
+   "Only letters that changed play the strike",
+   "Offsets of letters stay the same after each input",
+   "A 24-character city does not leave the content width at 390px",
+   "A screen reader hears the full line once after typing stops"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "text-gradient-shift-keyword",
+  "name": "Slow moving gradient on one headline phrase",
+  "category": "text-animation",
+  "styles": [
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "gradient-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Marking the promise inside a longer section heading",
+   "Tying many sections together with one repeated accent"
+  ],
+  "avoid_when": "Avoid on body text, on more than half of a heading, or on a tinted background where the middle of the gradient loses contrast.",
+  "purpose": "Points at the key phrase in each heading and repeats the two brand colours down the page without adding ornaments.",
+  "anatomy": "A heading in near-black with one inline span. The span has a horizontal gradient clipped to its glyphs. The rest of the heading stays solid.",
+  "layout": "Inline; it adds no box and does not change line breaks. Used on headings from 38.4px to 56px on desktop, usually on two to four words.",
+  "typography_color": "Heading: weight 800, #111827, line height 1.05 to 1.12 on most headings and just under 1 on the 42px and 44px ones, tracking -2.5% of the size (for example -1.4px at 56px). Gradient stops are not in the digest; the image shows blue about #2563eb, a purple mid tone and red about #ef4444. A second static version runs from red about #ef4444 to orange about #fb923c.",
+  "spacing": "No padding. Add 0.05em of bottom padding on the span so descenders are not clipped by the background box.",
+  "motion": "Runs on load without a trigger: background-position 0% 50% to 100% 50% and back, 8s, ease, infinite. The background must be wider than the text, about 200%, for the shift to show.",
+  "hover": "No hover change measured.",
+  "responsive": "The effect is unchanged on phones. Headings fall to 26px or 30px, where the span often wraps to two lines; the gradient then restarts on each line unless box-decoration-break is set to slice.",
+  "implementation": "Set a linear gradient with three stops, background-size 200% 100%, background-clip: text and a transparent text fill, then animate background-position. Animating background-position repaints the text each frame, so keep one or two animated spans on screen at a time.",
+  "libraries": [],
+  "customize": "Change stops to your brand pair and the length from 6s to 12s. Keep one span per heading and the slow pace; a faster shift reads as an error state.",
+  "a11y_perf": "Check contrast at each stop, because the lightest one decides legibility. Provide a solid colour for forced-colors mode. Stop the animation under reduced motion and pause it when the heading is off screen.",
+  "prompt": "Create a heading accent for section titles. The heading is weight 800, #111827, line height 1.05, letter spacing -0.025em, 56px in the hero and about 42px in sections. Wrap one phrase of two to four words in a span. Give the span a horizontal linear gradient from #2563eb through #7c3aed to #ef4444, background-size 200% 100%, background-clip text and transparent fill, with 0.05em bottom padding so descenders are not cut. Animate background-position from 0% 50% to 100% 50% and back to 0% 50% over 8s, ease, infinite. Do not animate anything else in the heading. Provide a static variant for lists and secondary headings that runs from #ef4444 to #fb923c without movement. On phones the heading drops to 26px with a 1.1 line height and the gradient continues across wrapped lines. In forced-colors mode and when background-clip is unsupported, show the phrase in solid #1d4ed8. With reduced motion, freeze the gradient at its start position. Use at most one animated phrase per heading and no more than two in the same viewport.",
+  "checks": [
+   "Only the wrapped phrase shows the gradient",
+   "One full cycle takes 8 seconds",
+   "Descenders in the phrase are not clipped",
+   "Reduced motion stops the movement but keeps the colours"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   },
+   {
+    "site": "client-site-02",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "text-scroll-read-along-statement-with-stats",
+  "name": "Large statement that inks in word by word on scroll, with a four-stat row under it",
+  "category": "text-animation",
+  "styles": [
+   "editorial",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "split-text",
+   "scroll-scrub",
+   "count-up",
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "css-grid",
+   "css-scroll-driven",
+   "intersection-observer"
+  ],
+  "industries": [
+   "real-estate",
+   "agency",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "one-paragraph positioning statement right after a hero",
+   "proof numbers that need a sentence of context first"
+  ],
+  "avoid_when": "Avoid for text longer than about 30 words or for text people must scan fast; the pale words are hard to read before they ink in.",
+  "purpose": "Slows the reader down on one promise, then backs it with four short facts.",
+  "anatomy": "Two-column row: a small label on the left, the statement on the right. Under the statement a hairline, then four stats in a row, each a number over a caption. A wide photo follows below.",
+  "layout": "Container padding 56px. Statement starts about 450px in from the container edge and is about 880px wide. Stats: 4 equal columns of 201px, gap 24px, inside the statement column. Section is 1120px tall including the photo.",
+  "typography_color": "Label Montserrat 14px/20.3px weight 500. Statement 43.52px/47px weight 500, tracking -1.52px, #0a0a0a; words not reached yet are the same ink at about 30%. Stat numbers in terracotta #bc6f45, captions 12.48px. Background #f7f6f2.",
+  "spacing": "Section padding 80px top and 96px bottom. Hairline 1px #0a0a0a at 15% between statement and stats. Column gap 24px.",
+  "motion": "Words change from pale to full ink in reading order as the section scrolls through the viewport. Stats fade and rise 36px over 900ms, cubic-bezier(0.16, 1, 0.3, 1), staggered left to right, while numbers count up to their value (one was captured part way).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the label sits above the statement, stats become two columns of 163px with a 24px gap, padding is 64px top, and the section is 768px tall.",
+  "implementation": "Wrap each word in a span and set its colour from a scroll progress. With animation-timeline: view(), give each word a range offset from its index through a custom property; otherwise update one custom property per frame and compute word opacity in CSS. Keep the string intact in the accessibility tree: put the full sentence in an sr-only element and hide the spans. Count-ups should start from server-rendered final values.",
+  "libraries": [],
+  "customize": "Change text, stat count (two to four) and accent colour. Keep the statement between 15 and 30 words and keep unread words above about 30% ink.",
+  "a11y_perf": "Unread words fail contrast while pale, so finish the inking before the line reaches the middle of the screen, and show full ink under reduced motion. Do not announce counting numbers; expose the final value only.",
+  "prompt": "Build a statement section on a warm off-white background (#f7f6f2) with 80px top and 96px bottom padding. Left: a 14px label. Right, about 880px wide: [statement of 15 to 30 words] at 43.5px/1.08, weight 500, tracking -0.035em, near-black. Split it into words. Unread words show at about 30% of the ink colour and reach full ink in reading order, tied to scroll, so the last word is dark by the time the block reaches the middle of the viewport. Under it, after a 1px rule at 15% ink, place four equal columns with a 24px gap: a number in the accent colour over a 12.5px caption. When the row enters, each stat rises 36px and fades in over 900ms with cubic-bezier(0.16, 1, 0.3, 1), staggered about 80ms, and numeric values count up once. At 390px put the label above the text and use two stat columns. Render the full sentence and final numbers in the HTML; with reduced motion show full ink and final values with no movement.",
+  "checks": [
+   "Every word is full ink before the statement leaves the middle of the viewport",
+   "Screen readers read one sentence, not separate words",
+   "At 390px stats sit in two columns of equal width",
+   "Final stat values are present in the server HTML"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "title-mark-product-specific-entrance",
+  "name": "One short title entrance per product: drawn light line, typed letters, springing cord or flash ring",
+  "category": "text-animation",
+  "styles": [
+   "playful",
+   "editorial",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "draw-svg",
+   "typewriter",
+   "spring",
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "events",
+   "general",
+   "fashion-retail",
+   "gaming"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "detail pages that share one template but need a small personal moment",
+   "product range where each item has a clear material or gesture"
+  ],
+  "avoid_when": "Avoid when the products do not differ in material or use; four random effects then look like four mistakes. Never run it again on scroll.",
+  "purpose": "Tells the visitor what kind of object this is within one second, while the layout of all pages stays the same.",
+  "anatomy": "The product title is plain text in the same place on every page. One extra decorative element belongs to each product: a light line under the title, a typing mask over the title, a coiled cord drawn under the title, or a ring of light with a cross flare.",
+  "layout": "The mark lives inside the title block and does not push the content: line and cord take the 22px gap under an 84px high title line. The cord is about 295px wide and 18px high; the light line is about 380px wide and 2px to 3px high.",
+  "typography_color": "Title: League Gothic 96px/84.48px, #121212 on yellow, magenta and paper, #f2f1ec on ink. Marks use the title colour, so no new colour appears.",
+  "spacing": "No padding of its own; stroke of the cord about 3px.",
+  "motion": "All start on load and run once. Light line: scaleX 0 to 1 in 500ms, cubic-bezier(0.16, 1, 0.3, 1). Typed title: clip-path inset from the right edge to open in 950ms with steps(26), close to one step per letter. Cord: scaleX 0.05 to 1 in 1.1s with a linear() spring curve that overshoots to about 1.08. Flash ring: full opacity until 76% of 1.2s, then 0, with two flare lines that scale on X and Y from 0 in 200ms.",
+  "hover": "No hover change measured.",
+  "responsive": "Same timing on phones with the title at 54.4px/47.9px. The cord keeps its proportion and is about 295px wide.",
+  "implementation": "Write one class per product on the section and one keyframe each; no script is needed. For the typed title set steps() to the number of characters and extend the clip area by 20% to 25% above and below so ascenders are not cut. For the spring use linear() with sampled values and a cubic-bezier fallback.",
+  "libraries": [],
+  "customize": "Safe: which gesture belongs to which product, duration between 0.5s and 1.2s. Keep one gesture per page, one run, and identical title position; these keep the pages related.",
+  "a11y_perf": "The title is real text from the first frame, only masked. Under reduced motion remove the animation and show marks finished. Do not hide the title for more than one second. The flash ring must stay small and appear once.",
+  "prompt": "Give a family of product pages one shared title style and one short entrance each. The title is real text, condensed grotesque, 96px/84px, in the same position on every page, with a 22px gap below. Add a class per product that turns on exactly one effect on load, played once. Effect A, light line: a 3px line under the title grows with scaleX 0 to 1 from the left in 500ms, cubic-bezier(0.16, 1, 0.3, 1). Effect B, typed: the title is masked with clip-path inset and opens from left to right in 950ms with steps(n), where n is the number of characters; extend the mask above and below by about 20% so no letter is cut. Effect C, cord: an SVG coil about 295px wide and 18px high under the title stretches from scaleX 0.05 to 1 in 1.1s with a linear() spring that overshoots to 1.08 and settles. Effect D, flash: a small ring of light stays for 0.9s and fades by 1.2s, with one horizontal and one vertical line that scale from 0 in 200ms. Marks use the title colour. Nothing below the title may move. At 390px keep the same timing with a 54px title. With prefers-reduced-motion show the title and the finished line or cord immediately, and leave the flash out.",
+  "checks": [
+   "The title text is in the DOM and readable by a screen reader at load",
+   "The effect plays once and never repeats on scroll",
+   "No content below the title shifts while the effect runs",
+   "With reduced motion the title is fully visible in the first frame"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1275 @@
+[
+ {
+  "id": "review-cards-three-equal-quote-stars-person",
+  "name": "Three equal review cards under a rating headline",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "home-services",
+   "saas"
+  ],
+  "project_types": [
+   "agency-site",
+   "local-business",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "short social proof on a service page",
+   "rating summary with a few quotes"
+  ],
+  "avoid_when": "Avoid when quotes differ strongly in length, or when there are fewer than three real reviews.",
+  "purpose": "Backs a rating claim in the heading with three readable voices.",
+  "anatomy": "Label and a heading that states the average rating and the number of clients. Three cards: five small stars, quote, and at the bottom the person with role and company.",
+  "layout": "Three 429px columns with 16px gap, card 429x300px. Section 1440x655px with 99px padding.",
+  "typography_color": "Heading 53.28px/53.28px w700 -1.81px #0b0f15. Quote about 16px/26px #343b46. Name about 15px w600 #0b0f15, role about 13px #5f6570. Card #faf9f6.",
+  "spacing": "Card padding 28px, radius 18px, border 1px rgba(11,15,21,0.1).",
+  "motion": "Cards rise 28px and fade in over 1.05s cubic-bezier(0.16, 1, 0.3, 1), one after another.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 350px with 16px gap; section 1152px high.",
+  "implementation": "Grid with equal rows; card is a flex column and the person block gets margin-top auto so all names align. Use figure, blockquote and figcaption.",
+  "libraries": [],
+  "customize": "Card count (3 or 6) and star colour. Keep the rating in the heading tied to a real, linked source.",
+  "a11y_perf": "Give the star group one label such as \"5 out of 5\". No other risk.",
+  "prompt": "Build a review section on #f2f0ea with 99px padding in a 1320px shell. The heading states the average rating and the number of reviews at 53px/53px weight 700; link the number to the public review source. Below, three equal cards of 429px with 16px gap and 300px minimum height. Card: fill #faf9f6, 1px rgba(11,15,21,0.1) border, 18px radius, 28px padding, flex column. Content from top to bottom: five 14px stars in accent colour with one label \"5 out of 5\", the quote at 16px/26px in #343b46, and at the bottom the name at 15px weight 600 and role with company at 13px in #5f6570. The person block is pushed down with margin-top auto so names line up over all cards. Limit quotes to about 40 words. Cards fade in and rise 28px over 1.05s cubic-bezier(.16,1,.3,1), 80ms apart, once. No hover effect, because the cards are not links. Mark up each card as figure with blockquote and figcaption. At 390px show one column of 350px cards with 16px gap. Under reduced motion cards appear at once.",
+  "checks": [
+   "Names align on one line at 1440px",
+   "Rating heading links to a source",
+   "Cards are one column at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "review-cards-three-wide-halo",
+  "name": "Three square review cards on a wide soft halo",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "bootstrap",
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "home-services"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three short store reviews near the end of a landing page",
+   "quick proof before a last offer"
+  ],
+  "avoid_when": "Avoid without a source for each review. The captured phone layout showed only the heading, so do not copy it as it is.",
+  "purpose": "Adds real voices in little space, each tied to the store it came from.",
+  "anatomy": "Small uppercase heading, then three white cards. Card: row of five red stars, first name in grey, the quote, and the store name with a small icon at bottom right.",
+  "layout": "Section 549px tall at 1440px. Three 433px columns with 15px side padding, cards 289px tall at most, about 404px wide. In one capture a card with a short quote became narrower than its neighbours.",
+  "typography_color": "Geometric sans. Heading 17.5px/26.25px uppercase #6c757d. Quote 20px/30px #212529, name 17.5px/26.25px #6c757d. Stars #e3232c. Cards #ffffff on #f7f7f7.",
+  "spacing": "Cards about 24px padding, no radius, no border, shadow 0 2px 100px rgba(0,0,0,0.07), so the three halos merge into one soft field.",
+  "motion": "Static. A 300ms colour and 150ms transform transition exist in the block without a captured effect.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the captured block is only 112px tall and shows no cards. Use a one-column stack or a swipe row instead.",
+  "implementation": "Use a grid with equal columns and height 100% cards so width never depends on text length. Mark each card as a figure with a blockquote and figcaption. Draw stars as one inline SVG with a text alternative.",
+  "libraries": [],
+  "customize": "Safe: number of cards, accent, store label. Keep quotes under four lines and all cards at one width.",
+  "a11y_perf": "Give the stars a text value such as \"5 out of 5\". Say how reviews were chosen. A 100px blur on three cards is fine when static.",
+  "prompt": "Build a row of three customer review cards. Page fill #f7f7f7, 80px vertical padding, content 1300px wide. Heading: centred, 17px uppercase, #5c636a. Below, a grid of three equal columns with a 30px gap; every card stretches to the same height and width whatever its text length. Card: white, square corners, no border, 24px padding, shadow 0 2px 100px black at 7% so the halos of neighbouring cards blend. Content from top: five 16px stars in #e3232c with the hidden text \"5 out of 5\", a first name at 17px in #5c636a, the quote at 20/30 in #212529 limited to four lines, and at the bottom right the source name with a small icon, pushed down with auto margin. Each card is a figure with a blockquote and a figcaption. Under the row add one small line that states the average score, the number of reviews and a link to all of them. No hover effect and no autoplay. At 390px show the cards in a horizontal scroll-snap row, each 85% wide with 16px gaps, so the next card is visible, or stack them if there are only two. All text stays readable without interaction. Use real reviews only, with their date and source.",
+  "checks": [
+   "All three cards have the same width and height at 1440px",
+   "At 390px every review can be reached",
+   "Stars have a text alternative",
+   "A link leads to the full set of reviews"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/afghanistan-recharge",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/bangladesh-bundles",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "review-cards-two-column-rule-under-author-truncate",
+  "name": "Two-column dark review cards with an author row, a rule and truncated text",
+  "category": "testimonial",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four to six verified reviews under a tool",
+   "review summary on a product page"
+  ],
+  "avoid_when": "Avoid with unverified or invented reviews, and avoid truncating text that is only a few words longer than the limit.",
+  "purpose": "Shows reviews in a uniform format so many can be scanned, with the full text available on demand.",
+  "anatomy": "Centred title, then cards. Each card: pastel initials avatar, name, small line with review count and country, a light rule, a row with five stars left and date right, bold headline, two lines of text ending in \"show more\".",
+  "layout": "Container 1152px, two columns of 564px with 24px gaps, cards about 256px high. Block of four cards is 615px high including 32px padding.",
+  "typography_color": "Title about 36px bold white. Name 16px, 600, white. Meta 14px and 12px #a1a8b3. Headline 16px, 600, white. Body 14px/22.4px #a1a8b3. \"Show more\" #8b5cf6. Stars yellow. Avatar pastels such as #d9f4e6, #ffffe6, #f1f5e6 with dark initials.",
+  "spacing": "Card about #292e33, radius 12px, border 1px solid #374151, padding about 24px, shadow 0 4px 20px rgba(0,0,0,0.4). Avatar about 40px. Rule 1px, nearly white.",
+  "motion": "Hover transition: all 0.3s ease-in-out. No entrance animation measured.",
+  "hover": "Card moves up 2px and the shadow grows to 0 8px 30px rgba(0,0,0,0.6).",
+  "responsive": "At 390px cards stack in one column of about 358px; text shows three lines, card height grows to about 280px or more.",
+  "implementation": "Clamp the text with line-clamp and show the button only when scrollHeight is larger than clientHeight. Keep the full text in the HTML. Pick the avatar colour from a hash of the name so it stays stable.",
+  "libraries": [],
+  "customize": "Change pastel set, columns and clamp length. Keep the rule under the author, the date at the right of the stars and equal card heights before expansion.",
+  "a11y_perf": "Make \"show more\" a button with aria-expanded and a name that includes the reviewer. #8b5cf6 on the card is 3.2:1 at 14px; use #a78bfa. The expanded state was not captured. The country line in the source is almost invisible; keep meta text at 4.5:1.",
+  "prompt": "Build a review grid for a dark page (#0f1419). Title [TOOL] reviews, centred, 36px bold white. Container 1152px, two equal columns, 24px gaps. Card: background #292e33, 1px solid #374151, 12px radius, 24px padding, shadow 0 4px 20px rgba(0,0,0,0.4). Inside: row with a 40px round avatar in a pastel colour with dark 14px bold initials, then name in 16px weight 600 white and below it [REVIEW COUNT] and [COUNTRY] in 13px #a1a8b3. Then a 1px line in rgba(255,255,255,0.3) across the card. Then a row: five 18px yellow stars at left, [DATE] in 12px #a1a8b3 at right. Then headline 16px weight 600 white and body 14px/22px #a1a8b3 clamped to two lines (three on phones). If the text is clamped show a [SHOW MORE] button in #a78bfa that expands the card in 300ms and changes to [SHOW LESS]. Hover: card up 2px, shadow 0 8px 30px rgba(0,0,0,0.6), 300ms ease-in-out. Rows keep equal height until a card is expanded. At 390px use one column. Only use real reviews with a link to the source. Reduced motion removes the lift and the height animation.",
+  "checks": [
+   "\"Show more\" appears only on clamped text",
+   "Stars have one text label",
+   "Meta text reaches 4.5:1 contrast",
+   "At 390px there is one column",
+   "Expanding one card does not stretch its neighbour"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/hashtags-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/headline-generator-for-linkedin",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "review-carousel-embed-reserved-height",
+  "name": "Embedded review carousel in a reserved strip",
+  "category": "testimonial",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "pagination"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "tailwind",
+   "js-vanilla"
+  ],
+  "industries": [
+   "telecom",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "live reviews from a third-party platform",
+   "proof strip between content and footer"
+  ],
+  "avoid_when": "Avoid when the average score is weak or the strip only shows the best reviews; a visible low average next to five-star cards costs trust.",
+  "purpose": "Shows outside proof with current dates without storing reviews in the site.",
+  "anatomy": "One row of five compact reviews between two round arrow buttons. Review: five green stars, a verified mark, bold title cut to one line, two lines of text, name and date over a hairline. Under the row a centred line with the average, the number of reviews and the platform mark.",
+  "layout": "Strip 1280px wide with a fixed 350px minimum height, content centred vertically. Reviews are about 200px wide with about 40px between them.",
+  "typography_color": "Embedded styles: system sans about 12 to 14px, bold titles, dark grey text on #fafafc, platform green stars.",
+  "spacing": "No cards or borders except a thin line under each review.",
+  "motion": "Static in the capture. Arrows move the row on click; the movement was not captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the strip keeps its 350px height.",
+  "implementation": "Load the embed only when the strip is near the viewport and keep the reserved height so the page does not jump. Show a neutral skeleton until the frame reports that it is ready: other captures caught an empty strip and a giant cropped platform logo during loading. If the platform allows it, fetch reviews on the server and render them in your own markup.",
+  "libraries": [],
+  "customize": "Safe: number of visible reviews, strip height. Keep the line with the average and the count.",
+  "a11y_perf": "Title the iframe. Third-party scripts are heavy, so load them late and after consent where required. Text of 12px is too small on phones.",
+  "prompt": "Build a review strip that shows live reviews from an outside platform. The strip is 1280px wide, centred, on #fafafc, with a fixed minimum height of 350px so nothing moves when reviews arrive. Content is centred vertically. Fetch the latest reviews on the server once a day and render them in your own markup; fall back to the official embed only if this is not allowed. Row: five reviews, each 200px wide with a 40px gap, between two 40px round outlined arrow buttons at the outer edges. Review: five small stars in the platform colour with a text value, a small \"verified\" label, a 14px bold title on one line, 14/20 text limited to two lines, then name and date in 13px grey over a 1px line. Under the row, centred: average score, total number of reviews as a link, and which scores are shown. The row scrolls by one page per click with scroll-snap and also by touch. Until data is ready show five grey skeleton blocks of the same size. If loading fails, hide the row and keep the link. At 390px show one review at 85% width with the next one visible, arrows below the row, text at least 14px. No autoplay. When using the embed, load it when the strip is 400px from the viewport.",
+  "checks": [
+   "The strip keeps its height before and after loading",
+   "A skeleton is visible while reviews load",
+   "The average, the count and the selection rule are stated",
+   "The row can be used by touch, mouse and keyboard"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/calling-cards",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "review-summary-criteria-stars-write-half",
+  "name": "Review summary split: criteria scores left, write a review right",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "sort"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "hospitality",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "ecommerce",
+   "mobile-app",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ratings with several criteria",
+   "course, employer or stay reviews"
+  ],
+  "avoid_when": "Avoid when you collect only one score; criteria rows would be empty or invented.",
+  "purpose": "Shows why a title scored as it did and invites the next review in the same block.",
+  "anatomy": "Serif heading. One bordered box in two halves with a line between them. Left: review count, stars and average on one line, then five rows with a criterion and its stars. Right: one short line and a filled button, centred. Below the box: a sort select, a sign-in note, then threads, each with avatar, name, a small score and progress chip, and date.",
+  "layout": "Box about 720 by 270px in a 1200px page, halves of about 360px. Section 647px high.",
+  "typography_color": "Heading 28px/42px serif weight 400. Count 22px/33px sans weight 600. Criteria 14px #343029. Stars 16px #ff8a00, empty stars #ff8a00 at 30 percent. Button 12px weight 600, tracking 1.2px, uppercase white on #2563eb. Thread chip 10px weight 600 uppercase #1c1b1b on beige.",
+  "spacing": "Box 1px #e5e5e5, radius 8px, padding about 32px. Rows about 28px. Stars 2px apart. Button 184 by 42px, padding 12px 24px, fully round.",
+  "motion": "Static.",
+  "hover": "Button and links change colour in 150ms.",
+  "responsive": "At 390px the halves stack and the vertical line becomes a horizontal one; section 807px high.",
+  "implementation": "Draw stars as one SVG row with a width-clipped overlay so 4.3 can be shown exactly. Read the average and the criteria from one source so they agree. Say how far the reviewer has read, since that is what makes the score useful.",
+  "libraries": [],
+  "customize": "Use three to six criteria. Keep the write action inside the box and not under the list.",
+  "a11y_perf": "Give each star row a text value such as 4 out of 5. Guests who press the button should come back to the form after sign-in. Mark up the average as structured data only when it is real.",
+  "prompt": "Build a review block. Heading in serif, 28px. Under it one box, 720px wide, 1px #e5e5e5 border, radius 8px, split into two equal halves by a vertical line. Left half, 32px padding: a first line with the review count at 22px weight 600, five 16px stars in #ff8a00 and the average with two decimals; then five rows of 28px, criterion name left at 14px, stars right. Draw unfilled stars at 30 percent opacity of the same colour and support part-filled stars with a clipped overlay. Right half, centred: one 14px sentence and a round #2563eb button, 184 by 42px, 12px uppercase weight 600 with an icon. Below the box place a small sort select, then review threads: a 36px avatar, name, a small beige chip that gives score and how much the person has used or read, a date, the stars and the text. At 390px stack the halves with a horizontal line between them and make the button full width. Give every star row a text value for screen readers. If the visitor is not signed in, the button leads to sign-in and returns to the open form. Show an invitation in place of zeros when there are no reviews.",
+  "checks": [
+   "The average equals the mean of the criteria shown",
+   "Every star row has a text value",
+   "At 390px the halves stack without cutting a label"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-four-column-vertical-drift-soft-cards",
+  "name": "Four columns of soft quote cards that drift upward at different speeds",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "eight to twenty short written reviews without photos",
+   "proof section under one or two strong video reviews"
+  ],
+  "avoid_when": "Avoid when the quotes are long or few; readers cannot finish a moving card and repeats show quickly.",
+  "purpose": "Shows a steady stream of approval. Nobody must read all of it; the eye picks one card and the movement says there is more.",
+  "anatomy": "A clipped window with four columns. Each column is a stack of white rounded cards: three to five lines of quote, then a round person icon with name and company. Top and bottom of the window fade into the page. The columns start at different heights, so no row lines up.",
+  "layout": "Four columns of 315px with 20px gaps inside 1320px. A card is about 238px tall; six cards per copy. The window is about 750px tall.",
+  "typography_color": "Quote Inter 14px to 15px 500 #1e293b, line height about 1.6. Name 14px 600 #020617, company 13px #475569. Icon disc about 40px #e0e9fc with a #0046e6 line icon. Card white, border 1px #cbd5e1.",
+  "spacing": "Card padding 28.8px, radius 24px, shadow 0 18px 40px #0046e6 at 18%. Gap 20px between cards.",
+  "motion": "Every column moves translateY 0 to -50% in an endless linear loop. Durations 15s, 19s, 17s and 21s from left to right.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px two columns remain with 12px gaps, so cards become narrow and tall.",
+  "implementation": "Each column holds its cards twice and moves by half of its height. Add the bottom gap as padding inside every copy, otherwise the loop jumps by one gap. Fade the window with mask-image. Vary duration per column by 2 to 4 seconds; equal speeds look like one sheet.",
+  "libraries": [],
+  "customize": "Change card count and speed. Keep one card style, different durations and the soft top and bottom fade.",
+  "a11y_perf": "Fast vertical text is hard to read, so pause on hover and focus and prefer 30s or more. Hide the copies from screen readers. With reduced motion show a static grid. At phone width use one column; two columns at 390px give about 12 characters per line.",
+  "prompt": "Build a review wall with four vertical columns inside a 1320px container. Columns are 315px wide with 20px gaps, in a clipped window about 750px tall whose top and bottom 100px fade out with a mask. Each column holds six white cards twice. Card: padding 29px, radius 24px, 1px #cbd5e1 border, shadow 0 18px 40px of the brand blue at 18%, a quote of three to five lines at 15px in #1e293b, then a 40px round icon with [name] at 14px weight 600 and [company] at 13px. Every column moves up by half its height in an endless linear loop; use 15s, 19s, 17s and 21s from left to right so the rows never align, or double all four if the quotes should be readable in motion. Start the columns at different offsets. Pause all columns on hover and on keyboard focus. Put the bottom gap inside each copy so the loop point is invisible. At 390px show one column in a 520px tall window. With reduced motion remove the copies and show a normal grid. Hide duplicate cards from assistive tech.",
+  "checks": [
+   "No jump is visible at the loop point",
+   "Columns move at different speeds",
+   "Hover pauses the wall",
+   "Reduced motion shows each review once in a static grid"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-framed-reels-on-solid-panel",
+  "name": "Client video reels in thick white frames on a solid rounded panel",
+  "category": "testimonial",
+  "styles": [
+   "bold-color",
+   "photo-led",
+   "playful"
+  ],
+  "interactions": [
+   "swipe",
+   "play-media"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "swiper",
+   "video",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "agency",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "firms that already publish short vertical client videos",
+   "proof on content pages"
+  ],
+  "avoid_when": "Avoid without real client videos or captions, and avoid beside another video strip on the same page.",
+  "purpose": "Shows client proof in the familiar short-video format and links to the video channel.",
+  "anatomy": "Solid teal panel with large corners and a centred white title. Inside, a row of tall video cards with thick white frames. Each card carries a poster with a name plate, a small audio line with the channel name and a red subscribe pill.",
+  "layout": "Section 1440 x 1036px with 40px 80px padding; the panel is 1280px wide. Slides 376 x 616px, four in the row, so three show in full and the next is cut by the panel edge.",
+  "typography_color": "Title Inter 40px/36px weight 400 white. Channel name 14px/20px weight 600 black. Subscribe label 12px/16px weight 600 white on #ff0000. Panel about #1e7c8a.",
+  "spacing": "Panel radius about 48px. Card frame about 8px white with a radius near 28px. Subscribe pill 108 x 32px, 8px 20px padding, full radius.",
+  "motion": "The slide movement was not captured. Buttons declare 150ms colour transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 749px high with 40px 4px padding and a 30px/27px title; one framed card shows with the edge of the next.",
+  "implementation": "A scroll-snap row clipped by the panel. Use poster images and create the video element only on play. The hard part is one active video at a time: pause the others and stop playback when a card leaves the view.",
+  "libraries": [
+   {
+    "name": "swiper",
+    "why": "Used for the slides in the source; native scroll snap is enough for this row."
+   }
+  ],
+  "customize": "Panel colour, frame width and number of clips. Keep the 9:15 card ratio and one colour for the panel.",
+  "a11y_perf": "White on #ff0000 is 4:1, so use a darker red for the 12px label. Add captions, name every play button and never start sound by itself.",
+  "prompt": "Build a client video section. Section padding 40px 80px. Inside it one panel, 1280px wide, background #1e7c8a, 48px radius, overflow hidden, 48px top and bottom padding.\n\nTitle centred: Inter 40px/44px weight 400 white, \"{What clients say}\", 40px above the row.\n\nRow: horizontal scroll snap, 20px gap, first card 24px from the panel edge. Cards are 376 x 616px, so three show in full and the fourth is cut by the panel edge. Card: 8px solid white frame, 28px radius, overflow hidden, poster image with object-fit cover.\n\nOn the poster: a 64px round white play button in the centre; near the bottom a name plate with {client name} in 14px weight 700 and {role} in 12px under it; below that a white strip with a 28px round channel icon, the channel name in 14px weight 600 black, and a pill \"{Follow}\" 32px high, 20px side padding, #c40000 with white 12px weight 600 text.\n\nPressing play replaces the poster with a video element with controls and captions, and pauses any other clip. A clip also pauses when less than half of its card is visible. Preload no video data.\n\nArrow buttons, 44px, sit under the row on desktop; swipe works everywhere.\n\nAt 390px: section padding 40px 4px, title 30px/34px, card width 80% of the screen with the next one visible, panel radius 32px. Under reduced motion the row jumps instead of sliding. Use only approved clips.",
+  "checks": [
+   "Only one clip plays at a time",
+   "No video file loads before a press on play",
+   "At 390px the next card is partly visible",
+   "Every play button names the client"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/post",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-large-quote-with-selectable-people-list",
+  "name": "Large quote card with a list of people to select",
+  "category": "testimonial",
+  "styles": [
+   "editorial",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs",
+   "keyboard"
+  ],
+  "animations": [
+   "crossfade",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "three to six strong quotes with a named result",
+   "B2B proof where role and company matter"
+  ],
+  "avoid_when": "Avoid with one quote or with more than about six people.",
+  "purpose": "Gives one quote full attention while showing that there are more, and ties each quote to a measurable result.",
+  "anatomy": "Left card: counter, previous and next buttons, large quote, rule, hexagon avatar with initials, name and role, result label and value on the right, thin timer line at the bottom. Right: list of people with number, name, company; the current one is highlighted with a left bar and an arrow.",
+  "layout": "Card spans 8 of 12 columns, about 865px wide and 375px high. List 419px wide with 78px rows. Section padding 72px.",
+  "typography_color": "Quote Mona Sans about 40px/45px w650 #0b0f15. Name about 16px w600, role about 14px #5f6570. Result about 27px bold #056f7d with an 11px uppercase label. Counter teal.",
+  "spacing": "Card fill #faf9f6, radius 18px, padding about 32px. Row padding 15px 12px, 1px rules, active row fill #faf9f6 with a 2px teal left bar. Arrow buttons about 36px square, radius 9px, outlined.",
+  "motion": "List colours change over 500ms; quote text swaps with a fade. A teal line at the card bottom fills as an auto-advance timer (seen starting in the image).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the list is hidden from the layout, the card takes the full width and arrows move between quotes; section 641px high with 40px padding.",
+  "implementation": "Use tab semantics: list items are tabs, the card is the panel. Stack all quotes in one grid cell so the height equals the longest quote. Auto-advance only while visible and not hovered or focused. The hard part is quote length: cap at about 160 characters at this size.",
+  "libraries": [],
+  "customize": "Avatar shape, result colour, number of people. Keep the large quote and the result line on the same card.",
+  "a11y_perf": "Use blockquote and cite. Announce changes only for user actions, not for the timer. Provide a pause and stop the timer for reduced motion.",
+  "prompt": "Build a testimonial section with one large quote and a people list. At 1440px use a 12-column grid: the quote card takes 8 columns, about 865x375px, background #faf9f6, radius 18px, 32px padding; the list takes 4 columns. Card content: a small counter like 01 / 04 on the left and two outlined 36px arrow buttons on the right; the quote at 40px/45px weight 650, up to 160 characters; a 1px rule; then a hexagon avatar with initials, name and role on the left and a result on the right (11px uppercase label, 27px bold value in #056f7d). A 2px teal line along the bottom shows time to the next quote. The list has 78px rows with 1px rules: number, name, company. The current row has the raised fill, a 2px teal bar on its left and an arrow on its right. Selecting a row or arrow crossfades the quote in about 400ms without changing the card height. Colours of rows change over 500ms. At 390px hide the list, keep arrows and counter. Pause the timer on hover and focus, and disable it for reduced motion.",
+  "checks": [
+   "Card height is constant for all quotes",
+   "List and arrows stay in sync",
+   "Timer pauses on hover and focus",
+   "At 390px every quote is reachable with the arrows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-portrait-beside-tall-serif-quote",
+  "name": "One portrait beside a tall narrow serif quote with an oversize quote mark",
+  "category": "testimonial",
+  "styles": [
+   "editorial",
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one strong customer voice between price and questions",
+   "template pages that need a human face"
+  ],
+  "avoid_when": "Avoid with a low-quality portrait or a quote longer than about 60 words.",
+  "purpose": "Breaks a page of cards with one large face and one voice.",
+  "anatomy": "Left a tall portrait on a plain ground, right a narrow quote column in serif with a very large pale quote mark behind its first line, then name and role.",
+  "layout": "Section 610 to 664px high at 1440px, padding 82px 0 60px. Portrait about 390x520px, quote column about 350px wide and starting about 85px to the right of the picture; the pair is centred.",
+  "typography_color": "Quote: serif 28px/36px weight 400 #222525. Name about 16px medium black, role about 14px #777573. Quote mark in a very pale cream, about 200px high.",
+  "spacing": "Square picture corners, no card, no border, about 24px from quote to name.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the portrait fills the column width and the quote follows below it; the block is about 877px high.",
+  "implementation": "Flex row with a fixed quote width in ch units (about 24ch) so the text runs tall and matches the picture height. Put the quote mark in a pseudo-element behind the text.",
+  "libraries": [],
+  "customize": "Picture, quote and mark colour are free. Keep the narrow measure and the plain picture ground.",
+  "a11y_perf": "Use figure, blockquote and figcaption. The capture shows an empty picture space before the lazy image arrives; set width and height. Hide the decorative mark from screen readers.",
+  "prompt": "Build a single testimonial section on white, padding 82px 0 60px, centred on the page. Left: one portrait photo, about 390x520px, square corners, person cut at the waist on a plain light ground. Right, 85px away: a quote column only about 24 characters wide (350px), set in serif 28px/36px weight 400, #222525, so the text runs almost as tall as the photo. Behind its first line sits a decorative opening quote mark, about 200px high, in a very pale cream #fbf3e9. Under the quote, 24px lower, the name in 16px medium black and the role with company in 14px #6b6967. No card, no border, no shadow and no motion. Align the top of the quote with the top of the photo. At 390px show the photo first at full column width, then the quote at 24px/32px and the name. Limit the quote to about 60 words so both columns stay balanced. Use figure, blockquote and figcaption, give the photo a short alt text with the name, set its width and height to avoid a jump, and hide the big quote mark from assistive technology.",
+  "checks": [
+   "The quote column is no wider than about 26 characters",
+   "Photo and quote heights differ by less than 15% at 1440px",
+   "The photo space is reserved before it loads",
+   "At 390px the photo comes first"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/comparison/kixie-alternative",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/voip-phone-system-pl",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-portrait-video-strip-amount-overlay",
+  "name": "Portrait video testimonials: moving strip or three large cards with the result printed on them",
+  "category": "testimonial",
+  "styles": [
+   "photo-led",
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "play-media",
+   "hover"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "video",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "general",
+   "government",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "clients who recorded short phone videos",
+   "results that can be stated as one amount"
+  ],
+  "avoid_when": "Avoid without written consent for names, faces and amounts. Avoid mixing art styles in one row; the moving version shows four different poster styles side by side and looks unordered.",
+  "purpose": "Lets real clients speak and states the result before the video is opened.",
+  "anatomy": "Strip version: heading left, rating card right, then an endless row of portrait posters with a round play button, name and company below. Card version: three large cards in a row, each with a poster, play button, amount and scheme tag on a dark fade at the bottom, then name and company in a white foot, and one button under the row.",
+  "layout": "Strip: cards 256 x 434px with a 16px gap (192px wide and 12px gap on phones), 14 cards in the track, 661px high section. Cards: 3 columns of 355px, 20px gap, 536px high, section 820px high.",
+  "typography_color": "Strip heading 50px/52.5px weight 900 #1f1c24, name 14px bold, company 13px. Card heading Inter 36px/40px weight 900 #0f172b with a 14px weight 700 uppercase label #2596be, tracking 1.4px. Amount about 28px weight 900 white, tag 12px bold on white.",
+  "spacing": "Poster radius about 12px in the strip, 16px in the cards. Play button about 56 to 64px, white, purple or teal icon. Rating card white, about 10px radius.",
+  "motion": "Strip: 45s linear, endless. The card row also sits in a marquee component whose measured duration is 0s, so it stands still at desktop width.",
+  "hover": "Play buttons and cards declare transforms of 150ms and 300ms; the end values were not captured.",
+  "responsive": "At 390px the strip section is 562px high and still moves. The three cards become one horizontal flex row, section 690px high.",
+  "implementation": "Use poster images only and create the video element on click, in a dialog or in place. One video plays at a time. The strip is a duplicated track moved with a CSS transform. Pause it on hover, focus and while a video plays.",
+  "libraries": [],
+  "customize": "Poster frame, amount and tag. Keep one ratio near 9:16 and the play button in the same place.",
+  "a11y_perf": "Add captions and a text transcript. The play button needs a name with the client in it. Never autoplay sound. Posters as AVIF at 512px wide, videos with preload none.",
+  "prompt": "Build a video testimonial section in two versions from one card component.\n\nCard: portrait 9:16 poster with a 14px radius, a centred 60px white round play button with a dark triangle, and text. Result version: a dark gradient over the lower 40% of the poster, and on it a 12px line \"{Result label}\", the amount at 28px weight 900 white, and a white tag with 12px bold text for the programme. Under the poster a white foot with the name at 14px weight 700 and company at 13px #62748e.\n\nVersion A, three large cards: container 1104px, three columns of 355px, 20px gap, equal height near 536px, uppercase 14px label in #2596be, heading 36px/40px weight 900 centred, one gradient button below.\n\nVersion B, moving strip: heading left, rating card right (score 28px weight 800, five stars, source name), then one row of 256px cards with a 16px gap. Translate the duplicated track by -50% in 45s, linear, endless. Pause on hover, on focus inside and while a video plays; add a visible pause button.\n\nClick or Enter opens the video in a dialog with controls, captions and a transcript link; closing stops it. Only one video exists in the DOM at a time.\n\nAt 390px use 192px cards in the strip and a scroll-snap row of 80% wide cards for version A. Under reduced motion the strip is a normal scroll row.",
+  "checks": [
+   "No video file loads before a visitor presses play",
+   "The strip pauses on hover, focus and playback",
+   "Every play button has a unique accessible name",
+   "Amount text keeps 4.5:1 contrast over any poster"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/msme-guidance-portal",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-portrait-video-with-pull-quote-pair",
+  "name": "Two wide review cards: portrait video at the left, large quote and person at the right",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "corporate",
+   "photo-led"
+  ],
+  "interactions": [
+   "play-media",
+   "modal",
+   "hover"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "two strong phone-filmed client reviews",
+   "proof that must also work with the sound off"
+  ],
+  "avoid_when": "Avoid when you have only written reviews, or landscape clips; the narrow frame is made for phone video.",
+  "purpose": "Uses vertical client videos without letting them dominate: the written quote carries the message and the clip proves that a real person said it.",
+  "anatomy": "Two equal cards side by side. Left in each card: a 9:16 video. Right: a small blue label with the project type, a large quote, and at the bottom the name, role, an optional line about the translation, and a link to the related work. The space between quote and name is flexible, so both cards end on the same line.",
+  "layout": "Two columns of about 645px with a gap of about 28px, card about 600px tall. Video about 260px wide. On the portfolio page the video opens in a 425 x 756px dialog.",
+  "typography_color": "Label 13px 700 #0046e6. Quote Plus Jakarta Sans about 20px/28px 500 #020617. Name 16px 700, role 14px #475569, translation note 13px italic. Link 15px 600 #0046e6 underlined. Card white, border 1px #cbd5e1.",
+  "spacing": "Card padding about 18px, column gap about 25px, radius 0.",
+  "motion": "The dialog scales in from 0.94 with a fade. The play badge uses 200ms cubic-bezier(0.2, 0.8, 0.2, 1).",
+  "hover": "Where the video is a button, its round badge scales to 1.08 and turns from black at 62% to #0046e6.",
+  "responsive": "At 390px the cards stack and the video goes full width above the text.",
+  "implementation": "Set the card as a grid with a fixed video column and a flex column for text; push the person block down with margin-top: auto. Load only the poster until play. For the dialog use the native dialog element with showModal so focus stays inside.",
+  "libraries": [],
+  "customize": "Change labels, quotes and links. Keep the quote larger than the name and the video narrower than the text.",
+  "a11y_perf": "Add captions; phone clips often have burnt-in text only. Say when a quote is translated. Give the play button the name of the speaker. Do not autoplay with sound.",
+  "prompt": "Build two equal review cards in a row, each about 645px wide and 600px tall, white, 1px #cbd5e1 border, radius 0, padding 18px. Inside each: left a 9:16 portrait video about 260px wide with a poster and controls; right a text column. The text column starts with a 13px blue label for the type of project, then a quote at 20px/28px weight 500 in #020617. At the bottom, pushed down with auto margin, put [name] at 16px weight 700, [role, company] at 14px in #475569, an optional 13px italic note such as \"translated, watch the video for the original\", and one underlined blue link to the related project. Both cards align the person block on the same baseline. As an option, make the video a poster button with a round badge that scales to 1.08 and turns blue on hover over 200ms, and opens a native dialog of 425 x 756px that scales in from 0.94. At 390px stack the cards and place the video full width above the text. Load only posters at first and add captions.",
+  "checks": [
+   "Names in both cards sit on one line although quotes differ in length",
+   "No video data loads before play",
+   "The dialog closes with Escape and returns focus",
+   "At 390px the video sits above the quote"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-single-slide-block-quote-mark-author-rule-logo",
+  "name": "One quote per slide with a solid block quote mark, stars and the client logo behind a rule",
+  "category": "testimonial",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "swipe"
+  ],
+  "animations": [
+   "crossfade"
+  ],
+  "tech": [
+   "swiper",
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "slim proof strip between two large sections",
+   "quotes from known companies"
+  ],
+  "avoid_when": "Avoid when quotes are longer than four lines or when the company has no logo permission.",
+  "purpose": "Gives one voice at a time in only about 250px of height, with name and company as clear as the words.",
+  "anatomy": "A large square-cut blue quote mark at the left; beside it the quote in two or three lines; under it a row with bold name and role, blue stars below, a vertical hairline and the client logo in colour.",
+  "layout": "Slide 837x165px centred in a 254px high section (246px on another page); another version shows slides of 692x138px. The mark is about 96px wide; the text starts about 130px from the left.",
+  "typography_color": "Quote 16px/27.2px #051441. Name 14px weight 600, role 14px weight 400 #40475b. Mark and stars #0036d9.",
+  "spacing": "About 24px between quote and author row, about 28px on both sides of the rule. No card, border or shadow.",
+  "motion": "Slides fade with a 300ms opacity change.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 528 to 630px high; the mark moves above the quote and the logo below the author.",
+  "implementation": "Use a grid with the mark in column one spanning both rows. Give all slides the height of the longest quote. If it moves by itself, wait at least seven seconds and stop on hover, focus and touch.",
+  "libraries": [
+   {
+    "name": "Swiper",
+    "why": "Used in the source for fade and touch; a radio-driven CSS fade also works"
+   }
+  ],
+  "customize": "Mark shape and accent are free. Keep the mark, rule and logo order and only one quote in view.",
+  "a11y_perf": "Provide previous and next buttons and a pause control. Announce slides politely only after a user action. Give logos the company name as alt text.",
+  "prompt": "Build a slim testimonial slider on white, 250px high, one quote at a time, centred and 840px wide. A grid with two columns: at the left a solid quote mark in #0036d9, about 96px wide, cut from square blocks with one diagonal edge; at the right the content. The quote is 16px/27px in #051441 and two to four lines long. Under it, 24px lower, one row: at the left the name in 14px weight 600 with the role in weight 400 after a comma, and five small #0036d9 stars below it; then a 1px vertical rule, 48px high, with 28px of space on both sides; then the client logo in its own colours, at most 40px high. No card, no border and no shadow. Slides fade over 300ms and all share the height of the longest quote, so the page does not move. Add small previous and next buttons at the right end. If slides change by themselves, use at least seven seconds and stop on hover, focus and touch, with a visible pause button. At 390px put a smaller mark above the quote, the author below it and the logo last without the rule. Use figure, blockquote and figcaption. Under reduced motion switch slides without a fade.",
+  "checks": [
+   "The section height does not change between slides",
+   "Name, role and company are visible for every quote",
+   "Automatic change stops on focus",
+   "At 390px the logo sits below the author"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/solutions/cloud-telephony",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/interactions-hub",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-three-quote-cards-corner-mark",
+  "name": "Three equal quote cards with an oversize pale quote mark in the corner",
+  "category": "testimonial",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "proof directly under a campaign form",
+   "three short quotes of similar length"
+  ],
+  "avoid_when": "Avoid when quotes differ by more than two lines, or when some have a logo and others do not; one card on the source lacks its logo and looks unfinished.",
+  "purpose": "Gives three voices equal weight in one glance without a slider.",
+  "anatomy": "Centred heading and one line. Three outlined cards on a barely tinted fill. Card: italic quote at the top, bold name below, small client logo under the name, and a large pale closing quote mark at the lower right.",
+  "layout": "Three columns of 413px including 15px gutters, so cards are 383px wide; cells 210px high. Section 431px high at 1440px.",
+  "typography_color": "Heading geometric sans 30.4px/36.48px weight 600 #051441. Quote italic 16px/24px #40475b. Name about 16px weight 600 #051441. Card fill #fafaff at 60%, border #ececff. Quote mark pale lavender.",
+  "spacing": "Card border 1px, radius about 8px, padding about 32px. Quote mark about 80px wide, about 24px from the right edge. 30px between cards.",
+  "motion": "Static.",
+  "hover": "No hover change measured; cards carry a 500ms ease-in-out transition.",
+  "responsive": "At 390px the cards stack and the section is 886px high; heading 28px/33.6px.",
+  "implementation": "Grid with equal rows. Card is a flex column with the author block pushed down by margin-top auto, so names align even when quotes differ. Place the mark as an SVG background at the lower right.",
+  "libraries": [],
+  "customize": "Tint, mark shape and logo use. Keep the mark pale and in the same corner on every card, and keep the three author blocks on one line.",
+  "a11y_perf": "Use figure, blockquote and figcaption. The mark is decoration. Do not set long quotes in italic; past three lines use upright text.",
+  "prompt": "Build a testimonial section with three equal cards and no slider. Content 1210px wide, white page, about 56px vertical padding. Centred heading 30px/36px weight 600, #051441, and one line at 16px/24px in #40475b. About 32px lower a grid of three equal columns with a 30px gap; cards are about 383px wide and at least 210px high, and all share the height of the tallest. Card: fill #fafaff, 1px solid #ececff, radius 8px, padding 32px. At the top the quote, 16px/24px italic, #40475b, at most three lines. At the bottom left the author block, aligned across all three cards: name at 16px weight 600 in #051441 and, 8px below, a client logo 24px high; if one client has no logo, show the company name as text so no card looks empty. At the bottom right place a solid closing quote mark, about 80px wide, in pale lavender such as #dfe0fa, behind the text layer. No hover effect, no shadow, no motion. At 390px use one column with a 20px gap, 24px padding and a 28px/34px heading; the mark stays at the lower right and never sits under the quote text. Mark each card up as a figure with a blockquote and a figcaption.",
+  "checks": [
+   "Author blocks sit on one line across the three cards",
+   "The quote mark never overlaps quote text",
+   "Every card shows a company as logo or text",
+   "At 390px cards form one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/in/offer/outbound-calling-solution",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-tilted-slab-on-graph-paper",
+  "name": "One quote on a tilted colour slab over graph paper",
+  "category": "testimonial",
+  "styles": [
+   "brutalist",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one strong quote between feature and pricing",
+   "breaking a strict grid once"
+  ],
+  "avoid_when": "Avoid with invented quotes or people, and with quotes over about 30 words.",
+  "purpose": "Gives one customer voice the weight of a poster and breaks the page grid once.",
+  "anatomy": "Pale ground with a thin square grid. In the middle a violet slab turned by about one degree with a large quote in white, below it a square portrait, the name and a small white tag with the role.",
+  "layout": "Section 1416 by 584px, clipped. Slab about 1024px wide and 385px high, centred.",
+  "typography_color": "Quote Space Grotesk 48px/48px weight 900 white. Name JetBrains Mono 24px/32px weight 700 uppercase. Role about 16px weight 700 black on white.",
+  "spacing": "Section padding 96px 0. Slab 4px border, padding about 64px, 12px 12px 0 black shadow. Portrait about 80px with a 4px border.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the quote is 30px/37.5px, section 671px high; the slab keeps its tilt and stays inside the screen.",
+  "implementation": "Draw the grid with two linear gradients. Rotate the slab only; keep the text inside unscaled. Clip the section on x.",
+  "libraries": [],
+  "customize": "Change the slab colour and quote. Keep the tilt under 2 degrees.",
+  "a11y_perf": "Use figure, blockquote and figcaption. White on #8b5cf6 is fine at this size. Give the portrait an alt text or mark it empty.",
+  "prompt": "Build a single quote section, about 584px high, on #f9fafb with a thin square grid of about 32px drawn from two grey linear gradients. In the centre place a slab, 1024px wide, flat violet #8b5cf6, with a 4px black border, no radius, a 12px 12px 0 black shadow and 64px padding, turned by about -1 degree. Inside set one quote at 48px, line height 1, weight 900, white, at most 30 words. Below it, 40px apart, a row with an 80px square portrait with a 4px black border, the name at 24px weight 700 uppercase in a monospaced face, and under the name the role in a small white tag with black 16px text. Use only a real quote with permission; if there is none, leave the section out. The section is static, and the slab does not react to hover. At 390px use 24px side margins, 24px padding and a 30px quote with a line height of 1.25; keep the tilt, but reduce the shadow to 8px so that it stays on the screen. Clip the section horizontally. Mark it up as a figure with a blockquote and a caption that holds name and role.",
+  "checks": [
+   "Slab and shadow stay inside the screen at 390px",
+   "The quote is marked up as a blockquote",
+   "Tilt stays under 2 degrees",
+   "The grid does not disturb the text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "testimonial-two-row-looping-quote-cards",
+  "name": "Two looping rows of equal quote cards",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "react"
+  ],
+  "industries": [
+   "finance-lending",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a dozen or more short reviews",
+   "proof band late on a long page"
+  ],
+  "avoid_when": "Avoid with fewer than eight real quotes, or when quotes are long; moving text cannot be read past three lines.",
+  "purpose": "Shows volume and range of feedback without asking for a click.",
+  "anatomy": "Centred label, title and one line on who speaks. Two rows of white cards; each card has a quote mark, five stars, three to four lines, then a round initial, name and business type.",
+  "layout": "Rows run past both screen edges in a 1440x964px section with clipped overflow. Cards 380x289px with 16px between them.",
+  "typography_color": "Mona Sans. Title 44px/48.4px weight 600 #0a2236. Quote about 14px #566b78, name 13px weight 600 #0b2c49, stars gold #d2a238. Section #fafbfc, cards #ffffff.",
+  "spacing": "Card padding 24px, radius 18px, 1px #dce6ec border, no shadow. Section padding 72px.",
+  "motion": "Both rows loop by script at a constant slow speed; the exact speed was not measured. Use 40 to 60s per loop and opposite directions.",
+  "hover": "No hover change measured. Add a pause on hover and focus.",
+  "responsive": "Cards are 280px wide at 390px, the section is 632px high and the title 30.4px/33.4px.",
+  "implementation": "Duplicate each list once and translate the track by -50 percent with a CSS animation; hide the copy with aria-hidden. A width of max-content plus margin-right on cards (not gap) keeps the loop seam exact.",
+  "customize": "Speed, card width and rows (one or two). Keep equal card heights, or the rows wobble.",
+  "a11y_perf": "Give a visible pause control, since the text moves for longer than five seconds. For reduced motion turn the rows into a normal scroll list. Animate transform only.",
+  "prompt": "Create a review band on #fafbfc with 72px vertical padding and clipped overflow. Centre a 13px label, a 44px/48px weight 600 title in #0a2236 and one line about who the reviewers are. Below, place two full-width rows of cards that loop sideways in opposite directions, one loop in about 50 seconds, linear. Every card is 380x289px, white, 18px radius, 1px #dce6ec border, 24px padding and a 16px right margin. Inside: a large pale quote mark, five gold stars with a text alternative, a quote of at most four lines at 14px/22px in #566b78, and at the bottom a round initial, [NAME] at 13px weight 600 and [BUSINESS TYPE]. Build each row as a max-content track with the list repeated once and move it by -50 percent; hide the repeated copy from screen readers. Pause both rows on hover, on focus and with a visible pause button. At 390px cards are 280px wide, the title is 30px and section padding is 28px. With reduced motion, remove the loop and let people scroll the row by hand.",
+  "checks": [
+   "No jump is visible where the loop restarts",
+   "The rows pause on hover and with a button",
+   "The repeated cards are hidden from screen readers",
+   "At 390px cards are 280px wide"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-two-vertical-streams-beside-intro",
+  "name": "Two review columns drifting upwards beside a fixed intro",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "keyboard",
+   "swipe"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "agency",
+   "home-services",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "eight or more short reviews of similar length",
+   "a trust section that must stay one screen high",
+   "reviews that carry a service tag"
+  ],
+  "avoid_when": "Avoid with fewer than six reviews, because the repeat is obvious, and with long reviews that people need time to read.",
+  "purpose": "Shows that there are many satisfied clients without a long list, while the message and the button stay still.",
+  "anatomy": "Left: label, heading, short text, a row of overlapping round avatars with one line about where clients are, a pill button. Right: two columns of white cards that move up and fade out at the top and bottom. Card: amber stars, quote, avatar with name and role, tinted service tag.",
+  "layout": "Section 1440 x 900px, white, 1200px container, clipped. Two streams of 330px beside the intro. A card slot is about 362px high including the 16px below it.",
+  "typography_color": "Heading Geist about 46px weight 600 #0a1533. Quote about 15px #0a1533, role #4a5878. Stars amber #f5a524. Tag is a tinted pill in a group colour. Card ring #dce4f2.",
+  "spacing": "16px between cards, set as bottom padding on each slot so the loop is exact.",
+  "motion": "Each stream moves from translateY 0 to -50%, linear, without end: 46s for the first and 52s for the second, so they never line up. No entrance motion was captured.",
+  "hover": "The streams pause on hover and when focus is inside (shipped rule).",
+  "responsive": "At 390px the streams turn into one sideways row with 12px gaps; section 844px high, heading 28px/29.68px.",
+  "implementation": "Each stream holds its list twice; the second copy is aria-hidden. Spacing must be padding on the item, not flex gap, or -50% does not match the repeat point. Fade the ends with a vertical mask on the wrapper. The hard part is unequal card heights: the two halves are identical, so -50% still loops cleanly, but both columns need enough cards to exceed the window height.",
+  "libraries": [],
+  "customize": "Change the two speeds (keep them different by about 10%), the card count and the tags. Reviews must be real and approved by the person quoted.",
+  "a11y_perf": "Add a visible pause button; hover does not help on touch. Under reduced motion show a static two-column list that scrolls. Give stars a text value. Lazy-load avatars with fixed sizes.",
+  "prompt": "Build a reviews section one screen high (900px at desktop), white, 1200px container, overflow hidden, two areas: intro 5 columns, streams 7 columns.\n\nIntro, vertically centred: a 15px weight 600 label in #0e61fa, an h2 (46px/49px, weight 600, #0a1533), two lines of text in #4a5878, a row of five overlapping 40px avatars with \"{n} clients in {region}\", and a 48px pill button.\n\nStreams: two columns of 330px with a 20px gap, each a container of full section height with a vertical mask that fades the top and bottom 80px. Inside each, a list of at least five cards rendered twice. Every list item has padding-bottom 16px. Animate the list with translateY from 0 to -50%, linear, infinite: 46s in the first column, 52s in the second.\n\nCard: white, 24px radius, 24px padding, 1px #dce4f2 ring, soft shadow. Content: five stars in #f5a524, a quote of at most 45 words in 15px/24px, then a 40px avatar with {name} and {role, city}, and a tinted pill with {service used}.\n\nPause both streams on hover, on focus inside, and with a small pause button in the corner. The second copy of each list is aria-hidden and its links are not focusable.\n\nAt 390px: intro on top, then one sideways snap row of cards 85% wide with 12px gaps and no automatic movement. Under reduced motion both columns stand still and scroll by hand. Use only approved reviews; leave the slot empty until you have them.",
+  "checks": [
+   "The loop point is not visible after several rounds",
+   "The streams stop on hover, focus and with the pause button",
+   "The repeated copy is hidden from assistive tech",
+   "At 390px reviews can be swiped by hand"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-wall-source-styled-cards-three-columns",
+  "name": "Three-column testimonial wall where each card keeps the look of its source",
+  "category": "testimonial",
+  "styles": [
+   "dark",
+   "playful",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "intersection-observer"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "real praise collected from review sites, social posts and chats",
+   "proof section that should not look like one template repeated"
+  ],
+  "avoid_when": "Avoid unless every item is real, permitted and linked to its original. Imitating platform cards around invented quotes is deceptive and breaks platform brand rules; use plain quote cards instead.",
+  "purpose": "Shows that praise comes from many places by letting each quote keep the cues of its origin: stars and source line, handle and likes, professional role line, or chat bubbles.",
+  "anatomy": "Centred title and support line, then three independent stacks of white cards. Card types: star review with initials avatar and source line; short post with verified mark, like and repost counts; professional post with role, age and reaction row; verified review with bold headline and date line; quote-first card with role and badge; a chat window with coloured header, two bubbles and an input bar.",
+  "layout": "Container 1152px, three columns of 363px with 32px gaps, columns 1117px high with cards of free height, so edges do not align across columns. Section 1465px high, 80px padding.",
+  "typography_color": "Title 40px/48px, 700, white; support 17.6px/26.4px #d1d5db. Card text 15px to 16px #14171a on #ffffff, meta 12px to 14px #657786. One card uses a cream surface. Accents come from each source type: amber or green stars, blue verified mark, teal chat header.",
+  "spacing": "Card padding about 24px, radius 8px to 16px by type, about 32px between cards in a column. Shadow 0 2px 8px or 0 2px 12px rgba(0,0,0,0.08). Avatars 40px to 56px.",
+  "motion": "Each card goes from opacity 0 and translateY(40px) to rest over 0.8s ease-out when it enters the view, once. Nine cards were seen doing this.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the three stacks become one column of about 326px cards in stack order; section height reaches 2987px, padding 48px, title 28px/33.6px.",
+  "implementation": "Use three flex columns for a fixed order, or CSS columns with break-inside: avoid. Build one Card shell with slots for header, body and footer, and pass the source type as a variant, so spacing stays shared. Keep the text in HTML, never as screenshots.",
+  "libraries": [],
+  "customize": "Reduce to six cards on phones with a \"show more\" button. Drop variants you have no real source for. Keep white cards on the dark page and the uneven card heights; they create the pasted-wall effect.",
+  "a11y_perf": "Mark each item as a figure with blockquote and figcaption. Star rows need one text label such as \"5 out of 5\". Cards that stay at opacity 0 until script runs are a risk; hide only when the observer is ready. Do not animate under reduced motion.",
+  "prompt": "Build a testimonial wall on #0f1419 with 80px vertical padding. Centred title 40px/48px bold white, support line 17.6px #d1d5db. Below, a 1152px container with three columns of 363px and 32px gaps; each column is an independent stack with 32px between cards and free heights, so rows do not align. All cards share a white surface, 24px padding, 12px radius and shadow 0 2px 12px rgba(0,0,0,0.08), text 16px/26px #14171a and meta 13px #657786. Make four variants: A star review: 40px initials avatar, name, review count, five amber stars with age, text, source line with link. B short post: 48px avatar, name with verified mark, handle, text, like and repost counts. C professional post: 48px avatar, name, role line, text, reaction row above a hairline. D chat: 60px coloured header with avatar and name, two left bubbles on a beige field with times, a slim input bar. Use only real quotes: [QUOTE], [NAME WITH PERMISSION], [SOURCE LINK]. Each card fades in from 40px below over 800ms ease-out on first view. At 390px use one column, show the first six cards and a button for the rest, title 28px/34px, padding 48px. Reduced motion shows all cards at once. Give each star row one accessible label.",
+  "checks": [
+   "Every card links to or names a real source",
+   "Column gaps are 32px and card tops do not align across columns",
+   "At 390px the wall is one column",
+   "Cards are visible without JavaScript",
+   "Star ratings are announced once as text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-white-quote-box-notch-tinted-person-foot",
+  "name": "Three quote cards: white square quote box with a small notch above a tinted person strip",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "corporate",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three short reviews on a product page",
+   "reviews without photos"
+  ],
+  "avoid_when": "Avoid with quotes of very different length; the foot strips only line up when the boxes are equally tall.",
+  "purpose": "Reads like a speech bubble without round shapes, so it fits a square design and separates words from person.",
+  "anatomy": "Heading alone at the left, then three equal cards. Top: a white box with the quote. A small white triangle in the centre of its lower edge points into the strip below. Bottom: a tinted strip with a coloured initials disc, the name and a caps line for role and company.",
+  "layout": "Three columns of 424px with 24px gaps in 1320px. Card 249px tall: quote box about 160px, strip about 88px. Section 1440 x 516px.",
+  "typography_color": "Heading Plus Jakarta Sans 40px/43.2px 600 #020617. Quote Inter 14.4px/23.8px #1e293b. Name about 15px 600 #020617. Role 11px/14.9px 600 caps, tracking 0.66px, #475569. Initials white, about 13px 700, on red, blue and violet discs. Quote box white, line #cbd5e1.",
+  "spacing": "Box padding about 24px, strip padding about 22px 24px, disc about 44px, about 12px between disc and name. Radius 0, no shadow.",
+  "motion": "Static.",
+  "hover": "No hover change measured outside the seasonal bow.",
+  "responsive": "At 390px one column of 355px with 16px gaps, section 858px tall, heading 28px/30px.",
+  "implementation": "Make the card a grid with rows 1fr and auto so all strips align. Draw the notch as a rotated square or a clip-path triangle on the quote box.",
+  "libraries": [],
+  "customize": "Change disc colours, strip tint and texts. Keep the notch and the equal box height.",
+  "a11y_perf": "Use figure, blockquote and figcaption. Check white initials at 4.5:1 on each disc. Hide the disc from screen readers, since the name follows.",
+  "prompt": "Build a row of three review cards in a 1320px container: three columns of 424px, 24px gaps, each card 249px tall, radius 0, no shadow. Each card has two parts. Upper part: a white box, 1px #cbd5e1 border, padding 24px, holding a quote of three to four lines at 14.4px/24px in #1e293b. In the centre of its lower edge place a small white triangle, about 16px wide and 8px high, that points down into the second part. Lower part: a strip about 88px tall in a tint slightly darker than the pale blue page, padding 22px 24px, with a 44px round disc that holds [initials] in white 13px bold, then [name] at 15px weight 600 in #020617 and under it [role @ company] at 11px weight 600 caps with 0.06em tracking in #475569. Give each disc its own strong colour, for example red, blue and violet. Use a grid with rows 1fr and auto so that all strips line up even when the quotes differ in length. Above the row put one heading at 40px/43px weight 600, left aligned. No motion and no hover. At 390px use one column with 16px gaps, 18px side padding and a 28px/30px heading. Mark each card up as a figure with a blockquote and a figcaption.",
+  "checks": [
+   "All three person strips align at 1440px",
+   "The notch points from the quote to the person",
+   "Initials pass 4.5:1 on every disc",
+   "At 390px cards are in one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "testimonial-wide-cream-cards-mixed-quote-case",
+  "name": "Rail of wide cream cards that mixes short quotes and case studies",
+  "category": "testimonial",
+  "styles": [
+   "light",
+   "editorial",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "swipe"
+  ],
+  "animations": [
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "customer proof in two formats: quotes and linked case studies",
+   "section where two proofs should be readable at once"
+  ],
+  "avoid_when": "Avoid with fewer than three stories; a single large quote works better.",
+  "purpose": "Puts human quotes and measurable cases in one rail, each marked so that the visitor knows what a click will open.",
+  "anatomy": "Centred head and a horizontal rail. Card: industry pill at the top left, a grey type flag at the top right (\"testimonial\" or \"case study\"), serif quote or headline, person name and role at the bottom. Case cards add two ticked results and a text link.",
+  "layout": "Section 836px high at 1440px, padding 92px 0 112px. Cards 600x360px with a 20px gap, starting at the 1280px container edge, so two full cards and a slice of the third are visible.",
+  "typography_color": "Title: serif 46px/48.76px, tracking -0.92px, #2a1410 with a phrase in #e06a3e. Quote: serif about 24px/30px #2a1410 in a column of about 240 to 340px. Name about 14px semibold, role about 13px #3b3d4a. Industry pill: tiny capitals, tinted fill. Type flag: white tiny capitals on grey.",
+  "spacing": "Card fill #fcf4e9, radius 26px, padding about 34px, no border.",
+  "motion": "Cards ease transform, background and shadow over 340ms, cubic-bezier(0.33, 0, 0.2, 1); media inside ease filter and opacity over 380ms.",
+  "hover": "Card transform, background and shadow change over 340ms; exact end values were not captured.",
+  "responsive": "At 390px the section is 1231px high with 64px and 84px padding, a 32px title and one card per view in a swipe rail with a 20px gap.",
+  "implementation": "Use a scroll-snap flex rail so touch works without a script, and add previous and next buttons that call scrollBy one card. Keep quote width at about 24 characters for a tall, calm text block. Equal heights come from the flex row.",
+  "libraries": [],
+  "customize": "Fill, pill tints and card order are free. Keep the type flag, the card width near 47% of the container and the serif quote.",
+  "a11y_perf": "Mark quotes with blockquote and cite. White on mid grey for the type flag needs a darker grey to pass 4.5:1. Buttons need names and disabled states at both ends.",
+  "prompt": "Build a customer stories rail on white, padding 92px top and 112px bottom. Centre a 12px tracked orange label, a serif title 46px/49px in #2a1410 with one phrase in #e06a3e and one line of 16.5px text. Below, a horizontal scroll-snap rail starts at the left edge of a 1280px container and runs off the right edge. Cards are 600x360px, 20px apart, radius 26px, fill #fcf4e9, 34px padding, no border. Each card has a small tinted industry pill at the top left and a dark grey flag at the top right that says whether it is a quote or a case study. Quote cards: a serif quote 24px/30px in a narrow column of about 300px, then name in 14px semibold and role in 13px at the bottom. Case cards: a serif headline, two ticked results and an underlined text link with an arrow. On hover a card rises a few pixels and gains a soft shadow over 340ms, cubic-bezier(0.33, 0, 0.2, 1). Add previous and next round buttons under the rail; they move by one card and are disabled at the ends. At 390px show one card per view with a 20px gap, a 32px title and swipe with snapping. Use blockquote and cite in the markup.",
+  "checks": [
+   "Two full cards and part of a third are visible at 1440px",
+   "Every card shows its type flag",
+   "Cards have equal height with different text lengths",
+   "At 390px one card snaps per swipe"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ }
+]

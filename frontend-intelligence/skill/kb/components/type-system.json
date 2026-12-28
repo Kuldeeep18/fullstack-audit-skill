@@ -1,0 +1,603 @@
+[
+ {
+  "id": "type-gradient-keyword-in-heading",
+  "name": "White heading with exactly one violet gradient phrase",
+  "category": "type-system",
+  "styles": [
+   "dark",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "headings that repeat a product or search term",
+   "one recurring accent across many template pages"
+  ],
+  "avoid_when": "Avoid when every heading on a page has it, when the phrase is longer than half the heading, or on light pages where the light end loses contrast.",
+  "purpose": "Marks the one phrase that matters for each page and links dozens of generated pages with a single small device.",
+  "anatomy": "Heading text in white; one span with a left-to-right gradient clipped to the glyphs. The phrase may be at the start, in the middle or at the end. Secondary headings stay plain.",
+  "layout": "Centred on landing and search pages, left aligned in split heroes. The gradient runs across the whole span, also when the span wraps.",
+  "typography_color": "Seen from 17.6px card headings to 56px page titles: 51.2px/61.4px 600, 40px/48px 700, 44.8px/53.8px 700, 42px/50.4px 550, 34px/42px 600. Gradient about #a855f7 to #c084fc; the home headline ends nearer to orchid, about #d46cff. The site names Roboto but ships no Roboto file on these pages, so captures show an Arial-like fallback.",
+  "spacing": "Large sizes use slight negative tracking: -0.8px at 51px, -0.33px at 40px. No extra space around the phrase.",
+  "motion": "Static. The gradient does not move and the heading has no entrance of its own.",
+  "hover": "No hover change measured.",
+  "responsive": "Sizes fall on phones (56px to 32px, 51px to about 34px, 40px to 28px) and the phrase wraps with the text.",
+  "implementation": "background: linear-gradient(90deg, ...); background-clip: text; color: transparent on an inline span. Use box-decoration-break: clone if each line should carry the full gradient. In forced-colors mode set color: CanvasText. Define fluid sizes with clamp() instead of separate steps.",
+  "libraries": [],
+  "customize": "Change both gradient ends within 40 degrees of hue. Keep one phrase per heading and one gradient for the site.",
+  "a11y_perf": "Both ends must reach 3:1 on the page colour for large text; #c084fc and #a855f7 do on #0f1419. Load the real font with a size-adjusted fallback or name the system font on purpose. Selection must stay visible.",
+  "prompt": "Define a heading style for a dark site (#0f1419). Headings are white; exactly one phrase per main heading is wrapped in a span with a linear gradient from #a855f7 at the left to #c084fc at the right, clipped to the text. The phrase is the product term or search term, one to four words, never more than half the heading. Scale with clamp(): page title 32px to 56px, line height 1.17, weight 700; landing headline 34px to 51px, line height 1.2, weight 600, tracking -0.8px at the largest size; section title 28px to 40px, line height 1.2, weight 700, tracking -0.33px; card title 20px to 24px, weight 600; body 16px to 18px, line height 1.6, #d1d5db or #a1a8b3. Only page and section titles may use the gradient; card titles, buttons and links are solid. If the phrase wraps, let the gradient continue over both lines. Give the span a solid #c084fc fallback, set it to the system text colour in forced-colours mode, and set a visible selection colour. The heading stays one element so it is read as one sentence. Ship the chosen font file or name a system stack; do not rely on a font that is not loaded. No motion on the gradient. At 390px headings are centred in heroes and use text-wrap balance.",
+  "checks": [
+   "No heading has more than one gradient phrase",
+   "The phrase is readable in forced-colours mode",
+   "Screen readers read the heading as one sentence",
+   "The named font is loaded or is a system font"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/indeed-auto-apply-bot",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-heavy-condensed-caps-metallic-line-small-grotesque",
+  "name": "Type pairing: one variable grotesque as heavy condensed capitals with a metallic phrase and as small quiet text",
+  "category": "type-system",
+  "styles": [
+   "luxury",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "fashion-retail",
+   "agency",
+   "hospitality",
+   "manufacturing"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "brand page with short claims instead of photos",
+   "poster-like headings on a calm ground"
+  ],
+  "avoid_when": "Avoid for headings longer than about eight words or languages with many accents on capitals; the line height is very tight.",
+  "purpose": "Gets a strong hierarchy from one font file and one accent.",
+  "anatomy": "Three voices. Display: condensed, weight 860, capitals, very tight lines, with one phrase per heading in a gold gradient. Label: 12.5px medium in dark gold above the heading. Text: 15 or 16px regular in reduced ink.",
+  "layout": "Display sizes by role: page title 216px, opening 129.6px, contact 144px, statement 115.2px, section 92 to 95px, footer claim 72px. Text columns stay narrow, about 400 to 435px.",
+  "typography_color": "Mona Sans variable. Line height 0.86 and tracking -0.012em at every display size. Colours #1c1915 on #d8d0c3 or #e8e1d5, #f1ebe1 on #2a241f, gradient from #b8904f to #8e6b3d. Card numbers 54.7px.",
+  "spacing": "Label to heading about 20px, heading to text about 28 to 32px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px display sizes are 72, 60, 56, 48, 44 and 40px with the same 0.86 line height; text stays 15 to 16px.",
+  "implementation": "Load one variable file with wdth and wght axes and set font-variation in a single .display class with font-stretch: 75% and font-weight: 860. Use line-height 0.86 in em-free form and clamp() between the two sizes. Add small vertical padding to gradient text, because background-clip cuts accents and commas.",
+  "libraries": [],
+  "customize": "Any condensed variable grotesque works. Keep the fixed ratio of 0.86, one metallic phrase per heading and small body text.",
+  "a11y_perf": "Write capitals with CSS, not in the source text. Gold #b8904f on #d8d0c3 is only about 1.9 to 1, so never use it for small text; #8e6b3d labels reach about 3.2 to 1 and should be darker. Subset the font.",
+  "prompt": "Set up a type system with one variable grotesque that has width and weight axes. Display class: font-stretch 75 percent, weight 860, uppercase through CSS, line-height 0.86, letter-spacing -0.012em, colour #1c1915. Sizes with clamp from 390px to 1440px: page title 72 to 216px, opening 56 to 130px, contact 60 to 144px, statement 48 to 115px, section 44 to 95px, footer claim 40 to 72px. In each heading exactly one phrase, normally the last two or three words, uses a gradient from #b8904f to #8e6b3d with background-clip text, a solid #8e6b3d fallback and 0.05em vertical padding so commas are not cut. Label class: 12.5px/17.5px, weight 500, tracking 0.06px, placed 20px above the heading, colour a dark gold with at least 4.5 to 1 contrast. Text class: normal width, 15px/24px or 16px/26px, weight 400, ink at 70 percent, maximum width 435px, 28px below the heading. On dark ground #2a241f swap ink for #f1ebe1. Do not add a second typeface except in the logo. Headings have at most eight words and never more than three lines at 1440px.",
+  "checks": [
+   "Every heading has one metallic phrase",
+   "Line height ratio is the same at all display sizes",
+   "Commas and accents are not cut in gradient text",
+   "Labels reach 4.5 to 1 contrast"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-light-grotesque-with-serif-italic-key-word",
+  "name": "Headline pairing: light grotesque with one bold serif italic key word",
+  "category": "type-system",
+  "styles": [
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "finance-lending",
+   "hospitality",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "brands that want warmth without a decorative display font",
+   "marking the one word that carries the promise"
+  ],
+  "avoid_when": "Avoid in dense tools and tables. Avoid more than one serif word per heading and avoid mixing more than two families; the source ships eight and its pages stop looking related.",
+  "purpose": "Gives plain service headings a recognisable voice and shows the eye which word matters.",
+  "anatomy": "Heading in a neutral sans at light or regular weight; the key word switches to a high-contrast serif in bold italic, sometimes in the accent colour. The same serif italic is used for footer heads, form titles and shelf names.",
+  "layout": "Works on one to four short lines, left or centred. The serif word usually opens or closes a line.",
+  "typography_color": "Measured pairs: 42px/63px weight 300 with Cormorant Garamond italic; 40px/44px weight 400 tracking 2.4px with a cyan-green serif word; 28px/42px weight 300 tracking 1.4px. Serif alone: 50px/55.6px weight 500 and 24px/32px weight 700. Body stays Inter 14 to 16px.",
+  "spacing": "Serif words are set about 10% larger to match the x-height of the sans. Keep a normal word space on both sides.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px pairs scale to 36px/44px and 30px/36px; the same word keeps the serif.",
+  "implementation": "Mark the word with em and style em inside headings: font-family, italic, weight 700, font-size 1.1em, line-height 0 effect avoided by setting line-height 1 on em. Load two files only: one variable sans and one subset of the serif italic. Match fallback metrics with size-adjust.",
+  "libraries": [],
+  "customize": "Families, accent and size factor. Keep the contrast of light sans against bold serif and the limit of one word.",
+  "a11y_perf": "em gives the emphasis to screen readers as well. Weight 300 needs at least 28px and dark text. Preload the serif only if it is in the first screen.",
+  "prompt": "Define a heading system with two voices. Voice A: a neutral grotesque (Inter Tight, Neue Haas or similar) at weight 300 to 400. Voice B: Cormorant Garamond, bold italic, used only through an em element inside a heading.\n\nRules: at most one em per heading; it marks the word that carries the meaning, never an article or a brand name twice. em has font-size 1.1em, line-height 1, weight 700, letter-spacing 0 and may take the accent colour; the rest of the heading stays #101828.\n\nScale: h1 48px/54px weight 300; h2 40px/46px weight 300; statement 28px/40px weight 300 with 0.5px tracking; card and form titles 24px/30px entirely in voice B; footer column heads 24px/32px in voice B. Body 16px/26px weight 400, small text 14px/20px, both in the grotesque. Numbers and buttons always use the grotesque at weight 600.\n\nAt 390px: h1 34px/40px, h2 30px/36px, statement 24px/34px, voice B titles 22px/28px.\n\nLoading: one variable file for the grotesque and one subset file for the serif italic at weight 700, font-display swap, with size-adjust on the fallback so the line breaks do not change. No other family may be added; if a second script is needed, choose one face that covers both weights.\n\nShow a specimen block with all levels, one accent example and one example on a dark background.",
+  "checks": [
+   "No heading contains more than one serif word",
+   "Only two font files load on a normal page",
+   "Line breaks do not change when the fonts swap in",
+   "Weight 300 is never used below 24px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/contact-us",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-oversize-ghost-word-gradient-word-band",
+  "name": "Oversize two-word band: one ghost word and one gradient word",
+  "category": "type-system",
+  "styles": [
+   "light",
+   "minimal",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "a breath between a dense demo section and a dense feature section",
+   "chapter marker on a long page"
+  ],
+  "avoid_when": "Avoid more than one per page, and avoid it when the two words say nothing about the next section.",
+  "purpose": "Resets the pace of a long page with one very large phrase and points at the promise word by colour alone.",
+  "anatomy": "A full-width band with two words on one line, centred. Word one is pale grey, almost part of the page. Word two carries the blue brand gradient. Nothing else is in the band.",
+  "layout": "Band 1440 x 342px, clipped at its edges, padding 18px 56px. The phrase is about 690px wide at 1440px.",
+  "typography_color": "Plus Jakarta Sans 137px/157px, weight 500, tracking -4.1px (about -0.03em). Word one about #cbd5e1. Word two gradient 125deg from #0046e6 over #0090ff to #00c7fd. Page #eef6ff.",
+  "spacing": "About 90px of free space above and below the words. A normal word space between them.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the size is 55px/63px and the band is 95px tall with 16px 18px padding, still on one line.",
+  "implementation": "Set the size with clamp(54px, 9.5vw, 137px) so the line never wraps. Use background-clip: text for the gradient word with a solid colour as fallback. Leave line-height at 1.15 or descenders are cut by the clipped background.",
+  "libraries": [],
+  "customize": "Change the words and the gradient. Keep two words, one quiet and one loud, at medium weight; heavy weight turns it into a headline.",
+  "a11y_perf": "If the phrase is decoration, use a paragraph and not a heading. The ghost word has low contrast, so the phrase must not carry information that appears nowhere else. No motion.",
+  "prompt": "Build a full-width typographic band that sits between two dense sections. Height 342px at 1440px, padding 18px 56px, page background unchanged, overflow hidden. Centre one short two-word phrase on a single line: \"[quiet word] [promise word]\". Set it in a geometric sans at 137px/157px, weight 500, tracking -0.03em. Colour the first word #cbd5e1 so it nearly melts into a pale blue page. Colour the second word with a 125 degree gradient from #0046e6 through #0090ff at 46% to #00c7fd, clipped to the text. Add no button, no caption and no icon. Scale the type with clamp(54px, 9.5vw, 137px) so it stays on one line; at 390px it is 55px/63px in a 95px tall band with 18px side padding. Keep line-height at 1.15 so the gradient does not cut descenders. No animation. Mark it up as a paragraph unless it is the title of the next section. Provide a solid blue fallback colour for browsers without text clipping.",
+  "checks": [
+   "The phrase stays on one line from 360px to 1440px",
+   "Only the second word has the gradient",
+   "Descenders are not cut"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-system-condensed-headline-text-serif-ui-sans",
+  "name": "Newspaper type system: condensed headline face, reading serif and small sans, with figure captions",
+  "category": "type-system",
+  "styles": [
+   "editorial",
+   "retro",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "general",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "creative-portfolio",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "brand with a story voice and large headlines",
+   "content site that needs three clear voices: headline, text and interface"
+  ],
+  "avoid_when": "Avoid for languages with scripts the condensed face lacks, and for apps with many small labels in tight rows.",
+  "purpose": "Gives each kind of text its own voice, so hierarchy comes from the typeface and not from bold weights, colours or boxes.",
+  "anatomy": "Three variable families. Condensed grotesque: titles, questions, numbers, step names, always one weight. Text serif: decks, paragraphs, and small italics for captions and notes. Sans: navigation, labels, buttons, lists, form values. Pictures get a numbered caption: a bold sans lead word, then serif italic.",
+  "layout": "Measure: decks about 34 characters wide (407px at 24px), text about 45 to 60 characters. Large titles are set on one line where possible and sit at the left.",
+  "typography_color": "League Gothic, weight 400, tracking -0.005em: display clamp(3.4rem, 1.9rem + 5.6vw, 6rem) at line height 0.88; h1 clamp(2.8rem, 1.7rem + 4vw, 5.25rem) at 0.9; h2 clamp(2.1rem, 1.5rem + 2.3vw, 3.4rem) at 0.94; h3 clamp(1.6rem, 1.3rem + 1vw, 2.1rem) at 1.0. Source Serif 4: deck clamp(1.15rem, 1.02rem + 0.55vw, 1.5rem) at 1.38, weight 420; body 17px/26.35px. Libre Franklin: 16px controls, 15px interface, 14px and 13px small, 12px smallest; weights 400, 600, 620 and 650.",
+  "spacing": "Title to rule about 36px. In text stacks 22px gaps. Capitals only for tiny labels and stamps, tracking 0.45px at 15px.",
+  "motion": "Static as a system. Section titles may carry three coloured copies that slide into register on scroll.",
+  "hover": "Text links use a growing or simple 2px underline, never a change of weight.",
+  "responsive": "All title sizes are fluid. At 390px display is 54.4px, h1 44.8px, h2 33.6px and deck about 18px to 19px; body stays at 17px.",
+  "implementation": "Load one variable WOFF2 file per family with a Latin subset and font-display swap. Give the condensed face a fallback with size-adjust, since Arial Narrow is wider and would add lines. Keep line height below 1 only for the condensed face. Store sizes and families as tokens.",
+  "libraries": [],
+  "customize": "Safe: other faces with the same roles, for example another condensed grotesque with a tall x-height. Keep one weight for headlines and keep the serif for reading text; a bold condensed face closes up.",
+  "a11y_perf": "Do not set paragraphs in the condensed face. 13px italic captions need a tone of at least 4.5:1. Preload the headline file and the serif only. Use rem in clamp, as here, so text zoom works.",
+  "prompt": "Set up a three-voice type system. Voice one, headlines: a condensed grotesque such as League Gothic, always weight 400, tracking -0.005em. Sizes: display clamp(3.4rem, 1.9rem + 5.6vw, 6rem), line height 0.88; h1 clamp(2.8rem, 1.7rem + 4vw, 5.25rem), 0.9; h2 clamp(2.1rem, 1.5rem + 2.3vw, 3.4rem), 0.94; h3 clamp(1.6rem, 1.3rem + 1vw, 2.1rem), 1.0. Use it for titles, questions, step names, numbers and timers. Voice two, reading: a text serif such as Source Serif 4. Deck clamp(1.15rem, 1.02rem + 0.55vw, 1.5rem), weight 420, line height 1.38, at most 34 characters wide; body 17px/26px; captions and side notes 13px/19px italic. Voice three, interface: a neutral sans such as Libre Franklin at 16px for controls, 15px for navigation and lists, 13px weight 620 for labels, 12px as the smallest size. Every picture or demo has a caption: a bold 13px sans lead [Fig. 1], then serif italic text. Hierarchy comes from the voice and size; do not use bold headlines, coloured words or capitals, except in tiny labels. At 390px display is 54px, h1 45px, h2 34px and body stays 17px. Load one subset variable file per family, preload the headline face, and define a size-adjusted fallback so titles keep their line count.",
+  "checks": [
+   "Headlines use one weight in all sizes",
+   "Body text is never smaller than 17px in the serif",
+   "At 390px display text is about 54px and does not cause sideways scroll",
+   "Title line count is the same before and after the web font loads"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-system-geometric-sans-tight-display",
+  "name": "One geometric sans with tight display sizes and tiny caps labels",
+  "category": "type-system",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Service sites with long pages and many small cards",
+   "Brands that want a friendly but precise tone"
+  ],
+  "avoid_when": "Avoid for editorial sites where long reading comes first; most text here is 14px, which is small for articles.",
+  "purpose": "Holds many card layouts together with one family and a clear jump between headings and small supporting text.",
+  "anatomy": "Four roles. Display headings with tight tracking. Section and card headings in bold. Reading and card text in regular. Uppercase micro labels and pills in bold with open tracking. Links and buttons use semibold.",
+  "layout": "Heading blocks are centred and about 700 to 770px wide on section openings; card text is left aligned. Article text lines run up to 736px.",
+  "typography_color": "Family: Plus Jakarta Sans for nearly all text. Home display: 56px/58.8px and 38 to 46px, weight 800, tracking -0.025em. Inner page titles: 72px, 60px or 48px at line height 1, weight 700. Sections 30px/36px or 36px/40px, cards 24px/32px, 20px/28px and 18px/28px, all 700. Text 16px/24px and 18px/28px; cards 14px/20px. Labels 10px, 11px and 12px bold uppercase with 0.5 to 1.2px tracking.",
+  "spacing": "Pill to heading about 16 to 24px, heading to text about 16px, block to grid 48 to 64px.",
+  "motion": "Static, except one gradient phrase that is documented as its own pattern.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px: 72px becomes 40px/50px, 60px becomes 30px/37.5px or 36px/45px, 56px becomes 26px/28.6px, 48px sections become 24px/32px or 30px/37.5px, 24px cards become 20px/28px. Text stays 14 to 16px.",
+  "implementation": "The home headings ask for Poppins, but only Plus Jakarta Sans and Space Grotesk are in the shipped font files, so a fallback face renders there. Load every named family or use one. Self-host with size-adjusted fallbacks and define sizes with clamp.",
+  "libraries": [],
+  "customize": "Swap the family for another geometric sans with weights 400 to 800. Keep display line height near 1.05, negative tracking only above 32px and positive tracking only on uppercase labels.",
+  "a11y_perf": "Raise 10 and 11px labels to 12px. Use rem units so text scales with the browser setting. Two weights of a variable font file are cheaper than five static files.",
+  "prompt": "Set up a type system for a service site with one variable geometric sans, weights 400 to 800, self-hosted with a size-adjusted system fallback. Roles: display 56px/59px weight 800, tracking -0.025em, falling to 28px/32px at 390px through clamp; page title 60px/60px weight 700 to 32px/40px; section heading 42px/46px weight 800, tracking -0.025em, to 26px/32px; panel heading 24px/32px weight 700 to 20px/28px; card title 18px/28px weight 600; lead 18px/28px weight 400; body 16px/24px; card text 14px/20px; button and link 16px or 14px weight 600; label 12px/16px weight 700, uppercase, tracking 0.05em. Colours: headings #111827, body #374151, secondary #4b5563, notes #6b7280, labels #1e40af or #6b7280. Section openings are centred, at most 768px wide, in the order label pill, heading, lead, with 20px and 16px between them and 56px before the content. Card text and articles are left aligned, and article lines stay under 75 characters. Use text-wrap balance on headings and tabular numerals for figures and amounts. One phrase per heading may carry the brand gradient. No text is smaller than 12px. All sizes use rem. Do not load a second family for headings unless its files ship with the site, and test the page with the web font blocked to confirm that line breaks stay close.",
+  "checks": [
+   "Every font family named in the styles is loaded",
+   "No text is smaller than 12px",
+   "At 390px no heading breaks inside a word",
+   "Blocking the web font does not change the layout noticeably"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-system-one-family-two-tone-sentences",
+  "name": "One-family type system with two-tone sentences and tight display sizes",
+  "category": "type-system",
+  "styles": [
+   "editorial",
+   "minimal",
+   "luxury"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "real-estate",
+   "agency",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "a site with many sections that must feel like one voice",
+   "brands limited to a single geometric sans"
+  ],
+  "avoid_when": "Avoid for data-heavy apps: the display sizes and negative tracking are for short lines, and body text at weight 500 is heavy in long reading.",
+  "purpose": "Gets hierarchy from size, tracking and ink strength instead of extra fonts or colours.",
+  "anatomy": "Roles: hero, page title, project name, section heading, small heading, item heading, lead, interface text, caption, eyebrow. Headings and leads are written as two parts: the claim in full ink, the detail in a weaker ink.",
+  "layout": "Measure limits in ch: page title about 11ch, section heading 16 to 20ch, small lead 38 to 42ch, centred lead 52ch. Sizes come from clamp(); the hero is clamp(2.75rem, 0.9rem + 6.4vw, 7rem).",
+  "typography_color": "Montserrat at 1440px. Hero 106.56/104.43 weight 700, -4.8px. Page title 92.48/92.48 weight 600, -3.7px. Project name 128/121.6 weight 500, -6.4px. Section 60/62.4 weight 500, -2.4px. Small heading 43.52/47 weight 500, -1.52px. Item 27.6/32.57 weight 500, -0.69px. Lead 20.8/31.2 weight 500, -0.31px. Interface 14/20.3 weight 500 or 600. Caption 12.48/18.72. Eyebrow 11.52/16.13 weight 600, +2.76px, uppercase. Ink #0a0a0a, second tone 55% ink; on dark, #f7f6f2 and 45 to 75% cream.",
+  "spacing": "Tracking scales with size: -0.05em at 128px, -0.045em at 106px, -0.04em at 60 to 92px, -0.035em at 43px, -0.025em at 27px, -0.015em at 20px, +0.24em on eyebrows.",
+  "motion": "Static.",
+  "hover": "No hover change; the system is typographic only.",
+  "responsive": "At 390px: hero 44/43.12, page title 40/40, project name 48/45.6, section 32/33.28, small heading 26.4/28.5, item 20/23.6. Interface, caption and eyebrow sizes do not change.",
+  "implementation": "Define one utility class per role that sets size, line-height, tracking and weight together. Make the second tone a span with color-mix(in srgb, currentColor 55%, transparent) so it works on light and dark. Use tabular numbers for prices and phone links. Load one variable font file, subset, with a metric-matched fallback; the source ships a fallback face for this.",
+  "libraries": [],
+  "customize": "Any wide geometric sans works. Keep the tracking curve and the two-tone rule: strong claim first, weaker detail after. Do not give headings a third tone.",
+  "a11y_perf": "Second tone at 55% ink on #f7f6f2 is about 4.3:1, fine for large text only; use at least 62% ink under 24px. Avoid tracking tighter than -0.05em. One variable font keeps the font cost low.",
+  "prompt": "Set up a type system using a single geometric sans variable font ([font]) on an off-white page. Create one class per role with size, line-height, tracking and weight locked together, fluid with clamp between 390px and 1440px. Hero 44 to 106px, line-height 0.98, weight 700, -0.045em. Page title 40 to 92px, 1.0, weight 600, -0.04em. Project name 48 to 128px, 0.95, weight 500, -0.05em. Section heading 32 to 60px, 1.04, weight 500, -0.04em. Small heading 26 to 43px, 1.08, weight 500, -0.035em. Item heading 20 to 27.6px, 1.18, weight 500. Lead 20.8px, 1.5, weight 500. Interface text 14px, 1.45, weight 500, 600 for values. Caption 12.5px. Eyebrow 11.5px uppercase, weight 600, +0.24em. Write every heading and lead as two parts: the claim in full ink (#0a0a0a) and the detail in the same ink at 55%, using color-mix so it also works on dark sections in cream. Limit measures: titles about 11 to 20 characters wide, leads 38 to 52. Use tabular figures for prices. Do not add a second typeface or a third text colour in headings.",
+  "checks": [
+   "Only one font family is loaded",
+   "Every heading uses a defined role class, with no one-off sizes",
+   "The weaker tone is never used below 24px at less than 4.5:1 contrast",
+   "At 390px section headings are 32px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-system-tight-grotesk-gradient-phrase-pill",
+  "name": "Heading kit: icon pill, tight grotesque and one gradient phrase",
+  "category": "type-system",
+  "styles": [
+   "light",
+   "technical",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "consistent section openers on a long page",
+   "light and dark sections that need the same heading voice"
+  ],
+  "avoid_when": "Avoid using the gradient phrase in every heading of a page; by the tenth section it stops marking anything. Reserve it for main sections.",
+  "purpose": "Gives each section a recognisable opener: label, statement, explanation, always in the same order and proportion.",
+  "anatomy": "Pill (icon plus one to three words), heading with one emphasised phrase in a two-stop gradient, lead paragraph limited to about 640px. Centred on marketing pages, left-aligned in documentation.",
+  "layout": "Heading block max width about 770px when centred. The lead wraps to two or three lines. Block sits about 48 to 64px above the content.",
+  "typography_color": "Space Grotesk for headings: 60px/60px H1, 48px/48px H2, 36px/40px inner-page H2, 30px/36px small H2, 24px/32px and 18 to 20px card titles, all 700 with tracking of -0.03em (-1.8px at 60px, -1.44px at 48px). Manrope for text: 20px/28px, 18px/28px, 16px/24px, 14px/20px. Monospace for code and codes. Title #111827 or #ffffff; gradient #0891b2 to #14b8a6 on light and brighter cyan on dark.",
+  "spacing": "Pill 8px 16px padding, 9999px radius, 50-level fill with 200-level border, 14px 500 text. About 24px between pill, heading and lead.",
+  "motion": "Static. Pills on some pages scale in from 0.9.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px: 60px becomes 36px/39.6px, 48px and 36px become 30px/36px, 30px stays 30px or becomes 24px/32px. Body stays at 16 to 18px.",
+  "implementation": "Set tracking in em so it scales. Use background-clip: text with a solid colour fallback. Load both fonts with font-display swap and size-adjusted fallbacks; part of the captures show a wider fallback with this tight tracking, and letters collide.",
+  "libraries": [],
+  "customize": "Safe: font pair, accent gradient. Keep the line-height of 1.0 for the two largest sizes only, and the -0.03em tracking tied to the chosen font.",
+  "a11y_perf": "Gradient text needs 3:1 at large sizes; #14b8a6 on white is 2.49:1, so end the light gradient at #0f766e. The pill is not a heading; keep it a span above the h2.",
+  "prompt": "Create a heading kit for a technical marketing site. Order: pill, heading, lead, 24px apart. Pill: inline-flex, 8px 16px padding, fully rounded, 14px medium text with a 16px icon, 50-level accent fill and 200-level border. Heading: Space Grotesk 700 with -0.03em tracking; sizes 60/60 for H1, 48/48 for main sections, 36/40 for inner pages, 30/36 for small sections; colour #111827 on light and white on dark. One phrase of two to four words is filled with a left-to-right gradient, #0e7490 to #0f766e on light and #22d3ee to #2dd4bf on dark, using background-clip text and a solid fallback colour. Lead: Manrope 18/28 in #4b5563 on light or #9ca3af on dark, maximum width 640px, 20/28 in heroes. Centre the block on marketing pages and left-align it in documentation. At widths under 768px use 36/40 for H1 and 30/36 for section headings. Load both fonts with size-adjusted fallbacks and test the tracking on the fallback, because -0.03em makes a wider system font collide. The pill is a span, the heading keeps the correct level, and no more than one gradient phrase appears per heading.",
+  "checks": [
+   "Tracking is defined in em and scales with size",
+   "Gradient text reaches 3:1 at every point",
+   "Letters do not collide while the fallback font is shown",
+   "Only one phrase per heading uses the gradient"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/about",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "type-wide-heading-condensed-billboard-label-sans",
+  "name": "Variable grotesque in wide and condensed cuts plus small label sans",
+  "category": "type-system",
+  "styles": [
+   "editorial",
+   "bold-color",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "creative-portfolio",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "brand that wants strong type without a second display font",
+   "long pages that need clear heading levels"
+  ],
+  "avoid_when": "Avoid for dense product screens; the tight tracking and large sizes waste space in tables and forms.",
+  "purpose": "Uses one variable family for everything readable, and gets contrast from width, weight and tracking rather than from many fonts.",
+  "anatomy": "Hero display, section display, statement, section title, condensed uppercase billboard, block title, lede, body, label, numeral. Labels and numerals use a second neutral sans.",
+  "layout": "Headings keep a line length of about 14 to 26 characters by max-width, so two short lines are normal.",
+  "typography_color": "Hero 90.72px/0.92 w780 -0.045em. Large display 72 to 77.76px/0.95 w740 -0.04em. Section title 53.28px/1.0 w700 -0.034em. Statement 43.2px/1.1 w680 -0.03em. Block title 27.36px/1.08 w680 -0.022em. Billboard uppercase 100.8 to 158.4px/0.86 to 0.94 w800 about -0.01em, condensed. Lede 18.4px/1.55. Body 16px/1.6. Label Inter 11.2px/1.4 w550 +0.06em uppercase. Buttons 14 to 15.2px w620 -0.01em.",
+  "spacing": "Label to heading about 24px, heading to body 20 to 24px. Tracking tightens as size grows and turns positive only for labels.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px hero is 43.2px/39.7px, large display 38.4px, section title 30.4px, statement 25.6px, billboard 41.6 to 51.2px, block title 20.8px. Labels stay at 11.2px.",
+  "implementation": "Load one variable font file with weight and width axes and set font-stretch for the condensed style. Express sizes as clamp() between the phone and desktop values and tracking in em so it scales. The hard part is clipping: line-height below 1 plus overflow masks cuts descenders, so add padding-block 0.14em with an equal negative margin on masked lines.",
+  "libraries": [],
+  "customize": "Any variable family with a width axis works. Keep the rule that wide text is sentence case and condensed text is uppercase, and keep labels in a separate neutral sans.",
+  "a11y_perf": "Subset the variable font and preload it once. Provide a metric-matched fallback to avoid layout shift. Do not set 11px labels as the only carrier of important information.",
+  "prompt": "Define a type system from one variable grotesque with weight and width axes plus one neutral sans for labels and numerals. Sentence-case styles use the wide cut: hero clamp(43px, 6.3vw, 91px), line-height .92, weight 780, tracking -.045em; large display 72 to 78px, .95, weight 740, -.04em; section title clamp(30px, 3.7vw, 53px), line-height 1, weight 700, -.034em; statement 43px/1.1, weight 680; block title 27px/1.08, weight 680. The billboard style is uppercase, condensed, weight 800, 100 to 158px with line-height about .88 and tracking near -.01em; use it at most twice per page. Lede is 18px/1.55, body 16px/1.6 in #343b46. Labels are the neutral sans at 11.2px, weight 550, uppercase, +.06em, #5f6570. Big numbers use the neutral sans with tabular figures. Buttons are 14 to 15px, weight 620, -.01em. At 390px use hero 43px, section title 30px, billboard 42 to 51px, block title 21px and leave labels at 11.2px. Tracking must be in em. Show a specimen with every role on a paper background #f2f0ea.",
+  "checks": [
+   "Only two font families load",
+   "Tracking is set in em on every heading",
+   "At 390px the section title is about 30px and no heading overflows",
+   "Descenders are not cut in masked headings"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,213 @@
+[
+ {
+  "id": "demo-record-moving-through-stages",
+  "name": "App window demo where one record moves through its stages",
+  "category": "tracking-status",
+  "styles": [
+   "dark",
+   "technical",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "color-shift",
+   "draw-svg",
+   "scale",
+   "rotate"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "jobs-hr",
+   "crm-erp",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm",
+   "erp",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "order status from enquiry to dispatch",
+   "payroll run with one row per employee",
+   "application file with a document checklist and a final approval"
+  ],
+  "avoid_when": "Avoid when the work has no fixed order, or when users must compare many records at once; use a board or a table then.",
+  "purpose": "Shows in one small window that the software knows where a case is, what is done and what comes next.",
+  "anatomy": "Window bar with three dots, a short title and a live sign with an orange dot. Below is a stage row, then the record. Order version: a thin conveyor line with a hexagon marker over the current stage, four icon tiles, and a card with order id, status chip, two fact tiles, a progress bar and a sync line. Payroll version: a caption with headcount, the word for the running step and \"step 1 of 5\", five icon step buttons, then a table with employee, days, gross and net pay; the active row is tinted, values not yet known are dashes, and a dashed line at the end is reserved for the payslip message. File version: a four-part destination switch, applicant head with initials, five document rows with a check and the word verified, a route arc between two places, a rotated approval stamp and a five-part stage bar.",
+  "layout": "Window about 640px wide in the right half of a 1320px shell; inner width 564 to 596px. Payroll table has four rows of 596x48px. Document list has five rows of 564x22px with 6px gaps. Conveyor line 9px high. Heroes that hold the window are 962 to 986px high.",
+  "typography_color": "On the dark theme colours: window #0f2b4a, line rgba(205,228,255,0.14), text #f5f9fe, secondary #d2deeb, accent #2bcbdc and #74e4f0. Done stage: accent tint with a check. Current stage: white fill with dark text. Next stage: outline only. Window title Inter 11.2px uppercase; document rows 13.4px.",
+  "spacing": "Window bar 40px high with 10px dots and 6px gaps. Panel padding 14px on phones and 16px on desktop. Stamp has a 2px double #74e4f0 border and 6px radius.",
+  "motion": "Stage colours and row tint change over 0.5s cubic-bezier(0.4, 0, 0.2, 1); values fade in over 0.5s. The conveyor background moves 12px in 1.1s linear, infinite. The route arc draws over 2.95s cubic-bezier(0.16, 1, 0.3, 1). The stamp lands from rotate(-16deg) scale(1.8) at rotate(-8deg) scale(1).",
+  "hover": "Switch and step buttons change background and text colour over 0.3s; no movement was measured.",
+  "responsive": "At 390px the window sits under the hero text at 350px width with a 286px inner list. Heroes are 1439 to 1536px high there. Drop the least important table column before you shrink the text.",
+  "implementation": "Keep one array of stages and one index. Every part reads the same index: tile state, row values, progress bar and sync line, so they can never disagree. Reserve the height of the last stage from the start. Draw the arc as an SVG path with pathLength 1 and a dash offset. The hard part is the order of events: change the stage first, then the values, then the message line.",
+  "libraries": [],
+  "customize": "Stage names, icons, record fields and the final sign (stamp, message or progress bar). Keep three clear stage states and one record.",
+  "a11y_perf": "Use an ordered list for the stages with aria-current=\"step\" on the active one and the state in words. Mark the data as sample data. Pause the loop when off-screen and stop the conveyor under reduced motion. Some text in the capture was under 10px; keep at least 11px.",
+  "prompt": "Build a demo window that shows one record moving through its stages. The window is about 640px wide, fill #0f2b4a, 14px radius, 1px rgba(205,228,255,0.14) border, with a 40px bar: three 10px dots, a title in 11px capitals and a live sign with an orange dot. Under the bar place an ordered row of four or five stages. A done stage has an accent tint of #2bcbdc and a check, the current one a white fill with dark text, later ones only an outline. Below, show the record: id or name with a status chip, then four rows of 48px with label and values. The active row is tinted, and values that are not known yet are dashes. End with a progress bar and one dashed line where the result message will appear, such as \"documents sent\". Every 2 to 3 seconds go to the next stage: tile and row colours change over 500ms cubic-bezier(.4,0,.2,1), then the new values fade in over 500ms, then the message appears. For a final approval, let a stamp with a 2px double border land from rotate(-16deg) scale(1.8) to rotate(-8deg) scale(1). A click on a stage jumps to it and stops the timer. Hold the last stage for 5 seconds before a restart. Reserve the full height from the start. At 390px the window is 350px wide and shows two value columns. Mark the data as an example. Under reduced motion show the finished record and change stages only on click. No text under 11px.",
+  "checks": [
+   "Stage row, record values and progress bar always show the same stage",
+   "Window height does not change between stages",
+   "A click on a stage stops the automatic run",
+   "Stage state is given in words, not only by colour",
+   "No text is smaller than 11px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tracking-lookup-porthole-ring-five-stage-dots",
+  "name": "Order tracking page: lookup field beside a washer porthole whose ring shows the stage",
+  "category": "tracking-status",
+  "styles": [
+   "playful",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "float-loop",
+   "draw-svg",
+   "slide",
+   "pulse",
+   "video-loop",
+   "rotate"
+  ],
+  "tech": [
+   "react",
+   "svg",
+   "css",
+   "video"
+  ],
+  "industries": [
+   "laundry",
+   "travel-logistics",
+   "home-services",
+   "automotive",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "public order tracking by ID without an account",
+   "repair, delivery or cleaning status page with four to six fixed stages"
+  ],
+  "avoid_when": "Avoid for orders with many scan events or several parcels; use a dated event list. Avoid the decoration on a status page for bad news such as damage.",
+  "purpose": "Lets a customer check an order with one field and shows, before typing, what the answer will look like.",
+  "anatomy": "Tinted rounded panel. Left: title, one line, a white capsule holding the ID field and the button, a hint with a link to own orders. Right: a round window like a washer door, a progress ring around it, a swinging ID tag on its edge, a small line \"Sample order, step 2 of 5\", the stage name, and a row of five labelled dots. Outside the panel at both sides stands a thin glass gauge filled with water to the same progress. Bubbles and a wave mark decorate the lower edge.",
+  "layout": "Panel 1200x620px, 104px from the top at 1440px. Grid 550px and 450px with a 72px gap, items centred. Porthole about 290px across. Gauges about 24px wide and 540px high, 27px outside the panel, sticky at top 151px.",
+  "typography_color": "Satoshi. Title 57.6px/59.9px weight 500, tracking -2px, #0c2340. Lead 18px/29.7px #46566b. Button 16px weight 700 #04203d on #f6a71c. Stage name 20.8px weight 500, step line 14px #627184, dot labels 12px weight 500. Panel #eaf5fc, ring and water #02acf1, door rim #0b2a4a, tag #094e8f with white text.",
+  "spacing": "Panel radius 32px. Capsule radius 999px, 10px inner padding, shadow 0 22px 44px -26px rgba(6,47,87,0.34), 0 3px 8px -4px rgba(6,47,87,0.1). Button 120x52px. Door rim 7px, gauge wall 3px, ring track 2px rgba(2,172,241,0.35).",
+  "motion": "Gauge water rises from translateY(100%) over 1.4s cubic-bezier(0.16,1,0.3,1), then its surface drifts every 2.2s. Gauge bubbles rise in 2.8 to 3.6s linear loops. ID tag swings between about -7 and 6 degrees. Stage text enters 8px from below in 0.55s. Ring and dots change over 400ms to 1.1s. The sample moves on to the next stage by itself (step 2 on desktop, step 3 on the phone capture).",
+  "hover": "Button: navy water rises from below and text turns white. The hint link darkens from #094e8f to #04203d.",
+  "responsive": "At 390px one column of 294px with 28px gap inside the panel: title 36.8px, field, full-width button, porthole (about 220px), dots. Side gauges are removed. Panel is 845px high.",
+  "implementation": "Use one status index as the only state; ring, water level and dots derive from it with a custom property such as --p: 0.4. Ring: SVG circle with pathLength 1 and stroke-dashoffset 1 - p. Water: a block moved by translateY with a wave mask on its top edge. Mark the demo as a sample until a real ID is entered, then replace the tag, ring and stage with real data and stop the auto-advance. Validate the ID format on submit and give one clear message for \"not found\". Do not confirm personal data from an ID alone.",
+  "libraries": [],
+  "customize": "Number of stages (four to six), object in the window and colours are free. Keep ring, dots and gauge driven by one value and keep the stage name in text.",
+  "a11y_perf": "Put the result in a role=\"status\" region and mark the dot list as an ordered list with aria-current on the active stage. Label the field. Pause bubbles, tag and video under reduced motion and when off screen. Give the field autocapitalize=\"characters\".",
+  "prompt": "Build an order tracking page. A 1200x620px panel, radius 32px, tint #eaf5fc, grid of 550px and 450px with 72px gap. Left: 57.6px medium title [Track your order], 18px line, a white capsule with an [Order ID] field and an amber 120x52px pill [Track], and a hint with a link to [My orders]. Right: a round window about 290px across with a 7px navy rim and a white outer ring; around it an SVG progress arc in aqua #02acf1; on its upper edge a small navy ID tag that swings between -7 and 6 degrees; below it [Sample order, step 2 of 5] in 14px grey, the stage name at 20.8px and five dots with 12px labels: done aqua, current amber and larger, next empty ring. Outside the panel place a thin glass gauge at each side, filled with water to the same progress, water rising in 1.4s with cubic-bezier(0.16, 1, 0.3, 1), small bubbles in 3s loops. One status index drives arc, dots, water and text. Before a search the sample advances slowly and is labelled as a sample; after a search show the real stage and stop. Not found: one clear message under the field. At 390px stack in one column with a full-width button and no gauges. Stop all loops under reduced motion and announce the stage in a status region.",
+  "checks": [
+   "Ring, dots, water level and stage name always show the same stage",
+   "The sample is clearly labelled and stops after a search",
+   "An unknown ID gives a readable message next to the field",
+   "At 390px there are no side gauges and no sideways scroll",
+   "Under reduced motion nothing loops"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "tracking-lookup-single-field-with-help-note",
+  "name": "Order tracking page with one field that accepts an order number or a phone number",
+  "category": "tracking-status",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "fade-up",
+   "blur-in"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "roadside-auto",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "guest order lookup without an account",
+   "service request status"
+  ],
+  "avoid_when": "Avoid when results show private data; then ask for a second factor such as a code sent to the phone.",
+  "purpose": "Answers \"where is my order\" with one input, and tells people where to find the number when they do not have it.",
+  "anatomy": "Large page title and one line. A narrow column with a visible label, one input with a sample of the number format, one pill button, a hairline, then a \"need help\" heading with the place where the number was sent and two contact links. The footer of every page links here with an outlined pill.",
+  "layout": "Block 1280x735px with 32px side padding; the form sits in a centred column about 768px wide.",
+  "typography_color": "Title Outfit 60px/60px weight 700, tracking -1.5px, white. Line 20px. Text Figtree 18px at 62 percent of #eef0f4. Links and button #f26a21. Page near #12151b.",
+  "spacing": "Button 134x52px, padding 14px 24px, full radius. Input radius 12px, 6 percent white fill, about 52px high.",
+  "motion": "Title block fades in with a blur and the form rises, 750ms, cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Contact links get an underline. The footer pill goes from 8 to 14 percent orange fill, white text and a soft shadow.",
+  "responsive": "At 390px side padding is 16px, title 36px/40px, and the block is 713px high.",
+  "implementation": "Detect the type of value on the server. Use one endpoint with rate limiting and the same reply for unknown and wrong numbers. Put the result under the form as a status list and keep the number in the address only if it is not private.",
+  "customize": "Label, sample and help text. Keep one field; two fields for the two number types slow people down.",
+  "a11y_perf": "Use a real label, not only a placeholder. Announce the result or error in a live region and keep the typed value. The form must be visible without the entrance animation.",
+  "prompt": "Create an order tracking page on a dark #12151b background. In a 1280px container with 32px side padding write the title [TRACK YOUR ORDER] at 60px weight 700, tracking -1.5px, and one 20px line. Below, centre a 768px column with a single form: a visible label [ORDER NUMBER OR MOBILE NUMBER], one 52px input with 12px radius, 6 percent white fill and a thin border, whose placeholder shows a sample format, and a 134x52px orange (#f26a21) pill button [TRACK ORDER]. After a hairline add a small heading [NEED HELP?] and one paragraph that says where the number was sent and gives an email and a phone link in orange. On submit disable the button, show progress in it, then place the result under the form: current stage in 24px, date of the last change and a vertical list of stages with the reached ones filled. For an unknown number show one plain error next to the field with the help contact. Let the form fade up 24px in 750ms. At 390px use 16px side padding and a 36px title, with a full-width button. Also add an outlined [TRACK YOUR ORDER] pill to the site footer.",
+  "checks": [
+   "The field accepts both number types",
+   "An unknown number shows an error next to the field and keeps the value",
+   "The form is visible without script animation",
+   "At 390px side padding is 16px"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ }
+]

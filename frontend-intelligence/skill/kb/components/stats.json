@@ -1,0 +1,721 @@
+[
+ {
+  "id": "impact-metrics-gradient-numerals-dark",
+  "name": "Dark impact band with warm gradient numerals beside a heading",
+  "category": "stats",
+  "styles": [
+   "dark",
+   "bold-color",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "four to six outcome figures after a feature story",
+   "results summary in a sales page"
+  ],
+  "avoid_when": "Avoid when figures lack a source or period; at this size weak numbers draw doubt.",
+  "purpose": "Makes outcome numbers the only warm colour on a blue page so they are remembered.",
+  "anatomy": "Two parts on a dark blue band: eyebrow and heading at the left, a grid of metrics at the right. Each metric is a gradient number, a short pale dash under it, and a two-line label.",
+  "layout": "Band 478 to 489px high, full width. Six metrics: 3 columns of 148px with 24px gap, cells 123px high. Four metrics: 2 columns of 190px with 24px gap, cells 153px high.",
+  "typography_color": "Heading Gilroy 32px/38.4px weight 700 white. Numbers 48px weight 600, gradient from orange about #ff8a4c through pink about #f0457a to violet about #b233e8. Labels 11.2px/16.8px or 14px/21px white.",
+  "spacing": "Dash about 24x4px with rounded ends, about 14px above the label. Band background from #051441 to about #002a9c with faint vertical light stripes.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px heading goes above the grid. Six metrics keep 3 columns of 104px, four metrics keep 2 columns of 168px, both with 24px gap; bands grow to 615 to 674px.",
+  "implementation": "Use background-clip: text with a gradient set on each number so every figure shows the full colour range. Provide a solid fallback colour first. If you add a count-up, set tabular figures and a fixed min-width so labels do not move.",
+  "libraries": [],
+  "customize": "Gradient hues and metric count are free. Keep the gradient on numbers only and the rest of the band cool.",
+  "a11y_perf": "The 11.2px labels are too small for body reading; use at least 13px. In forced-colours mode clipped text can vanish, so reset color and background there.",
+  "prompt": "Build a full-width results band about 480px high. Background: vertical gradient from #051441 to #002a9c with very faint vertical light stripes. Inside a 1010px container use two columns, 40% and 60%, vertically centred. Left: a small eyebrow with icon and a heading at 32px/38px weight 700 in white, up to four lines. Right: a grid of six metrics in three equal columns with a 24px gap (or four metrics in two columns). Each metric, left aligned: number 48px weight 600 with a left-to-right text gradient #ff8a4c, #f0457a, #b233e8 through background-clip: text; a 24x4px rounded dash in white at 40% opacity; a label at 14px/20px in white, two lines at most. Each number carries the complete gradient, not a slice of one shared gradient. No other warm colour appears in the band. Static by default; an optional count-up runs once for 900ms ease-out when the band enters, with tabular figures and fixed width, and is skipped under reduced motion. At 390px put the heading above, keep three 104px columns for six metrics or two 168px columns for four, and set numbers to 34px. Add a forced-colors rule that restores plain text colour.",
+  "checks": [
+   "Every number shows orange at its left and violet at its right edge",
+   "Labels are at least 13px at 390px",
+   "Numbers stay readable in forced-colours mode"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/ai-voice-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stat-cards-four-pastel-tints",
+  "name": "Four statistic cards, each in its own pastel tint",
+  "category": "stats",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "telecom",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "dashboard"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "proof figures under a logo strip",
+   "short summary row above detailed content"
+  ],
+  "avoid_when": "Avoid when the numbers need units, dates or context longer than three lines.",
+  "purpose": "Puts scale, rating and reach in one row; the tints separate four unrelated facts without icons.",
+  "anatomy": "Four equal cards in a row. Each: large number, short bold label, two to four lines of text. One card adds five small stars next to its number.",
+  "layout": "Each cell 260px wide including 15px side gutters, so cards are 230px wide with 30px between them; 254 to 275px high. Row width 1010px at 1440px.",
+  "typography_color": "Number 44px/52.8px weight 600 #051441. Label 17.9px/21.5px weight 600 #051441. Text 14px/21px #40475b. Tints: lavender white #f8f9ff, very pale pink, mint and cream, about 3 to 5% colour.",
+  "spacing": "Card padding about 32px, 1px border one step darker than the tint, radius about 4px, about 10px between number and label.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the cards stack in one column; the block grows from 331px to about 975 to 1023px and labels become 20px/24px.",
+  "implementation": "CSS grid with repeat(4, 1fr) and a 30px gap; set tint and border from one custom property with color-mix so a new card needs one value. A two by two grid at 390px works better than the four stacked cards of the source.",
+  "libraries": [],
+  "customize": "Tints and figures are free. Keep all four tints at the same lightness and the number at least three times the text size.",
+  "a11y_perf": "Write numbers so they read well aloud (\"15 thousand plus\"). Hide decorative stars and state the rating in text.",
+  "prompt": "Build a row of four statistic cards inside a 1010px container, equal columns with a 30px gap, each about 230px wide and 255px high. Every card has its own pale tint at the same lightness: lavender #f8f9ff, blush, mint and cream, with a 1px border one step darker than the tint and a 4px radius. Padding 32px. Content from top to bottom, left aligned: a number at 44px/53px weight 600 in navy #051441; 10px space; a label at 18px/22px weight 600; 12px space; two to four lines of text at 14px/21px in #40475b. One card may show five small stars on the same baseline as its number. Set tint and border from a single custom property with color-mix. Do not add icons, shadows or hover effects; the tints do the separating. No motion by default; if a count-up is wanted, run it once for 800ms when the row enters the screen and skip it under reduced motion. At 768px use two columns. At 390px keep two columns with a 12px gap and 20px padding, number at 32px, text at 13px, so the row stays under one phone screen.",
+  "checks": [
+   "All four cards have equal height in a row",
+   "Number, label and text share one left edge",
+   "At 390px the block is at most one screen high and has no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/alternative/retell",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/solutions/cloud-contact-center",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/interactions-hub",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-black-band-three-words-as-figures",
+  "name": "Black band with three coloured figures, two of them words",
+  "category": "stats",
+  "styles": [
+   "brutalist",
+   "bold-color",
+   "dark"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "a young product without big numbers to show",
+   "a pause between a hero and the first text section"
+  ],
+  "avoid_when": "Avoid when the claims cannot be proven, or with more than four items.",
+  "purpose": "Turns three simple facts into a scoreboard that is read in one second.",
+  "anatomy": "A black band between thick lines with three centred columns. Each has one short figure or word in its own accent colour and a small uppercase caption in light grey under it.",
+  "layout": "Band 1416 by 228px inside a page frame. Three columns of 378.7px with 48px gaps, each 92px high.",
+  "typography_color": "Figure Space Grotesk, about 60px, heavy weight, in yellow #fde047, violet #8b5cf6 and lime #bef264. Caption JetBrains Mono 16px/24px weight 700 uppercase, tracking 0.8px, #d1d5db. Ground #000000.",
+  "spacing": "Band padding 64px 0, 4px #000000 lines at the top and bottom.",
+  "motion": "Static.",
+  "hover": "No hover change measured. The columns declare a 150ms transform transition.",
+  "responsive": "At 390px one column of 326px with 32px gaps, 440px high.",
+  "implementation": "A description list in a three-column grid. No counter script is needed, because words cannot count up.",
+  "libraries": [],
+  "customize": "Change figures, captions and accents. Keep one accent for each figure and captions of two or three words.",
+  "a11y_perf": "Violet on black is weaker than yellow and lime, so keep it at large size. Group figure and caption so they are read together.",
+  "prompt": "Build a statistics band with a hard-edged look. Full-width black ground, 64px vertical padding, 4px black lines at the top and bottom so that it joins the bordered sections around it, about 228px high. Inside, a centred container of about 1232px with three equal columns and 48px gaps. Each column is centred and holds two lines: a very short figure or word at about 60px in a heavy wide grotesque, and under it a caption in a monospaced face at 16px with a 24px line height, weight 700, uppercase, 0.8px tracking, colour #d1d5db. Give each figure its own accent: yellow #fde047, violet #8b5cf6 and lime #bef264. Figures may be words such as \"Zero\" or \"Free\" if they state a fact; keep them under six characters and captions under four words. Use no icons, dividers, cards or shadows inside the band, and no counting animation. At 390px stack the three items in one column with 32px gaps, still centred, about 440px high. Mark the content up as a description list so that a screen reader hears the caption with its figure.",
+  "checks": [
+   "Each figure has its own accent colour",
+   "Captions stay on one line at 1440px",
+   "At 390px the items stack with 32px gaps",
+   "Figure and caption are read together"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-open-fact-columns-triangle-note",
+  "name": "Four open fact columns with a large value and a triangle-marked note",
+  "category": "stats",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "impact numbers on a product page",
+   "company facts that are words and not numbers, such as cities or legal form"
+  ],
+  "avoid_when": "Avoid when values differ a lot in length; a two-line value next to a three-character value breaks the line.",
+  "purpose": "States four facts without boxes, so the row can sit between ruled cards and give the page some air.",
+  "anatomy": "Four columns without borders. Each has a large value and, below it, a small blue triangle followed by two or three lines of explanation that hang to the right of it. A single hairline closes the row before the next section.",
+  "layout": "Four columns of 300px with 40px gaps in 1320px. Items 94 to 118px tall. The product page puts the row under a split heading in a 404px tall section.",
+  "typography_color": "Number version: Plus Jakarta Sans about 48px 500 #020617. Word version 28px/32px 600, tracking -0.84px. Note Inter 14px to 15px #475569. Triangle #0090ff. Closing line 1px #cbd5e1.",
+  "spacing": "About 10px from value to note. The note is indented by about 18px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column with 20px gaps; the row becomes 572px tall on the product page and about 1048px where a second block follows.",
+  "implementation": "Use a description list: value in dt, note in dd, and draw the triangle with a ::before clip-path. Align all columns to the top so notes of different length do not matter.",
+  "libraries": [],
+  "customize": "Change values, notes and triangle colour. Keep one size for all values in a row.",
+  "a11y_perf": "Every number needs its unit and its basis in the note. Do not count up from zero for screen readers. Nothing to load.",
+  "prompt": "Build an open facts row with four columns inside 1320px: 300px each, 40px gaps, no boxes and no vertical lines. Each column has a large value and a note. Value: geometric sans, 48px weight 500 for numbers, or 28px/32px weight 600 with -0.03em tracking when the value is a word; use one of the two sizes for the whole row. Colour #020617. Note: 15px/22px in #475569, at most three lines, indented 18px, with a small 8px solid blue triangle that points right placed in front of its first line. 10px between value and note. All columns align to the top. Close the row with one 1px #cbd5e1 line across the full page width, 40px below the longest note. Above the row an optional split heading: title left at 40px/43px, one sentence right at 16px/27px. No motion and no hover. At 390px stack the items in one column with 20px gaps and 18px side padding. Use a description list in the markup and state the basis of every number in its note.",
+  "checks": [
+   "All values share one size",
+   "Notes hang to the right of the triangle, also on line two",
+   "At 390px the items form one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-open-figure-row-label-above-subgrid",
+  "name": "Open row of four large accent figures with the label above, aligned by subgrid",
+  "category": "stats",
+  "styles": [
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "real-estate",
+   "infrastructure",
+   "hospitality",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "local-business",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "key facts of a project directly under its hero",
+   "short proof row in a brochure page"
+  ],
+  "avoid_when": "Avoid when figures have very different lengths; a two-line value breaks the row, as one did in the source.",
+  "purpose": "Gives the four facts that define an offer at a glance, before any description.",
+  "anatomy": "Two-tone statement heading at the left. Hairline across the full width. Four columns under it: small label first, large figure second. No cards, dividers or icons.",
+  "layout": "Section 1440x808px, padding 112px 56px. Four columns of 314px, column gap 24px, 48px between wrapped rows. Labels and figures share rows by subgrid, so figures align even when one label wraps.",
+  "typography_color": "Heading 60px/62.4px weight 500, tracking -2.4px, #0a0a0a and #6b6b6b, up to four lines. Label about 14px weight 500 #6b6b6b. Figure about 84px weight 500 in #bc6f45 with tight tracking. Page #f7f6f2.",
+  "spacing": "Hairline 1px rgba(10,10,10,0.15), about 40px above the labels. 12px between label and figure.",
+  "motion": "Heading and columns fade and rise over 0.9s cubic-bezier(0.16,1,0.3,1), one after the other.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px two columns of 163px with 24px gap and 48px between rows, heading 32px/33.3px, section 648px high. Figures must shrink to fit 163px.",
+  "implementation": "Parent grid with two implicit rows per group; each item spans two rows with grid-template-rows subgrid. Size figures with clamp so the longest value stays on one line; shorten units or set them smaller. Fall back to a min-height on labels where subgrid is missing.",
+  "libraries": [],
+  "customize": "Accent colour, three or four columns, label text. Keep label above figure and no boxes.",
+  "a11y_perf": "Use dl with dt and dd, so label and value are read together. The accent on cream has a ratio of only about 3.5 to 1, fine for large figures but not for the labels. Do not count up values such as 24x7.",
+  "prompt": "Build an open figures section for a project page. Background #f7f6f2, padding 112px 56px. First a statement heading at the left, max width about 620px, 60px/62.4px, weight 500, -2.4px tracking, first phrase #0a0a0a, the rest #6b6b6b. Then a full-width hairline, 1px rgba(10,10,10,0.15). Below it a definition list in four equal columns with 24px gap. In each column the label comes first, 14px medium in #6b6b6b, and 12px under it the figure, about 84px, weight 500, tight tracking, in #bc6f45: [51], [5,000+], [24x7], [12 m]. No cards, icons or vertical lines. Use CSS subgrid with one row for labels and one for figures, so all figures share a baseline when a label takes two lines. Size the figures with clamp(40px, 5.8vw, 84px) and keep every value on one line; put long units in a smaller size. On entry heading and columns fade and rise once over 0.9s with cubic-bezier(0.16, 1, 0.3, 1), 80ms apart; with reduced motion they are simply there. At 390px use two columns of about 163px with 24px column gap and 48px row gap, heading 32px/33.3px.",
+  "checks": [
+   "All figures share one baseline at 1440px",
+   "No figure wraps onto a second line",
+   "At 390px the grid has two columns and no overflow",
+   "Label and value are read as a pair"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-ruled-figure-cells-with-source-links",
+  "name": "Six ruled figure cells, each with its unit in colour and a link to the source",
+  "category": "stats",
+  "styles": [
+   "minimal",
+   "light",
+   "data-dense",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "count-up",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "tax-compliance",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "market or scheme figures quoted from official sources",
+   "annual report highlights",
+   "impact numbers that a reader may want to verify"
+  ],
+  "avoid_when": "Avoid when the figures are your own claims with no public source; an empty source line lowers trust.",
+  "purpose": "Makes figures believable by pairing each one with the place it came from and the date it was checked.",
+  "anatomy": "Header row: heading left, short \"checked on {date}\" note right. A rounded frame holds six cells split by hairlines. Each cell: a large figure with its unit in the accent, a caption of one or two lines, and a small source link with a diagonal arrow at the bottom.",
+  "layout": "Section 1440 x 900px, white, padding 121px and 54px, 1200px container. Grid of 3 columns of 399px and 2 rows, cells 217px high. The hairlines are the 1px grid gap over a line-coloured background.",
+  "typography_color": "Heading Geist weight 600 #0a1533. Figure weight 600 #0a1533 with the unit in #0e61fa. Caption 13 to 14px #4a5878. Source link 13px weight 600 #0e61fa. Lines #dce4f2.",
+  "spacing": "Cell padding 28px, 24px at tablet, 14px on a phone. The source link is pushed to the cell foot.",
+  "motion": "Cells rise 18px with a fade, tied to scroll. Two captures showed different values for the same figure, so the numbers count up; duration and easing were not captured.",
+  "hover": "Cell background changes from white to #f7faff over 300ms, and the source arrow has a 150ms transition (both declared, not measured).",
+  "responsive": "At 390px the grid keeps two columns of 174.5px with the 1px gap; heading 28px/29.68px, section 844px high.",
+  "implementation": "Grid with gap 1px, a line-coloured background on the parent and a white background on the cells, plus overflow hidden for the rounded frame. Put the final value in the HTML and animate only the visible copy, so no-script users and search engines get the true figure. Reserve width with tabular figures. Keep the check date in data, next to the figures, and show it from there.",
+  "libraries": [],
+  "customize": "Change figures, units and sources. Six cells fill the frame; with four use two columns so no cell stays empty.",
+  "a11y_perf": "Use a description list. Name each source link with the source, not only \"source\". The count-up copy is aria-hidden and starts at the final value under reduced motion.",
+  "prompt": "Build a figures section on white, 1200px container, padding 121px 0 54px.\n\nHeader row: h2 at the left (46px/49px, weight 600, letter-spacing -1.6px, #0a1533), and at the right a 14px note in #4a5878: \"Figures checked on {date}\".\n\nBelow, one frame with 24px radius, overflow hidden, 1px #dce4f2 border. Inside, a grid of three columns and two rows with gap 1px; the grid background is #dce4f2 and the cells are white, so the gaps read as hairlines. Each cell is 217px high, 28px padding, flex column: the figure at 48px weight 600 with tabular numerals in #0a1533, its unit (\"{crore}\", \"{%}\", \"{+}\") in #0e61fa; a caption of at most two lines, 14px/20px in #4a5878; and at the foot a 13px weight 600 link in #0e61fa: \"{Source name}\" with a small diagonal arrow. The link opens the public document.\n\nMotion: as the frame enters the view, count each figure from 0 to its value in 1.2s with an ease-out curve, once. The true value is in the markup for assistive tech; the moving copy is aria-hidden. Cells also rise 18px with a fade.\n\nHover: cell background to #f7faff in 300ms, arrow moves 2px up and right in 150ms.\n\nAt 390px: h2 28px/30px, two columns, 14px cell padding, figure 28px, the date note under the heading. Under reduced motion show final values at once. Do not publish a cell without a working source link.",
+  "checks": [
+   "Every figure has a source link that opens the right document",
+   "With scripts off the final values are visible",
+   "Hairlines are 1px and equal between all cells",
+   "The figure width does not jump while counting"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-ruled-reason-cells-number-over-claim",
+  "name": "Four ruled cells pairing a number with a reason",
+  "category": "stats",
+  "styles": [
+   "swiss-grid",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "count-up",
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general",
+   "finance-lending"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "why-us section backed by figures",
+   "metric row under a product section"
+  ],
+  "avoid_when": "Avoid if a cell has no honest number; a word in place of a figure breaks the row.",
+  "purpose": "Turns four generic promises into claims with evidence by giving each one a figure.",
+  "anatomy": "Intro row with heading left, paragraph and a small call card right. Below, one framed grid of four cells: numbered label, large rolling number, title, three-line text.",
+  "layout": "Four equal cells of 329.75px over 1320px, 302px high, no gap, 1px rules. A plain variant without text uses cells of 330x89 to 135px with only left rules.",
+  "typography_color": "Label Inter 11.2px uppercase #5f6570. Number about 60px w700 #0b0f15. Title about 18px w650. Text about 15px/22px #343b46.",
+  "spacing": "Cell padding 32px. Rules 1px rgba(11,15,21,0.1). The side call card is 329x72px with radius 12px and padding 12px 20px 12px 12px.",
+  "motion": "Cells rise 28px and fade over 500ms to 1.05s with a stagger; digits roll for 1.7s cubic-bezier(0.2,0.9,0.1,1).",
+  "hover": "Cell background changes from transparent to #faf9f6 over 500ms.",
+  "responsive": "At 390px one column of 349px with 20px padding; each cell becomes a two-column row with label, title and text left and the number right, about 1170px in total.",
+  "implementation": "CSS grid with 1px borders collapsed by drawing only top and left on the grid and right and bottom on cells. On phones switch the cell to grid-template-columns: minmax(0,1fr) auto and move the number to the second column. Use the odometer component for the digits.",
+  "libraries": [],
+  "customize": "Three or four cells, text length, hover tint. Keep equal cells and one rule weight.",
+  "a11y_perf": "Use a list with the number in text form. Do not start numbers at 0 for users without scripts. Hover is decoration only, so no pointer cursor.",
+  "prompt": "Build a reasons section with numbers. Intro row: numbered label and 53px two-line heading on the left; on the right a short paragraph and a small outlined call card, 329x72px, radius 12px, with a hexagon icon, a bold line and a muted line. Below, a framed grid of four equal cells across a 1320px shell, no gaps, all lines 1px at 10% ink. Each cell is about 330x302px with 32px padding and contains an 11px uppercase label with a number, a 60px weight-700 figure, an 18px title and three lines of 15px text in #343b46. When the grid enters the viewport cells rise 28px and fade in one after another, and figures roll digit by digit over 1.7s with cubic-bezier(.2,.9,.1,1). On hover the cell background fades to #faf9f6 in 500ms. At 640px use two columns. At 390px use one column with 20px padding, where label, title and text are on the left and the figure sits on the right of the same row. With reduced motion, show figures at once.",
+  "checks": [
+   "All four cells have equal width at 1440px",
+   "Double lines do not appear where cells meet",
+   "At 390px the number sits to the right of the text in each cell",
+   "Figures are correct with scripts disabled"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-solid-panel-translucent-tiles-footnotes",
+  "name": "Solid colour panel with big percentages and footnote bars",
+  "category": "stats",
+  "styles": [
+   "bold-color",
+   "glassmorphism",
+   "data-dense"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "government",
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Subsidy, discount or commission rates by group",
+   "Programme impact figures inside an article"
+  ],
+  "avoid_when": "Avoid more than four figures in a row or figures that need a trend; use a chart for those.",
+  "purpose": "Makes rates by group readable in a second and keeps the exceptions next to them, where they can change the answer.",
+  "anatomy": "A solid gradient panel with a white heading. A row of translucent tiles, each with a round icon, a very large percentage and a group name. Below, two or three translucent bars with one sentence each that starts with a bold lead.",
+  "layout": "Panel 800px wide and 476px tall. Three tiles of 229px by 176px with a 24px gap, or four of 172px by 128 to 148px with a 16px gap. Footnote bars span the 736px inner width, about 40px tall and 12px apart.",
+  "typography_color": "Heading: Plus Jakarta Sans 24px/32px bold white. Figure about 36px bold white. Label 14px/20px white. Bars 14px white. Fill examples: #16a34a to #047857, #4f46e5 to #9333ea, #9333ea to #4338ca.",
+  "spacing": "Panel padding 32px, radius 16px. Tiles: padding 16px, radius 12px, white at 10%, 4px backdrop blur. Icon circle about 64px at 20% white. Bars: padding about 10px 12px, radius 8px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px three tiles become one column of 306.5px with a 16px gap, which makes the panel 912px tall; the four-tile version uses two columns of 145px and stays 372px tall. Prefer the second behaviour for both.",
+  "implementation": "Grid with auto-fit and a 140px minimum gives two columns on phones without a breakpoint. Use a description list for figure and group.",
+  "libraries": [],
+  "customize": "Change the hue per topic and the number of bars. Keep figures alone on their line and at least twice the size of any other text in the tile.",
+  "a11y_perf": "White at 14px on #16a34a is under 4.5:1; start the green gradient at #15803d. Skip the blur.",
+  "prompt": "Build a rates panel for an article column. Panel: 800px wide, 32px padding, 16px radius, diagonal gradient from #15803d to #047857, 24px/32px bold white heading. Below the heading place three tiles in equal columns with a 24px gap. Each tile is about 229px by 176px, 16px padding, 12px radius, white at 10%, with centred content: a 64px circle in white at 20% holding a 28px white icon, a 36px bold white figure such as [80%], and a 14px/20px label such as [group name]. Under the tiles stack two or three footnote bars, 12px apart, full inner width, 10px 12px padding, 8px radius, white at 10%, with 14px/20px white text whose first words are bold, for example [Extra 10%:] and then the condition. Offer a four-tile version without icons: 172px by 128px tiles, a 16px gap, a 28px figure, a 14px label and a 12px note. At 390px use 16px panel padding, a 20px/28px heading and two columns of tiles with a 12px gap; when there are three tiles, let the first one span both columns. No animation and no hover state. Mark figures and groups as a description list. All white text must reach 4.5:1 on the lightest point of the gradient plus the tile fill.",
+  "checks": [
+   "Tile text reaches 4.5:1 contrast on the panel",
+   "At 390px tiles sit in two columns",
+   "Every figure has a readable group name in the markup",
+   "Footnotes stay inside the same panel"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-three-icon-figures-hairline-columns",
+  "name": "Three centred figures with an icon and a spaced caption, split by hairlines",
+  "category": "stats",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "a short proof strip between two long sections",
+   "three totals that need no explanation"
+  ],
+  "avoid_when": "Avoid when a figure needs a source or a date beside it; use cells with captions and links.",
+  "purpose": "Gives three proof points in one glance between two longer content sections.",
+  "anatomy": "Top hairline, then three equal columns. Each column: small solid icon, large figure, uppercase caption. Thin vertical lines split the columns on desktop.",
+  "layout": "1440 x 281px, 40px top and 80px bottom padding, three columns of 480px without gaps, each 160px high.",
+  "typography_color": "Figure Inter 48px/48px weight 800 #0d9488. Caption 14px/20px weight 400 tracking 1.4px uppercase #99a1af. Icon in the same teal.",
+  "spacing": "Column padding 24px 0, 8px between icon, figure and caption. Rules 1px #e5e7eb.",
+  "motion": "Static. No count-up was captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px all three columns stay in one row, 130px each, 269px high in total, with figures at 30px/36px and no vertical lines.",
+  "implementation": "A three-column grid on a description list, with the caption as term and flex order to show the figure first. Draw the vertical rules as column borders, only from tablet width up. No script is needed.",
+  "libraries": [],
+  "customize": "Accent, icons and captions. Keep three items and short figures of at most four characters.",
+  "a11y_perf": "The caption grey is about 2.6:1 on white; use #4a5565. Hide the icons from assistive tech.",
+  "prompt": "Build a figures strip on white with a 1px #e5e7eb line on top. Max-width 1440px, 40px padding on top and 64px at the bottom.\n\nUse a description list as a grid of three equal columns with no gap. Columns two and three have a 1px #e5e7eb line at their left. Each column is a centred flex column with 24px vertical padding and an 8px gap: a solid 28px icon in #0d9488 (aria-hidden), the figure in Inter 48px/48px weight 800 #0d9488 with tabular numerals, and the caption in 14px/20px uppercase with 1.4px letter-spacing in #4a5565.\n\nFigures are short: \"{n}K+\", \"{n}+\", \"{4.9}\". Captions are one word or two: \"{Clients}\", \"{Experts}\", \"{Rating}\". A rating also needs hidden text that says out of how many. In the markup the caption comes first as the term and the figure as the description; order them visually with flex order.\n\nEverything is static: no counting, no fade, no hover state, because the strip is not interactive.\n\nAt 390px keep the three columns in one row, 130px each, remove the vertical lines, set figures to 30px/36px, icons to 22px and captions to 12px with 1px letter-spacing. Check that the longest caption fits its column at 360px; if it does not, let it wrap to two lines and align all captions to the top.\n\nBelow the strip leave room for one optional 12px line in #6a7282, \"{Figures as of month and year}\", centred.",
+  "checks": [
+   "The three columns have equal width at 1440px and at 390px",
+   "No caption is cut at 360px",
+   "Captions reach 4.5:1 on white",
+   "Icons are hidden from assistive tech"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/post",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stats-tinted-metric-tiles-beside-copy",
+  "name": "Two by two tinted metric tiles beside a copy column",
+  "category": "stats",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "framer-motion"
+  ],
+  "industries": [
+   "finance-lending",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Second section of a home page that supports a claim with four figures",
+   "Compact proof beside links to the main offers"
+  ],
+  "avoid_when": "Avoid when the figures repeat ones already in the hero, or when they have no source.",
+  "purpose": "Backs the text with four figures of equal size, each with its own hue, so the numbers are remembered separately.",
+  "anatomy": "Left: a two-part pill, a two-line heading with one gradient word, a paragraph, a small uppercase label and offer cards with a tag, a value line and an arrow. Right: four tiles in two columns. Each tile: a solid icon square, a large coloured figure and a grey label. A simpler version places four white centred tiles in one row.",
+  "layout": "1216px container. Tiles are 280px by 162px with a 16px gap. Offer cards are 292px by 139px. Section 871px tall with 112px padding. Row version: four tiles of 289px by 158px with a 20px gap, or 180px by 110px with a 16px gap. Inside an article: four tiles of 172px by 144px with a 16px gap.",
+  "typography_color": "Heading: Poppins stack 42px/40px, weight 800, tracking -1.05px, #111827. Figure about 30px weight 800 in the tile hue, for example #2563eb or #ef4444. Label 14px #4b5563. Uppercase label 12px/18px bold, tracking 1.2px, #9ca3af. Tile tint #eff6ff with border #dbeafe, and matching red, green and purple steps.",
+  "spacing": "Tiles: padding 24px, radius 16px, 1px border, shadow 0 1px 2px rgba(0,0,0,0.05). Icon square 40px with 10px radius. Offer cards: padding 20px, radius 16px. Article tiles: padding 16px, radius 12px, gradient #f9fafb to #f3f4f6.",
+  "motion": "Tiles rise 28px and fade in once, one after another, when the section enters. The row version scales from 0.95 to 1 instead.",
+  "hover": "The shipped classes raise the tile shadow from small to medium over 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "responsive": "At 390px the main block becomes one column of 338.5px with a 16px gap and the section is 1719px tall. Row versions become two columns of 163px with a 12px gap, and article tiles two columns of 145px.",
+  "implementation": "Two-column grid with a nested two by two grid. Give each tile a hue token that sets tint, border, icon and figure. Use tabular numerals and keep the unit in the same text node as the number.",
+  "libraries": [],
+  "customize": "Change hues and figures. Keep all four tiles the same size and the figure as the only large text in a tile.",
+  "a11y_perf": "Use a description list so figure and label stay connected. Coloured figures at 30px need 3:1 contrast on their tint. Show tiles at once under reduced motion.",
+  "prompt": "Build a section on white with 112px vertical padding and a 1216px container in two columns, about 600px each. Left column: a two-part pill, a 42px/44px weight 800 heading in #111827 with -0.025em tracking and one gradient word, a 17px/26px paragraph in #4b5563, a 12px bold uppercase label in #6b7280 with 1.2px tracking, then two rows of offer cards 292px by 139px with 20px padding, 16px radius, a light tint and an arrow at the top right. Right column: a two by two grid of metric tiles, 280px by 162px, 16px apart. Each tile has 24px padding, 16px radius, a 1px border and shadow 0 1px 2px rgba(0,0,0,0.05); it holds a 40px solid icon square with 10px radius, a 30px weight 800 figure and a 14px label in #4b5563. Hues: blue tile #eff6ff with border #dbeafe and figure #2563eb; red tile #fef2f2, #fee2e2 and #dc2626; green tile #ecfdf5, #d1fae5 and #047857; purple tile #f5f3ff, #ede9fe and #6d28d9. When 30% of the grid is visible, tiles rise 28px and fade in over 500ms ease-out, 80ms apart, once. On hover the shadow grows to 0 4px 6px -1px rgba(0,0,0,0.1) over 150ms. At 390px stack the columns and keep the four tiles in two columns with a 12px gap and 16px padding. With reduced motion show the tiles without movement.",
+  "checks": [
+   "All four tiles have the same size",
+   "Figure and unit never break onto two lines at 390px",
+   "Each figure is connected to its label in the markup",
+   "Coloured figures reach 3:1 contrast on their tint"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "trust-strip-four-figures-over-logo-marquee",
+  "name": "Trust strip: four plain figures above a slow client logo marquee",
+  "category": "stats",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "first proof block under a hero",
+   "page that has both outcome figures and client logos and wants one band for them"
+  ],
+  "avoid_when": "Avoid with figures that have no source; add a date or a link, or leave them out.",
+  "purpose": "Answers \"does it work\" and \"who uses it\" in one calm band before the product tour.",
+  "anatomy": "One tiny tracked label, a row of four figures each with one line below, then a single moving row of grey logos with faded ends.",
+  "layout": "Full-width band 384px high at 1440px, padding 30px 0. Four equal centred columns inside about 1280px. Logo row: 11 logos repeated once, 80.64px gaps, each 80 to 126px wide and 27px high.",
+  "typography_color": "Label: 11px/27px capitals #3b3d4a, tracking 1.76px. Figures: semibold grotesque 54px/54px #2a1410, tracking -1.62px. Captions 14px/21px #3b3d4a. Background white, hairline #171821 at 12% above and below. Logos in one grey.",
+  "spacing": "Band padding 30px top and bottom, about 40px between figures and logos.",
+  "motion": "Logo track moves from translateX(0) to -50% in 36s, linear, endless. Figures do not count up.",
+  "hover": "Logos ease opacity and filter over 250ms, so the hovered one can return to full strength.",
+  "responsive": "At 390px the band is 321px high, figures drop to 32px in a two-by-two grid and the logo gap becomes 48px.",
+  "implementation": "Print the logo list twice in one flex track, set width max-content and animate by -50% so the seam is hidden. Include the gap in each item as padding, otherwise the loop jumps by half a gap. Mask both ends with a linear-gradient.",
+  "libraries": [],
+  "customize": "Speed, number of figures (three to five) and logo grey are free. Keep one logo height and one grey, and keep the figures larger than anything else in the band.",
+  "a11y_perf": "Mark the second logo set aria-hidden. Pause on hover and focus, and stop the track under reduced motion. Use SVG logos.",
+  "prompt": "Build a white proof band about 384px high with 30px vertical padding and 1px hairlines (#171821 at 12%) above and below. Top: one centred label, 11px capitals, tracking 1.76px, #3b3d4a. Next: four equal centred columns inside 1280px, each with a figure in semibold grotesque 54px/54px, tracking -1.62px, #2a1410, and one caption line 14px/21px #3b3d4a. Bottom: one row of about 11 client logos in a single grey, all 27px high, about 80px apart, moving left without end. Print the row twice, animate translateX from 0 to -50% over 36 seconds, linear, and fade both ends with a mask about 80px wide. A hovered logo returns to full strength over 250ms and the row pauses. At 390px set the figures at 32px in a two-by-two grid and reduce logo gaps to 48px. Under reduced motion show a still, wrapped logo grid instead. Do not animate the figures. Mark the duplicate logo set as hidden for screen readers and give each logo a text alternative with the client name.",
+  "checks": [
+   "The logo loop has no visible jump after 36 seconds",
+   "All logos share one height",
+   "At 390px the figures form two rows of two",
+   "The track stops under prefers-reduced-motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,531 @@
+[
+ {
+  "id": "badge-cabinet-dark-highlight-shelf-small-row",
+  "name": "Badge cabinet: four large badges on a dark shelf over a row of small ones",
+  "category": "trust-proof",
+  "styles": [
+   "dark",
+   "skeuomorphic",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "gaming",
+   "general",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "mobile-app",
+   "game",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "achievements on a profile",
+   "course or habit app rewards",
+   "partner or seller levels"
+  ],
+  "avoid_when": "Avoid when there are fewer than about four badges or when they are given for nothing; the shelf then looks empty or cheap.",
+  "purpose": "Gives rare rewards a stage and keeps common ones visible in little space.",
+  "anatomy": "Head line with the word Badges, a count, a small legendary tag and a View all link. A card in two parts: a near-black shelf with a soft warm light from above, a small Highlights label and four shield-shaped badges with name and rarity; under it a white strip with small badge icons.",
+  "layout": "936px wide inside a 968px column. Shelf about 230px high, strip about 80px. Four badges centred with about 144px between centres. Small badges 48 by 58px, 12px apart.",
+  "typography_color": "Head 18px/27px serif weight 700. Label 10px/15px sans weight 600, tracking 2.2px, #c2a878. Badge name about 13px white weight 700. Rarity 10px uppercase in the same grey for every level. Shelf about #0a0a0a with a brown glow at the top.",
+  "spacing": "Card radius about 12px, 1px #e5e5e5. Badges on the shelf about 90px high. Strip padding about 16px 24px.",
+  "motion": "Badges respond over 300ms (transform). The stylesheet also contains fill, pop, sparkle and float keyframes for badges, which were not seen running.",
+  "hover": "Badge transform over 300ms cubic-bezier(0,0,0.2,1); amount not measured. View all gains an underline.",
+  "responsive": "At 390px the four highlights become a two by two grid at about the same size, and the small strip stays on one line that runs past the right edge of the card.",
+  "implementation": "Build a badge from layers: one shield shape, one rarity colour set, one symbol, and an optional tier numeral. That gives many badges from few parts. Choose highlights by rarity, then by date. Show locked badges only on the full page, in grey with the condition.",
+  "libraries": [],
+  "customize": "Change shape, symbols and colours per rarity. Keep the dark stage for highlights only.",
+  "a11y_perf": "Every badge needs name, rarity and date as text, on focus as well as hover. Use SVG symbols, not an icon font. No endless motion; play the pop once when a badge is new.",
+  "prompt": "Build an achievements block, 936px wide. Head line: a serif title at 18px weight 700, the total count, a small gold tag with the number of top-level badges, and a View all link at the right. Below, one card with radius 12px and two parts. Upper part: a 230px shelf in #0a0a0a with a soft brown radial light from the top centre and a 10px uppercase Highlights label in #c2a878 with 2.2px tracking. On it, centred, four shield badges about 90px high, about 144px between centres, each with its name in 13px white bold and its rarity in 10px uppercase grey. Lower part: a white strip, 80px high, with the other badges at 48 by 58px, 12px apart. Compose each badge from an SVG shield, a rarity gradient, a symbol and an optional numeral tab, so new badges are only data. Hover or focus scales a badge to 1.06 in 300ms ease-out and shows a tooltip with name, condition and date. At 390px set the four highlights in a two by two grid and let the strip scroll sideways inside the card. A newly earned badge may pop in once (scale 0.3 to 1.1 to 1); skip that under reduced motion.",
+  "checks": [
+   "At 390px the highlights form a two by two grid with no name cut",
+   "Badge details open on keyboard focus",
+   "No badge animates endlessly"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stat-cells-with-printed-receipt-slip",
+  "name": "Stat cells that print a receipt with the proof behind each number",
+  "category": "trust-proof",
+  "styles": [
+   "light",
+   "playful",
+   "skeuomorphic",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "count-up",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general",
+   "finance-lending"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "numbers that need a source",
+   "results block on a portfolio page"
+  ],
+  "avoid_when": "Avoid when there is no real source for the numbers; an empty receipt damages trust.",
+  "purpose": "Answers the doubt behind every big number by putting its proof one click away.",
+  "anatomy": "Heading at the left, sentence at the right. Grid of six cells in three columns with hairlines. Each cell: index and label, a big rolling number with an accent suffix, one line of explanation, an outlined tab \"receipt no. 01\" with an arrow, and at the bottom edge a dark slot with a paper slip that peeks out. A click on the tab slides the slip up out of the slot with the details.",
+  "layout": "Three equal cells of about 440px in the 1320px shell, two rows, about 420px high each. The slot is a dark 3px line about 85% of the cell width.",
+  "typography_color": "Number about 86px w700 tight tracking #0b0f15 with suffix about 30px #056f7d. Label and tab Inter about 10 to 11px w550 uppercase #5f6570. Slip #fffdf8 on paper #f2f0ea.",
+  "spacing": "Cell padding about 28px, outer frame and inner hairlines 1px rgba(11,15,21,0.1). Tab height about 24px with full radius and inset 1px rgba(11,15,21,0.19). Slip shadow 0 -18px 44px -24px rgba(11,15,21,0.4).",
+  "motion": "Digits roll from 0 to the value over 1.7s cubic-bezier(0.2, 0.9, 0.1, 1) when the cell enters. The slip slides up from the slot; its open duration was not measured, use 0.6s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "The slip rises so 22px of it is visible (translateY(calc(100% - 22px))). The tab turns #056f7d with an accent ring.",
+  "responsive": "On phones use one or two columns; the slip opens over the cell and must not cover the tab, so users can close it. The phone state was not captured.",
+  "implementation": "Give the cell overflow hidden and place the slip as an absolute child at translateY(100%). Toggle a data-open attribute from the tab button. Draw the torn paper edge with a repeating radial-gradient mask. Reserve room for the digits so the cell does not grow.",
+  "libraries": [],
+  "customize": "Receipt content (date, source, count, note), paper texture and number of cells. Keep one open slip at a time and the 22px hover hint.",
+  "a11y_perf": "Tab is a button with aria-expanded and aria-controls. Escape closes the slip. Put the final number in text for screen readers. No rolling and no slide under reduced motion.",
+  "prompt": "Build a results grid with proof. Three columns by two rows in a 1320px shell, an outer 1px rgba(11,15,21,0.1) frame and hairlines between cells, no gaps. Each cell is about 440x420px with 28px padding and holds: a small index and uppercase label at 10.5px, a number at about 86px weight 700 in #0b0f15 with a 30px suffix in #056f7d, one 14px line of explanation, and an outlined pill button \"Receipt no. 01\" with an arrow, 24px high. At the bottom edge draw a dark 3px slot, 85% of the cell width. A paper slip in #fffdf8 with a torn top edge waits below the slot, clipped by the cell. On cell hover the slip rises until 22px is visible. A click on the pill slides the slip fully out over 600ms cubic-bezier(.16,1,.3,1); it lists source, date, count and a short note in monospace style. Only one slip is open at a time; a second click or Escape closes it. Digits roll from 0 over 1.7s cubic-bezier(.2,.9,.1,1) once when the cell enters. At 390px use one column and keep the button visible while the slip is open. Under reduced motion show final numbers and open slips without sliding.",
+  "checks": [
+   "Each number has a receipt with a source and a date",
+   "Button reports its expanded state",
+   "Only one slip is open at a time",
+   "Cell height does not change when a slip opens"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "trust-badge-tiles-warm-floor-glow",
+  "name": "Square compliance badge tiles with a warm glow rising from the floor",
+  "category": "trust-proof",
+  "styles": [
+   "soft-gradient",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "certificates and data-protection standards",
+   "any set of four seals that would look scattered as plain logos"
+  ],
+  "avoid_when": "Avoid when the product does not hold the certificate; list only what can be proven and link to the proof.",
+  "purpose": "Turns mismatched seal artwork into one calm set and gives security its own moment on the page.",
+  "anatomy": "Split: left a small outlined capitals pill, a two-line serif title, two lines of text and a button; right a two-by-two grid of square tiles, each with a seal, a name and one short descriptor. After a hairline: a centred second head for independent ratings.",
+  "layout": "Section 1174px high at 1440px, padding 96px 0. Tiles are 293x293px with an 18px gap, so the grid is 604px wide at the right edge of a 1280px container; the copy is centred vertically beside it.",
+  "typography_color": "Title: serif 46px/50.6px, tracking -0.92px, #2a1410. Pill label 11px capitals, tracking 2.2px, #e06a3e. Tile name about 16px semibold #171821, descriptor about 13px #3b3d4a.",
+  "spacing": "Tile padding 22px 16px, radius 20px, no border. Tile ground: a radial gradient from the bottom centre, #f4a63c at 44% to 14% to 0 at 72%, over a pale cream linear gradient from #fdfaf4.",
+  "motion": "Static apart from hover.",
+  "hover": "Tiles ease transform over 200ms.",
+  "responsive": "At 390px the grid stays two columns, about 126px each with an 18px gap, below the centred copy; the title stays large at 42px on the inner page variant, so reduce it to about 32px.",
+  "implementation": "Two stacked backgrounds on one element: radial-gradient(122% 80% at 50% 116%, ...) above a linear gradient. The seal sits centred in the upper two thirds with object-fit contain at one shared optical size. Redraw seals as SVG with even weight; mixed bitmaps spoil the set.",
+  "libraries": [],
+  "customize": "Glow hue and copy are free. Keep tiles square, the glow at the floor and one optical size for all seals.",
+  "a11y_perf": "Each seal needs a text name, not only an image. Reserve the seal space; in the capture the lazy images were still missing and the tiles looked empty.",
+  "prompt": "Build a security section on white with 96px vertical padding in a 1280px container. Left, vertically centred: a small outlined pill with 11px capitals in #e06a3e, tracking 2.2px; a serif title in two lines, 46px/51px, tracking -0.92px, #2a1410; two lines of 16px text #3b3d4a; one filled pill button. Right: a two-by-two grid of square tiles, 293px each, 18px gap, radius 20px, no border. Each tile has a cream ground (#fdfaf4) with a warm radial glow that rises from below the bottom edge: radial-gradient(122% 80% at 50% 116%, #f4a63c at 44%, 14% at 42%, transparent at 72%). In each tile centre one certificate seal in the upper two thirds at one shared optical size, then its name in 16px semibold and one descriptor in 13px. Tiles rise 2px on hover over 200ms. Below a hairline add a centred small label, a 28px serif line and a row of independent review badges. At 390px stack the copy above, reduce the title to about 32px and keep the tiles in two columns with an 18px gap. Link each tile to its certificate or policy page and give every seal a text name.",
+  "checks": [
+   "All four tiles are square and equal",
+   "Every seal has a visible text name",
+   "At 390px tiles stay in two columns without sideways scroll",
+   "The glow starts at the bottom edge of each tile"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "trust-certificate-cards-stamped-seal-ring",
+  "name": "Certification cards with a slowly turning seal and an issuer footer",
+  "category": "trust-proof",
+  "styles": [
+   "corporate",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "rotate",
+   "fade-up",
+   "stagger",
+   "scale",
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "manufacturing"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "registrations and standards on an advisory site",
+   "proof row above a figures panel"
+  ],
+  "avoid_when": "Avoid without real, checkable credentials, or when official logos are required by the issuing body. More than four turning seals becomes noise.",
+  "purpose": "Presents dry registrations as small framed certificates, each with its issuer named, so the claim reads as a document and not as a badge.",
+  "anatomy": "Centred pill label, two-tone title, one line. Row of four portrait cards; each has a double frame, a round seal with a ring of dots and an icon inside, name, one line, then a ruled footer with issuer at the left and a status word at the right. Below: a dark panel with five figures and a row of six service pills.",
+  "layout": "Section 1440x1228px on a dotted pale band. Four columns of 289px with 20px gap, cards 289x343px. The figures panel and pills share the 1216px container.",
+  "typography_color": "Mona Sans throughout. Title 44px/48.4px weight 600, tracking -1.32px, #0a2236 with the last word in mid blue. Card text #0a2236 and #566b78. Footer status in #14517b. Section #eef4f8, cards #ffffff.",
+  "spacing": "Section padding 72px. Card radius about 18px, with an inner hairline frame inset about 8px. Service pills 50px high, padding 8px 16px 8px 8px, 1px #dce6ec border, full radius.",
+  "motion": "As a card scrolls in, a layer stamps down from scale 1.45 and -14 degrees with opacity 0 to its rest state; the captures show cards without a seal just before it, so this layer is most likely the seal. Then the seal ring rotates 360 degrees in 40s, linear. Each icon has its own small loop: sway between -3 and 3 degrees in 4s, a wobble at the end of a 4.5s cycle, a 2.5px bob in 2.6s. A glint crosses every 5s. Cards enter with a 16px rise and fade in sequence.",
+  "hover": "Service pills change colour and move their arrow over 200ms. No hover change measured on the certificate cards.",
+  "responsive": "At 390px the cards become a swipe row, each as wide as the screen minus 40px with snap points; the figures panel uses two 145px columns. Title is 30.4px/33.4px.",
+  "implementation": "Draw the seal as SVG: dotted ring group with transform-box fill-box and its own rotation, icon in a second group with its loop. Use two nested borders or an outline with negative offset for the certificate frame. The phone row is overflow-x auto with scroll-snap-type x mandatory; no carousel library is needed.",
+  "customize": "Icons, issuer names and accent are free. Keep equal card heights, the footer rule and the slow 40s ring; a faster ring looks like a loading spinner.",
+  "a11y_perf": "Seals are decorative: hide them from assistive technology and keep the credential as text. Link the status word to the public register when one exists. Pause all loops under reduced motion and when off screen.",
+  "prompt": "Create a credentials section on #eef4f8 with a faint dot texture and 72px vertical padding. Centre a small pill label, a 44px/48px weight 600 title in #0a2236 with its last word in blue, and one supporting line. Under it place four equal cards, 289x343px, in a grid with 20px gaps. Style each card as a certificate: white, about 18px radius, a second hairline frame inset about 8px, a round seal at the top, credential name, one short line, then a ruled footer with [ISSUER] at the left and [STATUS] at the right. Build the seal in SVG with a dark ring of small dots that rotates once every 40 seconds and an icon in the middle that has its own tiny motion, such as a 3 degree sway over 4 seconds or a 2.5px bob over 2.6 seconds. Cards fade and rise 16px in sequence, then each seal stamps down once from scale 1.45 and -14 degrees. Add a dark navy panel below with five short figures and a centred row of 50px high service pills. At 390px turn the cards into a scroll-snap row where one card fills the width minus 40px, and set the figures in two columns. Stop every loop for reduced motion and keep all credentials as real text.",
+  "checks": [
+   "Four cards have equal height at 1440px",
+   "Every credential name and issuer is selectable text",
+   "At 390px one card snaps into place at a time and the page itself does not scroll sideways",
+   "Seal rotation stops with reduced motion"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "trust-dark-band-certificate-link-cards",
+  "name": "Dark trust band with two large certificate cards that link to the proof",
+  "category": "trust-proof",
+  "styles": [
+   "dark",
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "ISO, SOC or government registrations of a software company",
+   "AI product that must answer questions about governance"
+  ],
+  "avoid_when": "Avoid when the certificates belong to a supplier and not to you, or have no public proof to link to.",
+  "purpose": "Moves certificates out of the footer badge row and gives each one a sentence that says what it covers.",
+  "anatomy": "Dark band between light sections. Left: orange eyebrow, white headline, two or three lines and a text link to the trust centre. Right: two stacked cards with standard number in caps, plain name, one line on the scope and a last line with certificate number and \"view\". The whole card is one link. A smaller version for partner pages uses two short rows with a shield icon.",
+  "layout": "Band 1440 x 493px, content 1232px. Cards 594 x 170px, stacked. Small version: band 430px, rows 553 x 82px.",
+  "typography_color": "Band #0b132a. Eyebrow Poppins 12px/18px 700 caps, tracking 1.7px, #f38b26. Headline 38px/42px 800 white. Text 16.5px/27px #c7cedf. Card fill #1e2a4a, standard 13px 800 caps white, name about 17px 700 white, scope 14px, number 13px #c7cedf. Small version fill #141e38, line #34405f.",
+  "spacing": "Card padding 20px 22px, radius 20px, border 2px #f38b26. Small rows 18px 20px, radius 12px, 1px line.",
+  "motion": "Static.",
+  "hover": "The card fill turns to the darkest band colour; the text link gets an underline 3px below the text.",
+  "responsive": "At 390px one column, headline 26px/29px, band 871px tall.",
+  "implementation": "Plain grid with links as cards. Link to a PDF or an issuer register, not to a picture. Say in the text that the certificate covers the company and not every single feature; the source does this well.",
+  "libraries": [],
+  "customize": "Change standards, number of cards up to three and accent. Keep the one-line scope and the visible number.",
+  "a11y_perf": "Orange on the dark band passes for large and small text. Mark external links in words. Do not use official logos without permission; text is enough.",
+  "prompt": "Build a trust band in #0b132a, full width, about 493px tall, content in two columns of 594px within 1232px. Left: 12px caps eyebrow in #f38b26 with 0.14em tracking, headline at 38px/42px weight 800 in white, 16.5px/27px text in #c7cedf that says what the certificates cover and what they do not, and one text link in orange. Right: two stacked cards, each a single link, 594 x 170px, fill #1e2a4a, 2px solid #f38b26 border, radius 20px, padding 20px 22px. Card content: [standard and year] at 13px caps bold, [plain name of the standard] at 17px bold, one 14px line on its scope, and a 13px line \"[Certificate no.] · View certificate\". Hover: card fill changes to the band colour within 150ms, border stays. Also provide a compact version: rows of 553 x 82px, fill #141e38, 1px #34405f border, radius 12px, shield icon left and arrow right. At 390px use one column, headline 26px/29px, 22px side padding. No motion. Every link must open a real certificate or register entry.",
+  "checks": [
+   "Each card links to a proof document",
+   "Scope text is visible without hover",
+   "At 390px the cards stack and stay fully clickable"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/partners/affiliates",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "trust-framed-promise-spread-postmarked-photos",
+  "name": "Promise page as a framed two-page spread with postmarked photo stamps",
+  "category": "trust-proof",
+  "styles": [
+   "handcrafted",
+   "skeuomorphic",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three guarantees that deserve more weight than icon cards",
+   "signed promise of a small business"
+  ],
+  "avoid_when": "Avoid with more than four promises or when formal certificates are needed as proof.",
+  "purpose": "Gives a set of guarantees the weight of a signed document.",
+  "anatomy": "Tinted band with a dark frame around two light pages. Left page: title, one sentence, issuer name and place at the bottom left, round seal at the bottom right. Right page: three rows, each with a slightly tilted photo stamp, a round postmark that overlaps its lower right corner, a bold title and two lines of text.",
+  "layout": "Band 1440 x 828px, padding 72px 0. Frame about 1190px wide with a border of about 10px and a divider of the same weight. Right page 570px of inner width, rows 130px high with 31.5px gaps.",
+  "typography_color": "Title General Sans 74.6px/73px 300, tracking -1.49px, #2b2420. Row title about 25px 500, text 17.95px/27.8px in #7a6758. Band #e6ded2, pages #f3f0ea, frame #2b2420.",
+  "spacing": "Page padding about 48px. Stamp column auto width, 16 to 32px gap to the text. Radius 0, no shadow.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the pages stack inside the same frame, rows use a 306px column with 29.5px gaps, band 872px high, title 40px/39px.",
+  "implementation": "Use one grid with a dark background and a 10px gap and padding; the gap draws frame and divider at once. The postmark is one inline SVG with text on a circle, placed absolutely with mix-blend-mode multiply.",
+  "libraries": [],
+  "customize": "Photos, seal and texts are free. Keep three rows, one frame weight and the same postmark on each stamp.",
+  "a11y_perf": "Hide postmark and seal from assistive technology. Keep postmark lines away from the text. Do not imitate an official document or a real authority.",
+  "prompt": "Build a promise section, background #e6ded2, 72px vertical padding, about 828px high at 1440px. In the centre place a frame about 1190px wide: a grid with two columns, background #2b2420, 10px padding and 10px gap, so the dark colour forms an even border and divider around two pages in #f3f0ea. Left page, padding 48px: title [promise title] at 75px/73px weight 300, tracking -1.5px, colour #2b2420; one 18px/28px sentence in #7a6758; at the bottom [business name] in weight 500 with [place] below, and a 60px round seal at the right. Right page: three rows with 31px gaps. Each row has a photo stamp about 90 x 105px with a thin light border and a tiny caption, tilted by 2 to 4 degrees, and a round line postmark (SVG, one colour, about 60px) that overlaps its lower right corner; next to it a 25px weight 500 title and two lines of 18px/28px text. No radius, no shadow, no motion. At 390px stack the pages inside the same frame, reduce page padding to 26px and the title to 40px/39px; the postmark must not touch the text.",
+  "checks": [
+   "Frame and divider have the same weight",
+   "Postmarks do not cover text at 390px",
+   "Three rows share one text edge",
+   "Decorations are hidden from screen readers"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "trust-official-sources-and-role-note",
+  "name": "Official source list with a plain statement of what the firm is not",
+  "category": "trust-proof",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "guides that quote legal limits or fees",
+   "advisers who could be mistaken for a lender or an authority"
+  ],
+  "avoid_when": "Avoid when the links would go to weak or outdated pages; a dead source harms trust more than none.",
+  "purpose": "Lets readers check every figure at its origin and stops a wrong idea about who decides.",
+  "anatomy": "Quiet band after the main content: small heading, list of source links with an outward arrow, then one paragraph that says the firm is independent, is not a bank or authority, and that figures can change.",
+  "layout": "Service page: full-width band, 1440x316px, 56px vertical padding, content in the 1216px container. Article: list in the 720px text column, 57px per row, above it a rule and 36px of space.",
+  "typography_color": "Mona Sans. Heading 15px/22.5px weight 600 #071d32 on service pages, 22px/33px in articles. Text 13px/24px #566b78, links 14px/24px in #14517b.",
+  "spacing": "1px #dce6ec top border. Rows separated by hairlines in the article version.",
+  "motion": "Static.",
+  "hover": "Link colour changes over 150ms.",
+  "responsive": "At 390px the band is 364px high with 48px padding; links wrap over two lines.",
+  "implementation": "Store sources as data on each page (title, publisher, link, date checked) and render one component. Use a semantic list. Show the date of the last check when you have it.",
+  "customize": "Heading size and columns. Keep the role note directly below the sources, not in the footer.",
+  "a11y_perf": "Link text must name the document and publisher. Announce that links open a new tab if they do. Keep the note at 13px or larger with at least 4.5:1 contrast.",
+  "prompt": "Add a sources band at the end of a guide or service page. Use a #fafbfc background, a 1px #dce6ec top border and 56px vertical padding (48px at 390px). Inside the normal text container put a small heading [OFFICIAL SOURCES], 15px weight 600 in #071d32, then a semantic list of links. Each row shows [DOCUMENT TITLE], [PUBLISHER] and a small outward arrow, 14px/24px in #14517b, about 57px high with hairlines between rows when there are more than three. After the list write one 13px/24px paragraph in #566b78 that states three facts: the firm is an independent adviser, it is not a bank, lender or public authority, and the limits quoted can change so the official page decides. Add [DATE CHECKED] at the end of the paragraph. No icons apart from the arrow, no box, no colour accent; the block must read as reference material. In a long article use the 720px text column and a 22px heading instead. Render the block from page data so editors can update a source without touching the layout.",
+  "checks": [
+   "Every figure on the page has a matching source in the list",
+   "Link texts make sense when read alone",
+   "The role note is visible without a click",
+   "Text contrast is at least 4.5:1"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "trust-two-tone-claim-with-four-platform-scores",
+  "name": "Two-line claim in black and grey above four review platform score cards",
+  "category": "trust-proof",
+  "styles": [
+   "minimal",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "public ratings from several review sites",
+   "proof block right before the last action"
+  ],
+  "avoid_when": "Avoid with scores you cannot link, or with only one platform.",
+  "purpose": "Combines own volume figures with outside scores in one short block.",
+  "anatomy": "Outlined tag with an icon, then a large left-aligned serif statement in two lines: the first in black with three volume figures, the second in grey that draws the conclusion. Below four equal cards: platform mark at the top, score large at the bottom with a small \"/5\", and the review count under it.",
+  "layout": "Section 530px high (630px in the bordered version) in a 1280px container. Cards 298x242px or 298x282px with 30px gaps.",
+  "typography_color": "Statement serif about 40px/50px, line one black, line two #777573. Score about 34px medium #0b1029, \"/5\" about 16px. Count 14px/22.4px #0b1029 at 50%. Card fill #f6f5f3 on white, or white with a 1px #dcd9d6 border on a #f6f5f3 ground.",
+  "spacing": "Cards radius 24px, padding 24px; bordered version shadow 0 4px 8px #222525 at 8%.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the cards wrap to one column with 30px gaps, 1470px high, which is long; use two columns there.",
+  "implementation": "Flex or grid with four equal columns and space-between inside each card. Pull scores from a small data file with a date and print the date, because ratings change. In the capture platform marks were missing on load, so reserve their space.",
+  "libraries": [],
+  "customize": "Fill, platforms and count (three or four) are free. Keep the score as the largest item in the card and the grey second line.",
+  "a11y_perf": "Text at 50% opacity on grey is about 3.6:1; raise it to 70%. Give each card a link to the review page and a label such as \"4.4 out of 5\".",
+  "prompt": "Build a rating block on white in a 1280px container with 60px vertical padding. Top left: a small outlined tag with an icon and 12px capitals, then a serif statement 40px/50px in two lines. Line one, black, lists three volume figures as short sentences; line two, #6b6967, draws the conclusion in one sentence. About 40px lower, four equal cards, 298x242px, 30px apart, radius 24px, 24px padding, fill #f6f5f3. In each card the logo of a review platform sits at the top left, about 32px high, in its own colours; at the bottom is the score in 34px medium #0b1029, followed by \"/5\" in 16px, and under it the number of reviews in 14px at 70% opacity. Each card is a link to the public review page. Print the date of the scores in small text under the row. On a grey section use white cards with a 1px #dcd9d6 border and the shadow 0 4px 8px at 8% instead. No motion. At 390px set the statement at 28px/36px and show the cards in two columns with 12px gaps, about 150px high. Reserve the logo space so the cards do not look empty before images load. Label each score for screen readers as \"4.4 out of 5\".",
+  "checks": [
+   "Each score links to its public source",
+   "The date of the scores is visible",
+   "Cards have equal size at 1440px",
+   "At 390px two cards fit in one row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/voip-phone-system-pl",
+    "access": "public"
+   }
+  ]
+ }
+]

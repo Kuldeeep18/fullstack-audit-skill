@@ -1,0 +1,851 @@
+[
+ {
+  "id": "about-company-profile-emblem-capability-tiles",
+  "name": "Plain company profile: emblem tile, facts and a row of capability tiles with one enquiry button",
+  "category": "team-about",
+  "styles": [
+   "corporate",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "wholesale or partner enquiries beside a retail site",
+   "clear entity facts for search engines and buyers"
+  ],
+  "avoid_when": "Avoid as the opening of a page; it is information, not a promise.",
+  "purpose": "Gives business visitors the hard facts without the brand language around it.",
+  "anatomy": "Upper part: light tile with the emblem, then label, company name, one factual sentence, a pair of label and value facts and two text links. Hairline. Lower part: label, small heading, four outlined tiles with product groups, a short text about enquiries and one dark button.",
+  "layout": "Section 1440 x 884px, padding 96px 49px, inner column 1024px. Emblem tile about 180px square. Four tiles of 247 x 54px with 12px gap.",
+  "typography_color": "Name Mona Sans 48px/48px 600 #1c1915. Heading about 24px 600. Text 16px about 1.6 line height. Labels 12.5px 500 at 60 percent. Section #d8d0c3, emblem tile about #fbf9fa (sampled from the image), button white on #1c1915.",
+  "spacing": "Tile padding 16px, radius 4px, 1px border #1c1915 at 15 percent. Button 273 x 48px, padding 12px 20px, radius 4px. Emblem tile radius 16px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the emblem moves above the text, tiles form two columns of 173px with 12px gaps, name 30px/36px, section 1285px high.",
+  "implementation": "Mark the facts up as a definition list and add Organization structured data with the same values. The tiles are plain list items; make them links only when pages exist.",
+  "libraries": [],
+  "customize": "Facts and tile labels are free. Keep one button and factual wording.",
+  "a11y_perf": "Labels at 60 percent ink on #d8d0c3 are weak at 12.5px, so use 75 percent or more. Tiles without links must not look clickable on hover.",
+  "prompt": "Build a factual company profile section on #d8d0c3, padding 96px 49px, inner column 1024px. Top row: a 180px square emblem tile in #fbf9fa with 16px radius at the left; beside it a 12.5px weight 500 label \"Company profile\", the company name at 48px/48px weight 600 in #1c1915, one 16px factual sentence about [what the company makes and where], a two-column definition list ([Founder], [Based in]) and two underlined text links. Then a 1px line in #1c1915 at 15 percent with 64px space above and 48px below. Lower part: label \"[Business area]\", a 24px weight 600 heading, a row of four outlined tiles, 247 x 54px, 12px gap, padding 16px, radius 4px, 1px border at 15 percent ink, 14px weight 500 text with [product group]. Below a 16px paragraph, maximum 640px wide, that says what to include in an enquiry, and one 48px button in #1c1915 with white text, radius 4px. No motion. At 390px put the emblem above the text, show the tiles in two columns of 173px and set the name to 30px/36px. Add Organization structured data that repeats exactly the visible facts.",
+  "checks": [
+   "Facts use a definition list",
+   "Tiles do not react to hover unless they are links",
+   "At 390px tiles are two per row",
+   "Structured data matches the visible text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "about-file-panel-rotating-seal",
+  "name": "About section shown as a client file with status tiles and a turning round seal",
+  "category": "team-about",
+  "styles": [
+   "corporate",
+   "bold-color",
+   "illustration-led",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "rotate",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "svg",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "agency",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "an about block for a firm without office or team photos",
+   "showing deliverables such as certificates and reports",
+   "introducing four service groups with links"
+  ],
+  "avoid_when": "Avoid when good real photos of the team exist, and avoid status words that a visitor could read as their own case data.",
+  "purpose": "Explains what the firm delivers by showing a finished client file instead of a stock photo.",
+  "anatomy": "Left: a blue panel titled as a client file, with a pale rotated sheet behind it and 2x2 tiles inside. Each tile: coloured icon tile, number, label, document name, note and a status pill with a tick. A round amber seal with text on a circle overlaps the top corner. Right: label, heading, paragraph, and 2x2 link cards for the service groups.",
+  "layout": "Section 1440 x 900px, white, 1200px container, two columns. Link cards 331 x 135px in two columns with a 12px gap.",
+  "typography_color": "Heading Geist 45.92px/48.68px weight 600 tracking -1.61px #0a1533. Panel #0a56e6, tiles #0847c4 with a white 10% ring, notes 13px/20.8px #d6e3ff. Seal amber #f5a524 with dark text. Link cards #f7faff with 1px ring #dce4f2.",
+  "spacing": "Tiles 16px padding and 16px radius, 12px between them. Link cards 20px padding, 16px radius.",
+  "motion": "The ring of text on the seal turns once in 30s, linear, without end. The four tiles rise 18px with a fade, tied to scroll.",
+  "hover": "Link cards declare 200ms transitions for shadow, fill and transform, and their arrow 150ms; end states were not measured.",
+  "responsive": "At 390px the section is 844px high, heading 30px/31.8px, link cards in one column of 350px with a 10px gap.",
+  "implementation": "The seal is one SVG with a textPath on a circle; rotate only the text group and keep the centre mark still. Place the back sheet as a pseudo-element with a rotation of 2 to 4 degrees, and give the wrapper enough space so the turned corners are not clipped. The hard part is honest content: label the panel clearly as an example.",
+  "libraries": [],
+  "customize": "Change the tile contents to what you really deliver, the seal text (24 to 36 characters) and the colours. Keep one rotating element only.",
+  "a11y_perf": "Hide the circular text from assistive tech and repeat it once as normal text if it matters. Stop the seal under reduced motion. Tiles are a list, not buttons, so do not give them pointer cursors.",
+  "prompt": "Build an about section on white, min-height 900px, 1200px container, two columns with an 80px gap.\n\nLeft, the example file: a panel of about 520px width, #0a56e6, 28px radius, 24px padding. Behind it a pale #eaf1ff sheet of the same size rotated -3deg. Panel header: \"{A client file, at a glance}\" in 15px weight 600 white and a small \"Example\" tag. Below, a 2x2 grid with 12px gap. Tile: #0847c4, 16px radius, 16px padding, 1px ring white at 10%; top row with a 36px coloured icon tile and \"0{n}\"; then {group label} in 13px #d6e3ff, {document name} in 16px weight 600 white, a 13px note, and a status pill with a tick (\"{Issued}\", \"{Filed}\", \"{Approved}\").\n\nOn the top right corner, overlapping by half, a 112px round seal in #f5a524: an SVG textPath with \"{SHORT LINE} • {CITY} •\" in 11px weight 700, dark ink, and a still mark in the middle. Rotate only the text ring, 30s linear infinite.\n\nRight: a 15px weight 600 label in #0e61fa, h2 46px/49px weight 600 #0a1533, one paragraph in #4a5878, then a 2x2 grid of link cards, 331 x 135px, 12px gap, #f7faff, 20px padding, 16px radius, 1px #dce4f2 ring: icon, title, one line, arrow. Hover: white fill, soft shadow, 2px up, 200ms.\n\nTiles rise 18px with a fade when they enter, 80ms apart.\n\nAt 390px: text first, h2 30px/32px, link cards in one column, 10px gap, then the file panel with a 72px seal. Reduced motion: seal still, no rise.",
+  "checks": [
+   "The panel is clearly marked as an example",
+   "Only one element rotates and it stops under reduced motion",
+   "The turned sheet and the seal are not clipped at 1440px or 390px",
+   "Link cards are one link each with one tab stop"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "about-hero-family-tree-you-are-here",
+  "name": "About hero with a company tree and a you-are-here product",
+  "category": "team-about",
+  "styles": [
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one company with several sister products",
+   "explaining a parent brand on a product site"
+  ],
+  "avoid_when": "Avoid with more than four sister products or deep structures.",
+  "purpose": "Clears up who is behind the product and how it relates to sister products.",
+  "anatomy": "Left: title, short text, button and link. Right: pale panel with a dark parent card at the top (name, city, live local time), a trunk line with dashed drops, and three product cards; the current one is filled with the accent and carries a \"you are here\" tag.",
+  "layout": "Section 1440 by 549px. Tree column 673px: parent card 279 by 107px, 72px connector zone, children 158px high in 3 columns.",
+  "typography_color": "Title 67.29px/68.64px weight 500, tracking -2.69px. Lead 26px/33.8px. Card title 16px weight 500, text 14 to 15.5px. Parent white on #241e20.",
+  "spacing": "Section padding 63px 40px. Parent padding 18px 26px, radius 20px. Child radius 16px, white. Panel #f4f4f2 radius about 28px.",
+  "motion": "Dashes flow down the drops on a 12px pattern: 0.9s linear loop, 0.7s for the current product.",
+  "hover": "Child card lifts 4px in 240ms cubic-bezier(0.22, 1, 0.36, 1) and its dot turns from grey to #e6c821.",
+  "responsive": "At 390px one column, 1001px high, title 43.4px/44.3px; the tree column is 302px and children stack with 10px gaps.",
+  "implementation": "Use a nested list. Draw lines with pseudo-elements, and dashes as a repeating gradient moved by background-position.",
+  "libraries": [],
+  "customize": "Change names and accent. Keep one filled child and links on the others.",
+  "a11y_perf": "Mark the current product in text. Links on sister cards need clear names. Stop the dash flow for reduced motion.",
+  "prompt": "Build an about hero in two columns, 1360px inner width, 63px vertical padding. Left: a two-line 67px title, weight 500, tracking -0.04em, a 26px paragraph and a 56px pill button with a text link. Right: a #f4f4f2 panel, radius 28px, with an organisation tree. At the top centre a dark card, 279 by 107px, radius 20px, with a small accent dot, the parent company name, city and live local time. Below it a 72px connector zone: one solid trunk, a horizontal bar and three dashed vertical drops. The dashes move downwards in a 12px pattern, 0.9s linear loop. Under the drops are three equal cards, 158px high, radius 16px, white, each with a dot, a product name at 16px and two lines of text. The product of this site is filled with the accent colour, has a dark \"You are here\" tag and its dashes run faster, 0.7s. The other cards link to their sites; on hover they rise 4px in 240ms and the dot takes the accent colour. At 390px stack the text, then the tree in one column with a single vertical line. Mark up the tree as a nested list and stop the dash motion under reduced motion.",
+  "checks": [
+   "Exactly one child is marked as current in text",
+   "The tree is a nested list",
+   "Dashes stop with reduced motion",
+   "At 390px cards stack in one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "about-mission-quote-values-diagonal-stripes",
+  "name": "Mission quote card and values grid on a diagonal stripe texture",
+  "category": "team-about",
+  "styles": [
+   "light",
+   "corporate",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "framer-motion",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "About page part that states purpose and values",
+   "Foundation or school page with one guiding sentence"
+  ],
+  "avoid_when": "Avoid when the values are generic words without a concrete sentence each. Keep the stripes away from long text.",
+  "purpose": "Gives one sentence the weight of a poster and then explains it in six short promises.",
+  "anatomy": "A centred heading with one coloured word, then a large white card with a quotation and a row of three small ticks. A second centred heading, then six cards in two rows, each with a gradient icon square, a title and three lines of text. Pale diagonal stripes run behind everything.",
+  "layout": "Section 1195px tall at 1440px with 112px padding. Quote card about 895px wide and 237px tall. Values: three columns of 389px with a 24px gap, cards 226px tall.",
+  "typography_color": "Headings: Plus Jakarta Sans 48px/48px bold #111827 with one word in blue or in red to orange. Quote 24px/32px regular #374151. Ticks 14px #4b5563 with green icons. Card title about 18px bold; text about 14px #4b5563. Icon squares in blue, red-orange, light blue and mixed gradients.",
+  "spacing": "Cards: padding 24px, radius 16px, 1px border, shadow 0 10px 15px -3px rgba(0,0,0,0.1). Quote card about 48px padding and 24px radius. Icon square about 56px with 12px radius. Stripes about 20px wide, very pale blue-grey.",
+  "motion": "Headings rise 24px with a fade; value cards rise 20px with a fade in reading order; both run once on scroll.",
+  "hover": "No hover change was measured. At rest the first value card is already in a selected state, with a #60a5fa border, a larger shadow and a tint layer whose opacity changes over 300ms cubic-bezier(0.4, 0, 0.2, 1). The cards show a pointer cursor, so they act as selectable items. The prompt uses the same border as a hover state.",
+  "responsive": "At 390px padding is 56px, cards are one column of 338.5px with a 16px gap, headings are 30px/37.5px and the section is 1955px tall.",
+  "implementation": "Draw stripes with a repeating linear gradient at 135 degrees and fade them at the section edges with a mask, so they do not end in a hard line as in the source. Use blockquote for the sentence.",
+  "libraries": [],
+  "customize": "Change stripe hue, icons and texts. Keep stripes under 5% contrast and the quote as the only large text between the headings.",
+  "a11y_perf": "Text sits on white cards, never on the stripes. Pause nothing: the texture is static. Show cards at once under reduced motion.",
+  "prompt": "Build a mission and values section with 112px vertical padding. Background: a diagonal gradient from #f9fafb through white to #eff6ff at 30%, with 135 degree stripes 20px wide in #1e40af at 4% opacity that fade out over 80px at the top and bottom edge through a mask. Part one: a centred 48px/48px bold heading in #111827 with one word in a gradient from #1e40af to #2563eb, then a white card 895px wide, 48px padding, 24px radius, shadow 0 10px 15px -3px rgba(0,0,0,0.1), holding a centred 24px/32px quotation in #374151 and, 24px below, a row of three 14px items with 16px green tick icons. Part two, 96px below: a second heading with one word in a gradient from #ef4444 to #fb923c, then six cards in three 389px columns with a 24px gap. Card: white, 226px tall, 24px padding, 16px radius, 1px #e5e7eb border, a 56px icon square with 12px radius and a gradient, an 18px bold title and a 14px/22px text of up to three lines. On hover the border turns #60a5fa and the icon scales to 1.08 over 300ms cubic-bezier(0.4, 0, 0.2, 1). On scroll the headings rise 24px and the cards 20px with a fade over 500ms, cards 80ms apart, once. At 390px use 56px padding, 30px/38px headings, 24px quote card padding, a 20px/28px quote and one column with a 16px gap. Reduced motion shows everything at once.",
+  "checks": [
+   "No body text sits directly on the stripes",
+   "The stripes fade out before the section edges",
+   "At 390px value cards form one column",
+   "The quotation uses blockquote markup"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "about-origin-story-stage-badges",
+  "name": "Origin story with a promise box beside a staged journey",
+  "category": "team-about",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade-up",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "framer-motion"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "About page that must explain why the company exists and how it grew",
+   "Programme history on a foundation or community site"
+  ],
+  "avoid_when": "Avoid when the company is new and the stages would be plans instead of facts.",
+  "purpose": "Combines a personal reason with visible progress, so the reader gets a motive on the left and evidence on the right.",
+  "anatomy": "Centred heading, then four figure cards in a row. Under them two columns. Left: a title, three or four paragraphs and a promise box with a thick blue left edge and a pale blue to pale red fill. Right: a journey with one icon circle per stage, a small uppercase stage name followed by a hairline, a stage title, one line and a small gradient badge with a figure.",
+  "layout": "1216px container; four cards of 286px by 250px with a 24px gap. Text columns are about 583px and 552px wide. Section 1592px tall with 112px padding. Stages repeat every 150px or so.",
+  "typography_color": "Heading: Plus Jakarta Sans 48px/48px bold #111827. Story text 18px/28px #4b5563. Stage name 12px/16px bold uppercase, tracking 0.6px, #6b7280. Stage title about 16px semibold. Badge about 12px bold white on a gradient. One hue per stage: amber, blue, green and pink.",
+  "spacing": "Icon circles 40px. Badge padding about 4px 12px, full radius. Promise box: padding about 24px, 4px left edge in #2563eb, radius 12px.",
+  "motion": "On scroll the left column enters from 30px left, the right from 30px right, and stages rise 16px with a fade in order, once.",
+  "hover": "Figure cards transition all properties over 300ms and their icons move over 150ms; end values were not measured.",
+  "responsive": "At 390px the section is 2781px tall with 56px padding, figure cards form one column of 338.5px with a 16px gap and the heading is 30px/37.5px. The journey follows the story.",
+  "implementation": "Grid with two columns and an ordered list for the journey. Draw the stage hairline as a flex child that grows. Side entrances can cause sideways overflow on phones; clip the section or switch to a vertical rise below 1024px.",
+  "libraries": [],
+  "customize": "Change stage names, icons and hues. Keep stage name, title, line and badge in this order and use four or five stages.",
+  "a11y_perf": "The stage list is ordered content, so use ol. White 12px text on a light amber badge fails contrast; use dark text there.",
+  "prompt": "Build an origin story section in a 1216px container with 112px vertical padding. First a centred pill, a 48px/48px bold heading and a paragraph. Then four figure cards of 286px by 250px with a 24px gap, each with an icon tile, a large figure, a label and two lines of text. Then two columns, about 583px and 552px, with an 80px gap. Left column: a 30px bold title, paragraphs at 18px/28px in #4b5563, then a promise box with a gradient from #eff6ff to #fef2f2, a 4px left edge in #2563eb, 12px radius, 24px padding, a 16px semibold label and a 14px quote. Right column: an ordered list of [four] stages. Each has a 40px gradient circle with a white icon; to its right a 12px bold uppercase stage name in #6b7280 with 0.6px tracking followed by a hairline that fills the row; a 16px semibold title; a 14px line in #6b7280; and a small full-radius badge with a gradient in the stage hue and 12px bold text. Leave 56px between stages. On scroll, the left column moves in from 30px left, and stages rise 16px with a fade, 500ms ease-out, 120ms apart, once. At 390px use one column, 56px padding, a 30px/37.5px heading, figure cards in one column 16px apart, and only the vertical rise. Reduced motion shows all content at once. No element may cause sideways scrolling while it enters.",
+  "checks": [
+   "Side entrances never create a horizontal scrollbar",
+   "Every badge has at least 4.5:1 contrast",
+   "Stages are an ordered list",
+   "At 390px the story comes before the journey"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "about-text-photo-stat-panel-value-cards",
+  "name": "About block with a photo over a dark stat panel, then value and reason cards",
+  "category": "team-about",
+  "styles": [
+   "corporate",
+   "light",
+   "photo-led",
+   "luxury"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "agency",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "the main block of an about page",
+   "a company profile with four proof numbers",
+   "mission, vision and values without three separate sections"
+  ],
+  "avoid_when": "Avoid when the numbers cannot be proved, and avoid stock photos of people who do not work there.",
+  "purpose": "Tells who the firm is in one block: story, proof, principles and reasons, from long text to short cards.",
+  "anatomy": "Row one: heading and paragraphs left; right a photo with a near-black panel below it that holds four number tiles in 2x2. Row two: three centred cream cards with icon, title and text (mission, vision, values). Row three: a centred heading, then six white cards with icon, title and one line.",
+  "layout": "Section 1712px high at 1440px with 96px vertical padding, 1216px of content. Row one is two columns. Reason cards: 3 columns of 389px, 24px gap, 190px high, two rows.",
+  "typography_color": "Headings Sora 30px/36px weight 700 #121212. Text DM Sans 18px/32px #2b2b2b. Panel #121212, tiles white at 10%, numbers 36px weight 700 #d4af37. Cream cards #fffbf0. Card titles Sora 18px/28px weight 600.",
+  "spacing": "Cream cards 32px padding and 16px radius, 32px apart. Reason cards 24px padding, 16px radius, 1px #f3f4f6 border. 80px below the cream row.",
+  "motion": "Cards rise 25px with opacity 0 to 1 as they enter, one after the other, set by script. Captured frames show them at different stages; duration and delay were not captured.",
+  "hover": "Reason cards declare a larger shadow with a 150ms transition; the end state was not measured.",
+  "responsive": "At 390px everything is one column of 358px: text 756px high, photo and panel 580px with tiles in 2 columns of 135px and a 24px gap, cream cards 948px in total, reason cards 170 to 190px each.",
+  "implementation": "Three grids in one section with 64 to 80px between them. Let photo and stat panel share the right column so their total height follows the text. On phones the page gets very long (6959px in the capture), so place the numbers directly after the first paragraph and show three reasons with a \"show all\" button.",
+  "libraries": [],
+  "customize": "Change the photo, the four numbers and the accent. Keep one dark element in the block, so the numbers stay the strongest point.",
+  "a11y_perf": "#d4af37 on #121212 is 8.9:1, a safe use of gold. Mark the numbers up as a description list with the caption as term. Set the photo size to avoid shifts.",
+  "prompt": "Build an about section on white, 1216px container, 96px vertical padding, with three rows.\n\nRow 1, two columns with a 64px gap: left an h2, 30px/36px weight 700, #121212, and three short paragraphs in 18px/32px #2b2b2b. Right, stacked with 24px between: a real photo of {the team or office}, 16px radius, ratio 16:10; and a #121212 panel, 16px radius, 32px padding, with a 2x2 grid and 24px gaps. Each tile: white at 10%, 12px radius, 16px padding, centred, number 36px weight 700 in #d4af37, caption 14px in #cbd5e1.\n\nRow 2, 80px lower: three equal cards, 32px gap, #fffbf0, 16px radius, 32px padding, centred: a 64px icon tile, title 20px/28px weight 700, text 16px/24px. Titles: {Our mission}, {Our vision}, {Our values}.\n\nRow 3, 80px lower: a centred h2 30px/36px and one line, 48px space, then six cards in three columns, 24px gap, 190px high, white, 1px #f3f4f6 border, 16px radius, 24px padding, icon left of the title (18px/28px weight 600), one or two lines of 14px/20px text. Hover: shadow 0 10px 15px -3px rgba(0, 0, 0, 0.1), 150ms.\n\nEntry: cards rise 25px with a fade in 500ms, 80ms apart, once per row, when 20% is visible.\n\nAt 390px: one column, 16px side space; the number panel comes right after the first paragraph with two columns of tiles; show three reason cards and a button for the rest. No movement under reduced motion.",
+  "checks": [
+   "Every number has a source or date in the content file",
+   "The right column does not end more than 40px from the text at 1440px",
+   "At 390px the numbers appear within the first two screens",
+   "All cards are visible without scripts"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "mission-split-checklist-glow-card",
+  "name": "Mission split with staggered checklist in a glowing card",
+  "category": "team-about",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "stagger",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "framer-motion"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "about page mission block",
+   "summary of commitments beside a short story"
+  ],
+  "avoid_when": "Avoid when you have real photography of the team or office; that is stronger than a checklist card.",
+  "purpose": "Balances two paragraphs of mission text with a list of concrete commitments that appear one by one.",
+  "anatomy": "Left: pill, two-line heading with a gradient phrase, a larger first paragraph, a smaller second one, then a gradient button and a grey button. Right: pale card with a wide cyan glow, holding about five rows, each with a mint icon square and one line of text.",
+  "layout": "Two columns of about 536px with a 64px gap; section 680px tall with 80px vertical padding.",
+  "typography_color": "H2 Space Grotesk 36px/40px 700, -1.08px, #111827. First paragraph Manrope 18px/29.25px #4b5563, second about 16px. Icon squares #d1fae5 with green ticks. Grey button text #374151 on #f3f4f6.",
+  "spacing": "Card about 32px padding and 24px radius. Rows about 24px apart with a 16px gap between icon and text. Buttons 176 by 48px, 12px 24px padding, 12px radius.",
+  "motion": "The card enters from translateX(30px). Its rows then enter one after another from translateX(20px) with opacity 0 to 1. The captured values pass slightly beyond zero (about -0.5px), which suggests a spring.",
+  "hover": "Gradient button arrow moves 4px right. Grey button goes from #f3f4f6 to #e5e7eb. Both within 150ms.",
+  "responsive": "At 390px one column, 1273px tall; heading 30px/36px; the card follows the buttons.",
+  "implementation": "Animate with one parent trigger and a per-row delay of about 80ms. Without script the rows must be visible, so set the hidden state only after hydration.",
+  "libraries": [
+   {
+    "name": "Framer Motion",
+    "why": "Present on the site and used for the inline-style reveals; staggerChildren fits this list."
+   }
+  ],
+  "customize": "Safe: four to six rows, icon tint. Keep rows to one line each and the glow wide and faint.",
+  "a11y_perf": "Mark the rows as a list. The glow should be a gradient, not a filter blur. Clip horizontal overflow because rows start off-axis.",
+  "prompt": "Build a mission section on white with 80px vertical padding and 1136px content in two equal columns with a 64px gap, vertically centred. Left: a pale pill with icon, a 36/40 bold Space Grotesk heading on two lines with the last words in a cyan to teal gradient, a first paragraph in Manrope 18/29 #4b5563, a second at 16/26, then two 48px buttons with 12px radius: a gradient one with an arrow and a #f3f4f6 one. Right: a card with 24px radius, 32px padding, a very pale grey gradient fill and a wide faint cyan glow behind it. Inside, a list of five rows, 24px apart; each row has a 40px #d1fae5 rounded square with a green tick and one line of 16px text, 16px apart. When the section enters view, the card fades in from 30px right, then the rows follow from 20px right, 80ms apart, with a light spring and no visible bounce, once only. On hover the arrow moves 4px right and the grey button darkens to #e5e7eb in 150ms. At 390px stack the columns with a 30/36 heading. Clip horizontal overflow and show everything at once under reduced motion.",
+  "checks": [
+   "Rows appear in reading order and stay visible afterwards",
+   "With script disabled all rows are visible",
+   "No horizontal scroll during the entry",
+   "At 390px the card is below the buttons"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "team-culture-teaser-copy-left-three-offset-photos",
+  "name": "Culture teaser: short copy and button left, three tall photos with a dropped middle one right",
+  "category": "team-about",
+  "styles": [
+   "light",
+   "photo-led",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "nextjs"
+  ],
+  "industries": [
+   "jobs-hr",
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "link from a careers page to a culture page",
+   "short team section between lists"
+  ],
+  "avoid_when": "Avoid without at least three real photos in portrait format, and as a gallery; it is only a doorway to one.",
+  "purpose": "Breaks up lists of roles and benefits with faces and sends interested people to the full culture page.",
+  "anatomy": "Left: title, two or three lines and one solid button. Right: three tall photos side by side with small gaps; the middle one hangs a little lower. No captions.",
+  "layout": "Section 1440 x 610px with 56px side padding. Three columns of 244.5px with 12px gaps, photos 433px tall (9:16), the middle one about 18px lower. The photo group is about 757px wide at the right edge.",
+  "typography_color": "Title Plus Jakarta Sans 40px/43.2px 600, tracking -1.2px, #020617. Text Inter 16px/26.6px #475569. Button 16px 700 white on #0046e6. Page #eef6ff, section line #cbd5e1.",
+  "spacing": "Photo line 1px #cbd5e1, radius 0. Button 187 x 46px with 24px side padding.",
+  "motion": "Static. The button changes its background over 200ms ease.",
+  "hover": "The button darkens by 14%. No change on the photos.",
+  "responsive": "At 390px the copy comes first and the photos stay in one row of three, 110px each with 12px gaps. Section 511px tall, title 28px/30px.",
+  "implementation": "Two-column grid; inside the right column a grid of three with align-items start and a margin-top on the second photo. Set aspect-ratio 9 / 16 and object-fit cover.",
+  "libraries": [],
+  "customize": "Change photos, copy and offset (12 to 32px). Keep three equal photos, the small gap and only one that is lower.",
+  "a11y_perf": "Write alt text that says what happens in each photo. Serve about 490px wide files and lazy-load them. Get consent from the people shown.",
+  "prompt": "Build a culture teaser section for a careers page. Section: 1440px wide with 56px side padding, about 610px tall, pale blue page, a 1px #cbd5e1 line at its edge. Two parts, copy left and photos right. Copy: title at 40px/43px weight 600 with -0.03em tracking in #020617, two to three lines at 16px/27px in #475569, and one solid button, 187 x 46px, radius 0, #0046e6 with white 16px bold text \"[See our culture page]\". Photos: three portrait pictures in a row, each 244px wide with a 9:16 ratio (433px tall), 12px apart, 1px #cbd5e1 border, radius 0. Move the middle photo 18px down so the row does not look like a table. Do not add captions, overlays or a lightbox: the button is the only link. On hover the button darkens by 14% over 200ms ease; the photos stay still. Choose one group photo and two pictures from different occasions. At 390px put the copy first, then keep all three photos in one row at 110px each with 12px gaps and the same small offset, with 18px side padding and a 28px/30px title. Lazy-load the pictures, set width and height, and write alt text for each. There is no entrance motion.",
+  "checks": [
+   "The middle photo sits lower than its neighbours",
+   "All photos have the same size",
+   "At 390px three photos still fit in one row without sideways scroll",
+   "The section has exactly one link"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "ai",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "libraries": [],
+  "id": "team-dark-cards-portrait-ring-ownership-line",
+  "name": "Four dark team cards with a ringed portrait, a short origin story and an ownership line",
+  "category": "team-about",
+  "styles": [
+   "dark",
+   "bold-color",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "css-grid",
+   "nextjs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "small founding team on a product page",
+   "service firm that wants to name who is responsible for what"
+  ],
+  "avoid_when": "Avoid if the people shown are invented or if portraits are drawn stand-ins without saying so.",
+  "purpose": "Says why each person works on the product and which part they answer for.",
+  "anatomy": "Dark band. Eyebrow, headline, three lines of story. Four cards: round portrait with accent ring, name, role in accent caps, two or three lines in the past tense, and at the foot a caps line that starts with \"Owns\".",
+  "layout": "Band 1440 x 712px, content 1232px. Four cards of 293 x 316px with 20px gap. Portrait about 82px.",
+  "typography_color": "Band #0b132a, card #142142. Headline Poppins 44px/47.5px 800 white. Story 16.5px/26.4px #c7cedf. Name about 16px 700 white, role about 12px caps #f38b26, text about 13.5px #c7cedf, foot line about 12px 700 caps #c7cedf.",
+  "spacing": "Card padding 20px, radius 22px. Portrait ring about 3px #f38b26. The card border is ink on ink, so only the fill separates it.",
+  "motion": "Cards fade in from left to right while they enter the view.",
+  "hover": "Cards carry the shared lift class: 1px up and left with a hard shadow 6px 6px 0 #0b132a. On this band the shadow has the same colour as the background, so only the 1px move can be seen.",
+  "responsive": "At 390px one column of full-width cards. The portrait stays about 82px and stands above the name, not beside it.",
+  "implementation": "Grid with four equal columns, card as a flex column, ownership line with margin-top auto so all foot lines align.",
+  "customize": "Change people, texts and accent. Keep the ownership line; without it this is an ordinary team row.",
+  "a11y_perf": "Portraits need the name as alt text, or an empty alt when the name follows. Serve them at 164px. Check that faded cards reach full opacity.",
+  "prompt": "Build a team band, full width, fill #0b132a, 712px tall at 1440px, 1232px content. Eyebrow at 12px bold caps in #f38b26, headline at 44px/47px weight 800 in white, then a 16.5px/26px story of up to 60 words in #c7cedf. Below, four equal cards, 293 x 316px, 20px gap, fill #142142, 22px radius, 20px padding, laid out as a column. Card: 82px round portrait with a 3px #f38b26 ring, [first name] at 16px bold white, [ROLE] at 12px caps in #f38b26, a 13.5px/21px text in #c7cedf of about 25 words that says what this person did before and why it led to the product, and at the foot, aligned across all cards, a 12px bold caps line \"Owns: [part of the product]\". Use real people with their consent. Cards are not links, so give them no hover state (the source moves them 1px, which adds nothing). Fade them in once, 60ms apart, 400ms each; show them at once under reduced motion. At 390px use one column, keep the portrait at 82px above the name, with cards at full width.",
+  "checks": [
+   "Ownership lines align at the bottom of all four cards",
+   "Role text passes 4.5:1 on the card fill",
+   "At 390px cards are in one column"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "team-desk-cards-with-copy-address",
+  "name": "Desk directory cards with an address and a copy button",
+  "category": "team-about",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "copy",
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "general",
+   "coworking"
+  ],
+  "project_types": [
+   "marketing-site",
+   "internal-tool",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "sending visitors to the right department",
+   "supplier and accounts contacts"
+  ],
+  "avoid_when": "Avoid when all mail goes to one inbox, or when personal addresses should not be public.",
+  "purpose": "Cuts wrong enquiries by naming what each desk handles.",
+  "anatomy": "Section head with a note about the copy button. Four white cards on a pale band: round initial, desk name, what it does, address as a link and a small round copy button.",
+  "layout": "Four columns of 310px with 28.8px gap; cards 310x252px. Section 1440x640px.",
+  "typography_color": "Initial white on #0a2a5a. Name Archivo about 18px weight 600 #0a1f3f. Role 14px #56677d. Address 14.5px weight 560 #1352b8. Band #eef2f6.",
+  "spacing": "Card padding 26px, radius 8px. Copy button 32px round with 1px #d7dfe8 border.",
+  "motion": "Cards fade in over 600ms, cubic-bezier(0.22,1,0.36,1). A small \"copied\" note fades and slides in 300ms.",
+  "hover": "The card rises 4px with a shadow in 600ms; the copy icon and its border turn blue in 300ms.",
+  "responsive": "At 390px one 350px column with 16px gap; section 1302px high.",
+  "implementation": "Use the clipboard API with a select-text fallback and show the result on the button. Insert a wbr after the at sign so long addresses break in a clean place.",
+  "customize": "Desks and note. Keep the link and the copy action as two separate controls.",
+  "a11y_perf": "Name the button \"copy address of [desk]\" and announce the result politely. Enlarge its touch area to 44px. Protect addresses from scraping if spam matters.",
+  "prompt": "Create a desk directory on a #eef2f6 band with 115px vertical padding. Head: a 59px weight 600 title at the left, a 17px note at the right that mentions the copy button, and a 1px rule. Below, a grid of four 310px columns with a 29px gap. Each white card is about 252px high with 8px radius and 26px padding: a 52px navy (#0a2a5a) circle with one white initial, the desk name at 18px weight 600, one 14px grey line on what this desk handles, and at the bottom a row with [EMAIL ADDRESS] as a blue link and a 32px round copy button with a thin border. Allow the address to break after the at sign. Pressing the button copies the address, changes the icon to a tick for 2 seconds and shows a small [COPIED] note that slides in within 300ms; screen readers hear it through a polite live region. On hover the card rises 4px with a soft navy shadow in 600ms, and the copy button turns blue in 300ms. At 390px use one 350px column with 16px gaps and give the button a 44px touch area. If the clipboard is blocked, select the address text instead. Fade in only for reduced motion.",
+  "checks": [
+   "The copy button copies the full address",
+   "The result is announced to screen readers",
+   "Long addresses break after the at sign",
+   "The touch area of the button is 44px at 390px"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "team-director-message-sticky-quote-expanding-text",
+  "name": "Director message with a sticky quote and text that expands in place",
+  "category": "team-about",
+  "styles": [
+   "dark",
+   "editorial",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "height-expand",
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "nextjs"
+  ],
+  "industries": [
+   "manufacturing",
+   "infrastructure",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "about page of an owner-led company",
+   "long letter that few people read in full"
+  ],
+  "avoid_when": "Avoid without a real, signed message, or when the hidden text holds facts that buyers need.",
+  "purpose": "Puts one strong sentence and a name in view and keeps the full letter one click away.",
+  "anatomy": "Dark band over a very dim photo. Head column: large white quote with hanging opening mark, name and role. Text column: two paragraphs, then a text button with a chevron and a thin line; the rest of the letter opens below them.",
+  "layout": "Section 1440x537px closed, padding 115.2px 0. Text column 537px wide with 20px gaps; paragraphs 89px and 119px high, button 202x35px. The head column sticks at top 154px while the text is longer than it.",
+  "typography_color": "Quote Archivo 45.6px/51px weight 560, tracking -1.09px, white. Name white, role and paragraphs #a9bacf. Button in light azure. Background #071833.",
+  "spacing": "20px between paragraphs. The button has a 1px underline across its width.",
+  "motion": "The hidden part opens by grid-template-rows in 450ms, cubic-bezier(0.22,1,0.36,1), and fades in 500ms. The chevron turns in 500ms.",
+  "hover": "No hover change measured on the button.",
+  "responsive": "At 390px one 350px column with 72px padding: quote, name, text, button; section 841px high when closed.",
+  "implementation": "Wrap the hidden part in a grid that goes from 0fr to 1fr with an inner overflow-hidden box. The sticky head needs align-self start.",
+  "customize": "Quote, photo and the cut point. Keep at least two full paragraphs in view.",
+  "a11y_perf": "Use a real button with aria-expanded and aria-controls. Make closed text inert so its links get no focus. Change the label when open. Open without movement for reduced motion.",
+  "prompt": "Build a message from the head of a company on a #071833 band with 115px vertical padding, over a photo dimmed to about 10 percent. Use two columns in a 1328px container. Left: a quote at 46px/51px weight 560 in white with -1.1px tracking, its opening mark hanging outside the text edge, then [NAME] at 17px weight 600 and [ROLE] at 15px in #a9bacf. This column is sticky 154px from the top. Right, 537px wide: two paragraphs at 17px/30px in #a9bacf, 20px apart, then a text button [READ THE FULL MESSAGE] in light azure with a chevron and a 1px line below it. Clicking opens the remaining paragraphs between the text and the button: animate grid-template-rows from 0fr to 1fr in 450ms with cubic-bezier(0.22,1,0.36,1), fade the text in 500ms, turn the chevron 180 degrees and change the label to [SHOW LESS]. The section below moves down smoothly. The button exposes aria-expanded, and hidden text cannot get focus. At 390px use one 350px column, 72px padding, a quote of about 30px and no sticky part. With reduced motion open the text at once.",
+  "checks": [
+   "The full text opens without a jump at the end",
+   "Closed text cannot be reached with the Tab key",
+   "The quote stays in view while the open text scrolls on desktop",
+   "At 390px nothing is sticky"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "team-instant-prints-develop-on-hover",
+  "name": "Team as instant prints that straighten and develop on hover or tap",
+  "category": "team-about",
+  "styles": [
+   "dark",
+   "retro",
+   "playful",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "fade",
+   "clip-reveal",
+   "rotate"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "hospitality",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "small team with one portrait each",
+   "reveal of members, speakers or artists before an event"
+  ],
+  "avoid_when": "Avoid when faces must be seen at once, for example a doctor or advisor list, and for teams with more than eight people.",
+  "purpose": "Turns a plain team grid into a small discovery that fits a photo brand, while name and role stay readable without any action.",
+  "anatomy": "Dark section with title, serif paragraph and hairline. Four columns. Each member: a white instant-print frame with a milky blue-green picture field, slightly rotated, that works as a button; below it role or name in condensed type and a short serif text. Inside the frame there are three layers: the picture, a milky cover and a handwritten line on the wide bottom edge.",
+  "layout": "Section 1133px high, 158.4px padding. Grid of four 301.7px columns, gap 56px by 37.44px, member height 501px. Print about 302px wide and 350px high; its rotated box measures 315px by 361px. The picture field is square with a 21px edge at the top and sides and a wide strip below.",
+  "typography_color": "Title: League Gothic 84px/75.6px #f2f1ec. Name line: League Gothic 33.6px #f2f1ec. Text: Source Serif 4 17px/26.35px #d3d2cc. Frame #f2f1ec with grain, cover #b3cbc8, ground #121212.",
+  "spacing": "Frame padding 21.1px 21.1px 0, radius 0. Tilt between about -2deg and 2deg, different for each print. About 24px from print to name.",
+  "motion": "Everything is started by hover, focus or tap; nothing moves on load.",
+  "hover": "In: the print turns to 0deg in 420ms, cubic-bezier(0.16, 1, 0.3, 1); the milky cover fades to 0 in 1.1s and the picture filter clears in 1.15s, both cubic-bezier(0.55, 0, 0.35, 1); the handwritten line opens by clip-path from the left in 640ms, cubic-bezier(0.4, 0, 0.6, 1), after a 380ms delay. Out: filter 320ms, cover 300ms, line 200ms, ease-out.",
+  "responsive": "At 390px a grid of two 167px columns with 40px and 20px gaps, section height 1356px. A tap develops a print, since there is no hover.",
+  "implementation": "Slow in and fast out is the key: put the long transitions on the hover rule and the short ones on the base rule. Start the picture with a filter of low contrast and low saturation under the cover. For touch toggle a class through the button and aria-pressed. The capture shows only the undeveloped state with no portraits yet.",
+  "libraries": [],
+  "customize": "Safe: cover tint, tilt up to 3deg, handwriting font. Keep the wide bottom edge, the slow develop time and the fast return; equal times feel sluggish.",
+  "a11y_perf": "Name and role stay outside the hidden layers. Give each button a spoken name and aria-pressed. Respect reduced motion by showing the finished picture without the fade. Filters on large images are expensive, so limit them to about 350px.",
+  "prompt": "Build a team section on ink #121212 with 158px padding. Head: condensed title 84px/76px #f2f1ec left, serif paragraph right, 1px rule below. Grid of four 302px columns with 37px column gaps. Each member starts with an instant print that is a button: frame #f2f1ec with a faint grain, about 302px by 350px, padding 21px at the top and sides, a square picture field and a wide empty strip below. Rotate the prints between -2 and 2 degrees, each a little different. Layers in the picture field: [portrait] with low contrast and low saturation, and over it a flat milky cover #b3cbc8. In the strip sits a handwritten [name], hidden with clip-path. On hover, focus or tap: the print turns straight in 420ms with cubic-bezier(0.16, 1, 0.3, 1); the cover fades out in 1.1s and the picture filter clears in 1.15s with cubic-bezier(0.55, 0, 0.35, 1); the handwriting opens from left to right in 640ms after 380ms. On leaving, everything returns in 200ms to 320ms. Under each print show the role in condensed type at 34px and two or three lines of serif text at 17px/26px in #d3d2cc; these are always visible. At 390px use two 167px columns with 40px row gaps, and let a tap toggle the print. With reduced motion show developed pictures at once.",
+  "checks": [
+   "Role and text are readable without hover",
+   "A tap develops the print on a touch device and a second tap returns it",
+   "Return is clearly faster than developing",
+   "With reduced motion all portraits are visible from the start"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "team-roster-cards-gradient-initial-discs-book-count",
+  "name": "Contributor roster: tall centred cards with gradient initial discs and a work count",
+  "category": "team-about",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "events"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "mobile-app",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "author or speaker directory",
+   "team page where photos are missing or uneven"
+  ],
+  "avoid_when": "Avoid with hundreds of people; add search and a list view then.",
+  "purpose": "Gives every contributor an equal, tidy card even without a portrait photo.",
+  "anatomy": "Page head with a small label, a very large light serif title, a two-line intro and a count at the right end, closed by a rule. Then equal cards: disc with initials, small uppercase role, serif name, three clamped lines of bio, a round count pill.",
+  "layout": "1200px, four columns of 282px with a 24px gap. Cards 282 by 381px. Head 204px high.",
+  "typography_color": "Title 64px/70.4px serif weight 300, tracking -1.28px, #1e1b15. Role 12px/16.8px sans, tracking 1.2px, uppercase #444748. Name 24px/30px serif weight 400. Bio about 15px serif #444748, centred. Initials about 48px white serif on a radial gradient, one hue per person.",
+  "spacing": "Card padding 32px, radius 4px, 1px #f0f0f0. Disc about 120px. Count pill about 25px high with a 1px border.",
+  "motion": "Static.",
+  "hover": "Card colours change in 150ms; the exact change was not measured.",
+  "responsive": "Columns go 4, 3, 2, 1. At 390px one card per row makes the page 5459px long for ten people; a compact row with a 56px disc at the left would be shorter. Title 40px/50px.",
+  "implementation": "Pick the hue from a hash of the person id so it stays the same everywhere. Flex column with the count pushed to the bottom. Use the photo in the same disc when there is one.",
+  "libraries": [],
+  "customize": "Change hues, role word and count unit. Keep one disc size, the three-line clamp and equal card height.",
+  "a11y_perf": "The card is one link named by the person. Initials are decorative and hidden from assistive tech. White initials need gradients dark enough for 3:1.",
+  "prompt": "Build a contributor roster in 1200px. Head: a 12px uppercase label with 1.2px tracking, a serif title at 64px weight 300 with -1.28px tracking, a two-line intro at the left and the total count in small capitals at the right, closed by a 1px rule. Below, a grid of four columns, 282px each, 24px gap. Each card is one link, white, 381px high, 32px padding, radius 4px, 1px #f0f0f0 border, content centred: a 120px disc, a 12px uppercase role in #444748, a 24px serif name, a bio clamped to three lines at 15px, and at the bottom a small round outlined pill with the number of works. The disc shows two initials in 48px white serif on a radial gradient, with a soft inner light at the upper left; pick the hue from a hash of the id so each person always has the same one, and keep it dark enough for 3:1. Use a photo in the same disc when there is one. Hover darkens the border to #d4d4d4 in 150ms and moves nothing. At 1024px use three columns. At 390px switch to compact rows: a 56px disc left, role, name and one line of bio right, and a 40px title.",
+  "checks": [
+   "All cards in a row have equal height",
+   "A person has the same disc colour on every page",
+   "At 390px at least four people fit in one screen in the compact rows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ }
+]
