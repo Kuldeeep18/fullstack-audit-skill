@@ -1,0 +1,204 @@
+[
+ {
+  "id": "card-flip-question-front-answer-back-hard-shadow",
+  "name": "Four flip cards: a painful question in front, the fix on the back",
+  "category": "css-3d",
+  "styles": [
+   "light",
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "flip-3d"
+  ],
+  "tech": [
+   "css-3d",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "problem and answer pairs",
+   "myth and fact cards",
+   "short product quiz without score"
+  ],
+  "avoid_when": "Avoid when the answers are important for the decision or for search; many people will not flip a card.",
+  "purpose": "Makes the reader say yes to a problem first and rewards the tap with the answer.",
+  "anatomy": "Section with a small label, a question as headline, four equal cards and two buttons below. Front: small icon, a bold question on up to three lines, two lines that describe the symptom, and at the foot an orange line that tells you to tap. Back: the answer, in the warm colour. Every card is one button.",
+  "layout": "Four columns of 275px with 20px gaps, cards 250px tall. Section 1440 x 596px, padding 76px 24px.",
+  "typography_color": "Question Poppins about 18px 700 #1f2339. Text about 14px #3a4560. Tap line 13px 700 #a4520a. Front white, page #fff6ee, border 2px #1f2339.",
+  "spacing": "Card padding about 20px, radius about 20px, shadow 5px 5px 0 #1f2339. About 25px from grid to buttons.",
+  "motion": "Both faces turn 180 degrees around the vertical axis over 600ms ease.",
+  "hover": "No card hover measured. Buttons move -2px on both axes.",
+  "responsive": "At 390px one column of 354px with 20px gaps, section 1286px tall, headline 28px/32px.",
+  "implementation": "Stack two faces in one grid cell so the taller one sets the height. Set perspective on the card, transform-style: preserve-3d on the inner box and backface-visibility: hidden on both faces. Put the hard shadow on the faces, because a shadow on the parent does not turn. The text of the back was not visible in the capture.",
+  "libraries": [],
+  "customize": "Change questions, colour of the back and card count from two to four. Keep the tap line; without it nobody flips.",
+  "a11y_perf": "Use a button with aria-expanded and hide the unseen face with the inert attribute. Under reduced motion crossfade in 150ms. Print both faces.",
+  "prompt": "Build a row of four flip cards, 275 x 250px each, 20px gaps, on #fff6ee. Every card is one button with two faces in the same grid cell. Front: white, 2px #1f2339 border, radius 20px, hard shadow 5px 5px 0 #1f2339, padding 20px; a 24px line icon, a question at 18px weight 700, two lines of 14px text that describe the symptom, and at the bottom the line \"[Tap to see the fix]\" at 13px weight 700 in burnt orange. Back: same size and border, warm orange tint, a bold answer of up to three lines and one line on how it works, and \"[Tap to turn back]\". A tap or Enter turns the inner box 180 degrees around the Y axis in 600ms ease with 900px perspective and hidden back faces. Cards turn independently. Headline above at 44px/50px weight 800, two pill buttons below. At 390px use one column, the same card height or more, headline 28px/32px. Use aria-expanded and inert for the hidden face. With reduced motion replace the turn with a 150ms crossfade. The answers must also be in the HTML for search and print.",
+  "checks": [
+   "Both faces have the same size and shadow",
+   "Cards turn by tap, Enter and Space",
+   "The hidden face is not reachable by Tab",
+   "Reduced motion shows no rotation"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "css-3d-pop-up-paper-scenery-unfolds",
+  "name": "Pop-up book scenery that folds up from the ground when it comes into view",
+  "category": "css-3d",
+  "styles": [
+   "seasonal",
+   "playful",
+   "illustration-led",
+   "handcrafted"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "flip-3d",
+   "spring",
+   "stagger"
+  ],
+  "tech": [
+   "css-3d",
+   "css",
+   "intersection-observer"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "hospitality",
+   "travel-logistics",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "illustrated horizon at the foot of a hero or above a footer",
+   "city, forest or product skyline",
+   "seasonal scenery"
+  ],
+  "avoid_when": "Avoid for content people must read; the fold is for scenery only.",
+  "purpose": "Brings a flat illustration to life once, with the charm of a pop-up card, and then leaves the page quiet.",
+  "anatomy": "Layered hills across the page width. On them stand separate paper cut-outs: trees, presents, props. Each lies flat on the ground at first and folds up around its lower edge with a small overshoot. Far items are pale and small, near items are saturated and larger. A soft offset shadow makes them look like cut paper.",
+  "layout": "Scene 1440 x 374px at the foot of the hero, overlapping it by about 200px and clipped. Two hill layers. Far trees about 50 to 60px tall, near trees about 90 to 100px, main tree about 210px.",
+  "typography_color": "Hills #cbe0fb, #e0edfd, #f8fbff on a #eef6ff page. Greens #0e7c58, accents #e5233d, #ffbe2e, #2f7bff. Shadow #144296 at 13%.",
+  "spacing": "Shadow 0 3px 0 plus a 1px ring at 10% on paper parts. Items stand in loose groups of two or three with wide gaps.",
+  "motion": "Each item turns rotateX(88deg) to 0 around its lower edge over 850 to 950ms cubic-bezier(0.2, 1.28, 0.4, 1), once, one after another. The curve overshoots slightly.",
+  "hover": "Presents jump up by 9% and turn -5 degrees when pointed at, over 320ms cubic-bezier(0.22, 1, 0.36, 1).",
+  "responsive": "At 390px the scene keeps its height and shows fewer items; hills are cropped, not squeezed.",
+  "implementation": "Set perspective on the scene and transform-origin: 50% 100% on every item. Start the fold with an IntersectionObserver class and use transition-delay by index. Place items by percentage so they keep their spot on the hill. Remove items by class at small widths.",
+  "libraries": [],
+  "customize": "Change the cut-outs for any theme (skyline, harvest, office). Keep the lower edge as the hinge and the overshoot small.",
+  "a11y_perf": "Decorative images with empty alt. Under reduced motion show all items upright. Use one sprite or inline SVG; 34 separate images is too many requests. Avoid drop-shadow filters on moving items.",
+  "prompt": "Build an illustrated strip that opens like a pop-up card. Strip: full width, 374px tall, overflow hidden, two or three wavy ground layers in pale tints of the page colour. Place 10 to 16 separate cut-outs on the ground by percentage: small pale ones far away (50 to 60px tall), larger saturated ones near (90 to 100px), and one main object about 210px tall at 84% of the width. Each cut-out has a flat paper shadow, 0 3px 0 at 13% of a dark blue, and no blur. Set perspective 900px on the strip and transform-origin 50% 100% on every cut-out. Start state: rotateX(88deg), lying on the ground. When 25% of the strip is visible, turn each to 0 degrees over 900ms with cubic-bezier(0.2, 1.28, 0.4, 1), from left to right with 60ms between them, once only. After that nothing moves. Small props rise 9% and turn -5 degrees on hover over 320ms. At 390px show six to eight cut-outs and crop the ground instead of scaling it. With reduced motion show everything upright from the start. Use inline SVG or one sprite, with empty alt text.",
+  "checks": [
+   "Items turn around their lower edge and not around their centre",
+   "The unfold runs once per page view",
+   "No item is cut in half at 390px",
+   "Reduced motion shows the finished scene at once"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "perspective-wall-of-product-screens-marquee",
+  "name": "Dark perspective wall of angled product screens with result strip",
+  "category": "css-3d",
+  "styles": [
+   "dark",
+   "immersive",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee",
+   "tilt-3d",
+   "scale"
+  ],
+  "tech": [
+   "css-3d",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "saas-landing"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "showing dozens of projects without a grid",
+   "background proof band behind four result numbers"
+  ],
+  "avoid_when": "Avoid when each project must be compared or read; angled screens are only a teaser.",
+  "purpose": "Signals volume of work in one screen and sends the reader to the full portfolio.",
+  "anatomy": "Near-black band. Intro row, strip of four result cells (white logo tile, big number, caption), then a run of large angled screenshot cards overlapping like books, then a footer row with a count and a button.",
+  "layout": "Section 1440x900px, content column. Cards 317x340px boxes in one non-wrapping row of 16, each rotated on Y so its left edge comes forward. The angle and the overlap were not measured; about 40deg works. The screenshots were still loading in the capture, so only the card outlines were visible. Result strip spans 1320px in four columns.",
+  "typography_color": "Heading 53.28px w700 #eceae4. Numbers about 34px bold. Captions about 13px #9aa1ab with the metric name brighter. Stage #0b0f15; card fallback #0e1218.",
+  "spacing": "Cards have inset 0 0 0 1px rgba(255,255,255,0.07) and shadow -24px 34px 60px -30px rgba(0,0,0,0.85). Strip has a 1px frame at 10% light and radius about 14px. Button 186x42px.",
+  "motion": "The row moves slowly as an endless loop (inferred from the duplicated run). Shadows change over 350ms and cards over 450ms cubic-bezier(0.16,1,0.3,1). Result cells enter with a 28px rise over 500ms.",
+  "hover": "Card moves to translate3d(0,-10px,40px) and its image scales to 1.04. Result cell gets rgba(236,234,228,0.035) fill and its logo tile rises 3px.",
+  "responsive": "At 390px the section is 1058px high; result cells form a 2x2 grid and the wall stays one moving row.",
+  "implementation": "Parent perspective about 1400px, row transform-style preserve-3d, each card rotateY(35 to 45deg) with negative margins. Duplicate the set once and translate the row by -50%. Pause on hover and focus. The hard part is hover hit-testing on overlapping rotated cards: raise only the hovered card with translateZ and keep z order by DOM position.",
+  "libraries": [],
+  "customize": "Angle, card ratio, speed and the four results. Keep one direction of rotation and a dark background, which hides overlaps.",
+  "a11y_perf": "Load screenshots lazily at about 640px wide in AVIF or WebP; 68 images were present here. In the capture the cards were still empty, so give them a placeholder. Hide the duplicate set from assistive tech and stop the motion for reduced motion.",
+  "prompt": "Build a full-height dark band (#0b0f15) that shows many project screens. Top: label, 53px heading in #eceae4 on the left, a short paragraph on the right. Next a framed strip of four result cells with 1px dividers: white logo tile, 34px number and a 13px caption. Below runs one non-wrapping row of 12 to 16 screenshot cards, each box 317x340px, inside a container with about 1400px perspective. Each card is rotated around the Y axis by roughly 40 degrees and overlaps its neighbour with a negative margin, so the row looks like a shelf of tilted panels. Cards have a 1px inset light line and a long left-falling shadow of -24px 34px 60px -30px. Move the row slowly and endlessly by duplicating the set; pause on hover and on keyboard focus. The hovered card moves up 10px and 40px toward the viewer, and its image scales to 1.04 over 450ms with cubic-bezier(.16,1,.3,1). A last row has a small count on the left and a 42px button on the right. At 390px show results as 2x2 and keep the row. Stop motion under reduced motion.",
+  "checks": [
+   "Row loops without a visible jump",
+   "Hovered card is fully visible above its neighbours",
+   "Images have a placeholder colour before they load",
+   "Motion stops on hover, focus and reduced motion"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

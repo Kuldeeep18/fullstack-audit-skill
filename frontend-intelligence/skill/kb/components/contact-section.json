@@ -1,0 +1,1496 @@
+[
+ {
+  "id": "closing-lead-form-dark-cutout-person",
+  "name": "Dark closing form card with a cut-out person and chat fragments",
+  "category": "contact-section",
+  "styles": [
+   "dark",
+   "corporate",
+   "photo-led"
+  ],
+  "interactions": [
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "bootstrap"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "last section before the footer on every page",
+   "sales enquiry with qualification fields"
+  ],
+  "avoid_when": "Avoid when the page already opens with a longer form; use a single button there instead.",
+  "purpose": "Catches visitors who read to the end and gives them a human face next to the enquiry fields.",
+  "anatomy": "One navy card. Left: heading, one line, then outlined fields: name and phone, email and team size, country, message, consent box, submit button, legal line. Right: a person cut out from the background, standing on the lower edge, with small white chat bubbles, stars and a call card around them.",
+  "layout": "Card 1010px wide and about 645px high in a section of 688 to 695px. Form area about 480px wide: two columns of 255px including 15px gutters, full-width rows 511px. Message field 115px high. Picture fills the right 45%.",
+  "typography_color": "Heading 25.6px/30.7px weight 600 white. Text 16px/24px white. Placeholders white. Card #051441. Submit #0036d9 with white uppercase 14px label.",
+  "spacing": "Fields about 47px high with 1px rgba(255,255,255,0.5) borders and radius 4px; 20px between rows; card radius 8px; card padding about 48px.",
+  "motion": "Static, apart from a 500ms ease transition on the submit button.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the block is 926 to 1011px high; fields go full width and the heading becomes 28px/33.6px.",
+  "implementation": "CSS grid with form and picture areas; align the picture to the end and let its shadow or an accessory cross the card edge for depth. Export the cut-out as AVIF with transparency and set width and height. Put the small chat fragments in the image, not the DOM, since they are decoration.",
+  "libraries": [],
+  "customize": "Person, fragments and field set are free. Keep fields outlined on the dark card and the person cropped by the lower edge.",
+  "a11y_perf": "Add real labels; placeholders alone vanish while typing. Do not pre-tick the marketing consent box as the source does. Keep the phone keyboard right with type=tel and inputmode.",
+  "prompt": "Build a closing enquiry section: one navy card #051441, 1010px wide, about 645px high, radius 8px, centred on white. Left area, about 480px wide with 48px padding: heading 26px/31px weight 600 white, one line of 16px text, then a form on a two-column grid with a 30px gap. Row one: full name and phone. Row two: work email and team size select. Row three: country select at full width. Row four: message, 115px high. Fields are 47px high, transparent, 1px white border at 50% opacity, radius 4px, with an 18px icon and a thin vertical rule before the text; white 14px text. Each field has a visible 12px label above it. Then an unticked consent checkbox, a #0036d9 submit button 110x47px and a 12px legal line with underlined links. Right area: a person cut out from the background, aligned to the lower edge of the card, about 420px wide, with two or three small white interface fragments around them inside the image. On focus the border becomes solid white with a 2px outer ring. Show inline errors under the field and a success message in place of the form. At 390px stack: heading, one-column fields, then the picture at 70% width or hidden.",
+  "checks": [
+   "Every field keeps a visible label while it has content",
+   "The consent box is not ticked by default",
+   "The person touches the lower card edge with no gap",
+   "At 390px all fields are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/alternative/retell",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/pricing/ai-voice-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-brutal-two-route-cards-form-with-reply-tag",
+  "name": "Contact split with two route cards and a form card that states the reply time",
+  "category": "contact-section",
+  "styles": [
+   "brutalist"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "small teams with support and sales mail",
+   "a contact page without a map"
+  ],
+  "avoid_when": "Avoid a reply-time tag that is not true.",
+  "purpose": "Lets people pick a direct address or write at once, with a clear promise.",
+  "anatomy": "Left: two-line uppercase title, two short sentences, two boxed cards (help and larger sales), each with an icon, name, one line and an address link. Right: a form card with a tilted lime tag for the average reply time, four labelled fields and a full-width black button.",
+  "layout": "Main 1152px wide, padding 64px 24px, two columns with a 64px gap, centred on each other. Form inner width 416px.",
+  "typography_color": "Title Space Grotesk 60px/60px weight 900 uppercase. Text JetBrains Mono 20px/32.5px weight 700. Card names 20px weight 900. Labels 14px weight 700 uppercase. Links #8b5cf6.",
+  "spacing": "4px borders, 6px 6px 0 shadows (form about 12px), radius 0. Card padding about 24px, form about 48px. Fields about 56px high on #f9fafb. Tag #bef264.",
+  "motion": "Field shadow changes in 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "The button moves 4px right and down, turns from #000000 to #8b5cf6 with black text; shadow 6px to 2px.",
+  "responsive": "At 390px one column, 1665px high in total; the form comes after the cards.",
+  "implementation": "Plain form with a topic select that also sets the receiver. Confirm in the card in place of the form.",
+  "libraries": [],
+  "customize": "Change routes, fields and the tag colour. Keep two routes at most beside the form.",
+  "a11y_perf": "Use mailto links with the address as text. Labels are linked to fields. Violet link text on white is about 4.2:1; darken it for 14px.",
+  "prompt": "Build a contact page body, 1152px wide, 64px vertical padding, two columns with a 64px gap. Left: an uppercase two-line title at 60px, line height 1, weight 900; a 20px monospaced text in weight 700 with a line height of 32px; then two cards, 24px apart, for \"Need help?\" and \"Larger teams?\". A card is white with a 4px black border, no radius, 24px padding and a 6px 6px 0 black shadow, and holds a small icon, a 20px uppercase name, one 14px line and an underlined address link in a dark violet. Right: a form card with the same border, a 12px shadow and 48px padding. A lime #bef264 tag with 14px bold text sits on its upper right corner, turned about 3 degrees, and gives the real average reply time. Fields: name, email, topic (select) and message (about 130px high), each with a 14px uppercase label above, 56px high, 4px black border on #f9fafb. A focused field gets a small hard shadow in 150ms. The button is full width, 68px high, black with white 18px uppercase text; on hover it moves 4px right and down, turns violet and its shadow shrinks to 2px. After sending, replace the form by a confirmation in the same card. At 390px stack everything and keep the form last.",
+  "checks": [
+   "Every field has a visible label",
+   "The reply time on the tag is configurable",
+   "A confirmation replaces the form",
+   "At 390px the tag stays inside the screen"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/contact",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-centred-poster-one-action-direct-lines",
+  "name": "Closing contact screen: very large centred words, one gold action and direct contact lines",
+  "category": "contact-section",
+  "styles": [
+   "luxury",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "draw-svg"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "fashion-retail",
+   "agency",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "small brand that answers by social message, phone or mail",
+   "last section before a dark footer"
+  ],
+  "avoid_when": "Avoid when enquiries need structured details; then a form saves both sides time.",
+  "purpose": "Ends the page with one clear invitation instead of another form.",
+  "anatomy": "Centred column: small gold label, two or three giant words with the last ones in gold, one sentence, a gold pill beside the account name, then a line with phone and mail and a line with the address. Faint drawings and wide pale rings sit behind.",
+  "layout": "Section 1440 x 900px, padding 108px 49px 54px, content centred. Headline 628px wide, sentence 405px, action row 373px, contact lines 411px.",
+  "typography_color": "Headline Mona Sans condensed 144px/123.8px 860 capitals, tracking -1.73px, #1c1915 and a #b8904f to #8e6b3d gradient. Label and lines 12.5px 500 to 15px. Action 13px 600 #1c1915 on #b8904f.",
+  "spacing": "Gaps of about 28px between parts. Action 196 x 44px, padding 6px 6px 6px 20px, radius 999px.",
+  "motion": "Parts rise 28px and fade over 800ms cubic-bezier(0.16, 1, 0.3, 1). Drawings draw over 1.7s.",
+  "hover": "The round chip in the action moves 3px and scales to about 1.06.",
+  "responsive": "At 390px headline 60px/52px, everything stays centred, section 844px high.",
+  "implementation": "Plain flex column. Use tel and mailto links and an address element. The dark footer overlaps this section by 40px with rounded top corners, so keep 60px of free space at the bottom.",
+  "libraries": [],
+  "customize": "Words, channel and order of lines are free. Keep one action and at most four words.",
+  "a11y_perf": "Raise contact lines to 16px and at least 75 percent ink. Say in the button text which app opens.",
+  "prompt": "Build a closing contact screen, one viewport high (900px at 1440px), background #d8d0c3, all content centred in a column with 28px gaps. From top to bottom: a 12.5px weight 500 label; a headline of two to four words in heavy condensed capitals, 144px/124px, tracking -1.7px, first word #1c1915, the others in a gradient from #b8904f to #8e6b3d; one sentence, 16px/26px, maximum 405px wide, that says who answers and about what; a row with one pill button, 44px high, padding 6px 6px 6px 20px, #b8904f with #1c1915 13px weight 600 text \"[Order on channel]\" and a 32px dark round chip with an arrow, and next to it the account name in muted text; then \"[phone]  [email]\" as links and \"[address]\" below. Behind the text draw three wide concentric rings in a slightly darker tone and a few faint line drawings near the corners. Parts rise 28px and fade in over 800ms cubic-bezier(0.16, 1, 0.3, 1), 80ms apart. Hovering the button moves the chip 3px right and scales it to 1.06 over 500ms. At 390px the headline is 60px/52px and lines wrap centred. Contact lines are at least 16px on phones and use tel and mailto links.",
+  "checks": [
+   "There is exactly one filled button",
+   "Phone and mail are real links",
+   "At 390px the headline does not break inside a word",
+   "Contact lines reach 4.5 to 1 contrast"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-channel-rows-copy-and-live-status",
+  "name": "Direct contact rows with copy action, live status and fill hover",
+  "category": "contact-section",
+  "styles": [
+   "technical",
+   "minimal",
+   "dark"
+  ],
+  "interactions": [
+   "copy",
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide",
+   "rotate",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "svg"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "home-services",
+   "saas"
+  ],
+  "project_types": [
+   "agency-site",
+   "local-business",
+   "booking-service",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "direct channels beside a contact form",
+   "help page with several ways to reach support"
+  ],
+  "avoid_when": "Avoid with only one channel; use a normal button.",
+  "purpose": "Shows every way to make contact and says what will happen with each one before the click.",
+  "anatomy": "Four stacked rows: email, chat, call, visit. Each row has an icon tile, a small label, the value in bold, and at the right a small note with an icon: \"tap to copy\", \"voice notes welcome\", \"closed, we reply first thing\" with a status dot, or \"directions\".",
+  "layout": "Rows 527x69px in the left column of the hero, stacked with a small gap of about 10px.",
+  "typography_color": "Value 16.32px w600. Label Inter 11.2px w550 uppercase. Note about 10px uppercase. Captured with dark theme colours: #0f2b4a at 82% as fill, #f5f9fe text, #adbfd3 notes, orange status dot when closed.",
+  "spacing": "Padding 12px 16px 12px 12px, radius 16px, inset 1px rgba(205,228,255,0.14), 10px backdrop blur. Icon tile about 44px with 10px radius.",
+  "motion": "Background and text colours change over 0.4 to 0.5s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "The row moves 4px right, a solid layer in the text colour grows with scaleX from 0 to 1 and the text switches to the page colour. The icon tile turns accent with #04161a icon and rotates -8deg.",
+  "responsive": "At 390px rows are full width and the notes are hidden; only the arrow or plus icon stays at the right.",
+  "implementation": "Email row is a button that copies and then changes its note to \"copied\" for two seconds; keep a mailto link as well. Others are links. Compute the call status from office hours in the office time zone. The fill is a ::before with transform-origin left and overflow hidden on the row.",
+  "libraries": [],
+  "customize": "Channels, notes, fill colour. Keep one line per row and the note at the right.",
+  "a11y_perf": "Announce \"copied\" politely. Labels must say the action, such as \"Copy email address\". Text and fill colours must pass contrast at each moment of the hover; keep the fill fast. No movement under reduced motion.",
+  "prompt": "Build a stack of four contact rows, each about 527x69px with 10px between them. Row: padding 12px 16px 12px 12px, radius 16px, card surface at 82% with 10px backdrop blur, inset 1px line. Content: a 44px icon tile with 10px radius, then a small uppercase label at 11.2px above the value at 16.3px weight 600, and at the right a note at 10px uppercase with a small icon. Rows: email with \"tap to copy\", chat with \"voice notes welcome\", call with a live note \"open now\" or \"closed, we reply first thing\" and a coloured dot, and visit with \"directions\". On hover or focus the row moves 4px right, a solid layer in the text colour grows from the left with scaleX 0 to 1 over 400ms cubic-bezier(.16,1,.3,1), the text changes to the page background colour, and the icon tile turns accent and rotates -8 degrees. A click on the email row copies the address, changes the note to \"copied\" for 2 seconds and announces it politely; a separate mail link is also present. The call status uses the office time zone. At 390px rows are full width, notes are hidden and only the icon stays at the right. Under reduced motion change colours only.",
+  "checks": [
+   "Copy works and is announced",
+   "Call status is right for the office time zone",
+   "Row text stays readable during the fill",
+   "Notes are hidden at 390px without losing the action"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-channels-beside-stepped-form",
+  "name": "Contact page opening with icon channels beside a stepped form",
+  "category": "contact-section",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "multi-step"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "company with separate sales and support lines in several countries",
+   "contact page that must serve buyers and customers"
+  ],
+  "avoid_when": "Avoid if you have one address and one number; two lines of text are enough.",
+  "purpose": "Lets people in a hurry pick chat, mail or phone at once while others fill the form.",
+  "anatomy": "Left: short greeting, one sentence, then a two-column list of channels. Each channel has a round pale disc with an icon and either a label or a label with several numbers marked by flags. Right: form card with a thick blue top edge.",
+  "layout": "Section 727px high. Channel cells 260px wide and at least 64px high, two columns. Form card about 460px wide. Below the fold two more parts follow: routing cards and office addresses.",
+  "typography_color": "Greeting 36px/43.2px weight 700 #051441. Sentence 16px/24px #40475b with one blue bold phrase. Channel label 14px weight 600, numbers 14px weight 400.",
+  "spacing": "Discs about 63px in #ebecf7. Form card border 1px #d9e0ee with a 10px solid #0036d9 top border and 8px radius, shadow 0 5px 30px #e4e7f2. About 32px between channel rows.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the page is one column: greeting, channels, then the form. The full page grows from 2593px to 4861px.",
+  "implementation": "Grid with 1fr and 460px. Use address and lists for channels, tel and mailto links on every number, and opening hours in text. Detect nothing: show all countries, but put the visitor's likely region first if the server knows it.",
+  "libraries": [],
+  "customize": "Channels, flags and form fields are free. Keep discs equal in size and the coloured top edge on the form only.",
+  "a11y_perf": "Flags need country names in text. Make each number a separate link with at least 44px height on phones. Keep the form usable without scripts by showing all steps.",
+  "prompt": "Build the first section of a contact page, 1010px wide, two columns: channels left, form card 460px right, about 730px high. Left: a greeting at 36px/43px weight 700 #051441, one sentence at 16px/24px #40475b with one phrase in bold #0036d9, then a two-column grid of contact channels, cells 260px wide with 32px row gap. Each channel: a 63px disc in #ebecf7 with a 24px blue icon, and beside it a 14px weight 600 label. Phone channels list one number per country under the label, 14px, each with a small flag and hidden country name, each a tel link. Right: a white card with radius 8px, 1px #d9e0ee border, a solid 10px #0036d9 top edge and shadow 0 5px 30px #e4e7f2, holding a short stepped form; under the card one line of 12px text on how the data is used. Static, no motion. Links get an underline on hover and a visible focus ring. At 390px order the parts greeting, channels in one column, form; give every number a 44px high tap row; the form card uses the full width minus 15px margins.",
+  "checks": [
+   "Every phone number is a tel link with its country in text",
+   "The coloured top edge appears on the form card only",
+   "At 390px channels come before the form"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/contact-us",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-dark-gradient-glass-proof-form",
+  "name": "Closing contact section on a dark two-colour gradient with glass proof tiles",
+  "category": "contact-section",
+  "styles": [
+   "dark",
+   "glassmorphism",
+   "bold-color",
+   "corporate"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Last section of a home page that asks for a call back",
+   "Landing page end with a chat shortcut and a short form"
+  ],
+  "avoid_when": "Avoid directly above another gradient band: on the source page the newsletter band follows and weakens both.",
+  "purpose": "Repeats the promise at the moment of decision and removes doubt with four short facts next to the form.",
+  "anatomy": "Left: a translucent pill, a two-line white headline with one warm gradient phrase, a paragraph, four glass tiles with an icon and one line, a small uppercase label, then a green chat pill and an outlined call link. Right: a white form card with five fields and a wide gradient button.",
+  "layout": "Section 863px tall at 1440px with 96px padding and a 1216px container. The left column is about 600px; tiles are two columns of 293px, 62px tall, with a 12px gap. The form card is about 575px wide.",
+  "typography_color": "Headline: Poppins stack 46.4px/40px, weight 800, tracking -1.16px, white. Text: Plus Jakarta Sans 16px/24px, white at 85%. Label 13px/19.5px semibold uppercase, tracking 0.65px, white at 70%. Background: #0b1f5c to #12307a to #b52a44 towards the bottom right. Chat pill #10b981.",
+  "spacing": "Tiles: padding 10px 12px, radius 12px, border 1px white at 15%, fill white at 10%, 12px backdrop blur. Chat pill 187px by 50px, padding 12px 20px, shadow 0 10px 15px -3px rgba(16,185,129,0.3).",
+  "motion": "Static. Fields change border colour, shadow and background over 150ms ease.",
+  "hover": "No hover change measured. Links carry a 150ms colour transition.",
+  "responsive": "At 390px the section is 1693px tall with 56px padding, the headline 30px/32.4px and tiles in one column of 338.5px with a 10px gap. The form follows the tiles.",
+  "implementation": "Two-column grid, form in a white card so inputs keep normal contrast. The blur on the tiles has almost no visible effect over a smooth gradient, so use a plain translucent fill. The layout of the form side was hidden by a popup in the capture; its position is inferred from the blurred view and the field count.",
+  "libraries": [],
+  "customize": "Change gradient, tile texts and channels. Keep the form on white and at most five fields.",
+  "a11y_perf": "White at 85% over the red corner needs a contrast check. Give the form a heading and link it with aria-labelledby. Avoid opening a popup over this section; it asks for the same data.",
+  "prompt": "Build a closing contact section with a gradient to the bottom right from #0b1f5c through #12307a to #b52a44, 96px vertical padding and a 1216px container with two columns, about 600px and 575px. Left column: a translucent pill with a short reassurance; a headline at 46px/48px, weight 800, tracking -0.025em, white, with one phrase in a gradient from #fde68a to #fdba74; a 16px/24px paragraph at 85% white; a grid of four tiles in two 293px columns with a 12px gap, each 62px tall with 10px 12px padding, 12px radius, white at 10% and a 1px border of white at 15%, holding a 32px icon square and a 14px medium line; a 13px uppercase label at 70% white; then a 50px green #10b981 chat pill and a 50px outlined call pill. Right column: a white card with 24px radius, 32px padding and shadow 0 40px 80px -20px rgba(2,6,23,0.5). It holds a 24px bold title, five labelled fields 48px tall with 12px radius, and a full-width 50px button with a gradient from #1e40af to #ef4444. Field focus shows a #2563eb border and a 3px ring over 150ms ease. At 390px use 56px padding, a 30px/34px headline, one column with tiles 10px apart, and the form after the tiles. No entrance motion. White text must reach 4.5:1 at every point of the gradient.",
+  "checks": [
+   "Body text reaches 4.5:1 over the red end of the gradient",
+   "The form has at most five fields, all with labels",
+   "At 390px tiles are one column and the form follows them",
+   "No other gradient band touches this section"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-dark-pleats-short-form-glass-frame",
+  "name": "Dark pleated closing band with a short form in a translucent frame",
+  "category": "contact-section",
+  "styles": [
+   "dark",
+   "corporate",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "last section of an industry or product page",
+   "lead capture that needs only three fields"
+  ],
+  "avoid_when": "Avoid when the form needs more than about five fields; the band becomes too tall and the split loses balance.",
+  "purpose": "Restates the cost of doing nothing next to a form short enough to finish at once.",
+  "anatomy": "Full-width dark band with faint vertical light strips. Left: icon eyebrow, three-line heading, three ticked sentences, one closing paragraph. Right: white form card inside a translucent frame: centred title, three outlined fields with icon and rule, consent box, full-width button, legal line.",
+  "layout": "Band 601px high at 1440px. Copy and form sit in the 1010px column; copy about 450px wide, framed card about 440x480px at the right. Form rows are 407px wide including 15px gutters, so fields are 377px.",
+  "typography_color": "Heading geometric sans 32px/38.4px weight 600 white. Copy 14px/21px weight 500 white. Form title about 24px weight 600 #051441. Placeholders grey. Button #0036d9 with a white capitals label. Band from #051441 at the top to a strong blue at the bottom.",
+  "spacing": "Field rows 67px apart with fields about 47px high. Frame about 10px thick in translucent grey-white, radius about 16px; card radius about 12px, padding about 32px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured; the button has a 500ms ease transition.",
+  "responsive": "At 390px the band is 1097px high, copy first and form after it; heading keeps 32px/38.4px.",
+  "implementation": "Two-column grid over a pseudo-element that holds the gradient and strips. The frame is a wrapper with padding and a semi-transparent background, so no backdrop filter is needed. Validate each field on blur and keep errors inside the row gap.",
+  "libraries": [],
+  "customize": "Copy, tick count and strip width. Keep the form at three to five fields and the frame lighter than the band but darker than the card.",
+  "a11y_perf": "The source uses placeholders as labels and ticks consent in advance; add real labels and leave consent empty. Check white text on the lightest strip. Use autocomplete tokens for name, phone and email.",
+  "prompt": "Build a closing contact band, full width, about 600px high at 1440px. Background: a vertical gradient from #051441 at the top to about #0030b8 at the bottom, with faint vertical strips about 15px wide made by a repeating linear gradient at low opacity. Content 1010px wide in two columns, vertically centred. Left column, 450px: small icon plus a 14px eyebrow, a heading at 32px/38px weight 600 in white on three lines, three short sentences each with a round tick, 14px/21px white, 16px apart, and one closing paragraph in the same size. Right column: a wrapper 440px wide with 10px padding, radius 16px, background white at 45%; inside it a white card, radius 12px, 32px padding. Card content: centred title 24px weight 600 in #051441; three fields, 47px high, 20px apart, 1px border, radius 4px, each with a small icon, a thin vertical rule and a visible label; an unticked consent box with 12px text; a full-width button 47px high in #0036d9 with a white 14px capitals label; a legal line at 12px. Show errors under the field they belong to and a sending state on the button. At 390px stack copy above the form, keep the strips the same width, and let the band grow with its content. No motion is needed.",
+  "checks": [
+   "The frame is an even width on all four sides of the card",
+   "Every field has a real label and the consent box starts empty",
+   "White text keeps 4.5:1 on the lightest strip",
+   "At 390px the form follows the copy at full width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-dark-split-chips-and-inline-form",
+  "name": "Dark closing section with promise list and chip-based enquiry form",
+  "category": "contact-section",
+  "styles": [
+   "dark",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "draw-svg"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "closing lead form repeated at the end of every page",
+   "short project brief with service and timing choices"
+  ],
+  "avoid_when": "Avoid when the enquiry needs many fields; use a stepped form.",
+  "purpose": "Lowers the effort of the first message: two taps and three fields, next to clear promises about what happens after.",
+  "anatomy": "Left: label, three-line heading, paragraph, three ticks, rule, direct contact links. Right: panel with two chip groups, a row of three inputs, a text area, consent note and submit button.",
+  "layout": "Section 1440x744px on near-black. Heading column about 5 of 12, panel about 730px wide. Chips 36px high and 72 to 175px wide, 8px gap. Inputs in three columns, text area full width.",
+  "typography_color": "Heading Mona Sans 72px/68.4px w740 -2.88px #eceae4. Paragraph about 18px #9aa1ab. Chip text 13.76px w500 #eceae4. Group labels Inter 11.2px uppercase #9aa1ab. Stage #0b0f15, teal ticks #0aa2b5.",
+  "spacing": "Chip padding 0 16px, radius 7px, 1px rgba(236,234,228,0.1). Panel radius about 18px, padding about 32px, 1px line. Fields about 56px high with 12px gaps.",
+  "motion": "Chip colours change over 300ms and press slightly. Tick marks draw with stroke-dashoffset over 2.2s cubic-bezier(0.65,0,0.35,1). Blocks rise 28px over 1.05s.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 1623px high, heading 38.4px/36.5px; chips wrap, fields stack, submit is full width or right aligned at the end.",
+  "implementation": "Chips are radio inputs with styled labels so the form works without scripts. Use floating or inside labels only with a real label element. Validate on submit and focus the first error. Send the page name as a hidden field. The hard part is contrast on the dark panel: borders at 10% are too weak for inputs, so use at least 25 to 30%.",
+  "libraries": [],
+  "customize": "Chip options, promises, button text. Keep the two chip rows first; they start the interaction without typing.",
+  "a11y_perf": "Placeholder text alone is not a label. Use fieldset and legend for chip groups, autocomplete attributes for name, email and phone, and aria-live for the result. Input borders need 3:1 contrast.",
+  "prompt": "Build the closing enquiry section on a near-black band #0b0f15, about 744px high at 1440px. Left column, about 5 of 12: an 11px label, a three-line heading at 72px/68px weight 740 in #eceae4, an 18px paragraph in #9aa1ab, three promises with teal check marks, a 1px rule and two or three direct contact links with icons. Right: a panel about 730px wide, radius 18px, 32px padding, 1px light line. It starts with two groups of single-choice chips, each group under an 11px uppercase legend. Chips are 36px high, radius 7px, padding 0 16px, 8px gap; the selected chip is filled with teal #0aa2b5 and dark text. Then three inputs in a row (name, email, phone), a full-width text area, and a row with a consent note left and a solid 52px button right. Chips are real radio inputs. Colour changes take 300ms; ticks draw once when visible. At 390px use one column with a 38px heading, wrapped chips and stacked fields. Give inputs visible labels, borders with at least 3:1 contrast, inline errors and a clear success message.",
+  "checks": [
+   "Form can be sent with the keyboard only",
+   "Chips submit values without JavaScript",
+   "Every input has a persistent label",
+   "Input borders reach 3:1 contrast on the dark panel",
+   "At 390px fields are full width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   },
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "contact-drawn-street-map-pin-tiles-form",
+  "name": "Contact section with a drawn street map, dropping pin, four channel tiles and a compact form",
+  "category": "contact-section",
+  "styles": [
+   "illustration-led",
+   "light",
+   "playful"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "float-loop",
+   "pulse",
+   "fade-up"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "pets",
+   "general"
+  ],
+  "project_types": [
+   "local-business",
+   "booking-service",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "single shop or office with a walk-in address",
+   "contact page without a map script or cookies"
+  ],
+  "avoid_when": "Avoid when people need to find an entrance or parking; add a real map link or embed. Avoid with several branches.",
+  "purpose": "Gives the place, the channels and the form at one glance, with a light picture in place of a heavy map embed.",
+  "anatomy": "Left: title, a flat drawn map with roads, blocks, a park and a pin; a white strip in it with area name and a directions link; below, four tiles: call, chat, email, hours. Right: grey card with name, mobile, email, topic, message and a full-width button.",
+  "layout": "Section 1440x844px in 1200px. Left 540px: map about 540x305px, tiles 2 columns of 264x80px with 12px gap. Right card about 596px wide, fields in two columns, about 16px gap.",
+  "typography_color": "Title 49.6px/53.6px weight 500 #0c2340. Tile label 13px #627184, value 16px weight 500 #0c2340. Map ground #e9f1f7, roads white, blocks pale aqua and pale green, pin #094e8f with #f6a71c centre. Form card #f3f6f9 with white fields. Button #04203d on #f6a71c.",
+  "spacing": "Map and card radius 20px, tiles radius 20px with 16px 18px padding, fields radius 14px, no border. Button 52px high.",
+  "motion": "Pin drops in 1s cubic-bezier(0.16,1,0.3,1), then bobs in a 2.4s loop. A ring under it grows from scale 0.4 to 2.4 and fades, every 2.4s. Blocks rise 34px on entry.",
+  "hover": "Tiles flood with navy and text turns white; the shipped link rule darkens text to #04203d and drops the underline to a 7px offset.",
+  "responsive": "At 390px one column: title, tiles in one column (350px, 12px gap), then the map with the full address in its strip, then the form; 1469px high.",
+  "implementation": "Draw the map as one inline SVG from the real street layout, simplified, so regulars recognise it. The strip links to a map app with the address. Only call, chat and email tiles are links; the hours tile is not, so give it no flood.",
+  "libraries": [],
+  "customize": "Colours, streets and tiles are free. Keep the directions link inside the map.",
+  "a11y_perf": "SVG has role=\"img\" and a label with the address; the address is also present as text. Stop pin and ring under reduced motion. No third-party map script, so no consent is needed.",
+  "prompt": "Build a contact section in a 1200px container with two columns. Left 540px: title at 49.6px medium [contact title], then a flat street map drawn as inline SVG, about 540x305px, radius 20px: ground #e9f1f7, white roads, a dashed centre line, pale aqua and pale green blocks, and a navy pin with an amber centre on the [shop] position. In the map, 12px from the bottom, a white strip with [area name] at the left and a [Directions] link at the right. Below, a 2x2 grid of tiles, 264x80px, 12px gap, #f3f6f9, radius 20px: [Call], [Chat], [Email], [Hours], each with an icon, a 13px label and a 16px value. Right: a #f3f6f9 card, 32px padding, white fields with radius 14px in two columns: [Name], [Mobile], [Email], [Topic], then [Message] and a full-width amber 52px pill. The pin drops in 1s, then bobs every 2.4s while a ring spreads below it. Link tiles flood navy on hover; the hours tile does not. At 390px one column in the order title, tiles, map, form. Under reduced motion the pin stands still. Load no external map.",
+  "checks": [
+   "The address is present as text and the directions link opens a map app",
+   "No third-party map request is made",
+   "Only tiles that are links react to hover",
+   "At 390px the order is title, tiles, map, form"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-enquiry-next-steps-optional-fields",
+  "name": "Enquiry section that explains what happens next and hides extra fields",
+  "category": "contact-section",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "nextjs",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "home-services",
+   "agency",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "the last section of every page on a service site",
+   "quote requests where a call follows",
+   "job applications with the same frame and more fields"
+  ],
+  "avoid_when": "Avoid when the promised steps are not kept by the team, or when people need to attach files first.",
+  "purpose": "Lowers the effort and the doubt of sending an enquiry: few fields, and the next three steps are written beside them.",
+  "anatomy": "Left: label, heading, short text, three rows with an icon circle and a small number badge that say what happens after sending, then phone, chat and mail pills and an opening-hours line with an open or closed state. Right: a white card with a thick coloured top edge, title and an \"about a minute\" pill, name and mobile side by side, a service select, a text button that reveals email, details and message, a consent tick, a pill button and a short note.",
+  "layout": "Section 1440 x 900px, 1200px container. Left column 467px, right card about 610px. Rows 44px high with 16px between icon and text. The application variant is 900px high with seven fields.",
+  "typography_color": "Heading Geist 45.92px/48.68px weight 600 tracking -1.61px #0a1533 on #f4f7fe. Label 15px weight 600 #0e61fa. Text #4a5878. Card white, top edge #0e61fa, button #0e61fa with white 15px weight 600 text.",
+  "spacing": "Button 48px high, 24px side padding, full radius. Card top edge 6px. Section padding 121px and 54px.",
+  "motion": "The three rows rise 18px with a fade, tied to scroll. Field borders and rings change over 200ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Button fill #0e61fa to #0a4fd6 over 200ms, measured on the application form.",
+  "responsive": "At 390px the section is 897px high with heading 26px/27.56px, and the list of next steps is hidden. The application variant grows to 1223px.",
+  "implementation": "Keep the optional block in the DOM but hidden, open it with a button that has aria-expanded, and move focus to its first field. Submit the page name and the chosen service with the form. The hard part is the frame that fits one screen: the card must be allowed to grow when the optional block opens, so use min-height, not height.",
+  "libraries": [],
+  "customize": "Change the three steps, the channels and the select options. Do not remove the steps on phones as the source does; move them under the form.",
+  "a11y_perf": "The steps are an ordered list. Do not tick consent in advance. Show errors as text and keep the entered values. Compute the open state from the office time zone.",
+  "prompt": "Build an enquiry section on #f4f7fe, min-height 900px, padding 121px 0 54px, 1200px container, two columns: 467px and the rest, 80px gap.\n\nLeft: a 15px weight 600 label in #0e61fa; an h2, 46px/49px, weight 600, letter-spacing -1.6px, #0a1533; two lines in #4a5878. Then an ordered list \"What happens next\" with three rows, 16px between icon and text, 20px between rows: a 44px round icon in #eaf1ff with a small number badge, a bold line and a grey line: \"{We read it, same day}\", \"{We call you}\", \"{You get a written plan}\". Below: pills for call, chat and mail, 44px high, and one line with hours and an open or closed dot.\n\nRight: a white card, 28px radius, 32px padding, 6px top edge in #0e61fa, soft shadow. Header row: \"{Send an enquiry}\" at 24px and a pill \"about a minute\". Fields: name and mobile side by side, then a service select. A text button \"+ Add email, business details or a message\" reveals three more fields, with aria-expanded. Then an unticked consent box, a 48px pill button in #0e61fa (hover #0a4fd6, 200ms) and the note \"{No spam. One call.}\".\n\nFields: 48px high, 12px radius, 1px #c3d0e6 border, focus border #0e61fa with a 4px ring at 15%.\n\nAt 390px: h2 26px/28px, form first, then the next steps under it, all fields in one column. Let the section grow when the extra fields open. After sending, show the three steps again with step one ticked.",
+  "checks": [
+   "The form can be sent with name and mobile only",
+   "The extra fields open with keyboard and receive focus",
+   "The section grows without cutting content when they open",
+   "Next steps are visible on phones as well"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-form-beside-support-policy-panel",
+  "name": "Contact form panel beside a panel that states response time, coverage and escalation",
+  "category": "contact-section",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "software support and sales on one contact page",
+   "service firm that wants to set expectations before the first message"
+  ],
+  "avoid_when": "Avoid when nobody keeps the stated response times.",
+  "purpose": "Answers \"what happens after I press send\" next to the form, which removes a common reason to give up.",
+  "anatomy": "Two ruled panels side by side. Left: title, one line, then name, phone with a country select in front, email, message and one ink button. Right: title, one line and three short items, each with a small heading and one or two lines. Three contact channel cards stand above this row.",
+  "layout": "Left panel about 730px, right panel about 540px, gap about 48px, right panel shorter and aligned to the top. Section 866px tall with 56px side padding. Country select about 260px beside the phone input.",
+  "typography_color": "Panel titles Plus Jakarta Sans 40px/43px 600. Labels 13px 600 #020617. Inputs 15px on #e8f0f9 with a 1px #cbd5e1 line. Items: heading 18px 500, text 15px #475569. Button 14px 700 caps, tracking 0.6px, #eef6ff on #020617.",
+  "spacing": "Panel padding about 32px, radius 0, 1px ink line. Items 20px apart. Button 171 x 44px.",
+  "motion": "Input line and shadow change over 180ms ease. Button background and text over 180ms ease.",
+  "hover": "The button inverts: background from #020617 to white, text from #eef6ff to #020617.",
+  "responsive": "At 390px the panels stack, form first, inner width 305px, 16px gaps, section 1213px tall.",
+  "implementation": "Grid with 1.35fr and 1fr and align-items: start. Default the country from the locale, not from an alphabetical list. Keep the button border visible in both states so its size does not change when it inverts.",
+  "libraries": [],
+  "customize": "Change the items to your real policy. Keep them to three and keep the form at five fields or fewer.",
+  "a11y_perf": "Pale inputs on a pale panel need a line with 3:1 contrast; darken #cbd5e1 to about #7c8aa0. Announce success and errors. Add a visible focus ring.",
+  "prompt": "Build a contact row with two panels, both with a 1px #020617 border, radius 0 and 32px padding. Left panel, 730px: title at 40px/43px weight 600, one line of 16px text, then stacked fields with 13px labels above: [name]; [phone] as a 260px country select plus a number input in one row; [email]; [message] as a textarea of 160px. Inputs are 44px high, 15px text, pale fill, 1px line. Below them one button, 171 x 44px, #020617 with pale 14px caps text; on hover it inverts to white with ink text over 180ms while its border stays. Right panel, 540px, aligned to the top and shorter: title at the same size, one line, then three items 20px apart, each a heading at 18px and one or two lines at 15px in #475569: [response time], [coverage], [escalation]. Gap between panels 48px. At 390px stack them, form first, at 18px page padding and 24px panel padding. Give inputs a line with at least 3:1 contrast and a 2px focus ring. Show success in place of the button text and announce it to screen readers.",
+  "checks": [
+   "The support panel is visible next to the form at 1440px",
+   "The button keeps its size when it inverts",
+   "At 390px the form comes before the support panel",
+   "Input borders reach 3:1 contrast"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-form-with-sticky-desk-card-live-clock",
+  "name": "Contact page body: long coupon form with a sticky desk card that shows the local time on a drawn clock",
+  "category": "contact-section",
+  "styles": [
+   "editorial",
+   "bold-color",
+   "retro"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "css-grid",
+   "svg",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "general",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "contact page for a studio whose clients live in other time zones",
+   "long enquiry form that needs the direct lines in view all the time"
+  ],
+  "avoid_when": "Avoid when replies do not depend on office hours; the clock is then only decoration. Avoid if the side card would be taller than the screen.",
+  "purpose": "Lets people fill the form while the card beside it answers when someone will read it and how else to reach the team.",
+  "anatomy": "Left: the full enquiry form in a coupon frame with ten fields, chips and a submit button. Right: a cyan card with a condensed title, a square clock drawn in line style with ticks and three hands, a caption with the time in words and the zone, a hairline, and the contact lines or a note about them.",
+  "layout": "Section 977px high at 1440px with 158.4px below. Form about 758px wide, field grid 692px in two 332.6px columns with 22px by 26px gaps. Card about 423px wide, 355px high, at the right edge of the 1319px content, sticky at 96px from the top. Clock about 112px square.",
+  "typography_color": "Card title: League Gothic 54.4px/51.1px #121212. Caption and note: Source Serif 4 13px/18.85px italic #0e3437 with the time in bold sans #121212. Labels: Libre Franklin 13px weight 620. Inputs 16px. Card #00f2fd with grain on page #eae9e4.",
+  "spacing": "Card padding about 32px, clock border 3px with small ticks, inner hairline 1px at 40% ink. Radius 0, no shadow. About 138px of free space between form and card.",
+  "motion": "The hour, minute and second hands turn through a script. The sticky card follows the form until the section ends.",
+  "hover": "Submit button: plate -5px, 5px and arrow 3px in 240ms. The card does not change.",
+  "responsive": "At 390px one column: form first with one 314px field column, then the card at full width and not sticky. Section height 1577px, card title 33.6px/31.6px.",
+  "implementation": "Get the time for the office with Intl.DateTimeFormat and its timeZone, never with the clock of the visitor. Rotate SVG groups around the centre and update once per second. Print the time on the server or leave the caption empty until the script has run. Use position sticky with align-self start.",
+  "libraries": [],
+  "customize": "Safe: clock drawing, card colour, content under the line, open or closed text. Keep the caption with time and zone in words, and keep the card shorter than the form.",
+  "a11y_perf": "Hide the clock drawing and keep the caption as real text. Do not put it in a live region. Update once per second, not every frame, and hide the second hand under reduced motion.",
+  "prompt": "Build the body of a contact page on paper #eae9e4, content 1319px, 158px below. Left: the enquiry form, about 758px wide, in a drawn coupon frame with a small scissors icon on the edge. Its fields use a grid of two 333px columns with 22px row and 26px column gaps; the name spans both. Labels 13px bold above, 16px text, only a 2px bottom line per field. Right edge: a card, 423px wide, cyan #00f2fd with a faint grain, square corners, 32px inside, position sticky at 96px from the top. Card content: a condensed title [The desk] at 54px/51px, #121212; a square clock drawing of 112px with a 3px frame, ticks and three hands; at its right a 13px serif italic caption that states the office time in bold and the name of the time zone; a hairline; then [phone, email, hours] or a short note. The hands show the time in the zone of the office, updated once per second from Intl.DateTimeFormat, and the caption shows the same time as text. The card stays in view until the form ends. At 390px show the form first in one 314px column, then the card at full width without sticky behaviour and with a 34px title. With reduced motion remove the second hand.",
+  "checks": [
+   "The clock shows the time of the office for a visitor in another time zone",
+   "The card stays 96px from the top while the form scrolls",
+   "The time is available as text next to the drawing",
+   "At 390px the card follows the form and does not stick"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-hero-four-channel-tiles-one-accent",
+  "name": "Contact hero with four channel tiles, one of them filled, over a strip of photos",
+  "category": "contact-section",
+  "styles": [
+   "minimal",
+   "light",
+   "photo-led",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "real-estate",
+   "home-services",
+   "hospitality",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "local-business",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "contact page of a local firm with two phone numbers and chat",
+   "page top where the visitor should act before reading"
+  ],
+  "avoid_when": "Avoid with only one or two channels, or when nobody answers the phone.",
+  "purpose": "Answers \"how do I reach you\" in the first screen and points at the preferred channel by colour.",
+  "anatomy": "Left: eyebrow, two-line title, lead. Right: two by two tiles; each tile has a tiny caps label at the top and the number, name or action in large type at the bottom. The chat tile is filled with the accent. A small line with hours and town under the tiles. Below: four photos edge to edge with a place pill on each.",
+  "layout": "Section 1440x483px, padding 64px 56px 96px. Tiles 316px wide, 125px high in the first row and 155px in the second, 12px gap. Photo strip 268px high, 4 columns of 357px with 4px gaps, full bleed.",
+  "typography_color": "Title 92.48px/92.48px weight 600, tracking -3.7px, second line grey. Tile label 11.52px caps weight 600, tracking 2.76px, #6b6b6b. Tile value about 27px weight 500 #0a0a0a, sized by container width. Accent tile #bc6f45 with cream. Photo pill cream with 12.48px weight 600.",
+  "spacing": "Tile padding 20px, radius 4px, border 1px at 15% ink. Pill radius 100px, 12px from the corner.",
+  "motion": "Title and tiles rise 36px and fade in over 900ms cubic-bezier(0.16,1,0.3,1). Strip photos settle from a slight zoom to 1 over 1s.",
+  "hover": "Outline tile fills with #0a0a0a, text turns cream and the label cream at 60%, all over 300ms.",
+  "responsive": "At 390px tiles stay in two columns of 169px; the two phone tiles span both columns. Title 40px/40px. Photos in two by two, 193px wide, 294px high in total.",
+  "implementation": "Make each tile a size container and set the value with clamp(1.05rem, 10.25cqi, ...) so a long number always fits on one line; this is what the source does. Whole tile is a tel, chat or profile link. Long handles need overflow-wrap anywhere, or shorten them; one handle broke in the middle of the word here.",
+  "libraries": [],
+  "customize": "Two to four tiles. Keep exactly one filled tile and the label-over-value order.",
+  "a11y_perf": "Link text should include the channel: \"Call [number]\". Cream on #bc6f45 is about 3.5:1, so keep it large (24px or more) or use the darker #964317. Photos under the hero can be lazy.",
+  "prompt": "Build a contact page top. Left: 11.5px accent caps eyebrow [CONTACT], title at 92px/1.0 semi-bold in two lines, first black, second grey, and a 20.8px lead. Right: a 2x2 grid of link tiles, 316px wide, first row 125px high, second 155px, gap 12px, radius 4px, padding 20px, 1px border at 15% ink. Each tile: label at the top in 11.5px caps with 0.24em tracking, value at the bottom at about 27px medium, sized with container units so it stays on one line. Tiles: [Call number 1], [Call number 2], [Message us] filled with the accent, [Social profile]. Hover fills outline tiles black with cream text in 300ms. Under the tiles a 12.5px line with hours. Below the section, a full-bleed strip of four 4:3 photos with 4px gaps and a small cream pill naming each place. Title and tiles rise 36px and fade in over 900ms, cubic-bezier(0.16, 1, 0.3, 1). At 390px the phone tiles span the full width, the others share a row, the title is 40px and the photos form a 2x2 grid. With reduced motion show all at once.",
+  "checks": [
+   "Phone numbers stay on one line at 1440px and 390px",
+   "Only one tile is filled in the resting state",
+   "Each tile is a working link for its channel",
+   "No handle or number breaks inside a word"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "contact-hero-three-action-cards-on-photo-edge",
+  "name": "Quote page hero with three direct action cards across the photo edge",
+  "category": "contact-section",
+  "styles": [
+   "corporate",
+   "dark",
+   "light",
+   "photo-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "nextjs"
+  ],
+  "industries": [
+   "manufacturing",
+   "infrastructure",
+   "home-services"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "quote page where many people prefer to call",
+   "visit planning page with stacked cards"
+  ],
+  "avoid_when": "Avoid when only one channel is staffed; three cards then promise too much.",
+  "purpose": "Serves people in a hurry before they reach the form.",
+  "anatomy": "Dark product macro photo, large title, one line with the reply time. Three white cards sit across the lower edge: round icon, action name, number or \"fastest reply\" note, arrow. The same card is stacked in one column on the visit page, above a ruled list of facts to send and beside a map card.",
+  "layout": "Hero 1440x498px. Cards 423x98px, 28.8px gap, half outside the photo. Stacked version 650x98px beside a sticky map card (top 146px).",
+  "typography_color": "Title Archivo 79.4px/77.8px weight 600 white. Lead 20.8px/34.3px white at 90 percent. Card title about 17px weight 600 #0a1f3f, note 14px #56677d, icon #1352b8 on #eef2f6.",
+  "spacing": "Card padding 22px 24px, radius 8px, shadow 0 24px 50px -30px at 55 percent navy.",
+  "motion": "Photo settles from scale 1.12 in 2.4s, title rises 22px in 1s, cubic-bezier(0.22,1,0.36,1).",
+  "hover": "The card rises about 5px with a longer shadow in 600ms; its icon disc fills blue with a white icon in 400ms and the arrow moves right.",
+  "responsive": "At 390px cards stack at 350px with 16px gap; hero 586px high, title 40px.",
+  "implementation": "Place the cards inside the hero grid and move them with a negative bottom margin of half their height; add the same amount of padding to the next section.",
+  "customize": "Channels and photo. Keep a time promise only if the team can hold it.",
+  "a11y_perf": "Use real tel, mail and chat links with full names. Test the shadow and card edges on the white half. No photo settle for reduced motion.",
+  "prompt": "Build a contact page hero of 498px height with a dark macro photo of [MATERIAL OR PRODUCT] on #071833. Set a white 79px/78px weight 600 title and one 21px/34px line with the reply time, 56px from the left. Across the bottom edge of the photo place three equal white cards, 423x98px with a 29px gap, so that half of each card lies on the photo and half on the white page. Each card is one link: a 44px round disc in #eef2f6 with a blue (#1352b8) icon, a 17px weight 600 title such as [CALL SALES], a 14px grey line with the number or [USUALLY THE FASTEST REPLY], and an arrow at the right. Radius 8px, padding 22px 24px, shadow 0 24px 50px -30px in navy at 55 percent. On hover the card rises 5px in 600ms, the disc turns blue with a white icon in 400ms and the arrow moves 5px. On load the photo settles from scale 1.12 in 2.4 seconds and the title rises 22px. At 390px stack the cards at 350px width with 16px gaps and use a 40px title. For a visit page reuse the card in a 650px column beside a sticky map card. No movement with reduced motion.",
+  "checks": [
+   "Each card is one link with a clear name",
+   "Cards overlap the photo edge by half their height at 1440px",
+   "The section below does not touch the cards",
+   "At 390px cards are stacked"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/contact",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/events",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-page-end-enquiry-prefilled-topic-two-tone",
+  "name": "Page-end enquiry: two-tone invitation and phone numbers left, form with a prefilled topic right",
+  "category": "contact-section",
+  "styles": [
+   "minimal",
+   "dark",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "real-estate",
+   "finance-lending",
+   "hospitality",
+   "automotive",
+   "home-services"
+  ],
+  "project_types": [
+   "real-estate",
+   "local-business",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "visit request at the end of a product or project page",
+   "advice request at the end of a service page"
+  ],
+  "avoid_when": "Avoid when a booking calendar with real slots exists; then show the calendar.",
+  "purpose": "Turns the end of any page into a request that already knows what the visitor was reading.",
+  "anatomy": "Left: two-tone title that names the item, two-tone lead that says who calls back and when, large phone numbers, a pill button to the chat app. Right, on the section colour without a card: topic select, name and mobile in one row, email and preferred date in one row, message, submit pill, one line on data use with a link.",
+  "layout": "Section 1440x873px on black or 1440x792px on sand. Text column starts at 56px. Form column 644px wide at the right, two field columns with a gap of about 16px.",
+  "typography_color": "Title 60px/62.4px weight 500, tracking -2.4px. Lead 20.8px/31.2px weight 500. Black version: section #0a0a0a, text #f7f6f2, submit is cream with dark text. Sand version: section #e7e3d9, text #0a0a0a. Fields #fbfaf8 with #0a0a0a text at 16px/25.6px weight 450 in both. Labels 14px weight 600, the word optional in normal weight. Data line about 12px.",
+  "spacing": "Section padding 112px 0 on black. Field 48px high, padding 11.2px 16px, radius 4px, inset ring 1px rgba(10,10,10,0.28). Buttons 44px high, radius 100px, padding 0 20px.",
+  "motion": "Text rises and fades once over 0.9s cubic-bezier(0.16,1,0.3,1). Label colour changes over 0.3s, field ring over 0.16s.",
+  "hover": "Field ring turns to the dark ink. Pills change to terracotta #bc6f45 with cream text.",
+  "responsive": "At 390px one column: title 32px/33.3px, lead, numbers, chat button, then all fields full width. Section 1391px high on black, 1109px on sand.",
+  "implementation": "One form component with props for tone, topic list, default topic and item name. The item id travels as a hidden value. Topic uses the native select or an accessible listbox. Date is a native date field with min today. Accept the form without email and message. After sending, replace the form by a confirmation with the callback window.",
+  "libraries": [],
+  "customize": "Tone, topics, fields marked optional and the callback window. Keep name and phone as the only required fields and keep fields light on both tones.",
+  "a11y_perf": "Mark optional fields in the label, as here, so required ones need no star. In the capture the dimmed second phrase of the title is weak on black; use cream at 70 percent or more. Phone numbers are tel links with 44px height. Focus rings must show on black.",
+  "prompt": "Build a reusable enquiry section for the end of product and service pages, in two tones. Dark: background #0a0a0a, text #f7f6f2. Sand: background #e7e3d9, text #0a0a0a. Two columns from 1024px, 112px vertical and 56px side padding. Left: title 60px/62.4px, weight 500, -2.4px tracking, in two tones: [Book a visit] [to item name]; lead 20.8px/31.2px that names the callback hours; two large tel links; a pill link to the chat app. Right: a 644px form directly on the section colour, no card. Row 1: select [I want to], preset by the page. Row 2: [Your name] and [Mobile number]. Row 3: [Email] (optional) and [Preferred date] (optional). Row 4: message (optional), about 130px high. Then a 44px pill [Send enquiry] and a 12px line about data use with a policy link. Fields in both tones: #fbfaf8, dark text 16px, 48px high, radius 4px, 1px inset ring rgba(10,10,10,0.28), dark ring on hover, strong outline on focus. Pills turn #bc6f45 on hover in 0.3s. Text fades and rises once in 0.9s. At 390px stack everything in one column, title 32px/33.3px. Only name and mobile are required. After sending, swap the form for a confirmation that states the next step.",
+  "checks": [
+   "The topic is preset to match the page",
+   "The form can be sent with only name and phone",
+   "Both tones pass contrast for title, lead and labels",
+   "At 390px all fields take the full width",
+   "The date field does not accept past days"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "saas",
+   "ai",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "libraries": [],
+  "id": "contact-problem-question-with-three-essentials-form",
+  "name": "Contact page that asks about the problem: question headline left, long form with three required fields right",
+  "category": "contact-section",
+  "styles": [
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "react",
+   "css-grid"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "demo or rollout request in B2B software",
+   "consultation request where context helps the first call"
+  ],
+  "avoid_when": "Avoid for simple questions; eleven inputs are too many for a general contact page. Hide optional fields behind a second step if the form loses visitors.",
+  "purpose": "Turns the enquiry into a short diagnosis and lowers the fear of a sales trap by saying what will not happen.",
+  "anatomy": "Left: outlined pill label, question headline, paragraph, three rows with a tick disc and a bold lead phrase, two small assurance cards (icon, title, note), one outlined messaging link. Right: white outlined card with eyebrow, title, a line that names the number of essentials, then name, email, company, phone with a help line, two rows of paired selects, a large text field with an example, consent tick, full-width button and a no-purchase note.",
+  "layout": "Main 1280 x 1213px, two columns of about 592px. Form card runs the full height; the left column ends after about 550px. Selects sit in pairs, all other fields take the full width.",
+  "typography_color": "Headline Poppins 54px/57.2px 800, tracking -2.16px, #0b132a. Body 17px/27.2px #3a4560. Card title about 24px 800. Field label 12.5px 700. Optional mark, help and note about 12px #66708c. Tick disc and button #f38b26 with ink symbols.",
+  "spacing": "Page padding 56px 24px 68px. Card radius 20px, border 2px ink, shadow 6px 6px 0 ink. Fields 2px ink border, 12px radius, about 48px tall. Assurance cards 14px radius. Rows 12px apart.",
+  "motion": "Field ring appears over 150ms ease through box-shadow. Nothing else moves.",
+  "hover": "Submit button changes from #f38b26 to #e07512.",
+  "responsive": "At 390px one column: question, reasons, assurances, then the form. All paired selects become full width; the whole page is 3832px tall including the footer.",
+  "implementation": "Native inputs and selects with visible labels. Mark required fields with a star and say \"optional\" on the rest. Keep the left column sticky, which the source does not do and which leaves an empty lower left area.",
+  "customize": "Change questions and choices. Keep three required fields, the example in the text field and the promise under the button.",
+  "a11y_perf": "Tie help and error text with aria-describedby, set autocomplete on name, email, company and phone. Do not preselect consent. Show errors next to the field and keep typed values.",
+  "prompt": "Build a contact page body on #fff7ef, 1280px wide, 56px 24px 68px padding, two equal columns with about 48px between them. Left, sticky at 100px: outlined pill label, a question headline at 54px/57px weight 800 with -2.2px tracking in #0b132a (\"[What is hardest to see or control today?]\"), a 17px/27px paragraph, three rows with a 24px accent disc and tick, each with a bold phrase and a short explanation, then two outlined cards side by side with icon, 13px bold title and 12px note ([response time], [no automatic purchase]), then an outlined pill link to a chat app. Right: white card, 2px ink border, 20px radius, shadow 6px 6px 0 ink, 32px padding. Fields: full name, work email and company as required; phone as optional with a help line; four selects in two pairs; one 110px text area with a concrete example as placeholder; a consent checkbox that starts empty; a full-width pill button in #f38b26, 48px tall; a 12px note that nothing is bought here. Labels 12.5px bold above each field, 2px ink borders, 12px radius. Focus adds a 3px accent ring over 150ms. Hover darkens the button to #e07512. Show errors under the field in words. At 390px use one column, make every field full width and keep the form after the assurances.",
+  "checks": [
+   "Exactly three fields are required",
+   "Consent is not preselected",
+   "Each error is tied to its field",
+   "At 390px all fields are full width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/contact",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-reasons-beside-compact-form-card",
+  "name": "Consultation block: three reasons at the left, compact two-column form card at the right",
+  "category": "contact-section",
+  "styles": [
+   "light",
+   "corporate",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "tax-compliance",
+   "agency",
+   "home-services"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "top of a contact page",
+   "an expert offer at the end of a tool or article"
+  ],
+  "avoid_when": "Avoid under a calculator without repeating what the expert adds; visitors then see only another form.",
+  "purpose": "Gives three reasons to write while the form is already in view.",
+  "anatomy": "Version A, page top on grey: mixed-font heading, one line, three check rows with bold title and note; white form card with a serif italic title, four fields in two columns, one select, a gradient button. Under it a second block for existing customers: serif title, a bordered three-column form with a black button, the word Or, and a large phone pill. Version B, inside a tinted panel: heading, paragraph, four check items in two columns, and a form card with a deep teal button.",
+  "layout": "A: section 1440 x 512px, #f7f7f7, text about 420px, card about 605px. Customer form 1024 x 262px. B: panel 1104 x 382px with 32px padding; check grid 2 columns of 299px with an 8px gap.",
+  "typography_color": "A heading 40px/44px weight 400 tracking 2.4px #101828 with one Cormorant italic word in cyan-green. Customer title Cormorant Garamond 50px/55.6px weight 500. B heading Inter 24px/32px weight 900 #0f172b, text 16px/26px #45556c, checks 14px weight 600.",
+  "spacing": "Card about 12px radius with a wide shadow; fields about 40px high. Panel B: 16px radius, 1px #cde7f0, #e3f1f7 at 60%. Black button 350 x 40px, full radius.",
+  "motion": "Static. Buttons declare 150ms to 300ms transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px A is 602px high with a 36px/44px heading, the customer block 967px with a 30px/36px title. B is 618px high, 16px padding, checks in one column of 324px, heading 20px/28px.",
+  "implementation": "One form component with a columns prop. Separate new and existing customers with a short choice at the top instead of two forms on one page. Phone pill is a tel link. Reuse the same component in the tinted panel.",
+  "libraries": [],
+  "customize": "Reasons, select options and accent. Keep three or four reasons and at most five fields.",
+  "a11y_perf": "The source uses placeholders as labels; add visible ones. Set autocomplete on every field. Consent text must be readable at 12px or more.",
+  "prompt": "Build a consultation section with two uses.\n\nPage-top use: background #f7f7f7, 64px padding, container 1160px, two columns (420px text, 605px card, gap fills the rest). Text: heading 40px/44px in a light grotesque with 2.4px tracking and one word in a bold serif italic in the accent; one 16px line; three rows with a 20px round check, an 18px weight 700 title and a 14px note, 20px apart. Card: white, 12px radius, 24px padding, large soft shadow, a small serif italic title, then a grid of two columns with a 16px gap for name, phone, email and company, a full-width select for the topic, and a centred button 40px high.\n\nPanel use inside a tool page: container 1104px, background #e3f1f7 at 60%, 1px #cde7f0 border, 16px radius, 32px padding, heading 24px/32px weight 900, paragraph 16px/26px #45556c, four check items in two columns at 14px weight 600, and the form card at the right with three fields and a #0a5468 button.\n\nFields: visible 13px label, 44px high, 1px #d1d5dc border, 6px radius, 2px accent focus ring. Errors as text below the field. After sending, replace the form with a message that states the reply time.\n\nUnder the page-top use add one row for existing customers: a short line and a large pill with the phone number as a tel link.\n\nAt 390px use one column: heading 36px/44px, reasons, then the card with one field per row and a full-width button. No entrance animation.",
+  "checks": [
+   "Every field has a visible label and an autocomplete value",
+   "The form is fully visible at 1440 x 900 without scrolling",
+   "At 390px fields are one per row",
+   "The success state states when a reply comes"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/contact-us",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/moowr-duty-deferment-calculator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-routing-cards-overlap-dark-band",
+  "name": "Routing cards hanging out of a dark band, followed by an offices strip",
+  "category": "contact-section",
+  "styles": [
+   "corporate",
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "send visitors to sales, product or technical support",
+   "three audience entry points under a hero"
+  ],
+  "avoid_when": "Avoid when the three cards lead to the same form; the choice is then false.",
+  "purpose": "Routes each visitor to the right team before they write a message to the wrong one.",
+  "anatomy": "Navy band with a two-line centred heading. Three white cards start inside the band and end below it. Each: round white disc with a two-colour icon, title, text and a blue text link with an arrow. Below, one wide white card with a soft shadow lists offices in three columns with flags and fading vertical rules.",
+  "layout": "Section 535px high; the band covers about 375px and cards hang about 120px below it. Cards 317x346px, 30px gap, 1010px row. Offices strip 1010px wide and about 220px high.",
+  "typography_color": "Heading 25.6px/30.7px weight 600 white. Card title 17.9px weight 600 #051441. Text 14px/23.8px #333c60. Link 14px weight 500 #0036d9.",
+  "spacing": "Card padding about 32px, radius 8px, 1px #d4d8f3 border. Disc about 80px with shadow 0 0 40px rgba(1,29,112,0.15). Offices shadow 0 20px 40px rgba(0,54,217,0.1).",
+  "motion": "Static; transitions of 300 and 500ms are set on links and cards.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px cards stack in one column and the dark band stays behind the heading and the first card.",
+  "implementation": "Paint the band as a pseudo-element with a fixed height behind the grid instead of negative margins. Push each link to the card foot with margin-top: auto; the source leaves links at slightly different heights.",
+  "libraries": [],
+  "customize": "Icons, card count (2 to 4) and band colour are free. Keep between a quarter and a half of the card outside the band.",
+  "a11y_perf": "Link texts must differ, such as \"Contact sales\", so they make sense out of context. Hide the flags or name the country.",
+  "prompt": "Build a routing section for a contact page. A navy #051441 band, full width and 375px high, carries a centred two-line heading, 26px/31px weight 600 white, 40px from its top. Three white cards sit in a 1010px row, 317x346px each, 30px gap, and hang 120px below the band. Card: radius 8px, 1px #d4d8f3 border, padding 32px, left aligned; an 80px white disc with shadow 0 0 40px rgba(1,29,112,0.15) holding a two-colour icon; title 18px/22px weight 600 #051441; text 14px/24px #333c60; and at the foot, aligned across all cards, a text link in #0036d9, 14px weight 500, with a small diagonal arrow. On hover or focus-within the border turns #0036d9 and the arrow moves 3px up and right over 300ms ease. Under it, an offices strip: one white card, radius 8px, shadow 0 20px 40px rgba(0,54,217,0.1), three columns separated by vertical rules that fade out at the top, each with a flag, country in uppercase 16px weight 600, and an address at 14px/21px. At 390px stack the cards with 16px gaps, keep the band behind the heading and half of the first card, and stack the offices with horizontal rules.",
+  "checks": [
+   "All three links share one baseline at 1440px",
+   "Cards extend below the band at every width",
+   "At 390px offices stack in one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/contact-us",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-single-channel-band-map-half",
+  "name": "One-channel contact band, with a half-width map variant",
+  "category": "contact-section",
+  "styles": [
+   "minimal",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "tailwind",
+   "nextjs",
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "company that answers by email only",
+   "press or office address beside a map"
+  ],
+  "avoid_when": "Avoid when customers need fast help; add opening hours, a phone line or chat with expected answer times.",
+  "purpose": "Gives one clear way to get in touch without a form to fill in.",
+  "anatomy": "Variant one: under a photo title band, a pale strip with the address as grey text and one red button. Variant two: two equal halves, a centred contact name, email link and postal address at left, an edge-to-edge map at right.",
+  "layout": "Strip 252px tall at 1440px with 64px by 16px padding, centred. Map variant 350px tall, two 720px halves without a gap.",
+  "typography_color": "Address line neo-grotesque 18px/28px 400 #737378 on #fafafc. Map variant 16px/24px #2d2d32 on #ffffff, email #e31b3b. Button 16px/24px #fafafc on #e31b3b.",
+  "spacing": "Button 164 by 48px, 12px 32px padding, 4px radius. No borders.",
+  "motion": "Static. Nothing enters or loops.",
+  "hover": "The email link gains an underline.",
+  "responsive": "At 390px the strip is 248px tall. The map variant stacks to 590px with the text first.",
+  "implementation": "Show the address as text next to the mail link so it can be copied, and add a copy button. Replace the live map with a static image that links to directions, and load the interactive map only on click.",
+  "libraries": [],
+  "customize": "Safe: channel, map side, strip height. Keep one filled button.",
+  "a11y_perf": "An embedded map is heavy and sets third-party cookies, so load it after consent. Title the iframe. State the expected answer time in text.",
+  "prompt": "Build a minimal contact block in two variants. Variant A, a strip under a photo title band: #fafafc fill, 64px vertical padding, everything centred. One 18/28 line in #737378 with the contact address as selectable text and a small copy button, 16px below it a red #e31b3b button, 48px tall, 32px side padding, 4px radius, white 16px label, that opens a new email. Under it a 14/20 line that states the expected answer time and opening hours. Variant B, for an office or press contact: a row 350px tall split into two equal halves without a gap. Left half: white, centred text at 16/24 in #2d2d32 with role, email link in #e31b3b (underlined on hover) and a postal address in an address element. Right half: a static map image that fills the half with cover fit, a pin, and a link named \"Open directions\"; the interactive map loads only after a click. No animation. At 390px variant A keeps its layout with 16px side padding; variant B stacks with the text block first (48px padding) and the map below at 350px height. Copying the address shows \"Copied\" for two seconds and announces it.",
+  "checks": [
+   "The address can be selected and copied",
+   "No map script loads before a click",
+   "The answer time is stated",
+   "At 390px the text comes before the map"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/help/contact",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/news",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-single-panel-details-left-form-right",
+  "name": "Contact panel with icon details at left and a three-field form at right",
+  "category": "contact-section",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "whole contact page in one block",
+   "small company with one address, one number and one mailbox"
+  ],
+  "avoid_when": "Avoid when messages go to different teams; add a topic field or separate cards then. Avoid the page without a heading, as in the source, where the first thing is an address.",
+  "purpose": "Puts every way to get in touch and the form in one frame that fits a laptop screen without scrolling.",
+  "anatomy": "One bordered panel. Left column: three groups, each a violet icon, a bold label and one or more lines of small grey text. Right column: form title, one sentence, name, email and message fields, a filled button at the left.",
+  "layout": "Section 1440px by 900px. Panel 1152px by about 538px, from y 161. Details column 319px; form fields 702px wide starting 416px from the panel edge. Field heights 56px, 56px and 128px with 16px between them.",
+  "typography_color": "Label 16px, 600, white. Details 14px/20px #a1a8b3. Form title about 22px bold white, sentence about 16px #a1a8b3. Field label 16px #a1a8b3. Button 16px/28px, 600, white on #8b5cf6. Page #0f1419, panel #1e2328, fields #252a31, icons #8b5cf6.",
+  "spacing": "Panel radius 16px, border 1px solid #374151, shadow 0 8px 32px rgba(0,0,0,0.4). Detail groups 140px high with 16px padding. Form inset about 32px at the right. Field radius 4px, border 1px solid #374151. Button 145px by 52px, padding 12px 32px, radius 8px.",
+  "motion": "Floating field labels move over 0.2s cubic-bezier(0, 0, 0.2, 1). Button colours change over 0.25s cubic-bezier(0.4, 0, 0.2, 1). No entrance animation.",
+  "hover": "Button goes from #8b5cf6 to #7c3aed and its shadow rises one elevation step.",
+  "responsive": "At 390px it is one column, 990px high: details first, then the form at about 308px wide. The panel starts under the 80px bar there, so add top padding, and put the form before the address.",
+  "implementation": "Grid 320px 1fr with a 64px gap, one form element with native validation. Link the number with tel: and the mailbox with mailto:. After sending replace the form with a confirmation in the same panel and move focus to it; the sent and error states were not captured.",
+  "libraries": [],
+  "customize": "Change the detail groups and accent. Keep one shared frame, one button and at most four fields.",
+  "a11y_perf": "Set autocomplete name and email. Show errors next to the field and link them with aria-describedby. White on #8b5cf6 is 4.2:1, so use #7c3aed. Protect the form with a honeypot or server check, not a puzzle.",
+  "prompt": "Build a contact page block on #0f1419 that fits a 1440 by 900 screen. Above it an h1 [CONTACT TITLE], 40px/48px bold white, 104px from the top. Then one panel, 1152px wide, centred: #1e2328, 1px solid #374151, 16px radius, 48px padding, shadow 0 8px 32px rgba(0,0,0,0.4). Grid: a 320px column, a 64px gap and a flexible column. Left: three groups 40px apart, each a 24px icon in #a78bfa, 16px gap, label [ADDRESS], [PHONE], [EMAIL] in 16px weight 600 white and the value below in 14px/20px #a1a8b3; phone and email are links that turn #a78bfa on hover. Right: h2 [WRITE TO US] 22px bold white, one line 16px #a1a8b3, then fields name and email, 56px high, and message, 128px high, 16px apart, fill #252a31, 1px #374151 border, 4px radius, floating label that shrinks to 12px in 200ms, focus border 2px #a78bfa. Button [SEND], left aligned, 145px by 52px, 8px radius, #7c3aed, white 16px weight 600, one step darker on hover in 250ms. Errors appear under their field in 14px #fca5a5; success replaces the form with [THANK YOU] and receives focus. At 390px use one column with the form first, 16px padding, a full-width button and 104px of space above the block so the 80px bar never covers it.",
+  "checks": [
+   "The panel is never covered by the fixed bar at 390px",
+   "Phone and email are working links",
+   "Each error is linked to its field",
+   "The whole block fits in 900px height at 1440px width",
+   "No sideways scroll at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/contact",
+    "access": "public"
+   },
+   {
+    "site": "client-site-02",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-split-channels-form-card",
+  "name": "Contact section with channel list, office card and a two-column form",
+  "category": "contact-section",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "Main contact page of a service firm",
+   "Enquiry block at the end of an article"
+  ],
+  "avoid_when": "Avoid all nine fields for a first contact on phones; ask for name, phone and service first and collect budget and timeline later.",
+  "purpose": "Offers direct channels for people in a hurry and a structured brief for people who can wait, without making either side look secondary.",
+  "anatomy": "Left: heading with one gradient word, a short text, three channel rows with a round coloured icon, title, link and note, an office card with a blue outline, and round social buttons. Right: a raised form card with a title, paired fields, a full-width service select, paired budget and timeline selects, a textarea, a wide gradient button, a hairline and three small reassurance items.",
+  "layout": "1216px container. Left column about 457px, right card about 709px wide with an inner grid of two 302px columns and a 24px gap. Full-width rows are 628px. Section 1097px tall. The article version puts three 304px channel tiles in a row above the form.",
+  "typography_color": "Heading: Plus Jakarta Sans 30px/36px bold #111827. Labels about 14px medium #374151; inputs 16px. Channel icons: gradients in blue, red-orange and green, white glyphs. Office card: #eff6ff with a #60a5fa border. Submit: gradient from #1e40af to #ef4444 with white semibold text.",
+  "spacing": "Label and field together 78px tall, field about 48px with 12px radius and 1px border. Textarea group 156px. Section padding 112px. Form card about 40px padding, 24px radius and a wide soft shadow. Channel tile version: 90px tall, padding 20px, radius 16px.",
+  "motion": "Static. Fields and buttons change state over 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Fields and channel rows transition all properties over 300ms and icons transition transform over 150ms; end values were not measured.",
+  "responsive": "At 390px the section is 2234px tall with 80px padding. The form becomes one column of 272.5px fields with a 24px gap, below the channel list.",
+  "implementation": "Native inputs in a CSS grid where full-width fields span both columns. Use tel, email and autocomplete attributes, validate on blur, and keep the sent state in the same card. The hard part is trust: show an inline error next to the field and never clear the form after a failed send.",
+  "libraries": [],
+  "customize": "Change channels, field list and gradient. Keep pairs for short fields and full rows for long ones, plus one clear submit button.",
+  "a11y_perf": "Labels stay visible above fields. Mark required fields in text and with the required attribute. Set 16px input text to prevent zoom on iOS. White text on the middle of a blue to red gradient needs a contrast check.",
+  "prompt": "Build a contact section in a 1216px container with 112px vertical padding and two columns: about 457px for channels and about 709px for a form card, 48px apart. Left: a 30px/36px bold heading, a 16px/24px line in #4b5563, then three rows with a 44px round gradient icon in blue, orange and green, a 16px medium title, the [channel link] in blue and a 12px grey note about response time. Below: an office card on #eff6ff with a 1px #60a5fa border and 12px radius, then three 40px round social buttons. Right: a white card with 40px padding, 24px radius and shadow 0 20px 25px -5px rgba(0,0,0,0.1). The form grid has two 302px columns and a 24px gap: name and phone, email and company, then a full-width service select, budget and timeline selects, and a full-width textarea 120px tall. Labels are 14px medium above 48px fields with 12px radius and a 1px #d1d5db border. On focus the border turns #2563eb with a 3px ring at 20% over 300ms. The submit button is full width, 56px tall, pill shaped, with a gradient from #1e40af to #ef4444. Under a hairline show three small reassurance items with icons. Show errors under each field in red #dc2626 text and keep typed values after a failed send. At 390px use one column, 80px section padding and full-width fields.",
+  "checks": [
+   "Every field has a visible label",
+   "A failed submit keeps all values and moves focus to the first error",
+   "At 390px fields form one column without sideways scroll",
+   "Phone and email fields open the right mobile keyboard"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-split-info-cards-short-lead-form",
+  "name": "Contact split with info cards and a four-field lead form card",
+  "category": "contact-section",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "rotate"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "framer-motion"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "developer-tools"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "B2B contact page",
+   "lead capture with several contact routes"
+  ],
+  "avoid_when": "Avoid when you need long project briefs; the form has no message field.",
+  "purpose": "Gives people three direct routes on the left and a very short form on the right, with response facts to lower the risk of writing.",
+  "anatomy": "Left: heading with a gradient word, lead, a stack of contact cards (gradient icon tile, small label, bold value, one line of help), then a tinted card with three short facts. Right: white form card with icon, title and promise line, four inputs with leading icons in two columns, and a full-width gradient submit button.",
+  "layout": "Two columns of about 536px with a 64px gap; section 1014px tall with 80px padding. Inputs in two columns inside the card. Facts row: three 154px columns with a 16px gap.",
+  "typography_color": "H2 Space Grotesk 30px/36px 700 #111827. Body Manrope 16px/24px #4b5563. Labels in cards about 14px #6b7280, values 16px 600. Placeholder about #9ca3af.",
+  "spacing": "Form card about 32px padding, 24px radius, shadow 0 20px 25px -5px black at 10% plus a wide cyan glow behind. Info cards 20px padding, 12px radius, 1px solid #f3f4f6. Facts card 24px padding, 16px radius, gradient #ecfeff to a teal tint, 1px #cffafe.",
+  "motion": "Info cards and the facts card reveal from opacity 0 and translateY(20px) in order. The submit button holds a hidden spinner that turns once per second while sending.",
+  "hover": "Info cards have border and icon-scale transitions of 150ms; end values were not measured.",
+  "responsive": "At 390px one column, 1720px tall; the facts row stays three across at 92px each. The form follows the contact cards.",
+  "implementation": "Give each input a real label, visible or visually hidden; the source relies on placeholders, and two of them are cut off at desktop width. Let the form card size to its content or make it sticky, since the left column is about 400px taller. Validate on the server and keep the button width fixed while the spinner shows.",
+  "libraries": [
+   {
+    "name": "React Hook Form",
+    "why": "Small and enough for four fields with inline errors; recommended, not detected."
+   }
+  ],
+  "customize": "Safe: number of info cards, field count up to five. Keep the form shorter than the left column and the submit button full width.",
+  "a11y_perf": "Placeholders are not labels: add them. Announce success and errors in a live region. Use autocomplete values for name, email, company and phone. Phones should show the form before the info cards.",
+  "prompt": "Build a contact section on white, 80px vertical padding, 1136px content, two columns with a 64px gap. Left: a 30/36 bold heading with one gradient word, a 16/24 lead, then stacked info cards (white, 1px #f3f4f6, 12px radius, 20px padding) with a 48px gradient icon tile, a 14px grey label, a 16px semibold value and one help line. Finish with a tinted card (gradient #ecfeff to pale teal, 16px radius, 24px padding) holding three centred facts in equal columns. Right: a white form card, 24px radius, 32px padding, shadow 0 20px 25px -5px black at 10% and a wide soft cyan glow, sticky 112px from the top. Inside: icon, title and a response-time promise; four inputs in two columns (name, work email, company, phone) with visible 14px labels, 48px height, 12px radius, 1px #e5e7eb border and a leading icon; then a 56px full-width gradient submit button with an arrow. While sending, show a spinner in place of the arrow and keep the width. Show inline errors under fields and a success message in the card. Reveal left cards upward 20px in sequence. At 390px stack with the form first and one input per row. Respect reduced motion.",
+  "checks": [
+   "Every input has a programmatic label",
+   "No placeholder or label is cut off at 1440px or 390px",
+   "Submit shows progress without changing width",
+   "Errors are announced to screen readers",
+   "At 390px inputs are one per row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/contact",
+    "access": "public"
+   }
+  ]
+ }
+]

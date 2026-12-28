@@ -1,0 +1,915 @@
+[
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "comparison-before-after-cards-solid-header-bars",
+  "name": "Before and after cards that differ only in header bar and tint",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "saas",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "tool that replaces manual work",
+   "first section after a hero"
+  ],
+  "avoid_when": "Avoid when the two lists have different lengths or when a rival product is named.",
+  "purpose": "Lets readers compare the manual way and the product way line by line.",
+  "anatomy": "Centred title with one phrase in the accent, one line, then two equal cards. Each card opens with a solid bar that holds a round icon and a label: grey with a cross at the left, blue with a tick at the right. Five short bullets per card. One small line with a shield icon closes the section.",
+  "layout": "Section 1440x605px, padding 80px 80px 40px. Head 1280x86px, cards row 1280x318px, closing line 592x21px, 30px between them.",
+  "typography_color": "Title Montserrat 36px/44px weight 800 in #141414 and #104ce4. Line 18px/26px weight 500 #5b5b5b. Left bar a grey-blue of about #8f98b3, right bar #104ce4, labels white. Right card has a very pale blue tint.",
+  "spacing": "Bars sit inside the card with a small margin and about 8px radius. Cards about 12px radius with a thin pale border.",
+  "motion": "No motion measured in this section.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px padding is 40px 30px 20px, gap 24px, title 24px/30px and the section 962px high, so the cards stack.",
+  "implementation": "Two lists in a two-column grid with equal rows. Keep both lists the same length, so opposite lines share a baseline.",
+  "customize": "Labels, bullets and accent. Keep one neutral and one coloured bar.",
+  "a11y_perf": "Mark each card up as a heading with a list. Icons repeat the label, so hide them. White on the grey bar needs a darker grey to reach 4.5:1.",
+  "prompt": "Build a before and after section on white with 80px top and side padding and 40px bottom padding. Centre a 36px/44px weight 800 title in #141414 whose key phrase is #104ce4, and under it one 18px/26px line in #5b5b5b. After 30px place two equal cards side by side, 24px apart, inside a 1136px wide row. Each card has 12px radius, a 1px #e1e7f2 border and 16px padding, and starts with a solid 48px bar with 8px radius: the left bar is grey-blue #667093 with a cross icon and [BEFORE], the right one #104ce4 with a tick icon and [WITH PRODUCT], both 16px weight 700 white. Under each bar put five bullets at 16px, one line each, 24px apart. Line n at the left describes the manual task and line n at the right its replacement, and both sit on the same baseline. Give the right card a #f0f4fd fill and leave the left one white. Close with one centred 14px line and a small shield icon. No animation. At 390px stack the cards, before first, with a 24px title and 30px side padding.",
+  "checks": [
+   "Both cards have the same number of lines",
+   "Opposite lines share a baseline on desktop",
+   "Bar labels reach 4.5:1 contrast",
+   "At 390px the before card comes first"
+  ],
+  "sources": [
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-buyer-question-rows-highlight-column",
+  "name": "Plan comparison table whose rows are buyer questions, with one tinted column",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three plans with ten to fifteen differences",
+   "buyers who do not know the technical feature names"
+  ],
+  "avoid_when": "Avoid when most rows are equal across plans; list the differences only.",
+  "purpose": "Turns features into questions the buyer already has, so the right column is easy to pick.",
+  "anatomy": "Centred heading. Table with a tinted header: first cell names the column, then three plans with old price, saving tag and price. Rows: bold question with a small feature name under it, then a check in a round tint, a dash, or one or two words. The recommended column is tinted from top to bottom. An amber note with the main limitation closes the block.",
+  "layout": "Table 974px wide, 12 rows of 67px, section 1179px high at 1440px with 72px padding. First column about 48%, plans share the rest.",
+  "typography_color": "Heading Inter 36px/40px weight 900 tracking -0.9px #0f172b. Question 14px weight 700 #1d293d, feature 14px #62748e. Header prices 16px weight 900 #0a5468. Check green on a #0bbf6a tint at 15%.",
+  "spacing": "Outer radius 16px, thin blue-grey border, row hairlines #f1f5f9. Header fill #cde7f0 to #e3f1f7. Note: 1px amber border on a pale yellow fill, 12px radius.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it stays a table: section 1440px high with 32px padding and a 24px/32px heading. Cell text wraps to two lines.",
+  "implementation": "A real table with scope on row and column headers. Tint the recommended column with col or a class on cells. Keep the plan header sticky below the site header so prices stay in view. Values are text or an icon with hidden text.",
+  "libraries": [],
+  "customize": "Rows, tint and note. Keep questions under about 35 characters and only one tinted column.",
+  "a11y_perf": "Checks and dashes need the words included and not included. Do not set the question in light grey. At 390px keep three plan columns at 64px or more, or switch to one plan with a selector.",
+  "prompt": "Build a plan comparison as a semantic table, max-width 974px, centred, 16px radius, 1px #cde7f0 border, overflow clip, white.\n\nHeader row: tinted #e3f1f7, position sticky below the site header. First cell \"{Your question}\" at 14px weight 700 #0a5468. Three plan cells, centred: plan name 14px weight 700, old price struck at 12px beside a saving tag on #fef3c6, price 16px weight 900 #0a5468.\n\nBody: up to 12 rows, 67px high, 1px #f1f5f9 lines, 16px side padding. The row header holds the buyer's question in plain words, 14px weight 700 #1d293d, and under it the feature name at 13px #62748e. Plan cells are centred: a green check inside a 24px round tint, a grey dash in the same size, or one or two words at 14px weight 700 #0a5468 when the level differs (\"{Basic check}\", \"{Full check}\"). Every icon has visually hidden text.\n\nThe recommended column has a continuous #e3f1f7 tint at 60% from header to last row. Below the table place a note with the main limitation: 1px #fde68a border, #fffbeb fill, 12px radius, 16px padding, 14px text, centred.\n\nAt 390px: first column 45%, plan columns equal, 8px cell padding, text 13px, header still sticky. If a label does not fit, wrap to two lines; never scroll the page sideways. No animation.",
+  "checks": [
+   "Every icon cell has a text equivalent",
+   "The plan header with prices stays visible while the rows scroll",
+   "The recommended tint runs through the full column",
+   "At 390px all three plans are visible at once"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-page-answer-first-table-choose-if-verdict",
+  "name": "Product-versus-product page: short answer, tables, choose-if cards, verdict and questions",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "accordion"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "search landing page for \"[product] vs [rival]\"",
+   "migration page for users of another tool"
+  ],
+  "avoid_when": "Avoid when you cannot check the rival facts or keep them current; old prices damage trust and may be unlawful.",
+  "purpose": "Answers the comparison in the first paragraph, then backs it with facts, including when the other product is the better choice.",
+  "anatomy": "Breadcrumb, caps topic pill, H1, a white answer box with a blue line at its left, a filled and an outlined button. Then a feature table with three columns, two short description cards, a price table with a dated source note, two \"choose A if / choose B if\" cards with three bullets each, a tinted verdict panel, native question rows and the footer.",
+  "layout": "Container 1208px. Hero 315px tall. Table 1206px wide with 48px rows, eight rows, 492px in all. Choose-if cards about 284px wide. Verdict panel 1208 x 178px.",
+  "typography_color": "H1 Plus Jakarta Sans 50px/54px 700. H2 32px 700, tracking -0.5px. Answer 17px/27px #020617. Table 15.5px, criterion 600 to 700, positive cells 600 #16a34a with a tick. Pill 12.5px 700 caps #0046e6. Verdict 17px/29px #1e293b on #f8fafc. Lines #cbd5e1.",
+  "spacing": "Answer box about 18px 24px with a 3px #0046e6 left line. Table wrap radius about 14px. Cards radius 16px, shadow 0 8px 24px #020617 at 9%. Verdict padding 22px, radius 16px, border 1px #b9cbee. Question rows 65px high, 12px apart, radius 12px.",
+  "motion": "Static. Cards and buttons declare 200ms ease transitions.",
+  "hover": "Filled button lifts 2px and its shadow grows from 0 14px 30px to 0 18px 40px. The outlined button takes a blue line and text. Linked cards lift 3px.",
+  "responsive": "At 390px H1 32px/35px, H2 24px. The table wraps text in its cells and grows to 721px. The cards stack.",
+  "implementation": "Generate the page from one data file per rival with facts, prices, source links and the date of the last check, and print that date under the price table. Use a real table with scope attributes. Make the first column sticky and let the table scroll sideways on narrow screens.",
+  "libraries": [],
+  "customize": "Change criteria, prices and colours. Keep the answer box at the top, a fair \"choose the other if\" card and the dated note.",
+  "a11y_perf": "Do not mark wins by green colour only; add a tick and words. Add FAQ and breadcrumb structured data. Everything can be static HTML. Let the choose-if cards fill the row; at 284px they leave half the width empty.",
+  "prompt": "Build a comparison page for \"[Product A] vs [Product B]\" in a 1208px container. Order: breadcrumb; caps topic pill; H1 at 50px/54px weight 700; an answer box, white, 3px #0046e6 line at the left, padding 18px 24px, 17px/27px text that says in two sentences who should pick which; a filled and an outlined button. Next an H2 at 32px and a table with three columns (criterion, A, B), rows 48px, 15.5px text, criterion bold, cells where A is stronger in #16a34a with a tick. Then two description cards, a price table and under it a line \"Prices checked on [date]. Sources: [link], [link]\". Then two equal cards \"Choose A if\" and \"Choose B if\" with three bullets each, radius 16px, shadow 0 8px 24px black at 9%. Then a verdict panel on #f8fafc, 1px #b9cbee border, radius 16px, padding 22px. End with three to six native disclosure questions, 65px rows, 12px gaps. At 390px: H1 32px, H2 24px, cards stack, tables scroll sideways with a sticky first column. Read all facts from one data file with a check date.",
+  "checks": [
+   "The answer is readable without scrolling at 1440 x 900",
+   "Every price has a source link and a date",
+   "The page names at least one case where product B is better",
+   "At 390px the page itself does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-plain-problems-vs-gradient-answers-result-bar",
+  "name": "Plain problem card beside a warm answer card that ends in a result bar",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "before and after for a service or tool",
+   "landing page that must name the pain first"
+  ],
+  "avoid_when": "Avoid for feature-by-feature comparison with a named rival; use a table.",
+  "purpose": "Lets the eye feel the difference before reading: one dull list, one warm list with an outcome.",
+  "anatomy": "Centred serif title and line. Two equal cards. Left: white, a red alert icon tile and a small title, then six short pains with red dots. Right: warm gradient, a white pill with a tick and the solution name, then six matching gains, each with a tinted icon tile, and a solid green bar at the bottom that states the result.",
+  "layout": "Two cards of about 620px with a gap of about 32px in a 1280px container; the section is 740px high. Gains are 40px rows with 15px gaps, 558px wide. Result bar 558x56px.",
+  "typography_color": "Pains about 13px #333333 with red dots. Gains about 15px medium black. Result bar: 16px medium white on #00c950. Title serif 42px/50px. Right card: a diagonal gradient from pale peach to pale yellow (read from the image).",
+  "spacing": "Cards radius about 14 to 24px, padding about 32px, left border 1px pale grey. Result bar padding 16px 26px, radius 14px. Icon tiles about 40px, radius 10px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px cards stack, pains first, 1254px high.",
+  "implementation": "Two-column grid. In the source the left list ends far above the right one and leaves a hole; use the same row height in both lists so pain and gain line up pair by pair. Keep the two lists parallel in content.",
+  "libraries": [],
+  "customize": "Hues and row count (four to six) are free. Keep one dull and one warm card and only one result bar.",
+  "a11y_perf": "White on #00c950 is about 2.2:1; use a darker green such as #0a7a3a. Do not rely on red and green alone; headings must say problem and solution.",
+  "prompt": "Build a problem and solution comparison in a 1280px container on white. Centre a serif title 42px/50px and one 18px line. Below, two equal cards, about 620px wide and 32px apart, equal in height. Left card: white with a 1px #e5e2de border, radius 20px, 32px padding. It starts with a 40px pale red icon tile and a 16px medium title, then six short pains in 15px #3b3b3b, each with a small red dot. Right card: a gradient at 135deg from #ffe0b8 to #fdf3cf, no border, same radius and padding. It starts with a white pill that holds a tick and the solution name, then six gains in 15px medium black, each with a 40px white-tinted icon tile. Use the same row height of 40px and 15px gaps in both lists so that pain one stands beside gain one. The right card closes with a full-width bar, 56px high, radius 14px, solid #0a7a3a with 16px medium white text that states the result in one short sentence. No hover and no motion. At 390px stack the cards with 20px between them, pains first. Give both cards real headings, and write each pair about the same topic so the lists can be read across.",
+  "checks": [
+   "Each pain has a matching gain in the same row",
+   "Both cards have equal height at 1440px",
+   "Result bar text passes 4.5:1",
+   "At 390px the problem card comes first"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/voip-phone-system-pl",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-table-dark-own-column",
+  "name": "Three-way comparison table with the own column in solid dark",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "swipe"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general",
+   "finance-lending"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "own service against freelancer and large agency",
+   "plan or product comparison with short facts",
+   "price ranges by project size with a realistic timeline"
+  ],
+  "avoid_when": "Avoid when claims cannot be proven or when cells need long text.",
+  "purpose": "Lets a buyer check a decision by factor and find the recommended option without reading headers.",
+  "anatomy": "One rounded panel with a table. Columns: factor, own offer, option two, option three. The own column has a dark fill from header to last row, an accent header text and a check before each value. Other columns are plain grey text. Price-range variant: the same panel without a dark column, with project size, two currency columns and a timeline, and a small note under the table that says where the numbers come from.",
+  "layout": "Table 1318px wide with seven rows of 57px plus header. Factor column about 17%, own column about 31%, the other two about 26% each. Section 1440x861px with 99px padding.",
+  "typography_color": "Factor 15.2px w600 #0b0f15. Own column #eceae4 w500 on #0b0f15, checks #0aa2b5. Others #5f6570. Header Inter 11.2px w550 uppercase.",
+  "spacing": "Cell padding about 16px 24px, row lines 1px rgba(11,15,21,0.1), panel radius about 18px with a 1px border on #faf9f6.",
+  "motion": "The whole table fades up 28px over 1.05s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the table keeps its rows and scrolls sideways inside the panel; round edge buttons appear to show that more columns exist. Section height 930px.",
+  "implementation": "Real table with caption, thead and scope attributes. Fill the own column with a class on its cells or a col element. Make the wrapper the only scroll area, with the first column sticky at the left on phones.",
+  "libraries": [],
+  "customize": "Rows (5 to 9), options and accent. Keep one dark column and short values.",
+  "a11y_perf": "Scroll wrapper needs tabindex 0, a role of region and a label. Checks are decoration; the value text says it all. Keep grey text at 4.5:1.",
+  "prompt": "Build a comparison table in a 1320px shell on #f2f0ea, inside a panel with 18px radius, 1px rgba(11,15,21,0.1) border and #faf9f6 fill. Four columns: factor 17%, our offer 31%, option two 26%, option three 26%. A header row and seven rows of 57px with 16px 24px cell padding and hairlines. The \"our offer\" column is filled #0b0f15 from header to the last row without gaps; its header is accent #0aa2b5 at 11.2px uppercase, its values are #eceae4 at 15.2px weight 500 with a small accent check in front. The factor column is weight 600 in #0b0f15. The other two columns are #5f6570. Use a real table with caption, thead and scope. The panel fades in and rises 28px over 1.05s cubic-bezier(.16,1,.3,1), once. At 390px keep the table structure with a minimum width of about 720px, let only the panel scroll sideways, keep the factor column sticky at the left with a small shadow, and show a round arrow button at the right edge that scrolls one column. Start with the own column in view. The scroll area can be reached by keyboard. Under reduced motion remove the fade.",
+  "checks": [
+   "Dark column has no breaks between rows",
+   "Only the panel scrolls sideways at 390px",
+   "Factor column stays visible while scrolling",
+   "Table has header scopes and a caption"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-table-gradient-winning-column",
+  "name": "Market comparison table with one continuous gradient column",
+  "category": "comparison",
+  "styles": [
+   "bold-color",
+   "corporate",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "travel-logistics",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "own product against two generic market types",
+   "pitch page that needs one memorable table"
+  ],
+  "avoid_when": "Avoid when the reader must weigh the options fairly, such as an internal decision paper; the gradient column prejudges.",
+  "purpose": "Compares categories instead of named rivals and makes the preferred column the only coloured object in view.",
+  "anatomy": "Eyebrow with icon, large centred heading, then a white table with five columns: narrow icon cell, capability, two market types, own column. The own column is one vertical blue gradient from the header to the last row with white bold answers.",
+  "layout": "Table 1008px wide, six body rows of 68px. Icon column about 110px, own column about 282px. Section 775px high on a pale blue wash with a soft glow under the table.",
+  "typography_color": "Heading Gilroy 36px/41.4px weight 600 #051441. Header cells uppercase about 13px weight 700. Labels 14px weight 700, market answers 14px weight 500 #40475b, own answers 14px weight 700 white. Gradient from bright blue about #0a5cff to #051441.",
+  "spacing": "Cell borders 1px #dfe7ff, white lines about 50% strong inside the gradient column, outer radius about 16px, shadow 0 34px 70px rgba(20,58,130,0.16).",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the captured block was still a table of 775px height with a 30px/34.5px heading; let it scroll inside its own wrapper with the first column pinned.",
+  "implementation": "A gradient per cell would restart in each row. Paint it once: put an absolutely placed layer behind the last column, or set background-attachment to the table by giving the table the gradient image with a size equal to the column width and position right, then make those cells transparent.",
+  "libraries": [],
+  "customize": "Gradient colours and rows (5 to 8) are free. Keep one continuous gradient and only one coloured column; repeating the colour elsewhere in the table removes the focus.",
+  "a11y_perf": "Text at both ends of the gradient passes with white. Use scoped headers and name the own column in text, not only with a logo, because the captured header cell was blank before its image loaded.",
+  "prompt": "Build a market comparison section on a pale blue wash. Centre an icon eyebrow and a heading 36px/41px weight 600 #051441. Below, a white table 1008px wide, radius 16px, shadow 0 34px 70px rgba(20,58,130,0.16). Five columns: a 110px icon cell, capability label, two generic market types, and your product at about 282px. Header row 76px with uppercase 13px weight 700 labels on #f7f9ff; six body rows of 68px with 1px #dfe7ff lines. Labels are 14px weight 700 #051441, market answers 14px weight 500 #40475b. The product column carries one single vertical gradient, #0a5cff at the top to #051441 at the bottom, that runs unbroken through header and all rows; paint it as one layer behind transparent cells. Its answers are 14px weight 700 white and its row lines are white at 50% opacity. Put the product name as text in its header cell. No motion. At 390px keep the table inside a wrapper with its own horizontal scroll, pin the capability column on the left with position: sticky, and show a short fade at the right edge as a hint. The page itself must not scroll sideways.",
+  "checks": [
+   "The gradient does not restart between rows",
+   "The product column header contains readable text",
+   "At 390px only the table wrapper scrolls, with the label column pinned"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-table-highlighted-own-column",
+  "name": "Comparison table with one tinted focus column",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "html-native",
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Comparing legal forms, licences or plans on six to ten points",
+   "Our way against the usual way on an about page"
+  ],
+  "avoid_when": "Avoid more than four columns inside an 800px article, and avoid cells with full sentences; the table then grows to double height on phones.",
+  "purpose": "Answers which option fits by lining up the same facts, and guides the eye to the option the page is about with colour in the cells, not with a badge.",
+  "anatomy": "A white card with a heading and a plain table. The head row has a pale grey fill. The first column holds the criterion in dark text. The focus column has coloured, medium weight values; other columns are grey. Only thin horizontal lines divide rows; one page uses full grid lines and another colours both option columns. The full-width variant has a blue head bar and tick or cross marks in the cells.",
+  "layout": "Card 800px wide, table 736px wide, rows 45px tall, card 436 to 634px tall. A rate table reuses the same skin with 53px rows. The full-width variant is 1216px with 59px rows and ten rows. Values are centred, the first column is left aligned.",
+  "typography_color": "Heading: Plus Jakarta Sans 24px/32px bold #111827. Cells 14px/20px: criterion #111827, focus column in the page hue such as #7e22ce, others #4b5563. Row lines #f3f4f6; the variant alternates white and #f9fafb at 50%.",
+  "spacing": "Cell padding about 12px vertical and 12px horizontal. Card padding 32px, radius 16px, shadow 0 10px 15px -3px rgba(0,0,0,0.1).",
+  "motion": "Static in the card version. In the full-width variant rows slide 12px from the left and fade in, one after another, once on scroll.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px card padding is 12 or 16px, cells wrap and the tallest card grows from 634 to 858px. Keep text at 13px or more and let the table scroll sideways inside the card with a fixed first column.",
+  "implementation": "A real table with caption, thead and row headers. Colour the focus column with a class on col or with nth-child. For phones make the wrapper scrollable with position: sticky on the first column and a shadow at its edge.",
+  "libraries": [],
+  "customize": "Change the focus hue to the page theme. Keep one focus column and short values of one to three words.",
+  "a11y_perf": "Tick and cross marks need text such as Yes and No. Do not rely on colour to mark the focus column; also name it in the caption. Give the scroll wrapper tabindex 0 and a label.",
+  "prompt": "Build a comparison table inside a white card 800px wide with 32px padding, 16px radius and shadow 0 10px 15px -3px rgba(0,0,0,0.1). Card title 24px/32px bold in #111827. The table is 736px wide with one criterion column and [three] option columns. Head row: #f9fafb background, 14px semibold text, the focus option in #7e22ce. Body: [eight] rows of 45px with a 1px #f3f4f6 line under each. Criterion cells are left aligned, 14px/20px in #111827. Values are centred; the focus column uses weight 500 in #7e22ce and the others #4b5563. Values are one to three words. Provide a wide variant for full-page sections: 1216px, 59px rows, a head bar with a gradient from #1e40af to #2563eb and white text, alternate rows in #f9fafb at 50%, and tick icons in #16a34a and cross icons in #ef4444 with hidden text Yes and No. In the wide variant rows slide 12px from the left and fade in over 400ms, 60ms apart, once. At 390px keep 13px text, let the table scroll sideways inside the card and keep the first column fixed with a soft shadow on its right edge. Use caption, thead, th with scope and a focusable scroll region. Reduced motion shows all rows at once.",
+  "checks": [
+   "Each row header is a th with scope row",
+   "At 390px the page itself does not scroll sideways",
+   "The first column stays visible while the table scrolls",
+   "Tick and cross cells have text for screen readers",
+   "Cell text is at least 13px on phones"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-table-tinted-brand-column",
+  "name": "Two-product comparison table with row icons and a tinted brand column",
+  "category": "comparison",
+  "styles": [
+   "corporate",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "alternative-to page for a named rival",
+   "plan or method comparison with short text answers"
+  ],
+  "avoid_when": "Avoid when every answer is yes or no; ticks scan faster. Also avoid claims you cannot date and source.",
+  "purpose": "Lets a buyer check seven practical points against a rival in one screen, with the preferred answer slightly raised.",
+  "anatomy": "Centred heading, table, centred button. Header row: \"Features\", own logo, rival name in text. Each body row: small line icon plus label, own answer in bold, rival answer in regular weight.",
+  "layout": "Table 1008px wide in a 1010px column. Columns about 266px, 372px and 371px. Rows about 68px, header about 68px. Section 790px high.",
+  "typography_color": "Heading Poppins 25.6px/30.7px weight 600 #051441. Header cells about 22px weight 600. Labels 14px weight 500, own answers 14px/21px weight 600 #051441, rival answers weight 400 #40475b.",
+  "spacing": "Cell padding about 12px, 1px #dee2e6 borders on all cells, outer radius about 16px, own column background #f8f9ff.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it stays a table and rows grow; the section is 1309px high with a 28px/33.6px heading and no page overflow.",
+  "implementation": "Use a semantic table with border-collapse: separate, border-spacing 0 and overflow hidden on a rounded wrapper so corners clip. Tint the column with a col element or nth-child. On phones either shrink to 13px text with fixed columns, or turn each row into a small card with both answers labelled.",
+  "libraries": [],
+  "customize": "Row icons, tint and row count (5 to 10) are free. Keep the weight difference between the two answer columns; it does the persuading without colour tricks.",
+  "a11y_perf": "Use th with scope for row and column headers and give the logo an alt text. Do not mark the preferred column by tint alone; the bold weight is the second cue.",
+  "prompt": "Build a side-by-side comparison section. Centred heading 26px/31px weight 600 #051441, then a table 1010px wide, then one centred filled button. The table has three columns, about 266px, 372px and 372px. Header row 68px: the word Features, your logo, and the rival name in 22px weight 600 text. Seven body rows of about 68px. First cell: a 18px line icon and a 14px weight 500 label. Second cell, your answer: 14px/21px weight 600 #051441 on a very light tint #f8f9ff that runs the full height of the column. Third cell, the rival: 14px/21px weight 400 #40475b on white. All cells have 1px #dee2e6 borders and 12px padding; the outer corners are rounded 16px by a clipping wrapper. Keep answers to two lines. Use a real table with scoped headers and a caption that states when the facts were checked. No motion. At 390px turn every row into a stacked card: label with icon on top, then two lines, each starting with the product name in 12px grey, the first one tinted and bold. The page must not scroll sideways.",
+  "checks": [
+   "The brand column tint is continuous from header to last row",
+   "Row and column headers use th with scope",
+   "At 390px every answer still shows which product it belongs to"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/alternative/retell",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "libraries": [],
+  "id": "comparison-tables-hard-shadow-dated-source-note",
+  "name": "Outlined comparison and plan tables with a tinted own column, tick discs and a dated source note",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "data-dense",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "comparison with two named products",
+   "feature matrix across three plans"
+  ],
+  "avoid_when": "Avoid when you cannot check the public facts again on a schedule; an old comparison harms trust and may be unfair.",
+  "purpose": "Compares fairly: every claim is dated, and unknown points are named as not listed and not as missing.",
+  "anatomy": "Centred eyebrow, headline and lead. Table one: need, own product, two rivals; the own column has an accent top line, a filled tag above the name, a pale fill and bold text. Below: a note with the date of the check and what \"not listed\" means, and a bold remark at the right. Table two: capability, three plans with price in the header, green tick discs, grey dashes and a last row that uses words.",
+  "layout": "Table 1232px wide, rows 73px in the product comparison and about 57px in the plan matrix. Product columns share the width; in the matrix the first column takes about half.",
+  "typography_color": "Headline Poppins 44px/47.5px 800, tracking -1.54px, #0b132a. Row label about 13.5px 700. Own column bold on #fff1e2, rivals regular #3a4560. Tag #f38b26, 12px caps. Tick #17603f on a #e4f3ea disc about 28px. Dash light grey. Note about 12px #66708c.",
+  "spacing": "Outer radius about 16px, 1px lines in #e1d6c8 between cells, hard ink shadow of about 5px at the right and below. Cell padding about 16px 18px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not measured for these blocks. At 390px keep the first column fixed at about 120px and let the plan columns scroll sideways inside the frame, with the header row visible.",
+  "implementation": "Real table with a scope on every header. Round corners need border-collapse: separate, or a clipped wrapper that carries border and shadow. Keep the date in one variable that is shared by all comparison pages.",
+  "customize": "Change rows, rivals and accent. Keep the dated note, the neutral wording for unknown points and only one tinted column.",
+  "a11y_perf": "Ticks and dashes need hidden text such as \"included\" and \"not included\". Give the table a caption. A scroll wrapper needs tabindex 0 and a label.",
+  "prompt": "Build two tables with one skin, 1232px wide. Skin: white, 1px #e1d6c8 cell lines, 16px radius, hard shadow 5px 5px 0 #0b132a at the right and below, cells with 16px 18px padding. Above each: centred 12px caps eyebrow, 44px/47px headline weight 800, two lines of 16px/26px text. Table A compares [own product] with two rivals over eight needs. Rows are 73px tall. The own column has a 3px #f38b26 line on top, a filled tag above the name, fill #fff1e2 and bold 13px text; rival cells are regular text in #3a4560. Below the table add a 12px note at the left: \"Public product information checked on [date]. Not listed means we did not find it on public pages.\" Table B is a plan matrix: capability in the first half, three plan columns with name and price in the header, 57px rows. Included is a 28px #e4f3ea disc with a #17603f tick, not included is a short grey dash, and the last row uses words. Give ticks and dashes hidden text, a scope to each header and a caption to each table. No hover and no motion. At 390px keep the first column fixed at 120px and scroll the others sideways inside the frame only.",
+  "checks": [
+   "The check date is visible under the comparison",
+   "Ticks and dashes have a text alternative",
+   "Only the own column is tinted",
+   "At 390px the page itself does not scroll sideways"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "comparison-two-view-screen-slider-round-handle",
+  "name": "Two-view screen comparison with a draggable divider and corner labels",
+  "category": "comparison",
+  "styles": [
+   "dark",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "drag",
+   "range-slider",
+   "keyboard"
+  ],
+  "animations": [
+   "clip-reveal",
+   "fade-up"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "developer-tools",
+   "real-estate",
+   "home-services"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "before and after a product or service",
+   "two user roles looking at the same screen",
+   "edited versus original picture"
+  ],
+  "avoid_when": "Avoid when the two pictures do not line up exactly; the divider then shows a jump and not a difference.",
+  "purpose": "Lets the visitor check a claim by hand: the same screen, two views, one divider.",
+  "anatomy": "Section head with a large title and a text link. A stage with a grey grainy field and an inset screen picture. A white vertical line with a round white handle splits two pictures; a dark pill label sits in each upper corner; a small caption lies on the field below. Beside the stage, vertically centred, a short title and text with keycaps.",
+  "layout": "Section 1440 by 958px. Stage about 905px wide and about 610px high, picture inset about 45px. Text column about 415px at the right. Divider starts at 52 percent.",
+  "typography_color": "Title 65.6px/64.3px weight 400. Side title 25.9px weight 500. Text 19px/29.5px #b5abaa. Labels and caption 15px weight 500 #f2eeec, labels on rgba(14,10,12,0.66). Line and handle #ffffff with a dark icon.",
+  "spacing": "Stage radius 20px. Label pills fully round, padding about 6px 14px. Line about 2px, handle about 45px.",
+  "motion": "Stage and text rise 22px and fade in over 520ms cubic-bezier(0.2,0.8,0.2,1). The divider follows the input directly with no easing.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the stage takes the full 350px column, labels stay in the corners, handle keeps its size, and the text goes below. Section 635px high.",
+  "implementation": "Put both pictures in one grid cell and clip the upper one with clip-path inset from a custom property. Cover the stage with a transparent native range input that writes the property; the source has one input here. That gives touch, mouse and arrow keys for free. Set touch-action to pan-y so the page still scrolls. Use the range thumb as the hit area and draw the visible handle separately.",
+  "libraries": [],
+  "customize": "Change pictures, labels and start position. Keep both pictures at the same size and crop, and keep the line white with a dark handle icon.",
+  "a11y_perf": "Give the input a label and a text value such as 52 percent of the first view. Describe the difference in the text beside it, since the pictures alone do not. Load both at the size they are shown.",
+  "prompt": "Build a two-view comparison on #0e0a0c. Left: a stage about 905 by 610px, radius 20px, with a quiet grey grainy background and, inset by 45px, two pictures of the same screen at the same size and crop stacked in one grid cell. Clip the upper picture with clip-path: inset(0 calc(100% - var(--cut)) 0 0), where --cut starts at 52%. At the cut draw a 2px white line with a 45px white round handle that holds a two-arrow icon. Put a dark pill label with 15px text in the upper left and upper right corner, one for each view, and a small caption on the background under the picture. A transparent range input from 0 to 100 covers the picture and writes --cut on input, so mouse, touch and arrow keys all work; set touch-action: pan-y. Right: a 415px column, vertically centred, with a 26px weight 500 title and 19px text in #b5abaa. On first view the stage rises 22px and fades in over 520ms with cubic-bezier(0.2,0.8,0.2,1). At 390px the stage is full width with the text below, and the handle stays 45px. The input has a clear label and value text. If a label would be covered by the line, fade that label out.",
+  "checks": [
+   "Arrow keys move the divider when the control has focus",
+   "Vertical page scroll works when a swipe starts on the picture",
+   "The two pictures line up at every divider position"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "offer-pair-two-routes-animated-line-art",
+  "name": "Two service routes side by side, each with price, ticks and a drawing that moves on hover",
+  "category": "comparison",
+  "styles": [
+   "playful",
+   "illustration-led",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "float-loop",
+   "rotate",
+   "fade-up",
+   "draw-svg"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "css-grid"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "fashion-retail",
+   "automotive"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "delivery or collection choice",
+   "two ways to use the same service with different cost"
+  ],
+  "avoid_when": "Avoid with three or more routes or when the routes differ in many details; use a table.",
+  "purpose": "Lets people choose between paid convenience and a free visit in a few seconds.",
+  "anatomy": "Tinted band with centred title and a line that says care and prices are the same. Two wide cards. Each card: name, price with small note, line drawing (delivery cart or shop front) in the left part; three ticked lines and one button in the right part. First card white with a filled button, second card pale amber with an outline button.",
+  "layout": "Band 1440x829px, padding 128px 0. Two cards of about 588px in 1200px with 24px gap. Tick list column 217px, 14px gap, rows about 50px.",
+  "typography_color": "Title 49.6px/53.6px weight 500 #0c2340. Route name about 20.8px weight 500, price about 32px weight 500 with 14px note. Ticks and text 15 to 16px #46566b. Band #eaf5fc, cards #ffffff and #fef1d7. Drawing in #062f57, #02acf1 and #f6a71c.",
+  "spacing": "Card radius about 26px, padding about 32px. Buttons 52px high, padding 0 26px, radius 999px.",
+  "motion": "Cards rise 34px and fade in over 0.9s cubic-bezier(0.16,1,0.3,1). At rest the drawings stand still.",
+  "hover": "From the shipped rules, not measured on the page. Cart card: wheels spin once per second, body bobs 2px every 0.5s, speed lines run in 0.8s. Shop card: awning stretches to scaleY(1.06) and back every 1.6s, the door turns #f6a71c over 0.4s.",
+  "responsive": "At 390px cards stack, 298px inner width, drawing above the list; the section is 1509px high.",
+  "implementation": "Inline SVG with classes on wheel, body, lines, awning and door; CSS animations start with .plan:hover. Set transform-box: fill-box and transform-origin: center on wheels. Prices from data. Both buttons lead to the same booking with the method already chosen.",
+  "libraries": [],
+  "customize": "Drawings, prices and points are free. Keep the same number of points on both sides and only one filled button.",
+  "a11y_perf": "Drawings are decorative. State \"free\" and \"paid\" in text, not by colour. Animate only on devices with hover and without reduced motion.",
+  "prompt": "Build a two-route chooser on a pale band #eaf5fc with 128px vertical padding. Centred 49.6px medium title [route one or route two] and a 16px line that says both routes have the same prices. Two cards of equal width in a 1200px container, 24px gap, radius 26px, 32px padding. Card one: white; card two: pale amber #fef1d7. Inside, two columns. Left: route name at 20.8px, [price] at 32px with a small note such as \"both ways\", and a flat line drawing: a delivery cart, a shop front. Right: three ticked points at 15px and one 52px pill button, filled amber on card one, outlined navy on card two. On hover of card one the wheels turn once per second, the body bobs and short speed lines run behind it; on hover of card two the awning stretches by 6% and back every 1.6s and the door turns amber. Nothing moves at rest. Cards enter once with a 34px rise and fade, 0.9s, cubic-bezier(0.16, 1, 0.3, 1). At 390px stack the cards and put the drawing above the points. Under reduced motion keep drawings still. Both buttons open the booking with the route preselected.",
+  "checks": [
+   "Both cards have the same number of points in the same order",
+   "Drawings are still until hover",
+   "Buttons open the booking with the right route chosen",
+   "At 390px cards stack with no overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-matrix-sticky-plan-head-groups",
+  "name": "Plan matrix with sticky plan header and collapsible feature groups",
+  "category": "comparison",
+  "styles": [
+   "light",
+   "data-dense",
+   "corporate"
+  ],
+  "interactions": [
+   "accordion",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "height-expand"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "20 or more plan features sorted by topic",
+   "detail table under pricing cards"
+  ],
+  "avoid_when": "Avoid with fewer than ten rows or more than four plans; a short list or a filter works better.",
+  "purpose": "Keeps plan names, prices and the demo link in view while a buyer checks a long feature list.",
+  "anatomy": "Centred title. Header row with a help line and the word Features at left, then plan name, price and a text link per plan. Below: group bars with a chevron. The first group is open and shows rows with text, ticks or a plus sign with \"Add-on\"; the other groups are closed. Footnotes follow.",
+  "layout": "Table 1010px wide: label column about 302px, plan columns about 354px each. Rows 55px, group bars about 50px with 10px white space between them. Header row sticky at top 164px under the site header and the product bar.",
+  "typography_color": "Title 25.6px weight 600 #051441. Plan name 18px weight 600, price 13.6px weight 600, link 14px #0036d9. Group bar 18px weight 500 #051441 on #e8ebfd. Rows 13.6px/20.4px weight 500 #40475b.",
+  "spacing": "Cell borders 1px #dee2e6, zebra rows #f8f9ff and white, cell padding about 16px, group gap made with a 10px white border.",
+  "motion": "Group chevron and rows use 300ms ease transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the whole pricing section is 3603px high and stays a table. The capture does not show how columns fit, so plan a label row above two or three equal value cells.",
+  "implementation": "Use one table with a tbody per group and a button inside a full-width header cell. position: sticky works on th, not on collapsed-border rows in every browser, so use border-collapse: separate. No ancestor may have overflow hidden. Toggle rows with hidden, and keep state in the URL if sales links to it.",
+  "libraries": [],
+  "customize": "Groups, plans (2 to 4) and symbols are free. Keep the sticky header compact, under 130px, and the first group open.",
+  "a11y_perf": "Give ticks and plus signs text such as \"Included\" and \"Add-on\". Use aria-expanded on group buttons. A long table should not depend on zebra colour alone; keep row lines.",
+  "prompt": "Build a detailed plan matrix, 1010px wide, under a set of pricing cards. Use one semantic table with border-collapse: separate. Columns: 302px for features, the rest shared equally by two to four plans. The header row shows a help line with a phone link and the word Features at the left, and for each plan its name (18px weight 600), price (13.6px weight 600) and a blue text link; it is white and sticks at top 164px, below the site header and product bar. Under it, one tbody per topic. Each starts with a full-width group bar, 50px high, background #e8ebfd, 18px weight 500 #051441 label left and chevron right, separated from the next bar by 10px of white. The first group is open, others are closed. Feature rows are 55px high, 13.6px text #40475b, 1px #dee2e6 lines, alternate rows #f8f9ff. Values are short text, a tick icon, or a plus icon with the word Add-on, all centred. Opening a group rotates the chevron and reveals rows over 300ms ease. Ticks need hidden text. At 390px show each feature name as a full-width row with the plan values in equal cells below it, and keep only plan names in the sticky header. Footnotes sit under the table at 13px.",
+  "checks": [
+   "The plan header stays visible until the last group ends",
+   "Group bars work with Enter and Space and expose aria-expanded",
+   "Every icon-only cell has a text alternative",
+   "At 390px all plan values are visible without sideways page scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/pricing/interactions-hub",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "problem-solution-hub-connector-diagram",
+  "name": "Problems and solutions joined by glowing connector lines through a central hub",
+  "category": "comparison",
+  "styles": [
+   "technical",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "accordion"
+  ],
+  "animations": [
+   "draw-svg",
+   "height-expand",
+   "color-shift"
+  ],
+  "tech": [
+   "svg",
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "travel-logistics",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm",
+   "erp"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "platform that replaces several separate tools",
+   "before and after story with paired items"
+  ],
+  "avoid_when": "Avoid when problems and solutions do not pair one to one, or with more than five pairs; the lines become a tangle.",
+  "purpose": "Shows cause, product and result in one picture, so the product is literally the point where problems turn into fixes.",
+  "anatomy": "Three columns with titles over the outer two. Left: four pale problem cards with icon and title. Middle: the brand mark in a white rounded square with four curved lines on each side. Right: four solid green solution cards. One pair is open and shows a sentence; the others show only the title.",
+  "layout": "Grid 344px 250px 344px, gap 36px, centred. Outer columns 655px high, middle 430px. Closed cards about 68px high, open about 140px, spaced so each card centre meets its line. Hub about 115px square.",
+  "typography_color": "Heading Gilroy 36px/41.4px weight 600 #051441. Column titles about 22px weight 600. Card title 16px weight 700, text 14px/21px weight 500 #40475b. Problems on #f3f6ff, solutions white on #02ad45, open solution a lighter green.",
+  "spacing": "Card radius 8px, borders 1px #d3ddff for problems and #00ae45 for solutions. Open problem card is white with shadow 0 18px 38px rgba(10,48,136,0.14). Hub shadow 0 20px 50px rgba(3,93,255,0.12).",
+  "motion": "A bright blue segment runs along the lines from problem to hub to solution in a 2.8s linear infinite loop. Opening a pair changes height, background, border, colour and shadow over 460ms cubic-bezier(0.22, 1, 0.36, 1); text max-height, opacity and transform use the same curve. The hub reacts over 520ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the grid is one 360px column with 28px gap: problems, hub, then solutions; section height 1318px.",
+  "implementation": "Draw lines in an SVG that fills the middle column with a fixed viewBox and preserveAspectRatio none, using vector-effect: non-scaling-stroke. Animate a second copy of each path with a short dash and stroke-dashoffset. Keep card rows on a fixed grid so opening one card does not move the line ends; that is the hard part. Tie both sides to one index.",
+  "libraries": [],
+  "customize": "Pair count from 3 to 5 and both side colours are free. Keep the pale-versus-solid contrast and the single open pair; they carry the before and after meaning.",
+  "a11y_perf": "Read each pair as problem then solution in the DOM. White on #02ad45 is about 3:1, so darken the green to about #00802f for small text. Stop the running light under reduced motion.",
+  "prompt": "Build a problem-to-solution diagram. Centred eyebrow and heading 36px/41px weight 600 #051441. Grid of three columns, 344px 250px 344px, gap 36px, 655px high. Left column titled Problems: four cards, radius 8px, background #f3f6ff, 1px #d3ddff border, icon plus 16px weight 700 title. Right column titled Solutions: four cards in solid green #00802f with white text. Middle: a 115px white rounded square with the product mark and shadow 0 20px 50px rgba(3,93,255,0.12), plus an SVG with four curved lines on each side that join the card centres to the hub. Lines are 1.5px pale blue; over them a short bright blue dash travels from left to hub to right, 2.8s linear, infinite. One pair is open at a time: both its cards grow from 68px to 140px and reveal a 14px/21px sentence, the problem card turns white with shadow 0 18px 38px rgba(10,48,136,0.14). Animate height, opacity and colour over 460ms cubic-bezier(0.22, 1, 0.36, 1). Clicking a card opens its pair. Keep card rows on fixed tracks so line ends never move. At 390px use one column with 28px gaps: problems, hub, solutions, and hide the lines. With reduced motion remove the travelling dash.",
+  "checks": [
+   "Opening a problem also opens the solution in the same row",
+   "Line ends stay at card centres while cards open",
+   "At 390px the grid is one column and does not scroll sideways",
+   "The travelling light stops under reduced motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "table-hairline-ledger-to-swipe-cards",
+  "name": "Hairline comparison ledger that turns into swipe cards on phones",
+  "category": "comparison",
+  "styles": [
+   "editorial",
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover",
+   "swipe"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "blog",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four to eight options with three or four text attributes",
+   "rate tables with examples"
+  ],
+  "avoid_when": "Avoid for more than six columns or numeric grids that need sorting; use a real data table there.",
+  "purpose": "Compares options in one calm view and keeps each option readable on a phone.",
+  "anatomy": "Header row with small grey labels and one dark rule under it. Body rows split by light hairlines: name in bold, description, audience, limit in bold, and a short link with an arrow. A note with the check date closes the table. A second use has the rate as a blue number in the first column.",
+  "layout": "Table 1200px wide, five columns at about 15%, 38%, 19%, 21% and 7%. Rows about 98px high with top alignment. The rate version is 781px wide with 81px rows in three columns.",
+  "typography_color": "Row name Geist 18px weight 600 #0a1533, description 15px #4a5878, limit 15px weight 600, link 14px weight 600 #0e61fa. Header 13 to 14px weight 400 #4a5878. Rate numbers 18px weight 600 #0e61fa.",
+  "spacing": "Cell padding about 20px vertical, 0 at the left edge. Header rule 1px #0a1533, row rules 1px #dce4f2. No fills, no outer border, no radius.",
+  "motion": "Static. Row colour transitions are 150ms.",
+  "hover": "Row background changes to #f7faff and the link arrow shifts.",
+  "responsive": "At 390px rows become cards in a sideways snap row with a 12px gap: about 300px wide, 24px radius, value on top, then label and value pairs in two columns.",
+  "implementation": "Keep one semantic table. Below 640px set table, tbody, tr and td to flex or block, hide thead visually and print each label from a data-label attribute through ::before. Put role attributes back on, because display changes remove table semantics in some browsers. The other option is to render a separate list for phones and hide it from the wide layout.",
+  "libraries": [],
+  "customize": "Column count up to five, accent and row height. Keep one dark rule under the header and no zebra fills.",
+  "a11y_perf": "Use th with scope for row names and a caption. Add an overflow hint for the swipe row, such as a visible card edge. State the date the values were checked.",
+  "prompt": "Build a comparison table for {options} without boxes. Width 1200px, border-collapse, no fills. Header cells are 13px weight 400 #4a5878, left aligned, with a single 1px #0a1533 rule under the row. Body rows have 20px vertical padding, top alignment and 1px #dce4f2 rules.\n\nColumns: option name (th scope row, 18px/24px weight 600 #0a1533, about 15%), what it is (15px/24px #4a5878, 38%), best suited to (19%), limit (15px weight 600 #0a1533, 21%), and a link \"{Guide}\" with a diagonal arrow in #0e61fa aligned right. First and last cells have no outer padding so text lines up with the page margin. Add a visually hidden caption and a 12px note under the table with the date the limits were checked.\n\nHover and focus-within: row background #f7faff in 150ms, arrow moves 2px.\n\nBelow 640px the same data becomes cards: a horizontal scroll-snap row with a 12px gap, each card about 300px wide, white, 24px radius, 1px #dce4f2 border, 20px padding. The card shows the name or main value first at 20px weight 600, then label and value pairs in a two-column grid with 13px grey labels, and the link at the bottom. The second card must be partly visible. Keep table semantics with explicit roles if display is changed, or render a definition list for phones only.\n\nNo entrance animation. Do not add zebra stripes, vertical lines or an outer frame.",
+  "checks": [
+   "The desktop table is a real table with header scopes and a caption",
+   "At 390px each option is a card and the next card is partly visible",
+   "No text is smaller than 12px",
+   "The date of the data is visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ }
+]

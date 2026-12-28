@@ -1,0 +1,266 @@
+[
+ {
+  "id": "dashboard-need-you-staggered-count-columns",
+  "name": "Three staggered colour columns that count what needs you today",
+  "category": "dashboard",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "spring",
+   "slide",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "crm",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "start screen of an inbox, support or approval tool",
+   "showing a daily routine on a landing page"
+  ],
+  "avoid_when": "Avoid with more than four queues. As a real screen, tone the colours down.",
+  "purpose": "Shows the day as three piles with clear sizes, and makes clearing them feel good.",
+  "anatomy": "Yellow field with thin rays from a centre point. Centred heading, one line and a \"clear them all\" button. Three tall panels in blue, pink and green, each lower than the one before. Each has a very large count with a two-line label and a stack of white rows: avatar, name and time, message, one small action pill.",
+  "layout": "Section 1440 by 1600px. Panels about 425px wide with 22px gaps, stepped down about 150px and then 200px. Fifteen rows in total, about 88px high.",
+  "typography_color": "Heading 61.44px/62.67px weight 600, tracking -2.46px. Count about 110px weight 600. Name 16 to 17px weight 600, message 16px #464b67. Field #fee203, panels #0063fd, #fd42ab, #4cd527.",
+  "spacing": "Section top radius 43.2px. Panels radius about 28px, 20px inner padding; rows radius 18px with 8 to 10px gaps. Button 154 by 44px radius 999px #12142b.",
+  "motion": "Panels rise 644px into place in 620ms cubic-bezier(0.3, 1.25, 0.5, 1). A cleared row leaves by transform and opacity in 460ms cubic-bezier(0.23, 1, 0.32, 1) and the rest close up in 240ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 1544px high, heading 33.54px/34.21px; stack the panels or let them scroll sideways.",
+  "implementation": "Keep one list per panel. On action, animate the row out, then move the others with a FLIP step. Change the count at the start of the exit. \"Clear all\" runs rows with a short stagger and ends in an \"all clear\" state with an undo.",
+  "libraries": [],
+  "customize": "Change queues, colours and actions. Keep the count larger than the heading and only one action per row.",
+  "a11y_perf": "Announce the new count. Move focus to the next row after an action. White text on the green panel fails; the source uses ink there, keep that.",
+  "prompt": "Build a \"what needs you\" section on a #fee203 field with 43px rounded top corners and faint thin rays from a point below the centre. At the top, centred: a 61px heading, weight 600, tracking -0.04em, one 20px line and a 44px dark pill button \"Clear them all\". Below, three panels, about 425px wide with 22px gaps, each starting lower than the one to its left by 150 to 200px. Fill them blue #0063fd, pink #fd42ab and green #4cd527. Each starts with a 110px count and a two-line 24px label beside it, white on blue and ink on the others. Under it are white rows, about 88px high, radius 18px, 8px apart: a 48px avatar, name with time, one line of message, and a pale action pill such as Answer, Approve or Check. Panels rise into place with a slight overshoot, 620ms, cubic-bezier(0.3, 1.25, 0.5, 1). Clicking an action sends the row out in 460ms, lowers the count and closes the gap in 240ms. Clear all does this for every row with a short stagger, then shows an all-clear message and Undo. At 390px stack the panels in order of size, show three rows each and keep the counts large.",
+  "checks": [
+   "The count drops by one for each action",
+   "Rows close up without a jump",
+   "Undo restores the rows",
+   "At 390px each panel is full width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "dashboard-partner-home-create-panel-shortcuts",
+  "name": "Seller home: greeting, dark quick-create panel and shortcut list with live states",
+  "category": "dashboard",
+  "styles": [
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "saas"
+  ],
+  "project_types": [
+   "dashboard",
+   "booking-service",
+   "real-estate"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "home screen of a seller or host account",
+   "new accounts where most numbers are still zero"
+  ],
+  "avoid_when": "Avoid for analysts or staff who come for numbers; actions lead here and metrics are second.",
+  "purpose": "Starts with what a seller can do now, so the screen is useful even when every metric is zero.",
+  "anatomy": "Greeting with one sentence on scope, a line-drawn building and a plan badge at the right. Row 1: dark panel \"add an item\" with one button per item type, a divider and a secondary create link; beside it a white panel with six shortcuts in two columns, each with icon tile, title, live state and arrow. Row 2: three metric cards. Row 3: a panel of page-completeness cards with percent and progress bar.",
+  "layout": "Content about 1404px wide in a 1500px capture. Row 1 is about 631px and 756px with a 17px gap, both about 250px tall. Shortcuts sit in two columns of about 340px, rows about 63px apart. Metric cards about 456px by 111px.",
+  "typography_color": "Greeting about 30px bold #01030c, sentence about 18px #64748b. Dark panel gradient #141f49 to #26376f; title about 17px semibold white; chips about 15px medium white. Shortcut title about 15px semibold, state about 13px #64748b, urgent state red #c62828. Icon tiles #edf3ff with blue icons, red tile #fdeaea. Percent in blue #0b4fd0, or dark green about #0b7a55 at 100, where the bar itself is a lighter green about #2aa882.",
+  "spacing": "Panel radius about 20px, padding about 22px. Chips about 41px tall, radius 12px, white at 10% fill and 18% border, 8px gaps. Icon tile about 39px, radius 10px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: one column, create panel first, shortcuts in one column, metrics in one column or a joined strip, building drawing hidden.",
+  "implementation": "Each shortcut takes a state string from the server (\"6 waiting\", \"3 locations\") and a tone, so the list doubles as a status board. External links use a diagonal arrow, internal ones a chevron. Sort shortcuts by urgency only if the order stays stable during a session. Item types in the create panel come from the plan and open the matching form directly.",
+  "libraries": [],
+  "customize": "Types, shortcuts and metrics can change. Keep the create panel as the only dark block, and keep shortcuts to six or fewer.",
+  "a11y_perf": "Make each shortcut one link that includes its state. Do not depend on red alone; the words already say \"waiting\". White on the gradient passes at both ends.",
+  "prompt": "Build a seller home screen, 1404px content width, page #f9fafc. Header: greeting 30px bold with the user name, a 18px grey sentence that states the scope (\"across your {n} locations\"), a small line drawing and a plan badge at the right. Row 1 is a grid of 5fr and 6fr with a 17px gap, 250px tall. Left panel: gradient #141f49 to #26376f, radius 20px, padding 22px, title 17px semibold white, hint 14px at 70% white, then wrapping buttons, one per item type: 41px tall, radius 12px, white 10% fill, 1px border at 18% white, icon and 15px label. A 1px divider and a text link for creating a parent record close the panel. Right panel: white, radius 20px, 1px border #e9edf3; six links in two columns, rows 63px: 39px icon tile (radius 10px, #edf3ff, blue icon), title 15px semibold, live state 13px grey, and a chevron, or a diagonal arrow if it opens the public site. A link that needs action has a red tile #fdeaea and red state text. Row 2: three metric cards, 111px tall, 17px gaps. Row 3: a white panel with one card per page: name, percent and a 4px progress bar, blue #0165ff, or #2aa882 at 100. Hover on links: tile darkens slightly in 150ms. At 390px use one column, the create panel first, and hide the drawing.",
+  "checks": [
+   "Each create button opens the form for that type",
+   "Shortcut states come from live data",
+   "Only one dark panel is on the screen",
+   "At 390px all rows are one column and the create panel comes first"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "dashboard-today-desk-answer-timeline-queues",
+  "name": "Today screen: answer banner, hour timeline, then work list beside exception queue",
+  "category": "dashboard",
+  "styles": [
+   "light",
+   "data-dense",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "travel-logistics",
+   "automotive",
+   "crm-erp",
+   "home-services",
+   "roadside-auto"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "dashboard",
+   "internal-tool",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "dispatch desk for vehicles, crews or rooms",
+   "front desk that works one day at a time"
+  ],
+  "avoid_when": "Avoid for analysis over weeks or months; this composition is about the current hour and hides trends.",
+  "purpose": "Orders the screen by the questions a dispatcher asks: what is free now, what is happening, what is next, what is wrong.",
+  "anatomy": "Top bar with page title and date, search, alerts and New. Row 1: dark banner with a one-sentence answer, two actions and five count tiles. Row 2: white panel with a day timeline and a now marker. Row 3: two panels, the day list (about 60%) and the queue of items that need a look (about 40%), each with a count and a link or urgent total.",
+  "layout": "Sidebar about 253px. Content about 1185px wide in a 1500px capture. Banner about 202px tall, timeline panel about 272px, lower row split about 692px and 477px with a 17px gap. All three rows share the same left and right edges.",
+  "typography_color": "Page title about 19px bold #02150b, date about 14px. Banner sentence about 28px bold white. Panel titles about 16px bold. Row titles about 15px medium, meta about 13px #5f6b64. Page #eff5f1, banner #0a3d2a, accent #efbf50.",
+  "spacing": "Vertical gap about 17px between rows, panel radius about 14px, panel padding about 17px, list rows about 61px tall with 1px dividers.",
+  "motion": "Static in the capture. Counts and the now marker should update in place without re-ordering the layout.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: banner with tiles in two columns, exception queue moved above the day list, timeline replaced by the list because each row already holds the start time.",
+  "implementation": "Drive every block from one day query so counts, bars and rows can never disagree. Compute the banner sentence on the server from the same status rules as the tiles. Poll or subscribe about once a minute; move the now marker with a timer. Persist nothing in the layout: this is a fixed screen, not a widget board.",
+  "libraries": [],
+  "customize": "Swap vehicles for rooms, technicians or beds. Keep the order (answer, timeline, list with exceptions) and the shared edges. The lower split can go to 50/50.",
+  "a11y_perf": "Use h2 for each panel and announce refreshed counts politely, not on every poll. Keep the first paint to one request; the timeline can render from the same data.",
+  "prompt": "Build a \"Today\" screen for a dispatch desk. Content column up to 1185px, page #eff5f1, 17px gaps, all rows aligned to the same edges. Row 1: banner, background #0a3d2a, radius 16px, padding 24px, about 200px tall. Left: a sentence that answers the main question (\"N units are free right now\", 28px bold white) and a 15px supporting sentence. Right: one outlined button and one solid accent button #efbf50 with dark text. Below them five equal count tiles. Row 2: white panel, radius 14px, title 16px bold, legend at the right, and a day timeline with one bar per job and a vertical now marker. Row 3: two white panels, about 60% and 40%. Left panel: jobs of the day, rows 61px with start time, customer, route line and a status pill, plus a count beside the title and a link to all jobs. Right panel: exceptions, rows 61px with a severity dot, the problem in 15px medium, context in 13px and a chevron, plus the urgent total in red at the top right. Every number comes from one day query so tiles, bars and rows agree. Refresh each minute in place. At 390px: tiles in two columns, exceptions above jobs, timeline hidden, buttons full width. Empty exception queue shows one line: \"Nothing needs a look\".",
+  "checks": [
+   "Tile counts equal the number of matching bars and rows",
+   "All three rows share left and right edges at 1500px",
+   "The exception queue sits above the job list at 390px",
+   "Refreshing data does not move the layout",
+   "Each panel has a heading element"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "dashboard-usage-tiles-filter-chart-breakdown",
+  "name": "API usage dashboard: metric tiles, filter bar, traffic chart and per-client table",
+  "category": "dashboard",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "filter",
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "chartjs",
+   "html-native"
+  ],
+  "industries": [
+   "tax-compliance",
+   "developer-tools",
+   "saas",
+   "finance-lending"
+  ],
+  "project_types": [
+   "dashboard",
+   "internal-tool",
+   "docs"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "API or SMS gateway usage console",
+   "client portal with calls, success, failure and price"
+  ],
+  "avoid_when": "Avoid copying the captured details that fail: heavy tile shadows, an axis that zooms to 0.05 steps around one integer value, and 12px menu labels.",
+  "purpose": "Gives one product its own usage page: totals first, then a date and user filter, then the trend beside who caused it.",
+  "anatomy": "Top bar with a product switcher menu, the product name and eight icon tabs with an underline on the active one. Row of six metric tiles, value over label, centred. Filter card: user search, start date, end date, group-by select and a refresh button on one line. Below, a line chart card beside a two-column table by client.",
+  "layout": "Full width with about 18px margins in a 1500px capture. Six tiles about 232px by 98px with 16px gaps. Filter card about 120px tall; fields about 344, 344, 224 and 224px wide, 40px tall. Chart card about 973px and table card about 475px, a 2 to 1 split with a 24px gap.",
+  "typography_color": "System sans. Values about 30px semibold #07324f; labels about 16px #7b8084; card titles about 22px semibold navy. Button #06365a with white text. Axis text about 12px grey. Page about #eff0f2, cards white.",
+  "spacing": "Tile radius about 15px with a strong grey shadow, card radius about 18px, field radius about 8px, button about 38px tall with radius 5px, card padding about 24px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: tiles two by three, filters stacked with dates side by side, table under the chart.",
+  "implementation": "Keep filters in the URL and refetch on change; a refresh button is only needed for live data. Force the y-axis of count data to start at zero with integer ticks. Show a zero-filled series for the full date range so one day of data is not a lone dot. Tiles must say if they follow the filter or not; mixing both on one page is the usual source of support tickets.",
+  "libraries": [
+   {
+    "name": "Chart.js",
+    "why": "Suggested for the rebuild: a small line chart with set integer ticks and a zero baseline is enough. The captured axis looks like its defaults, but the library was not confirmed."
+   }
+  ],
+  "customize": "Metric names, number of tiles (four to six) and the split can change. Keep filter above the two results it controls and keep the 2 to 1 split.",
+  "a11y_perf": "Provide the chart data as a table. Label the date fields visibly, as captured. Replace the dash for a missing price with \"Not set\". Load the chart library only on this route.",
+  "prompt": "Build a usage dashboard for one API product. Top bar 56px: logo, a product switcher menu, product name 15px semibold, then text tabs with 16px icons at 14px or larger; the active tab has a 2px underline. Page padding 18px, page #f4f5f7. Row 1: six equal metric tiles, 98px tall, 16px gaps, white, radius 14px, 1px border and a light shadow (0 2px 8px at 6%). Tile: value 30px semibold #07324f with tabular figures, label 15px #5f676d. Missing values read \"Not set\". Row 2: a white filter card, radius 16px, padding 24px, with user search, start date, end date and a group-by select (day, week, month), each with a visible 15px label above a 40px field, and one navy button #06365a. Filters write to the URL. Row 3: grid of 2fr and 1fr with a 24px gap. Left card: title 20px and a line chart, 300px tall, y-axis from zero with whole-number ticks, zero-filled for every day in the range, tooltip on hover and focus. Right card: a two-column table with client name left and calls right-aligned, sorted by calls, 40px rows. Say in each tile label if it is all-time or follows the filter. Loading: grey blocks of the same size. At 390px tiles are two per row, date fields share a row, and the table follows the chart.",
+  "checks": [
+   "The y-axis starts at zero and uses whole numbers for counts",
+   "Changing the filter updates chart and table together and changes the URL",
+   "All six tiles have equal width and height",
+   "At 390px tiles sit two per row",
+   "Chart values are available as a table"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:tax-api-console",
+    "access": "chat-screenshot"
+   }
+  ],
+  "recipe": "usage-dashboard.html"
+ }
+]

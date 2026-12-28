@@ -1,0 +1,65 @@
+[
+ {
+  "id": "cursor-trail-themed-prints-fade-behind-pointer",
+  "name": "Trail of tiny themed prints that the pointer leaves on the page",
+  "category": "cursor-effect",
+  "styles": [
+   "playful",
+   "handcrafted"
+  ],
+  "interactions": [
+   "pointer-tracking"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "js-vanilla",
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "events",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "light brand detail on a friendly small-business site",
+   "campaign page with one clear symbol"
+  ],
+  "avoid_when": "Avoid on checkout, long reading pages and dense tools; marks that land on text disturb reading.",
+  "purpose": "Turns ordinary pointer movement into a small brand moment without taking space in the layout.",
+  "anatomy": "Small single-colour prints appear along the path of the pointer, each turned towards the direction of travel. Older prints are paler. They lie above content, including cards, chips and buttons.",
+  "layout": "In a 1440px capture the prints are about 13px wide and about 50 to 70px apart, with roughly a dozen visible at once over the whole path.",
+  "typography_color": "No text. Prints in a brass tone near #a07e48 at partial strength, fading towards the page colour #f3f0ea.",
+  "spacing": "About 50 to 70px between prints; no plate, border or shadow around them.",
+  "motion": "Prints fade out in the order in which they appeared. Fade time was not measured; about 1.2s fits the number of prints seen.",
+  "hover": "Not tied to an element; the pointer movement itself is the trigger.",
+  "responsive": "Meant for fine pointers. One phone capture shows a single faint print near the top, so switch the effect off explicitly for touch.",
+  "implementation": "Keep a pool of about 14 SVG elements in one fixed layer with pointer-events none. On pointermove add up the distance; every 60px place the next element of the pool at the pointer, rotate it to the movement angle, shift it left or right in turn, and restart its fade. Work in requestAnimationFrame.",
+  "libraries": [],
+  "customize": "Symbol, colour and step distance are free. Keep the marks under 16px and pale, and keep the pool small.",
+  "a11y_perf": "Mark the layer aria-hidden and pointer-events none. Run it only for (hover: hover) and (pointer: fine), and not at all under reduced motion. Animate opacity only and never create elements while moving. Use a low peak opacity so text under a mark stays readable.",
+  "prompt": "Build a pointer trail of small brand prints in plain JavaScript. Create one layer: position fixed, inset 0, pointer-events none, aria-hidden, above the content. Put 14 copies of an inline SVG [symbol, for example a paw, leaf or star] into it, each 13px wide, colour #a07e48, opacity 0. Start only if the device matches (hover: hover) and (pointer: fine) and the visitor has no reduced-motion setting. On pointermove, add up the distance travelled since the last print. Every 60px take the next element of the pool, move it to the pointer position with translate, rotate it so it points along the direction of travel, and offset it 5px to the left and right in turn, like steps. Show it at once at 55 percent opacity and fade it to 0 over 1.2s with ease-out. If the pool is used up, reuse the oldest element. Do all writes inside one requestAnimationFrame and use only transform and opacity. Pause while a text field has focus or while the pointer is over a form or long article text. On touch screens and at 390px render nothing. Provide one constant each for symbol, step distance, size, peak opacity and fade time. The page layout, scrolling and clicks must not change when the script is removed.",
+  "checks": [
+   "Clicks and text selection work under the layer",
+   "The number of DOM nodes stays constant while the pointer moves",
+   "No prints appear on touch devices or under reduced motion",
+   "Text below a print stays readable"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ }
+]

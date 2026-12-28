@@ -1,0 +1,2249 @@
+[
+ {
+  "libraries": [],
+  "confidence": "observed",
+  "id": "bar-bottom-featured-offer-stepper",
+  "name": "Docked bottom bar that steps through offers with one action",
+  "category": "cta-band",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "long page with several comparable offers",
+   "keeping the main action reachable after the hero"
+  ],
+  "avoid_when": "Avoid on pages with a cookie bar, chat bubble or phone action bar in the same place, and on short pages.",
+  "purpose": "Keeps one named offer and its headline figure in view while the visitor reads, so the action always has a concrete subject.",
+  "anatomy": "White bar across the bottom edge. Left: square icon tile, tiny label, then offer name with its figure in bold. Right: previous and next round buttons, then a filled action. A thin line on the top edge shows progress.",
+  "layout": "Full width, about 68px high at 1440px, contents aligned to the page container. Seen on the screen after the hero and again from the services section; absent on the screens that show the offer cards themselves.",
+  "typography_color": "Same grotesque as the page. Label about 10px #71818b. Offer name about 14px #566b78 with the figure weight 600 in #0a2236. Bar #ffffff, tile and button #0d416a, button text #ffffff.",
+  "spacing": "Icon tile about 44px with 12px radius. Round buttons about 36px with a 1px #dce6ec border. Action about 44px high, 12px radius. A soft shadow falls upwards.",
+  "motion": "The bar is absent on the first screen and present from the second. The top line grows between screens. Exact timing was not measured; use a 300ms slide of the full bar height with cubic-bezier(0.2,0.8,0.2,1).",
+  "hover": "No hover change measured.",
+  "responsive": "Phone captures are covered by a dialog, so its phone form was not seen. Recommended: hide the stepper at 390px and keep the name, the figure and the button in one 60px row above the safe area.",
+  "implementation": "Render the bar with position fixed and toggle it with an IntersectionObserver on the hero. Share the offer index with the on-page carousel, so both show the same item. Hide the bar while the matching section or the footer is on screen. The hard part is stacking: reserve one layer for bottom elements and let only one show at a time.",
+  "customize": "Label, tile and accent can change. Keep one action, one figure and the same offer order as in the page; a second button turns the bar into a toolbar.",
+  "a11y_perf": "Give the bar a region label and named stepper buttons. Add bottom padding to the page equal to the bar height so it never covers the last line. Do not advance the offers on a timer. Under reduced motion show and hide without the slide.",
+  "prompt": "Add a docked offer bar at the bottom of a long page. It is a white strip about 68px high, fixed to the viewport, with a soft upward shadow and its contents aligned to the page container. At the left put a 44px square icon tile (#0d416a, 12px radius), a 10px grey label such as [OFFER TYPE], and one line of 14px text: [OFFER NAME] in #566b78 followed by its key figure in weight 600 #0a2236. At the right put two 36px round outline buttons for previous and next, then one filled button about 44px high with the text [ACTION]. Along the top edge draw a 2px line that shows how much of the page has been read. Show the bar only after the hero has left the screen, sliding it up by its own height over 300ms with cubic-bezier(0.2,0.8,0.2,1), and hide it when the matching offer section, a dialog or the footer is visible. Share the selected offer with the carousel on the page. At 390px remove the stepper, keep name, figure and button in one 60px row and respect the safe area. Do not rotate offers automatically. Add bottom padding to the page so nothing is hidden behind the bar.",
+  "checks": [
+   "The bar is not visible while the hero is on screen",
+   "Previous and next change both the bar and the page carousel",
+   "The last line of the footer can be read above the bar",
+   "Only one fixed bottom element shows at a time"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "calculator-teaser-person-between-inputs-and-result",
+  "name": "Calculator teaser where a person stands between the input panel and the result slip",
+  "category": "cta-band",
+  "styles": [
+   "light",
+   "photo-led",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "sending visitors from a home page to a savings or cost calculator",
+   "announcing any tool that turns a few inputs into one figure"
+  ],
+  "avoid_when": "Avoid when the calculator is short enough to sit on the page itself; a teaser then only adds a click.",
+  "purpose": "Shows what the tool asks and what it returns before the visitor opens it.",
+  "anatomy": "Left: question as a two-line heading, one short sentence, one filled button with a calculator icon. Right: layered artwork on a pale panel. Back layer: input panel with sliders and selects. Middle: cut-out person holding a laptop. Front layer, lower right: small result slip with current cost, new cost, saving in percent and a green button.",
+  "layout": "Block 1440x545px on white. Copy about 390px wide starting about 257px from the left; artwork about 445px wide and 420px high at the right, so both parts float with wide margins.",
+  "typography_color": "Heading: geometric sans 25.6px/30.7px weight 600 #051441. Text 14px/21px #40475b. Button 14px/21px weight 500 capitals white on #0036d9. Artwork panel very pale blue; the slip is white and its action green.",
+  "spacing": "Button 195x47px, padding 12px 32px, radius 5px. About 16px from heading to text and about 40px from text to button.",
+  "motion": "Static.",
+  "hover": "Button eases all properties over 500ms; the changed values were not captured.",
+  "responsive": "At 390px the block is 649px high and stacks; the heading becomes 28px/33.6px.",
+  "implementation": "Compose the artwork from three real layers in a grid cell: HTML or SVG input panel, transparent photo cut-out, HTML result slip with a shadow. This keeps the numbers sharp and translatable. Fix the artwork ratio and scale it as a unit.",
+  "libraries": [],
+  "customize": "Person, figures and button text are free. Keep the order back, person, front, because the overlap explains input and result.",
+  "a11y_perf": "Give the artwork one text alternative and hide its inner texts from assistive technology, since the numbers are examples. Label example figures as such. Load the cut-out lazily with fixed dimensions.",
+  "prompt": "Build a teaser section for an online calculator. White section, about 545px high at 1440px, content centred in a 1010px column with two parts and a wide gap. Left part, vertically centred, about 390px wide: a two-line question as heading in a geometric sans, 26px/31px weight 600, #051441; one sentence at 14px/21px in #40475b; about 40px lower one button, 195x47px, radius 5px, fill #0036d9, white 14px capitals weight 500, with a small calculator icon at its left. Right part, about 445x420px: a pale blue panel as ground and three layers. Back: a mock input panel with two range sliders and two select fields, partly hidden. Middle: a transparent cut-out of a person who holds an open laptop, standing on the panel floor and rising above its top edge. Front, at the lower right and overlapping the person: a white result slip about 135px wide with a soft shadow, listing current cost, new cost and the saving in percent, closed by a small green bar button. The layers are drawings only and must not receive focus. Mark the sample figures as an example. No entrance motion is needed. At 390px stack the copy above the artwork, set the heading to 28px/34px, and scale the artwork as one unit to the page width without cropping the slip.",
+  "checks": [
+   "The result slip overlaps the person and stays fully visible",
+   "Only the real button can receive focus",
+   "At 390px copy comes before artwork with no sideways scroll",
+   "Artwork keeps its ratio when it scales"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-arched-door-opens-on-item-photo",
+  "name": "Closing call where an arched door swings open and shows one available item",
+  "category": "cta-band",
+  "styles": [
+   "playful",
+   "handcrafted",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "flip-3d",
+   "scale"
+  ],
+  "tech": [
+   "css",
+   "css-3d",
+   "intersection-observer"
+  ],
+  "industries": [
+   "pets",
+   "real-estate",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "real-estate",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "last band before the footer on every content page",
+   "invitation to visit a showroom or a home"
+  ],
+  "avoid_when": "Avoid when the brand has no link to home, visit or welcome; the door would be decoration only.",
+  "purpose": "Ends a page with a small surprise and one real, current item instead of a generic slogan.",
+  "anatomy": "Tinted band in two halves. Left: arched doorway with a thin outline, item photo inside, a door leaf hinged at the left edge, a floor line and a small mat with two words. Right: three-line headline, one sentence about the item shown, a filled and a light button, and a phone line.",
+  "layout": "Band 1440 x 565px, padding 63px 0. Doorway about 270 x 360px centred in the left half, copy about 535px wide in the right half.",
+  "typography_color": "Headline General Sans 74.6px/73px 300, tracking -1.49px, #2b2420. Sentence 25px/34.5px 400. Buttons 15px 500: #f3f0ea on #2b2420, and #2b2420 on #f3f0ea. Band #e6ded2, door and mat #cdbea8.",
+  "spacing": "Arch radius 999px 999px 0 0. Buttons 236 x 52px with 24px side padding, gap about 12px, radius 0.",
+  "motion": "The leaf opens once over 1.8s: 0deg, a small push to -8deg at 12 percent, back to 0 at 22 percent, then to -104deg around the vertical axis. After that the photo breathes between scale 1 and 1.03 over 6s.",
+  "hover": "The open leaf turns by a further -10deg over 700ms cubic-bezier(0.23, 1, 0.32, 1) and the photo scales to 1.06 over 900ms.",
+  "responsive": "At 390px the parts stack, door first, in a band 800px high; headline 34px/33px.",
+  "implementation": "Put perspective of about 900px on the doorway, transform-origin left center on the leaf and backface-visibility visible. Start the animation from an IntersectionObserver class. The photo keeps overflow hidden inside the arch while the leaf sits outside that clip.",
+  "libraries": [],
+  "customize": "Door colour, mat words and photo are free. Keep the hinge side, the short false start and the item sentence that matches the photo.",
+  "a11y_perf": "The photo needs an alt text that names the item. Under reduced motion show the door already open. Animate only transform.",
+  "prompt": "Build a closing call-to-action band, 565px high at 1440px, background #e6ded2, padding 63px 0, two equal halves. Left: an arched doorway about 270 x 360px, border radius 999px 999px 0 0, with a 1px dark outline set slightly outside, a floor line below and a small mat in #cdbea8 with the words \"[welcome text]\". Inside the arch show a photo of one available [item]. A door leaf in #cdbea8 with two thin inset panels and a small knob covers the arch and is hinged on its left edge. When the band enters, open the leaf once in 1.8s with rotateY: 0, -8 degrees at 12 percent, 0 at 22 percent, then -104 degrees; use perspective 900px. Then let the photo breathe between scale 1 and 1.03 over 6s. Hovering the doorway turns the leaf 10 degrees more over 700ms and scales the photo to 1.06. Right: headline at 75px/73px weight 300 on three lines, one 25px/34px sentence about the item shown, a filled 52px button in #2b2420, a second one in #f3f0ea and a line with [phone]. At 390px stack door and copy, headline 34px/33px. Under reduced motion show the door open.",
+  "checks": [
+   "The door opens only once per page view",
+   "The sentence describes the item in the photo",
+   "At 390px the open leaf is not cut by the screen edge",
+   "Reduced motion shows the open door"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-accent-gradient-dual-button",
+  "name": "Closing CTA in product gradient with white and glass buttons",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "framer-motion"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "end of a product page before the footer",
+   "end of documentation, as a rounded card inside the content column"
+  ],
+  "avoid_when": "Avoid directly after another saturated section; it needs a quiet neighbour to work.",
+  "purpose": "Closes the page with one clear next step in the colour the visitor has learned for this product.",
+  "anatomy": "Pill, one-line or two-line heading, a two-line lead, then a white filled button with an accent label and arrow beside a translucent white button. Two containers: full-bleed band on product pages, or a rounded gradient card inside a white section on general pages.",
+  "layout": "Full-bleed band 526px tall with 96px vertical padding. Card variant sits in a white section with 80px padding, 1136px wide, total 568 to 596px. All content centred.",
+  "typography_color": "Heading Space Grotesk 48px/48px 700 #ffffff (30px/36px in the docs variant). Lead Manrope 18px/28px rgba(255,255,255,0.8). White button label 16px/24px 600 in the accent. Gradients to bottom right: #059669, #0d9488, #0891b2 or #ea580c, #d97706, #ca8a04.",
+  "spacing": "Buttons 254 by 56px, 16px 32px padding, 12px radius, 16px gap; white button shadow 0 10px 15px -3px and 0 4px 6px -4px, both black at alpha 0.1.",
+  "motion": "Content fades up 20px on first view. Button properties run 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "White button: arrow moves 4px right. Glass button: fill from rgba(255,255,255,0.1) to rgba(255,255,255,0.2).",
+  "responsive": "At 390px height 630px (748px for the card variant), heading 30px/36px, buttons stack.",
+  "implementation": "One component with an inset prop. Use the accent variables for the gradient and button label. Add a faint pattern or radial highlight in a pseudo-element.",
+  "libraries": [],
+  "customize": "Safe: gradient family, copy, pill. Keep the white button as the strongest object and only two buttons.",
+  "a11y_perf": "White on the light end of these gradients is low (#0891b2 3.68:1, #ca8a04 2.94:1). Use 700-level stops or make lead text full white and larger. Keep a visible focus ring in white with a dark offset.",
+  "prompt": "Build a closing call-to-action band. Full width, 96px vertical padding, about 526px tall at 1440px, background linear gradient to bottom right in three 700-level stops of the page accent, for example #047857, #0f766e, #0e7490, with a faint radial highlight. Centre everything: a translucent white pill, a 48/48 bold white Space Grotesk heading on one or two lines with -1.44px tracking, a Manrope 18/28 lead in white at 90% limited to about 640px, then two 56px buttons with 12px radius, 16px 32px padding and a 16px gap. The first button is white with an accent-coloured 16px semibold label, a trailing arrow and a soft black shadow at 10%. The second is white at 10% with a thin white border at 20% and 4px backdrop blur. On hover, over 150ms, the arrow moves 4px right and the second button fill rises to 20%. Offer an inset variant: the same content inside a 24px-radius card, 1136px wide, in a white section with 80px padding. Fade the content up 20px once on scroll. At 390px the heading is 30/36 and buttons stack at full width. Keep all text at 4.5:1 and skip movement under reduced motion.",
+  "checks": [
+   "Heading and lead reach 4.5:1 at the lightest gradient point",
+   "The white button is the most prominent element",
+   "At 390px buttons stack without overflow",
+   "The inset variant has rounded corners and white space around it"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ewaybill",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/about",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "ai",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "libraries": [],
+  "id": "cta-band-accent-slab-icon-text-white-pill",
+  "name": "Accent slab as closing call: icon, three text lines and one white pill in a single row",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "last action above a dark footer",
+   "application or sign-up reminder after questions"
+  ],
+  "avoid_when": "Avoid with two actions of equal weight, or on a page whose sections already use the accent as fill.",
+  "purpose": "Ends the page with one compact, unmissable action and no new information.",
+  "anatomy": "One outlined slab in the accent colour. From left: line icon, text block (small caps line, headline on one line, one sentence), white pill button with an arrow.",
+  "layout": "Section 1280px wide with 24px sides, slab about 1232 x 167px. Grid of 60px, 818px and 232px with 25px gaps, centred vertically.",
+  "typography_color": "Fill #f38b26, all text #0b132a. Caps line 12px 700, tracking 1.68px. Headline Poppins 35px/37.8px 800, tracking -1.23px. Sentence 15.5px/24.8px. Button 13px 700 on white.",
+  "spacing": "Radius about 22px, border 2px #0b132a, shadow 6px 6px 0 #0b132a. Button 232 x 40px, 16px side padding, full radius, 2px ink border. 80px below the slab.",
+  "motion": "Static.",
+  "hover": "The same filled button elsewhere on the site moves 1px up and left while its shadow grows by 2px; this white one was not measured.",
+  "responsive": "At 390px the slab has 28px 22px padding, one column, headline 25px/27px.",
+  "implementation": "Grid with auto, 1fr and auto columns. Let the headline wrap; do not force one line. Switch to one column when the text column would fall under about 420px.",
+  "customize": "Change accent and icon. Check ink text on the accent. Keep one button and the white fill, which is the only light spot in the slab.",
+  "a11y_perf": "Ink on #f38b26 is about 7.5:1, white on it is about 2.5:1, so never use white text here. Give the icon an empty alt.",
+  "prompt": "Build a closing action slab, 1232px wide inside a 1280px section with 24px sides and 80px space below. Fill #f38b26, 2px solid #0b132a border, 22px radius, hard shadow 6px 6px 0 #0b132a, about 167px tall. Inside, a grid with columns 60px, 1fr and auto, 25px gaps, centred vertically. Column one: a 28px line icon in ink. Column two: [status line] at 12px bold caps with 1.68px tracking, headline at 35px/38px weight 800 with -1.2px tracking, then one sentence at 15.5px/25px. All text is #0b132a; do not use white text on this fill. Column three: one white pill button, 40px tall, 16px side padding, 2px ink border, 13px bold label with an arrow. Button hover: move 1px up and left and show a 2px ink shadow within 150ms. Focus: 3px ink outline with 3px offset. No other motion. At 390px stack icon, text and button in one column with 28px 22px padding, headline 25px/27px, button at full width and at least 44px tall. Place the slab directly above a dark footer.",
+  "checks": [
+   "Slab contains exactly one action",
+   "Text on the accent reaches 4.5:1",
+   "At 390px the button is at least 44px tall and full width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/partners/affiliates",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-black-email-capture-book-overhang",
+  "name": "Low black email band with a book cover that hangs over its lower edge",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "agency",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "guide or report download above a footer",
+   "newsletter sign-up with a printed-looking lead item"
+  ],
+  "avoid_when": "Avoid when there is no real guide to send, or directly above a dark footer.",
+  "purpose": "Offers one download in a compact strip that still stands out on a white page.",
+  "anatomy": "Black rounded band in three parts: a two-line title at the left (light uppercase line, then a serif bold italic name), a standing book in the middle that passes the lower edge, and at the right an email field above a gradient button.",
+  "layout": "Seen at about 1150px wide and 175px high, centred on a 1440px page. The book is about 150px wide and hangs about 30px below the band. Field and button share one column of about 265px.",
+  "typography_color": "Line one Inter 36px/32px weight 300 white uppercase. Line two Cormorant Garamond 51px/61.2px weight 700 italic white. Band black, button green to cyan gradient with white text.",
+  "spacing": "Band radius about 28px, side padding about 40px. Field and button about 40px high with a gap of about 16px.",
+  "motion": "Static. Controls declare 150ms colour transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "The desktop band is hidden on phones and replaced by a separate version 148px high.",
+  "implementation": "Grid with three columns; the book is absolutely placed or uses a negative bottom margin, so the band height does not grow. Do not clip the band. Use one markup for both sizes instead of two copies.",
+  "libraries": [],
+  "customize": "Band colour, cover art and title words. Keep the band low and the book taller than the band.",
+  "a11y_perf": "Add a real label to the email field. Describe the cover in alt text only if its title is not in the heading. Darken the button gradient for white text.",
+  "prompt": "Build a compact download band. Container 1152px, centred, with 40px free space above and 64px below. Band: #000000, 28px radius, 176px high, overflow visible, 40px side padding, a grid of three columns: 1fr, 160px, 270px, items centred, 48px gap.\n\nLeft: one h2 in two lines. Line one \"{Get access to the}\" in Inter 36px/40px weight 300, uppercase, white. Line two \"{Guide name}\" in Cormorant Garamond 51px/56px weight 700 italic, white.\n\nMiddle: a book cover image, 150px wide and about 200px high, slightly turned, with a soft shadow. Its top sits 8px under the band's top edge and its foot hangs 32px below the band. The band does not grow for it.\n\nRight: a form in one column with a 12px gap. An email field 44px high, 8px radius, white, 16px text, with a visually hidden label and the placeholder \"{Enter your email}\". Below it a full-width pill button 44px high, gradient #067a43 to #0a7f95, white 14px weight 600 text \"{Send me the guide}\".\n\nAfter a valid email, replace the form with a short thank-you line and a direct download link in white. Show errors as text under the field in #fecaca.\n\nHover: the button darkens one step in 150ms. No other motion.\n\nAt 390px: one column, 24px padding, height grows with the content, title 22px and 32px, book 96px wide at the upper right inside the band, form below at full width. The page does not scroll sideways.",
+  "checks": [
+   "The book passes the lower edge without changing the band height",
+   "The email field has a label for assistive tech",
+   "A download link appears after a valid email",
+   "At 390px the field and button use the full inner width"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-centered-single-button-plain-dark",
+  "name": "Quiet closing band: centred question, one line, one button",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift",
+   "slide"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "last action before the footer on every marketing page",
+   "shared closing block across tool pages"
+  ],
+  "avoid_when": "Avoid when the page before it is already dark and plain with no accent; the band then blends in. Use the lighter surface version with borders in that case.",
+  "purpose": "Repeats one action after all proof has been read, with nothing else to choose from.",
+  "anatomy": "Two-line centred headline, one support line, one filled button. A second version drops the support line, sits on a lighter surface with hairline borders and uses a pill button with an icon.",
+  "layout": "Version A: full width, 483px high, 128px vertical padding, headline max 800px. Inside a tool page the same band is 419px high with 96px padding in a 1152px container. Version B: 434px high, 120px padding.",
+  "typography_color": "A: headline 40px/48px, 700, tracking -0.33px, white; support 17.6px/28.2px #a1a8b3; button text 17.6px/30.8px, 600, white on #8b5cf6; page #0f1419. B: headline 36px/44.5px, 600; button text 20px/35px, 600; surface #1e2328.",
+  "spacing": "A button 196px by 55px, padding 12px 48px, radius 8px. B button 235px by 55px, padding 10px 30px, radius 25px. B border 1px solid #374151. About 24px between headline, support and button.",
+  "motion": "Static on scroll. Button transition: all 0.3s ease.",
+  "hover": "Button: translateY(-2px), background #8b5cf6 to #7c3aed, shadow to 0 6px 20px rgba(139,92,246,0.25). The pill version changes only the background to #7c3aed.",
+  "responsive": "At 390px version A is 401px high with 64px padding and a 28px/36.4px headline on four lines; the button spans the column at about 326px. Version B is 483px high with a 28px/34.6px headline.",
+  "implementation": "Build it as one shared component with props for surface and button shape. Use text-wrap: balance on the headline so the two lines are even. Animate transform and box-shadow only.",
+  "libraries": [],
+  "customize": "Change copy, accent and padding from 96px to 128px. Keep a single button and a headline under 800px.",
+  "a11y_perf": "White on #8b5cf6 is 4.2:1; at 17.6px semibold it misses AA. Start from #7c3aed (5.7:1) and darken on hover. Keep the headline an h2. No performance risk.",
+  "prompt": "Build a closing call-to-action band for a dark site. Full-width section, background #0f1419, 128px top and bottom padding (96px when nested in a page container). Centre one flex column, gap 24px. Headline [CLOSING LINE]: 40px/48px, weight 700, tracking -0.33px, white, max width 800px, balanced over two lines. Support line: 17.6px/28px, #a1a8b3, one sentence. Button [ACTION]: 196px by 55px, padding 12px 48px, 8px radius, background #7c3aed, white 17.6px weight 600 text. Hover: move up 2px, darken the background by one step, add shadow 0 6px 20px rgba(139,92,246,0.25), all in 300ms ease. Focus: 2px #c084fc ring with 2px offset. Offer an alternative surface: background #1e2328 with a 1px #374151 line at top and bottom, headline 36px/44px weight 600, no support line, and a pill button 235px by 55px with 25px radius and a leading 24px icon. At 390px use 64px padding, a 28px/36px headline and a button as wide as the column. Add nothing else: no image, no second link, no form. Under reduced motion keep the colour change and remove the lift.",
+  "checks": [
+   "There is exactly one action in the band",
+   "The headline takes two lines at 1440px",
+   "At 390px the button fills the column",
+   "Button text contrast is at least 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/hashtags-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/indeed-auto-apply-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-gradient-corner-discs-two-pills",
+  "name": "Full-width gradient call band with corner discs and two pills",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "End of a careers, blog or service page",
+   "Break between two long content sections"
+  ],
+  "avoid_when": "Avoid right above a second gradient band; on several source pages this band touches the newsletter band and the two actions compete.",
+  "purpose": "Gives readers who reached the end one clear next step and one lower-effort alternative.",
+  "anatomy": "Centred stack: heading, one or two lines of text, then a filled white pill and an outlined white pill, each with an icon. Two very large pale discs are cut by the top left and bottom right corners.",
+  "layout": "Full width, 276 to 364px tall at 1440px, text about 750px wide. Pills sit in one row with a 16px gap.",
+  "typography_color": "Heading: Plus Jakarta Sans 36px/40px bold white, 30px/36px in the smaller version. Text 18px/28px in #dbeafe or white at 90%. White pill text #1e40af semibold 16px. Fills in use: #1e40af to #2563eb, #1e40af to #1e3a8a, and #1e40af to #ef4444 or #dc2626.",
+  "spacing": "Padding 80px or 64px vertical. Pills 60px tall with 16px 32px padding, or 48 to 52px tall with 12px 24px or 14px 32px. Full radius. Discs are white at about 5%.",
+  "motion": "No entrance motion was measured.",
+  "hover": "The white pill grows to 1.05 and changes from #ffffff to #f3f4f6 over 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "responsive": "At 390px the band is 324 to 368px tall with 40 to 64px padding, heading 24px/32px. Pills stack or wrap and stay centred.",
+  "implementation": "One section with two pseudo-elements for the discs and overflow hidden. Use transform for the hover growth so the text around it does not move.",
+  "libraries": [],
+  "customize": "Change the gradient, copy and icons. Keep one filled and one outlined pill and no third action.",
+  "a11y_perf": "White text over the red end of the wide gradient needs a contrast check; use #b91c1c instead of #ef4444 there. Drop the growth under reduced motion and keep the colour change.",
+  "prompt": "Build a full-width call band with 80px vertical padding and a gradient to the bottom right from #1e40af through #1d4ed8 to #2563eb. Place two decorative discs with white at 5%: one 256px disc whose centre is on the top left corner and one 384px disc cut by the bottom right corner; clip them with overflow hidden. Centre the content: a 36px/40px bold white heading, 16px of space, an 18px/28px paragraph in #dbeafe at most 750px wide, 32px of space, then two pills in a row with a 16px gap. Pill one is white, 60px tall, 16px 32px padding, full radius, 16px semibold text in #1e40af with a leading icon. Pill two is transparent with a 2px white border, white text and a trailing arrow. On hover the white pill scales to 1.05 and its background becomes #f3f4f6 over 300ms cubic-bezier(0.4, 0, 0.2, 1); the outlined pill fills with white at 10%. Keyboard focus shows a 3px white ring with a 3px gap. Provide a compact version with 64px padding, a 30px/36px heading and 48px pills. At 390px use 56px padding, a 24px/32px heading and full-width stacked pills with a 12px gap. No entrance animation. With reduced motion keep only colour changes. Discs are hidden from assistive technology and never cause sideways scrolling.",
+  "checks": [
+   "The discs never create a horizontal scrollbar",
+   "Text contrast is at least 4.5:1 at both ends of the gradient",
+   "Pill growth does not move nearby text",
+   "At 390px both pills are full width and at least 48px tall"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-gradient-drifting-blurred-discs",
+  "name": "Closing band on a gold-to-green gradient with three slow blurred discs",
+  "category": "cta-band",
+  "styles": [
+   "soft-gradient",
+   "bold-color",
+   "luxury"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "float-loop",
+   "scale"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "the last section of a service or about page",
+   "a quiet action band between two white sections"
+  ],
+  "avoid_when": "Avoid directly above a coloured footer, and avoid when the page already has other looping backgrounds.",
+  "purpose": "Gives the last action a warm, slightly moving stage so it stands apart from the white page.",
+  "anatomy": "Full-width gradient from gold to green. Behind the text: one blurred disc cut by the top left corner, a larger one cut by the bottom right corner and a very faint one in the centre. In front: centred heading, one line, a dark button with an icon and a second button for a call.",
+  "layout": "1440 x 404px, 80px vertical padding, clipped. Discs 256px (80px outside the top left corner), 320px (80px outside the bottom right corner) and 384px in the centre.",
+  "typography_color": "Heading Sora 48px/48px weight 700 white. Button DM Sans 18px/28px weight 600 white on #121212. Gradient of three stops, left to right: gold, a darker gold near the middle, then green (read from the image). Discs white at 10%, 10% and 5% with a 64px blur.",
+  "spacing": "Button 273 x 64px, 16px 32px padding, 12px radius, shadow 0 10px 15px -3px rgba(18, 18, 18, 0.25).",
+  "motion": "Script moves the discs in endless slow loops. Captured positions: first disc 34px right and 21px down, later 44px and 26px, so x and y keep a 5 to 3 ratio; the second moves the opposite way, 14px left and 24px up, later 20px and 34px; the third scales up to 1.2. Loop length was not captured.",
+  "hover": "Buttons declare all 300ms cubic-bezier(0.4, 0, 0.2, 1); the end state was not measured.",
+  "responsive": "At 390px the band is 456px high with 64px padding and a 24px/32px heading; the buttons stack.",
+  "implementation": "CSS keyframes are enough: animate only transform on three absolutely placed discs, with alternate direction. Large live blurs cost paint time, so draw each disc as a radial gradient that fades to transparent and skip the filter. Give the section its own stacking context and clip it.",
+  "libraries": [],
+  "customize": "Change the two gradient colours, disc sizes and loop time. Keep disc strength at 10% or less so the text stays readable.",
+  "a11y_perf": "White on #d4af37 is 2.1:1, which fails. Darken the gold end to about #8a6508 (5.3:1) or set the heading in #121212. Stop the loops under reduced motion and when the band is off screen.",
+  "prompt": "Build a closing action band, full width, about 404px high, 80px vertical padding, overflow hidden, isolation isolate.\n\nBackground: linear-gradient(90deg, #8a6508, {deep green, for example #1e6b45}), so white text passes 4.5:1 along the whole band.\n\nThree discs behind the content, each a round element with radial-gradient(white, transparent 70%) and no filter:\n1. 256px, 80px outside the top left corner, opacity 0.12, moves from 0 to 50px right and 30px down.\n2. 320px, 80px outside the bottom right corner, opacity 0.12, moves from 0 to 30px left and 50px up.\n3. 384px, centred, opacity 0.06, scales from 1 to 1.2.\nLoops of 8s, 10s and 6s, ease-in-out, alternate, infinite, transform only.\n\nContent, centred, max-width 760px: h2 in a geometric sans such as Sora, 48px/52px weight 700, white, at most two lines: \"{Ready to do the thing?}\"; one 18px line in white at 90%; 32px below, two buttons with a 16px gap. First: #121212 fill, white 18px weight 600 text, 64px high, 32px side padding, 12px radius, icon left, shadow 0 10px 15px -3px rgba(18, 18, 18, 0.25). Second: transparent with a 2px white border, {phone or chat}. Hover: first button to #2b2b2b and 2px up, second to white at 12%, 300ms.\n\nAt 390px: 64px vertical padding, h2 24px/32px, buttons stacked at full width, 56px high, discs at 60% of their size.\n\nUnder prefers-reduced-motion and when the band is out of view the discs stand still.",
+  "checks": [
+   "White text reaches 4.5:1 at both ends of the gradient",
+   "Only transform changes while the discs move",
+   "The discs never cause sideways scrolling",
+   "Reduced motion stops all three loops"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-guide-download-tilted-booklet",
+  "name": "Gradient download band with a tilted guide cover and a short translucent form",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "corporate",
+   "illustration-led"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "react",
+   "nextjs",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "offering a checklist, guide or price list in return for contact details",
+   "a softer second action for people not ready to talk",
+   "closing a long article or service page"
+  ],
+  "avoid_when": "Avoid when the file does not exist yet or repeats the page, and avoid when another form is already in the same view.",
+  "purpose": "Gives hesitant visitors something useful now and a reason to leave a contact.",
+  "anatomy": "One rounded gradient panel. Left: heading, one or two lines, a row of translucent fields with a white pill download button, a consent line. Right: a white booklet cover, slightly tilted, with sheets behind it, a small uppercase line, a title and a simple mark.",
+  "layout": "Panel 1200 x 482px centred in a 900px section on #f7faff. Inner 12-column grid with 40px gaps: text block 712px, booklet 336 x 352px.",
+  "typography_color": "Heading Geist 48px/50.4px weight 600 tracking -1.68px white. Button label 14px/20px weight 600. Booklet line 11px/17.6px weight 600 tracking 1.54px uppercase #0e61fa. Panel fill linear-gradient(110deg, #5b2be0 0%, #0a56e6 48%, #0aa8f5 100%).",
+  "spacing": "Panel radius 32px. Column gap 40px. Section padding 121px and 54px.",
+  "motion": "No entrance motion was captured for the panel. Fields change border and fill in 150ms and the button changes fill and transform in 200ms, both cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Transitions on fields and button are declared; the end states were not measured.",
+  "responsive": "At 390px the section is 897px high, heading 28px/29.4px, one column with the booklet and form stacked and 24px side space.",
+  "implementation": "The gradient layer is a separate clipped element behind the content, so the booklet can pass the panel edge. Build the cover in HTML (white sheet, two offset copies behind, rotate about 4deg) so its title stays text and is easy to change. The hard part is delivery: show the download link in the panel at once after submit and also send it, or people with a typing error get nothing.",
+  "libraries": [],
+  "customize": "Change the three gradient stops, the cover title and the fields. One or two fields are enough; each extra field costs downloads.",
+  "a11y_perf": "White on the cyan end (#0aa8f5) is only 2.7:1, so keep text on the violet and blue part. Give translucent fields real labels and a visible 2px focus ring. State the file type and size on the button.",
+  "prompt": "Build a download band inside a #f7faff section with 121px top and 54px bottom padding.\n\nPanel: max-width 1200px, about 480px high, 32px radius, background linear-gradient(110deg, #5b2be0 0%, #0a56e6 48%, #0aa8f5 100%), 56px padding, 12-column grid with 40px gap, items centred.\n\nColumns 1 to 7: h2 in white, 48px/50px, weight 600, letter-spacing -1.7px: \"{What the guide helps with}\". One 17px sentence in #d6e3ff that lists what is inside. A form row: {Name} and {Email or mobile} fields, 52px high, 14px radius, white at 14% fill, 1px white border at 30%, white text, labels above in 13px; then a white pill button, 52px high, navy text #0a1533, download icon, label \"Get the guide (PDF, {n} MB)\". Under it a 13px consent line with a privacy link.\n\nColumns 8 to 12: a booklet made in HTML: white cover 260 x 340px, 12px radius, rotated 4deg, two paler sheets behind it at 1deg and -2deg, soft shadow. On the cover: an 11px uppercase line with 1.5px tracking in #0e61fa, a 24px weight 600 title in #0a1533, and a simple line mark at the foot.\n\nAfter submit, replace the form with a thank-you line and a direct download link.\n\nStates: field border to full white on focus, button #eaf1ff on hover in 200ms. Keep all text on the violet to blue half, because white on the cyan end fails contrast.\n\nAt 390px: panel padding 24px, h2 28px/29px, fields stacked, booklet 180px wide above the form.",
+  "checks": [
+   "White text sits only where the gradient gives 4.5:1",
+   "Both fields have visible labels",
+   "The download link appears on the page after submit",
+   "At 390px the button is visible without the booklet pushing it more than one screen down"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-navy-round-window-video-wave-strokes",
+  "name": "Navy closing panel with broad wave strokes and a video in a round window",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "playful",
+   "photo-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade-up",
+   "video-loop"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "video",
+   "css-grid"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "last section before the footer of a service site",
+   "booking prompt that needs one moving picture"
+  ],
+  "avoid_when": "Avoid when a hero with video is still on the same screen, or directly above a dark footer.",
+  "purpose": "Closes the page with one clear action and one lively detail from the trade.",
+  "anatomy": "Rounded navy panel. Left: large white title, two short lines, amber button, optional outline button for chat. Right: washer door, a circle with white ring and small handle, holding a clip. Behind: three broad wave strokes in a slightly lighter blue. A simple version drops the window and keeps text and two buttons.",
+  "layout": "Panel 1200px wide, about 468px high (simple version about 330px). Grid 624px and 416px, gap 32px, padding about 64px. Round window 340x340px. Stroke layer 936x405px at the right.",
+  "typography_color": "Panel #094e8f. Title 49.6px/53.6px weight 500, tracking -1.4px, #ffffff. Text 16px/26.4px white at 84%. Button 18px weight 700 #04203d on #f6a71c. Outline button white with 1px white at 60%. Strokes #02acf1 at low opacity.",
+  "spacing": "Panel radius 32px. Buttons 58px high, padding 0 30px, radius 999px, 12px gap. Window ring about 14px white.",
+  "motion": "Strokes draw by stroke-dashoffset in 2.4s cubic-bezier(0.16,1,0.3,1) when the panel enters. Panel content rises 34px in 0.9s. The clip loops.",
+  "hover": "Amber button fills with navy water; on this ground it needs a white border to stay visible, which the source sets. Outline button fills white and text turns #062f57.",
+  "responsive": "At 390px the window sits at the top, cut by the panel edge, then title (32px), text and stacked buttons; section 752px high.",
+  "implementation": "Draw strokes as wide SVG paths with round caps in one absolute layer with overflow hidden. The window is a circle with overflow hidden and a border; the handle is one pseudo-element. Lazy-load the clip and use a poster.",
+  "libraries": [],
+  "customize": "Clip, copy and object shape are free. Keep one filled button and keep strokes below 25% contrast to the panel.",
+  "a11y_perf": "White on #094e8f is about 8:1. Text must not cross the lightest part of the strokes. Clip is decorative, muted and stops under reduced motion.",
+  "prompt": "Build a closing call panel: 1200px wide, radius 32px, navy #094e8f, about 64px padding, grid 624px and 416px with 32px gap. Left: [title] at 49.6px medium white with -0.028em tracking, a 16px text at 84% white, an amber 58px pill [Book a pickup] with an arrow, and an outline pill [Chat with us]. Right: a 340px round window that looks like a [washer door]: circle clip with a thick white ring and a small handle at the left, showing a muted looping [clip]. Behind everything, three broad curved strokes in lighter blue at low opacity, round caps; they draw from left to right in 2.4s with cubic-bezier(0.16, 1, 0.3, 1) when the panel enters. Text rises 34px and fades in over 0.9s. Hover on the amber pill: dark fill with a white border and white text. At 390px place the window at the top, half cut by the panel edge, then a 32px title, text and stacked buttons. Make a simple version without the window, about 330px high. Under reduced motion show the poster and finished strokes.",
+  "checks": [
+   "One filled button only",
+   "The hover state of the button is visible on navy",
+   "Text contrast stays above 4.5:1 over the strokes",
+   "At 390px the window does not push the title below the first 300px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-band-neutral-secondary-path",
+  "name": "Neutral closing band with one filled and one plain button",
+  "category": "cta-band",
+  "styles": [
+   "minimal",
+   "light",
+   "dark",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "tailwind",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "general",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "second chance under a contact form for people who are not ready",
+   "quiet close on a page that already has strong colour"
+  ],
+  "avoid_when": "Avoid as the main conversion point of a long sales page; it is calm on purpose.",
+  "purpose": "Offers a lower-commitment next step without competing with the main action above it.",
+  "anatomy": "Centred pill, short title, two-line text, two buttons side by side: brand gradient with an arrow, and a plain one. Light version on a grey to white fade, dark version flat before a dark footer.",
+  "layout": "Light version 370px tall with 64px vertical padding, dark version 424px tall with 80px, at 1440px. Text limited to about 670px.",
+  "typography_color": "Title Space Grotesk 700: 30px/36px #111827 on light, 36px/40px #ffffff on dark. Text Manrope 16px/24px #4b5563 or 18px/28px #d1d5db. Plain button text 16px/24px 600 #374151. Light fill #f9fafb to #ffffff, dark fill #111827.",
+  "spacing": "Buttons 48 to 50px tall, 12px 24px padding, 12px radius. Plain button #f3f4f6 without a border on light, #ffffff with 1px solid #e5e7eb on dark.",
+  "motion": "Static. Button properties change over 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "On the same page the white button goes #ffffff to #ecfeff with a #67e8f9 border, and the gradient button gains a stronger cyan shadow. The grey button goes #f3f4f6 to #e5e7eb on a sibling page.",
+  "responsive": "At 390px the light version is 454px tall with a 24px/32px title, the dark version 548px with 30px/36px; buttons stack.",
+  "implementation": "One component with a tone prop. Place it so that a dark band never touches a footer of the same colour without a hairline; in the source both are #111827 and merge.",
+  "libraries": [],
+  "customize": "Safe: tone, texts, pill. Keep the title a size smaller than main section titles and keep two buttons at most.",
+  "a11y_perf": "White on the #14b8a6 end of the gradient is 2.49:1, so end it at #0f766e. #d1d5db on #111827 passes easily.",
+  "prompt": "Build a quiet closing band with a tone switch. Light tone: vertical gradient from #f9fafb to white, 64px vertical padding. Dark tone: flat #111827, 80px vertical padding, with a 1px #1f2937 line at the bottom if a dark footer follows. Content is centred and at most 670px wide: a small pill with an icon, 16px below it a bold Space Grotesk title (30/36 #111827 on light, 36/40 white on dark), 12px below that two lines of Manrope text (16/24 #4b5563, or 18/28 #d1d5db), and 32px below two buttons with a 16px gap. Button one: gradient #0e7490 to #0f766e, white 16px semibold label, trailing arrow, 48px tall, 24px side padding, 12px radius. Button two: #f3f4f6 fill with #374151 text on light, or white with a 1px #e5e7eb border on dark. On hover over 150ms the arrow moves 4px right, the grey button goes to #e5e7eb, and the white button goes to #ecfeff with a #67e8f9 border. Use the band for a lower-commitment step such as reading the documentation or trying a sandbox, never for the main sale. At 390px titles are 24/32 and 30/36 and buttons stack at full width. No entry animation.",
+  "checks": [
+   "The band has at most two buttons and one is filled",
+   "The title is smaller than main section titles",
+   "The dark tone stays separate from a dark footer",
+   "At 390px buttons stack without overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/contact",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ekyc",
+    "access": "public"
+   },
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-card-recruit-pale-surface-underlined-name-two-pills",
+  "name": "Pale recruiting card with an underlined keyword and two pills",
+  "category": "cta-band",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "jobs-hr",
+   "events"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "mobile-app",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "invite creators, sellers or partners at the end of a catalogue",
+   "secondary audience call before the footer"
+  ],
+  "avoid_when": "Avoid as the main call of a sales page; it is intentionally quiet.",
+  "purpose": "Speaks to a second audience (people who supply content) without breaking the calm of a page made for readers.",
+  "anatomy": "Rounded card with a faint light from one corner. Tag pill with a dot and a line of three benefits separated by dots. Large serif title whose last words have a soft gold underline. Three lines of text. A black pill and an outlined pill.",
+  "layout": "Card 1200 by 322px, all content left-aligned, text limited to about 560px, the right part left open for the corner tint.",
+  "typography_color": "Title 48px/48px serif weight 600, tracking -1.2px, #0a0a0a. Tag 11px/16.5px sans weight 700, tracking 2.2px, uppercase #1e1b15. Benefit line about 11px uppercase #444748. Text 15px/24.4px #343029. Buttons 12px uppercase weight 500 to 600.",
+  "spacing": "Card radius 24px, padding about 40px. Buttons 41px high, padding 12px 24px, 152px wide for the first, about 12px apart. Underline band about 6px high.",
+  "motion": "Static.",
+  "hover": "Buttons change opacity or colour in 150ms.",
+  "responsive": "At 390px the card is 388px high, the title 30px/37.5px, side margins 16px, and the text runs the full width.",
+  "implementation": "Draw the underline as a linear-gradient background sized to the lower tenth of the inline text, with box-decoration-break clone so it survives a line break. The tint is one radial gradient, not an image.",
+  "libraries": [],
+  "customize": "Change words, underline hue and tint corner. Keep one marked phrase and one filled button.",
+  "a11y_perf": "Real links with clear names. Give the card a visible edge, since a near-white tint on white can vanish on some screens.",
+  "prompt": "Build a recruiting card before the footer: 1200 by 322px, radius 24px, 1px #eeeeee border, white, with one faint warm radial tint in a corner, 40px padding, all content left-aligned and at most 560px wide except the title. Row one: a small outlined pill with a dot and an 11px uppercase tag (weight 700, 2.2px tracking), followed by three short benefits in 11px uppercase separated by middle dots. Row two: a serif title, 48px with 48px line height, weight 600, -1.2px tracking, #0a0a0a; mark its last phrase with a pale gold band under the letters, about 6px high, made with a background gradient that also works across a line break. Row three: a 15px paragraph with 24px line height in #343029. Row four: a black pill button 41px high with 24px side padding and an outlined pill beside it, 12px apart, both 12px uppercase. Hover lowers the black pill to 0.9 opacity and gives the outlined one a pale grey fill, in 150ms. At 390px use 24px padding, a 30px title and let the benefits wrap under the tag. No movement.",
+  "checks": [
+   "The underline stays under the right words after a line break at 390px",
+   "The card edge is visible on a white page",
+   "Only one button is filled"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-card-straddling-light-dark",
+  "name": "Blue call-to-action card straddling a light and a dark section",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "mid-page price or contact prompt",
+   "bridge between a white section and a dark feature section"
+  ],
+  "avoid_when": "Avoid when both neighbouring sections share one background; the overlap then looks like a spacing mistake.",
+  "purpose": "Interrupts reading at the point where the page changes tone and ties the two sections together.",
+  "anatomy": "Rounded card with a diagonal blue gradient, large quarter-circle shapes in two opposite corners, a big centred headline and two buttons: one white and filled, one outlined.",
+  "layout": "Card 1010px wide and about 250px high. The page background changes from white to #051441 roughly 40px below the card top on one page and about 60% down on another, so the card always covers the edge.",
+  "typography_color": "Headline 48px/67.2px weight 600 white, or a 28px first line over a 40px second line. Buttons 14px/21px weight 500 uppercase: #0036d9 on white, and white on transparent.",
+  "spacing": "Radius about 36px, padding about 48px, buttons 203x47px and 191x47px with 20px between them, padding 12px 32px, radius 5px, 1px white border.",
+  "motion": "Buttons use a 500ms ease transition; the card is static.",
+  "hover": "The site's buttons scale to about 1.03 with a small pull toward the pointer.",
+  "responsive": "At 390px the card is 400 to 548px high, headline 36px/50.4px or 28px/39.2px, buttons stacked.",
+  "implementation": "Keep the card in the dark section and pull it up with a negative margin equal to the overlap, or paint the split on the wrapper with a hard-stop linear gradient. The second way needs no negative margins and keeps spacing predictable. Draw the arcs with two radial gradients.",
+  "libraries": [],
+  "customize": "Gradient, arcs and copy are free. Keep the overlap between 15% and 60% of the card height and one filled button only.",
+  "a11y_perf": "White on #0036d9 is 8.3:1, so text is safe. Keep the outlined button border at full white. Use a heading element that fits the page outline.",
+  "prompt": "Build a call-to-action card that covers the border between a white section and a dark navy section. The wrapper paints both backgrounds with a hard-stop vertical gradient: white for the top 40%, #051441 below. The card is 1010px wide, about 250px high, centred, radius 36px, filled with a 135 degree gradient from #1240dc through #002bb0 to #04218a. In the bottom-left and top-right corners draw large quarter circles from two or three concentric bands of white at 6 to 10% opacity. Centre a headline at 48px/67px weight 600 in white, then two buttons 24px below with 20px between them: the first white with #0036d9 text, the second transparent with a 1px white border and white text. Buttons are 47px high, 32px side padding, radius 5px, uppercase 14px weight 500, with a small icon. On hover scale a button to 1.03 over 500ms ease; give the same feedback on focus plus a visible outline. The card itself does not move. At 390px use 16px side margins, 32px padding, headline 32px/42px, and stack the buttons at full width with 12px between them. Keep the overlap at every width.",
+  "checks": [
+   "The background edge passes behind the card at 1440px and 390px",
+   "Exactly one button is filled",
+   "Buttons stack without overflow at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/interactions-hub",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/solutions/cloud-contact-center",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-closing-panel-title-split-top-bottom-actions-centre",
+  "name": "Closing panel with the question split to top and bottom and actions in the middle",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "immersive",
+   "soft-gradient",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "shader",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "webgl"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "agency",
+   "events"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "last block before the footer",
+   "event or launch page end",
+   "app with two download targets"
+  ],
+  "avoid_when": "Avoid when the question cannot be cut into two clean parts, or on pages with several closing bands.",
+  "purpose": "Ends the page with one question that frames the actions, so the eye travels from the first words through the buttons to the last words.",
+  "anatomy": "A tall rounded panel with a light field. First part of the question centred at the top, second part centred at the bottom. In the exact middle two pills of equal height with the word or between them and one small line with a link.",
+  "layout": "Panel 1371 by 828px, padding 56px 34.6px. Three rows: title, actions, title, with space between. Pills 219 and 262px wide, 28px apart.",
+  "typography_color": "Question words at the display size, about 118px weight 400 with tight tracking, #f2eeec. Pills 19px weight 500 #0e0a0c on #f2eeec. Small line 15px. Field runs from deep navy to cyan, orange and violet.",
+  "spacing": "Radius 20px. Pills 60px high, padding 0 32px. About 20px from pills to the small line.",
+  "motion": "The three parts rise 22px and fade in over 520ms cubic-bezier(0.2,0.8,0.2,1); the light in the background moves slowly.",
+  "hover": "Each pill lifts 2px, text turns white and a gradient layer fades in.",
+  "responsive": "At 390px the panel is 484px high with 40px 20px padding, pills stack in one column with a 12px gap, and the question stays split.",
+  "implementation": "Use one heading element with two spans, placed with grid areas, so the question is read as one sentence before the actions in the DOM. Order the platform of the visitor first. Reuse the shared light-field renderer.",
+  "libraries": [],
+  "customize": "Change question, hues and button names. Keep both word groups short, centred and equal in size, and keep the middle free of anything else.",
+  "a11y_perf": "Screen readers should meet the full question, then the buttons. Check pill and text contrast on the bright band of the field. Still frame under reduced motion.",
+  "prompt": "Build a closing panel, 1371 by 828px at 1440px, radius 20px, clipped, on a grainy light field that runs diagonally from deep navy through cyan and orange to violet. Use a grid with three rows and space between, padding 56px 35px. The heading is one question split in two spans: the first centred at the top, the second centred at the bottom, both about 118px, weight 400, -0.04em tracking, #f2eeec, line height 0.92. In the middle row, centred: two light pills, 60px high, 32px side padding, 19px weight 500 text in #0e0a0c, 28px apart with a small word or between them; 20px below, one 15px line with an underlined link. Keep the whole question first in the DOM so it reads as one sentence, then the actions. Show the pill for the visitor system first. On view, top words, actions and bottom words rise 22px and fade in over 520ms with cubic-bezier(0.2,0.8,0.2,1), 80ms apart. Pill hover lifts 2px. At 390px: 484px high, padding 40px 20px, words at about 46px, pills stacked at equal width with 12px between. Draw a still background under reduced motion and a flat navy without WebGL.",
+  "checks": [
+   "The heading is read as one sentence by a screen reader",
+   "The actions sit in the exact middle of the panel at 1440px",
+   "Both pills have equal width at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-colour-field-title-low-left-copy-right",
+  "name": "Closing band on a flat colour field: large title low left, serif copy and one dark button right",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "scrolltrigger"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "side offer or exception near the end of a page",
+   "break between a pale section and a dark footer"
+  ],
+  "avoid_when": "Avoid two of these bands in a row, and avoid pale or gradient grounds; the block works through one flat, strong colour.",
+  "purpose": "Answers one last doubt, such as a place outside the normal area, and offers one next step.",
+  "anatomy": "One colour field over the full width. Left: a condensed question that sits on the bottom line of the block. Right: a serif paragraph of about 25 words with one solid dark button below it. Nothing else.",
+  "layout": "Section 549px high at 1440px with 158.4px padding above and below, content 1319px. Right block starts at about 59% of the content width and is about 410px wide. Title and button share the bottom edge.",
+  "typography_color": "Title: League Gothic 84px/75.6px, tracking -0.42px, #121212. Copy: Source Serif 4 24px/33.12px weight 420 #2f2a00 on #ffe600. Button #121212 with #f2f1ec label in Libre Franklin about 15px weight 600.",
+  "spacing": "About 36px between copy and button. Radius 0, no border, no shadow; grain over the colour.",
+  "motion": "Title copies in cyan, magenta and yellow start up to 6px off and slide to 0 with scroll.",
+  "hover": "Button: offset plate moves -5px, 5px and the arrow 3px right in 240ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "responsive": "At 390px title, copy and button stack in one column, title 44.8px/40.3px, padding 88px, section height 441px.",
+  "implementation": "A grid with align-items end is enough. Use a field class that sets ground, text, muted text and button tokens, so the same band can be yellow, cyan or magenta. Tint the copy towards the ground hue instead of using grey.",
+  "libraries": [],
+  "customize": "Safe: colour, copy, side of the title. Keep one action, the shared bottom edge and the large padding; they make a short text look planned.",
+  "a11y_perf": "The dark brown copy on yellow has a contrast of about 11:1; check it again for each new field colour. Hide the coloured title copies from screen readers.",
+  "prompt": "Build a closing band on one flat colour, for example yellow #ffe600 with a faint paper grain. It covers the full width and has 158px padding above and below, so it is about 550px high at 1440px. Content width 1319px. At the left, sitting on the bottom edge of the content, a condensed question [Looking for something else?] at 84px/76px, tracking -0.005em, #121212. At the right, starting at about 59% of the width and about 410px wide, a serif paragraph [two short sentences] at 24px/33px in a dark tone of the ground colour, #2f2a00 on yellow, then after 36px one square button in #121212 with #f2f1ec text at 15px and a right arrow. The bottom edges of title and button match. No icon, no picture, no second button. While the band enters the screen, three hidden copies of the title in cyan, magenta and yellow with multiply blending slide from up to 6px off to exactly behind the text. Button hover: a second plate behind the button moves 5px left and 5px down in 240ms, cubic-bezier(0.16, 1, 0.3, 1). Make the ground a token set so the band can also be cyan #00f2fd or magenta #ff1f8e with its own dark copy colour. At 390px stack title, copy and button with 88px padding and a 45px title.",
+  "checks": [
+   "Title and button end on the same line at 1440px",
+   "There is exactly one action in the band",
+   "Copy contrast is at least 4.5:1 on each field colour",
+   "At 390px the parts stack in the order title, copy, button"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-dark-band-left-stack-square-white-button",
+  "name": "Plain dark closing band with a left-aligned question, two lines and one square white button",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "jobs-hr",
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "end of a culture or about page",
+   "one dark stop on an otherwise light site"
+  ],
+  "avoid_when": "Avoid next to another dark section or above a dark footer; the band then loses its edge.",
+  "purpose": "Closes a photo-heavy page with one clear question and one action, set apart by colour alone.",
+  "anatomy": "Full-width dark band. One left-aligned column: large question, two lines of text, one white rectangular button. No picture, no second button.",
+  "layout": "Band 1440 x 381px with 56px side padding. One column with 16px gaps. Headline block about 559px wide, text up to about 537px, button 159 x 46px.",
+  "typography_color": "Band #0b0f1e. Headline Plus Jakarta Sans 52px 700, tracking -1.82px, white. Text Inter 16px/26.4px white at 78%. Button white with 16px 700 #020617 text.",
+  "spacing": "Button padding 0 22px, radius 0. 16px between all parts. Content centred vertically.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the band is 301px tall with 18px side padding and a 32px headline, still left aligned.",
+  "implementation": "One section with a grid and a 16px gap. Keep the text column to about 540px so the free right side stays part of the design.",
+  "libraries": [],
+  "customize": "Change question, text and target. Keep left alignment, one button and the square corners.",
+  "a11y_perf": "White at 78% on this fill passes for body text. Give the button a visible focus ring in a light colour with an offset.",
+  "prompt": "Build a closing band for a light, square-cornered site. Band: full width, 381px tall at 1440px, solid #0b0f1e, no gradient, no image, 56px side padding, content centred vertically. All content sits in one left-aligned column inside a 1320px container with 16px between the parts: first a short question as the headline, \"[Want to join us?]\", at 52px weight 700 with -0.035em tracking in white on one line; then up to two lines of text at 16px/26px in white at 78% opacity, at most 540px wide, that say who or what is wanted and where; then one button, 159 x 46px, padding 0 22px, radius 0, white fill, 16px bold label in #020617. Leave the right half empty. Do not add a second button, an icon or a decorative shape. No motion. On hover you may lower the button fill to 90% white over 200ms; the source showed no change. Focus shows a 2px white ring with 3px offset. At 390px keep left alignment, use 18px side padding, a 32px headline that may wrap to two lines and a band height of about 301px. Place the band after photo or list sections, with a light footer below it.",
+  "checks": [
+   "The band holds one headline, one text and one button",
+   "Text column is no wider than about 540px",
+   "Focus ring is visible on the dark fill",
+   "At 390px nothing is centred"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "cta-forked-road-photo-two-audience-cards",
+  "name": "Closing scene where a picture forks towards two audience cards",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "immersive",
+   "photo-led",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "pulse",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "roadside-auto",
+   "automotive",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "mobile-app",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "two entry points for one platform",
+   "app download beside a direct order"
+  ],
+  "avoid_when": "Avoid with one main action or more than two audiences, or when the picture cannot carry the split.",
+  "purpose": "Uses the picture itself to explain the choice: one road goes to each card, in the colour of that card.",
+  "anatomy": "Full-screen illustration of a vehicle at a fork; the left lane glows orange, the right lane blue. Centred label and title at the top. A glass card sits at the end of each lane: round icon, who it is for, action title, three bullets and a full-width button in the lane colour; the left one adds two store badges. Four small assurance cards run along the bottom.",
+  "layout": "1440x901px, minimum 100svh, content in 1280px. Cards about 350px wide at the far left and right, with the centre left open. Assurance strip 112px high.",
+  "typography_color": "Title Outfit 45.6px/50.7px weight 800, tracking -1.14px, white with one orange part. Card title about 22px weight 700 white. Text Figtree 14px. Hues #f26a21 and #3b9ae8. Base #12151b.",
+  "spacing": "Button 310x47px, 12px radius, padding 12px 16px, shadow 0 8px 28px at 40 percent of the hue. Cards have a coloured left edge and about 16px radius.",
+  "motion": "A soft glow breathes in 12s. Assurance cards rise 16px in 650ms, cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Card lifts 4px in 280ms and its border takes the hue at 48 percent; the button rises 1px and darkens with a larger shadow.",
+  "responsive": "At 390px the section is 1253px high; the cards stack in one column over the picture and the title is 30px/36px.",
+  "implementation": "Compose the picture for the layout: the fork must end where the cards sit. Use object-position center bottom and a dark overlay behind the cards. On phones use a separate crop, because the side-by-side meaning is lost.",
+  "customize": "Any scene with two diverging lines works: rails, rivers, cables. Keep lane colour equal to card colour; the idea depends on it.",
+  "a11y_perf": "The picture is decorative; put the choice in text. Give the photo a dark layer below the card text. Serve AVIF and a phone crop. Stop the glow with reduced motion.",
+  "prompt": "Design a closing section of at least 100svh (901px at 1440px) around one picture: [VEHICLE OR OBJECT] at the bottom centre facing a fork, where the left path glows orange #f26a21 and the right path glows blue #3b9ae8 against a near-black night scene (#12151b). At the top centre put a 14px uppercase label and a 46px/51px weight 800 white title. At the end of each path place a dark glass card, about 350px wide, with 16px radius, a 1px translucent border and a left edge in the path colour. Card content: 48px round icon, a 13px line naming the audience ([I AM A ...]), a 22px action title, three bullets, and a full-width 47px button with 12px radius in the path colour. The left card may add two store badges below its button. Leave the centre open so the fork stays visible. Along the bottom place four small glass cards with one assurance each. Hover lifts a card 4px and colours its border in 280ms. At 390px use a separate vertical crop, stack both cards in one column and keep the colours. Put a dark layer under all text. No moving parts with reduced motion.",
+  "checks": [
+   "Each path in the picture ends at the card with the same colour",
+   "Card text passes 4.5:1 contrast without the picture loaded",
+   "At 390px both cards are full width in one column",
+   "Two actions only are visually dominant"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-full-bleed-photo-centred-two-pills",
+  "name": "Full-bleed photo closing call with centred text and two pills",
+  "category": "cta-band",
+  "styles": [
+   "photo-led",
+   "immersive"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "travel-logistics",
+   "home-services"
+  ],
+  "project_types": [
+   "real-estate",
+   "local-business",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "closing contact call on a home page",
+   "phone-first businesses that want call and chat side by side"
+  ],
+  "avoid_when": "Avoid with a photo that is bright in the middle; the copy sits directly on the centre of the picture.",
+  "purpose": "Ends the page on the product itself and offers the two fastest ways to talk.",
+  "anatomy": "Full-width photo, dark veil, centred stack: heading, a filled pill and an outlined pill, phone links, opening hours.",
+  "layout": "Full width, min-height 80svh (720px at 900px), flex centred. Text block 640px wide and 273px tall.",
+  "typography_color": "Heading Montserrat 60px/62.4px weight 500, tracking -2.4px, #f7f6f2. Buttons 15px weight 600: #0a0a0a on #f7f6f2, and an outline with a 1.5px inset cream ring. Small text 14px/20.3px cream at 85%.",
+  "spacing": "Side padding 56px. Buttons 44px high, padding 0 20px, radius 100px, about 12px apart.",
+  "motion": "The text block rises 36px and fades over 900ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Filled pill turns #bc6f45 with cream text; outlined pill fills with ink and drops its ring, both over 300ms.",
+  "responsive": "At 390px it keeps 80svh (675px), side padding 20px and heading 32px/33.28px. Pills sit side by side or wrap.",
+  "implementation": "Isolate the section, place the image at z-index -10 with object-fit cover, and add one ink veil layer. Use svh so mobile browser bars do not crop the text. Tune object-position so the subject frames the text and does not sit behind it.",
+  "libraries": [],
+  "customize": "Photo, copy and second action are free. Keep a single centred stack and at most two pills.",
+  "a11y_perf": "Set the veil so 14px text reaches 4.5:1 on the brightest area. Use tel: links for phone numbers. Lazy-load the photo and give it empty alt text if it is only mood.",
+  "prompt": "Build a closing call-to-action band. Full width, min-height 80svh, flex centred both ways, overflow hidden, 56px side padding. Background: a [full-bleed photo of the product or place] with object-fit cover, under a dark ink veil strong enough for 4.5:1 text contrast. Foreground: one centred block up to 640px wide. Heading [one-line promise] at 60px/1.04, weight 500, tracking -0.04em, cream (#f7f6f2). Below, two pill buttons 44px high with 20px side padding and radius 100px: one filled cream with dark text and a small arrow, one transparent with a 1.5px inset cream ring. Below that, two lines of 14px text at 85% cream: phone links and opening hours. On enter the block rises 36px and fades over 900ms with cubic-bezier(0.16, 1, 0.3, 1). On hover the filled pill turns the accent colour and the outlined pill fills with near-black, both over 300ms. At 390px use 20px side padding, a 32px heading and let the pills wrap. Lazy-load the photo.",
+  "checks": [
+   "14px text meets 4.5:1 over the brightest part of the photo",
+   "The text stays centred when mobile browser bars show",
+   "Phone numbers are tel: links",
+   "At 390px nothing touches the screen edge"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-inline-help-panel-three-glass-chips",
+  "name": "In-article help panel with three glass chips and one large button",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "glassmorphism",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Between the steps and the FAQ of a guide",
+   "Under a tool result, as an offer of human help"
+  ],
+  "avoid_when": "Avoid more than one per article. Avoid chips with vague words; each must state a real benefit.",
+  "purpose": "Offers help at the moment a reader has seen how much work the process is, without breaking the article layout.",
+  "anatomy": "A rounded gradient panel. Left: heading, two lines of text and three equal chips in one row. Right: a large white button. The panel takes the theme hue of the article, blue or green. A plainer version on a service page has a pink to purple fill, a heading, one line of text and one white button, without chips.",
+  "layout": "Panel 1280px wide and 252px tall at 1440px. Chips are three columns of 303px with a 16px gap, 64px tall. The compact version is 196px tall with 219px chips and an 8px gap. The button is vertically centred at the right.",
+  "typography_color": "Heading: Plus Jakarta Sans 30px/36px bold white, 20px/28px in the compact version. Text 16px/24px in #dbeafe or #dcfce7. Chip text about 14px medium white. Button 18px/28px bold in #1d4ed8 or #15803d on white. Fills: #1e40af to #2563eb, or #15803d to #16a34a.",
+  "spacing": "Padding 32px, radius 24px, shadow 0 20px 25px -5px rgba(0,0,0,0.1). Chips: padding 8px 16px, radius 8px, white at 20%, 4px backdrop blur. Button 244px by 60px, padding 16px 24px, radius 12px. Compact: 20px padding, 16px radius, 48px button. Service page version: white button 250px by 48px with 12px 24px padding, 8px radius and a bold 16px label in #be185d.",
+  "motion": "In the compact version the panel rises 20px and fades in as it enters the viewport.",
+  "hover": "The button transitions all properties over 300ms; end values were not measured.",
+  "responsive": "At 390px padding is 16px, height 345 to 368px and the heading 20px/25px. The three chips stay in one row at 103px each with an 8px gap, and the button goes below them.",
+  "implementation": "Grid with 1fr and auto columns. Chips are a list. On phones a 103px chip holds two short words at most; let text wrap to two lines and keep equal height.",
+  "libraries": [],
+  "customize": "Change hue, chips and button. Keep exactly three chips and one button.",
+  "a11y_perf": "White on #16a34a is about 3.3:1, too low for 14px chips; end the green gradient at #15803d. Remove the backdrop blur, it has no visible effect on a flat gradient.",
+  "prompt": "Build a help panel for the middle of a guide. It is 1280px wide, 32px padding, 24px radius, with a gradient to the right from #1e40af to #2563eb and shadow 0 20px 25px -5px rgba(0,0,0,0.1). Use a grid with a flexible column and an auto column, 32px apart and vertically centred. Left: a 30px/36px bold white heading that asks [Need help with this application?], a 16px/24px line in #dbeafe, 24px of space, then a list of three chips in equal columns with a 16px gap. Each chip is 64px tall, 8px 16px padding, 8px radius, white at 20%, with centred 14px medium white text such as [Fast processing]. Right: one white button, 244px by 60px, 12px radius, 18px bold text in #1d4ed8 with a trailing arrow and shadow 0 10px 15px -3px rgba(0,0,0,0.1). On hover the button moves up 2px and its shadow grows over 300ms cubic-bezier(0.4, 0, 0.2, 1). Allow a theme prop: green uses #166534 to #15803d with text in #dcfce7. When the panel enters the viewport it rises 20px and fades in over 500ms ease-out, once. At 390px use 16px padding, 20px/25px heading, keep the three chips in one row at about 103px with an 8px gap and 12px text that may wrap to two lines, and place the full-width button below. Reduced motion shows the panel at once.",
+  "checks": [
+   "Chip text reaches 4.5:1 contrast in every theme",
+   "At 390px three chips fit in one row without sideways scroll",
+   "There is one button in the panel",
+   "The panel appears without motion when reduced motion is on"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-inset-dark-panel-thin-arc-lines",
+  "name": "Inset near-black closing panel with thin coloured arc lines",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "closing action on every inner page of a light site",
+   "break between questions and related articles"
+  ],
+  "avoid_when": "Avoid directly above another dark block; on the source some pages follow it with a dark link card and the two compete.",
+  "purpose": "Marks the end of the argument with one dark surface on an otherwise white page and leaves only one decision.",
+  "anatomy": "White section with one dark rounded panel inside. Behind the text, two families of thin concentric arcs in dim orange and violet open from the left and right. Centred on top: serif title, one line, one filled button, and a small row of two outline-tick notes. A second version has a larger title with an accent phrase and two pills, filled and outlined.",
+  "layout": "Section 415px high at 1440px with 30px vertical padding; the panel is about 1390px wide, leaving about 24px of page at each side. The two-pill version is 341px high.",
+  "typography_color": "Title serif 32px/40px weight 400 #f6f5f3; the two-pill version uses a sans title 42px/40px with an accent phrase. Line 18px/28.8px #f6f5f3. Button 16px/24px weight 500 white on #de6c33. Panel about #22201d. Arcs about 1px, dim orange and violet.",
+  "spacing": "Button 193x48px, padding 12px 42px, radius 5px. Pill version: 186x48px, padding 12px 24px, radius 56px. Panel radius about 8px. About 16px between text lines and about 24px above the button.",
+  "motion": "Static. The arcs were not seen moving.",
+  "hover": "Filled button darkens from #de6c33 to #d64700; its transition is 200ms ease.",
+  "responsive": "At 390px the section is 310 to 365px high and the title is 24px/30px.",
+  "implementation": "Draw the arcs once as an SVG background with stroked circles centred outside the panel, stroke width 1 and low opacity, and clip them with overflow hidden. Keep them away from the text by lowering opacity toward the centre with a mask.",
+  "libraries": [],
+  "customize": "Change accent, arc hues and copy. Keep the arcs thin and dim and the panel inset from the page edge; that is what separates it from a plain dark band.",
+  "a11y_perf": "White 16px text on #de6c33 is only about 3.3:1; darken the fill or enlarge the label. Mark the arcs as decoration. An SVG background is far lighter than a bitmap here.",
+  "prompt": "Build a closing call-to-action on a white page. Section padding 30px 0. Inside, one panel that leaves 24px of white at each side on a 1440px screen, about 355px high, background #22201d, radius 8px, overflow hidden. Background art: two sets of concentric circles as an inline SVG, centred outside the left and right edges, 1px strokes, one set dim orange and one dim violet at about 35% opacity, fading out toward the centre so no line crosses the text strongly. Centre these items: a serif title, 32px/40px weight 400, #f6f5f3, on one line; one sentence, 18px/29px, #f6f5f3; a filled button 193x48px, padding 12px 42px, radius 5px, 16px weight 500 white label on a burnt orange close to #c2561f so contrast holds; under it two small notes, each with an outline tick, 14px in a muted grey. On hover the button darkens to #a84614 over 200ms ease and nothing moves. Offer a second variant: title 42px with an accent-coloured phrase, and two 48px pills with radius 56px, one filled and one with a 1px white outline. At 390px use 24px/30px for the title, keep everything centred and let the panel height follow its content, about 300px. The art is decorative and hidden from assistive technology.",
+  "checks": [
+   "The panel leaves white page visible on both sides at 1440px",
+   "No arc line reduces text contrast below 4.5:1",
+   "Hover changes colour only",
+   "At 390px the title is at most three lines and nothing scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/ai-voice-agent/emotion-recognition",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/free-tools/ai-activity-tracker",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-one-giant-email-field-inline-sentence",
+  "name": "Closing band where a sentence ends in one oversize email field",
+  "category": "cta-band",
+  "styles": [
+   "minimal",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "form-input",
+   "multi-step"
+  ],
+  "animations": [
+   "fade-up",
+   "rotate"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "last call to action before the footer",
+   "lead capture where only an email is needed first"
+  ],
+  "avoid_when": "Avoid if the next step needs many fields at once; the promise of one field must be kept.",
+  "purpose": "Turns the closing heading into the form, so there is one thing to do.",
+  "anatomy": "A large heading fragment (\"Book a demo at\"), then the same-size placeholder inside a big pill input, a yellow pill button with an arrow disc beside it, one small note about the next question. A large product object is cropped by the right and bottom edge.",
+  "layout": "Section 1440 by 605px, clipped. Text and form at the left of a 1360px width; field about 570px wide and 104px high; button 187 by 64px. Object about 640px wide, cut off at the lower right.",
+  "typography_color": "Heading and field text about 72px, weight 500, tight tracking, #241e20; placeholder about #7a7476. Note 19px/28.5px #514b4d. Button 20px weight 500 on #f2d32e.",
+  "spacing": "Field radius 999px, 1px #928f90 border. Button padding 8px 8px 8px 32px with a 48px dark disc at the end.",
+  "motion": "Heading and form fade up 14px over 420ms cubic-bezier(0.22, 1, 0.36, 1); the button arrow moves by transform in 240ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 583px high; heading, field and button stack and the object sits lower.",
+  "implementation": "Use one form with a visible label made from the heading. On submit, check the email, then swap the row for the next question in the same place and send both together. Size the field text with clamp so a long address still fits, and scroll text inside the input.",
+  "libraries": [],
+  "customize": "Change sentence, object and note. Keep field text the same size as the heading; that is the idea.",
+  "a11y_perf": "Connect the heading as label. Use type email and autocomplete email. The placeholder is not the label. Show errors as text under the field.",
+  "prompt": "Build a closing call to action, about 600px high on white with overflow hidden. At the left set a 72px heading, weight 500, tracking about -0.04em, that reads as the start of a sentence, for example \"Send the plan to\". Directly under it place one pill input, 570px wide and 104px high, radius 999px, 1px grey border, whose typed text uses the same 72px size and weight as the heading. Beside it, a 187 by 64px accent pill button with a 48px dark round disc and an arrow at its right end. Under both, one 19px line says what is asked next and when you reply. On a valid email, replace the field in place with the second question and keep the button position. At the right, crop a large product object against the right and bottom edges, about 640px wide, purely decorative. Heading and form fade up 14px in 420ms with cubic-bezier(0.22, 1, 0.36, 1). At 390px stack heading, full-width field and button, scale field text to about 32px and move the object below. Connect the heading to the input as its label and show errors as text.",
+  "checks": [
+   "The email field has an accessible name",
+   "A long address does not break the layout",
+   "An invalid address shows a text error",
+   "At 390px field and button are full width or stacked"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-product-title-with-three-field-coupon",
+  "name": "Product closing row: large title left and a three-field dashed coupon right",
+  "category": "cta-band",
+  "styles": [
+   "editorial",
+   "light",
+   "retro"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "events",
+   "hospitality",
+   "travel-logistics",
+   "home-services"
+  ],
+  "project_types": [
+   "booking-service",
+   "marketing-site",
+   "local-business",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "closing step of a product page where date and place decide",
+   "availability check that leads into a longer enquiry"
+  ],
+  "avoid_when": "Avoid when the answer needs more than three inputs, or when the button only opens the same long form again with empty fields.",
+  "purpose": "Asks for the three facts that decide a booking, exactly where interest is highest, and leaves the rest for later.",
+  "anatomy": "Heavy rule at the top. Left: one condensed sentence that names the product. Right: a dashed coupon with a small scissors icon on its top edge, a small title, then one row with a select, a date, a city and a solid button.",
+  "layout": "Section 427px high at 1440px, 158.4px below and none above. Coupon about 760px wide in the right part of the 1319px content; title centred in height beside it. Field row: grid of 161.6px, 134.7px, 134.7px and 206.3px with an 18px column gap. Fields 74px high, button 206px by 48px, aligned to the bottom.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Coupon title: League Gothic 33.6px/33.6px. Labels: Libre Franklin 13px weight 620. Values: 16px, placeholder #5c5b56. Button #00f2fd with #121212 text. Ground #eae9e4.",
+  "spacing": "Dashed border 2px #121212, about 34px inside, fields with a 2px bottom line only, radius 0.",
+  "motion": "The title arrives with colour copies up to 7.5px off and slides into register on scroll. Field background and border change in 160ms; the select list opens in 220ms with a clip, cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Button: plate -5px, 5px and arrow 3px in 240ms.",
+  "responsive": "At 390px the title sits above the coupon. Fields use two 148px columns with 16px and 18px gaps: the select spans both, date and city share a row, the button takes the full width. Section height 511px.",
+  "implementation": "Submit with method get to the full enquiry page and fill its fields from the query, so nothing is typed twice. Build the dashed edge as a normal border and place the icon on it with a paper-coloured background behind it.",
+  "libraries": [],
+  "customize": "Safe: which three facts, button label, side of the title. Keep one row on desktop and keep the title at section size; it is the only heading here.",
+  "a11y_perf": "Labels stay visible above the fields. Mark missing fields with text, not colour only. Use a native date input or a tested picker. Values that travel in the URL must not include personal data.",
+  "prompt": "Build a closing booking row for a product page on paper #eae9e4. A 3px #121212 rule runs across the 1319px content at the top. Left: a condensed title [Reserve the product] at 84px/76px, vertically centred. Right: a form about 760px wide in a 2px dashed #121212 box with square corners, 34px inside, and a small scissors icon that sits on the top edge with paper colour behind it. Inside, a condensed title at 34px, then one grid row with columns of 162px, 135px, 135px and 206px and an 18px gap: a select [type], a date field, a text field [city], and a cyan #00f2fd button 48px high with dark text and an arrow, aligned to the bottom of the fields. Fields have a 13px bold label above, 16px text, and only a 2px bottom line. Sending the form opens the full enquiry page with the three values already filled in. The button hover moves a second colour plate 5px left and 5px down behind it in 240ms, cubic-bezier(0.16, 1, 0.3, 1). At 390px put the title above; the select spans two columns of 148px, date and city share the next row, and the button takes the full width. Show errors as text below the field.",
+  "checks": [
+   "The three values arrive filled in on the full enquiry form",
+   "All fields and the button share one baseline at 1440px",
+   "At 390px the select and the button span the full coupon width",
+   "Labels stay visible when a field has a value"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-reserved-empty-slot-dashed-frame",
+  "name": "Closing call to action built as an empty reserved project slot",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "draw-svg",
+   "rotate",
+   "color-shift",
+   "clip-reveal"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "creative-portfolio",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "end of a portfolio or gallery page",
+   "invitation at the end of a customer list"
+  ],
+  "avoid_when": "Avoid outside a gallery context; without items above it, the empty frame has no meaning.",
+  "purpose": "Uses the pattern the reader has just seen many times and leaves one place open for their own project.",
+  "anatomy": "Dark band after the gallery. Small label with an orange dot. Two-line headline, the second line in accent and pushed right. Below at the left: an empty project tile with a dashed frame, the words \"next\" in brackets and \"reserved\" in its top corners, and a round plus. At the right: short paragraph, main button and text link.",
+  "layout": "Two parts in the 1320px shell: tile about 530px wide at the left, text about 610px at the right from about column 7. Headline line two starts at about 45% of the width.",
+  "typography_color": "Headline about 88px w740 with tight tracking, line one #eceae4, line two #0aa2b5. Corner labels Inter about 10px uppercase #9aa1ab. Paragraph about 18px #9aa1ab. Band #0b0f15.",
+  "spacing": "Tile radius about 16px as in the gallery, dashed 1px to 1.5px line of rgba(236,234,228,0.2).",
+  "motion": "Headline lines rise from masks. The dashed frame has a dash animation that is paused at rest.",
+  "hover": "Tile background turns #121822, the dashed line takes the accent colour and starts to move around the frame, and the plus gets an accent tint and rotates 90deg.",
+  "responsive": "Stack headline, tile and text on phones, with both headline lines left-aligned. The phone state was not captured; the tile should keep the gallery ratio.",
+  "implementation": "Draw the frame as an SVG rect with rx and vector-effect non-scaling-stroke, stroke-dasharray for example 6 6, and animate stroke-dashoffset with animation-play-state paused until hover or focus. The whole tile is one link to the contact page.",
+  "libraries": [],
+  "customize": "Words, dash size, accent and tile ratio. Keep the same size, radius and caption style as real gallery tiles.",
+  "a11y_perf": "Give the tile link a clear name such as \"Start your project\". Hover movement also starts on focus. No moving dashes under reduced motion.",
+  "prompt": "Create a closing band for a gallery page on #0b0f15 in a 1320px shell. Start with a small uppercase label and an orange dot. Headline in two lines at about 88px, weight 740, tight tracking: line one in #eceae4 at the left, line two in accent #0aa2b5 starting at 45% of the width; both rise from masks once. Below, two parts. Left: an empty gallery tile of about 530px width with the same ratio and 16px radius as the real tiles above. Its frame is an SVG rect with a dashed 1.5px stroke in rgba(236,234,228,0.2). Put \"( next )\" at the top left and \"reserved\" at the top right in 10px uppercase #9aa1ab, and a round plus of 40px at the lower left. The whole tile links to the contact page. On hover or focus its fill turns #121822, the stroke turns accent and its dashes travel around the frame at a slow constant speed, and the plus rotates 90 degrees with a light accent tint. Right: an 18px paragraph in #9aa1ab, a main button and a text link. At 390px stack label, headline (both lines left-aligned), tile, text and buttons. Under reduced motion change colours only.",
+  "checks": [
+   "The tile has the same ratio and radius as gallery tiles",
+   "The dashes move only on hover or focus",
+   "The tile is one link with a clear name",
+   "At 390px the headline does not overflow"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-rounded-landscape-card-two-pills",
+  "name": "Closing card with a sunrise landscape, serif claim and two pill buttons",
+  "category": "cta-band",
+  "styles": [
+   "photo-led",
+   "soft-gradient",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "last action on a page whose hero already uses the same scenery",
+   "warm close for a technical product"
+  ],
+  "avoid_when": "Avoid when the photo has detail behind the text; it needs a wide calm sky.",
+  "purpose": "Brings the opening image back at the end and repeats the main action without a new idea.",
+  "anatomy": "One rounded card with a full-bleed sky and hills picture. Centred: serif claim with the second half in accent, one line, filled pill and outlined pill side by side, one line of small print with three terms.",
+  "layout": "Card fills the 1280px container and is about 375px high inside a 434px block with 30px padding below. Text block is centred both ways, slightly above the hills.",
+  "typography_color": "Claim: serif 58px/69.6px weight 400, tracking -1.45px, black with a phrase in #e06a3e. Line 19px/30.4px black. Buttons 15px medium. Small print about 12px.",
+  "spacing": "Card radius about 28px. Buttons 172x49px, padding 14px 34px, radius 999px, about 16px apart. The outlined button has a translucent white fill and a thin dark border.",
+  "motion": "Static.",
+  "hover": "Buttons ease transform, background and border over 200ms.",
+  "responsive": "At 390px the block is 532px high, the claim is 40px/48px and breaks into three lines; buttons stack.",
+  "implementation": "Use an img with object-fit cover behind the text inside the rounded card, anchored to the bottom so hills stay visible at every ratio. Add a pale top gradient to protect contrast.",
+  "libraries": [],
+  "customize": "Scene and copy are free. Keep the calm upper half, one filled and one outlined button and the small print line.",
+  "a11y_perf": "Check the accent phrase against the sky: #e06a3e on pale peach is under 3:1 in places, so darken it or lighten the sky. Lazy-load the image and give it an empty alt.",
+  "prompt": "Build a closing call-to-action card, as wide as a 1280px container and about 375px high, radius 28px, with a bright landscape photo inside: pale sky in the upper two thirds, low hills along the bottom, anchored to the bottom edge. Lay a soft white-to-transparent gradient over the sky so text stays readable. Centre the content: a serif claim 58px/70px weight 400, tracking -1.45px, black, with its second half in #c9501f or another accent that passes 3:1 on the sky; one line of 19px/30px text; two pill buttons side by side, 172x49px, 15px medium: first filled with the accent and white text, second with a translucent white fill and a 1px dark border; then one line of 12px small print with three short terms separated by dots. Buttons ease transform, background and border over 200ms on hover. Leave 30px below the card. At 390px the card is about 500px high, the claim is 40px/48px, the buttons stack at full width and the hills stay visible at the bottom. No other motion. The photo is decorative, so give it an empty alt text and lazy-load it.",
+  "checks": [
+   "The claim is readable on the sky with at least 3:1 contrast",
+   "One filled and one outlined button, equal in size",
+   "Hills are visible at 1440px and at 390px",
+   "At 390px the buttons stack without clipping"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-ruled-row-two-paths-own-buttons",
+  "name": "Quiet closing row under a hairline: short heading left, two paths with their own buttons right",
+  "category": "cta-band",
+  "styles": [
+   "minimal",
+   "editorial",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "jobs-hr",
+   "automotive",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "ecommerce",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "end of a result list for visitors who found nothing",
+   "marketplace page that serves both buyers and sellers"
+  ],
+  "avoid_when": "Avoid as the only call to action of a landing page; it is a side note after a list and too quiet to sell on its own.",
+  "purpose": "Catches people who did not find a match and gives sellers a way in, without a heavy band after a long list.",
+  "anatomy": "Hairline on top. Left: one short two-tone heading, a question and its answer. Right: two narrow columns, each with two or three lines of small text and one pill under it. The first pill is filled with an arrow, the second is an outline.",
+  "layout": "Block 178px high, content 1328px inside 56px gutters, 12-column grid with 40px gap. The two text columns start at about the middle of the page, each about 300px wide, and share one top edge with the heading.",
+  "typography_color": "Montserrat. Heading 43.52px/47px weight 500, tracking -1.52px, #0a0a0a with the second part grey. Text 14px/20.3px weight 500 #0a0a0a. Buttons 15px weight 600: #f7f6f2 on #0a0a0a and #0a0a0a in a ring. Page #f7f6f2.",
+  "spacing": "Top border 1px ink at 15%, 48px of padding under it. Buttons 44px high, padding 0 20px, radius 100px, 1.5px inset ring on the outline one.",
+  "motion": "Static.",
+  "hover": "Filled pill turns #bc6f45 and its arrow loops through; outline pill fills with #0a0a0a and its text turns cream. Both over 300ms.",
+  "responsive": "At 390px one column: heading 26.4px/28.5px, then the two texts, each followed by its button; 395px high with 20px side padding.",
+  "implementation": "One grid with a border-top; heading on the first columns, a nested two-column grid for the paths. Keep each button in the same block as its text, so the pairing survives when the columns stack. Leave 112 to 160px of space above the line to separate it from the list.",
+  "libraries": [],
+  "customize": "Heading, both texts and channels are free. Keep exactly two paths, one filled and one outlined, and keep text to three lines.",
+  "a11y_perf": "Button names must make sense without the text above them. Mark the heading as h2. No images or script, so it costs almost nothing.",
+  "prompt": "Build a quiet closing row for the end of a listing page. No band and no card: page colour #f7f6f2, a 1px line in ink at 15% across the 1328px container, 48px of padding under it and about 140px of empty space above it. Below the line a 12-column grid with 40px gap. Left: an h2 in two tones at 43.5px/1.08, weight 500, tracking -0.035em, the question [Nothing suitable?] in #0a0a0a and a two-word answer in grey #6b6b6b. Right, from the middle of the page: two columns of about 300px. Each holds two or three lines of 14px/20px text, weight 500, and directly under it one pill button 44px high with 20px side padding and radius 100px. First column is for people who search: text [tell us what you need] and a filled black pill [message us] with an arrow. Second column is for people who offer something: text [list it here] and an outline pill with a 1.5px inset ring. Hover: the filled pill turns the accent colour, the outline pill fills black with cream text, both in 300ms. No entrance motion. At 390px stack heading at 26.4px, first text with its button, then second text with its button, 20px side padding. Both buttons need names that make sense alone.",
+  "checks": [
+   "Heading and both texts share one top edge at 1440px",
+   "Only one button is filled",
+   "At 390px each button sits directly under its own text",
+   "The row has no background or card of its own"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "cta-solid-blue-large-request-coil-rings",
+  "name": "Solid blue closing band with a large request and faint coil rings",
+  "category": "cta-band",
+  "styles": [
+   "bold-color",
+   "corporate",
+   "swiss-grid",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "manufacturing",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "end of every product or company page",
+   "quote request with a second channel"
+  ],
+  "avoid_when": "Avoid directly above a footer of the same blue, or more than once per page.",
+  "purpose": "Asks for one concrete thing and says what happens after.",
+  "anatomy": "Left: a very large two-line request. Right: short text with reply time, white filled and outlined buttons, and a phone line. A set of thin concentric rings, taken from the product, runs off the right edge.",
+  "layout": "1440x468px. Title at the left on the lower line, right column 423px, both on the page gutter of 56px.",
+  "typography_color": "Title Archivo 79.4px/77.8px weight 600, tracking -2.54px, white. Text 17px/28px white at 88 percent. Band #1352b8. White button with #1352b8 text 15.5px weight 560.",
+  "spacing": "Padding 129.6px top and bottom. Buttons 170x52px, radius 6px. Column gap 24px.",
+  "motion": "The whole row rises 26px and fades in over 1s, cubic-bezier(0.22,1,0.36,1).",
+  "hover": "A dark navy fill rises inside the white button from its lower edge in 500ms and the text turns white.",
+  "responsive": "At 390px one column, 483px high, padding 80px, title 40px/39.2px.",
+  "implementation": "Draw the rings as one SVG with stroke white at about 15 percent, or as a repeating radial gradient; clip them with overflow hidden. Align both columns to the bottom.",
+  "customize": "Swap rings for a line motif from your own product. Keep the flat colour and one motif.",
+  "a11y_perf": "White on #1352b8 passes for text. The motif is decorative. Keep the phone number as a link with an underline.",
+  "prompt": "Build a closing band in flat #1352b8, 468px high at 1440px, with 130px vertical and 56px side padding. Left: a white request of two short lines, [SEND US YOUR ...], at 79px/78px weight 600 with -2.5px tracking, aligned to the bottom of the row. Right: a 423px column with a 17px/28px text in white at 88 percent that names what to send and when the answer comes, then a white button and an outlined white button, each 52px high with 6px radius, 12px apart, and a line [OR CALL] with an underlined phone link. Behind the right side draw about fifteen concentric rings with 1px white strokes at 15 percent opacity, partly outside the band, as a hint at [PRODUCT SHAPE]. Clip them at the band edge. The content rises 26px and fades in once within 1 second, cubic-bezier(0.22,1,0.36,1). On hover a #0a2a5a layer grows inside the white button from its bottom edge in 500ms and the label turns white. At 390px use one column, 80px vertical padding, a 40px title and full-width buttons if both do not fit in one row. With reduced motion only fade.",
+  "checks": [
+   "The band has one filled and one outlined button",
+   "Rings never cause sideways scroll",
+   "The title is 40px at 390px",
+   "The reply time is stated in the text"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/about",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/manufacturing",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/events",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-split-claim-around-cycling-work-frame",
+  "name": "Closing band with a claim split around a frame that cycles work images",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "bold-color",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "crossfade",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "final call to action on an about or portfolio page",
+   "two-part promise with visual proof between the halves"
+  ],
+  "avoid_when": "Avoid when the claim is longer than eight words or when no strong images exist.",
+  "purpose": "Places proof inside the promise: the words on both sides point to real work in the middle.",
+  "anatomy": "Dark band with three parts in one row: two-line claim at the left, a rounded frame with changing screenshots in the centre, two-line claim at the right, right-aligned. One accent pill button is centred under the frame.",
+  "layout": "Band 1440x542px. The frame is about 395x260px in the centre, about 30% of the shell; text columns fill the sides. Button 230x44px, about 40px under the frame.",
+  "typography_color": "Claim Mona Sans condensed 100.8px/88.704px w800 -0.504px uppercase #eceae4. Button text 15.2px w600 #04161a on #0aa2b5. Band #0b0f15.",
+  "spacing": "Frame radius about 18px with a 1px rgba(236,234,228,0.1) ring. Button padding 0 8px 0 20px, radius 999px.",
+  "motion": "Eight images share one 17.6s linear loop, 2.2s each. In a cycle an image is visible from 2.5% to 12.5% with short fades on both sides (0% to 2.5% and 12.5% to 15%), so neighbours overlap a little.",
+  "hover": "The arrow in the button moves over 0.5s cubic-bezier(0.4, 0, 0.2, 1).",
+  "responsive": "At 390px the parts stack: first claim, frame, second claim, button. Claims are 41.6px/36.6px and the band is 674px high.",
+  "implementation": "Stack all images in one grid cell and give each the same keyframes with animation-delay of index x 2.2s. No script is needed. In the capture the frame was empty for a moment between images, so keep the first image as a fixed base layer.",
+  "libraries": [],
+  "customize": "Claim halves, image count (duration = count x 2.2s) and accent. Keep both halves close to equal length.",
+  "a11y_perf": "Mark the images as decoration. Load the first image at once and the others lazily. The loop runs longer than 5s, so offer a pause or stop it under reduced motion and show one image.",
+  "prompt": "Create a dark closing band, background #0b0f15, about 542px high at 1440px, inside a 1320px shell. Use a three-column grid with aligned centres: left claim, frame, right claim. Claims are two lines each in heavy condensed capitals, 101px/89px, weight 800, #eceae4; the right one is right-aligned. The frame is about 395x260px with 18px radius, a 1px rgba(236,234,228,0.1) ring and overflow hidden. Stack eight work screenshots in it with object-fit cover and object-position top. All use one keyframe loop of 17.6s linear with a delay of 2.2s per image: fade in from 0% to 2.5%, stay to 12.5%, fade out by 15%. Keep a copy of the first image under the stack so the frame is never empty. Centre a pill button of 230x44px, accent #0aa2b5 with #04161a text and a small round arrow, 40px under the frame. On hover the arrow moves 3px. At 390px stack the parts as claim, frame at full width, claim, button, with claims at 41.6px/36.6px. Under reduced motion show only the first image. Mark all screenshots as decoration.",
+  "checks": [
+   "The frame is never empty during the loop",
+   "Claims do not overlap the frame at 1024px",
+   "At 390px the order is claim, frame, claim, button",
+   "Reduced motion shows one still image"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-split-row-gradient-phrase-button-note",
+  "name": "Open closing row: two-line statement left, button with a small promise right",
+  "category": "cta-band",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "last call on every page of a site, with a new sentence per page",
+   "site whose sections are already boxed and needs an open ending"
+  ],
+  "avoid_when": "Avoid when the page has had no other button near the end; an open row is easy to pass by.",
+  "purpose": "Ends each page with one short sentence and one action, without another coloured panel.",
+  "anatomy": "No panel. Left: a two-line statement in which one phrase has the blue gradient. Right, aligned to the right edge: a solid button with a small spark icon and under it one light, slightly cheeky line about speed. Only the sentence changes from page to page.",
+  "layout": "Section 1440 x 227px with 56px side padding. Statement about 620px wide. Button 191 x 50px. Note about 270px wide, right aligned.",
+  "typography_color": "Statement Plus Jakarta Sans 46px/51px 500, tracking -1.4px, #020617, phrase in #0046e6 to #00c7fd. Button text 17px 500 white on #0046e6. Note Inter 14px/21px #475569.",
+  "spacing": "Button padding 12px 24px, radius 10px. About 10px between button and note.",
+  "motion": "Static. The button changes background, shadow and transform over 200ms ease.",
+  "hover": "Button darkens by 18% and gains the shadow 0 10px 28px of the blue at 18%.",
+  "responsive": "At 390px the row stacks: statement, then a full-width button, then the note, 235px tall. The source shrinks the statement to 15px there, which is too small.",
+  "implementation": "A flex row with space-between and align-items: center that wraps under 768px. Pass the sentence and the highlighted phrase as props so every page can reuse the block.",
+  "libraries": [],
+  "customize": "Change the sentence, phrase, button label and note. Keep one button and one highlighted phrase.",
+  "a11y_perf": "Keep the statement at 28px or more on phones. The light end of the gradient has low contrast; use it only at large sizes. Put the note in the tab reading order after the button.",
+  "prompt": "Build a closing call to action without a panel. One row, 1320px wide, about 227px tall with the padding, items centred vertically. Left: a statement on two lines at 46px/51px, weight 500, tracking -0.03em, colour #020617, with one phrase filled by a gradient from #0046e6 to #00c7fd: \"[statement with a highlighted phrase]\". Right, aligned to the right edge: one button, 191 x 50px, radius 10px, solid #0046e6, white 17px label with a small spark icon in front; under it a note at 14px/21px in #475569, right aligned, at most two lines, that names speed or low risk. On hover the button darkens 18% and gets the shadow 0 10px 28px blue at 18% over 200ms ease. No other motion. At 390px stack the parts at 18px side padding: statement at 28px/32px, a full-width button 48px tall, then the note, centred. Make sentence, phrase, label and note props so each page can use its own text while the layout stays the same.",
+  "checks": [
+   "Exactly one phrase carries the gradient",
+   "The button and note align to the right edge on desktop",
+   "At 390px the statement is at least 28px and the button is full width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "cta-two-audience-tiles-status-legend-and-photo",
+  "name": "Two equal closing tiles for two audiences: black tile with a status legend, photo tile with phone numbers",
+  "category": "cta-band",
+  "styles": [
+   "dark",
+   "photo-led",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "nextjs",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "real-estate",
+   "jobs-hr",
+   "coworking",
+   "automotive",
+   "finance-lending"
+  ],
+  "project_types": [
+   "real-estate",
+   "ecommerce",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "marketplace that addresses sellers and partners on the same page",
+   "about page that ends with two different offers"
+  ],
+  "avoid_when": "Avoid when one audience is much larger; give it the full width.",
+  "purpose": "Speaks to two supply-side groups at once and explains to the first what happens after they submit.",
+  "anatomy": "Black tile: accent label, two-tone heading, paragraph, three ruled rows that pair a status pill with its meaning, two pills (filled and outlined). Photo tile: darkened photo, label, heading, one line, two large phone links and a small photo caption; its content sits low.",
+  "layout": "Section padding 144px 56px. Two columns of 656px, gap 16px, tiles 656x680px. Inner width 544px, which leaves 56px on each side. Status rows 188px in total, pill column about 175px.",
+  "typography_color": "Heading 43.52px/47px weight 500, tracking -1.523px, #f7f6f2, second phrase dimmed. Label 11.52px weight 600, tracking 2.765px, uppercase, #bc6f45 on black. Text about 16px. Pills about 13px weight 600: pale amber for pending, pale grey for live, pale red for rejected, each with dark text of the same hue. Tile #0a0a0a.",
+  "spacing": "Tile radius about 4px, padding 56px. Row lines 1px cream at low opacity. Buttons 44px high, radius 100px.",
+  "motion": "Each tile rises and fades over 0.9s cubic-bezier(0.16,1,0.3,1), the second slightly later.",
+  "hover": "Pills change fill to terracotta #bc6f45 with cream text over 0.3s; the arrow leaves right and returns from the left.",
+  "responsive": "At 390px the tiles stack with 16px between, 350px wide; headings 26.4px/28.5px; both tiles with padding take 1489px.",
+  "implementation": "Two articles in a grid. Photo tile: image absolutely placed with object-fit cover, plus a dark overlay of about 60 percent. Read status names and colours from the same constants as the seller dashboard, so the page never contradicts the product.",
+  "libraries": [],
+  "customize": "Audiences, statuses and photo. Keep equal height, one plain tile and one photo tile.",
+  "a11y_perf": "Check text on the photo tile against its brightest area. Lettering inside the photo competes with the heading, as in the source; choose a calm picture. Status meaning must be in words, not only in colour.",
+  "prompt": "Build a closing section with two equal tiles for two audiences. Page #f7f6f2, padding 144px 56px, grid of two columns with 16px gap, each tile 656x680px, radius 4px, padding 56px. Tile one is #0a0a0a: an 11.5px uppercase label tracked 0.24em in #bc6f45 [For owners], a heading 43.5px/47px, weight 500, -1.5px tracking, first phrase #f7f6f2, second phrase dimmed but readable, a 16px paragraph, then three rows separated by thin cream lines. Each row pairs a status pill with its meaning: [Pending review] pale amber, [Approved, live] pale grey, [Rejected] pale red, dark text, plus a sentence on what happens in that state. Under them a cream pill [List an item] with arrow and an outlined pill [My listings], both 44px high. Tile two is a photo with a 60 percent dark overlay and content set to the bottom: label [For partners], heading, one line, two large tel links and a small photo caption. Pills turn #bc6f45 on hover in 0.3s. Tiles rise and fade in once, 0.9s, cubic-bezier(0.16, 1, 0.3, 1), 100ms apart. At 390px the tiles stack at 350px width with 24px padding and 26.4px/28.5px headings. Use the same status words as in the product.",
+  "checks": [
+   "Both tiles have the same height at 1440px",
+   "Every status has a sentence beside it",
+   "Text on the photo passes contrast at its brightest point",
+   "At 390px tiles stack and phone links are at least 44px high"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "lead-magnet-own-data-split-with-dark-report-cover",
+  "name": "Own-data promo: tinted panel with a finding, three ticked facts and a dark report cover",
+  "category": "cta-band",
+  "styles": [
+   "light",
+   "editorial",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "link from a product page to a research report",
+   "proof block early in a page, before use cases"
+  ],
+  "avoid_when": "Avoid when the report is behind a long form; the button promises reading.",
+  "purpose": "Uses one hard finding from own research to create the need, then offers the source.",
+  "anatomy": "One large tinted panel in two halves. Left: outlined pill that names the source, serif claim in two lines, a paragraph, three ticked facts with numbers, one button. Right: dark rounded picture with a small label, the report title in white serif and a 3D-looking book cover cut off by the lower edge.",
+  "layout": "Panel 1280px wide and about 690px high in a 748px section with 30px padding. Copy column 524px. Picture about 605x590px with about 32px of panel around it.",
+  "typography_color": "Panel fill #fff5ef. Pill 13px medium capitals #de6c33, tracking 0.78px. Claim serif 42px/50px #17161c. Text 18px/28.8px #2b2a31. Facts about 15px. Ticks solid green.",
+  "spacing": "Fact rows 22px with 12px gaps and 28px left padding. Button 203x51px, padding 12px 42px, radius 5px. Picture radius about 24px; the panel itself has square corners in the source.",
+  "motion": "Static.",
+  "hover": "Button #de6c33 to #d64700.",
+  "responsive": "At 390px copy first, picture below at full width, 1000px high, claim 28px/36px.",
+  "implementation": "Two-column grid with align-items center. Build the dark half as HTML text over a cover image, so the title can be translated and stays readable. Give the panel the same radius as the picture plus the padding.",
+  "libraries": [],
+  "customize": "Claim, facts and cover are free. Keep numbers in all three facts and only one button.",
+  "a11y_perf": "If the title is part of the picture, repeat it in the alt text. Lazy-load the cover.",
+  "prompt": "Build a research promo panel, 1280px wide, fill #fff5ef, radius 32px, 32px padding, two columns. Left column, 524px, centred vertically: an outlined pill with 13px medium capitals in the accent that says the figures come from own data; a serif claim 42px/50px in #17161c that states one finding in two lines; a paragraph of 18px/29px text; three facts, 15px, 12px apart, each with a solid green tick disc and a number in it; one filled button 203x51px with a clear verb such as \"read\". Right column: a dark picture, about 605x590px, radius 24px, near-black with a soft warm glow. At its top centre a small white label and the report title in white serif 34px/42px as real text; below, a report cover seen at a slight angle, large, cut off by the lower edge. The button darkens on hover; nothing else moves. At 390px put the copy first and the picture below at full width with a height of about 420px, claim 28px/36px. The button opens the report page itself, not a form. Keep the figures identical to those in the report and link the pill or a small line to the method. Lazy-load the picture and give it the report title as alt text.",
+  "checks": [
+   "Every fact contains a number that appears in the report",
+   "The report title is real text or in the alt text",
+   "The panel has one button only",
+   "At 390px copy comes before the picture"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/ai-voice-agent/market-research",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "price-teaser-card-struck-figure-agent-cutout",
+  "name": "In-page price teaser card with one emphasised price, inclusion ticks and a cut-out agent",
+  "category": "cta-band",
+  "styles": [
+   "corporate",
+   "photo-led",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "feature page that should state a starting price without a full plan table",
+   "bridge from a long solution page to the pricing page"
+  ],
+  "avoid_when": "Avoid when the starting price hides large mandatory costs, or when a real plan table is already on the same page.",
+  "purpose": "Answers the price question in the middle of a long page and sends ready buyers to the plans.",
+  "anatomy": "One rounded card in the page column. Left: two-line heading that ends in the price, a saving line with an underlined percentage, a wrapped row of short inclusions with green ticks, one filled button. Right: cut-out person whose shoulders are cropped by the card floor, in front of a small call panel. Variant without a person: the same content centred on a blue gradient card, price and percentage marked with a hand-drawn double underline.",
+  "layout": "Card about 1010px wide in a 1440px page, inside a block 442px high (478px for the centred variant). Copy takes about the left 55%, the figure the rest and stands on the bottom edge.",
+  "typography_color": "Heading: geometric sans 28px/33.6px weight 400 #ffffff. Price inside it: 36.4px/43.7px weight 700 italic. Saving line 17.92px/26.88px. Ticks list about 14px, tick green. Card navy #051441 with a royal blue shape at the top right. Button white capitals 16px/24px weight 500 on #0036d9. Centred variant: heading 32px/38.4px weight 500, saving line 28px/42px, button #0036d9 on white.",
+  "spacing": "Card radius about 16px (about 40px on the centred variant). Button 170x58px, padding 16px 40px, radius 5px. Inclusion items 21px high with a 24px left inset for the tick.",
+  "motion": "Static.",
+  "hover": "Button eases all properties over 500ms; the changed values were not captured.",
+  "responsive": "At 390px the block is 652px high: copy first, inclusions in a column, figure below on the card floor. The centred variant is 573px high.",
+  "implementation": "Two-column grid with overflow hidden; align the figure to the end so it always touches the floor. Mark the price up as part of the heading text, and draw the underline as a small SVG behind the number so that it scales with it. Read price and currency from the same source as the pricing page.",
+  "libraries": [],
+  "customize": "Colours, figure and number of ticks (two to four) are free. Keep one price, one button and the big step in size between price and heading.",
+  "a11y_perf": "The price must be text, not an image, with its billing unit next to it. Mark the cut-out as decorative. Check white on the lightest part of a gradient card for a ratio of 4.5:1.",
+  "prompt": "Build a price teaser card for the middle of a product page. Card: 1010px wide, centred, about 400px high, radius 16px, background #051441 with one large #0036d9 angular shape in the top right corner, overflow hidden. Use a two-column grid, about 55% and 45%. Left column, 40px inset, vertically centred: a two-line heading in a geometric sans, 28px/34px weight 400 in white, whose last words are the starting price at 36px/44px weight 700 italic, with the billing unit beside it in small text; below, a saving line at 18px/27px italic with the percentage bold and underlined; below, a wrapping row of three short inclusions at 14px, each with a small green tick at its left (24px inset); then one button, 170x58px, radius 5px, #0036d9, white 16px capitals weight 500 with a diagonal arrow. Right column: a cut-out person in front of a pale interface panel, aligned to the card floor so that the shoulders are cropped by the edge. No motion apart from a colour change on the button at hover and a 2px focus ring. Offer a second variant: the same content centred on a royal blue gradient card with radius 40px, no person, a white button and a hand-drawn double underline under price and percentage. At 390px stack copy, one-column inclusions, full-width button and then the figure, with 24px insets.",
+  "checks": [
+   "The price is selectable text with its billing unit",
+   "The figure touches the card floor at every width",
+   "The card has exactly one button",
+   "At 390px inclusions are one per line and nothing overflows",
+   "Text over the blue shape keeps a contrast of 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/solutions/cloud-contact-center",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/solutions/cloud-telephony",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "prompt-bar-typed-examples-floating-vignettes",
+  "name": "Fake prompt bar that types example requests between floating mini scenes",
+  "category": "cta-band",
+  "styles": [
+   "light",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "typewriter",
+   "float-loop",
+   "fade",
+   "stagger",
+   "canvas-2d"
+  ],
+  "tech": [
+   "css",
+   "canvas-2d",
+   "js-vanilla",
+   "react"
+  ],
+  "industries": [
+   "ai",
+   "agency",
+   "saas"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "call to action for an AI service",
+   "bridge from a company story to a contact page"
+  ],
+  "avoid_when": "Avoid when visitors would expect a real answer from the field and only reach a form; then say so in the link text or build a real input.",
+  "purpose": "Shows what to ask for in the visitor’s own words, and makes the click to contact feel like sending a request.",
+  "anatomy": "Light full-height section. Centre: small label with an arrow, a three-line statement with one accent phrase, then a pill bar with a spark icon, a typed example request with a caret, and a round dark send button. Around the centre five small scenes float: a chat with typing dots, a voice wave, a workflow line and similar. Thin canvas lines with dots link the empty space at the lower part.",
+  "layout": "Section 1440x918px. Centre column 900px wide with a 27px gap; the bar is 520x58px. A 1320x828px 2D canvas lies behind. Scenes sit left and right outside the centre column.",
+  "typography_color": "Statement about 46px, w700, #0b0f15 with the accent phrase in #056f7d. Bar text 16px/25.6px w400 #0b0f15. Label Inter 11.2px/15.68px w550 uppercase #5f6570. Background #f2f0ea.",
+  "spacing": "Bar padding 0 8px 0 18px, radius 999px, fill about 86% #faf9f6 with 10px backdrop blur, shadow 0 0 0 1px rgba(11,15,21,0.1) and 0 22px 50px -30px rgba(11,15,21,0.4). Send button about 42px round.",
+  "motion": "Examples are typed and removed in a loop; the caret blinks with a hard step every 1.1s. Scenes float between translateY(-6px) rotate(-0.4deg) and 6px, 0.4deg in 6.2s and 7.4s ease-in-out. In the chat scene typing dots switch to the reply in a 6s loop; wave bars scale with 1.45s cycles. Scenes enter over 1s cubic-bezier(0.16, 1, 0.3, 1) with a stagger.",
+  "hover": "The bar rises 2px and gets an accent ring at 45% and shadow 0 26px 60px -30px rgba(10,162,181,0.45) over 0.5s. The send button turns #0aa2b5 with #04161a icon and rotates -45deg.",
+  "responsive": "The phone state was not captured, so this is a recommendation: keep the statement and the bar at full width, hide most scenes or place one below the bar, and leave the canvas out.",
+  "implementation": "Make the whole bar one link to the contact page and pass the current example as a query value, so the form can use it. Type with a timer that changes a text node; reserve one line of height. Float with different durations so scenes never move together. Draw the line network once and only redraw on resize unless it moves.",
+  "libraries": [],
+  "customize": "Example texts, scene themes and accent. Keep the bar as the only control and the scenes small and pale.",
+  "a11y_perf": "Give the link a fixed name such as \"Describe your project\" and hide the typed text from assistive tech. Pause typing when off-screen. Under reduced motion show one complete example and still scenes. The caret must not blink faster than 3 times a second.",
+  "prompt": "Build a light call-to-action section, background #f2f0ea, about 918px high at 1440px. Centre a 900px column with 27px gaps: an 11.2px uppercase label in #5f6570, a three-line statement at about 46px weight 700 in #0b0f15 with one phrase in #056f7d, and a pill bar of 520x58px. The bar is a single link to the contact page. It has a small spark icon, one line of 16px text that types and deletes four example requests, a caret that blinks every 1.1s in hard steps, and a 42px round dark send button at the right. Bar fill is #faf9f6 at 86% with 10px backdrop blur, a 1px rgba(11,15,21,0.1) ring and a soft 0 22px 50px -30px shadow. On hover the bar rises 2px, the ring turns accent #0aa2b5 at 45%, and the send button turns accent and rotates -45 degrees over 500ms. Place up to five small product scenes left and right of the column, each floating 6px up and down with 0.4 degrees of tilt over 6 to 7.5 seconds with different phases. Send the shown example to the contact form as a query value. At 390px make the bar full width and hide the side scenes. Under reduced motion show one full example and no floating.",
+  "checks": [
+   "The whole bar is one link with a fixed accessible name",
+   "The example text reaches the contact form",
+   "Bar height does not change while typing",
+   "Reduced motion shows a complete example without a loop"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "support-strip-gift-count-invite-gradient-button",
+  "name": "One-line support strip with count, invitation and a warm gradient button",
+  "category": "cta-band",
+  "styles": [
+   "light",
+   "minimal",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "mobile-app",
+   "blog",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "tip or gift to a creator",
+   "small donation prompt under content"
+  ],
+  "avoid_when": "Avoid where payment is the main step; a strip this quiet will be missed.",
+  "purpose": "Offers a way to support the author between the description and related titles, without competing with the read action.",
+  "anatomy": "A small heading and one bordered row: gift icon with a serif count and a two-line label, an invitation sentence that takes the free space, and a warm pill button with an icon.",
+  "layout": "1200px wide, section 121px high with heading, strip about 74px high. Groups of 114px, 830px and 150px.",
+  "typography_color": "Heading 22px/33px sans weight 700. Count about 30px serif. Label 11 to 12px #444748. Sentence 14px #343029. Button 11px uppercase weight 600, white on an orange gradient around #ff8a00 to #ea580c. Icon in the same orange.",
+  "spacing": "Strip padding about 16px 20px, radius 8px, 1px #e5e5e5. Gap 16px 32px. Button 150 by 42px, fully round.",
+  "motion": "Static; the button changes opacity in 150ms.",
+  "hover": "Button opacity drops slightly in 150ms.",
+  "responsive": "At 390px the row wraps: count and sentence share the first line and the button moves below, left-aligned. Section 179px high.",
+  "implementation": "Flex with wrap, and flex 1 on the sentence. When there are gifts, replace the invitation with the last supporter or the most frequent gift. Open the gift choice in a dialog and update the count in place.",
+  "libraries": [],
+  "customize": "Change icon, wording and hue. Keep the hue unique to this action on the page.",
+  "a11y_perf": "White 11px text on light orange fails contrast; use a darker orange (#c2410c) or dark text. The count needs its label in the same element for screen readers.",
+  "prompt": "Build a thin support strip under a content description. Heading at 22px weight 700. Then one row, 74px high, full width of the 1200px column, white, radius 8px, 1px #e5e5e5 border, 16px 20px padding, flex with a 32px gap. Left: an orange gift icon, a count at 30px in serif and a two-line 11px label. Middle, taking the free space: one 14px sentence in #343029 that invites the first gift when the count is zero and names the latest gift otherwise. Right: a round button, 150 by 42px, with an icon and an 11px uppercase label on a warm gradient from #c2410c to #9a3412 so white text passes 4.5:1. Use this orange nowhere else on the page. Pressing the button opens a dialog with gift choices; after success update the count and the sentence without a reload and announce the change. Hover lowers button opacity to 0.9 in 150ms. At 390px let the row wrap: count and sentence on the first line, button below at the left, at least 44px high. No looping motion.",
+  "checks": [
+   "The strip stays on one line at 1440px and wraps at 390px",
+   "White button text passes 4.5:1 on the whole gradient",
+   "The sentence changes when the count is above zero"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ }
+]
