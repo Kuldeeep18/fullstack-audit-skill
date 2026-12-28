@@ -1,0 +1,132 @@
+[
+ {
+  "id": "code-event-payload-card-on-event-log-pattern",
+  "name": "Webhook sample card over a faint pattern of event lines",
+  "category": "code-block",
+  "styles": [
+   "light",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "telling developers on a marketing page that an interface exists",
+   "one short request or event sample beside its explanation"
+  ],
+  "avoid_when": "Avoid as real documentation: one sample without a language choice or copy button is too little there.",
+  "purpose": "Proves the product can be extended with one honest payload, without turning the page into a manual.",
+  "anatomy": "Left: a two-line heading and a short text on what the interface covers. Right: a white card with one monospaced sample: request line, signature header, then an indented body. Behind it, faint one-line event records run across the background as a pattern.",
+  "layout": "Two columns inside a 1319px width. Card about 717px wide and 320px high at the right; text column about 490px.",
+  "typography_color": "Heading Geist 61.44px/62.67px weight 600, #12142b. Text 20px/30px #464b67. Sample in Geist Mono about 15px with a line height of about 26px, ink on white, no syntax colours. Ground #eceef4.",
+  "spacing": "Card radius about 22px, padding about 32px. Section padding 172.8px 0 216px with a 43.2px top radius.",
+  "motion": "Heading and text rise 22px and fade in 700ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column with a 32px/32.64px heading. Let the card scroll sideways inside, or wrap long lines.",
+  "implementation": "A pre and code element inside a grid. Draw the background lines as an SVG or as an aria-hidden block and fade them towards the text with a mask.",
+  "libraries": [],
+  "customize": "Change the sample and the event lines. Keep the sample under about fifteen lines and free of colour noise.",
+  "a11y_perf": "Give the scrolling block tabindex 0 and a label. Hide the background lines from assistive technology. Use invented keys, names and signatures.",
+  "prompt": "Build a developer teaser section for a product page. Ground #eceef4, 173px top and 216px bottom padding, 1319px inner width, two columns. Left, about 490px wide: a two-line heading at 61px, weight 600, tracking -0.04em, colour #12142b, and a 20px text with a 30px line height in #464b67 that names the interface, the events and the retry rule. Right: a white card, about 717px wide, radius 22px, 32px padding, that holds one monospaced sample at 15px with a 26px line height: a request line, a signature header, an empty line and an indented body with event name, time and one nested record. Use ink only, with no syntax colours and no window dots. Behind the card run rows of one-line event records in the same monospaced face, in a tone only slightly darker than the ground, slightly tilted, fading out towards the text column. Heading and text rise 22px and fade in over 700ms with cubic-bezier(0.23, 1, 0.32, 1) when they enter. At 390px stack the columns, use a 32px heading and let the sample scroll inside its card. Mark the pattern as decoration and use invented values.",
+  "checks": [
+   "The sample is selectable text",
+   "Long lines never widen the page at 390px",
+   "The background lines are hidden from screen readers",
+   "The sample holds no real key or address"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "docs-auth-split-base-urls-code-window",
+  "name": "Authentication docs split: base URLs and headers beside a code window",
+  "category": "code-block",
+  "styles": [
+   "light",
+   "technical"
+  ],
+  "interactions": [
+   "copy"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "authentication section of an API guide",
+   "any reference where facts and a runnable sample belong together"
+  ],
+  "avoid_when": "Avoid when the sample is longer than about 20 lines; use a full-width block with tabs.",
+  "purpose": "Puts the three things needed for a first call in one view: where to send it, which headers to add and what the code looks like.",
+  "anatomy": "Left-aligned pill, heading and lead. Below, left column: a tinted card with environment rows (label over monospace URL in white boxes), then a white card with header rows (monospace name at left, explanation at right). Right column: dark code window with a title bar (red, amber, green dots, terminal icon, file name, copy button) and a monospace sample.",
+  "layout": "Block 1136px wide, 722px tall. Two columns of about 552px with a 32px gap; the code window stretches to the height of the left column.",
+  "typography_color": "H2 Space Grotesk 36px/40px 700 #111827 with a violet to pink word. Lead Manrope 18px/28px #4b5563. Card title about 18px 700. URLs monospace about 12 to 14px in violet. Code monospace about 13px, light on near-black.",
+  "spacing": "Cards about 24px padding, 16px radius, 1px border (pale violet on the tinted card, #e5e7eb on the white one). Window dots 12px circles with a 6px gap. Header rows on #f9fafb with 8px radius. Soft pink glow around the window.",
+  "motion": "Block fades up 20px on first view. Copy button changes colour over 150ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 1295px tall: base URLs, headers, then code, which scrolls sideways inside its window.",
+  "implementation": "In the source long lines are cut at the window edge; set overflow-x: auto on the pre and make it focusable. Use a definition list for headers. Highlight at build time. Add a copy button to each URL row as well.",
+  "libraries": [
+   {
+    "name": "Shiki",
+    "why": "Build-time syntax colours without client script."
+   }
+  ],
+  "customize": "Safe: accent of the tinted card, number of environments, language. Keep facts at left and code at right, and equal column heights.",
+  "a11y_perf": "Window dots are decoration; hide them. The copy button needs a text label and a live \"Copied\" message. Never print real tokens in the sample.",
+  "prompt": "Build an authentication block for API documentation, 1136px wide. Left-aligned header: a violet outlined pill with a lock icon, a 36/40 bold heading with one gradient word, and an 18/28 lead limited to 640px. Below, two equal columns with a 32px gap that stretch to the same height. Left column, card one: pale violet fill, 1px violet-100 border, 16px radius, 24px padding, a title with an icon, and one white 12px-radius box per environment with a 14px label above a monospace violet URL and a copy icon. Card two: white, 1px #e5e7eb border, a title, and a definition list whose rows sit on #f9fafb with 8px radius; header names are bold monospace in a fixed 100px column and explanations wrap beside them. Right column: a code window on #0f172a with 12px radius and a soft tinted glow. Its 48px title bar holds three 12px dots, a file name and a copy button; the body is a monospace 13/20 sample of up to 18 lines that reads secrets from environment variables. Long lines scroll inside the window. At 390px stack: URLs, headers, code. Copy shows \"Copied\" for two seconds and announces it. Fade the block up 20px once; skip under reduced motion.",
+  "checks": [
+   "No code line is cut off without a scroll option",
+   "Both columns end at the same height at 1440px",
+   "Copy buttons announce success",
+   "At 390px only the code window scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   }
+  ]
+ }
+]

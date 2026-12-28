@@ -1,0 +1,429 @@
+[
+ {
+  "id": "chat-app-float-button-hover-label",
+  "name": "Floating chat-app button with a label that appears on hover",
+  "category": "chat-widget",
+  "styles": [
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "fade",
+   "pulse"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "tax-compliance",
+   "home-services",
+   "real-estate"
+  ],
+  "project_types": [
+   "local-business",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "markets where a messaging app is the normal first contact",
+   "sites that already have a phone link and need a low-effort channel"
+  ],
+  "avoid_when": "Avoid when a bottom action bar on phones already has the chat action, or when a notification bell uses the same corner.",
+  "purpose": "Offers one-tap messaging from any page without opening an on-site chat product.",
+  "anatomy": "A round green link with the chat icon. A white label slides out of sight to its left and shows on hover. One site adds a pale ring around the button.",
+  "layout": "Fixed, bottom 24px, right 24px, 56 x 56px, z-index 50. The label is absolutely placed at right 100% with a 12px gap.",
+  "typography_color": "Button about #25d366, icon white about 28px. Label 14px weight 500 #121212 on white.",
+  "spacing": "Full radius. Shadow rgba(34,197,94,0.3) 0 10px 15px -3px. Label padding about 8px 12px with 8px radius and a small shadow.",
+  "motion": "Transform and shadow transition 300ms. One site shows an outer ring that suggests a slow pulse; its timing was not captured.",
+  "hover": "Button scales to 1.1, shadow alpha rises from 0.3 to 0.4, label opacity goes from 0 to 1.",
+  "responsive": "On phones the button stays 56px at 24px from the corner on one site and is replaced by a bottom action bar on the other. Prefer the replacement.",
+  "implementation": "A plain anchor to the chat deep link with a prefilled message for the current page. The label is a span with pointer-events none. The hard part is overlap: raise the offset when a cookie bar or sticky CTA is present, and hide it while a dialog is open.",
+  "libraries": [],
+  "customize": "Offset, label text and prefilled message. Keep the channel colour and icon so it is recognised at once.",
+  "a11y_perf": "Give the link an aria-label that names the app and says it opens a new window. Show the label on focus too. White on #25d366 is a low contrast pair for text, so keep only the icon there. Stop the pulse under reduced motion.",
+  "prompt": "Build a floating chat link. Fixed at right 24px and bottom 24px, z-index 50, 56px circle, background #25d366, white 28px icon, shadow 0 10px 15px -3px rgba(34,197,94,0.3). It is an anchor to the messaging deep link with a prefilled text that contains the current page title, opens in a new tab, and has an aria-label such as \"Chat with us on {app}, opens a new window\".\n\nTo the left of the circle, 12px away, place a white label with 14px weight 500 text in #121212, 8px 12px padding, 8px radius and a light shadow. Its resting state is opacity 0 with pointer-events none.\n\nOn hover and on focus-visible: scale the circle to 1.1 and raise the shadow alpha to 0.4 over 300ms with cubic-bezier(0.4, 0, 0.2, 1); fade the label to opacity 1 over 150ms. Do not animate it while idle; if a ring pulse is wanted, run it three times after 5 seconds and then stop.\n\nUnder 768px, hide this button if the page has a bottom action bar. Otherwise keep 56px size and move it up by the height of any sticky CTA. Hide it while a modal dialog is open. Under reduced motion remove the scale and the ring and keep the label fade.",
+  "checks": [
+   "Label appears on hover and on keyboard focus",
+   "The button never covers a form submit button at 390px",
+   "The link has an accessible name that includes the app name"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   },
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chat-floating-pair-with-site-assistant-panel",
+  "name": "Floating contact pair with a site assistant panel",
+  "category": "chat-widget",
+  "styles": [
+   "dark",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "pulse"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "ecommerce",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "answering common questions from site content",
+   "offering chat with a person and an assistant side by side"
+  ],
+  "avoid_when": "Avoid if nobody maintains the answers, or if a cookie bar and other floating items already use the corner.",
+  "purpose": "Offers two clear ways to ask: a messenger link to a person and an instant assistant, without a form.",
+  "anatomy": "Two round buttons stacked in the corner; the lower one has a status dot and a tooltip. Panel: header with avatar, name, status line, restart and collapse buttons; message area with a greeting and suggested questions; input with send button; footnote linking to a person.",
+  "layout": "Buttons 56px wide at the right, about 24px from the edge at 1440px. Panel min(440px, 100vw - 24px) by min(560px, 72svh), placed above the buttons.",
+  "typography_color": "Panel near-black translucent; title about 16px bold #eceae4; status Inter about 11px uppercase #9aa1ab; message about 15px/23px. Status dot green. Send button teal #0aa2b5. Tooltip rgba(20,26,35,0.92).",
+  "spacing": "Panel radius about 20px. Tooltip 139x43px, radius 12px, shadow 0 14px 30px -14px rgba(0,0,0,0.85). Suggested questions are outlined pills with 9px radius and 8px gaps. Input about 48px high, send 38px square.",
+  "motion": "Panel rises and fades in; messages rise 8px. Typing dots move 3px with opacity 0.3 to 1. A ripple grows to scale 2.6 around the button as an attention cue. Tooltip fades over 180ms.",
+  "hover": "Tooltip appears; suggested question turns teal-soft with a teal line; send button lifts 1px.",
+  "responsive": "At 390px buttons sit about 15px from the edge, the tooltip shows beside the button for a while, and the panel takes nearly the full width with safe-area padding.",
+  "implementation": "Load the panel code on first open. Keep the conversation in session storage. Ground answers in site content and always offer the person link. Buttons change their colours by the section behind them with an IntersectionObserver. The hard part is stacking: publish the panel offset as variables so sticky bars and the cookie notice do not collide.",
+  "libraries": [],
+  "customize": "Name, greeting, suggested questions by page, second channel. Keep the restart button, the footnote and the person link.",
+  "a11y_perf": "Use a labelled dialog that does not trap focus, aria-live polite for replies, Escape to close and focus return. Do not open it by itself. Buttons covered text on the right side in phone captures, so hide the tooltip after a few seconds and keep bottom padding on pages.",
+  "prompt": "Build a corner contact cluster. Two round 56px buttons are stacked at the bottom right, 24px from the edge: the top one links to a messenger, the lower one opens a site assistant and has a small green status dot. On hover a dark tooltip, 12px radius, fades in over 180ms to the left. The assistant panel is min(440px, 100vw - 24px) wide and min(560px, 72svh) high, 20px radius, near-black at 92% with a light 1px line and a deep shadow, placed above the buttons. Header: 40px avatar, 16px bold name, 11px uppercase status, restart and collapse icon buttons. Body: greeting bubble with 14px radius, then three suggested questions for the current page as outlined pills; tapping one sends it. Replies rise 8px and fade in; while waiting show three dots that bounce 3px. Footer: a 48px input with a teal 38px send button and a small line offering a person instead. Load the panel only when first opened, keep the chat for the session, and never open it automatically. At 390px use almost full width and respect the safe area.",
+  "checks": [
+   "Panel code is not loaded before the first open",
+   "Escape closes the panel and returns focus to the button",
+   "New replies are announced politely",
+   "Buttons do not cover the submit button of page forms at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   },
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chat-widget-corner-bubble-dimmed-lead-form",
+  "name": "Corner chat bubble that opens a small lead form over a dimmed page",
+  "category": "chat-widget",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input",
+   "hover",
+   "modal"
+  ],
+  "animations": [
+   "fade",
+   "slide"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "team without live chat that still wants a contact point on every page",
+   "lead capture for a service business"
+  ],
+  "avoid_when": "Avoid when visitors expect a live answer; the bubble looks like chat, so say clearly that it is a form.",
+  "purpose": "Keeps contact one tap away on all pages and hands over a full lead (name, email, phone, message) instead of a chat line.",
+  "anatomy": "A round gradient button in the lower right corner with a chat icon and a white label bubble at its left on hover. A click dims the whole page and opens a white card above the button: round icon, title, one line, close button; fields for name, email, country code with phone, and message with small icons inside; a full-width gradient button; one line about privacy.",
+  "layout": "Button about 60px, about 25px from the corner. Card about 350 x 450px, its right edge in line with the button and about 12px above it. The backdrop covers the viewport.",
+  "typography_color": "Title about 16px 700 #020617, subline 12px #475569. Labels 12px 600. Inputs 13px on #eef6ff with a 1px #cbd5e1 line. Buttons gradient 125deg #0046e6, #0090ff 46%, #00c7fd. Backdrop #020617 at 42%.",
+  "spacing": "Card radius about 14px, padding about 16px. Inputs about 36px high with an 8px radius. Send button about 40px high.",
+  "motion": "Label bubble fades and slides over 200ms. Under reduced motion the source switches transitions and transforms off.",
+  "hover": "Button lifts 2px and gets the shadow 0 18px 40px of the blue at 38%. Send button lifts 1px and brightens by 5%. Close button takes a 6% ink fill.",
+  "responsive": "The button stays at 40 to 60px in the lower right corner on phones. A bottom sheet over the full width is the better form for the card there.",
+  "implementation": "Use a native dialog or a focus trap, because the page behind is blocked. Load the form code on first click. Close on Escape, backdrop and success. Keep the button above other fixed items and move it up when a cookie bar is open.",
+  "libraries": [],
+  "customize": "Change title, fields and corner. Keep four fields at most and one button.",
+  "a11y_perf": "Label the round button \"open contact form\". Return focus to it on close. Inputs at 13px make iOS zoom in; use 16px on touch. The button must not cover table cells or footer text; add bottom padding to the footer.",
+  "prompt": "Build a corner contact widget. A 60px round button, 25px from the right and bottom edges, filled with a 125 degree gradient from #0046e6 through #0090ff to #00c7fd, white chat icon. On hover it lifts 2px with the shadow 0 18px 40px blue at 38%, and a white label bubble \"[Get in touch]\" slides in at its left over 200ms. A click opens a card and puts a #020617 backdrop at 42% over the page. Card: 350px wide, white, radius 14px, padding 16px, 12px above the button and right aligned with it. Content: 36px round gradient icon, title 16px bold, one 12px line, close button; then fields with 12px labels: [name], [email], a country code select beside [phone], [message] textarea; inputs 40px high, pale blue fill, 1px line, radius 8px, small icon inside at the left; a full-width gradient button \"[Send]\" and a centred privacy line at 11px. Trap focus, close on Escape and backdrop, return focus to the button. At 390px show the card as a bottom sheet over the full width with 16px input text. Load the form only on first open.",
+  "checks": [
+   "Escape and backdrop click close the card",
+   "Focus stays inside the card while it is open",
+   "At 390px inputs have at least 16px text",
+   "The button never covers the last line of the footer"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "float-contact-corner-label-pill-or-round-stack",
+  "name": "Floating contact button in the bottom corner: labelled pill, single disc or stacked pair",
+  "category": "chat-widget",
+  "styles": [
+   "minimal",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "js-vanilla"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "agency",
+   "telecom",
+   "ai",
+   "home-services"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site",
+   "local-business",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one contact route that stays in reach on long marketing pages",
+   "a messaging app link beside a site assistant"
+  ],
+  "avoid_when": "Avoid where a fixed bottom action bar already exists, and do not stack more than two discs. In two captures the button lies over the corner of a hero panel, so keep that corner free of content.",
+  "purpose": "Keeps one way to ask a question on screen at every scroll position without using space in the menu.",
+  "anatomy": "Three forms were captured. Labelled pill: a small white dot and one word on the brand colour. Single disc: a line icon on a dark disc with a thin white ring. Stacked pair: a messaging-app disc above an assistant disc that has a green online dot at its upper right. One site also places a white accessibility disc in the opposite corner.",
+  "layout": "In 1500px captures: pill about 115px by 46px, 16px from the right and bottom edges. Single disc about 63px, about 20px from both edges. Stacked discs about 55px each, 13px apart, about 25px from the right. Accessibility disc about 52px, 17px from the left edge.",
+  "typography_color": "Pill #3c6cd8 with a white label of about 16px medium. Single disc about #241d1e with a yellow #f0d22a icon and a white ring. Stacked discs dark and slightly see-through, icons green and aqua; online dot about #14c464 with a dark ring.",
+  "spacing": "Pill fully round, side padding about 16px, dot about 8px with about 10px gap to the label. Icons about 25px. White ring about 2px. Online dot about 14px including its ring.",
+  "motion": "Static in the captures.",
+  "hover": "No hover change measured. Suggested: the disc shows its label to the left in 150ms; the pill darkens 8%.",
+  "responsive": "Phone layout not captured. Suggested at 390px: a 52px disc 16px from the edges plus the safe-area inset; the pill keeps its label if it does not cover text.",
+  "implementation": "One fixed container in the corner with a column and a 12px gap, bottom set to 16px plus env(safe-area-inset-bottom). Every item is a link or a button of the same size. Load the chat script only after the first click. Hide the container while a dialog, cookie notice or sticky form action is open, and lift it when the footer legal line would be covered. Use the labelled pill when there is one route; use discs only when the icons are well known.",
+  "libraries": [],
+  "customize": "Colour, icon and form can change. Keep one form for the whole site, the same corner on every page and at most two items.",
+  "a11y_perf": "Give discs a text name such as \"Open chat\". The online dot needs words, for example \"assistant is online\", and must be true. Keep targets at 44px or more. Place the container late in the DOM but let a skip link reach it. Check the disc edge against light and dark sections; the white ring solves this on dark art.",
+  "prompt": "Build a floating contact control for a marketing site. A fixed container sits 16px from the right edge and 16px plus the safe-area inset from the bottom, as a column with a 12px gap, above page content but below dialogs. Offer three forms by a setting. Form A, one route: a pill 46px tall, full radius, 16px side padding, brand colour #3c6cd8, an 8px white dot, a 10px gap and a one-word label in 16px medium white. Form B, one route: a 60px disc in near-black #241d1e with a 25px line icon in the accent colour and a 2px white ring, so it stays visible on dark and light sections. Form C, two routes: two 55px discs, the messaging app above and the site assistant below; the assistant may show a 14px green dot #14c464 with a dark ring at its upper right, only while it can answer. All forms use the shadow 0 8px 24px at 18%. Discs show their name in a label to the left on hover and focus after 150ms; the pill darkens 8%. Focus is a 2px ring with a 2px offset. Load the chat code on the first click only and show a spinner in the button meanwhile. Hide the control while a dialog or a sticky form action is open. At 390px use 52px discs, or the pill if it does not cover text, and add bottom padding to the page so the last line of the footer can be read. No idle animation.",
+  "checks": [
+   "The control never covers a form button or the last footer line",
+   "Every disc has a text name",
+   "No chat script is requested before the first click",
+   "At 390px the control respects the safe-area inset",
+   "The online dot is shown only when someone can answer"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:lead-extraction-saas",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "chat-screenshot:international-dialer-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "chat-screenshot:digital-agency-seasonal-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "chat-screenshot:ai-product-suite-seasonal-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   },
+   {
+    "site": "www.taxlok.com",
+    "url": "https://www.taxlok.com/",
+    "access": "public"
+   },
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "float-contact-pair-themed-symbol-buttons",
+  "name": "Two floating contact buttons drawn as brand symbols on phones",
+  "category": "chat-widget",
+  "styles": [
+   "playful",
+   "handcrafted"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "shop whose main channels are phone and messaging",
+   "brand with one simple, recognisable symbol"
+  ],
+  "avoid_when": "Avoid when the symbol makes the function unclear, or where the pair covers form fields or prices.",
+  "purpose": "Keeps call and message one tap away and still belongs to the brand.",
+  "anatomy": "Two symbols of the same shape stacked in the lower right corner. The large pad of each symbol carries the icon: handset above, messaging mark below. The lower one is dark, the upper one mid brown, so the main channel stands out.",
+  "layout": "On a 390px screen each symbol is about 48px wide, about 14px from the right edge and stacked about 15px apart above the bottom edge.",
+  "typography_color": "No text. Pads #2b2420 and #7a6758, small shapes #a07e48, icons #f3f0ea.",
+  "spacing": "No plate, no border and no shadow; the page shows between the parts of the symbol.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "Seen in the phone captures only; the desktop captures show no floating buttons because the header keeps the contact button.",
+  "implementation": "Use one SVG symbol and two links. Give each link a square 48px hit area even though the drawing is smaller. Add env(safe-area-inset-bottom) to the bottom offset. Hide the pair while the phone menu or a form field is active.",
+  "libraries": [],
+  "customize": "Symbol and colours are free. Keep a filled centre for the icon, two buttons at most and different tones for main and second channel.",
+  "a11y_perf": "Each link needs a text name such as \"Call us\". Without a plate the symbol can vanish on busy photos, so add a thin light outline. Reserve space at the page end so nothing important sits under it.",
+  "prompt": "Build two floating contact links for phones up to 767px. Position fixed, right 14px, bottom calc(16px + env(safe-area-inset-bottom)), stacked with a 14px gap. Each link has a 48 x 48px hit area and shows the same brand symbol as an inline SVG, for example [symbol with one large central area and small satellite shapes]. The large area holds a 16px icon in #f3f0ea: a handset in the upper link and the messaging mark in the lower one. Lower symbol: main area #2b2420; upper symbol: main area #7a6758; small satellite shapes #a07e48 in both. Add a 2px #f3f0ea outline around the shapes so they stay visible on photos. No motion, no counter badge. Give the links accessible names \"Call [business]\" and \"Message [business]\". Hide the pair while the mobile menu is open or while an input has focus, and add 120px of padding at the end of the page so the pair never covers the last action. From 768px remove the pair, because the header already shows the contact button.",
+  "checks": [
+   "Each hit area is at least 44 by 44px",
+   "Both links have text names",
+   "The pair is hidden while the menu is open",
+   "The symbols stay visible on photos"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "floating-contact-pair-ping",
+  "name": "Stacked floating call and chat buttons with a ping ring",
+  "category": "chat-widget",
+  "styles": [
+   "corporate",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "pulse"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "home-services",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Local service business that closes sales by phone or chat",
+   "Long pages where the contact section is far away"
+  ],
+  "avoid_when": "Avoid beside another floating widget, and avoid on pages with right-aligned values or tables; on the captured phone screens the pair covers amounts and footer links.",
+  "purpose": "Keeps two direct contact routes one tap away on every page.",
+  "anatomy": "Two circular buttons in a vertical stack at the bottom right: blue with a phone icon above green with a chat icon. Each has a larger translucent copy behind it that expands and fades.",
+  "layout": "Fixed. Each circle is about 64px on desktop with a 12px gap, about 24px from the right edge and about 25px from the bottom, read from the images. On phones the circles are about 55px.",
+  "typography_color": "Call: blue near #2563eb. Chat: green near #22c55e. Icons white, about 28px. Ring: #3b82f6 at 75% behind the call button and a matching green behind the chat button, before it fades.",
+  "spacing": "Full radius, soft shadow, 12px between buttons.",
+  "motion": "Runs all the time: the ring copy goes from scale 1 to 2 and opacity to 0, with the end state held from 75% of the cycle, 1s cubic-bezier(0, 0, 0.2, 1), infinite. Both buttons pulse together.",
+  "hover": "No hover change measured.",
+  "responsive": "The pair stays in the same corner at 390px and hides parts of list values, buttons and footer links. Replace it on phones with a bottom bar of two equal buttons, or hide it while the footer is visible.",
+  "implementation": "A fixed container with two anchors, tel: and the chat link. The ring is an absolutely positioned pseudo-element with the ping keyframes. Use an IntersectionObserver on the footer to hide the pair, and add env(safe-area-inset-bottom) to the offset.",
+  "libraries": [],
+  "customize": "Change the services behind the buttons and colours. Keep two at most and keep the known chat colour, because people recognise it before the icon.",
+  "a11y_perf": "Icon-only links need accessible names. A constant one-second pulse distracts from reading; run it three times and stop, and remove it under reduced motion. Keep 48px or more as the target size.",
+  "prompt": "Build a floating contact pair fixed to the bottom right, 24px from the edges plus the safe-area inset, above page content. Stack two circular links with a 12px gap: the upper one is 64px, blue #2563eb, with a white phone icon and a tel link; the lower one is 64px, green #22c55e, with a white chat icon and a link to [chat address]. Behind each circle place a pseudo-element in the same colour at 75% opacity that scales from 1 to 2 and fades to 0 with cubic-bezier(0, 0, 0.2, 1) over 1 second, reaching its end state at 75% of the cycle. Run it three times after the page has been idle for five seconds, not forever. On hover darken the circle slightly over 200ms. Below 640px replace the pair with a full-width bar at the bottom, 56px tall, with two equal buttons that show icon and text, and add matching bottom padding to the page so nothing is covered. Hide both versions while the footer is in view. Give each link a clear accessible name that states the action. Remove the ring completely when reduced motion is requested. The pair must never cover form buttons, table values or the cookie notice.",
+  "checks": [
+   "Both links have accessible names",
+   "At 390px no page content is permanently covered",
+   "The ring stops after its set number of cycles",
+   "The pair hides while the footer is visible"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ }
+]

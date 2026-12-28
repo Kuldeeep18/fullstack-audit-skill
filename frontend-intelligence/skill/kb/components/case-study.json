@@ -1,0 +1,600 @@
+[
+ {
+  "id": "case-grid-one-wide-two-staggered-clip-reveal",
+  "name": "Case study grid of one wide and two staggered tiles with clip reveal",
+  "category": "case-study",
+  "styles": [
+   "editorial",
+   "photo-led",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "clip-reveal",
+   "scale",
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "intersection-observer",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "creative-portfolio",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "project gallery with screenshots of mixed quality",
+   "editorial product or press archive"
+  ],
+  "avoid_when": "Avoid when users compare items by data; use a table or an equal grid. Avoid with fewer than six items.",
+  "purpose": "Breaks the monotony of a long gallery with a fixed three-item rhythm and a calm caption line.",
+  "anatomy": "Repeating group of three: one wide tile, then two half tiles where the right one starts lower. Each tile has a caption row above the image: two-digit number, project name, a pair of brackets that open on hover, category at the right. The image has a soft blurred copy of itself as side fill, and small tags in its lower corner.",
+  "layout": "Work area 980px, two 476px columns with 28px gap. Wide tile 980x571px, half tiles 476x427px (image about 297px); the right tile has a top margin of clamp(48px, 9vw, 140px). Image ratio 16 / 8.7.",
+  "typography_color": "Name 16.32px w600 #0b0f15. Number and category Inter 11.2px and 10.56px w550 uppercase #5f6570. Tags 9.6px/560 uppercase rgba(236,234,228,0.86) on rgba(11,15,21,0.5). Placeholder fill #e8e5dc.",
+  "spacing": "Image radius 16px, ring 0 0 0 1px rgba(11,15,21,0.1). Tag radius 4px, 1px rgba(255,255,255,0.18). About 100px vertical distance between groups.",
+  "motion": "Image opens from the bottom: clip-path inset(100% 0 0 round 16px) to inset(0 round 16px) over 1.3s, while the inner image goes from scale 1.16 to 1 over 1.5s, both cubic-bezier(0.16, 1, 0.3, 1). Caption fades up over 1.05s.",
+  "hover": "The brackets open from zero width to show a short action such as \"visit website\" with 0.7em side margin over 0.6s; the image scales to 1.045; a shade layer and the tags fade in.",
+  "responsive": "At 390px all tiles are one column, 350px wide and 228px high each, no stagger. Tags are shown on the image at rest.",
+  "implementation": "CSS grid with nth-child(3n+1) spanning two columns and a margin on nth-child(3n). Animate grid-template-columns 0fr to 1fr for the bracket text. Reserve the image box with aspect-ratio. The reveal can leave wide empty gaps when scrolling fast, so start it 15% before the tile enters.",
+  "libraries": [],
+  "customize": "Group rhythm, offset, ratio and action word. Keep caption above the image and one corner radius.",
+  "a11y_perf": "One link per tile with the project name as its label. Show the action text on focus too. The full list was over 23000px tall with 63 items, so load in pages or use content-visibility: auto. No clip or scale under reduced motion.",
+  "prompt": "Build a case study grid, 980px wide, two columns of 476px with a 28px gap. Items follow a group of three: the first spans both columns, the second takes the left column, the third takes the right column and starts clamp(48px, 9vw, 140px) lower. Each item is one link. Caption row above the image: two-digit number at 11px, project name at 16.3px weight 600 in #0b0f15, a pair of round brackets, and the category at the right in 10.6px uppercase #5f6570. The image has ratio 16 / 8.7, radius 16px, a 1px rgba(11,15,21,0.1) ring and a #e8e5dc placeholder. When it comes near the viewport the image opens from bottom to top with clip-path inset(100% 0 0 round 16px) to inset(0 round 16px) in 1.3s, and the picture inside goes from scale 1.16 to 1 in 1.5s, both cubic-bezier(.16,1,.3,1). On hover or focus the brackets open over 600ms to show an action word, the picture scales to 1.045, and three small dark tags fade in at the lower left. At 390px use one column, no offset, 350px wide items with tags visible at rest. Load images lazily and show 12 items first with a \"show more\" button. No clip or scale under reduced motion.",
+  "checks": [
+   "Every third item is offset only on two-column screens",
+   "No layout shift when images load",
+   "Action text appears on keyboard focus",
+   "Tiles are visible without JavaScript"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "case-grid-ruled-cards-docked-filter-tabs",
+  "name": "Project grid of ruled cards with square filter tabs that dock under the header",
+  "category": "case-study",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate"
+  ],
+  "interactions": [
+   "filter",
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "agency with 30 to 100 projects in several service types",
+   "template or integration catalogue"
+  ],
+  "avoid_when": "Avoid with fewer than ten items; tabs with one result each look empty.",
+  "purpose": "Lets a visitor narrow a very long list to their own kind of project without scrolling back to the top.",
+  "anatomy": "Split heading, then a row of square text tabs, \"all\" first. Below, a dense grid of ruled cards: screenshot on a pale tint, a line, title, three lines of description, exactly three bullets and one ink button whose label fits the target (website, store, product). When the grid scrolls, the tab row sticks under the header with a white bar and a soft shadow. Larger product cards in two columns use the same card above.",
+  "layout": "Tabs 33px high with 8px gaps in a 58px bar. Service grid: three columns of 421px, 28px gap, cards 551px tall. Product grid: two columns of 640px, 40px gap, cards 735px tall. 84 cards make a 17455px tall list.",
+  "typography_color": "Tabs 13px 600, active #020617 with #eef6ff text, idle #475569 with a #cbd5e1 line. Card title Plus Jakarta Sans 26px/30px 600, tracking -0.8px. Text 15px/25px #475569. Bullets 14.4px #1e293b. Button 14px 600 #eef6ff on #020617. Image fill #e7eff8.",
+  "spacing": "Tab padding 8px 14px. Card body padding about 28px. Button 39px high, 10px 16px padding. Radius 0, 1px ink border.",
+  "motion": "Tab background, text and line colours change over 180ms ease. Filtering swaps the grid at once.",
+  "hover": "Idle tabs get an ink line and ink text. The button brightens by 8%.",
+  "responsive": "At 390px cards form one column of 355px with 20 to 28px gaps. The services section is 3020px there, so only part of the list is shown at first; add a load-more button.",
+  "implementation": "Filter on the client and keep the active tag in the URL. Put position: sticky on the tab bar with top equal to the header height, and add the shadow only when it is stuck, using an IntersectionObserver sentinel. Render the first 12 and load more on demand. Use content-visibility: auto on cards.",
+  "libraries": [],
+  "customize": "Change tabs, card ratio and bullets. Keep three bullets and one button per card so rows stay level.",
+  "a11y_perf": "Announce the number of results after a filter change. 84 full screenshots are heavy; serve about 840px wide images and lazy-load them. Empty tinted boxes were visible in the capture while images loaded. On phones let the tab row scroll sideways.",
+  "prompt": "Build a filterable project list. Tab bar: square text tabs, 33px high, padding 8px 14px, 8px gaps, 13px weight 600; first tab is \"[All]\". The active tab is #020617 with pale text, others have a 1px #cbd5e1 line. When the list scrolls, the bar sticks directly under the site header, gets a white background and a soft shadow. Grid: three columns of 421px, 28px gap. Card: 551px tall, 1px #020617 border, radius 0, a screenshot area on #e7eff8 in the upper third closed by a line, then a 26px title, three lines of 15px/25px text in #475569, exactly three bullets at 14px and one ink button 39px high labelled by its target, such as [Visit website] or [View in store]. Tabs change colours over 180ms; the grid swaps at once and the result count is announced. Show 12 cards first, then a load-more button. Above the list allow a two-column version of the same card for the main products, 640px wide with 40px gaps. At 390px use one column and let the tab row scroll sideways. Store the active tab in the URL.",
+  "checks": [
+   "The tab bar stays visible under the header while the grid scrolls",
+   "Changing the tab updates the grid and the URL",
+   "Buttons in a row share one baseline",
+   "At 390px tabs scroll sideways and cards use one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "case-study-card-metric-pill-inset-quote",
+  "name": "Featured project card with a metric pill, an inset quote and one button",
+  "category": "case-study",
+  "styles": [
+   "light",
+   "corporate",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "four to six best projects above or below a long list",
+   "customer stories with a number and a voice"
+  ],
+  "avoid_when": "Avoid when you have no checkable number; an adjective in the pill weakens the card.",
+  "purpose": "Puts result, project and voice into one card, so a visitor gets the case without opening it.",
+  "anatomy": "Two-column grid of ruled cards. Card: wide screenshot at the top, then a pale blue pill with one or two figures, title, one line of description, a tinted quote box with a blue line at its left that holds an italic quote, a bold team name and a caps line with sector and place, and at the end an ink button.",
+  "layout": "Two columns of 644px with 32px gaps. Card 580px tall, screenshot about 40% of the height. Six cards make a 2124px tall section.",
+  "typography_color": "Pill 13px 700 #0046e6 on #d6e4fc. Title Plus Jakarta Sans about 25px 600. Line 15px #475569. Quote 15px italic #1e293b on #e7eff8. Name 14px 700, sector 12px 500 caps, tracking 0.5px, #475569. Button 14px 600 #eef6ff on #020617.",
+  "spacing": "Body padding about 28px. Quote padding about 18px with a 3px #0046e6 left line. Pill radius 999px, everything else 0. 10px gaps between the parts.",
+  "motion": "Static.",
+  "hover": "Button brightness 1.08 over 180ms ease.",
+  "responsive": "At 390px one column, cards 546 to 569px tall.",
+  "implementation": "Flex column with a 10px gap and the button pushed to the bottom. Use blockquote and cite. Keep pill text to two figures split by a middle dot.",
+  "libraries": [],
+  "customize": "Change figures, quote and target. Keep the order pill, title, quote, button; the number must come first.",
+  "a11y_perf": "State the date and source of the figure on the case page. Italic long quotes are tiring, so stay under 30 words. Lazy-load screenshots.",
+  "prompt": "Build a grid of featured project cards, two columns of 644px with a 32px gap. Card: 580px tall, fill #eef6ff, 1px #020617 border, radius 0. Top 40%: a project screenshot, object-fit cover, closed by a 1px line. Body with 28px padding and 10px gaps, in this order: a pill with pale blue fill #d6e4fc and 13px bold blue text that shows one or two results, for example \"[figure] downloads, [figure] live users\"; a 25px title at weight 600; one 15px line in #475569; a quote box on #e7eff8 with a 3px #0046e6 line at its left and 18px padding, containing an italic 15px quote of at most 30 words, a 14px bold [team name] and a 12px caps line with [sector, place]; and at the bottom one ink button, 39px high, with pale 14px text. The button brightens by 8% on hover. No other motion. At 390px use one column at 18px side padding and let the card height follow its content. Use blockquote and cite in the markup and link the button to the full case.",
+  "checks": [
+   "The result pill stands directly under the screenshot",
+   "Buttons of two neighbouring cards align",
+   "At 390px cards use one column and text is not cut"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "case-study-narrow-article-offset-frame-numbered-needs",
+  "name": "Case study as a narrow article: photo in an offset outline, then numbered client needs",
+  "category": "case-study",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal",
+   "photo-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "case study with several clients or no strong figures",
+   "story page that content editors fill without a designer"
+  ],
+  "avoid_when": "Avoid when you have hard results or a client video; lead with those instead.",
+  "purpose": "Makes a text-led case readable and shows the starting problems before the solution.",
+  "anatomy": "Centred breadcrumb, left-aligned two-line title, photo inside a dark outline with a gap around it, clock icon with reading time, intro text, one bold lead-in sentence, three outlined cards numbered 01 to 03 with one need each, then plain chapters with a heading and paragraphs. The article is followed by wider rows: three solution cards, then a split block with the heading left and features in two columns right.",
+  "layout": "First section 1440x1203px, starting with 158px top padding under the header. Article column about 762px wide, centred. The outline is about 760x390px with the photo inset by about 35px at the sides. Cards: three equal columns of 264px including 15px gutters each side, row height 240px. Follow-up rows widen to 1010px.",
+  "typography_color": "Title: geometric sans 25.6px/30.7px weight 700 #051441. Text 14px/21px #40475b, lead-in bold. Card number about 32px weight 400 #0036d9. Outline #051441 about 3px. Chapter headings 25.6px weight 600.",
+  "spacing": "Outline radius about 48px with the photo radius about 32px. Cards: 1px pale border, radius about 6px, inner padding about 32px. About 20px between paragraphs.",
+  "motion": "Static. The cards carry a 500ms ease-in-out transition, but no hover change was captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section has 20px top padding and is 1446px high, the title is 28px/33.6px in five lines, the framed photo keeps its outline and the cards stack.",
+  "implementation": "Use an article element with max-width 762px and let later rows break out to 1010px through a named-column grid. Draw the frame as a wrapper with border, padding and a radius that equals photo radius plus padding. Write the needs as an ordered list styled as cards.",
+  "libraries": [],
+  "customize": "Photo, number of needs (two to four) and accent colour are free. Keep the narrow measure and the gap between outline and photo.",
+  "a11y_perf": "Set body text to 16px or more; the source size of 14px is small for reading. Use one h1 and h2 for chapters. Give the photo fixed dimensions because it is the largest paint.",
+  "prompt": "Build a case study page as a narrow article. White page, main column 762px wide and centred, top space 158px below a floating header. Start with a centred breadcrumb at 14px. Then a left-aligned title in a geometric sans, 26px/31px weight 700, #051441, at most two lines. Then the photo inside a frame: a wrapper with a 3px #051441 border, radius 48px and an even inner gap of about 32px, photo radius 16px, total height about 390px. Below, a clock icon and the reading time at 14px. Body text 16px/26px in #40475b. A bold sentence introduces the needs: an ordered list of three equal cards in one row, 30px apart, each at least 240px high with a 1px pale border, radius 6px and 32px padding; the number 01, 02, 03 stands on top at 32px weight 400 in #0036d9, the need below at 16px/24px. Continue with chapters: h2 at 26px weight 600 and paragraphs with 20px between them. After the article, let two rows widen to 1010px: three solution cards, and a split block with a heading in the left third and four icon features in two columns on the right. No scroll animation. At 390px use 16px margins, a 28px/34px title, a frame with a 16px gap and radius 28px, and stack the cards and features in one column.",
+  "checks": [
+   "Article lines stay under 85 characters",
+   "The gap between outline and photo is equal on all sides",
+   "Needs are an ordered list in the markup",
+   "Wide rows align to the same 1010px column",
+   "At 390px cards stack and the frame stays complete"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/case-studies/ivr",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "case-study-report-breakdown-total-bar",
+  "name": "Case study report with itemised amounts and a total bar",
+  "category": "case-study",
+  "styles": [
+   "corporate",
+   "light",
+   "data-dense"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "slide",
+   "scale",
+   "fade",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "framer-motion",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Client story where the result is a sum of several grants, deals or savings",
+   "Project page that needs proof of each figure"
+  ],
+  "avoid_when": "Avoid when the client has not agreed to publish amounts, or when there is only one figure; a single number reads better in a hero.",
+  "purpose": "Shows how a large result was built from smaller dated parts, so the total at the end feels earned and can be checked.",
+  "anatomy": "One large sheet with a blue header strip that holds a title and one line. Inside, four parts in order: an itemised list of numbered rows with name, year and amount; a green total bar with label, big figure and trophy icon in a circle; a grid of achievement tiles with ring icons; a timeline; and a blue quote panel with avatar, name and role.",
+  "layout": "Sheet 1214px wide with 1158px of inner width. Header strip 116px tall. The breakdown block is 512px tall for five rows and the total. Achievements are two columns of 573px with a 12px gap; each tile is 52px tall. Quote panel 1158px by 200px.",
+  "typography_color": "Header title: Plus Jakarta Sans 24px/32px bold white with a 16px line at 90% white on a #1e40af to #2563eb gradient. Part titles 18px/28px bold #111827 with a small coloured icon. Row name 14px/20px semibold, year 12px grey, amount bold green about #16a34a. Total figure about 28px bold white on a #16a34a to #22c55e gradient. Quote 18px/28px medium italic white.",
+  "spacing": "Header and quote padding 28px, quote radius 16px. Rows and tiles: padding 14px, radius 12px, backgrounds #f9fafb and #eff6ff. Parts sit about 32px apart. Sheet radius about 24px with a wide soft shadow.",
+  "motion": "Rows enter from 12px on the left while fading in, one after another; achievement tiles scale from 0.97 to 1 with the same fade. Everything runs once on scroll. Duration and step were not measured; 400ms ease-out with a 60ms step is a start value.",
+  "hover": "No hover change measured. Rows carry a 150ms colour transition.",
+  "responsive": "At 390px inner padding is 20px, the header strip is 112px, achievements use one column of 296.5px and the quote panel grows to 430px tall. The amount stays at the right edge and long names wrap to two lines, so those rows grow taller.",
+  "implementation": "Use an ordered list for the rows with a grid of number, name and amount columns, and tabular numerals so amounts align at the right edge. Compute the total from the same data as the rows; the hard part is keeping both in sync when an editor adds a row.",
+  "libraries": [],
+  "customize": "Change units, icons and the number of rows between three and seven. Keep the order parts first, total second, and keep green for money only.",
+  "a11y_perf": "Put amounts in text with their unit. White on #22c55e is under 3:1, so darken the right end of the total bar to #15803d. Show all rows without motion under reduced motion.",
+  "prompt": "Build a case study report as one white sheet 1214px wide with 24px radius and a soft wide shadow. Top strip: 116px tall, 28px padding, gradient from #1e40af to #2563eb, a 24px/32px bold white title and a 16px line at 90% white. Body padding 28px. Part one, titled with an 18px bold heading and a green icon: an ordered list of [5] rows on #f9fafb with 14px padding, 12px radius and 12px gaps. Each row has a 28px green circle with its number, a 14px semibold name over a 12px grey year, and a bold green #15803d amount aligned right in tabular numerals. Directly below, a total bar with a gradient from #15803d to #16a34a, a 12px label, a 28px bold white figure and a trophy icon in a translucent circle at the right. Part two: achievements in two 573px columns with a 12px gap; tiles are 52px tall on #eff6ff with a blue ring check icon and 14px text. Part three: a timeline. Part four: a quote panel with 28px padding, 16px radius, the same blue gradient, 18px/28px medium white text, a large faint quote mark at the top right, and a 40px avatar with name and role. On scroll, rows slide in 12px from the left with a fade, 400ms ease-out, 60ms apart; tiles scale from 0.97. At 390px use 20px padding and one column. With reduced motion show everything at once.",
+  "checks": [
+   "The total equals the sum of the rows",
+   "Amounts align on the right edge with equal digit width",
+   "White text on the total bar reaches 4.5:1 contrast",
+   "At 390px achievements form one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "case-study-video-challenges-results",
+  "name": "Case study page: inline client logo, video cover, ruled challenges and results matrix",
+  "category": "case-study",
+  "styles": [
+   "corporate",
+   "light",
+   "photo-led"
+  ],
+  "interactions": [
+   "play-media"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "customer story with a recorded interview",
+   "proof page sent by sales"
+  ],
+  "avoid_when": "Avoid without at least four real result figures; the matrix is the core of the page.",
+  "purpose": "Tells problem and result in two screens for people who will not watch the video, and offers the video to those who will.",
+  "anatomy": "Breadcrumb, headline with the client logo set inside the sentence, one line, wide video cover with a quote card, then a row with reading time and a green download button, then a paragraph. Challenges: heading left, six icon items right, each with a two-part vertical rule. Results: six green figures in a two by three matrix with hairlines, story text at the right. A blue banner repeats the download.",
+  "layout": "Story column about 763px wide, video 763x429px. Challenge items 303x155px in two columns. Result cells 202x151px in two columns. Sections 1017, 567 and 564px high.",
+  "typography_color": "Headline Poppins 32px/38.4px weight 700 #051441. Section headings 25.6px/30.7px weight 600. Figures 36px weight 700 #00ab40 with a smaller unit. Labels 16px weight 600 #051441. Text 14px/21px #40475b.",
+  "spacing": "Rule 2px wide, upper half #0036d9, lower half pale grey. Matrix lines 1px pale blue, no outer border. Download button 200x47px, radius 5px. Results section on #f8f9ff.",
+  "motion": "Static; button transition 500ms ease.",
+  "hover": "Green button: background from #00ab40 to 93% opacity, text to #edf9f1, tiny scale that follows the pointer.",
+  "responsive": "At 390px the parts stack: hero 896px, challenges 818px, results 846px high; items stay in two columns.",
+  "implementation": "Set the logo as an inline image with height 1em and vertical-align: middle so the sentence wraps naturally. Load the player only after a click on the cover. Build the matrix with a grid and inner borders only, using nth-child to drop outer lines.",
+  "libraries": [],
+  "customize": "Colours, item count (4 or 6) and icons are free. Keep figures in one accent colour that is not used for other text.",
+  "a11y_perf": "Give the logo alt text with the client name because it is part of the headline. Offer captions. Green #00ab40 on white is 3:1, fine only for large figures. A facade for the video saves several hundred kilobytes.",
+  "prompt": "Build a customer story page. Header block, 763px wide, centred: breadcrumb 14px; headline 32px/38px weight 700 #051441 in which the client logo sits inline between words at 1em height; one line of 16px text; a 16:9 video cover 763x429px, radius 8px, with a play button that loads the player on click; under it a row with a clock icon and reading time at the left and a green download button 200x47px at the right; then one paragraph 14px/21px. Challenges block, 1010px wide: heading 26px/31px weight 600 and text in the left 35%; at the right a two-column grid of six items, each 303px wide with a 28px icon above a 16px weight 600 label and a 2px vertical rule on its left whose upper half is #0036d9 and lower half pale grey. Results block on #f8f9ff: left, a two by three matrix of cells 202x151px with only inner 1px hairlines, each holding a figure at 36px weight 700 in green and a 16px weight 600 label; right, heading and story text. Close with a rounded blue banner that repeats the download. At 390px stack everything, keep both grids at two columns, and make the download button full width.",
+  "checks": [
+   "The headline reads correctly aloud including the client name",
+   "The matrix has inner lines only",
+   "No video script loads before the play click",
+   "At 390px both grids stay at two columns without overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/case-studies/homelane",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "case-video-player-sticky-metrics-aside",
+  "name": "Case video with custom controls beside a sticky result card",
+  "category": "case-study",
+  "styles": [
+   "corporate",
+   "photo-led",
+   "glassmorphism"
+  ],
+  "interactions": [
+   "play-media",
+   "range-slider",
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "color-shift"
+  ],
+  "tech": [
+   "video",
+   "react",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "Client interview with the key result next to it",
+   "Product demo video with specifications beside the player"
+  ],
+  "avoid_when": "Avoid when the video is portrait: the source letterboxes a phone clip in a 16:9 frame and wastes most of the area. Use a 9:16 frame for those.",
+  "purpose": "Lets the video tell the story while the figures, the challenge and the solution can be read without pressing play.",
+  "anatomy": "Left: a white card with a video frame, a coloured name badge on the picture and a control strip with a seek bar, times, a round play button, a mute button and the duration. Right, sticky: a gradient card with four translucent metric tiles, a white card with challenge and solution blocks led by small icons, and a full-width button.",
+  "layout": "1216px container on twelve columns with a 32px gap: 696px for the player (seven columns) and 488px for the aside (five). The aside is sticky at 96px from the top with 20px between its cards. Metric tiles: two columns of 218px with a 12px gap, 73px tall.",
+  "typography_color": "Result title: Plus Jakarta Sans 20px/28px bold. Tile label 12px/16px at 80% white, value about 18px bold white. Metric card gradient: #1e40af to #ef4444 on a diagonal. Player background #111827. Play button #1e40af. Side text 14px #4b5563.",
+  "spacing": "Tiles: padding 12px, radius 8px, white at 10%, 8px backdrop blur. Cards about 16px radius. Controls: play 40px round, mute 40px round in light grey, seek bar 6px high. Button about 52px tall, 12px radius.",
+  "motion": "The overlay play button fades over 200ms. No entrance was recorded for this block; the 14px rise on the page belongs to the sections below it.",
+  "hover": "The large overlay button on the picture goes from opacity 0 to 1. The small play button changes from #1e40af to #1d4ed8 over 150ms.",
+  "responsive": "At 390px the block is 1070px tall in one column: player, then metrics in two columns of 147px, then the text card. Nothing is sticky.",
+  "implementation": "A native video element with custom buttons and a range input bound to currentTime. The source hides the overlay button until hover, which fails on touch: show it whenever the video is paused. The hard part is state: play, pause, buffering and ended must all update both play buttons.",
+  "libraries": [],
+  "customize": "Change metric tiles and button. Keep four tiles, the sticky aside shorter than the player plus its card, and one accent gradient.",
+  "a11y_perf": "Add captions and a transcript link. Label the buttons with their action and the range with the current time in words. Use preload none with a poster image.",
+  "prompt": "Build a case study block in a 1216px container with a 696px player column and a 488px aside, 32px apart. Player card: white, 16px radius, soft shadow. On top a 16:9 frame on #111827 with [poster], a small gradient badge with [client and sector] at the top left and an 80px round play button in the centre that is visible while paused and fades out over 200ms during playback. Below it a control strip with 20px padding: a 6px seek bar in #e5e7eb with a #1e40af thumb, elapsed and total time at 12px, a 40px round #1e40af play button that turns #1d4ed8 on hover, a 40px grey mute button, and the duration with a clock icon at the right. Aside, sticky at 96px: first a card with a diagonal gradient from #1e40af to #ef4444, 24px padding, 16px radius, an 18px bold white title and a two by two grid of tiles, 12px apart, each white at 10% with 12px padding, 8px radius, a 12px label and an 18px bold value. Second, a white bordered card with two blocks, [Challenge] and [Solution], each with a small tinted icon, a 14px bold label and 14px/22px text. Third, a full-width 52px button with a blue gradient. At 390px use one column, no sticky, and keep the metric tiles in two columns. Space toggles playback when the player has focus. Load the video only after play.",
+  "checks": [
+   "The play control is visible on touch screens without hover",
+   "Both play buttons always show the same state",
+   "The seek bar works with arrow keys",
+   "No video data loads before play"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pinned-product-deck-stage-takes-product-colour",
+  "name": "Pinned deck of product screens where the stage takes each product colour",
+  "category": "case-study",
+  "styles": [
+   "dark",
+   "immersive",
+   "photo-led"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "flip-3d",
+   "scale",
+   "color-shift",
+   "crossfade"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css-3d",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "saas-landing"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "three to six own products or flagship projects",
+   "feature tour with one large screen per feature"
+  ],
+  "avoid_when": "Avoid with more than six items; the track gets long. Avoid if the screenshots are weak at large size.",
+  "purpose": "Gives every product a full-screen moment with its own colour, name and proof, in one steady layout.",
+  "anatomy": "Dark pinned stage. Top row: label left, scroll counter \"02 / 05\" right. Centre top: product name in condensed capitals with a small line of number, category and role. Centre: a large browser window with address bar, product logo and screenshot. Left: vertical list of ticks, the active one longer with its name. Bottom: two numbers left, one-line claim centre, main button and text link right.",
+  "layout": "Sticky 1440x900px stage in a track of about 5085px for five products (1199 to 6284px), about 900px each. The window is about 800px wide and 470px high. Tick list column 94px wide, row height 26px, gap 10px.",
+  "typography_color": "Name in condensed capitals about 100px w800 #eceae4. Meta Inter 11.2px uppercase with the number in the product colour. Numbers about 34px w680. Stage colour per product: very dark tints such as #09150b green or a dark red; text stays #eceae4 and #9aa1ab.",
+  "spacing": "About 24px page padding at the sides of the stage, window radius about 14px, ring rgba(255,255,255,0.1) and shadow 0 50px 110px -50px rgba(0,0,0,0.95).",
+  "motion": "The incoming card comes from below at scale 1.16 with a small X rotation (about 10deg, perspective 1600px) and settles at scale 1; the old card moves back to scale 0.86 and darkens. All of it follows scroll. Name and stage colour cross-fade; ticks change width and opacity over 0.6s cubic-bezier(0.16, 1, 0.3, 1); meta rises 18px.",
+  "hover": "Tick labels appear on hover or focus over 0.4s. Buttons follow the site button style.",
+  "responsive": "On phones keep the stage pinned at 844px, set the window to full width, hide the tick names and stack numbers above the buttons. No phone picture of this part was available, so this is a recommendation.",
+  "implementation": "One timeline with one segment per product. Animate only transform, opacity and a stacked colour layer per product (cross-fade of layers is cheaper than a changing gradient). Buttons of hidden cards must be inert. Tick buttons scroll to the segment start.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "keeps card, title, colour and ticks on one scrubbed timeline"
+   }
+  ],
+  "customize": "Products, dark tints (keep lightness under about 10%), numbers and track length per card. Keep one layout for all items.",
+  "a11y_perf": "Without pinning show the products as stacked sections. Set inert on inactive cards. Preload only the next screenshot. Under reduced motion switch cards with a plain fade and no 3D.",
+  "prompt": "Build a pinned product deck for five products. Track about 5100px, sticky stage 100svh with 24px side padding. Each product has: name, category, role, very dark stage tint, screenshot, two numbers, one-line claim, two links. Top row: small label left, \"02 / 05\" counter right. Centre: name in heavy condensed capitals at about 100px in #eceae4, an 11.2px uppercase meta line with the number in the product colour, then a browser window about 800x470px with 14px radius, address bar and screenshot. Left edge: five tick buttons, 26px rows with 10px gap; the active tick is longer and shows its name. Bottom: two numbers at 34px left, claim centred, button and text link right. Scroll drives the change: the next window rises from below at scale 1.16 with about 10 degrees of X rotation and perspective 1600px, and lands at scale 1, while the old window moves back to scale 0.86 and darkens. The stage tint, the name and the meta line cross-fade at the same time. Ticks scroll to their product on click and animate over 600ms cubic-bezier(.16,1,.3,1). Inactive cards are inert. At 390px use a full-width window, hide tick names and stack the bottom row. Under reduced motion list the products as normal sections.",
+  "checks": [
+   "Counter, tick and stage colour always match the visible window",
+   "Links in hidden cards cannot get focus",
+   "Text contrast is at least 4.5:1 on every tint",
+   "Each product rests fully in view before the next one enters"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tabs-client-selector-gradient-active-rail",
+  "name": "Horizontal client selector where the active card carries a gradient",
+  "category": "case-study",
+  "styles": [
+   "corporate",
+   "bold-color",
+   "light"
+  ],
+  "interactions": [
+   "tabs",
+   "swipe",
+   "scroll-snap",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Switching between client stories on one page",
+   "Choosing a plan, branch or project above a detail view"
+  ],
+  "avoid_when": "Avoid with more than about eight entries; use a search or a grid page. Avoid when each story needs its own address for search engines, unless the tabs are real links.",
+  "purpose": "Lets a visitor pick the story closest to their own business by name and sector, and keeps the choice visible above the detail.",
+  "anatomy": "One row of equal cards. Each card has a round icon at the left, then a bold client name over a smaller sector line. The active card is filled with a blue to red gradient and has white text and a shadow; the others are white with a grey border.",
+  "layout": "Row 1216px wide and 66px tall with a 12px gap. Each card is 260px by 66px and does not shrink, so five cards need 1348px and the row scrolls sideways at 1440px.",
+  "typography_color": "Name: Plus Jakarta Sans 14px/20px bold, white or #111827. Sector about 12px, white at 85% or #6b7280. Active fill: linear gradient to the right from #1e40af to #ef4444. Idle fill #ffffff.",
+  "spacing": "Padding 12px, radius 12px, border 1px (transparent when active). Active shadow 0 10px 15px -3px rgba(0,0,0,0.1).",
+  "motion": "State change runs 200ms cubic-bezier(0.4, 0, 0.2, 1) on all properties. A gradient cannot be interpolated from a flat colour, so the fill switches at once while the shadow and border fade.",
+  "hover": "Idle cards change background from #ffffff to #f9fafb over 200ms.",
+  "responsive": "At 390px the classes set only a minimum width of 70% of the row, or 60% from 380px, and cards snap to the start edge. In the capture the active card grows to fill the row, so no part of the next card shows and nothing hints at more. Use a fixed width instead. Height stays 66px.",
+  "implementation": "A flex row with overflow-x: auto and scroll-snap-type: x mandatory; cards have scroll-snap-align: start. Use a tablist with roving focus and call scrollIntoView with inline center on the chosen tab. To fade the gradient, place it in a pseudo-element and animate its opacity.",
+  "libraries": [],
+  "customize": "Change width between 200 and 300px and the two gradient ends. Keep exactly one filled card and the two-line content.",
+  "a11y_perf": "Use tab roles with aria-selected, or links with aria-current. Show a fade or arrow at the cut edge so mouse users notice the scroll. Check white text over the purple middle of the gradient.",
+  "prompt": "Build a horizontal selector for [5] client stories above a detail panel. It is a flex row with a 12px gap that scrolls sideways and snaps to the start of each card. Every card is 260px by 66px, 12px padding, 12px radius, with a small round icon at the left, then [client name] at 14px/20px bold and [sector] at 12px under it. Idle cards are white with a 1px #e5e7eb border and text in #111827 and #6b7280; on hover the background becomes #f9fafb over 200ms. The active card has a linear gradient from #1e40af to #ef4444, white text, a transparent border and shadow 0 10px 15px -3px rgba(0,0,0,0.1). Put the gradient in a pseudo-element and fade its opacity over 200ms cubic-bezier(0.4, 0, 0.2, 1), so the change is smooth. Clicking a card, or pressing the left and right arrow keys, selects it, scrolls it into view and swaps the panel below with a 200ms fade. Fade the right edge of the row to transparent while more cards remain. At 390px every card has a fixed width of 78% of the row, so part of the next one always shows. Hide the scrollbar visually but keep the row scrollable by touch, wheel and keyboard. Store the selected story in the address so it can be shared. With reduced motion, switch without the fade and without smooth scrolling.",
+  "checks": [
+   "Only one card is filled at any time",
+   "Arrow keys move the selection and keep it in view",
+   "At 390px part of the next card is visible",
+   "Reloading a shared address opens the same story"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,2630 @@
+[
+ {
+  "id": "audience-card-icon-tags-wash-hover",
+  "name": "Audience cards with side icon, keyword tags and colour-wash hover",
+  "category": "card",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "\"who it is for\" section with four audiences",
+   "integration types with capability tags"
+  ],
+  "avoid_when": "Avoid when tags repeat the paragraph; they must add new, scannable nouns.",
+  "purpose": "Helps visitors recognise their own business type quickly and see the three capabilities that matter to them.",
+  "anatomy": "Wide card with the icon tile at left; at right a title, two or three lines of text and a row of small grey pills. A centred button closes the section. A taller three-column variant puts the icon on top and lets pills wrap.",
+  "layout": "Two columns of 556px with a 24px gap, cards 210px tall. Variant: three columns of 357px with a 32px gap, cards 428px tall.",
+  "typography_color": "Title Space Grotesk about 20px 700 #111827. Text Manrope 14px #4b5563. Pills 12px 500 #374151 on #f3f4f6. Icon tiles use a different two-stop gradient per card (blue, pink, teal, green).",
+  "spacing": "Card padding 32px (24px in the variant), 16px radius, 1px solid #f3f4f6. Pills 9999px radius, about 4px 12px, 8px gap. Icon tile 56px.",
+  "motion": "Section heading and cards fade up 20px on first view. Card properties transition over 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "By class rule each card takes a pale wash of its own icon colour (for example a blue 50 fill) and a large soft shadow; the captured hover list did not include measured end values.",
+  "responsive": "At 390px one column of 358px cards with a 24px gap, section height 1804px, heading 30px/36px. Pills wrap to a second line.",
+  "implementation": "Grid per card with columns 56px and 1fr and a 24px gap. Render pills as a list. Set the hover wash with a custom property per card.",
+  "libraries": [],
+  "customize": "Safe: four to six cards, icon colours, two to four tags. Keep tags short (one to three words) and the icon at the side in the wide variant.",
+  "a11y_perf": "Tags are not buttons, so do not give them pointer cursors. Hover wash must keep body text above 4.5:1. No scripts are needed.",
+  "prompt": "Build a \"who it is for\" section. Centre a small pill, a 48/48 bold Space Grotesk heading with its last words in a cyan to teal gradient, and an 18/28 #4b5563 lead. Below, a grid of two 556px columns with a 24px gap holding four cards, about 210px tall. Card: white, 1px solid #f3f4f6, 16px radius, 32px padding, inner grid of a 56px icon tile and a text column with a 24px gap. The tile has 12px radius and a different gradient per card. The text column has a 20px bold title in #111827, 14px/22px text in #4b5563 and a wrapped list of two to four pills: 12px medium #374151 on #f3f4f6, fully rounded, 4px 12px padding, 8px gap. On hover, over 300ms, the card fill changes to the 50-level wash of its icon colour and a soft shadow of 0 20px 25px -5px at 10% black appears. Add one centred gradient button under the grid. Reveal cards 20px upward once on scroll. At 390px use one column with a 24px gap, heading 30/36, icon still at the side when space allows. Do not style tags as buttons.",
+  "checks": [
+   "Cards in one row have equal height at 1440px",
+   "Tags wrap without overflowing at 390px",
+   "Tags are not focusable",
+   "Hover wash keeps text contrast at 4.5:1 or more"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-document-checklist-tiles",
+  "name": "Document checklist as two columns of small tiles",
+  "category": "card",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "internal-tool",
+   "crm"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Papers needed for a loan, licence or visa",
+   "Preparation list before a booking or audit"
+  ],
+  "avoid_when": "Avoid when the list depends on the applicant type; ask that first and show only the matching papers.",
+  "purpose": "Lets a reader check their papers one by one, and makes a long list look manageable.",
+  "anatomy": "A tinted panel with a heading and an intro line. A grid of small tiles, each with a file or tick icon and the document name; in the richer version a second grey line says who must provide it. A plain version drops the tiles and shows icon rows in two columns.",
+  "layout": "Panel 800px wide. Tiles are two columns of 359px with a 16px gap, 72px tall. The richer version uses 268px by 94px tiles with a 10px gap. Plain rows are 370px wide, 24px tall, 12px apart.",
+  "typography_color": "Heading: Plus Jakarta Sans 24px/32px bold #111827. Document name 16px or 14px medium #374151, second line about 12px #6b7280. Panel gradient #f0fdf4 to #dcfce7 at 50% with border #dcfce7. Richer tile: #ecfdf5 at 40% with border #d1fae5 at 70%. Icons green.",
+  "spacing": "Tiles: padding 12px with 8px radius, or 14px with 12px radius. Panel padding 32px, radius 16px. Icon and text 12px apart.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px all versions use one column, 296 to 340px wide, with a 10 to 12px gap.",
+  "implementation": "A list in a CSS grid. To make it useful, turn tiles into labels with checkboxes, keep the state in local storage and add a print style. That is an extension; the source is static.",
+  "libraries": [],
+  "customize": "Change hue, icons and columns. Keep one document per tile and the common name of the paper first.",
+  "a11y_perf": "Use list markup. If tiles become checkboxes, the whole tile is the label and the state is not shown by colour alone.",
+  "prompt": "Build a document checklist panel: 800px wide, 32px padding, 16px radius, diagonal gradient from #f0fdf4 to #ecfdf5, 1px #dcfce7 border. Top: a 24px/32px bold heading in #111827 and a 16px/24px line in #4b5563. Then a list in two 359px columns with a 16px gap. Each item is a white tile, 72px tall at least, 12px padding, 8px radius, with a 20px green #16a34a file icon, 12px of space, the document name at 16px medium in #374151 and, if needed, a 12px line in #6b7280 that says who provides it. Make each tile a label with a real checkbox: unchecked shows the file icon, checked shows a tick icon, a #bbf7d0 border and a #f0fdf4 fill, changed over 150ms. Above the list show a counter such as [3 of 6 ready] at 14px semibold that updates as items are checked, and announce it politely to screen readers. Save the state in the browser. Under the list add a 14px text link to print the list; the print style shows empty boxes, no tint and no shadow. Provide a dense version with 268px tiles, 14px padding, 12px radius and a 10px gap. At 390px use one column, 16px panel padding and a 12px gap. No other motion. Never hide required papers behind a toggle.",
+  "checks": [
+   "Each document is one list item",
+   "The counter matches the number of checked items",
+   "At 390px tiles form one column",
+   "The printed list has empty boxes and readable names"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-feature-links-line-icon-corner-arrow-tint",
+  "name": "Feature link cards with a line icon, a corner arrow and a warm tint on hover",
+  "category": "card",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "links from a landing page to six feature pages",
+   "\"what next\" links under a free tool"
+  ],
+  "avoid_when": "Avoid when the card does not link anywhere; the arrow promises a page.",
+  "purpose": "Spreads internal links in a neat grid and makes the whole card the target.",
+  "anatomy": "Card as one link: line icon at the top left, arrow at the top right, title, one or two lines of text. No button and no picture.",
+  "layout": "Grid of three 410.7px columns with 24px gaps; three or six cards; each 168 to 175px high. Section 427px for one row, 639px for two rows.",
+  "typography_color": "Title about 16px medium black. Text about 13.5 to 14px/20px black. Arrow #ff6922 thin. Icon black, 1.5 to 2px stroke, about 28px. Section title serif 42px/50px with an outlined 12px tag above.",
+  "spacing": "Padding 32px, radius 24px, border 1px #e0e0e0, shadow 0 4px 12px black at 5%.",
+  "motion": "Static apart from hover.",
+  "hover": "Card ground changes from white to #fffaf8 with a 400ms ease; a pale grey #d2d2d7 pseudo-element turns white at 50%; text colours ease over 300ms.",
+  "responsive": "At 390px one 351px column with 24px gaps; six cards take 1459px in height.",
+  "implementation": "One anchor per card with a flex row for icon and arrow. Make the hover clearer than the source: add a 1px accent border or move the arrow 4px, because white to #fffaf8 is almost invisible on many screens.",
+  "libraries": [],
+  "customize": "Icons and tint are free. Keep one icon weight, the arrow corner and equal heights.",
+  "a11y_perf": "The link name should be the title, with the text as description. Add a focus ring that follows the 24px radius.",
+  "prompt": "Build a grid of feature link cards in a 1280px container: three equal columns of about 410px with 24px gaps, one or two rows. Each card is a single link, about 170px high, white, 1px #e0e0e0 border, radius 24px, shadow 0 4px 12px black at 5%, 32px padding. Top row: a 28px black line icon at the left and a thin 18px arrow in the accent #ff6922 at the right. Below: a title in 16px medium black and one or two lines of 14px/20px text. On hover the ground eases to #fffaf8 over 400ms, the border takes the accent at 35% and the arrow moves 4px to the right over 200ms; nothing changes size. Above the grid centre an outlined tag with 12px capitals #777573, a serif title 42px/50px and one 18px grey line. At 390px show one column, 351px wide, with the same 24px gaps and a 28px/36px title. All cards in a row share one height. The focus ring uses the accent and follows the card radius. Without a destination page, drop the arrow and the link. No entrance motion, and no pictures inside the cards.",
+  "checks": [
+   "The whole card is one link",
+   "Cards in a row have equal height",
+   "Hover does not change the card size",
+   "Focus is visible on every card",
+   "At 390px the grid has one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/call-connect-rate-calculator",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/uk-toll-free-number",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-floating-sector-tiles-with-goal-tabs",
+  "name": "Overlapping sector tiles that float around goal tabs, with large faded limit cards below",
+  "category": "card",
+  "styles": [
+   "soft-gradient",
+   "playful",
+   "light"
+  ],
+  "interactions": [
+   "tabs"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "showing that offers exist for several sectors",
+   "a light entry to a large scheme or product list"
+  ],
+  "avoid_when": "Avoid for exact comparison or more than five tiles. Overlap hides text at widths between 700 and 1100px unless positions change.",
+  "purpose": "Lets a visitor choose a goal, then see the sectors and amounts for it in a relaxed layout.",
+  "anatomy": "Centred serif title, four goal tabs in a row with a tinted pill on the active one, then a loose cluster of large rounded tiles that overlap at the corners; one tile has a dashed edge. Each tile has a light first line and a bold serif sector name. Below: a serif subtitle and a row of small cards with a huge amount that fades out at the bottom, a scheme name and an apply link.",
+  "layout": "Section 1440 x 660px with a soft image background. Title 48px high, tab row 814 x 44px, content area 384px high. Tiles about 440 x 130px, overlap about 20 to 40px.",
+  "typography_color": "Title 48px/48px weight 500 black. Tabs about 14px uppercase. Tile first line about 18px weight 300, sector about 22px bold serif, one in green. Amounts about 48px heavy in a teal that fades to clear.",
+  "spacing": "40px top and 64px bottom padding, tile radius about 20 to 24px, soft shadow.",
+  "motion": "Not captured: a popup dimmed this section in the desktop capture. Tabs declare 150ms transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 610px high with a 30px/36px title; the four tabs shrink to small caps in one row. The tile area was blank in that capture.",
+  "implementation": "Place tiles in a 12-column grid with overlapping row and column spans rather than absolute offsets, and raise the hovered tile with z-index. The fading amount is a gradient clipped to text. Tabs are a tablist that swaps the tile set.",
+  "libraries": [],
+  "customize": "Tile count of three to five, tints and tab names. Keep the text area of every tile free of overlap.",
+  "a11y_perf": "Amounts that fade out lose contrast at the bottom; repeat the amount in the accessible name. Tabs need arrow keys.",
+  "prompt": "Build a goal and sector chooser on a pale mint to white gradient, 40px top and 64px bottom padding.\n\nTitle centred, 48px/48px weight 500. Below, a tablist with four goals in one row, 814px wide, 44px high; labels 14px uppercase; the active tab has a pill fill from #7fdcd6 to #a7f3d0 with black text.\n\nTile cluster, container 900px, height 260px: a 12-column, 4-row grid. Three to five tiles, each about 440 x 130px, 22px radius, soft shadow, placed so that corners overlap by 24px but no text is covered. Fills: white, teal gradient at 60%, mint, and one white tile with a 1.5px dashed black border. Text centred: \"{Funding for}\" at 18px weight 300 and the sector at 22px bold serif. Hover and focus bring the tile to the front and lift it 4px over 200ms.\n\nBelow: a serif italic subtitle 28px, then a row of four cards 200px wide, 20px radius, translucent white. Card: a small italic \"up to\", the amount at 48px weight 900 with a vertical text gradient from #0aa7a0 to 35% opacity, the scheme name 14px on a white base, and a pill link \"{Apply now}\" with an arrow under the card.\n\nChanging the tab swaps tiles and cards with a 150ms fade; reserve the height. At 390px stack tiles in one column with a 12px gap and no overlap, and make the cards a snap row. No fade under reduced motion.",
+  "checks": [
+   "No tile covers the text of another tile between 768px and 1440px",
+   "Tabs work with arrow keys",
+   "The amount is readable in the accessible name",
+   "At 390px tiles do not overlap"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-four-up-number-ring-lift",
+  "name": "Four option cards with a number in a dark ring and a lift on hover",
+  "category": "card",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "four settings or controls of a tool",
+   "short list of filters, limits or rules a user can set"
+  ],
+  "avoid_when": "Avoid numbers when the items have no order; they read as steps. Use icons for unordered settings.",
+  "purpose": "Shows that the automation can be controlled, one setting per card, in a single glance.",
+  "anatomy": "Band on a lighter surface. Centred heading with a gradient phrase, two lines of support text, then four equal cards. Each card: number inside a dark circle with a thin ring, bold title, two or three lines of centred text.",
+  "layout": "Section 574px high with 64px padding. Container 1152px, four columns of 270px with 24px gaps, cards 233px high.",
+  "typography_color": "Heading 34px/42px, 600, white. Support 17px/25.5px #a1a8b3. Number about 20px bold #8b5cf6. Card title 22px/35.2px, 700, white. Card text 15px #a1a8b3. Section #1e2328, card about #292e33 (the section colour with a 5% white overlay).",
+  "spacing": "Card radius 16px, border 1px solid #374151, padding about 24px. Ring about 60px across.",
+  "motion": "No entrance animation. Hover uses transform and box-shadow, 0.3s ease.",
+  "hover": "Card moves up 5px; shadow goes from a small 1px to 3px elevation to 0 12px 40px rgba(0,0,0,0.6).",
+  "responsive": "Four columns, two from the small breakpoint, one at 390px: cards about 358px wide with 24px gaps, the list 943px high.",
+  "implementation": "Use an ordered list if the numbers mean order. Grid with repeat(4, 1fr), equal heights by stretch. Put the lift on the card and nothing on the number.",
+  "libraries": [],
+  "customize": "Change count to three or four, accent and icon-for-number. Keep one ring size and centred text at three lines or fewer.",
+  "a11y_perf": "Number #8b5cf6 on the dark ring is about 3.4:1; it passes only as large bold text, so use #a78bfa. Lift only when the card is a link, otherwise it promises an action. Remove the movement under reduced motion.",
+  "prompt": "Build a band that shows four controls of a tool. Section background #1e2328, 64px vertical padding, container 1152px. Heading centred, 34px/42px weight 600 white with one phrase in a violet gradient (#9b51ff to #c084fc). Support text centred, 17px/25.5px #a1a8b3, max 900px, two lines. After 48px a grid of four equal columns with 24px gaps. Card: 270px wide, about 233px high, background #292e33, 1px solid #374151, 16px radius, 24px padding, content centred. Content order: a 60px circle filled #252a31 with a 1px #374151 ring holding [NUMBER OR ICON] in 20px bold #a78bfa; 16px below, title [SETTING] at 22px/35px bold white; then up to three lines at 15px/22px #a1a8b3. If the cards link to help pages, hover and focus lift the card by 5px and change the shadow to 0 12px 40px rgba(0,0,0,0.6) in 300ms ease. If they are not links, leave them still. Use an ordered list only when the items are steps. From 600px show two columns, from 900px four. At 390px stack them in one column about 358px wide. Under reduced motion use only the shadow change.",
+  "checks": [
+   "Four cards have equal height at 1440px",
+   "Text in every card is three lines or fewer at 1440px",
+   "Non-link cards do not move on hover",
+   "At 390px there is one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/indeed-auto-apply-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-grant-chip-benefit-block-gradient-footer-button",
+  "name": "Three grant cards with a type chip, coloured name, benefit block and gradient button",
+  "category": "card",
+  "styles": [
+   "soft-gradient",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three highlighted grants, offers or programmes",
+   "a teaser row that leads to a long list"
+  ],
+  "avoid_when": "Avoid when options must be compared on numbers; use a table. Avoid body text in pale grey on a tinted ground.",
+  "purpose": "Names a few programmes, says the main benefit of each and leads to an eligibility check.",
+  "anatomy": "Heading row with a two-tone title at the left and a \"view all\" text link at the right. Below, three rounded translucent cards: pill chip with a dot, programme name in teal, a small label with a sparkle mark, two or three lines of benefit text, then a full-width gradient button with an arrow at its far end.",
+  "layout": "Heading section 1440 x 519px with 80px top and 184px bottom padding; the next sheet overlaps it. Cards about 350px wide and about 390px high in three equal columns.",
+  "typography_color": "Title neue-grotesque 50px/62.5px weight 500 black, with the last word in green serif italic. Intro 18px/25.2px #99a1af. Card name about 24px in teal, label about 12px bold uppercase, button white on a cyan to green gradient.",
+  "spacing": "Card radius about 24px, padding about 32px, button about 48px high with full radius.",
+  "motion": "No entrance motion was captured. A popup covered this row in the desktop images.",
+  "hover": "Not captured. The section link declares a 300ms transform on its arrow.",
+  "responsive": "At 390px the heading is 32px/40px and the section 427px high. The phone layout of the cards was not visible.",
+  "implementation": "Grid with three columns and subgrid rows so names, labels and buttons line up. The benefit text needs a clamp of three lines. Keep amounts and dates in one data file, because programme terms change.",
+  "libraries": [],
+  "customize": "Accent, chip words and button text. Keep one button per card and equal rows.",
+  "a11y_perf": "The intro grey is about 2.6:1 on white, so use #4a5565. Each button name should include the programme name.",
+  "prompt": "Build a programme teaser row on white with a pale mint and cyan glow behind it. Container 1100px, 80px top padding, 96px bottom.\n\nHeader row: at the left an h2 in a neutral grotesque, 50px/62px weight 500 black, with the last word in a bold serif italic in #0f7a52, and one line of 18px/26px text in #4a5565, max-width 640px. At the right, aligned to the text foot, a 13px weight 700 uppercase link \"{View all programmes}\" in #0a5468 with an arrow.\n\nBelow, 48px lower, three equal cards with a 24px gap. Card: white at 70%, 1px #e2e8f0 border, 24px radius, 32px padding, flex column, about 390px high. In order:\n1. chip: full radius, 1px border, 6px teal dot, \"{Grant}\" in 11px weight 700 uppercase;\n2. name: 24px/30px weight 600 in #0a5468;\n3. label \"{Primary benefit}\" in 12px weight 700 uppercase with a small sparkle icon;\n4. text of at most three lines, 15px/24px #4a5565;\n5. pinned to the foot, a full-width pill button 48px high, gradient #0a7f95 to #067a43, white 14px weight 600 text at the left and an arrow at the right.\n\nNames, labels and buttons line up across the row. Hover on the button: the arrow moves 4px right and the gradient darkens one step in 200ms.\n\nAt 390px: h2 32px/40px, the link moves under the text, cards stack in one column with a 16px gap and natural height. No entrance motion.",
+  "checks": [
+   "Buttons in one row share the same baseline",
+   "Benefit text is at most three lines",
+   "Text on the cards reaches 4.5:1",
+   "At 390px cards are one column with no sideways scroll"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-grid-careers-reasons-then-team-areas",
+  "name": "Careers page pair: four pale reason cards, then six icon-left team cards",
+  "category": "card",
+  "styles": [
+   "corporate",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "jobs-hr",
+   "finance-lending",
+   "tax-compliance",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "careers page of a small firm without a live job list",
+   "services split by department"
+  ],
+  "avoid_when": "Avoid when real openings exist; show those with place, type and date first.",
+  "purpose": "Says why someone would join and where they could fit, before an application form.",
+  "anatomy": "Section one on white: accent label, heading, four pale ringed cards with an icon tile on top, title and two to four lines. Section two on a pale surface: label, heading, intro, six white cards in two rows with a solid icon tile at the left and title plus text at the right.",
+  "layout": "1200px of content. Reasons: four columns of 288px, 16px gap, 246px high, section 536px. Teams: three columns of 389px, 16px gap, 152px high in the first row, section 719px. Both sections have 80px vertical padding.",
+  "typography_color": "Headings Geist 45.92px/48.68px weight 600 tracking -1.61px #0a1533. Label 15px weight 600 #0e61fa. Card titles about 16 to 18px weight 600, text about 14 to 15px #4a5878. Reason cards #f7faff, team cards white on #f7faff, solid icon tiles #0e61fa.",
+  "spacing": "Cards 24px padding, 24px radius, 1px ring #dce4f2; team cards add a soft navy shadow and a 16px gap between icon and text.",
+  "motion": "Static. No entrance motion was measured on these two sections.",
+  "hover": "No hover change measured; the cards are not links.",
+  "responsive": "At 390px both grids are one column of 350px with a 16px gap, padding 64px, headings 30px/31.8px. The sections grow to 1113px and 1419px.",
+  "implementation": "Two grids with one card component that takes an icon position. The hard part is phone length: about 2,500px of cards before the form, so add an apply link under the first heading.",
+  "libraries": [],
+  "customize": "Card count, icons and accent. Keep the change from icon-top to icon-left, because it separates the two lists.",
+  "a11y_perf": "Use real lists with headings per card. Hide decorative icons. No lift on hover, since nothing opens.",
+  "prompt": "Build two sections for a careers page, 1200px container, 80px vertical padding each.\n\nSection one, white: a 15px weight 600 label in #0e61fa, an h2 in Geist 46px/49px weight 600, letter-spacing -1.6px, #0a1533: \"{Why work with us}\". 32px lower a list of four equal columns with a 16px gap. Card: #f7faff, 24px radius, 1px #dce4f2 ring, 24px padding, about 246px high. Content from top to bottom: a 40px icon tile with 12px radius in #eaf1ff with a #0e61fa line icon, 24px space, title 17px/24px weight 600, text 15px/24px #4a5878 of at most four lines.\n\nSection two, #f7faff: label, h2 \"{Where you could fit}\" and two lines of intro in #4a5878 with max-width 560px that say what happens when no role is open. Then six cards in three columns and two rows, 16px gap. Card: white, 24px radius, 1px #dce4f2 ring, shadow 0 8px 24px rgba(10, 21, 51, 0.05), 24px padding, a row with a 16px gap: a solid 40px #0e61fa tile with a white icon at the left, then title 17px/24px weight 600 and text 14px/22px that names the work and who it suits.\n\nAfter section two comes the application form; place a text link \"{Apply now}\" beside the first heading that jumps to it.\n\nThe cards are not links, so they have no hover state and no motion. At 390px both grids are one column, padding 64px 20px, h2 30px/32px, and cards take their natural height.",
+  "checks": [
+   "Cards in each row have equal height at 1440px",
+   "No card changes on hover",
+   "At 390px both grids are one column of about 350px",
+   "The apply link is visible within the first section"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-grid-headline-limit-first-scheme-cards",
+  "name": "Scheme cards that lead with one large limit figure",
+  "category": "card",
+  "styles": [
+   "bold-color",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover",
+   "swipe"
+  ],
+  "animations": [
+   "scale",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css-grid",
+   "css-scroll-driven",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "tax-compliance",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "dashboard",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "loan, grant or insurance products known by one number",
+   "plan or programme overview pages"
+  ],
+  "avoid_when": "Avoid when the figures use different meanings without a caption, or when they go out of date without a review date.",
+  "purpose": "Lets visitors compare options by the number each is known for, then open the right guide.",
+  "anatomy": "Version A on solid blue: heading row with an outlined link, then white cards with an amber top rule, icon tile, name and type, arrow, small caption, large figure, hairline, a best-for line. Version B on pale blue: five narrow cards that start with the figure and end with a review date.",
+  "layout": "Section one viewport high, container 1200px. A: 3 columns of 389px, 16px gap, cards 205px high, two rows. B: 5 columns of 227px, 16px gap, cards 338px high with the date pinned to the bottom.",
+  "typography_color": "Figure Geist about 36 to 40px weight 600 #0e61fa in A, 32px weight 600 in B. Name 16px weight 600 #0a1533, type 13px #4a5878. Section A #0a56e6 with white heading 45.92px/48.68px tracking -1.6px; section B #f7faff.",
+  "spacing": "Cards 20px padding, 24px radius. Top rule 6px in #f5a524 inside the clipped corner. Hairline above the best-for line. Shadow tinted navy.",
+  "motion": "Cards pop in and the amber rule grows from the left as each card enters the view, both tied to scroll with linear timing.",
+  "hover": "Card transform and shadow change over 300ms, arrow shifts over 150ms; card colours transition over 300ms.",
+  "responsive": "At 390px the grid becomes a sideways snap row with a 12px gap; cards are 80% of the width in A and 78% in B, so the next card shows. At tablet width cards are 46% and 40%.",
+  "implementation": "Store figure, unit, caption, audience and review date per item. Format figures with tabular numbers and keep the unit in the same weight. Rule fill: scaleX from 0 with a view timeline. The phone row needs scroll-snap-type x mandatory, side padding equal to the page margin and visible focus on each card.",
+  "libraries": [],
+  "customize": "Accent rule, columns and caption text. Keep one figure per card, set at least twice the size of the name.",
+  "a11y_perf": "Make each card one link and put the name first in the reading order, or add aria-labelledby, because a figure alone is not a title. Show a source or date near the numbers.",
+  "prompt": "Build a grid of finance option cards that lead with a number. Section background #0a56e6, 120px top padding, container 1200px. Header row: small label, h2 46px/49px weight 600 white tracking -1.6px, one-line intro #d6e3ff, and an outlined pill link at the right.\n\nGrid: three columns, 16px gap, six cards. Card: white, 24px radius, overflow hidden, 20px padding, min-height 205px, navy tinted shadow, 6px top rule #f5a524. Row one: 36px tinted icon tile, name 16px weight 600 #0a1533 above type 13px #4a5878, arrow at the right. Then a 13px caption that explains the number (\"{Cover up to}\"), the figure at 38px weight 600 #0e61fa with tabular numerals, a hairline, and a 13px line \"Best for {audience}\" with the audience in weight 600. The whole card is one link named by the option.\n\nLight variant: background #f7faff, five columns of about 227px, figure first at 32px, then name, type, a short paragraph and a 12px review date pinned to the bottom.\n\nMotion: with scroll timelines, cards scale from 0.96 with a fade and the top rule grows from the left while the card enters; otherwise static. Hover: up 4px, deeper shadow over 300ms, arrow 2px right.\n\nAt 390px turn the grid into a horizontal snap row: cards 80% wide, 12px gap, 20px side padding, no scrollbar, next card visible. Respect reduced motion.",
+  "checks": [
+   "Every figure has a caption that says what it measures",
+   "The figure is at least twice the size of the option name",
+   "At 390px the next card is partly visible and the page itself does not scroll sideways",
+   "A review date or source is shown for the figures"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-grid-ruled-square-foot-link",
+  "name": "Grid of square ruled cards with a quiet text link at the foot",
+  "category": "card",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "product suite index with one link per card",
+   "three contact channels"
+  ],
+  "avoid_when": "Avoid when cards need images or when the last row has a single card; the empty cells look like a mistake.",
+  "purpose": "One plain card that carries products and contact channels, so the site feels drawn with one pen.",
+  "anatomy": "Split section heading, then a grid. A card is a flat pale box with one thin ink line and square corners. Suite version: title, two lines of text, free space, underlined text link at the foot. Channel version: title, purpose and an address as the link. Statement pair: two wide cards with a small caps eyebrow in the blue gradient, a title and two or three lines.",
+  "layout": "Three columns of 424px in 1320px with a 24px gap. Card heights 220px (suite) and 190px (channels). Statement pair: two columns of about 645px, about 220px tall.",
+  "typography_color": "Title Plus Jakarta Sans 18px to 20px 600 #020617. Text Inter 15px #475569. Link 14px 600 underlined. Fills #eef6ff (suite) and #e8f0f9 (channels). Border 1px #020617.",
+  "spacing": "Padding 28px. Radius 0, no shadow.",
+  "motion": "Static.",
+  "hover": "Only the link changes colour from #020617 to #0046e6 over 180ms. The box stays still.",
+  "responsive": "At 390px one column of 355px with a 16px gap.",
+  "implementation": "Use flex column in the card and margin-top: auto on the link, so links share one line. Put a second colour of fill on the variant, not a second border. For seven items, let the last card span the rest of the row or drop one item.",
+  "libraries": [],
+  "customize": "Change fill, padding by 4px steps and content. Keep line weight, square corners and the missing shadow; they hold all variants together.",
+  "a11y_perf": "\"Learn more\" repeated seven times is unclear to screen readers; add the product name to the link label. No loading cost.",
+  "prompt": "Build a card grid with three columns in a 1320px container, 424px each, 24px gap. Every card is a flat box: 1px solid #020617 border, radius 0, no shadow, padding 28px, laid out as a flex column so that all cards in a row are equally tall. Provide two content versions with the same shell. Version A, product: fill #eef6ff, title at 18px weight 600 in #020617, two lines of 15px/25px text in #475569, then free space and an underlined 14px weight 600 link fixed to the bottom of the card with margin-top auto; card height 220px. Version B, contact channel: fill #e8f0f9, title, one purpose line and the address itself as the link; card height 190px. Above the grid put a split heading: title left at 40px/43px weight 600 on up to two lines, one supporting sentence right at 16px/27px. The card itself has no hover effect and does not move; only its link turns from #020617 to #0046e6 over 180ms ease. There is no entrance motion. At 390px use one column with 16px gaps and 18px page padding, and let card height follow the content. Avoid a last row with one card: drop an item or let the last card span the row. Give each link a label that includes the item name. Placeholders: [item name], [purpose], [link label].",
+  "checks": [
+   "All cards in a row have equal height",
+   "Links in the product version share one baseline",
+   "No card has a shadow or rounded corner",
+   "At 390px the grid has one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-grid-staggered-columns-fade-into-mascot-pile",
+  "name": "Staggered project cards that fade out behind a pile of mascots",
+  "category": "card",
+  "styles": [
+   "light",
+   "playful",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "gaming"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "open source libraries with their star counts",
+   "last section before the footer that should end with character"
+  ],
+  "avoid_when": "Avoid when all entries must be read or compared: the last row is deliberately faded. Not for brands without an illustrated character.",
+  "purpose": "Shows how large the family of projects is and closes the page with a warm, memorable picture.",
+  "anatomy": "Twelve cards in four columns, with the second and fourth column pushed down. Card: coloured dot and bold name, count with a small mark, and a grey sentence at the bottom. The last row fades to white. A wide heap of the same mascot sticker sits on the footer line and overlaps the faded area.",
+  "layout": "Grid 1152px wide, 4 columns of 273px, gap 20px, clipped at 712px. Cards 273x224px. Even columns are about 48px lower. Heap block 1280x249px, overlapping the grid, standing on the footer border.",
+  "typography_color": "Name about 20px, 700, #000000. Count 16px, #000000. Sentence 16px/24px, #6a7282. Dots in several hues, one per project. Card white at 80%. Wash behind from pink #f6339a at 10% through white to violet #615fff at 10%.",
+  "spacing": "Card padding 24px, radius 25.6px, 1px border #f3f4f6 and a faint shadow at the lower edge.",
+  "motion": "Static.",
+  "hover": "Cards have a 150ms transition on transform, cubic-bezier(0.4, 0, 0.2, 1); the end value was not measured. A 2px rise fits.",
+  "responsive": "At 390px two columns of 173px with a 12px gap, block clipped at 804px. Both columns start at the same height; the offset is dropped. The heap block is 129px high.",
+  "implementation": "Grid with fixed card height; from the four-column breakpoint up, translate the even columns with nth-child(2n); on phones remove the offset. Clip the container and lay a white gradient over its last 40%, or use a mask. The wash is one rotated ellipse with a strong blur, turned 6 degrees. The heap is one wide transparent image with a negative top margin.",
+  "libraries": [],
+  "customize": "Change the character, dots and wash. Keep equal cards, a constant offset and the fade; the heap must cover the point where cards disappear.",
+  "a11y_perf": "Faded cards are still links, so either leave them out of the tab order or add a clear \"all projects\" link and do not fade focused cards. The heap is decoration with empty alt text; serve it as WebP under 100 KB and load it lazily.",
+  "prompt": "Build the last section before a footer: a grid of [project] cards that dissolves behind a heap of mascots. Grid 1152px wide, four columns of 273px, gap 20px, twelve cards. Columns two and four are shifted down by 48px. Cards are 224px high, padding 24px, radius 26px, white at 80%, 1px border #f3f4f6, soft 2px shadow. In a card: an 8px coloured dot and a 20px bold name, below it a count with a small icon in 16px black, and at the bottom a grey sentence of two lines, 16px/24px in #6a7282. Behind the grid place one large blurred ellipse turned by 6 degrees, pink #f6339a at 10% to white to violet #615fff at 10%. Clip the grid at 712px and mask it so that the third row fades to white. Under it stands one wide transparent picture, about 1280x250px, of many copies of the [mascot] in different sizes and angles; it overlaps the faded row and stands exactly on the 1px top border of the footer. Cards rise 2px on hover over 150ms. At 390px use two columns of 173px, 12px gap, with no column offset, and scale the heap to about 130px high. Add a visible link to the full project list. A focused card is always shown at full opacity.",
+  "checks": [
+   "At 1440px even columns are lower by the same distance at every row, and at 390px both columns are level",
+   "The lower edge of the heap touches the footer border without a gap",
+   "A card that has keyboard focus is fully visible",
+   "At 390px two columns fit with no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-grid-two-by-two-slim-text-lift",
+  "name": "Slim two-by-two feature cards with text only, violet edge and small lift on hover",
+  "category": "card",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "four short facts under a tool button",
+   "compact feature list where icons would add nothing"
+  ],
+  "avoid_when": "Avoid when the facts need more than one line each, and avoid the hover lift if the cards are not links, as in the source.",
+  "purpose": "States four benefits in little height, so the page stays short and the main button stays near.",
+  "anatomy": "Left-aligned section title, then four equal cards in two rows. Each card: one title line and one grey line under it, left aligned. No icon and no number.",
+  "layout": "Container 1152px, two columns of 564px with 24px gaps, cards 105px high.",
+  "typography_color": "Section title 32px/39.5px, 600, white. Card title 20px, 500, white. Card text 16px/24px #a1a8b3. Card #292e33 (#1e2328 with a 5% white overlay) on page #0f1419.",
+  "spacing": "Card radius 8px, border 1px solid #374151, padding about 16px. 160px of space below the block.",
+  "motion": "No entrance animation. Hover transition: all 0.3s ease.",
+  "hover": "Card moves up 2px, border turns from #374151 to #8b5cf6 and a shadow of 0 4px 20px rgba(0,0,0,0.4) appears.",
+  "responsive": "Two columns start at the small breakpoint (600px). At 390px cards stack in one column and the section title is 28px/34.6px.",
+  "implementation": "A list as a grid with repeat(2, 1fr). If a card links somewhere, stretch the title link over the card. Transition only transform, border-color and box-shadow.",
+  "libraries": [],
+  "customize": "Use four or six cards, change accent and radius. Keep one line of text per card and left alignment.",
+  "a11y_perf": "Text contrast is 5.7:1. Repeat the hover look on focus-visible. No image and almost no cost. Remove the lift under reduced motion.",
+  "prompt": "Build a compact feature grid on #0f1419. Container 1152px. Title [FEATURES], left aligned, 32px/40px weight 600 white, 24px above the grid. Grid as a list: two equal columns, 24px gaps, four items in two rows. Card: background #292e33, 1px solid #374151, 8px radius, 16px padding, about 105px high, content left aligned and centred vertically. Inside: [FEATURE] in 20px/30px weight 500 white and directly below one line of [SHORT PROOF] in 16px/24px #a1a8b3. No icons, numbers or images. If the card opens a page, the title is a link stretched over the card; hover and focus move the card up 2px, turn the border #8b5cf6 and add shadow 0 4px 20px rgba(0,0,0,0.4), all in 300ms ease, and focus adds a 2px #c084fc outline with 2px offset. If it is not a link, the card has no hover state at all. Keep both cards in a row at the same height. Under 600px use one column with 16px gaps, title 28px/35px, and let text wrap to two lines. Leave 96px to 160px of space below the block. Under reduced motion keep the border change and drop the movement. No entrance animation.",
+  "checks": [
+   "Cards in a row have the same height",
+   "Non-link cards have no hover change",
+   "Under 600px there is one column",
+   "Hover does not move neighbouring cards"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/resume-builder",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-guide-brutal-colour-top-number-count",
+  "name": "Guide cards with a coloured top bar, number square and article count",
+  "category": "card",
+  "styles": [
+   "brutalist"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "blog",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "topic hubs and guide series",
+   "three entry points into a large library"
+  ],
+  "avoid_when": "Avoid with more than about nine cards; the borders get heavy.",
+  "purpose": "Leads into a content library by topic and tells how much is behind each entry.",
+  "anatomy": "Centred tilted label, heading and one line. Three cards as whole links: a coloured bar at the top, a square with the number in the same colour, an outlined count tag, uppercase title, one line and a \"read\" link in the colour. A black block button leads to the full list.",
+  "layout": "Section 1416 by 836px. Three cards of 320 by 264px with 32px gaps, 1024px in total.",
+  "typography_color": "Heading Space Grotesk 60px/60px weight 900 uppercase. Card title 20px weight 700. Line 14px #4b5563. Count 12px weight 700. Hues violet #8b5cf6, cyan, green.",
+  "spacing": "Card padding 24px, 4px border, 6px 6px 0 shadow, bar about 8px. Section padding 96px 0 with a 4px rule on top.",
+  "motion": "Static.",
+  "hover": "Card moves 4px right and down in 200ms ease; shadow 6px to 2px. The title takes a colour in 150ms.",
+  "responsive": "At 390px one column of 326px, 1464px high, heading 48px.",
+  "implementation": "One anchor per card with the title as its name. Use a variable for the hue of bar, square and link.",
+  "libraries": [],
+  "customize": "Change hues, titles and counts. Keep the count true and the border weight the same.",
+  "a11y_perf": "Cyan and green text on white is too pale; darken the link text or use black with a coloured underline.",
+  "prompt": "Build a guide entry section on #f9fafb with a 4px black line on top and 96px vertical padding. Centred head: a small lime #bef264 label, 14px weight 700 uppercase, 2px border, turned about -2 degrees; a 60px uppercase heading, weight 900; and a 20px monospaced line in #4b5563 with the real number of guides. Then three cards in a 1024px row, 320 by 264px, 32px gaps. Each card is one link: white, 4px black border, no radius, 24px padding, 6px 6px 0 black shadow, with an 8px bar in its own hue along the top edge. First row in the card: a 40px square in the hue with the number, and an outlined tag, 12px weight 700, with the count of articles. Then an uppercase title at 20px weight 700, one 14px sentence, and \"Read guide\" with an arrow in weight 700, in a dark version of the hue. On hover and focus the card moves 4px right and down in 200ms while the shadow shrinks to 2px, so it looks pressed; the title gets the hue. Under the cards place a centred black block button, 60px high, for the full list. At 390px stack the cards at 326px width. All cards have the same height in a row.",
+  "checks": [
+   "The whole card is one link",
+   "The counts match the content",
+   "Link text passes contrast on white",
+   "Cards in a row have equal height"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-icon-label-tile-grid-sectors",
+  "name": "Dense grid of icon and label tiles for sectors",
+  "category": "card",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "tax-compliance",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Industries served or sectors that qualify",
+   "Categories with short names and no description"
+  ],
+  "avoid_when": "Avoid when names are long; at 172px a label wraps after about 18 characters. Avoid links that look the same as plain tiles.",
+  "purpose": "Lets readers find their own sector at a glance among 9 to 16 names.",
+  "anatomy": "A panel with a heading and equal tiles. In the vertical version a coloured icon sits above a centred label. In the horizontal version a round tinted icon sits left of the label. A third version gives every tile its own tint and an emoji. A text-only glossary version puts a bold abbreviation above its full name; a popup hid it in the capture, so only its sizes are known.",
+  "layout": "Vertical: four columns of 172px, 100 to 120px tall, 16px gap, up to 16 tiles. Horizontal: three columns of 234px, 64 to 72px tall, 16px gap. Tinted: six columns of 180px by 92px across 1216px. Glossary: three columns of 235px, 68px tall, 16px gap, nine tiles in #f9fafb with 12px padding and 8px radius.",
+  "typography_color": "Label: Plus Jakarta Sans 14px medium #374151 in the vertical version, 16px medium in the horizontal one. Tiles white on a tinted panel, or #f9fafb on a white panel. Icons take the panel hue. Tinted version: #eff6ff with border #dbeafe and matching steps of other hues.",
+  "spacing": "Tiles: padding 12px, radius 8px, shadow 0 1px 2px rgba(0,0,0,0.05) on tints. Icon and label 8px apart vertically or 12px horizontally. Tinted version: padding 16px, radius 12px.",
+  "motion": "Only the six-column version moves: tiles rise 8px and fade in one after another, once.",
+  "hover": "The tinted tiles raise a medium shadow over 150ms, from the shipped classes. The others do not react.",
+  "responsive": "At 390px the vertical and tinted versions use two columns of about 142 to 155px with a 12px gap; the horizontal version uses one column.",
+  "implementation": "Grid with auto-fill and a minimum of 150px. Fill the last row or centre it, so three empty cells do not remain. Use one SVG icon set instead of emoji for equal weight.",
+  "libraries": [],
+  "customize": "Change icons, hue and column count. Keep one tile size and no descriptions.",
+  "a11y_perf": "Use a list and hide icons from assistive technology. Ship icons as one sprite.",
+  "prompt": "Build a sector grid inside an 800px panel with 32px padding, 16px radius, a gradient from #fefce8 to #fff7ed and a 1px #fef08a border. Heading: 24px/32px bold in #111827. Tiles are list items in a grid of four 172px columns with a 16px gap, up to 16 tiles. Each tile is white, 100px tall, 12px padding, 8px radius, shadow 0 1px 2px rgba(0,0,0,0.05), and stacks a 28px line icon in one accent such as #ca8a04 above a centred 14px medium label in #374151, 8px apart. Labels are one to three words and may wrap to two lines without changing the tile height. Offer a horizontal version for longer names: three 234px columns, 64px tall, a 36px round tinted icon at the left and a 16px label 12px beside it. Offer a full-width version: six 180px columns, 92px tall, 16px padding, 12px radius, where every tile has its own light tint and a border one step darker. In the full-width version tiles rise 8px and fade in over 300ms, 50ms apart, once. If tiles are links, show a #bfdbfe border and a medium shadow on hover over 150ms and a visible focus ring; plain tiles have no hover state. At 390px use two columns with a 12px gap, and one column for the horizontal version. Centre an incomplete last row. Reduced motion shows all tiles at once.",
+  "checks": [
+   "All tiles in a version have the same height",
+   "An incomplete last row is centred",
+   "Only tiles that are links react to hover",
+   "At 390px labels stay inside their tiles"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "card-job-openings-three-columns-by-site",
+  "name": "Job openings as compact cards grouped by work site",
+  "category": "card",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "underline-grow",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "nextjs"
+  ],
+  "industries": [
+   "jobs-hr",
+   "manufacturing",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "company with 6 to 20 open posts on two or three sites",
+   "careers page with one form for all posts"
+  ],
+  "avoid_when": "Avoid above about 30 posts without a filter, and avoid when a post needs its own page for terms.",
+  "purpose": "Lets applicants find the posts at their own location and jump to the form with one click.",
+  "anatomy": "Section head. Then one group per site: site name with address, and a three-column grid of cards. Each card shows a small site label, the job title and a text link with an arrow that leads to the application form on the same page.",
+  "layout": "Section 1440x1970px with 115.2px padding for sixteen posts. Cards 423x187px in three columns with 28.8px gaps.",
+  "typography_color": "Title Archivo 59px/59px weight 600, tracking -1.77px, #0a1f3f. Job title 22.5px weight 600, small label 13px weight 600, link 14.5px to 15px weight 560. Text #56677d. Cards white on #eef2f6.",
+  "spacing": "Card padding 31.7px, radius 8px, no border seen in the data.",
+  "motion": "No entrance was captured; the desktop captures of this section are blank, so the look comes from the page data.",
+  "hover": "By the shipped rules the card rises 4px with shadow 0 24px 40px -30px in navy over 600ms, a line grows along one edge in 500ms, and the arrow moves 5px.",
+  "responsive": "The phone layout was not captured. Use one 350px column with 16px gaps.",
+  "implementation": "Group posts by site in the data. The link goes to the form anchor and sets the post in its select field, so nobody types it again.",
+  "customize": "Sites, titles and link text. Keep the site label on every card, since groups scroll out of view.",
+  "a11y_perf": "Give each link the job title in its name; \"Apply\" repeated sixteen times is useless in a link list. Move focus to the form after the jump. No lift with reduced motion.",
+  "prompt": "Build a list of job openings on #eef2f6 with 115px vertical padding and a 1328px container. Head: a 59px/59px weight 600 title in #0a1f3f with -1.77px tracking and a 17px note in #56677d. Below, make one group per work site: a 22px weight 600 [SITE NAME] with its address in 15px, then a grid of three 423px columns with 29px gaps. Each card is white, 423x187px, 8px radius, 32px padding, and holds a 13px weight 600 site label, a 22px weight 600 [JOB TITLE] over at most two lines, and at the bottom a 15px weight 560 link [APPLY FOR THIS ROLE] with an arrow. The whole card is clickable through that link. On hover the card rises 4px in 600ms with shadow 0 24px 40px -30px rgba(7,24,51,0.45), a 2px blue line grows along its lower edge from the left in 500ms, and the arrow moves 5px; use cubic-bezier(0.22,1,0.36,1). The link scrolls to one application form further down and fills its role field with the job title. At 390px use one column with 16px gaps and cards as high as their text. Show a short message when a site has no open post. With reduced motion keep only the line and drop the lift.",
+  "checks": [
+   "The form opens with the chosen post already set",
+   "Every link name contains the job title",
+   "Links in one row share a baseline",
+   "A site without posts shows a message"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/careers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-location-overlapping-logo-badge",
+  "name": "Location card with operator logo tile across the photo edge",
+  "category": "card",
+  "styles": [
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "fashion-retail",
+   "home-services"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "directory of partners with several branches",
+   "marketplace home page section"
+  ],
+  "avoid_when": "Avoid when partners have no usable square logo; the empty tile then looks broken.",
+  "purpose": "Links a place to the company behind it without a second text block.",
+  "anatomy": "Centred section title with a dark-to-blue text gradient and one sentence. Four cards: photo, small rounded logo tile lying across the lower photo edge, place name, operator line, and a line with area and number of spaces.",
+  "layout": "Four columns of about 273px with about 19px gaps in a 1280px capture. Card about 318px tall, photo about 204px. Logo tile about 46px, about 14px from the left, roughly half on the photo.",
+  "typography_color": "Section title about 35px semibold, gradient #1c2b45 to #0b57d6. Name about 15px bold #0b1220, operator about 13px and area line about 12px #55606e. Cards white on a pale blue-grey picture background.",
+  "spacing": "Card radius about 18px, text padding about 16px, tile radius about 10px with a 3px white border and a soft shadow, about 16px from tile to name.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured. Suggested: photo scale 1.03 over 400ms and a stronger border.",
+  "responsive": "Phone layout not captured. Suggested: two columns under 1000px; at 390px one column or a snap row with cards 280px wide.",
+  "implementation": "Place the tile absolutely from the photo wrapper with bottom -23px, and keep overflow hidden on an inner photo element, not on the card, so the tile is not cut. Fall back to initials on a brand colour if the logo is missing. Raise the 12px line to 13px.",
+  "libraries": [],
+  "customize": "Tile size and lines can change. Keep the tile on the photo edge at the left and the same photo ratio in all cards.",
+  "a11y_perf": "The operator name is in the text, so the logo alt can be empty. Pluralise the number of spaces and leave it out when it is zero. Use one link per card.",
+  "prompt": "Build a directory section with four location cards. Section header centred: title 35px semibold, one sentence 16px #55606e, 30px to the cards. Grid: four equal columns, 19px gap, max width 1150px. Card: white, radius 18px, 1px border at 6% black. Photo wrapper: 4:3, inner photo clipped with the top radius, object-fit cover. A 46px logo tile sits across the lower edge of the photo: 14px from the left, half of it on the photo, radius 10px, 3px white border, shadow 0 4px 12px at 12%. Text padding 38px 16px 18px, so the name clears the tile. Lines: place name 16px bold #0b1220, \"by {operator}\" 14px #55606e, then area and number of spaces 13px joined with a middle dot. Pluralise the count; leave out the count when it is zero. If there is no logo, show two initials in white on the operator colour. The whole card is one link made from the place name. Hover: photo scales to 1.03 in 400ms ease-out inside its clip and the border darkens; focus shows a 2px blue ring outside the card. No scale under reduced motion. Under 1000px use two columns. At 390px use one horizontal row with scroll snap, cards 280px wide, 16px side padding, and a \"See all\" link after the last card.",
+  "checks": [
+   "The logo tile is not clipped by the card or photo",
+   "A missing logo shows initials",
+   "The count is plural-correct and hidden at zero",
+   "At 390px the row scrolls inside its container only"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "card-managed-asset-completeness-ring",
+  "name": "Managed asset card with status pill, completeness ring and quick actions, plus dashed add tile",
+  "category": "card",
+  "styles": [
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "copy"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "dashboard",
+   "real-estate",
+   "booking-service",
+   "ecommerce",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "locations, properties or stores with their own public page",
+   "pushing owners to finish incomplete profiles"
+  ],
+  "avoid_when": "Avoid when owners have more than about 24 records; use a table with a completeness column.",
+  "purpose": "Lets an owner judge each page at a glance: is it live, how complete is it, what does it hold, what can I do.",
+  "anatomy": "Photo with a status pill top left and a ring with the completeness number top right. Body: name, one-line address, neutral chips for item count, photo count and page colour. Divider. Footer: solid Edit button at the left, two or three icon buttons at the right; the share-link button shows only for published pages. The grid ends with a dashed tile holding a plus tile and an add label. A note under the grid explains who can see drafts.",
+  "layout": "Four columns of about 334px with about 22px gaps in a 1500px capture. Card about 420px tall: photo about 209px, body about 144px, footer about 66px. The dashed tile matches the card height.",
+  "typography_color": "Name about 18px bold #0b1220, address about 15px #64707d with ellipsis, chips about 14px medium #1d2b44 on #f0f1f6. Draft pill grey on about #f1f3f8, published pill green about #0b6b48 on #e4f6ec, both with a dot. Ring #0165ff on white with 13px bold number. Add label about 16px medium #0b5cd6.",
+  "spacing": "Card radius about 20px, 1px border, side padding about 18px. Pills about 28px tall. Ring about 38px on a 46px white disc. Icon buttons about 38px square, radius 10px, 7px apart. Edit button about 37px tall, full radius. Dashed border 1px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested: three columns under 1280px, two under 1000px, one at 390px with the dashed tile reduced to about 96px.",
+  "implementation": "Draw the ring as an SVG circle with pathLength 100 and stroke-dasharray, starting at the top. Compute completeness on the server from the same checklist the setup screen uses, and let the ring open that checklist. Use a subgrid or flex column so footers align when chips wrap. Icon buttons need tooltips.",
+  "libraries": [],
+  "customize": "Chips, status names and footer icons can change. Keep status left, ring right, one solid button, and the same photo height.",
+  "a11y_perf": "Give the ring a text such as \"75 percent complete\". Icon-only buttons need names. Load photos at about 700px wide with lazy loading below the first row. The dashed tile is a real button or link.",
+  "prompt": "Build a grid of owner-managed records. Four equal columns, 22px gap, cards white, radius 20px, 1px border #e9edf3. Photo area 209px tall, object-fit cover. Top left on the photo: a status pill, 28px tall, 14px medium, with a 6px dot; draft is grey #475569 on #f1f3f8, published is #0b6b48 on #e4f6ec. Top right: a 46px white disc with a 38px SVG ring, 4px stroke #0165ff, showing completeness from 0 to 100 with the number in 13px bold; the ring links to the list of missing items. Body, 18px side padding: name 18px bold, address 15px grey cut to one line, then chips 30px tall, #f0f1f6, 14px, with icon (items live of total, photo count, page colour swatch). Divider 1px. Footer 66px: a solid blue pill button \"Edit page\" at the left; at the right 38px square icon buttons, radius 10px, 1px border, for items, preview and copy link. Show copy link only when the page is published, and confirm with \"Link copied\" for 2 seconds. The last grid item is a dashed tile of equal height with a 48px pale blue plus tile and a blue label. Footers align across a row. Columns: three under 1280px, two under 1000px, one at 390px, where the dashed tile is 96px tall. Hover raises the border to #c9d6ea in 150ms; focus rings are 2px blue.",
+  "checks": [
+   "Footers align across a row when chips wrap to two lines",
+   "The copy link action is missing on drafts",
+   "The ring value has a text alternative",
+   "The add tile is keyboard reachable",
+   "At 390px cards are one column"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "card-metric-led-benefit-grid",
+  "name": "Benefit cards that open with a figure",
+  "category": "card",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Why choose us section with facts instead of adjectives",
+   "Service promise list with response times and counts"
+  ],
+  "avoid_when": "Avoid when a benefit has no honest figure; do not invent one to fill the pattern.",
+  "purpose": "Turns each benefit into a claim that can be checked by putting a number and its unit before the title.",
+  "anatomy": "Centred heading block, then a grid of tall white cards. Each card: icon, a figure with a small uppercase label, a title, a paragraph and probably a short list. Further rows below hold smaller service cards and a call panel.",
+  "layout": "1216px container, three columns of 389px with a 24px gap, cards 355px tall. Five cards leave one empty cell; fill it with a call card. Small service cards are 392px by 178px with 16px radius.",
+  "typography_color": "Heading: Poppins stack 41.6px/45.76px, weight 800, tracking -1.04px, #111827. Label: Plus Jakarta Sans 12px/16px semibold uppercase, tracking 0.6px, #6b7280. Text 16px/24px #4b5563.",
+  "spacing": "Cards: padding 24px, radius 24px, border 1px #e5e7eb, shadow 0 1px 2px rgba(0,0,0,0.05). Section padding 96px.",
+  "motion": "No entrance motion was measured for these cards.",
+  "hover": "From the shipped classes: the card moves up 2px and its border turns #bfdbfe, with a 150ms transition.",
+  "responsive": "Two columns from 640px with a 20px gap and one column on phones with a 16px gap and 20px padding. Radius stays 24px.",
+  "implementation": "Grid with auto rows of equal height; cards are flex columns. Keep figure and label in one block above the title. The view of this section was covered by a popup in the capture, so icon and list placement are inferred from the text order.",
+  "libraries": [],
+  "customize": "Change figures and texts. Keep the figure first and in the same place on each card.",
+  "a11y_perf": "Give the figure and its label one readable text, for example 24 to 72 hours, typical start. A lift on hover suggests a link; remove it when the card does nothing.",
+  "prompt": "Build a benefits section with 96px vertical padding and a 1216px container on a vertical gradient from white through #f8fafc at 60% to white. Centre a small pill, a 42px/46px weight 800 heading in #111827 with -0.025em tracking, and a 16px/24px line. Below, use a grid of three 389px columns with a 24px gap and six cells of equal height, about 355px. Five cells are benefit cards: white, 24px padding, 24px radius, 1px #e5e7eb border, shadow 0 1px 2px rgba(0,0,0,0.05). Card order from the top: a 44px tinted icon square; a figure at 30px bold in #1e40af, such as [24 to 72 hours]; a 12px semibold uppercase label in #6b7280 with 0.6px tracking; a 20px bold title in #111827; a 16px/24px paragraph in #4b5563; and up to two short list items with ticks. The sixth cell is a call card with a gradient from #1e40af to #2563eb, white 20px bold text and one white 44px pill. If a card links somewhere, on hover it moves up 2px and its border turns #bfdbfe over 150ms; otherwise it has no hover state. Use two columns with a 20px gap between 640px and 1023px and one column with a 16px gap and 20px padding below that. No entrance animation. Figures must be real, use tabular numerals and never wrap between number and unit.",
+  "checks": [
+   "No empty cell is left at 1440px",
+   "The figure is in the same position on every card",
+   "Cards without a link have no hover lift",
+   "Number and unit stay on one line at 390px"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-pair-product-art-tray-orbit-tilted-prices",
+  "name": "Two product cards with text on top and a rounded art tray at the bottom",
+  "category": "card",
+  "styles": [
+   "light",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "svg",
+   "tailwind"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "ai",
+   "telecom"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "two paid products or usage models side by side",
+   "integration count beside price list"
+  ],
+  "avoid_when": "Avoid for more than two products per row; the pictures become too small to explain anything.",
+  "purpose": "Gives two products equal weight and lets one drawing answer the main question of each: who is connected, and what does it cost.",
+  "anatomy": "Each card: heading, two-line text with inline links, solid black button with an optional price note beside it, then a pale tray with an illustration cut at the bottom. Tray one: about ten partner discs on three half rings, hairline and dashed, around a central mark. Tray two: a plane of small price tiles turned in perspective, one of them highlighted and ticked.",
+  "layout": "Two cards of 496x482px with a 32px gap in a 1024px row. Tray about 475x240px with about 10px margins to the card edges.",
+  "typography_color": "Heading 24px/32px, 600, #000000. Text 16px/24px, #6a7282, inline links underlined. Button #000000 with white 16px/24px label. Price note about 14px, #99a1af. Highlighted tile pale blue with blue text.",
+  "spacing": "Card radius 12px, 1px border #e5e7eb, white, 8px side padding. Text inset about 40px. Button 131x34px, 4px 14px, radius 8px. Tray with 32px top corners and square lower corners, fading from grey to white.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the cards stack, each about 356px wide and 406px high. Text inset about 28px; trays keep their drawing and crop it at the sides.",
+  "implementation": "Card is a column flex box with overflow hidden and the tray pushed to the bottom. For the orbit, draw concentric circles in SVG, the middle one dashed, with the centre on the tray floor and place discs by angle. For the prices, build a grid of small tiles and turn the whole plane with one rotate and skew transform; fade its far edge with a mask.",
+  "libraries": [],
+  "customize": "Swap the drawings, but give each a real answer: names or prices. Keep the same head structure, tray size and crop on both cards.",
+  "a11y_perf": "Repeat the information of the drawing in text, for example the number of partners and the lowest price, because the drawing is hidden from assistive technology. Use #6a7282 rather than #99a1af for the price note.",
+  "prompt": "Build two equal product cards in a 1024px row with a 32px gap. Each card is 496x482px, white, radius 12px, 1px border #e5e7eb, overflow hidden, column layout. Top part, 40px inside: heading 24px/32px semibold black, a two-line text 16px/24px in #6a7282 with underlined inline links, then a black button (34px high, 14px side padding, radius 8px, white 16px label) with an optional note such as \"Starting at [price]\" beside it. Bottom part: a tray about 475x240px, 10px from the card edges, top corners of 32px, vertical fade from #f3f4f6 to white, with one drawing cut by its lower edge. Card one: three concentric half circles centred on the tray floor, the middle one dashed and the others hairlines, a central mark sitting on the floor and about ten 30px round partner discs spaced along the rings. Card two: a plane of small price tiles with name, specification and price, rotated and skewed as one surface, fading at the far side; one tile is pale blue with a tick as the selected option. No motion. At 390px stack the cards, 406px high, with 28px text inset, and crop the drawings at the sides instead of scaling them below readable size. Hide drawings from assistive technology and state partner count and lowest price in the text.",
+  "checks": [
+   "Buttons in both cards sit on the same line when texts have two lines",
+   "Drawings are cut by the card and never overflow it",
+   "At 390px both cards stack at full width",
+   "Partner count and lowest price are available as text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-product-colour-cell-light-pool-hover",
+  "name": "Colour-block product cells with light pool and growing underline on hover",
+  "category": "card",
+  "styles": [
+   "editorial",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "underline-grow"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "fashion-retail",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "small product range shown at once",
+   "category entry points under a hero"
+  ],
+  "avoid_when": "Avoid with more than six items or with products that share one colour; the row loses its rhythm and the colours stop working as identity.",
+  "purpose": "Shows the whole range in one glance and gives each product a colour that returns later as its page and section ground.",
+  "anatomy": "One row of five equal cells. Each cell is a single link: product cut-out standing on a flat colour block, then a condensed name, then one italic line. Hairlines separate cells. A pale flat layer over the whole colour block, behind the product, and a small arrow are hidden until hover.",
+  "layout": "Grid of five columns, 263.8px each at 1440px, gap 0, cell height 353px. The colour block is about 245px high (about 70% of the cell). Cut-outs are bottom aligned so all products stand on one floor line.",
+  "typography_color": "Name: League Gothic about 24px #121212. Line: Source Serif 4 italic about 12px #5c5b56. Blocks: #121212, #00f2fd, #ff1f8e, #ffe600, #e8262b. Text area on paper #eae9e4.",
+  "spacing": "Text padding about 12px, radius 0, 1px solid #121212 between cells, 3px rule above the row. No shadow.",
+  "motion": "Cells enter once: opacity and transform, 500ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Image transform scales over 1s; name underline 3px grows from 0 to 100% through background-size in 420ms; the light pool and the arrow go from opacity 0 and an offset transform to visible in 300ms. All use cubic-bezier(0.16, 1, 0.3, 1). The same states apply on focus-visible.",
+  "responsive": "At 390px the row becomes six tracks of 59px. Three cells span two tracks, two cells span three, so five items fill two rows with no orphan. Hover effects have no phone equivalent.",
+  "implementation": "Set a --plate custom property on each cell and use it for the block. Put the borders on cells, not gaps, and remove the last one. The pool is a plain layer of #f2f1ec at about 22% opacity behind the cut-out; on the black cell it reads as a lift to mid grey. The underline is a linear-gradient background on an inline span with background-size 0 3px, which also works over two lines.",
+  "libraries": [],
+  "customize": "Change colours and cut-outs freely. Keep zero gap, equal cells, one hairline weight and the shared floor line; they hold the printed look. Give every colour block a text colour with enough contrast.",
+  "a11y_perf": "Make the whole cell one link named by the product. Keep text off the colour block so contrast stays on paper. Serve cut-outs as AVIF or WebP near 500px. Remove the scale under reduced motion and keep the underline.",
+  "prompt": "Build a row of five equal product cells. At 1440px each cell is 264px wide and 353px high, gap 0, separated by 1px solid #121212 rules, with a 3px rule along the top of the row and square corners. Each cell is one link. The upper 70% is a flat colour block with a transparent [product cut-out] bottom aligned so every product stands on the same floor line; colours in order: black #121212, cyan #00f2fd, magenta #ff1f8e, yellow #ffe600, red #e8262b. The lower part is paper #eae9e4 with 12px padding, a [product name] in a condensed grotesque about 24px #121212 and one italic serif line about 12px #5c5b56. On load the cells fade and rise once in 500ms. On hover and on keyboard focus: the cut-out scales up slightly over 1s, a 3px underline grows across the name from left to right in 420ms, and a pale layer (#f2f1ec at about 22%) that covers the whole colour block behind the cut-out, plus a small arrow, fade in over 300ms; all with cubic-bezier(0.16, 1, 0.3, 1). Nothing may move the neighbouring cells. At 390px switch to a grid of six 59px tracks: the first three cells span two tracks and the last two span three, so the five items form two full rows. With reduced motion, keep only the underline and colour states.",
+  "checks": [
+   "All five cells have equal width at 1440px and share one floor line",
+   "At 390px items sit in rows of three and two with no sideways scroll",
+   "Hover and keyboard focus show the same underline and arrow",
+   "Hover does not move neighbouring cells"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-reason-mini-interface-picture-top",
+  "name": "Reason cards with a tiny interface drawing in a tinted picture area",
+  "category": "card",
+  "styles": [
+   "light",
+   "illustration-led",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four reasons that would otherwise get generic icons",
+   "landing page for one audience with product hints"
+  ],
+  "avoid_when": "Avoid when the drawing needs real reading; it must be understood in one second.",
+  "purpose": "Replaces icons with one small piece of interface per reason, so each card shows its point.",
+  "anatomy": "Card: picture area on top with a peach ground and one drawn fragment (an incoming call chip, two rows with one masked, a day bar split between person and machine, a small routing tree), then a serif title and two lines of text.",
+  "layout": "Four 305px columns with 20px gaps in a 1280px container, cards 284px high. Picture area about 281x148px. Section 579px high on #f6f5f3.",
+  "typography_color": "Title serif about 18px #22201d. Text about 13px #777573. Section title serif 42px/50px #22201d. Drawings use #de6c33, white, black and one green; picture ground about #fbeee6.",
+  "spacing": "Card: white, padding 12px 12px 24px, radius 24px, border 1px #dcd9d6, shadow 0 2px 4px #222525 at 8%. Picture area radius about 16px. Text inset about 12px more than the picture.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one 351px column with 20px gaps, 1493px high.",
+  "implementation": "Draw each fragment in HTML and CSS at real size with 10 to 13px text, so it stays sharp and can be translated. One shared set: white chips with radius 10px, one accent, one line weight. Limit each fragment to three elements.",
+  "libraries": [],
+  "customize": "Fragments, tint and count (three or four) are free. Keep the 12px frame around the picture area and one drawing style.",
+  "a11y_perf": "Mark drawings aria-hidden, because the title carries the meaning. Use fictional numbers only. Text in drawings must not be the only source of information.",
+  "prompt": "Build four reason cards on a #f6f5f3 section, in equal columns of 305px with 20px gaps inside a 1280px container. A card is white, 284px high, radius 24px, 1px #dcd9d6 border, shadow 0 2px 4px at 8%, padding 12px 12px 24px. Its upper part is a picture area, 281x148px, radius 16px, fill #fbeee6, that holds one small interface fragment, centred and drawn in HTML: for example a white call chip with a round green icon and two text lines; two stacked rows where the first is masked and the second has an accent outline; a horizontal day bar with a dark accent block in the middle and hour labels below; a pill joined by thin lines to three round avatars. Fragments use only white, black, #de6c33 and one green, text of 10 to 13px, radius 10px and 1px lines. Below, inset 12px more, a serif title 18px in #22201d and two lines of 13px text in #6b6967. No hover, no motion. Above the cards centre an outlined capitals tag, a serif title 42px/50px and one grey line. At 390px stack the cards in one column with 20px gaps, or two columns if the fragments are still readable. Hide the fragments from screen readers and use invented data in them.",
+  "checks": [
+   "Each drawing has at most three elements",
+   "Picture areas have the same size in all cards",
+   "Text starts on one line across the row",
+   "Drawings stay sharp at 200% zoom"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-related-links-four-column-close",
+  "name": "Related articles and services grid at the end of a page",
+  "category": "card",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift",
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "End of an article with links to the same topic",
+   "End of a service page with three next services"
+  ],
+  "avoid_when": "Avoid sixteen links as on the source: the block is 1220px tall and dilutes the choice. Show three to six that match the topic.",
+  "purpose": "Keeps readers on the site after the main text and links related pages for search engines.",
+  "anatomy": "A heading and a grid of white cards. Each card has a title, a short text and a read link with an arrow at the foot. The service version adds an icon tile at the top.",
+  "layout": "Articles: four columns of 286px, cards 236px tall, 24px gap, in a 1216px container. Services: three columns of 389px, cards 164px tall, 24px gap, section 328px tall.",
+  "typography_color": "Heading: Plus Jakarta Sans 30px/36px bold #111827. Card title about 18px semibold #111827. Text 14px/20px #4b5563. Link 14px medium #1d4ed8. Section background: #f9fafb, or a diagonal gradient from #f9fafb to #eff6ff.",
+  "spacing": "Cards: padding 24px, radius 12px, no border, shadow 0 4px 6px -1px rgba(0,0,0,0.1). Section padding 48px.",
+  "motion": "Static on load.",
+  "hover": "From the shipped classes the shadow grows from medium to extra large over 300ms; colours and the arrow change over 150ms. End colours were not measured.",
+  "responsive": "At 390px cards form one column of 338.5px with a 16px gap and 16px padding; the heading is 20px/28px.",
+  "implementation": "Choose the items on the server by shared topic, not by date. Make the title the link and stretch it over the card. In one source template this grid sits in a 48px wide column and collapses; always give it a full-width row.",
+  "libraries": [],
+  "customize": "Change count and text length. Keep equal heights with the link at the foot.",
+  "a11y_perf": "Give the section a labelled heading. The link text is the title, not only read more.",
+  "prompt": "Build a related links section with 48px vertical padding on a diagonal gradient from #f9fafb to #eff6ff. In a 1216px container place a 30px/36px bold heading in #111827, 32px of space, then a grid. Article version: four 286px columns with a 24px gap and at most four cards. Card: white, 24px padding, 12px radius, no border, shadow 0 4px 6px -1px rgba(0,0,0,0.1), equal heights of about 236px, with an 18px/26px semibold title cut at three lines, a 14px/20px text in #4b5563 cut at three lines, and at the foot a 14px medium label in #1d4ed8 with a 16px arrow. Service version: three 389px columns, 164px tall cards, with a 40px tinted icon tile above the title. The title is the link and its hit area covers the card. On hover and on keyboard focus the shadow grows to 0 20px 25px -5px rgba(0,0,0,0.1) over 300ms cubic-bezier(0.4, 0, 0.2, 1), the title turns #1d4ed8 and the arrow moves 4px right over 150ms. Choose items that share a topic with the current page and never list the current page. Use two columns between 640px and 1023px. At 390px use one column with a 16px gap, 16px card padding and a 20px/28px heading. No entrance animation. With reduced motion keep colour and shadow changes only. Hide the whole section when there are no related items.",
+  "checks": [
+   "The current page is not in the list",
+   "Each card has one tab stop",
+   "Card heights are equal in a row",
+   "At 390px cards form one column at full width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-route-line-map-level-pair",
+  "name": "Level cards with the route drawn as a numbered line map",
+  "category": "card",
+  "styles": [
+   "dark",
+   "technical",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "svg",
+   "css-grid"
+  ],
+  "industries": [
+   "gaming",
+   "travel-logistics",
+   "events"
+  ],
+  "project_types": [
+   "game",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "level or course selection",
+   "cycling, running or tour routes",
+   "two or three itineraries side by side"
+  ],
+  "avoid_when": "Avoid when routes look alike or have only two stops; the drawing then carries no information.",
+  "purpose": "Shows the shape and length of each level at a glance, so the choice is made on the course itself and not on a stock picture.",
+  "anatomy": "Section heading with slanted accent strokes and a lead line, then two equal cards. Each card is one link: small tracked line with place and number of sections, level name, a dark map panel with a faint square grid and the route as a polyline with open dots, filled start and end dots with numbers, two lines of description, and an arrow link at the bottom.",
+  "layout": "1060px column. Two cards of 518px by 427px with about 24px between them. Map panel about 460 by 172px.",
+  "typography_color": "Heading 44px/41.8px condensed italic weight 800 uppercase #fff2dc, tracking -1.1px. Lead 21px/32.6px weight 500 #d6d2e8. Place line: system font 13px/18.2px weight 600, tracking 1.6px, uppercase #ffbf77. Level name about 33px. Body 18px/26px #d6d2e8. Route one #ffcb70, route two #ff8075; card #211f36, map panel #17152b.",
+  "spacing": "Card padding 28px, radius 16px, border 1px rgba(255,255,255,0.11). Map panel radius 10px. Route stroke about 2.5px, dots about 9px.",
+  "motion": "Static.",
+  "hover": "The card border turns #ffbf77 and the arrow link turns #fff2dc. Nothing moves.",
+  "responsive": "At 390px the cards stack in one column, the heading drops to 32px/30.4px and the section is 1061px high.",
+  "implementation": "Store each route as a list of points and render one inline SVG: a polyline, circles at the points and two labels. Use a viewBox so it scales, and vector-effect non-scaling-stroke to keep the line weight. Draw the grid with a repeating background. Give the start and end filled dots so direction is clear.",
+  "libraries": [],
+  "customize": "One colour per route. Keep the same scale and panel size in all cards so lengths can be compared. Optional: draw the line once with stroke-dashoffset when it enters the view.",
+  "a11y_perf": "Mark the drawing as an image with a text name such as the number of checkpoints. The card is one link with the level name first. Inline SVG costs under a few kilobytes.",
+  "prompt": "Build a level choice section in a 1060px column on #141326. Heading: uppercase italic condensed grotesque 44px weight 800 in #fff2dc with two slanted #ff766c strokes before it; below it a 21px lead in #d6d2e8. Then two equal link cards, 518px wide, 24px gap, background #211f36, 1px rgba(255,255,255,0.11) border, radius 16px, padding 28px. Card order: a 13px uppercase tracked line in #ffbf77 with place and section count; the level name at about 33px; a map panel 172px high on #17152b with a faint square grid; two lines of 18px description; an accent text link with an arrow at the far right. In the map panel draw the route from data as an inline SVG polyline with a 2.5px stroke, small open circles at every checkpoint, and larger filled circles with number labels at the first and last. Route one uses #ffcb70, route two #ff8075. Use the same scale in both cards. Hover changes only the card border to #ffbf77 and the link to #fff2dc. At 390px use one column and a 32px heading. Give each drawing a text name with place and number of checkpoints.",
+  "checks": [
+   "Start and end points are labelled and filled in both maps",
+   "Line weight is the same at 390px and 1440px",
+   "The whole card is one link"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-row-double-edge-numbered-principles",
+  "name": "Four principle cards with a double rounded edge, metallic number and a small tool drawing",
+  "category": "card",
+  "styles": [
+   "luxury",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "scroll-snap",
+   "swipe"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "draw-svg"
+  ],
+  "tech": [
+   "css-grid",
+   "svg",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "hospitality",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three or four brand principles",
+   "reasons to choose a maker, each in one sentence"
+  ],
+  "avoid_when": "Avoid when the points need proof or links; the cards carry only a claim.",
+  "purpose": "Gives a short list of values a crafted, framed look without photos.",
+  "anatomy": "Section heading left with its last words in gold, side text right, then four cards. Card: outer shell in a slightly darker tone, inner panel with its own radius, big two-digit number top left, small line drawing top right, heavy capital title and three to four lines of text.",
+  "layout": "Four cards of about 325px width in a 1342px row, gap about 14px, height about 340px. Section 1440 x 900px on #d8d0c3.",
+  "typography_color": "Heading Mona Sans condensed 95px/81.7px 860 capitals. Number about 54.7px 860 in a gradient of #b8904f and #8e6b3d. Card title about 40px 860. Text 15px about 24px high at 65 percent #1c1915. Inner panel #e8e1d5, shell #1c1915 at 4 percent.",
+  "spacing": "Shell radius 32px with 6px padding, inner radius 26px, inner padding about 28px.",
+  "motion": "Cards rise 28px and fade in over 800ms cubic-bezier(0.16, 1, 0.3, 1), one after another. Card transform uses 900ms cubic-bezier(0.32, 0.72, 0, 1). Drawings draw in 1.7s.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the row turns into a sideways strip: the first card fills about 85 percent of the width and the next one is cut at the edge.",
+  "implementation": "Nest two boxes and keep inner radius equal to outer radius minus padding (32 - 6 = 26), so both curves run parallel. Use scroll-snap on phones with scroll-padding equal to the page margin.",
+  "libraries": [],
+  "customize": "Number style, drawings and texts are free. Keep the radius rule, equal card height and one sentence length.",
+  "a11y_perf": "The phone strip must be reachable by keyboard: add tabindex 0 and a label to the scroll container. Numbers are decoration when order has no meaning, so hide them from assistive technology.",
+  "prompt": "Build a row of four principle cards. Section background #d8d0c3, 900px high at 1440px, page margin 49px. Heading at the left in heavy condensed capitals, 95px/82px, #1c1915, with the last two words in a gradient of #b8904f to #8e6b3d; a 15px/24px side text at the right. Below, four equal cards, 14px apart, about 325 x 340px. Each card is two nested boxes: a shell with 32px radius, 6px padding and #1c1915 at 4 percent; inside it a panel with 26px radius in #e8e1d5 and 28px padding, so both curves run parallel. In the panel: \"01\" to \"04\" in 55px heavy condensed numerals with the same gradient at the top left, a 48px line drawing of [tool] at the top right, then [principle] in 40px capitals and one sentence in 15px/24px at 65 percent ink. When the row enters, cards rise 28px and fade over 800ms cubic-bezier(0.16, 1, 0.3, 1) with 80ms between them, and drawings draw their strokes over 1.7s. At 390px show a horizontal snap strip: cards 85 percent of the screen width, 12px gap, the next card visibly cut, heading 44px/38px. No motion under reduced motion.",
+  "checks": [
+   "Inner and outer corners run parallel",
+   "All cards have the same height",
+   "At 390px the strip scrolls and the page does not",
+   "The strip can be focused with the keyboard"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "ai",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "libraries": [],
+  "id": "card-row-ink-outline-hard-shadow-icon-or-number",
+  "name": "Row of outlined cards with a hard offset shadow, led by an icon square or a number",
+  "category": "card",
+  "styles": [
+   "light",
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three or four reasons, terms or resources in one row",
+   "rules of a programme before sign-up",
+   "answers to common objections"
+  ],
+  "avoid_when": "Avoid using the hard shadow on every block of a page; when all cards are lifted, none stands out.",
+  "purpose": "One card skin that serves benefits, terms, audiences and objections, so a long page stays consistent.",
+  "anatomy": "Eyebrow, headline and one or two lines, then the row. Card: icon in a small outlined square, or a two-digit number in accent, then title, then two or three lines. A wide variant sets a round icon at the left of the text. A quiet variant without shadow holds objections and replies.",
+  "layout": "Four cards of 297 or 299px with 12 to 15px gap; three cards of 397px with 20px gap; wide variant 609 x 123px in two columns with 14px gap; quiet variant 583 x 121px. Heights 156px with a number, 207 to 235px with an icon.",
+  "typography_color": "Headline Poppins 44px/47.5px 800, tracking -1.54px, #0b132a. Title 15.5 to 17.5px 700 or 800. Text 13.5 to 14.5px #3a4560. Number 12px 700 #a4520a. Fill white on the tinted page, #fff7ef on a white band. Icon square #fff1e2.",
+  "spacing": "Padding 22px (wide variant 20px 22px), radius 20px (quiet variant 16px), border 2px #0b132a, shadow 6px 6px 0 #0b132a. Icon square about 44px with about 10px radius. Section padding 108px 24px.",
+  "motion": "Cards fade in while they enter the view, from left to right. Exact values were not measured on these pages.",
+  "hover": "No hover change measured. Keep it so, unless the card is a link.",
+  "responsive": "At 390px one column: 342 to 346px wide cards with the same gap and padding. Headline 39px/42.1px on the partner page and 28px/30.2px on the adoption page.",
+  "implementation": "Grid with repeat(4, 1fr) and equal row heights. Reserve 6px at the right and below for the shadow so it is not clipped on phones. Swap fill with the section: white on tint, tint on white.",
+  "customize": "Change the accent, icons and count from three to four. Border 2px, shadow 6px and radius 20px belong together; scale them as a set.",
+  "a11y_perf": "Use a list with headings. Do not add a pointer cursor to cards that are not links. Icons are decoration, so hide them from screen readers.",
+  "prompt": "Build a reusable card row. Section on #fff7ef, 1280px wide, 108px 24px padding: 12px caps eyebrow in #a4520a, headline 44px/47.5px weight 800 in #0b132a, 17px/27px text in #3a4560 with a maximum of about 60 characters per line. Below, a grid of four equal cards, about 299px wide, 12px gap. Card: white fill, 2px solid #0b132a, 20px radius, 22px padding, shadow 6px 6px 0 #0b132a, no blur. Card content, version A: 44px square with 10px radius, 2px ink border, #fff1e2 fill and a 20px line icon, then a 15.5px bold title and 13.5px text. Version B: a 12px bold number 01 to 04 in #a4520a in place of the icon. Version C: 609px wide cards in two columns, round 48px icon at the left and text at the right. Version D for objections: 16px radius and no shadow. When the section background is white, give the cards the page tint #fff7ef. Cards are not links and have no hover state. Fade them in once from left to right with a 60ms step, or show them at once under reduced motion. At 390px use one column with 22px side padding and leave 6px free at the right for the shadow.",
+  "checks": [
+   "Shadow is solid and has no blur",
+   "All cards in a row have the same height",
+   "At 390px the shadow is not cut off and there is no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/partners/affiliates",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt/rollout",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-service-subscription-credential-status",
+  "name": "Subscription card with gradient header, quota line and credential status rows",
+  "category": "card",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "developer-tools",
+   "tax-compliance",
+   "saas",
+   "telecom"
+  ],
+  "project_types": [
+   "dashboard",
+   "internal-tool",
+   "crm"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "portal home listing the API products a client has bought",
+   "showing sandbox and production access side by side"
+  ],
+  "avoid_when": "Avoid for one product only; go straight to its dashboard. Do not reuse one badge colour for good and bad states as the capture does.",
+  "purpose": "Shows for each product whether it is live, what quota is left and where to go next.",
+  "anatomy": "Dark gradient header with document icon, product name and a state chip. White body that overlaps the header with rounded top corners: expiry row, remaining and total row, divider, credentials heading, two rounded rows for sandbox and production with a state chip each. Pale footer with three pill buttons: one teal, one outlined, one navy.",
+  "layout": "About 570px by 545px in a 602px crop. Header about 75px, body about 338px, footer about 130px. Rows about 52px tall, 11px apart, full width inside about 32px padding. Footer buttons spread evenly.",
+  "typography_color": "Product name about 28px medium white. Row labels about 18px #6b7780, values about 18px bold navy #06365a. Credential names about 20px. Header gradient #0c4266 to #0c5a78. Chips #72cccc with navy 16px medium text. Footer #f6f7f9.",
+  "spacing": "Card radius about 20px, body top radius about 24px, credential rows fully round with 1px border #dde2e6, header chip about 35px tall and full radius, row chips radius about 8px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. The card is one column already; at 390px reduce padding to 20px and let the three footer buttons share the width equally.",
+  "implementation": "Use a description list for expiry and quota. Create the overlapping body with a negative top margin equal to the header radius, or set the header colour on the card and round the body. Map state to tone in one place: active green or teal, missing grey, expired red. Show expiry as a date plus days left, and hide the row when it does not apply instead of leaving it empty.",
+  "libraries": [],
+  "customize": "Header gradient, chips and number of credential rows can change. Keep the state chip in the header and one filled primary button in the footer. The expired state in the prompt is an addition; the capture shows active and not available, both in the same teal.",
+  "a11y_perf": "Navy on #72cccc is readable. Different states need different words and tones. The quota \"0/0\" needs a sentence for screen readers.",
+  "prompt": "Build a product subscription card for a client portal, up to 570px wide, radius 20px, overflow hidden, light border and soft shadow. Header 75px: linear gradient from #0c4266 to #0c5a78, 24px side padding, 28px document icon, product name 24px medium white, and at the right a state chip 34px tall, full radius, 15px medium text. Body: white, top corners radius 24px overlapping the header, padding 32px. First a description list with two rows: expiry date with days left, and quota as \"remaining of total\"; labels 16px #5f6b74 at the left, values 16px bold navy #06365a at the right. Then a 1px divider and a 16px bold \"Credentials\" heading. Then one row per environment (sandbox, production): 52px tall, full radius, 1px border #dde2e6, 11px apart, 20px side padding, name 17px at the left and a state chip at the right. State tones: active navy on teal #72cccc, not requested #4b5563 on #eceff2, expired #9b2c1a on #fde7e1. Footer on #f6f7f9, 24px padding, three equal buttons 40px tall, full radius: one filled navy primary and two outlined. Omit rows that have no value. Buttons darken 8% on hover in 150ms and have a 2px focus ring. At 390px use 20px padding, 22px product name, and buttons in one row of equal thirds. Use a grid of min 340px columns for several cards.",
+  "checks": [
+   "Active and missing credentials use different tones and words",
+   "Rows without data are not shown",
+   "Only one footer button is filled",
+   "At 390px the footer buttons fit one row without cutting text"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:tax-api-console",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "card-solution-lilac-interface-art-on-floor-arrow-chip",
+  "name": "Solution cards with a title on top, interface art standing on the card floor and a round arrow chip",
+  "category": "card",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "linking from an article or feature page to three related products",
+   "small product range where each item has its own interface"
+  ],
+  "avoid_when": "Avoid with more than six items or when the artwork differs in scale and style between cards.",
+  "purpose": "Gives each related product a picture of its work and a clear sign that the card is a link.",
+  "anatomy": "Row of three cards. Each: title and one short line at the top left, white round chip with a diagonal arrow at the top right, large artwork in the lower two thirds made of a person and interface fragments, cropped by or resting on the card floor.",
+  "layout": "Three equal columns of 347px including 15px gutters each side, so cards are 317px wide in a 1010px row. Card height 385px or slightly more; the text zone is about 100px, the art fills the rest.",
+  "typography_color": "Title: geometric sans 17.92px/21.5px weight 600 #051441. Line 14px/23.8px #000000. Card ground pale lilac-blue with a slight gradient and a thin darker border. Chip white with an arrow in #0036d9.",
+  "spacing": "Card padding about 24px, radius about 8px, chip about 40px across, about 24px from the top and right edge.",
+  "motion": "Static at load.",
+  "hover": "Card transitions run over 500ms ease-in-out and the chip over 300ms, but the changed values were not captured. A chip fill change is a sensible choice.",
+  "responsive": "At 390px cards stack at the full column width and keep title, chip and art; the block text stays left-aligned.",
+  "implementation": "Grid rows auto and 1fr: text above, art below with align-self end and object-fit contain at the bottom. Make the title the link and stretch it over the card with an ::after layer, so that the chip needs no link of its own.",
+  "libraries": [],
+  "customize": "Tint per card is possible if the lightness stays equal. Keep the chip position and let all art stand on the same floor line.",
+  "a11y_perf": "One link per card, named by the title. Hide chip and art from assistive technology. Serve art as WebP near 640px wide and load it lazily.",
+  "prompt": "Build a row of three linked solution cards inside a 1010px container, equal columns with a 30px gap, each card about 317px wide and 385px high. Card: pale lilac-blue ground (#e9ebf8 fading to #dfe2f3), 1px border one step darker, radius 8px, overflow hidden. Use a grid with two rows, auto and 1fr. Row one, 24px inset: a title in a geometric sans, 18px/22px weight 600, #051441, with one sentence of 14px/24px below, at most two lines and kept clear of the corner. In the top right corner, 24px from both edges, place a white circle of 40px with a diagonal arrow in #0036d9. Row two holds the artwork, aligned to the bottom centre: a person or device with two or three interface fragments, standing on the card floor and never floating above it. The whole card is one link named by its title. On hover and keyboard focus, the chip fills with #0036d9 and its arrow turns white over 300ms ease-in-out; the card keeps its place. Show a 2px focus ring outside the card. At 390px stack the cards in one column with a 20px gap and keep the art at full card width. Under reduced motion change the chip colour without a transition.",
+  "checks": [
+   "All artwork ends on the same floor line",
+   "The full card is clickable through one link",
+   "Text never runs under the arrow chip",
+   "At 390px cards stack at equal width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/case-studies/ivr",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-story-cover-left-tags-status-read-save",
+  "name": "Wide story card: cover left, tags and status on top, read and save actions below",
+  "category": "card",
+  "styles": [
+   "light",
+   "editorial",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "mobile-app",
+   "blog",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "book, course or podcast results",
+   "content where a short summary decides the click"
+  ],
+  "avoid_when": "Avoid when items have no summary; a cover grid is quicker to scan.",
+  "purpose": "Gives enough to decide in one card: genre, progress, plot, rating, length and popularity, and lets the visitor open or save it.",
+  "anatomy": "Cover at the left. At the right: a line of two hash tags with a status chip at the far end, title, author, two clamped lines of summary, three facts with icons (rating, chapters, views), then an outlined Read pill and a round save button.",
+  "layout": "Two columns of 430px with a gap of 8px 20px in an 880px area. Card 430 by 205px, 12px padding, 16px between cover and text. Cover about 108 by 162px.",
+  "typography_color": "Tags 10.5px/15.8px sans weight 700, tracking 1.26px, uppercase #a88f5f. Title about 16px weight 600 #0a0a0a. Author 12px #444748. Summary 13px #343029. Facts 12px. Ongoing chip 10px weight 600 #075985 on #f0f9ff; completed chip neutral grey.",
+  "spacing": "Card radius 12px with a 1px transparent border. Cover radius 4px. Pill 118 by 36px, radius 100px. Save button about 36px round.",
+  "motion": "Card changes over 150ms, cover image over 300ms, both cubic-bezier(0.4,0,0.2,1).",
+  "hover": "The card gets a #e5e5e5 border, white fill and a soft shadow of 0 12px 32px -18px; the Read pill plays its own fill effect.",
+  "responsive": "At 390px one column. Tags break to two lines beside the chip, long titles are cut with an ellipsis, and actions stay on one line. Page height 5951px for 20 items.",
+  "implementation": "Grid with a fixed cover column and min-width 0 on the text. Reserve the transparent border so hover adds no size. Make the title the main link and stretch it over the card, with Read and Save above it. Format views as 143.9K.",
+  "libraries": [],
+  "customize": "Change facts and chip names. Keep two status colours at most and the two-line summary so all cards have one height.",
+  "a11y_perf": "Status needs its icon and word. Save is a toggle with aria-pressed and the title in its name. The gold tag colour on white is weak at 10.5px; darken it to pass 4.5:1.",
+  "prompt": "Build a result card, 430 by 205px, in a two-column grid with a 20px column gap and 8px row gap. Card: 12px padding, radius 12px, 1px transparent border. Left: a 108 by 162px cover with radius 4px. Right, 16px away: a first line with up to two hash tags (10.5px uppercase, weight 700, gold-brown that passes 4.5:1) and, at the far right, a status chip with icon and word, 10px weight 600, blue #075985 on #f0f9ff for ongoing and grey for completed. Then the title at 16px weight 600, author at 12px, two clamped lines of 13px summary in #343029, and a facts line at 12px with small icons for rating, chapters and views in short form. Last, an outlined Read pill, 118 by 36px, and a 36px round save toggle. Hover on the card shows a #e5e5e5 border, white fill and a soft shadow in 150ms, and scales the cover image slightly. Nothing changes size. The title link covers the card; Read and Save stay above it. At 390px use one column, cut long titles with an ellipsis and keep both actions on one line. Save uses aria-pressed.",
+  "checks": [
+   "All cards in a row have equal height",
+   "Hover adds no layout shift",
+   "Save can be pressed without opening the story"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "card-tall-commitments-text-on-hover-fill",
+  "name": "Tall commitment cards that fill with navy from below and then show their text",
+  "category": "card",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "slide",
+   "fade",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "manufacturing",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four or five values or promises",
+   "short statements that need little space at rest"
+  ],
+  "avoid_when": "Avoid when the hidden text matters for a decision; keep that text visible.",
+  "purpose": "Turns a dry list of values into five calm cards that reward pointing.",
+  "anatomy": "Section head with an instruction to point at a card. Five equal portrait cards: line icon at the top, title near the bottom, short text hidden below the title until the card is active.",
+  "layout": "Five columns of 256px with 12px gap in 1328px; cards 256x360px.",
+  "typography_color": "Title Archivo about 21px weight 600 #0a1f3f, white when active. Text 15px. Icon stroke #56677d, then #7fc4f4. Card #ffffff, fill #0a2a5a.",
+  "spacing": "Padding 28px, radius 8px, 1px #d7dfe8 border that turns navy.",
+  "motion": "Cards fade in sequence on entry over 500ms.",
+  "hover": "On hover and focus a navy layer scales from the bottom edge (scaleY 0 to 1) in 700ms, cubic-bezier(0.22,1,0.36,1). The icon rises 3px and scales to 1.06, the title moves up, and the text fades in over 600ms after a 150ms delay. A second version (323x373px, four columns) keeps its text visible at rest; there the same fill rises, the icon lifts 4px and the link arrow moves 5px.",
+  "responsive": "At 390px the cards are 350px wide in one column with 12px gap and show icon, title and text without any action; the height follows the content.",
+  "implementation": "Use a pseudo element with transform-origin bottom for the fill. Shift the text group by a fixed text height so the title rests at the bottom. Limit the hidden state to @media (hover:hover) and wide screens.",
+  "customize": "Icons, copy and fill colour. Keep texts within six lines, because the card height is fixed.",
+  "a11y_perf": "Make each card focusable only if it has an action; otherwise show the text to all. Hidden text must stay in the accessibility tree. Skip the fill movement for reduced motion.",
+  "prompt": "Build a row of five commitment cards in a 1328px container: equal 256px columns, 12px gap, each card 360px high, white, 8px radius, 1px #d7dfe8 border, 28px padding. At rest a card shows a 36px line icon at the top in #56677d and a 21px weight 600 title in #0a1f3f near the bottom. A text of up to six lines at 15px sits below the title but is transparent and shifted out of view. On hover or keyboard focus a navy (#0a2a5a) layer grows from the bottom edge with scaleY 0 to 1 in 700ms, cubic-bezier(0.22,1,0.36,1); title and icon turn white and pale blue, the icon rises 3px and scales to 1.06, the title moves up to make room and the text fades in over 600ms after 150ms. Above the cards place a 59px title at the left and a 17px note at the right that tells visitors to point at a card. Only use this behaviour on wide screens with a real pointer. On touch screens and at 390px show icon, title and text at once, one card per row at 350px with a 12px gap. With reduced motion change colours without the growing layer.",
+  "checks": [
+   "All text is visible at 390px without a tap",
+   "Keyboard focus shows the same state as hover",
+   "Cards keep their size when active",
+   "Text fits in 360px at the longest entry"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/about",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/events",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-tier-levels-coloured-edge-range-pill",
+  "name": "Stacked level cards with a coloured edge and a range pill",
+  "category": "card",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "tax-compliance",
+   "government",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Explaining certification or licence levels",
+   "Loan or membership tiers where the threshold decides, not the price"
+  ],
+  "avoid_when": "Avoid when tiers differ in more than five facts; a comparison table is easier to read then.",
+  "purpose": "Helps a reader find the right level by its threshold first, then confirms the choice with a short description and three facts.",
+  "anatomy": "A white panel with a heading and three stacked cards. Card: round icon at the left, level name, a pill at the top right with the threshold, one short paragraph and either a grey best-for line or three small label and value pairs. Two skins exist: a white card with a 6px metal-coloured left edge, and a fully tinted card with a matching border. Grant pages reuse the edge skin for a list of schemes: white cards on a tinted panel, a 4px left edge, a pill in the same hue, two facts and a focus line.",
+  "layout": "Panel 800px wide with 32px padding; cards fill the 736px inner width. Heights are about 180 to 220px. The scheme list holds up to seven cards in a panel 1366px tall. Facts use three columns of 202px with an 8px gap.",
+  "typography_color": "Level name about 18px semibold #111827. Pill about 12px semibold: white on a #2563eb to #4f46e5 gradient, or coloured text on its own tint. Text 14px/20px #4b5563; facts 12px/16px. Skins, estimated from the capture: bronze about #d97706, silver about #6b7280, gold about #eab308; or green, blue and purple tints.",
+  "spacing": "Card padding 24px, radius 12px, border 1px (2px on the tinted skin), 16px between cards. Icon 48 to 56px round.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the panel uses 16px padding. Move the pill under the name so long ranges do not squeeze the title, and set the facts in one column.",
+  "implementation": "One card component with level, colour token, threshold and facts. Draw the coloured edge as an inset pseudo-element with the same corner radius, because a thick border-left on a rounded card curves at both ends. Order cards from the lowest to the highest level.",
+  "libraries": [],
+  "customize": "Change colours and icons to match the real names of the levels. Keep the threshold pill in the same corner on every card; it is what people compare.",
+  "a11y_perf": "State the level in text, not by metal colour alone. Yellow edges need no text on them. Use a list with headings.",
+  "prompt": "Build a panel that explains [three] levels of a licence or membership. Panel: white, 800px wide, 32px padding, 16px radius, shadow 0 10px 15px -3px rgba(0,0,0,0.1), a 24px/32px bold heading. Inside, stack three cards 16px apart. Each card is white with a 1px #e5e7eb border, 12px radius, 24px padding and a 6px coloured strip on the left edge that follows the corner radius: #d97706 for the first, #6b7280 for the second, #eab308 for the third. Card grid: a 56px round icon in the level colour, then a text column. First line: [level name] at 18px semibold in #111827 at the left and a threshold pill at the right, 12px semibold, white on a gradient from #2563eb to #4f46e5, padding 4px 12px. Under it a 14px line with the kind of level, a 14px/20px paragraph in #4b5563, and a row of three facts in equal columns with an 8px gap: each has a 12px bold label and a 12px/16px value, such as [Suitable for], [Validity] and [Fee]. Offer a second skin where the whole card uses a light tint and a 2px border of one hue, with the pill in the same hue. At 390px use 16px panel padding, place the pill below the name and stack the facts. No animation. Order cards from lowest to highest and mark the list as an ordered list.",
+  "checks": [
+   "The threshold pill is in the same position on every card at 1440px",
+   "The coloured strip follows the rounded corner",
+   "At 390px a long threshold does not squeeze the level name",
+   "Levels are named in text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-travel-ticket-delivery-options",
+  "name": "Delivery options as paper tickets, one with a plane that flies between two places",
+  "category": "card",
+  "styles": [
+   "skeuomorphic",
+   "playful",
+   "dark"
+  ],
+  "interactions": [
+   "play-media"
+  ],
+  "animations": [
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "travel-logistics",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "two to four delivery or pick-up options",
+   "confirmation of a trip, shipment or booking"
+  ],
+  "avoid_when": "Avoid when customers need prices and delivery times in a comparable table.",
+  "purpose": "Makes a dry delivery section concrete: each option is a small ticket that shows its route.",
+  "anatomy": "Dark band. Left: title, text and a portrait clip. Right: two by two light cards, each with title, two lines of text and a small route picture. The travel card holds a ticket: issuer and type on the top line, large \"from\" and \"to\" names joined by dots with a plane, passenger line, and a tinted stub with a heart or a photo stamp. A large version of the ticket serves as an exhibit in the step story.",
+  "layout": "Band 1440 x 828px, padding 63px 0. Card grid two columns of 432px with 20px gap, cards 241px high. Large ticket about 768 x 245px with a 150px stub. The ticket is a size container, so the plane can use container units.",
+  "typography_color": "Band #2b2420, title General Sans 72px/70.6px 300 #f3f0ea, text #cdbea8. Card #f3f0ea with a title of about 25px 500 and 14px text. Place names about 48px 300 in the large ticket. Stub #e6ded2.",
+  "spacing": "Card padding 24px, radius 0. Dots about 3px. No shadow.",
+  "motion": "The plane crosses from left to right in 3.2s cubic-bezier(0.77, 0, 0.175, 1) and repeats: it fades in during the first 12 percent, holds to 80 percent and fades out at the end.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 358px with 12px gaps, band 1285px high, title 40px/39px. The ticket keeps its row layout with smaller names.",
+  "implementation": "Set container-type: inline-size on the route row and animate translate from 0 to calc(100cqw - 1.5rem), so one keyframe fits both ticket sizes. Draw the dotted line as a background or border and give the plane the card colour as background so it covers the dots.",
+  "libraries": [],
+  "customize": "Place names, icon (van, ship, plane) and stub content are free. Keep the stub tint, one moving object per section and the big and small type contrast.",
+  "a11y_perf": "Write the route as text, for example \"from [A] to [B]\". Pause the loop when off screen and stop it under reduced motion with the plane at the middle.",
+  "prompt": "Build a delivery section on #2b2420, 828px high at 1440px. Left column: title at 72px/71px weight 300 in #f3f0ea, an 18px/28px text in #cdbea8 and a portrait clip about 240px wide with a pause button. Right: a 2 x 2 grid of cards, 432px wide, 20px gap, at least 241px high, background #f3f0ea, padding 24px, radius 0. Each card: 25px weight 500 title, 14px text and a small route: two icon circles joined by a dotted line with a label under each end. In the travel card replace the route by a ticket: top line [issuer] left and [ticket type] right in 12px; then \"From\" [place A] and \"To\" [place B] in large weight 300 type, joined by a dotted line; at the right a stub in #e6ded2 with a heart icon. A plane icon flies along the dots: translate from 0 to calc(100cqw - 24px) in 3.2s cubic-bezier(0.77, 0, 0.175, 1), infinite, fading in during the first 12 percent and out in the last 20 percent. Use container query units so the same ticket also works at 768px width. At 390px show one column with 12px gaps. Under reduced motion park the plane in the middle.",
+  "checks": [
+   "The plane never leaves the dotted row at any card width",
+   "Four cards have equal height at 1440px",
+   "At 390px place names do not wrap or overlap",
+   "Reduced motion stops the plane"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-trio-centered-ring-icon-dark-surface",
+  "name": "Three equal dark cards with a ring check icon and centred text",
+  "category": "card",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three short benefits between a demo and pricing",
+   "quiet summary row on a dark page"
+  ],
+  "avoid_when": "Avoid when the three points need different icons to be understood; here one repeated check mark gives rhythm but no information.",
+  "purpose": "Gives a calm summary of value after the large video rows and before the price table.",
+  "anatomy": "Centred section title, then three cards. Each card: ring check icon, bold title, three to four centred lines of text. Empty space stays at the bottom of shorter cards.",
+  "layout": "Container 1152px, three columns of 363px with 32px gaps, cards about 371px high and equal. Section 627px high with 80px top and bottom padding.",
+  "typography_color": "Section title 40px/48px, 700, white. Card title about 24px bold white. Text 17.6px/28.2px #d1d5db. Icon #4f46e5, about 44px. Card #1e2328 on page #0f1419.",
+  "spacing": "Card radius 16px, border 1px solid #374151, inner padding about 32px, about 48px from icon to title and 32px from title to text.",
+  "motion": "No entrance animation was measured on this block, unlike the feature rows and reviews around it. Hover uses transform and box-shadow over 0.3s ease.",
+  "hover": "The cards declare transform and box-shadow transitions of 0.3s ease and the icons a 0.3s transform; the end values were not measured. Use translateY(-4px) with shadow 0 12px 40px rgba(0,0,0,0.6), close to the 5px lift measured on the option cards of another page.",
+  "responsive": "Two columns are declared from the small breakpoint and three from the medium one. At 390px cards stack in one column of about 326px, section padding falls to 48px and the title to 28px/33.6px.",
+  "implementation": "Use grid with repeat(auto-fit, minmax(280px, 1fr)) and let rows stretch for equal height. Put the icon in the HTML as inline SVG with currentColor.",
+  "libraries": [],
+  "customize": "Swap the icon for a specific one per card, and change the accent. Keep surface one step lighter than the page, the 1px border and equal heights.",
+  "a11y_perf": "Indigo #4f46e5 on the dark card is below 3:1, so use a lighter indigo such as #818cf8 if the icon carries meaning. Very little cost. Do not make cards look clickable if they are not links.",
+  "prompt": "Build a three-card benefit row on a #0f1419 page. Section padding 80px top and bottom, container 1152px. Title [SECTION TITLE] centred, 40px/48px bold white, tracking -0.33px, 48px above the cards. Grid: three equal columns, 32px gap, cards stretch to the same height (about 370px). Card: background #1e2328, 1px solid #374151 border, 16px radius, 32px padding, all content centred. Inside: a 44px ring-check icon in #818cf8, then 48px of space, a 24px bold white title [BENEFIT], 32px of space, and up to four lines of text at 17.6px/28px in #d1d5db. If the cards are links, hover moves the card up 4px and adds shadow 0 12px 40px rgba(0,0,0,0.6) in 300ms ease, with a 2px violet focus ring; if they are not links, keep them still. The cards do not animate on load or on scroll. At 600px and up show two columns, from 900px three. At 390px use one column about 326px wide, 24px gaps, 48px section padding and a 28px/34px title. Reduced motion removes the lift and keeps the shadow.",
+  "checks": [
+   "All three cards have equal height at 1440px",
+   "At 390px cards form one column",
+   "Text contrast on the card is at least 4.5:1",
+   "Static cards have no hover lift"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-trio-solid-fill-tip-tiles",
+  "name": "Three solid-colour tip tiles, each in its own hue, icon above left-aligned text",
+  "category": "card",
+  "styles": [
+   "dark",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "docs",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three short tips that each open a tool or guide",
+   "bright end to a dark help page"
+  ],
+  "avoid_when": "Avoid when the tiles lead nowhere: the source draws them as filled buttons, so people will press them. Avoid more than three hues in a row.",
+  "purpose": "Closes a quiet page with three strong colour blocks that point to a next action.",
+  "anatomy": "Centred title and one support line, then three tiles. Each tile: small white icon, bold title and two lines of text, all left aligned on a flat fill. First tile violet, second slate, third indigo.",
+  "layout": "Block 1152px by 261px. Grid of three 368px columns with 24px gaps, tiles 143px high.",
+  "typography_color": "Title 36px/42px, 600, white. Support 17.6px/28.2px #a1a8b3. Tile title 17.6px, 600, white. Tile text 14.4px, 400, white. Fills #8b5cf6, #374151 and #6366f1 on page #0f1419.",
+  "spacing": "Tile padding 16px 24px, radius 12px, no border, small three-layer elevation shadow of at most 5px blur. Icon about 24px.",
+  "motion": "The block fades in with opacity and transform over 0.8s ease-out. Tiles declare all 0.3s ease.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the grid is one column of 326px tiles with 24px gaps, 668px high in total, and the title is 28px/32.7px.",
+  "implementation": "Make each tile one link inside a list, grid with auto-fit and minmax(280px, 1fr). Put the icon in inline SVG with currentColor. Set the fill as a variable per tile.",
+  "libraries": [],
+  "customize": "Change hues, icons and copy. Keep flat fills, white text, left alignment and one neutral tile between two coloured ones.",
+  "a11y_perf": "White measures 4.2:1 on #8b5cf6 and 4.5:1 on #6366f1, too low for 14px text; darken to #7c3aed (5.7:1) and #4f46e5 (6.3:1). The slate tile is 10.3:1. No performance cost.",
+  "prompt": "Build a tips row for the end of a dark help page (#0f1419). Container 1152px. Title [TIPS TITLE] centred, 36px/42px weight 600 white, one support line 17.6px/28px #a1a8b3 8px below, then 32px of space. List as a grid of three equal columns with 24px gaps. Each item is one link that fills its cell: minimum height 143px, 12px radius, 16px 24px padding, content left aligned and top aligned: a 24px white line icon, 8px gap, [TIP TITLE] in 17.6px/26px weight 600 white, 4px gap, two lines of [WHAT TO DO] in 14.4px/22px white. Fills in order: #7c3aed, #374151, #4f46e5. No border and no gradient. Hover and focus: fill one step lighter for the slate tile and one step darker for the coloured ones, up 2px, 300ms ease; focus also shows a 2px white outline with 2px offset. If a tip has no target, drop the link and the hover and use a plain card surface #1e2328 with a coloured icon, so it does not look like a button. At 390px use one column, 16px gaps, tiles as tall as their text, title 28px/33px. Under reduced motion only the colour changes. Do not add images or a fourth tile.",
+  "checks": [
+   "Every filled tile is a working link",
+   "White text reaches 4.5:1 on all three fills",
+   "At 390px tiles stack in one column of equal width",
+   "Tiles have equal height at 1440px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/howtouse",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-trio-tall-photo-top-title",
+  "name": "Three tall photo cards with title at the top and action at the bottom",
+  "category": "card",
+  "styles": [
+   "photo-led",
+   "dark",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "automotive",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "agency-site",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "secondary services after the main list",
+   "three audience or category entry points"
+  ],
+  "avoid_when": "Avoid with bright, busy photos you cannot darken; both the top title and the bottom copy sit directly on the picture.",
+  "purpose": "Gives three supporting offers equal weight with a strong picture and one clear next step each.",
+  "anatomy": "Header row: heading left, lead and small button right. Below, three equal cards. In each card: title at the top, photo filling the card, short copy and a small pill button at the bottom, dark shade over the photo.",
+  "layout": "Container 1328px. Grid of 3 columns, 432px each, gap 16px. Card aspect 3 / 4, 432x576px, flex column with space-between.",
+  "typography_color": "Section #0a0a0a. Heading 60px/62.4px weight 500 #f7f6f2 with the last words at about 45%. Card title 27.6px weight 500 cream. Card copy 14px/20.3px, cream about 80%. Button 14px weight 600, #0a0a0a on #f7f6f2.",
+  "spacing": "Card padding 24px, radius 4px, no border. Button 36px high, padding 0 16px, radius 100px. Section padding 128px 56px.",
+  "motion": "Cards rise 36px and fade over 900ms with cubic-bezier(0.16, 1, 0.3, 1), staggered left to right.",
+  "hover": "Photo scales by about 4% over 1.4s with the same easing; the pill turns #bc6f45 and its arrow loops.",
+  "responsive": "At 390px cards stack in one 350px column with a 16px gap; section height is 1873px and padding 96px 20px.",
+  "implementation": "Isolate each card, place the image at z-index -1 with object-fit cover and add two gradients, one from the top for the title and one from the bottom for the copy. Make the whole card clickable by stretching the button link with an absolute pseudo-element.",
+  "libraries": [],
+  "customize": "Photos, copy and accent are free. Keep the 3 / 4 ratio, the 16px gap and the title at the top; that is what separates it from the usual bottom-caption card.",
+  "a11y_perf": "Check contrast of the title against the brightest top area of each photo. Use one link per card with a descriptive name, not three \"Learn more\" links. Serve images near 870px wide for high-density screens.",
+  "prompt": "On a near-black section (#0a0a0a) with 128px vertical padding and a 1328px container, build a header row and three photo cards. Header: a 60px, weight 500 cream heading at left; at right a 20.8px lead and a small pill button. Cards: three equal columns with a 16px gap, each 3 / 4 (432x576px), radius 4px, 24px padding, flex column with the content pushed to top and bottom. The photo covers the whole card with object-fit cover, shaded by a dark gradient from the top and a stronger one from the bottom. Top: [card title] at 27.6px, weight 500. Bottom: two lines of 14px copy at 80% cream, then a 36px-high cream pill with a small arrow. On enter, cards rise 36px and fade over 900ms, cubic-bezier(0.16, 1, 0.3, 1), staggered about 80ms. On hover the photo scales to 1.04 over 1.4s and the pill turns the accent colour. At 390px stack the cards in one column with 16px gaps and 20px page padding. Make each whole card one link.",
+  "checks": [
+   "All three cards are the same height at 1440px",
+   "Title and copy meet 4.5:1 contrast on every photo",
+   "Only one link per card is in the tab order",
+   "At 390px cards are a single 350px column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-trio-text-only-accent-label-serif-claim",
+  "name": "Text-only card trio with an accent capitals label and a serif claim",
+  "category": "card",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "customer results when there are no logos or photos to show",
+   "three reasons to switch, directly under a comparison page hero"
+  ],
+  "avoid_when": "Avoid when claims are vague; without pictures a weak sentence has nothing to hold it.",
+  "purpose": "States three results or reasons in the fewest elements, sorted by a small label.",
+  "anatomy": "Section head, then three equal cards. Each card: small capitals label (industry or theme) in the accent colour, serif claim of one or two lines, one or two lines of grey detail. Two surfaces: grey fill without a border for customer results, white with a hairline and a faint shadow for reasons.",
+  "layout": "Grid of three equal columns. Results: 411x227px, gap 24px, section 516px high, head centred with an outlined label chip above. Reasons: 413x149px, gap 20px, section 415px high, head left-aligned.",
+  "typography_color": "Label about 12px medium capitals #de6c33. Claim: serif about 22px weight 400 #000000. Detail 16px to 18px, line 26px, #777573. Head: serif 42px/50px, tracking -0.4px. Fill #f5f5f7; white variant border #dcd9d6.",
+  "spacing": "Results: padding 32px, radius 20px. Reasons: padding 24px, radius 24px, border 1px, shadow 0 1px 2px at 4% of #222525. Section padding 30px 0.",
+  "motion": "Static apart from hover.",
+  "hover": "White reason cards rise 2px, the shadow grows from 0 1px 2px at 4% to 0 2px 4px at 8% of #222525, and the border goes from #dcd9d6 to #de6c33 at 25%, with a 200ms ease transition. No change was measured on the grey result cards.",
+  "responsive": "At 390px one column of 351px with the same gaps; results section 975px high, reasons 696px, heading 28px/36px.",
+  "implementation": "CSS grid with equal rows so cards match in height; content aligned to the top. Use the tinted variant on white pages and the outlined one beside a table, so that the two do not compete.",
+  "libraries": [],
+  "customize": "Label words, accent and surface are free. Keep the order label, claim, detail and only one serif line per card.",
+  "a11y_perf": "The accent label is small: #de6c33 on white is under 4.5:1, so darken it to about #b84a1e. Grey detail #777573 on #f5f5f7 is also slightly low; use #5f5d5b. If a card links to a story, make the claim the link.",
+  "prompt": "Build a section with three text-only cards. Container 1280px, white page, 30px vertical section padding. Head: optional small label, then a serif heading, 42px/50px weight 400, letter-spacing -0.4px, black, and one grey line at 18px/26px, all centred. About 40px lower a grid of three equal columns with a 24px gap; cards share the height of the tallest one, at least 227px. Card: background #f5f5f7, no border, radius 20px, padding 32px, content at the top. Inside, in this order: a label of one or two words in capitals, sans 12px medium, letter-spacing 0.4px, #b84a1e; 12px below, a claim in the serif, 22px/30px weight 400, black, at most two lines, stating a result with subject and verb; 8px below, one or two lines of detail in the sans at 16px/26px in #5f5d5b. No icons, logos or images. Provide a second variant for use next to tables: white background, 1px solid #dcd9d6, radius 24px, padding 24px, gap 20px, shadow 0 1px 2px at 4% black, minimum height 149px, with the section head aligned left. When a card links to a full story, the claim is the link and the whole card is its target; on hover underline the claim, and lift the white variant by 2px over 200ms while its border turns #de6c33 at 25%; show a 2px focus ring. At 390px use one column with the same gap and a 28px/36px heading.",
+  "checks": [
+   "Cards in a row have equal height",
+   "Label and detail reach a contrast of 4.5:1",
+   "Claims take at most two lines at 1440px",
+   "At 390px cards form one column with no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/comparison/kixie-alternative",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/uk-toll-free-number",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/ai-voice-agent/emotion-recognition",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "fan-of-material-swatches-spread-lift-on-hover",
+  "name": "Fan of cut fabric swatches joined at one point that spreads and lifts on hover",
+  "category": "card",
+  "styles": [
+   "skeuomorphic",
+   "luxury",
+   "photo-led",
+   "handcrafted"
+  ],
+  "interactions": [
+   "hover",
+   "keyboard",
+   "swipe"
+  ],
+  "animations": [
+   "rotate",
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "svg"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "footwear",
+   "home-services"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "three to seven materials, colours or finishes",
+   "entry into colour variants from a brand page"
+  ],
+  "avoid_when": "Avoid with more than seven swatches or when names must be compared side by side.",
+  "purpose": "Presents colours the way a tailor does, so choosing one feels like handling material.",
+  "anatomy": "Five swatches overlap like a hand of cards, all joined by a small brass pin near the lower end. Each swatch is a fabric photo with a dark edge, a zigzag cut lower edge, and a light paper label at the top with number, colour name in heavy capitals and an occasion. The front one shows a button detail. Each is a link.",
+  "layout": "Swatches about 230px wide and 330px high, placed at bottom centre of a 1440 x 900px section; turned boxes measure 303 x 376px and 358 x 400px, which corresponds to turns of about 14 and 28 degrees, so the resting step is about 14 degrees. Heading at the upper left, short text at the right. The pin is a 16px round element.",
+  "typography_color": "Label number 10.5px 500, colour name Mona Sans condensed about 26px 860 capitals #1c1915, note about 11px. Label paper #f1ebe1. Section #e8e1d5. Fabric colours come from the photos.",
+  "spacing": "Swatch radius about 10px at the top corners, label inset about 10px with 4px radius. Soft contact shadow.",
+  "motion": "Rotation and translate change over 900ms cubic-bezier(0.2, 0.8, 0.2, 1). The section text rises 28px over 800ms.",
+  "hover": "When any swatch is hovered or focused, the whole fan opens through a wider step angle (custom property --fan set to 18) and the active swatch lifts 22px and moves to the front.",
+  "responsive": "At 390px the fan stays centred, scaled to the width, in a section of 844px; a tap follows the link, so names must be readable without hover.",
+  "implementation": "Give every swatch --i from -2 to 2, set transform-origin to the pin position near the bottom and rotate by calc(var(--i) * var(--fan) * 1deg). Open the fan with :has(.swatch:hover, .swatch:focus-within) on the parent. Cut the zigzag with clip-path polygon or a mask.",
+  "libraries": [],
+  "customize": "Materials, label text and step angle are free. Keep one pivot, equal swatch size and the zigzag edge.",
+  "a11y_perf": "Each link needs the colour name as text. Lifting changes the stacking, so keep the hovered area stable to avoid flicker: move the inner picture, not the link box. Remove movement under reduced motion.",
+  "prompt": "Build a swatch fan for five materials. Section #e8e1d5, 900px high at 1440px, heading at the upper left, short text at the right. At the bottom centre stack five links of 230 x 330px. Each shows a photo of [material], top corners with 10px radius, a zigzag cut along the bottom edge (clip-path), and a paper label (#f1ebe1, inset 10px, radius 4px) with \"No. 0[n]\" in 10.5px, [colour name] in heavy condensed capitals at 26px and [occasion] in 11px. All swatches share one pivot, 85 percent down and centred, marked by a 16px brass pin above them. Rotate each by index times the step angle: index -2 to 2, step 14 degrees at rest. When any swatch is hovered or focused, raise the step to 18 degrees and lift that swatch 22px with z-index 10; use :has() on the parent. Transition rotate and translate over 900ms cubic-bezier(0.2, 0.8, 0.2, 1). Move an inner element so the link area stays stable. Each swatch links to the shop filtered by that colour. At 390px scale the fan to about 60 percent, keep every colour name readable and give links in a list below as a second route. Skip movement under reduced motion.",
+  "checks": [
+   "All swatches turn around the same point",
+   "Keyboard focus opens the fan as hover does",
+   "Hovering near an edge does not flicker",
+   "Colour names are readable at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "offer-cards-title-text-footer-link",
+  "name": "Offer card grid with title, short text and a footer line with link",
+  "category": "card",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "six services on a location page",
+   "related products at the end of a detail page"
+  ],
+  "avoid_when": "Avoid when only one card matters; use a feature card then.",
+  "purpose": "Lists offers in equal boxes with one promise and one action each.",
+  "anatomy": "Card: optional category label, title, two or three lines, hairline, then a footer row with a small promise in capitals at the left and a text link with arrow at the right.",
+  "layout": "Three 429px columns with 16px gap. Service card 209px high; related card 204px high with 24px padding. Six cards in two rows.",
+  "typography_color": "Title 18px w620 #0b0f15. Text 15.2px #343b46. Footer label Inter about 10px uppercase #5f6570. Link 14px w600 #056f7d. Card #faf9f6.",
+  "spacing": "Padding 28px, radius 18px (16px in the related variant), border 1px rgba(11,15,21,0.1).",
+  "motion": "Cards rise 28px and fade in over 0.5s cubic-bezier(0.4, 0, 0.2, 1), staggered.",
+  "hover": "Border and position change over 0.5s and the arrow moves over 0.15s. The lift distance was not measured; a hidden 8px strip under the card keeps the hover stable.",
+  "responsive": "At 390px one column of 350px cards with 16px gap.",
+  "implementation": "The link in the footer covers the whole card with an ::after layer. Footer row uses margin-top auto. Use a lift of 4px or less.",
+  "libraries": [],
+  "customize": "Card count, footer promise and label. Keep the footer row on one line.",
+  "a11y_perf": "Link text needs the service name for screen readers, not only \"get quote\". No lift under reduced motion.",
+  "prompt": "Build an offer card grid in a 1320px shell: three equal columns (429px), 16px gaps, six cards in two rows. Card: 209px minimum height, fill #faf9f6, 28px padding, 18px radius, 1px rgba(11,15,21,0.1) border, flex column. Content: title at 18px weight 620 in #0b0f15, up to three lines of text at 15.2px/24px in #343b46, then a hairline and a footer row pushed to the bottom. The footer row has a short promise at the left in 10px uppercase #5f6570 and a link with arrow at the right in 14px weight 600 #056f7d. The link covers the full card through a pseudo-element, and its accessible name includes the service name. On hover or focus the card lifts 4px and its border darkens to rgba(11,15,21,0.19) over 500ms, while the arrow moves 3px right over 150ms. Add an invisible 8px strip under the card so the lift does not flicker. Cards fade in and rise 28px over 500ms, 60ms apart, once. Offer a variant for related items with a category label above the title, 24px padding and 16px radius. At 390px use one column. Under reduced motion remove lift and fade.",
+  "checks": [
+   "The full card is clickable with one link in the tab order",
+   "Footer rows align in each row of cards",
+   "Hover at the lower edge does not flicker"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-card-accent-button-colored-shadow",
+  "name": "Suite product cards with accent icon, checklist and matching full-width button",
+  "category": "card",
+  "styles": [
+   "light",
+   "bold-color",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "framer-motion"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "overview of three to six products in one suite",
+   "service picker where every item needs its own action"
+  ],
+  "avoid_when": "Avoid when the cards are not equal choices; identical weight hides the recommended product.",
+  "purpose": "Lets a visitor compare sibling products with the same fields in the same places, then enter the right one through a button in its colour.",
+  "anatomy": "Card top row: gradient icon tile at left, short output word with a tiny caption at right. Then product name, coloured one-line subtitle, two to four lines of description, four ticked features with accent ticks, and a full-width gradient button with an arrow.",
+  "layout": "Grid of 3 columns, 357px each with a 32px gap, inside 1136px. Card about 357 by 537px. Five items leave the last cell of row two empty.",
+  "typography_color": "Name Space Grotesk about 24px 700 #111827. Subtitle about 14px in the accent. Description Manrope 14px 400 #4b5563. Button 16px 600 white. Accents: green #10b981, orange #f97316, cyan #06b6d4, indigo #6366f1, sky #0ea5e9.",
+  "spacing": "Card padding about 32px, radius 24px, a pale border and a bottom shadow tinted with the accent. Button about 56px tall, 12px radius, shadow 0 10px 15px -3px in the accent at alpha 0.2.",
+  "motion": "Cards reveal on scroll from opacity 0 and translateY(20px), one after another. Card properties transition over 500ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "A 500ms opacity layer and an arrow transform of 150ms are defined; the end values were not measured.",
+  "responsive": "At 390px cards become one column, full width of 358px, with the same field order and full-width button.",
+  "implementation": "Make the card a flex column and push the button down with margin-top: auto so buttons align across a row even when descriptions differ. Pass the accent through a data attribute. For five items, either centre the second row or fill the sixth cell with a custom-request card.",
+  "libraries": [],
+  "customize": "Safe: accent, icon, number of features from three to five. Keep the button full width and in the card accent, and keep the same field order in every card.",
+  "a11y_perf": "Give each button a unique name (\"Explore product A\"), since five identical labels are unclear in a link list. Darken button stops for 4.5:1. Reserve card height so the reveal does not shift content.",
+  "prompt": "Build a product overview grid: three columns with a 32px gap in a 1136px container, so each card is 357px wide and about 537px tall. Each card is a flex column with 32px padding, 24px radius, a pale 1px border and a soft bottom shadow tinted with its accent. Top row: a 56px rounded icon tile filled with the accent gradient at left; at right a bold 24px output word above a 12px caption. Below: product name in Space Grotesk 24px bold #111827, a 14px accent subtitle, a 14px/22px #4b5563 description of up to four lines, four ticked features with accent tick icons, then a full-width 56px button with 12px radius, accent gradient, white 16px semibold label and an arrow, pushed to the bottom with auto margin. Use a different accent per card: green, orange, cyan, indigo, sky. On scroll, reveal cards from opacity 0 and 20px below, 80 to 100ms apart. On hover strengthen the tinted shadow and move the arrow 4px right. If the last row is not full, centre it. At 390px show one column of 358px cards with the same order. Keep button text at 4.5:1 and skip the reveal under reduced motion.",
+  "checks": [
+   "Buttons in one row share the same baseline at 1440px",
+   "Each card shows only its own accent colour",
+   "At 390px cards are one column and 358px wide",
+   "Every button has a unique accessible name"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "result-card-three-chip-tiers-clamped-summary",
+  "name": "Listing result card with three tiers of tiny chips and a two-line summary",
+  "category": "card",
+  "styles": [
+   "dark",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "jobs-hr",
+   "real-estate",
+   "general",
+   "crm-erp"
+  ],
+  "project_types": [
+   "marketing-site",
+   "internal-tool",
+   "crm",
+   "dashboard",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "job, tender or lead lists with many attributes per item",
+   "search results where each attribute is also a filter"
+  ],
+  "avoid_when": "Avoid at these text sizes for a broad public: 10px and 11px chips are hard to read. Avoid when most items lack half of the attributes.",
+  "purpose": "Puts about fifteen facts on one card and still lets the title lead, by giving every fact the same quiet chip shape.",
+  "anatomy": "Header: round logo or initial, title, company in light violet, two text actions at the right. Tier 1: industry chips. Tier 2: facts with a small sign (flag and place, pay, contract, level with a coloured dot, function, sponsorship). Two-line summary. Bottom row: pay left, age right. Tier 3: skill chips in violet with \"+N more\".",
+  "layout": "Card 844px by about 258px to 285px, one column, 24px between cards. Header row 802px by 56px, so inner padding is about 21px. Avatar 56px. Chips 20px to 24px high with about 4px gaps.",
+  "typography_color": "Title 18px, 600, white. Company 15px #c084fc. Actions 13px, 500, white. Tier 1 and 2 chips 11px #a1a8b3 on #2d3748. Summary 15px/24px #a1a8b3. Skills 10px #c084fc. Age 12px #6b7280. Level dots: #f97316 senior, #eab308 middle, white entry.",
+  "spacing": "Card #1a1f2e with a 5% white overlay, radius 12px, border 1px solid #2d3748. Chip radius 16px. About 12px between tiers.",
+  "motion": "Static. The card declares all 0.3s ease; chips fade background over 0.3s cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Action text: #ffffff to #c084fc. Industry chip: #2d3748 to #374151. A card hover value was not measured.",
+  "responsive": "At 390px the card is about 358px wide and 380px to 470px high. Actions stay in the header, so the title is squeezed into a narrow column of up to five lines. Move the actions to a bottom row there.",
+  "implementation": "Make the title a link that covers the card with ::after and keep actions above it with z-index. Clamp the summary with line-clamp: 2. Render at most three skills and a \"+N\" label from data. Skip fields with no value: the source prints \"$0k - $0k\" when pay is missing.",
+  "libraries": [],
+  "customize": "Change fields and dot colours. Raise chips to 12px or 13px. Keep the order header, facts, summary, skills and only one coloured signal per tier.",
+  "a11y_perf": "Age text #6b7280 on the card is 3.0:1; use #a1a8b3. Level must also be written, not only a dot. Render logos with a fixed size and an initial as fallback. Twenty cards with about 15 chips each is a large DOM; paginate.",
+  "prompt": "Build a result card for a long listing on a dark page (#0f1419). Card: full width of an 844px column, background #252a38, 1px solid #2d3748, 12px radius, 20px padding, 24px between cards. Header row: 56px round avatar (#2d3748, initial in 20px #c084fc, or logo), then title [TITLE] 18px weight 600 white and [ORGANISATION] 15px #c084fc, then two actions at right, [VIEW] as text and [APPLY] as a small outlined button, 13px weight 500. 12px below, tier 1: category chips. Tier 2: fact chips with a 14px leading icon: place, pay, contract, level (written word plus dot: #f97316 senior, #eab308 middle, white entry), function. All chips 24px high, 12px text #c3c8d1 on #2d3748, 16px radius, 6px gaps, wrapping. Then a summary, 15px/24px #a1a8b3, clamped to two lines. Then a row with pay at left, 13px weight 600, and age at right, 12px #a1a8b3. Last, up to three skill chips in #c084fc and [+N MORE]. Leave out any field without a value; never print zeros. The title link covers the whole card; hover and focus turn the border #8b5cf6 in 300ms. At 390px the title takes the full width beside a 40px avatar and the two actions move to a bottom row with 44px targets.",
+  "checks": [
+   "No chip text is smaller than 12px",
+   "Missing pay is hidden, not shown as zero",
+   "At 390px a title of 40 characters takes three lines or fewer",
+   "Clicking empty card space opens the item",
+   "The summary never exceeds two lines"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-price-cards-audience-badge-outcome-link",
+  "name": "Price cards with an audience badge, price floor and an outcome-worded link",
+  "category": "card",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "tax-compliance",
+   "general",
+   "home-services",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "choosing between similar legal structures or packages",
+   "service lists where price must be visible early"
+  ],
+  "avoid_when": "Avoid leaving one lone card in a four-column row, as the third group on the source does; use two wide cards or join small groups.",
+  "purpose": "Helps the visitor pick by who the option is for, then shows the price and the next step.",
+  "anatomy": "Group heading with one line of advice, then a row of cards. Card: small pill badge, name, two or three lines of plain description, spacer, price floor, text link with an arrow that names the result.",
+  "layout": "Container 1280px with 57.6px sides. Grid of 4 columns, 279px each, 16px gap, cards 274px high with price and link pinned to the bottom. Groups of 4, 2 and 1 cards share the same grid.",
+  "typography_color": "Section heading Inter 24px/32px weight 700, page heading 40px/48px weight 700. Card name 18px weight 700 #101828, description 14px #4a5565, price 14px weight 600 #101828, link 14px weight 600 #009966. Badge 12px weight 600 #007a55 on #ecfdf5.",
+  "spacing": "Card 20px padding, 12px radius, 1px #e5e7eb border, no shadow at rest. Badge full radius.",
+  "motion": "Static. Cards declare all 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "The border moves to an emerald tone; the exact colour and shadow were not captured.",
+  "responsive": "Source phone layout for this block was not measured; use one column of full-width cards under 640px and two columns from 640px.",
+  "implementation": "Use a grid with auto-fit minmax(260px, 1fr) only if group sizes are close; otherwise fix four columns and limit group width. Make the card a flex column and push the price with margin-top auto. The full card should be the click area through one stretched link.",
+  "libraries": [],
+  "customize": "Badge text, accent and column count. Keep the order badge, name, reason, price, action.",
+  "a11y_perf": "The link colour #009966 is 3.7:1 on white, so use #007a55 for 14px text. Link text must stay unique per card, which outcome wording gives for free. Do not rely on the badge alone to mark the popular choice.",
+  "prompt": "Build grouped price cards for services. Container 1280px. Each group has an h2 (24px/32px weight 700 #101828), one line of advice at 16px #4a5565 with max-width 720px, then a grid of four columns with a 16px gap.\n\nCard: flex column, min-height 274px, 20px padding, 12px radius, white, 1px #e5e7eb border. Content in order: a pill badge that names the audience or status (\"{For solo founders}\", \"{Most popular}\") in 12px weight 600 #007a55 on #ecfdf5 with 2px 10px padding; name at 18px/24px weight 700; a description of at most 90 characters at 14px/20px #4a5565; then, pushed to the bottom with margin-top auto, the price floor at 14px weight 600 (\"{price} onwards\") and a link at 14px weight 600 #007a55 whose words state the result, such as \"{Register your firm}\", with a right arrow.\n\nThe whole card is clickable through a stretched link. Hover and focus: border #00bc7d and a small shadow 0 4px 12px rgba(16,24,40,0.08), 150ms, arrow moves 3px. No scroll animation.\n\nUse two columns from 640px to 1023px and one column at 390px with 16px side margins. If a group has fewer than three items, set its cards to half width instead of leaving empty columns. Add a note under the grid on what the price leaves out, for example government fees.",
+  "checks": [
+   "Price and link align across all cards in a row",
+   "Each link text is unique on the page",
+   "A group of one or two cards does not leave a mostly empty row",
+   "At 390px cards are full width with no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/instant-services",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "source-link-cards-lift-tinted-border",
+  "name": "Source link cards with tracked label and hover lift",
+  "category": "card",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "developer-tools",
+   "government"
+  ],
+  "project_types": [
+   "docs",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "links to official or external sources",
+   "related pages at the end of an article"
+  ],
+  "avoid_when": "Avoid for primary product navigation; the quiet style undersells main choices.",
+  "purpose": "Separates trusted outside sources from your own content and signals clearly that each card is a link.",
+  "anatomy": "Optional grey panel with pill, heading, text and an outlined button. Inside, equal link cards: tracked uppercase label in the accent, title, two or three lines, and an outward arrow or action line. A flat download-link variant keeps title, text and action line but has no label and no lift.",
+  "layout": "Panel 1136px wide, 32px padding. Three columns of 341px with a 24px gap, cards 286 to 310px tall. Variants: four columns of 266 by 270px, or two of 556 by 194px.",
+  "typography_color": "Label Manrope 14px/20px 600 uppercase, tracking 2.52 to 2.8px, #ea580c or #0891b2. Title Space Grotesk 24px/32px 700 #111827. Text 16px/24px #4b5563.",
+  "spacing": "Panel #f9fafb, 1px solid #e5e7eb, 32px radius. Cards 24 to 32px padding, 24 to 32px radius, 1px solid #ffedd5 or #e5e7eb, shadow 0 1px 2px rgba(0,0,0,0.05). Flat variant: 556 by 158px, 24px padding, 16px radius, 1px solid #e5e7eb, no shadow.",
+  "motion": "All hover properties run 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Card moves up 4px, shadow grows from 0 1px 2px at 5% to a large soft one at 10%, border goes #ffedd5 to #fdba74. Outlined button: fill #ffffff to #ecfeff, border #e5e7eb to #67e8f9.",
+  "responsive": "At 390px one column of 292px cards inside the 32px panel padding, 24px gap.",
+  "implementation": "One anchor per card with a flex column so the action line sits at the bottom. Lift with transform only. Reduce panel padding to 16px on phones to regain width.",
+  "libraries": [],
+  "customize": "Safe: accent, two to four columns. Keep the 4px lift and tie the border tint to the label colour.",
+  "a11y_perf": "Mark links that open a new tab in text. #ea580c at 14px on white is 3.56:1; use #c2410c. Add the same state for focus-visible.",
+  "prompt": "Build a row of source link cards inside a quiet panel. Panel: 1136px wide, #f9fafb fill, 1px #e5e7eb border, 32px radius, 32px padding, with a pill, a 36/40 bold heading, an 18/32 lead and an outlined button. Below, a grid of three 341px columns with a 24px gap. Each card is one link: white, 24px radius, 24px padding, 1px accent 100 border such as #ffedd5, shadow 0 1px 2px black at 5%, flex column. Content: a 14/20 semibold uppercase label with 2.8px tracking in the accent 700 colour, a 24/32 bold Space Grotesk title in #111827, 16/24 #4b5563 text, and at the bottom an action line with an outward arrow. On hover and focus over 150ms with cubic-bezier(0.4, 0, 0.2, 1): move the card up 4px, grow the shadow to 0 10px 15px -3px at 10%, and change the border to the accent 300 colour such as #fdba74. Offer a four-column variant at 266px and a two-column variant at 556px without the panel. At 390px use one column, 16px panel padding. Say in text when a link opens a new tab. Drop the lift under reduced motion.",
+  "checks": [
+   "The whole card is one link",
+   "Hover moves the card by 4px and nothing around it shifts",
+   "Label contrast is at least 4.5:1",
+   "At 390px cards are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs/master-codes-list",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs/error-codes",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs/master-codes-list/hsn-codes",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,559 @@
+[
+ {
+  "id": "color-system-blue-base-red-end-gradient",
+  "name": "Blue base palette with a blue to red signature gradient",
+  "category": "color-system",
+  "styles": [
+   "corporate",
+   "bold-color",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "gradient-shift"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Financial or advisory brand that wants trust plus energy",
+   "Sites with many topic pages that need a hue per topic"
+  ],
+  "avoid_when": "Avoid the full topic palette on small sites; ten hues with equal weight hide the brand colour. Avoid text over the purple middle of the gradient without a contrast check.",
+  "purpose": "Uses blue for trust and actions, red only at the end of gradients for energy, and green only for chat and success, so colour keeps a meaning.",
+  "anatomy": "Four groups. Base blues for fills and links. One signature gradient from blue to red for special moments such as the main form button, active tab and closing bands. Green for chat and positive facts. Neutral greys for text and lines. On service pages each panel may take one extra hue in its light and dark steps.",
+  "layout": "Share by use: white and #f9fafb cover most of each page; blue fills appear in the hero, side card and bands; the blue to red gradient is kept for a few accents, and a limit of two per screen is a recommendation, not a measured rule.",
+  "typography_color": "Blues #1e3a8a, #1e40af, #1d4ed8, #2563eb, #60a5fa, #dbeafe, #eff6ff. Reds #ef4444 and #dc2626, plus an orange gradient end near #fb923c that was read from images. Greens #10b981 and #22c55e. Greys: #111827 headings, #374151 and #4b5563 text, #6b7280 and #9ca3af notes, #e5e7eb and #f3f4f6 lines, #f9fafb surfaces. Dark ends #0b1f5c and #12307a.",
+  "spacing": "Tint recipe for a topic: fill from step 50 to a neighbour 50, a 1px border at step 100, icons at step 600, dark text at step 800. Solid recipe: a diagonal gradient from step 600 to 700 or to a neighbour hue.",
+  "motion": "One text gradient of blue, purple and red moves across 8s in a loop. All other colour changes take 150 to 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Blue fills go one step darker or lighter, for example #1e40af to #1d4ed8; green #10b981 to #059669; borders #e5e7eb to #bfdbfe.",
+  "responsive": "Colours do not change on phones. Large soft background glows are removed below 640px on several pages.",
+  "implementation": "Define tokens by role: action, action-strong, accent-end, chat, surface, line and text. The source ships brand values as space separated channels so opacity can be set in place. Use one green for chat; the source mixes two in the same view.",
+  "libraries": [],
+  "customize": "Swap both ends of the signature gradient as a pair. Keep one action colour, one chat colour and the rule that the accent end never stands alone as a button.",
+  "a11y_perf": "White on #ef4444 is about 3.8:1 and on #22c55e about 2.3:1, both too low for normal text. Use #b91c1c and #15803d under small white text. Orange #fb923c is for large text on white only as decoration.",
+  "prompt": "Define a colour system for a financial advisory site as custom properties by role. Action: #1e40af, strong hover #1d4ed8, bright #2563eb, light tint #eff6ff, tint border #dbeafe, hover border #bfdbfe. Signature gradient: to the right from #1e40af to #dc2626, reserved for the main form submit, the active tab and one closing band; never more than two uses on one screen. Success and chat: #15803d for fills with white text and #22c55e for icons only. Warning: #b45309 text on #fffbeb. Danger: #b91c1c text on #fef2f2. Text: #111827 for headings, #374151 for reading text, #4b5563 for secondary text, #6b7280 for notes. Lines: #e5e7eb and #f3f4f6. Surfaces: white and #f9fafb. Footer: a vertical gradient from #111827 to #000000 with text in #d1d5db. Topic pages may add one hue from green, purple, teal, amber or indigo with a fixed recipe: tint panel from step 50 with a 1px step 100 border, icons at step 600, titles at step 800, and a solid panel from step 700 to 800 with white text. One topic hue per page, not per panel. Headings may have one phrase with a text gradient from #2563eb through #7c3aed to #dc2626 that shifts over 8s and stops under reduced motion. Colour transitions take 150ms for text and lines and 300ms for fills, cubic-bezier(0.4, 0, 0.2, 1). Every text and fill pair must reach 4.5:1, or 3:1 at 24px and larger.",
+  "checks": [
+   "Every text and background pair passes 4.5:1, or 3:1 for large text",
+   "The signature gradient appears at most twice in one viewport",
+   "Chat actions use one green everywhere",
+   "Each topic page uses one extra hue"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "color-system-dark-ladder-violet-accent",
+  "name": "Dark blue-black surface ladder with one violet accent in three steps",
+  "category": "color-system",
+  "styles": [
+   "dark",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "developer-tools",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "marketing-site",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "dark product site with cards, forms and lists",
+   "starting palette for an AI or automation tool"
+  ],
+  "avoid_when": "Avoid for long reading or print-like content, and avoid adding more accent hues; the source already drifts with an extra indigo, a pink and a blue-green button.",
+  "purpose": "Separates layers by small lightness steps and hairlines and keeps violet for actions, links and emphasis.",
+  "anatomy": "Page, raised bar, surface, chip, borders; three text greys; violet base, hover and light tint; a cooler blue variant of the surface for data pages; black for the footer.",
+  "layout": "Not a layout record. Rule of use: page, then one surface, then one control inside it. Never more than three steps deep.",
+  "typography_color": "Page #0f1419. Bar #1a1d23. Surface #1e2328, or #1a1f2e on data pages, each with a 5% white overlay on cards (#292e33 and #252a38). Chip #252a31 or #2d3748. Border #374151 or #2d3748. Text #ffffff, #d1d5db, #a1a8b3, faint #6b7280. Violet #8b5cf6, hover #7c3aed, light #c084fc. Indigo #4f46e5 for the recommended plan. Status dots #eab308, #f97316. Footer #000000.",
+  "spacing": "All borders are 1px solid. Shadows are black at 0.4 opacity, such as 0 4px 20px, and violet at 0.2 to 0.3 opacity only on hover.",
+  "motion": "Static. The palette itself does not animate; components fade between these values in 0.2s to 0.3s.",
+  "hover": "Fills darken from #8b5cf6 to #7c3aed; borders and links change to violet; chips step from #252a31 or #2d3748 to the next lighter grey.",
+  "responsive": "The same colours apply at all widths; the phone captures at 390px show no separate palette and no light mode.",
+  "implementation": "Define roles as CSS variables (page, surface, control, line, text, text-muted, accent, accent-hover, accent-text) and use only roles in components. Replace the white overlay with a fixed colour per level so results do not depend on stacking. Set color-scheme: dark.",
+  "libraries": [],
+  "customize": "Swap the violet for another hue at the same lightness. Keep the distance between page and surface small and the borders visible.",
+  "a11y_perf": "Measured contrast: #a1a8b3 on page 7.7:1, on surface 6.6:1. White on #8b5cf6 4.2:1 and #8b5cf6 as text on surface 3.7:1, both below 4.5:1. So fill buttons with #7c3aed (5.7:1) and use a lighter violet near #a78bfa or #c084fc for text. #6b7280 is 3.0:1 on data cards; keep it for decoration.",
+  "prompt": "Set up a dark colour system as CSS variables and use only these roles in components. Page #0f1419. Raised bar #1a1d23. Surface #1e2328 for cards; raised surface #292e33 for cards on a surface band. Control fill #1e2328 inside raised cards. Chip #2d3748. Line #374151, 1px everywhere. Footer #000000. Text: strong #ffffff, body #d1d5db, muted #a1a8b3; do not use anything darker than #a1a8b3 for text. Accent: fill #7c3aed with white text, fill hover #6d28d9, line and focus #8b5cf6, accent text and links #a78bfa, light accent #c084fc for names and active values. Status: warning #eab308, high #f97316, success #28a745, error #ef4444, each paired with a word or icon. Rules: at most three steps deep (page, surface, control); separate layers by one lightness step plus a line, not by large shadows; neutral shadows are rgba(0,0,0,0.4) with 20px blur; violet glow rgba(139,92,246,0.25) only on hover. Violet covers less than about 10% of a screen: one filled button per section, links, one heading phrase. No second accent hue. Set color-scheme to dark so form controls and scrollbars match. The values are the same at 390px and 1440px. Check every text pair at 4.5:1 and every control border or icon at 3:1.",
+  "checks": [
+   "All text pairs reach 4.5:1",
+   "Components use role variables only, no raw hex",
+   "No screen has more than one accent hue",
+   "Cards stay distinguishable from the page with shadows turned off"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "color-system-forest-lime-warm-ink-ladder",
+  "name": "Forest and lime colour system with a warm eleven-step ink ladder",
+  "category": "color-system",
+  "styles": [
+   "light",
+   "bold-color",
+   "organic"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "erp",
+   "internal-tool",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "stock, production or export software used all day",
+   "an app that needs one bright action colour on a dark navigation area"
+  ],
+  "avoid_when": "Avoid when green already means only success in the product, because brand, action and success would share a hue.",
+  "purpose": "Gives a data-heavy tool a clear brand colour, one unmistakable action colour and enough quiet neutrals for tables and fields.",
+  "anatomy": "Four groups of tokens. Ground: warm paper page and near-white sheet. Ink: one green-black hue in eleven steps from hairline fill to text. Brand: ten greens from tint to near-black, plus lime for the main action. Status: sky, amber and red, each with text, line and fill values.",
+  "layout": "No layout of its own. On the captured sign-in page forest fills the whole field, the sheet covers a 448px column and lime appears once, on the 52px button.",
+  "typography_color": "Paper #f4f1e8, sheet #fffefa. Ink: #ebe9e0, #e2e0d8, #d9d8cf, #d1d0c7, #bfbfb7, #a4a79e, #81857d, #666d65, #4b544c, #313b34, #16221b. Green: #eef6ec, #d8efd9, #b9e0bd, #8ccb95, #4fa765, #2f8a4e, #23703f, #1e5e38, #1e4d36, #153826. Lime #b5e06b, hover #a8d65a, press #98c94a. Sky #2d6a9f on #e4effa, amber #8a5a00 on #fdf0d5, red #b8341f on #fce4de.",
+  "spacing": "Rule colour #e4dfd2 for hairlines, #bfbfb7 for strong rules, #d1d0c7 for resting field borders, #a4a79e on hover.",
+  "motion": "Static.",
+  "hover": "Lime button #b5e06b to #a8d65a and icon button to #e2e0d8 were measured. Stylesheet rules also move field borders to #a4a79e and clickable rows to #ebe9e0.",
+  "responsive": "The colours do not change with width. On the phone sign-in page forest shrinks to a 180px header above the sheet.",
+  "implementation": "Define raw steps first, then roles that point to them: background, surface, second surface, three text levels, rule, accent, accent text, accent tint. Components use only roles. Keep green 500 for fills and lines and green 600 for green text. Give every status three roles: text, line and fill. A dark theme is hinted at in the stylesheet but was not captured, so design it separately.",
+  "libraries": [],
+  "customize": "Swap forest and lime for another deep and bright pair. Keep all neutrals in one warm hue, one bright action colour per view, and separate values for coloured text and coloured fills.",
+  "a11y_perf": "On paper: ink 14.54:1, second text #4b544c 6.96:1, third text #666d65 4.72:1; #81857d is 3.33:1 and fits borders only. Green text #23703f on the sheet is 6.01:1, #2f8a4e only 4.28:1. Ink on lime is 10.82:1; lime on the sheet is 1.50:1, so never use it for text or lines there. Resting field borders at 1.53:1 need #81857d instead.",
+  "prompt": "Set up colour tokens for a stock-keeping app. Ground: page #f4f1e8, surface #fffefa, second surface #ebe9e0. Neutrals, all in one warm green-black hue, light to dark: #ebe9e0, #e2e0d8, #d9d8cf, #d1d0c7, #bfbfb7, #a4a79e, #81857d, #666d65, #4b544c, #313b34, #16221b. Text roles: main #16221b, second #4b544c, third #666d65; never use lighter steps for text. Greens: tint #eef6ec, #d8efd9, #b9e0bd, #8ccb95, #4fa765, accent #2f8a4e, accent text #23703f, #1e5e38, forest #1e4d36, #153826. Action: lime #b5e06b with #16221b text, hover #a8d65a, press #98c94a; allow one lime button per view, and never use lime for text or lines on a light surface. Navigation and sign-in backgrounds use forest with white titles and #a9c9b4 secondary text. Status sets as text on fill: sky #2d6a9f on #e4effa, amber #8a5a00 on #fdf0d5 with line #f2a93b, red #b8341f on #fce4de with line #e5533c; always add a word or icon. Hairlines #e4dfd2, field borders #81857d. Focus: #2f8a4e border with a 4px #d8efd9 ring. Write raw steps first, then role tokens that point to them, and let components read roles only. Show a sheet with every text and surface pair and its contrast.",
+  "checks": [
+   "Components reference role tokens, not raw hex values",
+   "Each view has at most one lime button",
+   "All text pairs reach 4.5:1",
+   "No status is shown by colour alone"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "color-system-four-print-inks-field-classes",
+  "name": "Four print inks on warm paper, with field classes that swap all roles at once",
+  "category": "color-system",
+  "styles": [
+   "bold-color",
+   "editorial",
+   "retro"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "brand with several products that each need one strong colour",
+   "site that must hold loud colours together with much text"
+  ],
+  "avoid_when": "Avoid for data-heavy apps, where strong grounds compete with status colours, and for brands that already own one main colour.",
+  "purpose": "Lets very strong colours take full sections and still keeps every text readable, because each ground brings its own text tones.",
+  "anatomy": "Base: paper, a darker paper, near-black and two softer inks. Accents: cyan, magenta, yellow and a red that appears only in illustration. On top a role layer: ground, text, second text, muted text, rule, action ground and action text. Section classes, called fields, fill the roles for paper, ink, cyan, magenta and yellow. A fine grain image lies on every field.",
+  "layout": "Colour changes only by full-width section. Most of the page is paper; long pages move from paper to ink, yellow or cyan about once per one to three sections. Magenta takes a full field only for one product.",
+  "typography_color": "Paper #eae9e4, deep paper #dedcd5, ink #121212, ink two #34332f, ink three #5c5b56. Cyan #00f2fd, magenta #ff1f8e, yellow #ffe600, red #e8262b. Ink field: text #f2f1ec, second #d3d2cc, muted #a9a8a2. Cyan field: second text #0e3437. Yellow: #2f2a00 and #4a4200. Magenta: #2a0718 and #3d0a23. Dark magenta for small text on paper: #b0005b.",
+  "spacing": "Not a spacing system. Rules use the text colour of the field at 1px, 2px or 3px.",
+  "motion": "Static tokens. In one pinned scene ink-coloured layers wipe in to change the field.",
+  "hover": "Main action keeps its colour; only an offset plate in a second ink appears behind it.",
+  "responsive": "Same tokens at all sizes. No dark mode; the ink field is a section style, not a theme.",
+  "implementation": "Define raw inks on the root and roles on field classes. Components read only roles, so a button is cyan on paper and ink, and near-black on cyan, yellow and magenta, without variants. Tint second text towards the hue of the ground instead of using transparent black. Put the grain in one variable as a small repeating WebP.",
+  "libraries": [],
+  "customize": "Safe: replace the three accents with other flat inks and derive new text tones for each. Keep a warm paper instead of white, one action colour per field and only one accent as ground per section.",
+  "a11y_perf": "Measured pairs: #5c5b56 on paper 5.6:1, #0e3437 on cyan 9.7:1, #2f2a00 on yellow 11.4:1, #2a0718 on magenta 5.1:1. #ff1f8e on paper is only 3:1, so use it there for shapes, not for small text. Large saturated grounds are tiring; keep magenta short.",
+  "prompt": "Create a colour system built from print inks. Raw tokens: paper #eae9e4, deep paper #dedcd5, ink #121212, ink-2 #34332f, ink-3 #5c5b56, cyan #00f2fd, magenta #ff1f8e, yellow #ffe600, red #e8262b for illustrations only, and dark magenta #b0005b for small marks on paper. Role tokens: --bg, --fg, --fg-2, --fg-3, --line, --action-bg, --action-fg. Five section classes set the roles. Paper: bg paper, fg ink, fg-2 #34332f, fg-3 #5c5b56, action cyan with ink text. Ink: bg #121212, fg #f2f1ec, fg-2 #d3d2cc, fg-3 #a9a8a2, action cyan with ink text. Cyan: fg ink, fg-2 #0e3437, action ink with light text. Yellow: fg ink, fg-2 #2f2a00, fg-3 #4a4200, action ink with light text. Magenta: fg ink, fg-2 #2a0718, fg-3 #3d0a23, action ink with light text. Components may read role tokens only, never raw inks. Each field also carries a faint repeating grain image. Use full-width fields: paper for most sections, one ink field every two or three sections, one yellow or cyan field per long page, magenta only for one product. Never place two accent fields side by side. No gradients, no tints of the accents, no shadows on fields. Check each text pair against 4.5:1.",
+  "checks": [
+   "Components contain no raw colour values",
+   "Every text and ground pair in the five fields reaches 4.5:1",
+   "The main button changes from cyan to ink by field class alone",
+   "No two accent fields touch each other on a page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "color-system-one-accent-per-product-line",
+  "name": "Accent-per-product colour system on a neutral slate base",
+  "category": "color-system",
+  "styles": [
+   "light",
+   "bold-color",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "docs",
+   "dashboard",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "suite with four to seven sibling products",
+   "documentation where each product needs a stable visual code"
+  ],
+  "avoid_when": "Avoid when the products share one page and one call to action; several accents then compete for the same click.",
+  "purpose": "Lets a visitor tell products apart by colour on every page while the neutral base and the brand cyan keep the suite together.",
+  "anatomy": "Three layers. Base: grey text and surfaces. Brand: a cyan to teal gradient for global actions and headings. Product accents: green, orange, cyan, indigo and sky, each used as a full kit of five parts: 50-level surface, 200-level border, 500 to 600 gradient for icon and button, 700-level text, and 900-level hero tint.",
+  "layout": "No fixed layout. Usage rule seen across pages: a mixed grid shows all accents at once, one per card; a product page uses only its own accent plus the brand button in the header.",
+  "typography_color": "Text #111827 title, #4b5563 body, #6b7280 caption. Brand #0891b2 to #14b8a6. Green #ecfdf5 / #a7f3d0 / #10b981 / #047857 / #064e3b. Orange #fff7ed / #fed7aa / #f97316 / #c2410c / #7c2d12. Cyan #ecfeff / #a5f3fc / #06b6d4 / #0e7490 / #164e63. Reference pages use indigo #312e81 and rose #881337 as hero tints.",
+  "spacing": "Accent borders are 1px or 2px; tinted shadows use the accent at alpha 0.2 with 0 10px 15px -3px on buttons and alpha 0.35 with 0 24px 60px -36px on cards.",
+  "motion": "Static. Hover states reuse the same accent at a stronger alpha.",
+  "hover": "Neutral cards move their border from #f3f4f6 to the 200-level accent; no other colour appears on hover.",
+  "responsive": "The colour roles do not change at any breakpoint.",
+  "implementation": "Define tokens per product: --accent-surface, --accent-line, --accent-from, --accent-to, --accent-text, --accent-deep. Set them with a data-product attribute on the page or card, and let shared components read only the token names. Lint for raw accent hex values in components.",
+  "libraries": [],
+  "customize": "Swap any accent family, but keep all five roles for each one and keep lightness steps matched across families. Do not add a second accent inside one product page.",
+  "a11y_perf": "Colour must not be the only product cue; pair it with the icon and name. White text fails on all the 500 stops (2.43:1 to 2.80:1, and 4.47:1 on indigo), so put button text on 700-level stops: #0e7490 5.36:1, #047857 5.48:1, #c2410c 5.18:1.",
+  "prompt": "Define a colour system for a suite of five products. Base neutrals: #111827 titles, #4b5563 body, #6b7280 captions, #e5e7eb and #f3f4f6 borders, #f9fafb section fill. Brand actions use a gradient from #0891b2 to #14b8a6 and appear in the header on every page. Each product gets one accent family with five roles: surface (50 level), line (200 level), gradient pair for icon tiles and buttons, text (700 level) and deep (900 level) for the end stop of the dark hero gradient. Example green: #ecfdf5, #a7f3d0, #10b981, #047857, #064e3b. Example orange: #fff7ed, #fed7aa, #f97316, #c2410c, #7c2d12. Example cyan: #ecfeff, #a5f3fc, #06b6d4, #0e7490, #164e63. Expose them as CSS variables switched by a data-product attribute, so a card in a mixed grid and a whole product page use the same component code. Buttons take a shadow of 0 10px 15px -3px in their accent at 20% alpha. On a product page use only that accent plus the brand header button. Put white button text on 700-level stops so contrast passes 4.5:1, and always pair the colour with an icon and a name. The roles are the same at 390px and 1440px.",
+  "checks": [
+   "Every product defines the same five colour roles",
+   "Setting data-product on a wrapper recolours the card with no other change",
+   "White button text is at least 4.5:1 on every accent button",
+   "A product page shows only one accent besides the brand button"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ewaybill",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs/error-codes",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "color-system-single-red-eight-greys",
+  "name": "One-red colour system with eight cool greys and role tokens",
+  "category": "color-system",
+  "styles": [
+   "monochrome",
+   "minimal",
+   "light",
+   "dark"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "finance-lending"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "mobile-app",
+   "dashboard"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "brand with one strong colour across site and app",
+   "photo-heavy site that needs quiet interface colours"
+  ],
+  "avoid_when": "Avoid when red must also mean error; choose another error signal or a different action colour first.",
+  "purpose": "Keeps every action recognisable by one colour while greys carry all text, lines and surfaces.",
+  "anatomy": "Three layers of tokens. Raw: one red with five steps, eight greys with a slight blue tint, black, white, one violet for product tags, one teal kept in reserve. Roles: surface light and dark, content strong, primary, secondary, tertiary, border primary and secondary, button and input surfaces. Components read roles only.",
+  "layout": "No layout effect. Usage: white and #fafafc sections, one #100e26 band and a black footer; red appears on buttons, eyebrows, links and icons.",
+  "typography_color": "Red #e31b3b; darker #b6162f, #881023, #5b0b18; lighter #e94962, #ee7689, #f4a4b1. Greys from dark to light: #2d2d32, #505055, #737378, #96969b, #b9b9be, #dcdce1, #f3f3f3, #fafafc. Black #111111 for overlays, #000000 for the footer. Tag violet #4200ff.",
+  "spacing": "Lines use #dcdce1 at 1px; stronger lines #96969b. Red outlines are used for the purchase card and secondary buttons.",
+  "motion": "Static. Colour transitions elsewhere run 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "By stylesheet rule, filled red buttons go to #881023 and their role tokens flip to light text; outlined buttons fill with #e31b3b.",
+  "responsive": "Tokens keep the same values at 390px and 1440px; only type sizes and paddings change.",
+  "implementation": "Define raw values once, then roles as references. When a component sits on a dark or red surface, reassign the role tokens on that wrapper instead of adding colour classes; the source does this for hovered buttons. Test every role pair automatically.",
+  "libraries": [],
+  "customize": "Safe: replace the red family with another strong hue and keep the same steps. Keep the greys slightly cool and keep violet for tags only.",
+  "a11y_perf": "On white: #e31b3b 4.68:1 and #737378 4.72:1 pass; #96969b 2.94:1 fails for text, so use it for lines and disabled items only. On black #e31b3b is 4.49:1; use #e94962 there.",
+  "prompt": "Define a colour system with one brand red and cool greys. Raw tokens: red #e31b3b with darker steps #b6162f, #881023, #5b0b18 and lighter steps #e94962, #ee7689, #f4a4b1; greys 01 to 08: #2d2d32, #505055, #737378, #96969b, #b9b9be, #dcdce1, #f3f3f3, #fafafc; black #111111, white; one tag colour, violet #4200ff. Role tokens: surface-light (grey 08), surface-dark (black), content-primary (grey 01), content-secondary (grey 03), content-disabled (grey 04), border-primary (grey 06), border-strong (grey 04), action (red), action-hover (red dark #881023), action-text (white), link (red), tag (violet). Rules: red marks actions, links, small eyebrows and line icons, never large areas; violet marks product tags only; body text is always a grey; photos carry the rest of the colour. On dark surfaces a wrapper class reassigns the same roles: content-primary becomes grey 08, content-secondary grey 05, link #e94962, border white at 20%. Filled buttons change to #881023 on hover over 150ms; outlined buttons fill with red and switch to white text. Error messages use an icon and text in #b6162f so they differ from actions. Components may read role tokens only. Check that content and link roles reach 4.5:1 on their surfaces.",
+  "checks": [
+   "Components contain no raw hex values",
+   "All text roles reach 4.5:1 on their surfaces",
+   "Violet appears only on tags",
+   "Wrapping a block in the dark class needs no other change",
+   "Errors are recognisable without colour"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/cuba/recharge",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "color-system-tenant-accent-with-override",
+  "name": "Tenant colour system: one brand accent with a per-page override and swatch chips",
+  "category": "color-system",
+  "styles": [
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "saas",
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "dashboard",
+   "booking-service",
+   "real-estate",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "marketplaces that give each seller a branded page",
+   "white-label portals and email templates"
+  ],
+  "avoid_when": "Avoid painting whole sections in a raw tenant colour; one capture has near-black text on a mid brown with weak contrast.",
+  "purpose": "Lets each company or branch have its own colour while buttons, states and text stay readable.",
+  "anatomy": "Company-level brand colour set from a button with a swatch in the page header. Each location card has a chip with its swatch and the source: brand colour (inherited) or own colour (override). On the public page the colour fills one section behind white cards, while platform blue stays on the buttons.",
+  "layout": "Swatch about 17px with radius about 5px in a header button of about 150px by 45px; chip swatch about 13px. Public section is full width with white cards on it.",
+  "typography_color": "Captured tenant colours: teal about #1f6273, violet about #7c3bf0, rust about #b0541a, brown #977957. Chip text about 14px medium #1d2b44 on #f0f1f6. Platform action colour stays #0165ff.",
+  "spacing": "Chip about 30px tall, full radius, about 10px side padding, 7px swatch gap. Header button radius about 14px, 1px border.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Colours do not depend on width; reduce coloured section padding on phones.",
+  "implementation": "Store one hex per tenant and an optional one per page, and resolve page, then tenant, then platform default. From it derive tokens in OKLCH: accent, accent-soft (lightness about 96%), accent-strong (dark enough for white text), and on-accent (black or white by contrast). Set them as CSS variables on the page wrapper from the server so there is no flash. Never let the tenant change status, focus or primary action colours. Reject or adjust colours that cannot reach 4.5:1.",
+  "libraries": [
+   {
+    "name": "culori",
+    "why": "OKLCH conversion and contrast checks when tokens are derived on the server; relative colour syntax in CSS can replace it in current browsers."
+   }
+  ],
+  "customize": "Token names, the default colour and where the accent shows can change. Keep the resolve order, the derived on-accent text and the fixed platform action colour. The yellow and mid grey in the prompt are test values, not captured colours.",
+  "a11y_perf": "Contrast of owner colours is the main risk; test with yellow, mid grey and mid brown. Name the colour source in text, not only by swatch.",
+  "prompt": "Build a tenant colour system for a multi-tenant product. Data: tenant.brandColour (required, default #0165ff) and page.colour (optional). Resolve in this order: page, tenant, default. From the resolved hex derive four tokens on the server and write them as CSS variables on the page wrapper: --accent (as given), --accent-soft (same hue, OKLCH lightness 96%, low chroma, for section backgrounds), --accent-strong (darkened until white text reaches 4.5:1), and --on-accent (black or white, whichever has more contrast on the accent). Use --accent-soft for large areas, --accent-strong for text and small shapes, and raw --accent only for areas without text. Primary buttons, focus rings and status colours always stay platform colours. Management UI: a header button 45px tall, radius 14px, with a 17px swatch (radius 5px) and \"Brand colour\" that opens a popover with 10 presets, a hex field and a live preview card; if a colour fails contrast, show the adjusted version beside it and explain the change. Each page card shows a chip, 30px tall, #f0f1f6, 14px text, with a 13px swatch and the words \"Brand colour\" when inherited or \"Own colour\" when set, plus a reset action. Changing the brand colour updates all inheriting pages. Test with #ffd400, #808080 and #977957. At 390px the popover becomes a bottom sheet and coloured sections keep 32px vertical padding.",
+  "checks": [
+   "Pages without their own colour change when the brand colour changes",
+   "Text on every accent surface reaches 4.5:1 with #ffd400, #808080 and #977957",
+   "Status and primary button colours do not change with the tenant",
+   "No colour flash happens on first paint"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "tokens-paper-stage-two-surface-accent-text-pair",
+  "name": "Two-surface colour tokens with separate accent fill and accent text",
+  "category": "color-system",
+  "styles": [
+   "light",
+   "dark",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "theme-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "dashboard",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "site with alternating light and dark sections",
+   "product that needs a dark theme and event skins from one component set"
+  ],
+  "avoid_when": "Avoid when the brand needs several category colours; one accent cannot separate more than two groups.",
+  "purpose": "Lets every component work on paper, on a dark band and in a skinned theme without rewriting its CSS.",
+  "anatomy": "Page tokens: bg, raise, sink, ink, ink-2, ink-3, line, line-2, grid. Accent tokens: teal for fills, teal-ink for text, teal-soft for tints, ember for warnings. Stage tokens: stage, stage-2, stage-ink, stage-ink-2, stage-line. Button tokens: key-bg, key-fg, key-edge, key-hi.",
+  "layout": "No layout of its own. Tokens sit on the root; a dark section sets the stage tokens, a theme or skin attribute overrides the page tokens.",
+  "typography_color": "bg #f2f0ea, raise #faf9f6, sink #e8e5dc, ink #0b0f15, ink-2 #343b46, ink-3 #5f6570, line rgba(11,15,21,0.1), line-2 rgba(11,15,21,0.19), teal #0aa2b5, teal-ink #056f7d, teal-soft rgba(10,162,181,0.12), ember #e4531f. Stage: #0b0f15, #121822, text #eceae4, muted #9aa1ab, line rgba(236,234,228,0.1).",
+  "spacing": "Shadows are tokens too. Soft: inset 0 1px 0 rgba(255,255,255,0.7), 0 18px 40px -24px rgba(11,15,21,0.35). Float: 0 30px 80px -40px rgba(11,15,21,0.45), 0 2px 6px -2px rgba(11,15,21,0.12).",
+  "motion": "Surface colours change over 300 to 500ms when a cell is hovered or a theme is switched.",
+  "hover": "Cells move from transparent to #faf9f6 over 500ms and their pale numeral changes from rgba(11,15,21,0.19) to #056f7d.",
+  "responsive": "Same tokens at every width; no change at 390px.",
+  "implementation": "Declare tokens on :root, repeat only the changed ones under [data-theme=dark] and under any skin selector. Give each accent two values: a mid-tone for fills and a darker one for text on paper, then a lighter one for text on dark. Derive tints with color-mix so they follow the accent. The hard part is hairlines: use alpha of the ink colour so they stay visible on raised, sunk and tinted surfaces.",
+  "libraries": [],
+  "customize": "Change the accent pair and the warmth of the paper together. Keep three ink levels, two line levels and the fill/text accent split.",
+  "a11y_perf": "#0aa2b5 on paper is too light for small text, so use #056f7d there and dark text #04161a on teal fills. Check ink-3 on sink surfaces. Set color-scheme so native controls follow.",
+  "prompt": "Create a CSS variable colour system with two surfaces and one accent. Page tokens: bg #f2f0ea, raise #faf9f6, sink #e8e5dc, ink #0b0f15, ink-2 #343b46, ink-3 #5f6570, line rgba(11,15,21,.10), line-2 rgba(11,15,21,.19). Accent tokens come in a set: teal #0aa2b5 for fills and progress bars, teal-ink #056f7d for text on paper, teal-soft at 12% for tints, on-teal text #04161a. A warning token #e4531f is only for alert dots and small flags. Dark sections use their own tokens: stage #0b0f15, stage-2 #121822, stage-ink #eceae4, stage-ink-2 #9aa1ab, stage-line rgba(236,234,228,.10). Buttons read four tokens: key-bg, key-fg, key-edge, key-hi, so a skin can recolour them without touching button CSS. Add two shadows only: a soft one at 0 18px 40px -24px and a floating one at 0 30px 80px -40px. Components must never use raw hex values. Provide a dark override and show one example card, one button and one 1px-ruled table row on each surface. Colour changes on hover take 300ms to 500ms.",
+  "checks": [
+   "Component CSS contains no raw colour values",
+   "Small accent text on paper uses the darker accent and passes 4.5:1",
+   "Hairlines stay visible on bg, raise and sink surfaces",
+   "Switching the theme attribute recolours a page with no component change"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

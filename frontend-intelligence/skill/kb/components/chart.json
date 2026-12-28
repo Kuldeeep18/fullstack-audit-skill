@@ -1,0 +1,925 @@
+[
+ {
+  "id": "chart-billing-ruler-actual-vs-rounded-bars",
+  "name": "Time ruler that plays three samples and shows used time against billed time",
+  "category": "chart",
+  "styles": [
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "canvas-2d",
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "canvas-2d",
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "coworking"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "explaining rounding rules",
+   "parking, calls, compute or any time-billed service"
+  ],
+  "avoid_when": "Avoid if usage is billed exactly as used; there is no gap to show.",
+  "purpose": "Makes a rounding rule visible, including the case that costs nothing.",
+  "anatomy": "Heading left, rule text right, a small replay link. A shared axis with ticks each 30 seconds. Three ruled rows: state dot with outcome and \"used, billed\" text at the left, a track with a waveform for used time over a band for billed time, a marker at the end, the charge at the right.",
+  "layout": "Section 1440 by 803px. Rows 1360 by 96px. Track canvas 906 by 56px starting about 275px from the left.",
+  "typography_color": "Heading 58.24px/61.15px. Outcome about 26px weight 500, details 15px. Axis 12.5 to 14px, whole minutes in weight 600. Accent band #f2d32e or its pale tint #fcf3c4.",
+  "spacing": "Section padding 123.84px 0. Rows split by 1px #e9e9e6; vertical tick lines in the same colour.",
+  "motion": "Band grows by scaleX from 0 in 640ms cubic-bezier(0.16, 1, 0.3, 1); the end marker fades in 200ms; the charge rises 11.8px and fades in 360ms. Rows play one after another; a button replays them.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 902px high with 80px padding; text sits above each track.",
+  "implementation": "Draw the waveform on canvas and the band as a scaled element so both share one time scale. Start on intersection and queue rows. Store final values in the HTML, so the animation is only an overlay.",
+  "libraries": [],
+  "customize": "Change unit, samples and scale. Keep one case that rounds up a lot, one that rounds a little and one free case.",
+  "a11y_perf": "Use a table or list with full text values. Canvas is decorative. Reduced motion shows final bars at once.",
+  "prompt": "Build a section that explains billing by rounding. A 58px heading at the left and a 19px three-line rule at the right, then a small \"Play again\" link. Under it a shared axis from 0:00 to 3:00 with labels each 30 seconds, whole units in bold. Then three rows, 96px high, separated by 1px #e9e9e6 rules, 1360px wide. The first 275px of each row holds a state dot, the outcome at 26px and a 15px line such as \"0:17 used, 1:00 billed\". The next 906px is the track with vertical tick lines. In it draw the used time as a small waveform and, behind it, the billed time as an accent band that ends exactly on a whole unit with a short end marker. The right end of the row shows the charge. The third row is a failed attempt with no band and a zero charge. When the section enters, play the rows in order: waveform first, then the band grows by scaleX in 640ms with cubic-bezier(0.16, 1, 0.3, 1), then the marker in 200ms and the charge in 360ms with a 12px rise. At 390px put the text above each track. All values are real text; reduced motion shows the final state.",
+  "checks": [
+   "Each band ends on a whole unit line",
+   "The failed row has no band and a zero charge",
+   "Values are readable without the canvas",
+   "Replay restarts all rows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-card-claim-title-table-source-link-embed",
+  "name": "Chart card with a claim as title, a data table disclosure, a source line and link or embed actions",
+  "category": "chart",
+  "styles": [
+   "editorial",
+   "light",
+   "data-dense"
+  ],
+  "interactions": [
+   "accordion",
+   "copy",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "dashboard",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "any chart in a public report",
+   "dashboard tile that people copy into slides"
+  ],
+  "avoid_when": "Avoid the claim title on live dashboards where the data changes daily; the sentence would become false.",
+  "purpose": "Makes one chart complete on its own: what it says, how it was measured, the numbers and how to cite it.",
+  "anatomy": "White rounded card in five layers: serif title that is a sentence with the finding, grey line with unit and sample, the chart (thick labelled bars with values at the right; an optional two-chip switch above), an accent disclosure \"see the data table\", an optional footnote or tinted \"why\" box, then a hairline and a footer with source at the left and two small accent links at the right (link to chart, embed or CSV).",
+  "layout": "Card width is the content column of about 1000px. Bar rows about 40px apart, label column about 160 to 230px, value column about 70px. Six rows make a card about 470px high.",
+  "typography_color": "Title: serif about 28px/34px in at most two lines at about 60% of the card width. Unit line 16px #777573. Labels and values 14px medium #22201d. Links 13px medium #d64700. Source 13px #777573. Bars: one meaning per colour, #de6c33, #00a2c7, #d6409f; the leading row alone may be #ffc53d.",
+  "spacing": "Card radius 28px, border 1px #e0ddd9, padding about 36px, shadow 0 8px 24px #22201d at 7%. Bars about 20px high on a #efecea track, radius 6 to 999px. Footer 18px above and below the hairline.",
+  "motion": "Static, apart from bars that ease transform over 500ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title takes three or four lines, label columns shrink to about 90px and the footer links wrap under the source.",
+  "implementation": "Build a wrapper component with slots: claim, unit, chart, table, note, source, id. Use details and summary for the table and generate both chart and table from one data array. \"Link to chart\" copies the page address with the card id; \"embed\" copies an iframe snippet. Give every card a stable id.",
+  "libraries": [
+   {
+    "name": "Observable Plot",
+    "why": "Suggested, not detected in the source: optional when a card needs more than HTML bars; it renders plain SVG"
+   }
+  ],
+  "customize": "Chart type and colours are free. Keep the sentence title, the unit line and the footer; without them the card is only a picture.",
+  "a11y_perf": "The table gives screen readers the data. Use figure and figcaption. Confirm copy actions with text, not only with an icon change.",
+  "prompt": "Build a reusable chart card. White, 1px #e0ddd9 border, radius 28px, 36px padding, shadow 0 8px 24px at 7%, as wide as the text column. Layer one: a serif title 28px/34px that states the finding as a full sentence, no wider than 60% of the card. Layer two: a 16px grey line with the measure, the period and the sample size. Layer three: the chart; by default horizontal bars made in HTML, 20px high on a #efecea track, label column 160px at the left and value column 70px at the right, both 14px medium. Use one colour per meaning (#de6c33, #00a2c7, #d6409f) and #ffc53d only for the row that proves the title. Two small pill chips above the chart may switch the data set. Layer four: a details element with an accent summary that opens the same numbers as a table; an optional tinted box explains a surprising result in two lines. Layer five: a hairline, then the source in 13px grey at the left and two 13px accent links at the right: one copies a direct link to this card, one copies an embed snippet or downloads CSV. Show a short text confirmation after copying. Chart and table read the same data array. At 390px let the title wrap, shrink labels to 90px and put the links under the source. Mark it up as a figure.",
+  "checks": [
+   "The title is a full sentence with the result",
+   "Chart and table show identical numbers",
+   "Copy link opens the page at this card",
+   "Unit, period and sample size are visible",
+   "The card is understandable as a screenshot"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-connect-rates-by-country",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-volume-benchmarks",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-funnel-small-multiples-per-hundred",
+  "name": "Funnel small multiples counted per 100, with one highlighted panel",
+  "category": "chart",
+  "styles": [
+   "data-dense",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "telecom",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "blog",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "comparing conversion between regions, teams or channels",
+   "showing that the group with the best first step is not the best at the end"
+  ],
+  "avoid_when": "Avoid with more than about six groups or when absolute volume matters more than rate.",
+  "purpose": "Makes funnels of very different sizes comparable by starting each one at 100.",
+  "anatomy": "Two to four equal cards. Card: serif group name, then four steps; each step has a label at the left, a bold number at the right and a full-width track with a filled part. First step is always 100 and grey. The winning card has a yellow fill, yellow bars and a small flag on its top edge that names why.",
+  "layout": "Three cards of about 300px in a report card of about 1000px, about 14px apart and about 300px high. Steps are about 56px apart.",
+  "typography_color": "Name serif about 20px. Step labels 13 to 14px #555555, numbers 16px bold #22201d. First bar #bebbb8, others #de6c33, track #efecea. Highlight: fill #fff7e0, border #ffc53d, bars #ffc53d, flag #ffc53d with dark text.",
+  "spacing": "Card radius about 18px, border 1px #e0ddd9, padding about 22px. Bars about 14px high, radius 999px. Flag about 26px high, hanging over the top right edge.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px cards stack in one column with the same inner layout; the highlighted card comes last and its flag stays inside the page.",
+  "implementation": "Use a definition list per card and set bar width from one CSS variable with calc(var(--v) * 1%). Keep whole numbers, because \"per 100\" is read as people. Say in the unit line that every group starts at 100 and give the real sample sizes.",
+  "libraries": [],
+  "customize": "Steps (three to five) and hues are free. Keep the same step names and order in all cards, the 100 baseline and only one highlighted card.",
+  "a11y_perf": "Numbers are text, so bars can be aria-hidden. The highlight needs its flag text, not only yellow.",
+  "prompt": "Build a funnel comparison of three groups inside a white report card. Title: a serif sentence with the surprise, for example that the group with the fewest answers has the most long talks. Unit line in grey: counted per 100, with the real sample size per group. Below, three equal cards about 300px wide, 14px apart, radius 18px, 1px #e0ddd9 border, 22px padding. Each card shows the group name in 20px serif and the same four steps from top to bottom. A step has a 14px label at the left, a bold 16px whole number at the right, and under them a bar 14px high, fully rounded, on a #efecea track; bar width equals the number as a percentage. The first step is always 100 and its bar is grey #bebbb8; the others are #de6c33. The winning group is highlighted: fill #fff7e0, border and bars #ffc53d, and a small yellow flag over the top right edge that says what it wins. Highlight one card only. Below the cards put a disclosure with the full table and a hairline footer with the source. At 390px stack the cards with 14px gaps and keep the flag inside the screen. No motion. Hide the bars from screen readers, since all numbers are printed.",
+  "checks": [
+   "Every card starts at 100",
+   "Step names and order are identical in all cards",
+   "Exactly one card is highlighted and it has a text flag",
+   "At 390px cards stack without cutting the flag"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-connect-rates-by-country",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-load-balance-tubes-with-overflow",
+  "name": "Eight tubes that share a daily load, with an overflow tube for tomorrow",
+  "category": "chart",
+  "styles": [
+   "bold-color",
+   "playful",
+   "data-dense"
+  ],
+  "interactions": [
+   "range-slider",
+   "click-toggle"
+  ],
+  "animations": [
+   "canvas-2d",
+   "spring",
+   "count-up"
+  ],
+  "tech": [
+   "canvas-2d",
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "infrastructure",
+   "manufacturing",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "load sharing across mailboxes, trucks, staff or servers",
+   "explaining limits and carry-over"
+  ],
+  "avoid_when": "Avoid with more than about ten units or very different limits.",
+  "purpose": "Shows fair sharing, limits and overflow in one picture that answers to the user.",
+  "anatomy": "Orange field with faint slots. Heading left, text right. One wide slider with the total. Eight tall hatched tubes with a green foot plate that shows \"n of 30\", a name under each, and a separate outlined tube \"tomorrow\". Small cards fall and stack in the tubes. Each tube can be paused. A two-line sentence sums up the result.",
+  "layout": "Section 1440 by 1179px. Eight columns of 141px, 391px high, plus the overflow tube after a gap; canvas 1440 by 556px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Total about 40px weight 600. Plate number about 24px weight 600. Sentence about 26px weight 600.",
+  "spacing": "Tubes about 125px wide, radius about 12px, pale green ground with diagonal lines. Ground #ff7a1a.",
+  "motion": "Cards fall into tubes on canvas; pause buttons react in 140ms, numbers fade in 160ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px eight columns of 47.8px stay side by side; section 974px high.",
+  "implementation": "Share the total in turn between active tubes up to the limit; the rest is overflow. Animate only the difference. Cap the number of drawn cards by stacking.",
+  "libraries": [],
+  "customize": "Change units, limit and names. Keep the overflow visible.",
+  "a11y_perf": "Pause buttons need names and pressed state. Give the result sentence as live text. The canvas is decoration.",
+  "prompt": "Build a load sharing demo on a flat #ff7a1a section with 43px rounded top corners and a faint slot pattern. Header: a 61px heading at the left and a 20px three-line text at the right. Then a slider over the full 1319px width; its label shows the total for the day at 40px. Below stand eight tubes in equal columns of 141px, each 125px wide and 391px high, radius 12px, pale green with diagonal lines, and after a gap one outlined tube labelled Tomorrow. Each tube has a green foot plate with \"n of 30\" and its name under it. When the total changes, small cards drop into the tubes in turn, so that all active tubes differ by one at most. A full tube stops at 30 and everything beyond goes to Tomorrow. Tapping a tube pauses it: it turns grey, its load moves to the others and the button says Resume. A two-line sentence at 26px sums up, for example \"120 today, at most 15 from each\". Draw the cards on a canvas and animate only what changed. At 390px keep eight narrow tubes of 48px and shorten names. With reduced motion set the fill levels at once.",
+  "checks": [
+   "Active tubes differ by at most one item",
+   "No tube goes over its limit",
+   "Paused load moves to the others or to tomorrow",
+   "The summary sentence matches the tubes"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-pair-hatched-volume-solid-result-table",
+  "name": "Two bar cards side by side: hatched volume and solid result, with a table",
+  "category": "chart",
+  "styles": [
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "html-native",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "agency"
+  ],
+  "project_types": [
+   "dashboard",
+   "saas-landing",
+   "crm",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "comparing effort with result per step",
+   "reports that must also be read as numbers"
+  ],
+  "avoid_when": "Avoid with more than about eight rows per card.",
+  "purpose": "Puts volume and quality next to each other, so a big bar with a small result stands out.",
+  "anatomy": "Heading and text. Two white cards with the same three rows: label, bar, value. The first uses blue hatching for sent volume, the second solid green for the rate. Below a disclosure \"see the numbers as a table\" and a sample note. The next section compares periods: three pills and four figure tiles, the first filled with cyan, each with the change against the period before.",
+  "layout": "Cards about 650px each inside 1319px. Rows about 56px apart; bars about 28px high; labels 70px. Figure tiles: one about 395px and three about 290px wide, 215px high.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Card title 17px weight 600. Labels 15px, values 17px weight 600. Tile figure about 56px weight 600, change 15px with the percent in #1c6410.",
+  "spacing": "Card radius about 22px, padding about 35px. Bars radius 0 5px 5px 0. Tiles radius about 16px. Ground #eceef4, second section pale cyan.",
+  "motion": "The bars were not seen growing by themselves, so growth from the left on entry is a suggestion. Blocks rise 22px in 700ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px cards stack; tiles go to two columns.",
+  "implementation": "Plain HTML bars with width by percentage of the largest value in the card. Hatch with a repeating gradient. Use details and summary for the table.",
+  "libraries": [],
+  "customize": "Change metrics. Keep hatched for effort and solid for result across the product.",
+  "a11y_perf": "Values as text beside the bars. The table is the accessible version. Say \"up 38 percent\", not only a colour.",
+  "prompt": "Build a paired bar report on #eceef4. Under a 61px heading and a 20px text place two white cards, about 650px wide, 20px gap, radius 22px, padding 35px. Both have the same row labels in the same order, so rows can be compared across. Each row is 56px: a 15px label in a 70px column, a 28px-high bar with 5px right corners, and the value at the right end in 17px weight 600. The left card shows volume, drawn with diagonal blue lines and a thin outline; the right card shows the rate per 100, drawn in solid green #4cd527. Bars scale to the largest value of their own card and grow from the left once on entry. Below the cards add a native disclosure \"See the numbers as a table\" with the full table and a note with the period. In the next band place three period pills and four figure tiles in one row: the first is wider and filled with cyan #04b4da, the others white, each with a label, a 56px figure and a sentence such as \"Up 38% against the 4 weeks before\". Changing the period updates figures and sentences. At 390px stack the cards and set the tiles in two columns.",
+  "checks": [
+   "Rows of both cards share order and height",
+   "Every bar has its value as text",
+   "The table opens by keyboard",
+   "At 390px cards stack without sideways scroll"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-production-line-river-lanes",
+  "name": "Production line drawn as a river with stage gauges, shift lanes and a loss strip",
+  "category": "chart",
+  "styles": [
+   "bold-color",
+   "data-dense",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "manufacturing",
+   "crm-erp",
+   "infrastructure"
+  ],
+  "project_types": [
+   "erp",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "live view of units passing through ordered production stages",
+   "finding the stage where most units are lost",
+   "comparing a finished batch with one still running"
+  ],
+  "avoid_when": "Avoid for processes that branch or loop, for more than eight stages, or when stages use unrelated units; the shared x-axis is what makes the lanes readable.",
+  "purpose": "Answers three questions in one picture: how many units reached each stage, how far each batch has travelled, and which stage loses the most.",
+  "anatomy": "Panel header (square line badge, line name, product line, then on the right the worst stage in red, an approval chip and a run-state chip). Stage row: label over a large count per stage, with an optional warning line. Water body behind everything: pale stepped surface, mid-blue wave, deep blue field. Thin vertical gauge lines drop from each count through the water. Horizontal batch lanes float in the water, each with a shift pill at the left and a total pill at the end. A darker strip at the bottom repeats the stage columns with units lost. A legend row ends the section; the next production line follows in the same card below a 1px divider.",
+  "layout": "In a 1500px capture the panel is about 1174px wide and sits right of a 270px sidebar. Stage columns are about 143px apart, seven columns on the first line and five wider ones (about 189px) on the second. Water body about 165px tall, loss strip about 48px, legend row about 60px. The chart runs edge to edge in the panel while header and legend keep about 24px side padding.",
+  "typography_color": "Line name about 18px semibold #051628; labels about 13px #647079; stage counts about 24px bold in a slightly condensed grotesque #05121f; the one money figure is blue about #1257a5. Water: surface #9fcff3, wave #60b0ec, field #288cda to #1e7fd2, loss strip #1869c4. Worst-stage count: white bold on a red pill about #cf3a30. Drop icons pale amber. Page #f1f6fc.",
+  "spacing": "Panel radius about 24px, badge 36px with radius about 9px. Finished lane about 30px thick, fully round, soft shadow. Running lane about 14px thick with dots about 6px every 14px. Pills about 28 to 32px tall. Gauge lines about 2px.",
+  "motion": "Static in the capture. Suggested: the running lane grows as units pass a stage over about 600ms ease-out, and its 28px head marker may pulse inside its pale ring about every 2s.",
+  "hover": "No hover change measured. The legend says a lane opens its batch, so give lanes a pointer cursor and a visible focus ring.",
+  "responsive": "Phone layout not captured. Rebuild it as a vertical list at 390px: one row per stage with label, count and loss, and a progress bar per batch above it. Do not shrink seven columns into 350px.",
+  "implementation": "Use one stage scale for everything: x(stage) places the label, gauge line, lane end and loss value. Draw the water as three SVG paths with preserveAspectRatio none, and keep the text in HTML over it so it does not stretch. Lane thickness maps to batch size with a clamp, for example 14 to 32px. The dotted running lane is a repeating radial gradient. Hard part: labels at the head marker collide near the right edge; flip the label to the left when less than 160px remains.",
+  "libraries": [],
+  "customize": "Change the hue, stage names and number of lanes freely. Keep one x-scale for all layers, red only for the one worst stage of a line, and the pale-to-deep order of the water; those carry the meaning.",
+  "a11y_perf": "Give a hidden table with stage, count and lost units. Do not signal the worst stage by red alone; keep the filled pill and the sentence in the header. White figures on the #1869c4 strip pass 4.5:1, but the pale stage labels need checking on white. Stop the pulse under reduced motion.",
+  "prompt": "Build a production-line panel for a plant ERP. Card: white, radius 24px, on page #f1f6fc. Header: 36px rounded-square badge with the line code, line name 18px semibold #051628, product 13px #647079; at the right a sentence naming the worst stage in red, an approvals chip and a run-state chip (13px, pale blue fill #e4f0fb, full radius). Below, one CSS grid column per stage (5 to 7 columns, 140 to 190px each): label 13px, count 24px bold with tabular figures. Behind the lower part place a 165px tall SVG water body: pale stepped surface #9fcff3, wave #60b0ec, field #288cda darkening to #1e7fd2. From each count drop a 2px pale vertical line through the water. Add one lane per batch: finished batches are a white 30px round bar from the first stage to the last with a total pill at the end; a running batch is a 14px translucent track with 6px dots, ending in a 28px white marker with a pale ring at its current stage and a pill with units so far. Under the water add a 48px strip #1869c4 that repeats the columns with units lost and a small drop icon; only the highest loss gets a red filled pill. Close with a legend row 13px. Put several lines in one card as stacked sections with a 1px divider. All layers share one x-scale. Lanes are buttons that open the batch. New progress animates over 600ms ease-out; none under reduced motion. At 390px replace the chart with one row per stage and a progress bar per batch.",
+  "checks": [
+   "Stage count, gauge line and loss value of one stage share the same x centre",
+   "Only one stage per line has the red filled pill",
+   "The running lane ends at the stage the batch has reached",
+   "A text table with the same numbers is available to screen readers",
+   "At 390px there is no sideways page scroll"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:plant-monitoring-console",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "chart-ramp-bars-solid-done-hatched-planned",
+  "name": "Ramp-up bar chart with two sliders, solid past and hatched plan",
+  "category": "chart",
+  "styles": [
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "range-slider",
+   "hover",
+   "drag"
+  ],
+  "animations": [
+   "clip-reveal",
+   "count-up"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "infrastructure",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "warm-up, savings or training plans",
+   "showing how a rate and a cap shape a plan"
+  ],
+  "avoid_when": "Avoid for data with ups and downs; this is for plans that only rise.",
+  "purpose": "Explains a slow start as a plan the user controls.",
+  "anatomy": "Left: heading, text and two sliders with label and value (rise per day, most per day). Right: white card with a very large figure and a sentence for the chosen day, then thirty bars: solid green up to that day, hatched outlines after it. Under it the first day, a hint and the last day.",
+  "layout": "Section 1440 by 922px. Card about 720 by 530px. 30 bars of 16px with 5.76px gaps, 304px high area. Slider width about 415px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Figure about 105px weight 600. Labels 15 to 16px. Bars #4cd527, plan lines in dark green.",
+  "spacing": "Bars radius 3px 3px 0 0. Card radius 22 to 24px, padding about 40px, shadow 0 30px 60px -28px rgba(18,20,43,0.38). Section padding 172.8px 0 216px.",
+  "motion": "Bars change height by clip-path in 320ms cubic-bezier(0.23, 1, 0.32, 1); solid and hatched swap in 140ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px bars keep 30 with 2px gaps; section 864px high; sliders below or above the card.",
+  "implementation": "Each day is min(start + rate * (day - 1), cap). Full-height bars with a clip-path inset set by a variable avoid layout work. Move over the bars, or use a range input, to pick the day.",
+  "libraries": [],
+  "customize": "Change labels and limits. Keep the solid and hatched code for done and planned.",
+  "a11y_perf": "Range inputs with units in the value text. Offer the day as a third slider for keys. The figure is text.",
+  "prompt": "Build a ramp-up planner in two columns on #eceef4. Left: a 61px two-line heading, weight 600, tracking -0.04em, a 20px text and two range sliders, 415px wide: \"Rise per day\" from 1 to 5 and \"Most per day\" from 10 to 50, with the value at the right of each label. The filled part of a slider is solid ink and the rest is hatched. Right: a white card, 720 by 530px, radius 24px, padding 40px, soft shadow. At the top a 105px figure with a short sentence such as \"messages on day 12\". Below, a row of 30 bars in a 304px-high area, 16px wide with 6px gaps and 3px top corners. Bar height is the smaller of start plus rate times days, and the cap. Bars up to the chosen day are solid green #4cd527; later ones show diagonal lines in dark green with no fill. Under the bars print Day 1, \"Drag across the days\" and Day 30. Dragging or hovering over the bars changes the day, the figure and the solid part. Heights change through clip-path in 320ms with cubic-bezier(0.23, 1, 0.32, 1). At 390px keep all 30 bars with 2px gaps and place the sliders under the card. Give the day its own focusable range input.",
+  "checks": [
+   "No bar is higher than the cap",
+   "Solid bars end at the chosen day",
+   "Sliders change the chart while dragging",
+   "At 390px all 30 bars are visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-ranked-bars-hatched-second-part-region-chips",
+  "name": "Ranked bar list with a hatched second part, inline notes and region chips",
+  "category": "chart",
+  "styles": [
+   "data-dense",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "filter",
+   "hover"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "manufacturing",
+   "general"
+  ],
+  "project_types": [
+   "dashboard",
+   "blog",
+   "marketing-site",
+   "internal-tool",
+   "crm"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ranking of 10 to 30 countries, products or people by one rate",
+   "rate with a second, less certain part that must be visible but secondary"
+  ],
+  "avoid_when": "Avoid when parts add up to 100% with more than three segments; use stacked bars with equal fills.",
+  "purpose": "Makes a ranking readable in seconds and separates the real result from the part that only looks like success.",
+  "anatomy": "White card: serif title that states the finding, grey line with unit and sample, filter chips, two-item legend, then one row per item: name, rounded track with a solid bar and a hatched piece directly after it, value at the right. The top item is yellow instead of orange. Small yellow notes sit under two rows.",
+  "layout": "Card fills the 1000px content column. Rows are 42px apart on a 1039px table body: name column about 170px, track about 640px, value about 60px. 24 rows, with extra space where a note follows.",
+  "typography_color": "Names and values 14px medium #22201d. Bars #de6c33, best item #ffc53d, track #efecea, hatch #00a2c7 on white at 45 degrees. Notes 12 to 13px on #fff7e0 with dark amber text #7a5200.",
+  "spacing": "Bars about 20px high, radius 999px on the outer ends (left end 999px 0 0 999px). Chips: pill about 34px high, active filled #de6c33 with white text, others white with 1px #e0ddd9. Card radius 28px, padding about 36px, shadow 0 8px 24px #22201d at 7%.",
+  "motion": "Bars ease transform over 500ms, so they grow from the left when the list is filtered or first shown.",
+  "hover": "No row hover was measured.",
+  "responsive": "At 390px each row keeps one line: name about 90px, a short track, value. Chips wrap in two or three rows and the legend stacks.",
+  "implementation": "A real table with a scaled div per row: transform scaleX from the left for growth, repeating-linear-gradient for the hatch. Filtering toggles rows and leaves the scale unchanged, so lengths stay comparable. The hard part is the join: the hatch must start exactly where the solid bar ends, so set both with percentages of one track.",
+  "libraries": [],
+  "customize": "Colours and notes are free. Keep a fixed 0 to 100 scale, the hatch for the secondary part and one highlighted item.",
+  "a11y_perf": "Values are printed, so colour is not needed to read the chart. Put aria-pressed on chips and announce the row count. Under reduced motion draw the bars at full length at once.",
+  "prompt": "Build a ranked bar chart card in HTML and CSS. White card, radius 28px, 36px padding, soft shadow 0 8px 24px at 7%. Title: serif 26px in two lines, stating the finding; below a grey 16px line with unit and sample size. Then filter chips (34px pills; active is filled #de6c33 with white text, the rest are outlined) and a legend with two swatches: solid and hatched. Then 24 rows, 42px each, in three columns: name 170px in 14px medium, a track, and the value right-aligned 60px. The track is 20px high, #efecea, fully rounded, on a fixed 0 to 100% scale. A solid bar in #de6c33 shows the main rate; directly after it a hatched piece (45-degree #00a2c7 lines on white) shows the secondary rate. The best row uses #ffc53d. Under one or two rows place a small note pill, 12.5px dark amber on #fff7e0, that explains the number. When the card enters the view or a chip changes, bars grow from the left with transform over 500ms. Filtering hides rows but never changes the scale. At 390px keep one line per row with a 90px name and wrap the chips. Use a table in the markup, print all values as text, and skip the growth under reduced motion.",
+  "checks": [
+   "The scale stays 0 to 100% in every filter state",
+   "The hatched part starts exactly at the end of the solid bar",
+   "Every row prints its value as text",
+   "Only one row uses the highlight colour",
+   "At 390px rows do not wrap"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-connect-rates-by-country",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-ranked-blocks-change-places-by-metric",
+  "name": "Ranked name blocks that change size and place when the metric changes",
+  "category": "chart",
+  "styles": [
+   "bold-color",
+   "playful",
+   "data-dense"
+  ],
+  "interactions": [
+   "filter",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide",
+   "scale"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "comparing four to seven clients, reps or products",
+   "a metric switch that must be felt"
+  ],
+  "avoid_when": "Avoid with more than eight entries or near-equal values. Label clipping was visible in a capture; move the name out of a bar that is too short.",
+  "purpose": "Shows that the leader depends on what you count, and lets visitors see the order change.",
+  "anatomy": "Heading and text left, metric pills right. Under them, stacked rounded blocks in client hues, from largest to smallest. Width and height both follow the value. A block holds the name, or only an initial when short; the value stands to its right, with a detail line for the first one.",
+  "layout": "Section 1440 by 1154px. Rows 1319px wide with heights of 153, 127, 106, 88 and 73px, about 0.83 of the row above.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Block text scales with the block, about 75px in the first and 40px in the last, weight 600. Pills 15px weight 600.",
+  "spacing": "Block radius about a fifth of its height, row gap about 12px. Section padding 155.5px 0 181.4px. Pills 44px high.",
+  "motion": "Blocks move by transform in 260ms cubic-bezier(0.23, 1, 0.32, 1); labels fade in 180ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 836px high; five rows stay, with smaller type and initials for most.",
+  "implementation": "Sort by metric and set position and scale by CSS variables; animate transform, not width, and counter-scale the text or place it outside the scaled part. Row height comes from rank, block width from value.",
+  "libraries": [],
+  "customize": "Change metrics and hues. Keep the hue fixed to the client, not to the rank.",
+  "a11y_perf": "Bigger in both directions exaggerates differences, so print the values. Use a list with real order. Announce the new leader once.",
+  "prompt": "Build a ranking chart on #eceef4 for five clients. Header: a 61px heading with a 20px text at the left and four metric pills, 44px high, at the right; the active pill is dark. Below, five full-width rows with heights 153, 127, 106, 88 and 73px by rank and 12px gaps. In each row draw a rounded block in the fixed hue of the client: red, green, pink, blue, yellow. The block is as high as its row and as wide as its value relative to the largest, with a minimum of a square. Print the client name inside in weight 600 at about half the block height; if it does not fit, print the initial and keep the full name for screen readers. Print the value to the right of the block in the same size, and for the first place add one 16px detail line. When another metric is picked, sort again: blocks slide to their new rows and change size in 260ms with cubic-bezier(0.23, 1, 0.32, 1), values and names swap with a 180ms fade. Use an ordered list so the reading order is the rank. At 390px keep five rows, cut heights to about 60 percent and show initials when needed. Note the period of the data below.",
+  "checks": [
+   "Picking a metric changes the order",
+   "A client keeps its colour in every order",
+   "No name is cut off inside a block",
+   "Values are printed as text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "chart-three-tinted-pattern-columns-stacked-lines",
+  "name": "Three tinted columns that group items by pattern with thin stacked bars",
+  "category": "chart",
+  "styles": [
+   "data-dense",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "dashboard",
+   "blog",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "showing that many items fall into a few types",
+   "segment comparison where each segment has a different key number"
+  ],
+  "avoid_when": "Avoid when the groups overlap or when readers must compare items across groups precisely.",
+  "purpose": "Explains a classification: each column names a pattern, shows three examples and highlights only the part that defines the pattern.",
+  "anatomy": "One shared legend on top, then three tinted panels. Panel: small coloured group name, two-line serif statement, tiny capitals label for the highlighted measure, three examples with name, highlighted value in the group colour and a thin five-part stacked bar, then two or three lines of explanation.",
+  "layout": "Panels about 300px wide and about 440px high in three equal columns with about 14px gaps inside a chart card of about 1000px. Statement area has a fixed height so the bars start on one line.",
+  "typography_color": "Panel tints: #fff1ea, a pale blue and a pale pink. Group name 13px in the darker group hue. Statement serif about 20px. Measure label 12px/16px capitals #777573, tracking 0.48px. Values 14px bold in the group hue. Segments: #de6c33 person, #00a2c7 machine, grey #bebbb8 no answer, #d6409f rejected, light grey #dcd9d6 other.",
+  "spacing": "Panel radius about 18 to 24px, padding about 24px. Stacked bars about 9px high, radius 999px on the outer ends, about 26px between examples.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px panels stack in one column and the legend wraps to three lines.",
+  "implementation": "CSS grid with subgrid rows for name, statement, label, examples and text, so the parts line up. Every stacked bar is a flex row of spans with percentage widths and one shared colour map. The hard part is discipline: the highlighted value must always be the segment named in the measure label.",
+  "libraries": [],
+  "customize": "Hues and group count (two to four) are free. Keep one legend, one highlighted measure per group and equal bar order.",
+  "a11y_perf": "Thin bars in five colours are hard to read alone; print the key value and offer a table. Check pink and blue value text for 4.5:1 on their tints.",
+  "prompt": "Build a pattern chart inside a white report card. Top: a serif title that names how many patterns exist, a grey unit line and one legend with five small swatches. Below, three panels in equal columns, about 300px each, 14px apart, radius 20px, 24px padding, each with its own pale tint: peach, pale blue, pale pink. Every panel has the same rows, aligned across the three: a 13px group name in the darker group hue; a serif statement 20px/26px in up to two lines; a tiny capitals label, 12px grey, naming the measure that defines this group; three examples; and two or three lines of 14px text. An example has its name in 14px bold at the left, the key value in 14px bold in the group hue at the right, and below them a 9px stacked bar with five segments in a fixed order and fixed colours: #de6c33, #00a2c7, #bebbb8, #d6409f, #dcd9d6. All bars share the same 100% width. Footer: a hairline, one clarifying note and links to copy or embed. At 390px stack the panels, wrap the legend and keep the rows inside each panel. Print the key values as text and add the full numbers in a table behind a disclosure. No motion and no hover states.",
+  "checks": [
+   "Segment order and colours are the same in all nine bars",
+   "The printed value equals the segment named in the label",
+   "Bars start on one line across the three panels at 1440px",
+   "At 390px panels are stacked and readable"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-connect-rates-by-country",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-ab-share-slider-recolours-forty-cards",
+  "name": "A/B split shown as forty small cards that change colour with a slider",
+  "category": "chart",
+  "styles": [
+   "bold-color",
+   "data-dense"
+  ],
+  "interactions": [
+   "range-slider"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "A/B tests, traffic splits and quotas",
+   "showing a share as people instead of a percentage"
+  ],
+  "avoid_when": "Avoid for more than three variants or for shares below 2.5 percent, which one card cannot show.",
+  "purpose": "Makes a split concrete: each card is a person who gets A or B.",
+  "anatomy": "White card: two lines, A and B, with a coloured letter square and a sample subject with merge fields; under it forty small cards in ten columns, red for A and yellow for B, mixed and not in blocks. Beside it: heading, text and a slider for the share. The pale red ground has a pattern of the letters A and B.",
+  "layout": "Section 1440 by 740px. Card about 720px wide. Ten columns of 55px, 37px high, 10px gaps, four rows.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Subject about 20px weight 500; merge fields Geist Mono #ad2004 on #ffe4dc. Ground #ffe4dc.",
+  "spacing": "Mini cards radius 16 percent by 24 percent. Letter squares about 28px, radius about 6px. Card radius about 24px.",
+  "motion": "Mini cards change by transform and background in 520ms  The exact transform was not captured; a turn on the vertical axis is a suggestion.cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px ten columns of 27.6px with 4px gaps; section 641px high.",
+  "implementation": "Give each card a fixed threshold from a shuffled order; it is A if the threshold is below the share. This keeps the mix even and changes as few cards as possible.",
+  "libraries": [],
+  "customize": "Change hues and subjects. Keep the mixed order, because it shows that the choice is random.",
+  "a11y_perf": "Print the share in numbers. Red and yellow differ in lightness, but add the letters in a legend. Do not announce each card.",
+  "prompt": "Build a split test demo on a #ffe4dc section with a faint pattern of the letters A and B. Left: a white card, about 720px wide, radius 24px, soft shadow, padding 40px. Its first two lines show the variants: a 28px square with the letter, red #fc3711 for A and yellow #fee203 for B, and a sample subject line at 20px; variable parts are set in a monospaced face on a pale red ground. Under them is a grid of forty small cards, ten columns of 55px, 37px high, 10px gaps, each drawn as a tiny letter with a white dot and a dark bar. Right: a 61px heading, weight 600, tracking -0.04em, a 20px text and a range slider \"Share of people who get A\" from 0 to 100 in steps of 5, with both shares printed. Give every small card a fixed random threshold. When the slider moves, a card is red if its threshold is below the share, otherwise yellow, so the colours stay well mixed and only the needed cards change. A change turns the card over in 520ms with cubic-bezier(0.23, 1, 0.32, 1). At 390px keep ten columns of 27px with 4px gaps and put the slider directly under the grid.",
+  "checks": [
+   "The number of A cards matches the share",
+   "Colours are mixed and not in blocks",
+   "Moving the slider one step changes only a few cards",
+   "Both shares are printed as numbers"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-admission-funnel-centred-bars-segments",
+  "name": "Conversion funnel with centred bars, stage rates and segment switch",
+  "category": "chart",
+  "styles": [
+   "dark",
+   "technical",
+   "data-dense"
+  ],
+  "interactions": [
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "color-shift",
+   "count-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "general",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "crm",
+   "dashboard",
+   "saas-landing",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "enquiry to admission or lead to sale",
+   "recruiting or onboarding steps by group"
+  ],
+  "avoid_when": "Avoid when stages are not a strict sequence, or when values differ by more than about 50 times; small bars vanish.",
+  "purpose": "Shows where people drop out and lets the viewer compare groups with one click.",
+  "anatomy": "Three-part switch on top (one per course). Panel: small title \"enquiry to admission\", total rate at the right in accent. Four rows: stage label, centred bar, value. Under the rows one line with the rate of each step. Below: two small cards, one with a seat count and a tick bar, one with a message example.",
+  "layout": "Rows are a grid of 88px, flexible, 48px (76px and 44px on phones) with 10px gap; rows 26px high with 8px between them. Panel inner width 564px in a window about 640px wide.",
+  "typography_color": "Labels about 13px #d2deeb, last stage w650 #f5f9fe. Values about 13px w650 tabular at the right. Total rate about 20px w700 #74e4f0. Bars from dark teal to bright #2bcbdc towards the final stage.",
+  "spacing": "Bars are about 26px high with 4px radius. Switch segments have 6px 8px padding and 8px radius inside a dark track.",
+  "motion": "Bar widths change over 1s cubic-bezier(0.16, 1, 0.3, 1) when the segment changes; colours over 0.5s; segment state over 0.3s cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "An inactive segment goes to #0f2b4a fill and text from #d2deeb to #f5f9fe.",
+  "responsive": "At 390px the inner width is 286px and the label column shrinks to 76px; everything else stays.",
+  "implementation": "Bars are divs with a width in percent of the first stage and margin-inline auto. Animate transform scaleX for long lists, or width for four rows as here. Compute step rates from the data so they never differ from the bars.",
+  "libraries": [],
+  "customize": "Stages (3 to 6), groups and colour ramp. Keep bars centred, values in one column and the brightest colour on the last stage.",
+  "a11y_perf": "Use a table or a list with text values; the bars are decoration. Segments follow the tabs or radio pattern. No bar growth under reduced motion.",
+  "prompt": "Build a funnel panel for a dark app window, inner width 564px. On top a three-part segment switch in a dark track: active part white with dark text, others #d2deeb, 8px radius, 13px text. Below a panel with a header row: \"Enquiry to admission\" at 10px uppercase left and the total rate, for example \"25.2%\", at 20px weight 700 in #74e4f0 right. Then four rows, each a grid of 88px, flexible, 48px with 10px gaps: stage label at 13px, a horizontally centred bar 26px high with 4px radius, and the value at 13px weight 650 in tabular figures, right-aligned. Bar width is the value divided by the first value. Colours go from a dark teal for the first stage to #2bcbdc for the last. The last row has bold text. Under the rows one 10px line lists the rate of each step. A click on another segment changes all data; bars grow or shrink over 1s cubic-bezier(.16,1,.3,1) and numbers change at once. Data with labels is a real table for screen readers. At 390px the first column is 76px and the last 44px. Under reduced motion bars change without animation. Mark sample values as an example.",
+  "checks": [
+   "Bar widths match the values",
+   "Step rates are computed from the same data",
+   "Values align in one column",
+   "Segment switch works with the keyboard"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gauge-arch-of-tiles-flips-to-show-rate",
+  "name": "Arch of tiles with a needle that flips tiles as the rate grows",
+  "category": "chart",
+  "styles": [
+   "playful",
+   "data-dense"
+  ],
+  "interactions": [
+   "drag",
+   "range-slider"
+  ],
+  "animations": [
+   "canvas-2d",
+   "flip-3d",
+   "count-up"
+  ],
+  "tech": [
+   "canvas-2d",
+   "svg",
+   "js-vanilla"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "win rate, completion or occupancy with a small base",
+   "teaching what one more success changes"
+  ],
+  "avoid_when": "Avoid when the base is above about 100 items; tiles stop being countable.",
+  "purpose": "Turns a percentage into countable items, so one more win has a visible size.",
+  "anatomy": "Heading and text. A half ring made of three rows of tiles, one per closed deal, lost ones as orange hatching. A needle with a round handle sits at the left end; dragging it flips tiles to the won colour. In the middle a giant percentage and \"n won of 45 closed\". End labels: won at left, lost at right.",
+  "layout": "Section 1440 by 1138px, canvas 1234 by 636px. 45 tiles in 3 rows of 15.",
+  "typography_color": "Percentage about 210px weight 600, tight, #12142b. Sub line 20px weight 500. Labels 17px weight 600.",
+  "spacing": "Tiles about 80 by 50px, radius about 9px, small gaps. Section padding 172.8px 0 138px.",
+  "motion": "Tiles near the needle lift, turn and fall to the other face while dragging; the handle scales in 220ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 645px high; the arch fills the width and the number shrinks with it.",
+  "implementation": "Lay tiles on arcs by angle and row. Keep a turn value per tile that follows its target with a small delay by distance. Use a native range input for value and keys, and draw on canvas.",
+  "libraries": [],
+  "customize": "Change the count and wording. Keep one tile equal to one real item.",
+  "a11y_perf": "The range input needs the label and value text \"2 percent, 1 won of 45\". Canvas is hidden from assistive technology.",
+  "prompt": "Build a rate gauge from countable tiles. Under a 61px heading and a 20px text, draw a half ring on a canvas, about 1234 by 636px. It has 45 rounded tiles in three concentric rows of 15, each about 80 by 50px, turned to follow the arc. A tile stands for one closed item. Lost tiles have an orange outline with diagonal lines, won tiles are solid green. A thin dark needle with a round white handle starts at the left end. Dragging the handle along the arc flips the tiles it passes: they lift, turn over and land with a slight delay by row, so a small wave runs along the arch; dragging back turns them again. In the open middle print the rate at about 210px, weight 600, very tight, with a 20px line such as \"9 won of 45 closed\" below it. Label the ends of the arch Won and Lost, and add a small sample-data note. Drive everything from a hidden but focusable range input from 0 to 45, so arrow keys change one item at a time. At 390px fit the arch to 350px and the number to about 72px. With reduced motion change the tiles without the turn.",
+  "checks": [
+   "The percentage equals won tiles divided by all tiles",
+   "Arrow keys change one tile at a time",
+   "Lost and won differ by pattern and colour",
+   "At 390px the number fits inside the arch"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gauge-tick-dial-slider-auto-stop-state",
+  "name": "Tick dial whose state changes from running to paused at a limit",
+  "category": "chart",
+  "styles": [
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "range-slider"
+  ],
+  "animations": [
+   "color-shift",
+   "count-up"
+  ],
+  "tech": [
+   "svg",
+   "js-vanilla",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "infrastructure",
+   "finance-lending",
+   "manufacturing"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "thresholds, limits and automatic stops",
+   "risk or quota display"
+  ],
+  "avoid_when": "Avoid if there is no limit with a consequence; a number is enough then.",
+  "purpose": "Lets the visitor push a value over the limit and see the product step in.",
+  "anatomy": "Left: heading, text, slider with label. Right: white card with a half circle of 61 ticks, the value in the middle and a state word under it. Longer ticks mark the main steps. Past the limit the ticks turn red, the ground of the card tints and a message says the campaign is paused.",
+  "layout": "Section 1440 by 750px. Text column 530px. Card about 575 by 360px. Slider block 416 by 69px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Value about 80px weight 600, state 16px. Active ticks #4cd527, idle about #d9d9de, over the limit #fc3711.",
+  "spacing": "Ticks about 3px wide with round ends. Card radius about 24px. Section padding 172.8px 0 216px.",
+  "motion": "Tick stroke changes in 120ms, card ground in 320ms, message in 120ms with a small move.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 719px high, gaps 14.4px.",
+  "implementation": "Draw 61 lines by rotating one line about the centre in SVG. Set the class of each by comparing its value with the slider. Render the state word from the same comparison.",
+  "libraries": [],
+  "customize": "Change range, limit and words. Mark the limit on the dial.",
+  "a11y_perf": "The state is a word, not only a colour. Announce the state change once, not each value.",
+  "prompt": "Build a limit dial section in two columns on #eceef4. Left, 530px wide: a two-line 61px heading, weight 600, tracking -0.04em, a 20px text that names the limit and what happens there, and a range slider, 416px wide, for the rate from 0 to 6 percent in steps of 0.1. Right: a white card, 575 by 360px, radius 24px, soft shadow, with an SVG half circle of 61 ticks. Ticks are 3px wide with round ends, every tenth one is longer, and the tick at the limit, 3 percent, has a small label. In the middle print the value at 80px, weight 600, and below it the state at 16px, for example \"Sending\". Ticks up to the value are green #4cd527, the others light grey; each change takes 120ms. At 3 percent and above, active ticks turn red, the card ground becomes a pale red in 320ms, the state says \"Paused\" and one sentence gives the reason and the next step. Moving back below the limit does not restart by itself: show a \"Resume\" button, since that is how the product works. At 390px stack the text over the card and keep the slider between them. Announce only the change of state.",
+  "checks": [
+   "The state changes exactly at the limit",
+   "State is given as a word",
+   "The limit is marked on the dial",
+   "At 390px slider and dial are both visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ }
+]

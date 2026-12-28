@@ -1,0 +1,820 @@
+[
+ {
+  "id": "calculator-four-sliders-one-oversize-result",
+  "name": "Loss calculator: four sliders in a card and one oversize result number",
+  "category": "calculator-tool",
+  "styles": [
+   "dark",
+   "bold-color"
+  ],
+  "interactions": [
+   "range-slider"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "crm-erp",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "show the cost of missed follow-ups, empty slots or late invoices",
+   "lead-in to a demo with the visitor's own numbers"
+  ],
+  "avoid_when": "Avoid when the formula needs a long explanation or the result is money you cannot justify.",
+  "purpose": "Turns a vague problem into one number that comes from the visitor's own inputs, then offers the next step right under it.",
+  "anatomy": "Dark band with a wavy top and bottom edge. Left: headline that quotes a typical customer sentence and two lines of text. Right: white card with four rows, each with a label at the left, the current value at the right and a slider below. Under both, centred: a huge number, a short bold unit line, a small note that this is an estimate from the inputs, and one pill button.",
+  "layout": "Section 1440 x 868px, padding 76px 24px. Card about 525px wide, rows about 86px high. The result block is centred on the page below the two columns.",
+  "typography_color": "Headline Poppins 44px/50px 800, tracking -1.5px, white. Text 17.5px/26px white. Labels about 16px 600 #1f2339, values 700 #a4520a. Number about 125px 800 #f59332. Band #1b1f38. Slider track #4a4a4a, fill and thumb #f59332.",
+  "spacing": "Card padding about 25px, radius about 20px. Button 51px high, 12px 24px padding, border 2px #1f2339, shadow 4px 4px 0 white at 20%.",
+  "motion": "Static. The number follows the sliders at once.",
+  "hover": "Button moves -2px on both axes over 150ms ease.",
+  "responsive": "At 390px one column, padding 54px 18px, headline 28px/32px, section 978px tall; the number sits under the card.",
+  "implementation": "Four native range inputs with an output each. Compute on input, round to whole numbers and format with Intl.NumberFormat. Draw the filled track with a linear-gradient from a custom property set on input. Choose defaults of a typical team so the first number is already meaningful (8 callers x 5 requests x 20% x 7 days gives 56).",
+  "libraries": [],
+  "customize": "Change labels, ranges, formula and unit. Keep three to five inputs, one output and the honest note.",
+  "a11y_perf": "Tie each label to its input and put the unit in aria-valuetext. Announce the result politely and not on every pixel; wait 300ms. Thumb at least 24px on touch. Use tabular figures so the number does not jump.",
+  "prompt": "Build a problem calculator on a dark band (#1b1f38), padding 76px 24px. Left: a quote-like headline at 44px/50px weight 800 in white and two lines of 17.5px text. Right: a white card, 525px wide, radius 20px, padding 25px, with four sliders. Each row has a 16px label at the left, its value in bold burnt orange at the right and a native range input below with a 4px track, orange fill and a 16px round thumb. Inputs: [team size], [events per person per day], [share lost, %], [working days]; choose defaults of a typical team. Centred under both columns show the product of the four as one huge number, 125px weight 800 in #f59332, then a 17px bold unit line \"[things at risk]\", a 13px note \"An estimate from your inputs, not our data\" and one pill button 51px high with the next step. Update the number at once while dragging, use whole numbers and tabular figures, and do not animate it. At 390px stack: headline 28px, card, number, button, with 54px 18px padding. Every slider works by keyboard and speaks its value with its unit.",
+  "checks": [
+   "The result is correct for the default values on load",
+   "All sliders work with arrow keys",
+   "The note about the estimate stands next to the number",
+   "At 390px the number does not overflow for its largest value"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "calculator-log-slider-plan-recommender",
+  "name": "Pricing hero with a logarithmic volume slider that picks the plan",
+  "category": "calculator-tool",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "minimal"
+  ],
+  "interactions": [
+   "range-slider",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "pricing pages where plans differ mainly by volume",
+   "credit or usage packs that span several orders of magnitude",
+   "letting visitors qualify themselves before a plan table"
+  ],
+  "avoid_when": "Avoid when plans differ by features rather than quantity, or when there are only two plans; a plain comparison is faster to read.",
+  "purpose": "Turns \"which plan do I need\" into one question about quantity, then answers with a single plan, its price and its unit cost.",
+  "anatomy": "Two columns. Left: small pill badge with a dot, three-line heading, short paragraph, then three outlined chips with icons that state the trial terms. Right: white calculator card. Inside, in order: icon plus question, live quantity as the largest number with a small unit, slider, four scale labels, one toggle with a sentence label, and a dark result panel with eyebrow, plan name, price line, unit price and a full-width white button.",
+  "layout": "Content width about 1350px in a 1500px capture. Card about 612px wide by 511px tall, right-aligned; text column about 610px, vertically centred against the card. Result panel about 551px by 214px. Slider track about 551px wide.",
+  "typography_color": "Geometric sans close to Plus Jakarta Sans. Heading about 76px, line height about 1.0, weight 600, tight tracking, #06122a. Paragraph about 22px #3f4a63. Quantity about 58px weight 800 #061230, unit about 17px grey. Question about 18px semibold. Panel #061230 with a corner glow about #242a66; plan name about 24px white bold, eyebrow about 12px caps pale blue, unit price about 14px pale cyan. Page about #f3f6fa with a lavender glow about #dee4f6 and a faint dot grid behind the card.",
+  "spacing": "Card radius about 32px, padding about 31px, 1px pale border, wide soft shadow. Panel radius about 26px, padding about 18px. Track about 8px tall, thumb about 28px white with a pale ring of about 4px. Toggle about 49px by 29px. Button about 49px tall, full radius. Chips about 39px tall, 9px apart.",
+  "motion": "Static in the capture. The number, fill and result panel clearly depend on the slider value. Suggested: update the number at once, crossfade the plan name over 150ms only when the plan changes.",
+  "hover": "No hover change measured. Suggested: thumb ring grows from 4px to 8px, button arrow moves 3px right over 150ms.",
+  "responsive": "Phone layout not captured. Suggested at 390px: one column, text first, heading 40px, card full width with 20px padding, quantity 44px, scale labels kept at four.",
+  "implementation": "Use a native range input from 0 to 1000 and map it to a log scale: value = min * (max / min) ** (t / 1000). The capture fits this: 20,000 on a 1k to 1M scale sits at about 43% of the track. Snap the result to friendly steps such as 1, 2, 5 times a power of ten. Keep the plans in one array with limit, price and duration, and pick the first plan whose limit covers the value and the toggle. Paint the filled part with a gradient that stops at a CSS variable for the percentage. Set aria-valuetext to the formatted number, because the raw value is meaningless.",
+  "libraries": [],
+  "customize": "Range, labels, unit, toggle question and plan data are free. Keep the log mapping, the single recommended plan and the dark result panel; the contrast of the panel tells the visitor the answer has arrived.",
+  "a11y_perf": "Give the slider a visible label and aria-valuetext. Put the plan name and price in a polite live region, debounced by about 400ms so screen readers are not flooded. Make the thumb hit area at least 44px on touch. Offer a number field as an alternative for exact amounts.",
+  "prompt": "Build a pricing hero with a volume calculator. Container 1350px, two columns, vertically centred. Left, about 610px: pill badge, heading 76px/1.0 weight 600 #06122a in three lines, paragraph 22px #3f4a63, then three white outlined chips 39px tall with icons for trial terms. Right: white card 612px wide, radius 32px, padding 31px, 1px pale border, wide soft shadow, over a lavender glow and faint dot grid. In the card: question label 18px semibold with a 30px pale blue icon box; live quantity 58px weight 800 with a 17px grey unit; a range slider with an 8px track, blue to violet fill (#3c6cd8 to #5a60d2), 28px white thumb with a 4px pale ring; four labels at even log positions (1k, 10k, 100k, 1M); one 49 by 29px teal switch #0096c0 with a sentence label. Below, a dark panel #061230, radius 26px, padding 18px, corner glow #242a66: caps eyebrow 12px, plan name 24px bold white, price line with quantity and duration, unit price 14px pale cyan, then a full-width white pill button 49px tall naming the plan. Map the slider with value = min * (max/min) ** t and snap to 1, 2 or 5 times powers of ten. Choose the smallest plan that covers the value and the switch. Announce the result politely after 400ms. At 390px stack the columns, heading 40px, card padding 20px, quantity 44px. Arrow keys move one friendly step.",
+  "checks": [
+   "20,000 on a 1k to 1M scale sits between 40% and 46% of the track",
+   "The plan, price and unit price always match the shown quantity",
+   "Arrow keys change the value by one friendly step and aria-valuetext reads the formatted number",
+   "At 390px the card is full width and nothing scrolls sideways"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:lead-extraction-saas",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "calculator-roi-three-steps-stepper-fields-benchmark-chips",
+  "name": "Three-step ROI calculator with stepper fields, unit labels and benchmark chips",
+  "category": "calculator-tool",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "multi-step",
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "free savings or return calculator as a lead page",
+   "estimate where visitors do not know one of their own numbers"
+  ],
+  "avoid_when": "Avoid when the result needs only two inputs; show one card with a live result instead.",
+  "purpose": "Gets a believable business estimate in a minute by pre-filling every field and by offering industry values for the number most people do not know.",
+  "anatomy": "Centred head with a small line, a light serif title with an italic accent phrase and one line. A white progress card with three numbered circles joined by lines. A white form card: serif title, grey note, a two-column grid of fields (select, number fields with unit and up/down buttons, a monthly or annual switch in the label row), a row of three benchmark chips, a tinted source note, and a next button at the lower right that names the next step.",
+  "layout": "Section 1440x1072px on #f6f5f3, padding 150px 0 40px. Cards about 980px wide, centred. Form columns 455px each. Fields about 44px high.",
+  "typography_color": "Title: light serif 54px/64px weight 300, tracking -1.2px, black, phrase in italic #de6c33. Field labels 13px semibold #22201d. Values 14 to 16px medium. Units 12px #84827f. Chips 12px medium. Source note about 13px #22201d with bold accent ranges #9c4719.",
+  "spacing": "Cards: radius 24px, border 1px #dcd9d6, padding about 28px. Fields radius 12px. Chips: pill, padding 6px 12px; active fill #fbeee6, border #de6c33, text #9c4719. Focus ring 4px #de6c33 at 16%. Next button is a filled pill about 190px wide.",
+  "motion": "The active step fades up once over 300ms ease. Field border and ring ease over 180ms, chips over 150ms.",
+  "hover": "Up and down buttons change from transparent with #84827f to fill #f6f5f3 with #22201d.",
+  "responsive": "At 390px the section is 1456px high with 110px top padding, title 32px/40px, fields in one column, the three circles stay in one row and the next button fills the width.",
+  "implementation": "One state object, one pure function for the result and three fieldsets of which one is shown. Chips write their value into the rate field and stay selected while the values match. Use inputmode decimal and type text with your own formatting, because native number fields change on wheel scroll. Keep results in the address so they can be shared.",
+  "libraries": [],
+  "customize": "Fields, defaults and steps (two to four) are free. Keep sensible pre-filled values, printed units and a visible source for every benchmark.",
+  "a11y_perf": "Move focus to the step title on change and announce \"step 2 of 3\". Up and down buttons need names and at least 24px targets; the source ones are small. Skip the fade under reduced motion.",
+  "prompt": "Build a three-step return-on-investment calculator on a #f6f5f3 ground. Centre a small line, a light serif title 54px/64px with one phrase in italic #c2571f and one 18px line. Below, a white card 980px wide, radius 24px, 1px #dcd9d6 border, shows progress: three 34px circles with numbers joined by thin lines and 12px labels; the current circle is filled. Under it a second white card, same style, 28px padding, holds the active step: a 26px serif title, a grey note and a two-column grid of fields, 455px each, 44px high, radius 12px, with 13px semibold labels. Number fields show their unit in grey inside the right end and two small up and down buttons. One label row carries a small monthly or annual switch. For the value that visitors rarely know, add three chips: low, industry average and above average; a click fills the field and marks the chip with #fbeee6 and an accent border. A tinted note names the source of the benchmarks. All fields start with sensible values. The filled pill at the lower right names the next step and has an arrow; from step two add a plain back link. A step fades up over 300ms. The last step shows the main result large, three supporting numbers and the formula. At 390px use one column and a full-width button. Keep typed values when going back.",
+  "checks": [
+   "Every field has a default value and a unit",
+   "A benchmark chip fills the field and shows as selected",
+   "Back keeps all typed values",
+   "The mouse wheel does not change numbers",
+   "At 390px fields are in one column and the progress row still fits"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/call-connect-rate-calculator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "module-planner-switch-grid-with-count",
+  "name": "Module planner with switch cells, a live count and one action",
+  "category": "calculator-tool",
+  "styles": [
+   "light",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input"
+  ],
+  "animations": [
+   "color-shift",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "tax-compliance",
+   "manufacturing"
+  ],
+  "project_types": [
+   "saas-landing",
+   "crm",
+   "erp",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "choosing modules or add-ons before a sales call",
+   "scope selection in a quote flow"
+  ],
+  "avoid_when": "Avoid when modules depend on each other in complex ways, or when nothing is done with the selection.",
+  "purpose": "Turns a feature list into an active choice and sends that choice into the sales conversation.",
+  "anatomy": "Left: label, heading, sentence. Right: a panel with a header line \"module planner\" and a count \"03 / 12 selected\". Then a grid of twelve cells with a small switch and a name; selected cells are dark with an accent switch. Footer: hint text left, main button \"plan my modules\" right.",
+  "layout": "Panel about 748px wide: three columns of 249px, four rows of 52px, 1px gaps. Section 568px high with 99px padding.",
+  "typography_color": "Cell name about 14.7px w600: #0b0f15 on #faf9f6, #f2f0ea on #0b0f15 when selected. Header Inter 11.2px uppercase #5f6570, count #0b0f15. Switch accent #0aa2b5.",
+  "spacing": "Cell padding 16px, 1px lines rgba(11,15,21,0.1), panel radius about 16px. Switch about 26x14px.",
+  "motion": "Cell colours change over 0.3s cubic-bezier(0.4, 0, 0.2, 1); the switch knob moves with left and background over 0.3s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Cell colours have a 0.3s transition; the hover value was not measured.",
+  "responsive": "At 390px two columns of 173.5px with 1px gap, switch above the name, section 1208px high.",
+  "implementation": "Each cell is a label with a checkbox that has the switch role. Keep three modules selected at the start as a sensible base. Send the selection to the contact form by query or state, and show it there. Fill the last row at each column count.",
+  "libraries": [],
+  "customize": "Modules, starting selection and button text. Keep the count and the dark selected state.",
+  "a11y_perf": "Native checkboxes give keyboard use for free. Announce the count politely. State is shown by the switch position as well as by colour.",
+  "prompt": "Build a module planner. Left column: label, 53px heading weight 700 and one sentence. Right: a panel about 748px wide, fill #faf9f6, 16px radius, 1px rgba(11,15,21,0.1) border. Header row: panel title at 11.2px uppercase left and \"03 / 12 selected\" right. Body: a grid of twelve cells, three columns of 249px, rows of 52px, 1px gaps on the line colour. Each cell is a label with a native checkbox styled as a switch (26x14px) and a module name at 14.7px weight 600, padding 16px. Off: fill #faf9f6, text #0b0f15, grey switch. On: fill #0b0f15, text #f2f0ea, switch #0aa2b5 with the knob at the right. Colours change over 300ms, the knob moves over 300ms cubic-bezier(.16,1,.3,1). Three basic modules are on at the start. The count updates at once and is announced politely. Footer row: a short hint at 14px left and a dark 42px button \"Plan my modules\" right, which opens the contact form with the selected modules filled in. At 390px use two columns with the switch above the name, and put the button at full width below the hint. The panel works with keyboard only. Under reduced motion switch states without transitions.",
+  "checks": [
+   "Count always equals the number of selected cells",
+   "Selection reaches the contact form",
+   "Every cell works with the space key",
+   "Two columns at 390px without empty cells"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-benchmark-your-value-gradient-track",
+  "name": "Benchmark yourself: a few inputs, one gradient track with your marker and three result cards",
+  "category": "calculator-tool",
+  "styles": [
+   "light",
+   "data-dense",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "dashboard",
+   "saas-landing",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "report or article where readers ask \"how do I compare\"",
+   "dashboard tile that places one team against peers"
+  ],
+  "avoid_when": "Avoid when the sample is too small to split into peer groups.",
+  "purpose": "Turns a static statistic into a personal answer without asking for an email.",
+  "anatomy": "Yellow panel: serif question, grey instruction, a row of two or three fields (own value, group, size), a thin horizontal gradient track with 0% and 100% labels, a black marker pill \"You\" with a ring on the track, a black tick for the typical value, optionally a dashed box for the middle half of the sample, then three white cards that say where you rank, and the difference to two peer groups in points.",
+  "layout": "Panel fills the 1000px content column, about 580px high. Fields in three equal columns of about 295px. Track spans the panel. Result cards in three equal columns with about 14px gaps.",
+  "typography_color": "Panel fill #fff7e0. Question serif about 26px black. Labels 13px medium. Result value serif about 22px, note 13px #777573. Track gradient from #d6409f through #ffc53d to #de6c33. Marker and tick black, pill text white 11 to 12px bold.",
+  "spacing": "Panel radius 28px, padding about 36px. Fields 44px high, white, radius about 10px, 1px border. Track about 8px high, radius 999px. Cards radius 14 to 18px, padding about 18px.",
+  "motion": "Marker and tick move by changing left over 400ms ease when an input changes.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px fields and result cards stack in one column; the track keeps the full width.",
+  "implementation": "Store peer medians and quartiles in a small JSON table inside the page. On input, clamp the value to 0 to 100, set a CSS variable for the marker position and rewrite the three cards. The hard part is label collision: when \"You\" and \"typical\" come close, put one label above and the other below the track, as here. Before any input show the reader an empty state, not a marker at 0.",
+  "libraries": [],
+  "customize": "Fields, gradient and wording are free. Keep the two label sides, a printed difference in points and plain words for the rank.",
+  "a11y_perf": "Put the result cards in a polite live region. The gradient must not carry meaning alone. Prefer transform to left for the marker. Jump without easing under reduced motion.",
+  "prompt": "Build a \"how do you compare\" tool for a report page. Panel: fill #fff7e0, radius 28px, 36px padding, about 1000px wide. Top: a serif question 26px in black and one grey line of instruction. Next a row of three fields with 13px labels: a number field for the reader's own rate, a select for the group and a select for the size; each 44px high, white, 1px border, radius 10px. Next a horizontal track, 8px high and fully rounded, with a gradient from #d6409f through #ffc53d to #de6c33 and small 0% and 100% labels at its ends. A black ring on the track shows the reader; above it a black pill says \"You\" and the value. A 3px black vertical tick shows the typical value, with its label below the track. Optionally a dashed outline marks the middle half of the sample. When an input changes, the ring slides to its place over 400ms. Under the track put three white cards, radius 16px: rank in plain words, difference to the same group, difference to the same size. Each has a 13px label, a serif 22px value such as plus or minus points, and one grey note with the peer value. Before the first input show a short hint instead of the ring. At 390px stack fields and cards. Announce new results politely and do not ask for contact data.",
+  "checks": [
+   "Marker position equals the typed value on a 0 to 100 scale",
+   "Values outside 0 to 100 are clamped with a message",
+   "The two labels never overlap",
+   "Differences are printed with a sign and a unit",
+   "The tool works without an email"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-volume-benchmarks",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-connect-rates-by-country",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-duty-savings-workbench-rail-chart-table",
+  "name": "Finance workbench: input rail, gradient result banner, chart or table, comparison and export",
+  "category": "calculator-tool",
+  "styles": [
+   "data-dense",
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "range-slider",
+   "tabs",
+   "click-toggle",
+   "accordion"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "svg",
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "manufacturing",
+   "real-estate"
+  ],
+  "project_types": [
+   "dashboard",
+   "internal-tool",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "multi-input financial models such as savings, lease or investment",
+   "public tools whose output is taken to a meeting as CSV or print"
+  ],
+  "avoid_when": "Avoid for simple sums, and avoid showing fifteen inputs without defaults; an empty workbench gives nothing to react to.",
+  "purpose": "Lets an expert test assumptions and see value, trend and the line-by-line comparison together.",
+  "anatomy": "Toolbar right: reset, export CSV, print. Left rail in one card: grouped fields, unit selector, same-for-both checkbox, two sliders with readouts, collapsible cost group. Right column: gradient banner with the net benefit, two inset figures and three component figures; a card with a chart or table switch; a comparison table with a value-basis switch and a footer of two key numbers.",
+  "layout": "Container 1104px. Rail about 400px, results 684px with a 16px gap between cards. Banner 684 x 310px. Full block 1008px high. Inputs in 2 or 3 columns inside the rail.",
+  "typography_color": "Banner gradient #0a5468, #0e6b83, #0cabc8 to the lower right, label 12px weight 700 uppercase, main figure about 48px weight 900 white. Card titles Inter 16px weight 900 #0a5468. Field labels 12px weight 600 #314158. Table 12 to 14px; zero values in green.",
+  "spacing": "Banner 24px padding, 16px radius, shadow. Cards 16px radius, 1px #e2e8f0. Fields 12px radius about 40px high. Toolbar buttons 30 to 40px high, 8px radius. Card headers tinted #e3f1f7 at 60%.",
+  "motion": "Static. Controls change colour over 150ms; the chart redraws without a transition.",
+  "hover": "Reset: fill #f8fafc and text #0f172b. Export: #0a5468 to #083f4f. Print: fill #f1f9fc.",
+  "responsive": "On phones the rail, banner, chart and table stack in one column (the page is 8,084px high). Wide tables scroll inside their card.",
+  "implementation": "Keep the model in one pure function that returns yearly rows; banner, chart and table all read it. Draw the chart as SVG with an area fill, line and points; the last point is the selected period. Export builds a CSV from the same rows. Print uses a print stylesheet that hides forms and ads. Debounce heavy updates to about 100ms.",
+  "libraries": [],
+  "customize": "Fields, units and rows. Keep the single highlighted banner and keep chart and table fed by the same data.",
+  "a11y_perf": "Give the chart a text summary and the table as its alternative. Link each slider to a number field. Use tabular numerals. State that results are an estimate and when it was last updated.",
+  "prompt": "Build a finance workbench. Container 1104px, two columns, 16px gap: input rail 400px, results 684px. Above the results, right aligned, three small buttons: Reset (white, 1px #e2e8f0), Export CSV (#0a5468, white text) and Print (white, 1px #2596be), 8px radius, 12px weight 600.\n\nInput rail: one white card, 16px radius, 1px #e2e8f0, 20px padding. Groups with 14px weight 700 headings: main amounts in two columns with a unit select, three percentage fields in a row with a \"same for both\" checkbox, assumptions, two sliders each with a right-aligned readout and end labels, and a collapsible group for costs. All fields have working default values.\n\nResults: (1) banner 310px high, 24px padding, 16px radius, gradient to the lower right #0a5468, #0e6b83, #0cabc8; uppercase 12px label, net figure 48px weight 900 white, exact value under it, an inset translucent box with two figures, a hairline, three component figures; (2) a card with tinted header, title 16px weight 900 #0a5468 and a Chart or Table switch; chart is an SVG area line of ten yearly points with the end point marked; (3) a comparison table with a switch for value basis, seven columns, and a footer strip with two key numbers.\n\nOne pure function feeds the banner, chart, table and CSV. Update on input within 100ms, no animated numbers. Print hides the rail and prints assumptions as text.\n\nAt 390px stack banner, then inputs, chart and table; tables scroll inside their card. Sliders pair with number fields and announce values.",
+  "checks": [
+   "Chart, table, banner and CSV show the same numbers for the same inputs",
+   "Defaults give a complete result on first load",
+   "Printing produces assumptions and results without navigation",
+   "At 390px only tables scroll sideways, inside their cards"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/moowr-duty-deferment-calculator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-live-front-page-maker-coupon-form-canvas",
+  "name": "Personalised print maker: short coupon form beside a canvas sheet that redraws while typing",
+  "category": "calculator-tool",
+  "styles": [
+   "bold-color",
+   "retro",
+   "playful",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "canvas-2d",
+   "slide"
+  ],
+  "tech": [
+   "canvas-2d",
+   "css-grid",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "fashion-retail",
+   "agency",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "let buyers preview a personalised print, invitation or label",
+   "turn a product page into something people share"
+  ],
+  "avoid_when": "Avoid when the output has many options; more than four inputs belongs in a real editor. Avoid if the preview does not match what is delivered.",
+  "purpose": "Replaces a sample gallery with one sample about the visitor. Three small inputs are enough to see their own name on the product.",
+  "anatomy": "Section on a strong colour field. Left: condensed title, serif paragraph, then a dashed coupon with a scissors icon on its edge: a names field with a hint, a 2 by 2 set of headline chips, a date field and a print button on one row. Right: a brown machine slot bar with the finished sheet hanging out of it: small masthead, folio line, two-line headline, serif subline, a dotted halftone picture, three columns with grey text lines and a tilted proof stamp. Caption under the sheet.",
+  "layout": "Section 1144px high at 1440px, 158.4px padding above and below. Left column 535px with 24px gaps: title 76px, paragraph 383px wide, coupon 457px high. Canvas 540px by 720px (3:4) at the right end of the 1319px content; the slot bar is about 580px wide, so it is wider than the sheet. Chips about 229px by 42px with about 8px gaps.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Paragraph: Source Serif 4 24px/33.12px #0e3437 on cyan #00f2fd. Coupon title: League Gothic 33.6px. Labels 13px weight 620, input text 16px, hint 13px, Libre Franklin. Sheet: paper #efe6d2 with near-black type; stamp #b0005b; slot bar #a97445 with a #1d140c opening. Print button #121212 with #f2f1ec text.",
+  "spacing": "Coupon border 2px dashed #121212, about 34px inside. Chips have a 2px inset line; the selected chip is solid #121212 with cyan text. Fields have only a 2px bottom line. Radius 0. Stamp has a 3px inset line.",
+  "motion": "The sheet redraws with each input change. The print action feeds a new sheet out of the slot (deduced from the slot and button; timing not measured). Chips change colour in 160ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Unselected chip: background becomes #121212 at 10% opacity. Print button: plate moves -5px, 5px and the icon 3px right in 240ms.",
+  "responsive": "At 390px one 354px column. The sheet comes first, directly after the text, and the form follows, so the result is seen before the inputs. Coupon inner width 314px, gaps 20px and 22px. Section height 1636px.",
+  "implementation": "Use one draw(state) function on a canvas sized for device pixel ratio up to 2. Wait for document.fonts.ready before the first draw. Fit the headline by measuring text and stepping the size down until two lines fit. Create the halftone picture once in an offscreen canvas. Debounce typing to one draw per animation frame. Limit names to 28 characters.",
+  "libraries": [],
+  "customize": "Safe: sheet design, chip texts, field colour, format. Keep the number of inputs at three or four and keep the preview larger than the form.",
+  "a11y_perf": "Build chips as radio inputs with labels in a fieldset, so arrow keys work. Describe the sheet in text that updates with the entered values, because canvas text is not readable. Offer the result as a download link. Under reduced motion redraw without the feed movement.",
+  "prompt": "Build a personalised print preview on a cyan #00f2fd section with 158px padding above and below, content 1319px. Left column 535px, 24px gaps: condensed title 84px/76px #121212, serif paragraph 24px/33px #0e3437 limited to 383px, then a form in a 2px dashed box with square corners and a small scissors icon on the top edge. Fields: names, one line, maximum 28 characters with a 13px hint; a set of four headline choices as radio chips in a 2 by 2 grid, each about 229px by 42px with a 2px inset line, selected chip solid #121212 with cyan text; a date field with only a 2px bottom line; and next to it a black square button [Print] with a printer icon. Right: a canvas 540px by 720px that hangs from a brown slot bar about 580px wide. Draw a cream #efe6d2 page with [masthead], a folio line with the chosen date, the names and the headline in two centred condensed lines that shrink to fit, a serif subline, a halftone picture, three narrow columns of grey lines and a tilted magenta proof stamp. Redraw at most once per frame while typing. The button slides a fresh sheet out of the slot. Unselected chips get a 10% dark tint on hover. At 390px show the sheet first at full width, then the form in one column.",
+  "checks": [
+   "Typing a 28-character name never overflows the headline area",
+   "Changing chip or date updates the sheet at once",
+   "Chips can be changed with the arrow keys",
+   "At 390px the sheet appears above the form and nothing scrolls sideways",
+   "The canvas is sharp on a 2x display"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-match-finder-tiles-slider-toggles-live-result",
+  "name": "Two-tab planning tool: option tiles, amount slider and toggles with a live result card",
+  "category": "calculator-tool",
+  "styles": [
+   "bold-color",
+   "corporate"
+  ],
+  "interactions": [
+   "tabs",
+   "range-slider",
+   "click-toggle",
+   "form-input"
+  ],
+  "animations": [
+   "scale",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "real-estate",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "matching a visitor to loans, plans or grants from three or four answers",
+   "pairing a finder with a repayment calculator in one block"
+  ],
+  "avoid_when": "Avoid when rules need exact documents or credit data; the result would mislead. Always label the output as indicative.",
+  "purpose": "Turns a vague question into a short list of suitable options without asking for contact details first.",
+  "anatomy": "Heading left, two underline tabs right. Left form: four option tiles, amount readout with a slider and end labels, two switches. Right: white result card with a small label, title, large count, list of matches with a one-line reason, button, disclaimer. A faint bar motif sits behind.",
+  "layout": "Section 1440 x 900px on solid blue, container 1200px. Form about 680px, card 472px, sticky at top 112px. Tiles in 4 columns of 164px, 55px high. Switches in 2 columns.",
+  "typography_color": "Section #0a56e6. Question labels 15px weight 600 white. Amount about 40px weight 400 white with tabular numerals. Selected tile white with #0a1533 text; others outlined in white at 30%. Card: title 18px weight 600 #0a1533, count about 48px in the blue accent, text 14px #4a5878.",
+  "spacing": "Tiles 10px 12px padding, 12px radius, 8px gap. Card 24 to 32px padding, 24px radius, large shadow. Form groups split by 1px white 20% rules with about 28px spacing.",
+  "motion": "The count replays a pop of 700ms cubic-bezier(0.16, 1, 0.3, 1) when it changes. Tiles change colour over 200ms; switch knobs move over 200ms.",
+  "hover": "Tile and tab colours change over 200ms; the result link arrow shifts over 150ms.",
+  "responsive": "At 390px the section is one viewport high with the count and match title in a compact card under the form; padding 85px 0 87px and heading 28px/29.7px.",
+  "implementation": "Native radio, range and checkbox inputs cover every control. Hold answers in one state object and keep rules in a plain data file: each option has allowed stages, minimum, maximum and flags. Results are a pure filter, so tests are easy. Use a non-linear slider scale for money ranges such as 5 lakh to 10 crore. Reset the pop by changing the key of the count element.",
+  "libraries": [],
+  "customize": "Questions, ranges and rules. Keep at most four inputs and keep the result visible while answering.",
+  "a11y_perf": "Tiles are radio inputs, switches are checkboxes with role switch. Announce the count in a polite live region. The slider needs aria-valuetext with the formatted amount and a text field as an exact alternative.",
+  "prompt": "Build a planning tool section on #0a56e6, 120px top padding, container 1200px. Header: h2 46px/49px weight 600 white at the left; two text tabs at the right with a 2px white underline on the active one: \"{Match finder}\" and \"{Repayment calculator}\".\n\nMatch tab, two columns. Left, about 680px, three groups split by 1px white 20% rules: (1) question with four radio tiles in a row, 55px high, 12px radius, icon plus 14px weight 600 label, outlined in white 30%, selected tile white with #0a1533 text; (2) amount question with a 40px readout in tabular numerals, a slider with a 4px track (white fill, white 30% rest, 14px white knob) on a logarithmic scale from {min} to {max}, end labels 13px; (3) two switches with labels.\n\nRight, 472px, a white card, 24px radius, 28px padding, large navy shadow, sticky at top 112px: 13px label, 18px title, a 48px count in #0e61fa at the far right, a hairline list of matching options (name 15px weight 600, reason 14px #4a5878, diagonal arrow), a full-width blue pill button 48px high, and a 12px note that the result is indicative.\n\nResults update on every change from a rules file. The count pops from scale 0.9 over 700ms with cubic-bezier(0.16, 1, 0.3, 1). Tiles and knobs change over 200ms. Show a helpful empty state with a contact link when nothing matches.\n\nAt 390px stack: tiles 2 x 2, slider full width, result card after the form, h2 28px/30px. Announce the count politely and skip the pop under reduced motion.",
+  "checks": [
+   "Changing any input updates the count without a submit",
+   "The slider works with arrow keys and reads out the formatted amount",
+   "Zero matches shows a message and a contact action",
+   "The result is marked as indicative"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-message-card-maker-live-canvas-copy-text",
+  "name": "Card maker: three inputs, a live canvas preview and one copy button",
+  "category": "calculator-tool",
+  "styles": [
+   "light",
+   "playful",
+   "seasonal",
+   "bold-color"
+  ],
+  "interactions": [
+   "form-input",
+   "copy"
+  ],
+  "animations": [
+   "canvas-2d"
+  ],
+  "tech": [
+   "react",
+   "canvas-2d",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "greeting that also fixes a call-back date",
+   "event invitation or badge preview",
+   "share card for a tool result"
+  ],
+  "avoid_when": "Avoid when the output needs brand approval or when people expect a file download and you only copy text.",
+  "purpose": "Gives a visitor something useful to send today and shows the product idea (always fix the next date) while doing so.",
+  "anatomy": "Tinted band with a tag, a headline and a promise that nothing typed leaves the page. Left: a white form card with first name, a second field and a date select, then the copy button. Right: a green card picture that repeats the words as they are typed, with snow dots and an orange offset shadow.",
+  "layout": "Section 1440 x 705px, padding 76px 24px. Form about 585px wide. Canvas 526 x 296px (16:9), beside the form and a little lower.",
+  "typography_color": "Band #ffe9d2, headline Poppins 44px/50px 800 #1f2339, text 17.5px/26px. Labels about 15px 700. Card picture #14503c with white text. Button 15.5px 700 #1f2339 on #f59332.",
+  "spacing": "Form radius about 20px, 2px #1f2339 line, hard shadow about 6px. Fields about 44px high with a 2px line and about 10px radius. Canvas radius about 18px, shadow 6px 6px 0 #f59332.",
+  "motion": "Static. The picture redraws while typing.",
+  "hover": "Button moves -2px on both axes over 150ms ease.",
+  "responsive": "One column on phones, preview under the form, canvas scaled to the column width.",
+  "implementation": "Draw on a canvas with size multiplied by devicePixelRatio and scale it with CSS. Wait for document.fonts.ready before the first drawing. Shrink the font until the name fits. Copy with the async clipboard API and confirm in the button. Offer the picture too, through canvas.toBlob and the Web Share API.",
+  "libraries": [],
+  "customize": "Change fields, picture and message. Keep three fields or fewer and the privacy line.",
+  "a11y_perf": "Give the canvas an aria-label with the full message, because its text is not readable. Announce \"copied\". Limit the name to about 24 characters. Date options must be real future dates.",
+  "prompt": "Build a message card maker on a peach band (#ffe9d2), padding 76px 24px. Headline 44px/50px weight 800, one line that says nothing typed leaves the page. Left: white form card, 585px wide, radius 20px, 2px #1f2339 border, hard shadow 6px 6px 0 #1f2339, padding 25px, with [recipient first name], [your name] and [date] as a select of the next working days, inputs 44px high with a 2px border, then one orange pill button [Copy my message], 51px high. Right: a 526 x 296px canvas, radius 18px, hard shadow 6px 6px 0 #f59332, deep green fill, light dots as snow, the greeting \"[Hello name]\" in large white type, the promise \"[We talk on date]\" and the sender below. Redraw on every input. Render at device pixel ratio, wait for the web font, and shrink the name until it fits in one line. The button copies the finished text, changes to \"[Copied]\" for 2s and announces it. Add a second quiet button that shares or saves the picture. At 390px stack form and preview and scale the canvas to full width. Give the canvas a text label with the whole message.",
+  "checks": [
+   "The preview shows each typed letter at once",
+   "A 24-character name fits on the card",
+   "The copied text contains the chosen date",
+   "No network request carries the typed text"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-readiness-checklist-score-panel",
+  "name": "Tick-what-you-have readiness checklist with a live score panel",
+  "category": "calculator-tool",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input"
+  ],
+  "animations": [
+   "fade-up",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "css-scroll-driven",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "marketing-site",
+   "internal-tool",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "document or eligibility readiness before an application",
+   "onboarding checklists and audit self-checks"
+  ],
+  "avoid_when": "Avoid more than ten items or items that weigh very differently; a plain count then gives false comfort.",
+  "purpose": "Shows how complete a file is and what is missing, then offers a review at the right moment.",
+  "anatomy": "Heading and intro, then eight checkbox rows in two columns at the left. Right: solid blue panel with a label, a large score out of eight, a progress bar, one line of advice that changes with the score, and a white button. A small text link under the list leads to a related check.",
+  "layout": "Section 1440 x 900px on pale blue, container 1200px. List: 2 columns of 391px, 8px gap, rows 62px high. Panel about 360px wide and 270px high, aligned to the list top.",
+  "typography_color": "Heading Geist 45.92px/48.68px weight 600 #0a1533. Row text 15px #0a1533. Panel #0a56e6, score about 48px white with the total at half size, advice 14px #d6e3ff.",
+  "spacing": "Rows 16px padding, 12px radius, white, 1px ring #dce4f2; checkbox 20px with 6px radius. Panel 24px padding, 24px radius. Bar about 6px high, full radius.",
+  "motion": "Bar width animates over 500ms cubic-bezier(0.16, 1, 0.3, 1). Rows change colour over 200ms. Rows rise into view with scroll-tied linear timing.",
+  "hover": "Row colours change over 150 to 200ms.",
+  "responsive": "At 390px the list stays in 2 columns of 171px with an 8px gap, and the panel becomes a wrapping strip above or below the list. Row text must wrap to two or three lines.",
+  "implementation": "Eight labelled checkboxes and one derived number. Write the advice as score bands (0, 1 to 3, 4 to 6, 7 to 8). Save the ticks in session storage so a reload does not lose them. Animate the bar with scaleX instead of width.",
+  "libraries": [],
+  "customize": "Items, bands and button text. Keep all rows the same height and the score out of the item count.",
+  "a11y_perf": "Use real checkboxes in a fieldset with a legend. The bar is role progressbar or decorative with the score as text. Announce the score politely after each change.",
+  "prompt": "Build a readiness check section. Background #f7faff, container 1200px, 120px top padding. Header: 15px weight 600 accent label, h2 46px/49px weight 600 #0a1533, one intro line of 18px #4a5878.\n\nBody in two columns with a 40px gap. Left: a fieldset with eight checkbox rows in a 2-column grid (about 390px each, 8px gap). Row: a label 62px high, 16px padding, 12px radius, white, 1px ring #dce4f2, 20px checkbox with 6px radius, 15px text. Checked state: fill #eaf1ff, ring #0e61fa, white tick on blue, 200ms colour change.\n\nRight: a panel 360px wide, #0a56e6, 24px radius, 24px padding, sticky at top 112px. It shows a 14px label, the score as a 48px number followed by \"/8\" at 24px, a 6px rounded bar in white 25% with a white fill, one advice sentence at 14px #d6e3ff, and a white pill button 48px high. The fill grows with transform scaleX over 500ms using cubic-bezier(0.16, 1, 0.3, 1).\n\nAdvice changes by band: 0, 1 to 3, 4 to 6, and 7 to 8, and names the most important missing item. The button text changes from \"{Get a readiness review}\" to \"{Start your application}\" at 7 or more. Keep ticks in session storage.\n\nAt 390px keep two columns of 171px if labels are under 40 characters, otherwise use one; place the score panel first and compact it into one row. Announce the score in a polite live region. Turn off the bar motion under reduced motion.",
+  "checks": [
+   "Score, bar and advice always match the number of ticked boxes",
+   "The full row is clickable and reachable by keyboard",
+   "Reloading the page keeps the ticks in the same session",
+   "At 390px no label is cut off"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-split-tax-calculator-inputs-result-ledger",
+  "name": "Split-card tax calculator with pill rates and a ledger result on solid blue",
+  "category": "calculator-tool",
+  "styles": [
+   "bold-color",
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "tax-compliance",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "mobile-app",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "add or remove tax, commission, margin or discount",
+   "small free tools inside a hero"
+  ],
+  "avoid_when": "Avoid when there are more than four inputs or the result needs a chart; use an input rail with a results column.",
+  "purpose": "Gives an instant answer and shows how it was reached, in the first screen.",
+  "anatomy": "One card cut in two. Left white half: amount field with currency sign and hint, two-way segmented control for mode, pill row for rates with a custom option, second segmented control for supply type. Right blue half: result label with reset, large total, inset ledger of four lines, one-line formula.",
+  "layout": "Card 1200px wide, about 446px high, split near 52 to 48. It sits in the hero under the title. Left padding about 28px, right inner width 515px. The whole tool fits in a 900px high screen.",
+  "typography_color": "Hero title Geist 59.84px/62.23px weight 600. Labels 13 to 14px weight 600 #0d2f78. Total about 52px weight 600 white. Ledger 14px, values weight 600, on #0847c4 inside #0a56e6. Selected pill #0e61fa with white text; selected segment white with #0e61fa text on a #f7faff track.",
+  "spacing": "Card radius 28px with a large navy shadow. Field 56px high, 12px radius, 1px #c3d0e6 border. Pills about 44px high, full radius, 8px gap. Ledger rows about 50px with hairlines in white at 15%, 16px radius.",
+  "motion": "Static result: numbers change at once. Pills and segments transition colour and shadow over 150ms.",
+  "hover": "Reset button gets a white 10% fill.",
+  "responsive": "At 390px the halves stack, the inputs come first, rates wrap to two rows and the section grows to 1353px, so the result is below the fold. Keep a small sticky total or put the result first after the amount.",
+  "implementation": "Compute in integer minor units and round only for display. Mode decides the formula: tax = base x rate, or base = gross / (1 + rate). Split the tax in half for same-state supply, or show one line for between-state supply. Format with Intl.NumberFormat for the right digit grouping. Put state in the URL so a result can be shared.",
+  "libraries": [],
+  "customize": "Rates, ledger lines and accent. Keep the ledger; it is what makes the result trusted.",
+  "a11y_perf": "Rates and segments are radio groups. The total is an output element with aria-live polite and a short debounce. inputmode decimal on the field. State the date of the rates.",
+  "prompt": "Build a tax calculator as one split card inside a page hero. Card 1200px wide, 28px radius, overflow hidden, large navy shadow, two halves (52% white, 48% #0a56e6).\n\nWhite half, 28px padding, 24px between groups, labels 14px weight 600 #0d2f78:\n1. amount field, 56px high, 12px radius, 1px #c3d0e6 border, currency sign as prefix, 12px hint that changes with the mode;\n2. two-option segmented control \"{Add tax}\" and \"{Remove tax}\", track #f7faff with 12px radius, active segment white with #0e61fa text and a light shadow;\n3. rate pills, 44px high, full radius, 1px border, selected #0e61fa with white text, last pill \"{Custom}\" opens a small number field;\n4. a second segmented control for supply type.\n\nBlue half, 28px padding: row with \"Result\" and a small outlined reset button; label and total at 52px weight 600 white with tabular numerals; an inset ledger, #0847c4, 16px radius, four rows of 50px split by white 15% lines, label left and value right in weight 600; a 13px line that prints the formula with the real numbers.\n\nUpdate on every keystroke with no submit. Compute in minor units, format with Intl.NumberFormat for {locale}. Controls change over 150ms; numbers do not animate.\n\nAt 390px stack the halves, field first, pills wrap, and pin a one-line total to the bottom until the result half is in view. Use radio groups, an output element with a polite live region, and a note with the date of the rates.",
+  "checks": [
+   "Adding then removing the same tax returns the starting amount",
+   "Ledger lines add up exactly to the total shown",
+   "At 390px the total is visible while typing",
+   "Rates can be changed with arrow keys"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ],
+  "recipe": "calculator.html"
+ },
+ {
+  "id": "tool-two-bucket-habit-sorter-game",
+  "name": "Sorting game: one statement at a time goes into one of two dashed buckets",
+  "category": "calculator-tool",
+  "styles": [
+   "bold-color",
+   "playful",
+   "seasonal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "game"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "do and do-not training in a playful form",
+   "holiday extra on a product page",
+   "onboarding check on good habits"
+  ],
+  "avoid_when": "Avoid for topics where a wrong answer has consequences, or when there is no explanation after each choice.",
+  "purpose": "Makes people take a position on six habits and leaves them with two lists they can act on.",
+  "anatomy": "Coloured band with a small tag, a headline and one line of rules. Left: a white card that shows one habit in large type and two buttons in different tints. Right: two dashed empty boxes with a name and small icon each. A choice sends the habit into its box as a line and brings up the next one. At the end the card shows a short result.",
+  "layout": "Section 1440 x 604px, padding 76px 24px. Card about 585 x 270px. Buckets about 256 x 220px each, about 16px apart, slightly lower than the card top.",
+  "typography_color": "Band #14503c with white text. Habit Poppins about 26px 700 #1f2339, centred. Buttons 15.5px 700 #1f2339 on #bde8cf (good) and about #fbc4c0 (bad). Bucket line dashed white at about 60%, name 16px 700 white.",
+  "spacing": "Card radius about 20px, border 2px #1f2339, hard shadow about 6px. Buttons 51px high, 12px 24px padding, radius 99px, shadow 4px 4px 0 white at 20%. Buckets radius about 18px, padding about 16px.",
+  "motion": "Each new habit rises 14px and fades in over 400ms ease.",
+  "hover": "Buttons move -2px on both axes over 150ms ease.",
+  "responsive": "One column under about 900px: card first, then the two buckets side by side.",
+  "implementation": "An array of statements with the right bucket and one reason. State is an index and two lists. Keep the card height fixed for the longest statement. Show the reason for one second or until the next tap. The filled buckets and the end state were not captured, so treat them as a suggestion.",
+  "libraries": [],
+  "customize": "Change statements, bucket names and colours. Keep six to eight items and one decision per screen.",
+  "a11y_perf": "Buttons, not drag only. Announce where the item went. Icons in the buckets need a text name. Give a restart button.",
+  "prompt": "Build a small sorting game on a deep green band, padding 76px 24px. Headline at 44px/50px weight 800 in white, one line of rules at 17.5px. Left: a white card of 585 x 270px, radius 20px, 2px dark border, hard shadow 6px. It shows one statement at 26px weight 700, centred, on at most two lines, and under it two pill buttons, 51px high: [Good list] in mint #bde8cf and [Bad list] in light red, both with dark text and a 2px border. Right: two buckets of 256 x 220px, dashed 2px white border, radius 18px, with [Good] and [Bad] as 16px titles. Pressing a button adds the statement as a 14px line to the chosen bucket, shows a one-line reason in the card if the choice was wrong, and brings in the next statement, which rises 14px and fades in over 400ms. After six statements the card shows \"[n] of 6\" with one tip and a restart button. Arrow left and right also sort. At 390px put the card first and the two buckets side by side below it. Announce each result to screen readers and drop the movement with reduced motion.",
+  "checks": [
+   "Every statement ends in exactly one bucket",
+   "The card height stays the same for all statements",
+   "The game works by keyboard",
+   "A restart clears both buckets"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ }
+]
