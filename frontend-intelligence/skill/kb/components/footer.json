@@ -1,0 +1,1669 @@
+[
+ {
+  "id": "footer-back-page-double-rule-giant-wordmark",
+  "name": "Back-page footer: call to action row, double rule, four link columns and a full-width wordmark",
+  "category": "footer",
+  "styles": [
+   "editorial",
+   "dark",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "svg",
+   "scrolltrigger"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "hospitality",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "closing screen shared by every page of a brand site",
+   "footer that must hold both the last booking prompt and a short sitemap"
+  ],
+  "avoid_when": "Avoid for sites with more than about 25 footer links or with long legal text; the wordmark needs calm space around it. Skip the call to action row if the section above already asks for the same thing.",
+  "purpose": "Ends each page like the back page of a newspaper: one last request, a small index, then the brand name at full width.",
+  "anatomy": "Top to bottom on one ink field: 1) call to action row with a large condensed line at the left bottom and a serif paragraph plus one button at the right; 2) double rule, one heavy and one thin; 3) four link columns, each a bold label over up to five links; 4) hairline; 5) wordmark across the content width with one letter part in the accent colour; 6) hairline and one legal line, copyright left and three words right.",
+  "layout": "Footer 1124px high at 1440px, 158.4px padding on top and none at the bottom. Content 1319px wide on a 12-column grid (87.48px columns, 24.48px gap). Each link column spans three tracks, 311px wide, row gap 36px. Right copy starts at about 60% of the width. Wordmark about 1220px wide and 185px high, centred.",
+  "typography_color": "Closing line: League Gothic 96px/84.48px weight 400, tracking -0.48px, #f2f1ec. Paragraph: Source Serif 4 24px/33.12px weight 420 #d3d2cc. Labels: Libre Franklin about 13px weight 620 #f2f1ec. Links: Libre Franklin 15px #d3d2cc. Legal line: 13px #a9a8a2. Ground #121212 with grain. Button #00f2fd with #121212 text.",
+  "spacing": "Double rule is 3px plus 1px in #f2f1ec, other rules 1px. About 30px between a label and its list, links about 31px apart. Radius 0, no shadow.",
+  "motion": "The closing line carries cyan, magenta and yellow copies that start up to 6px off and slide to 0 with scroll. Everything else is static.",
+  "hover": "Links change from #d3d2cc to #f2f1ec with an underline. Button: offset plate moves -5px, 5px and the arrow 3px in 240ms. Social icons, where used, fill with #00f2fd and dark icon.",
+  "responsive": "At 390px the footer is 1413px high with 88px top padding. The columns stack in one column with 36px gaps, the wordmark shrinks to the 354px content width and the legal line breaks into two lines. The closing line drops to 54.4px/47.9px.",
+  "implementation": "Put the call to action, index and wordmark in one footer element. Use an inline SVG wordmark with width 100% and a viewBox, so it scales without media queries, and colour the accent part with a CSS variable. Draw the double rule with border-top 3px and a 1px pseudo-element 5px below.",
+  "libraries": [],
+  "customize": "Safe: number of columns from three to five, accent part of the wordmark, ground colour. Keep the double rule above the index and the wordmark as the last large element; two large elements close together fight.",
+  "a11y_perf": "Use a footer landmark and a nav with a label for the index. The duplicated colour copies of the closing line must be aria-hidden, otherwise the line is read four times. Give the wordmark role img with a name, or hide it if the brand is named beside it.",
+  "prompt": "Build a dark closing footer on #121212 with a faint grain tile, content width 1319px, 158px padding on top. Row one: at the left bottom a condensed line [closing sentence] at 96px/84px in #f2f1ec; at the right, starting near 60% of the width, a serif paragraph 24px/33px #d3d2cc and one square cyan #00f2fd button with dark text and an arrow. Below, draw a double rule across the content: 3px, a 4px gap, then 1px, both #f2f1ec. Row two: a 12-column grid with 24px gaps holding four columns of three tracks each (311px). Each column has a 13px bold label and up to five links at 15px, about 31px apart, in #d3d2cc. Row three: a hairline, then [wordmark SVG] at almost the full content width, about 185px high, in #f2f1ec with one part of one letter in cyan. Row four: a hairline and a 13px legal line, copyright at the left and three words at the right in #a9a8a2. Link hover: colour to #f2f1ec with an underline. Button hover: an offset colour plate behind the button moves 5px left and 5px down in 240ms, cubic-bezier(0.16, 1, 0.3, 1). At 390px use 88px top padding, a 54px closing line, one stacked column of link groups with 36px gaps, and the wordmark at 354px wide. No rounded corners and no shadows.",
+  "checks": [
+   "Four link columns have equal width at 1440px",
+   "The wordmark scales with the content width and never causes sideways scroll at 390px",
+   "The closing sentence is announced once by a screen reader",
+   "All link text has at least 4.5:1 contrast on the dark ground"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-bento-tiles-wordmark-and-cta",
+  "name": "Footer built from five rounded tiles with a wordmark tile and an action tile",
+  "category": "footer",
+  "styles": [
+   "minimal",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "small to mid-size site with ten to twenty footer links",
+   "brands with a strong name and one main action"
+  ],
+  "avoid_when": "Avoid for very large sitemaps; the link tile would dominate.",
+  "purpose": "Keeps the footer readable as separate topics and ends with the brand and one clear action.",
+  "anatomy": "Top row: statement tile with legal links at its foot, a link tile with two columns, a contact tile with details at the bottom. Second row: a wide dark tile with the oversize two-line wordmark, and a yellow tile that is one link with an arrow at the top right and its label at the bottom left.",
+  "layout": "Footer 1440 by 814px, padding 0 10px 10px. 12 columns of 111px, 8px gap. Tiles: 468, 587 and 349px wide by 353px; then 944 and 468px wide by 443px.",
+  "typography_color": "Statement 25.44px/32.56px tracking -0.51px. Links about 15px, column heads grey. Wordmark about 150px weight 500 in accent and white. Action label about 38px.",
+  "spacing": "Tile padding 28.8px, radius 20px. Tiles #f4f4f2, dark #241e20, action #f2d32e.",
+  "motion": "Tile background changes in 300ms ease; text in 220ms.",
+  "hover": "Neutral tiles change background and ink on hover; the action tile goes from #f2d32e to #e6c821 and its arrow moves 5px right and 5px up. Links gain an underline.",
+  "responsive": "At 390px it is 2 columns (210px and 162px) with 6px gaps and 6px side padding, total 763px high.",
+  "implementation": "Use grid-template-areas for both sizes. Set the wordmark size in container query units so it fills its tile. Make the action tile one anchor.",
+  "libraries": [],
+  "customize": "Change contents and the two brand colours. Keep equal gaps, one radius and only one bright tile.",
+  "a11y_perf": "Use a nav with a label for the links. Contact links need real href values. Hover is decoration only; nothing should appear only on hover.",
+  "prompt": "Build a footer from five rounded tiles on white. Wrap it in 10px side and bottom padding and use a 12-column grid with 8px gaps. Row one, 353px high: a 4-column statement tile with a 25px sentence at the top and copyright plus legal links at the bottom; a 5-column link tile with two labelled link columns at 15px; and a 3-column contact tile with the details at the bottom. Row two, 443px high: an 8-column tile in #241e20 that holds only the brand name at about 150px, weight 500, first line in the accent colour and second in white, anchored bottom left; and a 4-column accent tile that is one single link with an arrow at the top right and a 38px label plus one small line at the bottom left. Neutral tiles are #f4f4f2. All tiles have 29px padding and a 20px radius. On hover the action tile darkens slightly and its arrow moves 5px right and up over 220ms. At 390px switch to two unequal columns with 6px gaps, let the statement, links and wordmark span both, and place contact and action side by side.",
+  "checks": [
+   "Gaps are equal on all sides of the tiles",
+   "The action tile is one link",
+   "At 390px the wordmark fits its tile",
+   "Links are inside a labelled nav"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-black-badges-currency-details-columns",
+  "name": "Black footer led by app badges, with currency select and phone accordions",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "minimal",
+   "monochrome"
+  ],
+  "interactions": [
+   "hover",
+   "accordion",
+   "form-input"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "html-native"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "finance-lending",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "mobile-app",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "consumer service with an app and several currencies",
+   "footer that must stay short on phones"
+  ],
+  "avoid_when": "Avoid on sites without an app; the first line would then be empty weight.",
+  "purpose": "Repeats the install prompt, lists all pages in four plain columns and keeps legal text quiet at the end.",
+  "anatomy": "Line one: large title with two store badges beside it. Then four link columns with bold heads. Then three centred social icons, a hairline, a currency select at left with the copyright at right, small right-aligned company lines, a second hairline and one grey note.",
+  "layout": "Full width, 779px tall at 1440px including 140px bottom padding. Four columns of 314px with a 24px gap. Badges about 178 by 58px.",
+  "typography_color": "Title neo-grotesque 40px/48px 400 #f3f3f3. Column heads 16px 700, links 16px 400 #f3f3f3 with rows about 32px apart. Legal lines 12px. Background #000000.",
+  "spacing": "About 48px side padding for the columns. Hairlines 1px in grey #96969b. Currency select is a dark tile about 80 by 44px with a small radius.",
+  "motion": "Static. Only link colours change.",
+  "hover": "Links go #f3f3f3 to #e31b3b.",
+  "responsive": "At 390px the title is 24px/32px and centred, badges share one row, and the four columns become accordion rows with a chevron and white hairlines. Height 824px, 100px bottom padding.",
+  "implementation": "Use details elements for the phone groups and plain lists for desktop; the source ships both and hides one, so prefer a single markup that is forced open above 768px. The currency control is a native select that stores a cookie and reloads prices.",
+  "libraries": [],
+  "customize": "Safe: number of columns from three to five, badge row, currency list. Keep pure black only if the section above is not black.",
+  "a11y_perf": "#e31b3b on #000000 is 4.49:1, slightly under 4.5:1; use #e94962 for the hover colour. Label the currency select. Social icons need names. Do not duplicate links for screen readers.",
+  "prompt": "Build a black site footer, full width, #000000, text #f3f3f3, 48px side padding, 140px bottom padding. Row one: a 40/48 regular title with two official store badges (58px tall) beside it, 24px gap. 72px below, four equal link columns with a 24px gap; heads 16px bold, links 16px regular with 32px row spacing, turning #e94962 on hover over 150ms. 32px below, three centred 24px social icons. Then a 1px #96969b rule, and a row with a labelled native currency select at left (44px tall, #111111 fill, 4px radius) and the copyright at right. Under it two or three 12px company lines, right-aligned, a second rule and one 12px note in #96969b. At widths under 768px use 16px side padding: centre a 24/32 title above the badges on one row, turn each column into a details element with a 48px summary row, bold label, chevron at right and a white hairline between rows; all start closed. Then icons, select and copyright on one row, and left-aligned legal lines. Use one set of links in the HTML for both layouts. The chevron rotates 180 degrees when open. No reveal animation.",
+  "checks": [
+   "Each link exists once in the HTML",
+   "At 390px four closed rows replace the columns",
+   "The currency select has a label and works with the keyboard",
+   "Link hover colour is at least 4.5:1 on black"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/about-us/how-it-works",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/legal-information",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-black-seven-column-links-disclaimer",
+  "name": "Pure black footer with brand column, six link columns and a legal disclaimer",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "site with many small tools and template pages to link",
+   "product that must state it is independent from other platforms"
+  ],
+  "avoid_when": "Avoid when columns differ a lot in length: here one column has 12 links and the last has one, which leaves large black areas and a 991px footer.",
+  "purpose": "Acts as the full site map and closes the page with a tone darker than any section above it.",
+  "anatomy": "First column: mark, name, short description, two social icons. Then six columns with a bold heading and a list. Full-width hairline. Centred copyright line and a small two-line independence statement.",
+  "layout": "Full width, 991px high, 64px padding. Seven flexible columns of 250px, 144px, 171px, 160px, 127px, 65px and 155px in about 1166px. Lists are 720px high.",
+  "typography_color": "Headings about 16px bold white. Links 15.2px/24.3px, white. Copyright about 15px white; disclaimer about 12px grey #a1a8b3. Background #000000.",
+  "spacing": "About 16px between links, 64px above and below, 1px dark hairline before the legal lines. Social icons about 32px.",
+  "motion": "Static. Link colour changes over 0.2s ease.",
+  "hover": "Most links: #ffffff to #c4c9d2. In-page links in the first group go to #666666 instead, which is 3.7:1 on black; do not copy that. Social icons take their network colours, for example #e1306c and #0a66c2.",
+  "responsive": "At 390px it is one column, 48px padding, 2142px high, with every link listed. Collapse the groups there.",
+  "implementation": "Use grid with a 2fr brand column and repeat(auto-fit, minmax(140px, 1fr)) for the rest. Split the long tools list into two columns or cap it at seven items plus \"all tools\". On phones wrap each group in details and summary.",
+  "libraries": [],
+  "customize": "Change the number of groups and colours. Keep the darker-than-page background and the separate legal line under a hairline.",
+  "a11y_perf": "Use nav with an aria-label per group. Link hover goes from white to light grey, which is weak; add an underline. Give phone links 44px of height. Label social icons with text.",
+  "prompt": "Build a site footer on pure #000000 under a #0f1419 page. Container about 1166px, 64px top and bottom padding. Grid: a brand column of about 250px, then six link groups with a minimum width of 140px and 24px gaps. Brand column: 40px mark, [PRODUCT NAME] 20px bold, one sentence at 15px/24px white, two 32px social icons 16px apart. Each group: heading 16px bold white, then links at 15.2px/24px white with 16px between them. Limit a group to seven links and end longer ones with [SEE ALL]. Link hover and focus: colour #c4c9d2 plus underline, 200ms ease; social icons turn to their network colour. Below the groups add 48px of space, a 1px #1f2937 line, then centred: copyright at 15px white and an independence statement [NOT AFFILIATED TEXT] at 12px/18px #a1a8b3, max width 800px. At 390px use one column with 48px padding; the brand block stays open and every link group becomes a closed details element with a 48px summary row and a chevron, so the footer stays under about 900px high. Wrap each group in a nav landmark with its own label.",
+  "checks": [
+   "No group shows more than seven links plus a see-all link",
+   "At 390px link groups are collapsible and the footer is under 900px when closed",
+   "Hover adds an underline, not only a colour change",
+   "The legal statement is present as text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/indeed-auto-apply-bot",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/resume-score",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-brutal-giant-command-block-button",
+  "name": "Footer that opens with a giant two-word command and a block button",
+  "category": "footer",
+  "styles": [
+   "brutalist",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "joining the last call to action and the sitemap",
+   "short sites with up to twenty links"
+  ],
+  "avoid_when": "Avoid if another closing band comes right before it.",
+  "purpose": "Ends the page with one order and one button before any links.",
+  "anatomy": "A thin strip that runs from violet over yellow to pink. A giant two-line uppercase command, a short centred text, a yellow block button. A thick rule, four link columns with small bold heads, then a grey copyright line.",
+  "layout": "Footer 1416 by 1160px, padding 96px. Links in 4 columns of 282px with 32px gaps, 224px high.",
+  "typography_color": "Command Space Grotesk 128px/128px weight 900, tracking -6.4px, uppercase. Text JetBrains Mono 24px/32px weight 700. Button 24px weight 900. Column heads 14px weight 900 uppercase, links 14px.",
+  "spacing": "Button 334 by 88px, padding 24px 48px, 4px border, 6px 6px 0 shadow, #fde047. Strip about 16px high. 4px rule on top.",
+  "motion": "Static.",
+  "hover": "Button moves 4px right and down in 150ms; shadow shrinks to 2px.",
+  "responsive": "At 390px padding 48px, command 60px/60px, links in one column of 278px; 1484px high. Two link columns would save much height.",
+  "implementation": "Plain markup. Size the command with clamp. The strip is one linear gradient on a pseudo-element.",
+  "libraries": [],
+  "customize": "Change the command and strip colours. Keep the command at two or three words.",
+  "a11y_perf": "The command should be a heading. Use a nav with a label. The grey line needs 4.5:1.",
+  "prompt": "Build a footer that begins as a call to action. On #f9fafb with a 4px black line on top and 96px padding, first draw a 16px strip across the full width with a linear gradient from violet #8b5cf6 over yellow #fde047 to pink #f472b6. Then, centred, a two-line uppercase command of two words at 128px, line height 1, weight 900, tracking -0.05em, black. Below it a 24px monospaced text in weight 700, at most three lines and about 580px wide, and a block button, 334 by 88px, yellow, 4px black border, no radius, 24px uppercase text in weight 900 and a hard shadow 6px 6px 0. On hover and focus it moves 4px right and down in 150ms with a 2px shadow. After about 96px follows a 4px black rule and a nav with four columns of 282px and 32px gaps: heads at 14px weight 900 uppercase and links at 14px that get an underline on hover. End with a centred 14px copyright line in #6b7280. At 390px use 48px vertical and 24px side padding, a 60px command and two link columns. The footer has no motion on load.",
+  "checks": [
+   "The command is the last heading of the page",
+   "At 390px the command fits without breaking words",
+   "Links are inside a labelled nav",
+   "The button reacts to focus as to hover"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-dark-grid-inline-cta-status",
+  "name": "Dark mega footer with boxed CTA strip and live status line",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "technical",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "pulse"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "platform with many product and reference pages",
+   "footer that should carry one last sign-up action"
+  ],
+  "avoid_when": "Avoid on small sites with under ten links; the 897px height would outweigh the content.",
+  "purpose": "Works as a site map for products and references, then gives one last action and a service status before the legal line.",
+  "anatomy": "Row one: wide brand column (white logo, short description, three contact rows with icon squares) and three link columns, the product column with a small icon per link. Row two, after a hairline: a titled row of four extra links. Row three: a bordered tinted strip with title, one sentence and a gradient button at right. Row four: copyright left, pulsing status dot and label right.",
+  "layout": "Grid of 5 tracks of 189px with a 48px gap; the brand column spans two tracks (426px). Total height 897px at 1440px, content width 1136px.",
+  "typography_color": "Column titles Space Grotesk 16px/24px 600 #ffffff, tracking -0.48px. Body and links Manrope 16px/26px 400 #9ca3af. Background #111827 with a faint grid overlay and soft blue glows. Icons cyan.",
+  "spacing": "Hairlines 1px solid #1f2937. Contact icon squares about 40px with 8px radius on #1f2937. CTA strip about 24px padding, 16px radius, 1px teal border at low opacity.",
+  "motion": "Status dot pulses opacity 1 to 0.5 over 2s, infinite. Everything else is static.",
+  "hover": "Links change colour over 150ms cubic-bezier(0.4, 0, 0.2, 1); the exact hover colour was not measured.",
+  "responsive": "At 390px the grid is one column of 358px with a 48px gap and the footer grows to 2131px. The CTA strip stacks and centres its button; the status line centres under the copyright.",
+  "implementation": "Use one grid with grid-column: span 2 on the brand cell. Feed the status dot from a real status endpoint, or remove it; a hard-coded \"operational\" label is misleading. On phones collapse link groups with details elements to avoid the very long stack.",
+  "libraries": [],
+  "customize": "Safe: number of columns, link counts, CTA text. Keep the brand column at double width and the CTA strip as the only bordered, tinted object.",
+  "a11y_perf": "#9ca3af on #111827 is 6.99:1, which passes. Wrap link groups in nav elements with labels. Pause the pulse under reduced motion and give the dot a text label.",
+  "prompt": "Build a dark footer on #111827 with a faint grid pattern, content 1136px wide. First row: a CSS grid of five equal tracks with a 48px gap. The brand cell spans two tracks and holds a white logo, a four-line description and three contact rows, each with a 40px rounded icon square on #1f2937. Three link columns follow, titles in Space Grotesk 16/24 semibold white, links in Manrope 16/26 #9ca3af; the product column shows a small cyan icon before each link. After a 1px #1f2937 rule add a titled row of four secondary links. After another rule add a rounded strip (16px radius, 24px padding, dark teal tint, thin teal border) with a title, one sentence and a gradient button aligned right. End with copyright at left and a small status dot plus label at right; the dot pulses opacity 1 to 0.5 every 2s. Links brighten to white in 150ms on hover. At 390px use one 358px column, turn link groups into collapsible sections, stack the strip and centre its button. Label each group as a nav landmark and stop the pulse under reduced motion.",
+  "checks": [
+   "Brand column is twice the width of a link column plus the gap at 1440px",
+   "At 390px the footer is one column with no sideways scroll",
+   "The status label is real text, not colour alone",
+   "Only one filled button appears in the footer"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-dark-rounded-overlap-wordmark-letters-light",
+  "name": "Dark footer that slides over the page with round shoulders and a metallic wordmark lit letter by letter",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "luxury",
+   "editorial"
+  ],
+  "interactions": [
+   "hover",
+   "pointer-tracking",
+   "click-toggle"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "color-shift",
+   "draw-svg"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "gsap",
+   "svg"
+  ],
+  "industries": [
+   "fashion-retail",
+   "hospitality",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "brand page that should end with a strong last screen",
+   "site with a short name and few footer links"
+  ],
+  "avoid_when": "Avoid on checkout or service pages where people look for one link fast.",
+  "purpose": "Closes the page as a full dark scene with the claim, the order route and the name.",
+  "anatomy": "Dark sheet with large rounded top corners that overlaps the last light section. Upper left: emblem, two-line claim with a gold second line, text, gold pill, contact lines and address. Upper right: three small link columns. Lower part: a hint line, the wordmark across the width whose letters appear one after another, a hairline, then copyright, policy link and a \"pause motion\" button.",
+  "layout": "Footer 1440 x 900px, at least 100svh, margin-top -40px, padding 90px 49px 20px. Main row 454px, wordmark block 229px, last line 40px. Link columns about 190px apart.",
+  "typography_color": "Claim Mona Sans condensed 72px/62px 860 capitals, #f1ebe1 and gold gradient. Text 15px/24.4px #f1ebe1 at 65 percent. Column titles 12.5px 500, links about 15px. Wordmark is a wide serif in a gradient from light #d8d0c3 to #b8904f. Ground #2a241f.",
+  "spacing": "Radius 44px 44px 0 0 (28px on phones). Link gap about 12px.",
+  "motion": "Wordmark letters rise and fade in over 600ms cubic-bezier(0.2, 0.8, 0.2, 1), one after another. Drawings draw over 1.7s.",
+  "hover": "The hint line invites the visitor to run a hand along the name; letters react to the pointer. End values were not recorded, so use a small lift and a brighter gradient.",
+  "responsive": "At 390px claim 40px/34px, link groups in three narrow columns, wordmark at full width, footer 956px high.",
+  "implementation": "Set position relative, z-index 10 and a negative margin on the footer. Size the wordmark in container units. Store the state of the motion button in localStorage and set a data attribute on the root element that all loops respect.",
+  "libraries": [],
+  "customize": "Claim, links and name are free. Keep the overlap, one gold action and the motion button if the site has loops.",
+  "a11y_perf": "The pause button is a real strength: keep it reachable and set aria-pressed. Read the name once as text and hide the letter spans. Raise links to at least 70 percent light.",
+  "prompt": "Build a dark closing footer in #2a241f, at least 100svh high, that overlaps the previous light section by 40px and has 44px rounded top corners (28px on phones). Padding 90px 49px 20px. Main row: left, about 540px wide, a 48px emblem, a two-line claim in heavy condensed capitals, 72px/62px, line one #f1ebe1, line two in a gold gradient (#b8904f), a 15px/24px text at 65 percent light, a 44px gold pill with a round arrow chip, then phone, mail and address. Right: three link columns, 12.5px titles, 15px links with 12px gaps. Lower part: a small hint line, then [brand name] in a wide serif across the full width, filled with a gradient from #d8d0c3 to #b8904f. When it enters, letters rise 30px and fade in over 600ms cubic-bezier(0.2, 0.8, 0.2, 1), 60ms apart; under the pointer the nearest letter lifts 6px and brightens. Then a hairline at 10 percent light and a last line: copyright, [policy link] and a \"Pause motion\" button that stops all loops on the site and remembers the choice. At 390px claim 40px/34px, link columns stay side by side in 13px, the name fills the width. Expose the name once as normal text.",
+  "checks": [
+   "The footer overlaps the section above without a gap",
+   "Pause motion stops every loop and survives a reload",
+   "The wordmark never overflows",
+   "The name is read as one word"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-dark-wordmark-with-character-in-letter",
+  "name": "Dark footer with link columns above a full-width thin wordmark in which one letter at a time becomes a small character",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "playful",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "scale",
+   "spring"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "short brand name with at least one round letter",
+   "consumer brand that wants a friendly sign-off"
+  ],
+  "avoid_when": "Avoid with long names; under about 150px letter height the effect is lost.",
+  "purpose": "Closes every page with the name at full size and one friendly detail.",
+  "anatomy": "Dark block. Top row: round crest with a short description, a link column, a contact column with social icons. Then empty space, the name across the full width, and a last line with copyright left and a short line right. Every letter has its own drawn character that takes the shape of that letter; different captures show the second, third or fifth letter replaced, never more than one at once.",
+  "layout": "1440 x 925px. Link column starts at about 43 percent and contact at about 67 percent of the width, link column 302px. Wordmark letters 292px in size, almost edge to edge.",
+  "typography_color": "Description General Sans 25px/34.5px 400 #f3f0ea. Column titles 14px #cdbea8, links 17.95px #f3f0ea. Wordmark 292px 300 #f3f0ea. Background #2b2420, character in #cdbea8 and #a07e48.",
+  "spacing": "Side padding 46px, link gap 8px, radius 0.",
+  "motion": "A letter and its character swap over 220ms: the letter changes opacity and transform with cubic-bezier(0.23, 1, 0.32, 1), the character comes in from opacity 0 and scale 0.86 with the overshoot curve cubic-bezier(0.34, 1.56, 0.64, 1). What starts a swap (pointer or timer) was not measured.",
+  "hover": "Link underlines change over 200ms. A pointer trigger for the letter swap is likely but was not measured.",
+  "responsive": "At 390px links use two columns of 167px, contact follows, the wordmark shrinks to the width (about 72px letters) and the swap still occurs (one phone capture shows a plain name, another a replaced letter). Footer 823px high.",
+  "implementation": "Set the wordmark size with container units, for example 20cqw, and tune it to the name. Wrap letters in spans hidden from assistive technology and put the plain name in a visually hidden text. Overlay the character on the letter with position absolute in em units.",
+  "libraries": [],
+  "customize": "Character, description and columns are free. Keep one replaced letter at a time, one weight and the empty space above the name.",
+  "a11y_perf": "Do not let a screen reader spell out the letters. Clip the overflow so descenders do not cause a second scrollbar.",
+  "prompt": "Build a footer in #2b2420, about 925px high at 1440px, side padding 46px. Top row: left a 72px round crest and a description of five short lines at 25px/34px in #f3f0ea, 300px wide; at 43 percent of the width a column titled [Explore] (14px, #cdbea8) with ten 18px links, 8px apart; at 67 percent a column titled [Contact] with three lines and three small social icons. Leave about 120px of space. Then the brand name in weight 300, set so it fills the width, about 292px letters at 1440px, using a container-width unit such as 20cqw, colour #f3f0ea. Stack a drawn [character] in #cdbea8 and #a07e48 behind every letter, shaped like that letter. Hovering a letter, or a tap on phones, fades the letter out and brings its character in from scale 0.86 over 220ms with cubic-bezier(0.34, 1.56, 0.64, 1); leaving reverses it. Only one letter is swapped at a time. Last line: copyright at the left, [short line] at the right in 14px. At 390px use two link columns of 167px, then contact, then the wordmark at full width. Under reduced motion swap without scaling. Expose the name once as normal text and hide the letter spans from screen readers.",
+  "checks": [
+   "The wordmark fills the width without causing a scrollbar",
+   "Screen readers read the name as one word",
+   "At 390px links stay in two columns",
+   "Descenders are not cut"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-full-on-home-slim-line-on-tool-pages",
+  "name": "Two footers from one link set: columns on the home page, one line on record pages",
+  "category": "footer",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "theme-toggle",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "product that has marketing pages and dense record pages",
+   "footer that also carries the theme choice"
+  ],
+  "avoid_when": "Avoid the one-line form when legal text, addresses or offices must be shown on every page.",
+  "purpose": "Gives the home page a full index and keeps record pages compact, with the theme choice in the same place in both.",
+  "anatomy": "Full form: theme pill in the first column and four columns with a bold heading and plain links. Slim form: theme pill, four company links, the brand mark in the exact centre, five product links. Theme pill: small icon and current choice; it opens a small menu with light, dark and system.",
+  "layout": "Full: 1440x405px, grid of 5 columns of 224px, gap 32px. Slim: 56px high row, links spread evenly over the container, mark 28x28px. Theme pill 123x30px; its menu 128x91px, left-aligned under it with a 4px gap.",
+  "typography_color": "Headings about 17px, 600, #000000. Links 16px, #4a5565. Slim links and pill 14px/20px, #6a7282. White ground.",
+  "spacing": "1px top border #f3f4f6. Pill padding 4px 10px 4px 8px, full radius, 1px border #f3f4f6. Menu radius 12px, large soft shadow.",
+  "motion": "Static. The theme menu opens with no animation (0s measured). The slim mark has a 150ms transform transition.",
+  "hover": "Slim links get an underline.",
+  "responsive": "At 390px the full form is one column of 358px with 32px gaps, 1167px high. The slim form becomes a column of grouped links with headings, 551px high, with the mark at the end.",
+  "implementation": "One component with a \"compact\" setting and one data source. In the slim form place the mark as the middle child between two equal groups. Theme: store light, dark or system; \"system\" follows the media query live. Set the class before first paint with a small inline script, and set color-scheme too.",
+  "libraries": [],
+  "customize": "Links and number of groups can change. Keep the slim row on one line; if it does not fit at 768px, switch to the column form.",
+  "a11y_perf": "Wrap in footer and nav with a label. The pill needs a name such as \"Theme: system\" and the menu should be a radio group. Mark the active choice with a tick, not only colour.",
+  "prompt": "Build one footer component with two forms that share a link list. Both have a 1px top border #f3f4f6 on white and begin with a theme pill: 30px high, padding 4px 10px 4px 8px, full radius, 1px border #f3f4f6, icon and current choice in 14px #6a7282. The pill opens a menu 128px wide, 4px below, radius 12px, soft shadow, with Light, Dark and System, each with an icon and a tick on the active one. Form \"full\", for the home page: a grid of five 224px columns with 32px gap; the pill is in the first, the others have a 17px semibold black heading and 16px links in #4a5565, about 32px apart. Form \"slim\", for record and tool pages: a single 56px row, 14px links in #6a7282 spread evenly, with a 28px brand mark in the middle, company links at its left and product links at its right. Links underline on hover. At 390px \"full\" is one column with 32px gaps, and \"slim\" becomes two headed link groups in a column with the mark last. Save the theme choice, apply it before the first paint, and let System follow the device while the page is open.",
+  "checks": [
+   "The slim row stays on one line at 1024px and wider",
+   "The theme choice survives a reload with no flash",
+   "System follows a live change of the device setting",
+   "At 390px both forms are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   },
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-giant-wordmark-filled-with-moving-light",
+  "name": "Footer whose full-width wordmark is filled with a moving rainbow light",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "minimal",
+   "bold-color",
+   "immersive"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "shader",
+   "fade"
+  ],
+  "tech": [
+   "webgl",
+   "css"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "small product site with few links",
+   "brand with a name of four to eight letters"
+  ],
+  "avoid_when": "Avoid with long names or a large sitemap; the word gets thin and the links lose their place.",
+  "purpose": "Leaves the name as the last strong picture and keeps the practical links to two quiet lines.",
+  "anatomy": "Large empty space, then the product name across the window with a grainy rainbow light inside the letters. Below it one row with a short description, main links and copyright. A hairline. A second row with legal links and the operator line.",
+  "layout": "1440 by 840px, padding 172.8px 34.6px 28px. Word 538.6px high type on a 1416 by 722px canvas. Link rows in three parts: left, centre, right.",
+  "typography_color": "Word: grotesque weight 400, 538.6px/463.2px, tracking -21.5px. Links 15px/23px #f2eeec, side texts #b5abaa. Light: pink, orange, yellow, green, blue and violet. Page #0e0a0c.",
+  "spacing": "Links 10px 22px apart. Rule 1px rgba(242,238,236,0.16). Bottom padding 28px.",
+  "motion": "The canvas fades in over 300ms when ready while the plain text letters fade out over 260ms. The light keeps moving slowly.",
+  "hover": "Links get an underline.",
+  "responsive": "At 390px the footer is 613px high with 104px 20px 28px padding; links wrap in rows and the word scales with the window.",
+  "implementation": "Set the real word as text with a size in vw. Draw the same word to a 2D canvas, use it as an alpha mask texture in the shader and fade the canvas over the text; redraw after fonts load and on resize. A cheaper version is an animated gradient with background-clip text plus a grain picture. Keep the real text for selection and search.",
+  "libraries": [],
+  "customize": "Change word and ramp. Fit the font size to the word so it spans the window without clipping the lower letters.",
+  "a11y_perf": "Split letters should be hidden and replaced by one label. Do not run the shader when the footer is out of view. Still frame under reduced motion.",
+  "prompt": "Build a footer on #0e0a0c with 173px top padding and 35px sides. The product name spans the window as text in a grotesque of weight 400, sized in vw so it fills the width (about 539px at 1440px for a six-letter name), line height 0.86, tracking -0.04em. Fill the letters with a slowly moving, grainy rainbow light: render the word into a 2D canvas, use it as the mask of a WebGL fragment shader that blends pink, orange, yellow, green, blue and violet bands with noise and per-pixel grain, and cross-fade from the plain #f2eeec text to the canvas in 300ms once it is ready. Rebuild the mask when fonts load and when the window changes size. Below the word one row in three parts: a short description left, main links centred with 22px gaps, copyright right, all 15px. Then a 1px rgba(242,238,236,0.16) rule and a second row with legal links left and an operator line right in #b5abaa. Links underline on hover. At 390px use 104px top and 20px side padding, let links wrap, and keep the word on one line. Stop drawing out of view. Under reduced motion or without WebGL show a still gradient or the plain word.",
+  "checks": [
+   "The word fits the window with no clipped letters at 390px and 1440px",
+   "The name is announced once and not letter by letter",
+   "No frames are drawn while the footer is out of view"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-gradient-newsletter-dark-columns",
+  "name": "Dark footer under a two-colour newsletter band",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Service firm with many offer pages that need a full link list",
+   "Site that closes every page with one email capture"
+  ],
+  "avoid_when": "Avoid the long disclaimer block on small sites: with it the footer is 1217px tall on desktop and 2761px on a phone.",
+  "purpose": "Closes every page with one light request, the email address, and then gives a complete map of services, contact details and legal text.",
+  "anatomy": "First a gradient band: heading and line on the left, a pill email field, a white pill button and a small consent line on the right. Then the dark area: logo, short text and contact rows; a quick link column; a service list in two columns where the first items have small icons and the rest arrows; social buttons; legal notes; and a copyright row.",
+  "layout": "Band about 190px tall, full width, content in a 1216px container split near the middle. Footer columns: brand about 385px, links about 260px, services two columns of 224px with a 40px column gap and a 10px row gap. Total height 1217px. Articles use a more compact newsletter band that is 276px tall with 48px padding.",
+  "typography_color": "Band heading: Plus Jakarta Sans 30px/36px bold white; text 16px/24px at 90% white. Band gradient: #1e40af to #dc2626; the article band uses #1e40af to #2563eb. Footer background: vertical gradient #111827 to #000000. Column titles 16px semibold white; links 14px/20px light grey. Button text #1e40af semibold.",
+  "spacing": "Email field about 413px by 48px, full radius. Button 167px by 48px, padding 12px 32px; in the article band 143px by 48px with an 8px radius. Link rows are 20px tall with 10px gaps.",
+  "motion": "No entrance or loop. Links change colour over 200ms. The ping loop found in the footer block belongs to the floating call button, which is a pattern of its own.",
+  "hover": "The button background changes from #ffffff to #f3f4f6 over 300ms. Link end colour was not measured.",
+  "responsive": "At 390px everything is one column of 338.5px and the heading is 24px/32px. Put the service list in closed groups on phones to cut the 2761px height.",
+  "implementation": "Two blocks inside one footer element. Build the service list with CSS grid and auto-flow by column so reading order goes down, not across. The hard part is length: use details elements for the link groups below 768px.",
+  "libraries": [],
+  "customize": "Change gradient, columns and link count. Keep the band only once per page and drop any other strong call to action directly above it, because two gradient bands in a row compete.",
+  "a11y_perf": "Give the email field a real label, not only a placeholder. Small grey text on black must reach 4.5:1.",
+  "prompt": "Build a site footer in two parts. Part one is a full-width band about 190px tall with a gradient to the right from #1e40af to #dc2626. In a 1216px container put a 30px/36px bold white heading and a 16px/24px line at 90% white on the left, and on the right a 413px by 48px white pill email field with a visually hidden label, a 167px by 48px white pill button with #1e40af semibold text and an arrow, and a 12px consent line below. The button background becomes #f3f4f6 on hover over 300ms. Part two has a vertical gradient from #111827 to #000000 and 64px top padding. Grid at 1440px: a 385px brand column with [logo], a 16px/24px paragraph and contact rows with small coloured icons; a 260px quick links column; and a services block with two 224px columns, a 40px column gap and a 10px row gap. Column titles are 16px semibold white, links 14px/20px in #9ca3af that turn white over 200ms, each with a small arrow or icon. Below a 1px line at 10% white add 40px round social buttons, short legal notes at 12px/18px and a copyright row with policy links. At 390px stack in one column, set the band heading to 24px/32px, make the field and button full width, and fold each link group into a closed details element.",
+  "checks": [
+   "The email field has an accessible label",
+   "Link text on the dark area reaches 4.5:1 contrast",
+   "At 390px link groups are collapsed by default and open by tap",
+   "Service links read down each column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-ink-brand-plate-four-columns-certificate-links",
+  "name": "Ink footer with the logo on a white plate, four caps-titled link columns and certificate links in the base line",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "ai",
+   "telecom"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "software site with 25 to 35 footer links",
+   "brand whose colour logo does not work on dark"
+  ],
+  "avoid_when": "Avoid for sites with fewer than about ten links; the grid looks empty.",
+  "purpose": "Orders many links by task, including trust and policy links, and keeps contact data beside the brand.",
+  "anatomy": "First column: colour logo on a white rounded plate, short product sentence, phone and mail with icons. Four columns with caps titles for product, adoption, trust and support; outside links carry a small arrow. Thin line, then copyright left and certificate links right.",
+  "layout": "Full width, 509px tall at 1440px. Five equal columns of about 218px with 36px gap, link block 336px tall, content 1232px.",
+  "typography_color": "Fill #0b132a. Column title Poppins 12px/18px 800 caps, tracking 1.68px, white. Links 13.5px #c7cedf. Sentence 14px/22.4px #c7cedf with the product name in bold white. Copyright 13px #8a95b0.",
+  "spacing": "Links about 29px apart. Plate radius 14px. Base line separated by 1px #34405f.",
+  "motion": "Static.",
+  "hover": "Links go from #c7cedf to white, in the columns and in the base line; the same change shows on keyboard focus.",
+  "responsive": "At 390px all columns stack in one column and the footer grows to 1546px, because every link stays open.",
+  "implementation": "One nav with four labelled lists. On phones fold each group with native details elements to shorten the page; the source does not.",
+  "libraries": [],
+  "customize": "Change groups and links. Keep trust links in their own column and certificates in the base line.",
+  "a11y_perf": "Say in words that a link leaves the site. Raise row height to 44px on phones. #8a95b0 on the ink fill passes for small text.",
+  "prompt": "Build a footer with fill #0b132a, full width, about 509px tall at 1440px, 1232px content. Grid of five equal columns, about 218px each, 36px gap. Column one: [colour logo] on a white plate with 14px radius and 12px padding, below it a 14px/22px sentence in #c7cedf with the product name in bold white, then phone and mail as links with 16px line icons. Columns two to five: a title at 12px weight 800 caps with 0.14em tracking in white, then up to eleven links at 13.5px in #c7cedf, about 29px apart. Group them as [product], [getting started], [trust and policies], [support and company]. Links that leave the site end with a small arrow and have hidden text saying so. Below, a 1px #34405f line, then a row with copyright at 13px in #8a95b0 on the left and links to certificates on the right. Hover and focus turn links white; focus also shows a 2px outline in #f38b26. No motion. At 390px show the brand block first, then each group as a native disclosure row at least 48px tall with a plus sign, 44px high links inside, and stack the base line. Wrap the lists in one nav with an accessible name.",
+  "checks": [
+   "Every group has a title",
+   "Outside links are marked in text",
+   "Hover and focus both change the link",
+   "At 390px touch rows are at least 44px tall"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/account-deletion",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-inset-cta-card-over-sitemap",
+  "name": "Footer that opens with an inset solid action card above a grouped sitemap",
+  "category": "footer",
+  "styles": [
+   "light",
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "nextjs",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "sites with 30 or more pages that need a full link list",
+   "repeating one booking action on every page",
+   "firms that must show an address and a legal disclaimer"
+  ],
+  "avoid_when": "Avoid when the last page section is already a call to action, because the two then stand next to each other.",
+  "purpose": "Gives every page the same last chance to act, then a complete map of the site for people and search engines.",
+  "anatomy": "A rounded solid card with a two-line heading, one sentence, a white pill, an outlined pill and faint chart lines. Then a row with the brand text, social buttons, address and map link. A hairline. Link columns with a small colour dot beside each head; the largest group runs in two columns. Then legal links, copyright and a disclaimer paragraph.",
+  "layout": "1440 x 1340px on #f7faff, 1200px container. Card spans the container. First link group has 16 links in two CSS columns of 180px with a 24px gap, rows 26px high; 56 links in total.",
+  "typography_color": "Card #0a56e6, heading Geist 41.6px/43.68px weight 600 tracking -1.46px white. Column heads 15px/24px weight 600 tracking -0.45px #0a1533. Links about 14px #4a5878. Lines #dce4f2. Dots in the group colours.",
+  "spacing": "White pill 215 x 48px, 24px side padding, full radius. Links about 26px apart. Card radius about 32px.",
+  "motion": "Static. Links change colour over 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Link colour transition declared, pills 200ms cubic-bezier(0.25, 1, 0.5, 1); end states were not measured.",
+  "responsive": "At 390px the footer is 2891px high: every group in one column under the other, card on top.",
+  "implementation": "Build the sitemap from the same data as the menu so they cannot differ. Use CSS columns with break-inside avoid for the long group. The hard part is the phone height: 2891px is more than three screens, so fold groups into native details elements below 640px and keep links in the HTML.",
+  "libraries": [],
+  "customize": "Change the card message per page type and the group count (four or five). Keep the disclaimer at a readable size of at least 13px.",
+  "a11y_perf": "Use a nav element with a label and a heading per group. The faint chart art is decorative. Links need 24px or more of target height, 44px on touch.",
+  "prompt": "Build a site footer on #f7faff, 1200px container.\n\nFirst an action card: full container width, #0a56e6, 32px radius, 56px padding, flex row with space between. Left: an h2 in white, 42px/44px, weight 600, letter-spacing -1.5px, at most two lines: \"{Question that names the visitor's task}\", and one sentence in #d6e3ff. Right: a white pill 48px high with navy text and an outlined white pill. Behind the text, a faint SVG line chart in white at 10%, aria-hidden.\n\n64px lower, a row in three parts: logo with a two-line description; round 40px social buttons; address with a map link. Then a 1px #dce4f2 line.\n\nThen the link groups in a grid: the first group is wide and lays its {16} links in two CSS columns of 180px with a 24px gap; the other groups are one column each. Group head: 15px/24px weight 600 #0a1533 with a 6px dot in the group colour (#0e61fa, #3346a8, #0f7a52, #a35f00). Links: 14px, #4a5878, 26px rhythm, #0e61fa on hover in 150ms.\n\nLast: a 1px line, copyright at the left, legal links at the right in 13px, and a 13px/20px disclaimer paragraph across the container, max-width 900px.\n\nAt 390px: card padding 28px with stacked full-width pills, h2 28px. Each link group becomes a details element with a 48px summary row, closed by default. The whole footer should stay below 1600px high. Leave 80px free at the bottom if a fixed action bar exists.",
+  "checks": [
+   "Footer links and menu links come from one data source",
+   "At 390px the closed footer is lower than 1600px",
+   "No link column breaks an item over two columns",
+   "The disclaimer is readable at 13px or more with 4.5:1 contrast"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-link-columns-with-sunset-wordmark-floor",
+  "name": "White link footer that ends in a rounded photo floor with a fading oversize wordmark",
+  "category": "footer",
+  "styles": [
+   "photo-led",
+   "light",
+   "immersive"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "brand site with a strong landscape or product picture",
+   "footer that needs a full sitemap and still an ending"
+  ],
+  "avoid_when": "Avoid when the footer must stay short; the photo floor adds about 600px on desktop.",
+  "purpose": "Gives search engines and users a full link index, then closes the page with one image that carries the brand name.",
+  "anatomy": "Four link columns with bold heads; the last column also holds a social icon row and an app download icon row. Below, a full-width panel with rounded top corners: a sunset landscape, the brand name in very large letters that fade into the ground, copyright at the left and legal links at the right.",
+  "layout": "Footer 1440x1304px. Columns: four of 296px with 32px gaps in 1280px, the link area about 450px high. The photo floor spans the full width and is about 640px high; legal row on its last 40px.",
+  "typography_color": "Column heads: semibold 15px #2a1410. Links about 13.5px #3b3d4a. Small heads 13px capitals #7c8496. Wordmark in pale white with a gradient to transparent at the bottom. Legal row about 11px white capitals.",
+  "spacing": "Links about 40px apart line to line. Icon discs about 34px, pale grey. Floor radius about 28px at the top corners, 0 at the bottom.",
+  "motion": "Static.",
+  "hover": "Links ease colour over 180ms; icon discs ease background and filter over 180ms.",
+  "responsive": "At 390px the columns stack in one column (2326px high in total) and stay open; the floor keeps the picture and wordmark, about 370px high, with the legal links centred in two lines above a fixed bottom button strip.",
+  "implementation": "Place the photo as a cover image and the name as an inline SVG with a vertical mask so the letters sink into the hills. On the desktop capture the photo had not loaded and only a near-black ground was visible, so set a matching dark fallback colour. Inner pages use a shorter footer without the floor and turn the columns into accordions on phones.",
+  "libraries": [],
+  "customize": "Picture, columns and links are free. Keep the rounded top edge, the name behind the horizon and the legal row on the picture.",
+  "a11y_perf": "Lazy-load the photo with width and height set. Mark the big name decorative and keep the real brand name in text. Legal links need 4.5:1 on the darkest part of the picture.",
+  "prompt": "Build a footer in two parts. Part one on white: four columns of 296px with 32px gaps in a 1280px container. Each column has a 15px semibold head in #2a1410 and eight or nine links in 13.5px #3b3d4a, 40px apart. The last column adds two small groups under it: a 13px grey capitals head with a row of 34px round social icons, and the same for app downloads. Part two: a full-width panel, about 640px high, with 28px rounded top corners and square bottom corners. It shows a wide sunset landscape with dark ground, and has a near-black fallback colour. Across it set the brand name in very large pale letters, almost as wide as the container, masked so that the lower half fades into the ground. On the last 40px put copyright at the left and six legal links in 11px white capitals at the right. Links ease colour over 180ms on hover. At 390px stack the columns with 16px gaps, or make them accordions if the list is long; the photo panel becomes about 370px high with centred legal links in two lines. If a fixed action strip is present, add its height as bottom padding. The large name is decorative and hidden from screen readers.",
+  "checks": [
+   "Four equal link columns at 1440px",
+   "The panel has a dark fallback before the photo loads",
+   "Legal links are readable on the picture",
+   "At 390px nothing is hidden behind a fixed bottom strip"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-link-directory-six-columns-above-main",
+  "name": "Search-directory link block stacked above the main footer",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "real-estate",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "listing site with landing pages by country, city, type and level",
+   "internal links for many filtered views"
+  ],
+  "avoid_when": "Avoid on sites with fewer than about 30 real landing pages, and avoid repeating the copyright and disclaimer in both blocks as the source does.",
+  "purpose": "Gives visitors and crawlers a route into every filtered listing page, kept visually apart from the company footer.",
+  "anatomy": "Top hairline, six groups of small grey links under white headings, a hairline, then centred copyright and disclaimer. The black company footer follows directly.",
+  "layout": "Full width, 835px high, 80px padding, content about 1136px. Six columns of 169px with 24px gaps; tallest list about 524px.",
+  "typography_color": "Headings 16px/24px, 600, white. Links 14px, about 28px line height, #a1a8b3. Background #0f1419, same as the page.",
+  "spacing": "Top border 1px solid #2d3748. Links are 32px apart, two-line links wrap inside the 169px column.",
+  "motion": "Static. Link colour changes over 0.2s ease.",
+  "hover": "Links go from #a1a8b3 to #c084fc.",
+  "responsive": "Six columns become three at the small breakpoint and two at 390px (about 170px each); padding falls to 48px and the block reaches 1837px.",
+  "implementation": "Generate groups from the same data as the listing filters so no link leads to an empty page. Use grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)). Place it inside the footer element as a nav named \"Browse listings\".",
+  "libraries": [],
+  "customize": "Choose groups that match your filters. Keep small grey links with white headings and a different background from the company footer below.",
+  "a11y_perf": "More than 50 links before the page end is a long tab route; add a skip link or collapse the groups on phones. Contrast of #a1a8b3 on #0f1419 is 7.7:1, which is good.",
+  "prompt": "Build a browse-links block that sits between listing results and the company footer. Background equals the page, #0f1419, with a 1px #2d3748 line on top and 80px vertical padding. Container 1136px. Grid of six columns, minimum 160px, 24px gap. Each column: heading at 16px/24px weight 600 white, 16px of space, then eight to twelve links at 14px with 28px line height in #a1a8b3. Groups: [BY LOCATION], [BY CATEGORY], [BY TYPE], [BY LEVEL], [POPULAR SEARCHES], [GUIDES]. Links may wrap onto two lines inside the column. Hover and focus: colour #c084fc in 200ms ease with an underline. Do not add a copyright line here; leave it to the company footer below, which uses pure black so the two blocks read as separate. Build the link list from the same source as the filters and hide any link with zero results. At 600px show three columns, at 390px two columns of about 170px with 48px padding, and close each group after five links with a [SHOW ALL] button. Wrap the block in a nav labelled \"Browse listings\" and offer a skip link before it.",
+  "checks": [
+   "Every link opens a page with at least one result",
+   "At 390px the block has two columns with no sideways scroll",
+   "The block and company footer have different backgrounds",
+   "The copyright line appears only once on the page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/entry-level-jobs",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-link-index-localities-columns",
+  "name": "Quiet index of locality links above the footer",
+  "category": "footer",
+  "styles": [
+   "minimal",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "real-estate",
+   "home-services",
+   "jobs-hr",
+   "travel-logistics",
+   "laundry"
+  ],
+  "project_types": [
+   "real-estate",
+   "local-business",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "link to every area, city or category page from the home page",
+   "internal linking for local search pages"
+  ],
+  "avoid_when": "Avoid when the target pages do not exist or are near-duplicates; a long list of thin pages hurts users and search ranking.",
+  "purpose": "Gives people and crawlers a direct path to each area page without adding weight to the design.",
+  "anatomy": "Two parts in one row: a small heading at the left that names the index, then three columns of plain text links at the right, one place or type per link, with no icons, cards or counts.",
+  "layout": "Container 1328px on 12 columns. Link area starts at column five. Three columns of 269px with up to six links each. Whole block 386px tall.",
+  "typography_color": "Heading Montserrat 27.6px/32.57px weight 500, tracking -0.69px. Links 14px/20.3px weight 500, #0a0a0a on #f7f6f2.",
+  "spacing": "Section padding 96px 56px. Links 26px tall with an 8px gap, so one link every 34px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it becomes one 350px column under the heading (20px/23.6px); 833px tall in total.",
+  "implementation": "Use a nav with an aria-label and one list with CSS columns or grid-auto-flow column. On phones two columns would halve the 833px height; the source uses one.",
+  "libraries": [],
+  "customize": "Any link set works. Keep the type small and unstyled and stay under about 24 links.",
+  "a11y_perf": "Raise link height to 44px on touch screens, for example with padding on coarse pointers. No images or script.",
+  "prompt": "Build a small link index that sits between the last content section and the footer. Background same as the page (#f7f6f2), 96px vertical padding, 1328px container on 12 columns. Left: a heading at 27.6px/1.18, weight 500, tracking -0.025em, such as [areas we cover]. Right, from the fifth column on: three equal columns of about 269px holding [12 to 20 links] as plain 14px, weight 500, near-black text, filled top to bottom, 34px from one link to the next (26px line plus 8px gap). No bullets, icons, cards or rules. Wrap it in a nav element with its own label. Underline a link on hover and on keyboard focus. At 390px show the heading at 20px above the links, set the links in two columns with a 20px gap, and make each link at least 44px tall for touch. Do not animate it. Only include links to pages with real, distinct content.",
+  "checks": [
+   "Links sit in three columns at 1440px and fill top to bottom",
+   "Touch targets are at least 44px tall on phones",
+   "The nav has an accessible label",
+   "Every link opens a page with its own content"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-neon-wordmark-over-plain-address-columns",
+  "name": "Dark footer with a glowing outline wordmark above plain address and contact columns",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "minimal",
+   "retro"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "css-grid"
+  ],
+  "industries": [
+   "footwear",
+   "fashion-retail",
+   "manufacturing",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "local or wholesale business where the address matters most",
+   "site that opened with a neon or line idea"
+  ],
+  "avoid_when": "Avoid when the footer must hold a large link map.",
+  "purpose": "Repeats the light idea of the opening once and then gives the plain facts.",
+  "anatomy": "Wordmark as a glowing thin outline across the width, then four columns: address with a map link, company names, phone and hours, short link list. Last line: copyright. The contact section above shares the same ground, so both read as one night scene. Facts the owner has not supplied yet show as small dashed placeholder tags.",
+  "layout": "Footer 1440 x 566px, padding 72px 0 40px. Columns 430, 349, 322 and 116px with 32px gaps, 121px high.",
+  "typography_color": "Text Plus Jakarta Sans 17px/27.2px #ffe9d3, map link #ffc21e, copyright 15px at lower strength. Ground #260a02, wordmark line #ff7a00 with glow.",
+  "spacing": "About 150px between wordmark and columns on desktop; phone column gap 32px.",
+  "motion": "The desktop capture shows an empty area where the wordmark stands on phones, so it probably appears on scroll. The flicker of the opening (0, 0.38, 0.08, 0.42 in 900ms) suits it.",
+  "hover": "Column links get an underline with a 4px offset.",
+  "responsive": "At 390px one 350px column in a footer 761px high, wordmark across the full width at about 36px letter height.",
+  "implementation": "Export the wordmark as SVG strokes. Stack three copies: a 2px bright line, a 5px line at half strength and a blurred wide one. Avoid CSS drop-shadow on a large animated element. Remove placeholder tags before launch.",
+  "libraries": [],
+  "customize": "Glow colour and columns are free. Keep the wordmark as the only glowing element in the footer.",
+  "a11y_perf": "Use an address element and a real link to the map. The wordmark needs one text alternative. Show the lit state at once under reduced motion.",
+  "prompt": "Build a footer in #260a02, 566px high at 1440px, page margin 63px, padding 72px 0 40px. At the top place [brand name] as thin capital outlines across the content width, drawn as SVG strokes in #ff7a00: a sharp 2px line, a 5px copy at 50 percent and a blurred 14px copy at 35 percent for the glow. When the footer enters, light it once: opacity 0, 0.4, 0.1, 1 over 900ms. Below, a grid of four columns (430, 349, 322 and 116px, 32px gaps) in 17px/27px #ffe9d3: address with an underlined map link in #ffc21e; company names; phone and opening hours; four page links. Links get an underline with 4px offset on hover. At the bottom a 15px copyright line at 75 percent strength. The section above uses the same ground with a faint #4d1704 radial glow, so both join without a border. At 390px use one column with 32px gaps, the wordmark fills the 350px width. Use an address element, tel links and one text alternative for the wordmark. If a fact is missing, leave the line out in production instead of showing a placeholder. With reduced motion the sign is lit from the start.",
+  "checks": [
+   "Only the wordmark glows",
+   "The address is a real address element with a map link",
+   "No placeholder tags remain in production",
+   "At 390px the wordmark fits the width"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "footer-seasonal-train-of-products-bunting",
+  "name": "Festive footer scene where a train carries one wagon per product",
+  "category": "footer",
+  "styles": [
+   "seasonal",
+   "illustration-led",
+   "playful",
+   "dark"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "intersection-observer"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "agency",
+   "fashion-retail",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "ecommerce",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "holiday dress for a site with several products",
+   "a closing call to action that ends the page with a smile"
+  ],
+  "avoid_when": "Avoid outside the season, on support or legal pages, and next to other looping scenes. Do not let falling flakes cross the footer links.",
+  "purpose": "Closes the page with a greeting that still talks about the product range, because each wagon carries the symbol of one tool.",
+  "anatomy": "Top row: two-line heading with a gradient phrase on the left, one button with a small line of text on the right. Middle: greeting in letters on hanging pennants, two kites, far pines. Bottom: two hill layers, a large lit tree, a track line with sleepers, and a train of one engine and five wagons that carry a figure, presents, a telephone, chat bubbles and map pins. The track is the top edge of the footer link columns.",
+  "layout": "Scene about 490px tall between the heading row and the track in a 1500px capture. Pennants about 52px by 68px, 56px apart, on two slack strings centred on the page, together about 840px wide. Train about 670px by 85px; wagons about 103px each. Tree about 165px wide and 270px tall at 78% of the width. Footer has five link columns, 252px apart, starting 134px from the left.",
+  "typography_color": "Heading about 49px, line height about 53px, weight 500, geometric sans, white, with a phrase in a gradient from about #1a6cf0 to #14b4f8. Pennant letters about 34px heavy rounded. Pennants #e41e3c, #fcbc32, #0042e4, #ffffff and #0c7a55. Sky #061230 to #122a66, hills about #1b3a86, footer #0c1e4e. Button #0042e4 with white 19px text.",
+  "spacing": "Track about 8px tall: a pale line with brown sleepers about 7px wide every 17px. Button about 197px by 50px with a 3 to 4px striped border, radius about 10px.",
+  "motion": "Static in the capture; the train is partly in front of the tree, so it probably travels. Suggested: train crosses in about 24s linear, wheels rotate at a matching speed, pennants swing 2 degrees over 4s, the star glow pulses over 3s.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: greeting on two strings with 26px pennants, tree and train scaled to 60%, engine plus two wagons, kites removed.",
+  "implementation": "Build the scene as one block above the real footer so it can be removed after the season without touching the links. Draw each wagon as an SVG symbol and lay them out in one flex row that moves with transform. Tie wheel speed to distance: one turn per wheel circumference. Repeat the sleepers with a background gradient. Load the scene when it is within one screen of the viewport and pause it when it leaves.",
+  "libraries": [],
+  "customize": "Greeting, colours and cargo are free. Keep one wagon per product and let the track be the footer edge; that ties the scene to the page.",
+  "a11y_perf": "Use one short label for the greeting and hide the rest from assistive tools. Letters on pennants must not be read one by one. Keep the SVG under about 60 KB. Show a parked train under reduced motion.",
+  "prompt": "Build a removable holiday scene directly above a site footer. Row one inside a 1346px container: left a heading 49px/53px weight 500 white with one gradient phrase; right a blue button #0042e4, 197 by 50px, with a 4px red and white diagonal striped border, and a 16px grey-blue line below. Under it a scene 490px tall, sky gradient #061230 to #122a66. Greeting: one pennant per letter, 52 by 68px, 56px apart, colours in turn #e41e3c, #fcbc32, #0042e4, #ffffff, #0c7a55, on two thin slack strings, each pennant turned 1 to 4 degrees to follow the string. Ground: two soft hill layers about #1b3a86, small pines, one lit tree 270px tall at 78% of the width. On the bottom edge a track: 1px pale line and brown sleepers 7px wide every 17px. On it a train 85px tall with an engine and one 103px wagon for each product, each carrying the symbol of that product. The footer #0c1e4e starts right under the track. Motion: train crosses in 24s linear with wheels in step, pennants swing 2 degrees in 4s, star glow pulses in 3s; all pause off screen. Under reduced motion the train is parked in the centre. At 390px use 26px pennants on two lines, engine plus two wagons, and drop side props. The greeting has one text label; all art is hidden from assistive tools.",
+  "checks": [
+   "Removing the scene leaves the footer unchanged",
+   "The train does not cause sideways scroll",
+   "Screen readers read the greeting once as whole words",
+   "Animation stops when the scene leaves the viewport",
+   "With reduced motion the train stands still in view"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "chat-screenshot:ai-product-suite-seasonal-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-shop-three-columns-install-disclosure",
+  "name": "Compact shop footer with an install-as-app disclosure among the links",
+  "category": "footer",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "fashion-retail",
+   "general",
+   "home-services"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "small shop that also works as an installable web app",
+   "low footer on pages with little content"
+  ],
+  "avoid_when": "Avoid when the shop has native apps; use store badges. Hide the disclosure when the page already runs as an installed app.",
+  "purpose": "Keeps all service links in under 300px and explains installation only to people who ask.",
+  "anatomy": "Dark block with three columns: wordmark with one line, shop links ending in an \"install app\" disclosure, contact and policy links. A hairline and a copyright line close it.",
+  "layout": "Footer 1440 x 289px, padding 38px 72px 26px. Columns 499px, 333px and 416px with 24px gaps, 168px high; last row 1296 x 34px. The open disclosure measures 333 x 164px.",
+  "typography_color": "Column titles Arial 13px/19.5px 700 #f9f5ee. Links 13px/23.4px 400 #dedacf. Ground #262820, hairline #55584e.",
+  "spacing": "No radius. Links have no gap beyond their line height.",
+  "motion": "Static; the disclosure opens at once.",
+  "hover": "Links get an underline.",
+  "responsive": "At 390px the brand takes a full row, links and contact share two columns of 164.5px with a 22px gap, footer 569px high with the disclosure open.",
+  "implementation": "A details element is enough. On browsers that fire beforeinstallprompt, replace the text by a real install button; elsewhere show the steps for that platform only.",
+  "libraries": [],
+  "customize": "Links and column widths are free. Keep the disclosure as the last item of its column so opening it moves nothing beside it.",
+  "a11y_perf": "Give the summary the same size and colour as the links; in the source it is larger and stands out by accident. Rows of 23px are too low for touch, so use 44px on phones. Let long mail addresses wrap at sensible points.",
+  "prompt": "Build a compact shop footer in #262820, padding 38px 72px 26px, about 289px high at 1440px. Grid with three columns of 499px, 333px and 416px, 24px gaps. Column one: [wordmark] and one short line. Column two: title \"Shop\" in 13px weight 700 #f9f5ee, links in 13px/23px #dedacf, and as the last item a native details element \"Install the app\" with the same type size and colour as the links. Column three: title \"Contact\", phone, mail, social, returns, shipping and policy links. Then a 1px #55584e line and a 12px copyright row, 34px high. Opening the disclosure shows short numbered steps for the current platform (Android: menu, add to home screen; iPhone: share, add to home screen) and one line that says what needs a connection. If the browser offers an install prompt, show one button instead of steps. If the page already runs in standalone mode, hide the item. Links get an underline on hover; there is no other motion. At 390px the brand takes the full width, the two link columns stand side by side at about 165px with a 22px gap, each link has 44px of touch height, and mail addresses may wrap before the @ sign. Use nav with a label for each link group.",
+  "checks": [
+   "Opening the disclosure does not move the other columns",
+   "The summary matches the other links in size",
+   "At 390px two link columns fit without sideways scroll",
+   "The item is hidden in standalone mode"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-sitemap-columns-with-oversize-sign-off",
+  "name": "Large footer with link index and an oversize sign-off line",
+  "category": "footer",
+  "styles": [
+   "technical",
+   "editorial",
+   "dark"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "underline-grow"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "site with many service, industry and location pages",
+   "brand sign-off at the end of each page"
+  ],
+  "avoid_when": "Avoid on small sites; the empty columns look unfinished.",
+  "purpose": "Works as a full site index for people and crawlers and ends the page with a memorable large line.",
+  "anatomy": "Top: logo, one-sentence description, contact list with icons, social tags on the left; six link groups on the right. Middle: very large two-line message beside a constellation drawing of the logo. Bottom: legal line, location line and back-to-top button.",
+  "layout": "1609px high at 1440px. Left block about 5 columns; link area 7 columns as a 3-column grid of 234px with 40px row and 24px column gap; one group spans two columns (492px) and the last spans all three (750px).",
+  "typography_color": "Description Mona Sans 18.4px/28.5px #d2deeb. Group labels Inter 11.2px uppercase #adbfd3. Links about 15.2px. Captured in a navy skin; on the base design use the stage colours #0b0f15, #eceae4 and #9aa1ab.",
+  "spacing": "Links about 36px apart. Social tags 26px high, padding 0 9px, radius 4px, 1px outline, 10.88px w560 uppercase.",
+  "motion": "Static apart from link underlines and the optional star twinkle in the logo drawing.",
+  "hover": "Link underline grows from 0 to 100% width by background-size over 500ms cubic-bezier(0.16,1,0.3,1); social arrows move slightly.",
+  "responsive": "At 390px 2341px high; link groups become two columns of 165px with 32px row and 20px column gap under a top rule, and the large message scales to the width.",
+  "implementation": "Use nav with a heading per group. Let long groups use columns: 2 inside a spanning cell instead of separate groups. Size the sign-off with clamp so it fills about two thirds of the shell. Draw the logo constellation as SVG lines and star symbols.",
+  "libraries": [],
+  "customize": "Number of groups, sign-off text or wordmark, drawing. Keep the spanning groups; they stop long lists from making one very tall column.",
+  "a11y_perf": "Give each nav group an accessible name. Keep links at least 32px apart for touch. The large text is decoration if it repeats the brand name, so hide it from screen readers in that case.",
+  "prompt": "Build a large dark footer for a site with about 40 pages. At 1440px use a 1320px shell and a 5 to 7 column split. Left: logo, a two-line 18px description, a contact list with small icons, and social links as 26px high outlined tags with 4px radius. Right: a three-column grid of 234px columns, 40px row gap, 24px column gap, with six link groups. Each group has an 11px uppercase label and 15px links about 36px apart. One long group spans two columns and another spans all three, listing links in columns inside. Below, set a two-line sign-off in heavy condensed capitals that covers about two thirds of the shell, and place a line drawing of the logo made of thin lines and small star points on the right. End with a 1px rule and a row: legal text left, a short label and a back-to-top button right. Links draw a 1px underline from left to right in 500ms on hover. At 390px stack the blocks and show link groups in two columns of 165px with a 20px gap.",
+  "checks": [
+   "All link groups are inside named nav elements",
+   "No column is more than twice as tall as its neighbour at 1440px",
+   "At 390px links sit in two columns with no sideways scroll",
+   "Back-to-top moves focus to the page start"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-throw-cards-from-logo-physics",
+  "name": "Footer where cards pour out of the oversize logo and pile on the wordmark",
+  "category": "footer",
+  "styles": [
+   "playful",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "canvas-2d",
+   "spring"
+  ],
+  "tech": [
+   "canvas-2d",
+   "js-vanilla",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "a memorable page end for a playful brand",
+   "a mark that can act as a container or launcher"
+  ],
+  "avoid_when": "Avoid for sober brands, and when the footer must be short.",
+  "purpose": "Rewards visitors who reach the end and leaves the brand as the last picture.",
+  "anatomy": "White rounded sheet. Top: closing title, text, dark button and link at left; two columns of plain links at right. Below: the logo mark and a giant wordmark across the page, with small coloured cards lying on the letters. A small text says what to tap. Copyright at the foot. Inner pages keep the same footer without the closing title.",
+  "layout": "Footer 1440 by 1003px (945px without the title), inner 1319px. Upper part 322px high. Canvas covers the whole footer.",
+  "typography_color": "Title 80.16px/81.76px weight 600, tracking -3.21px. Links 17px. Wordmark is a drawn italic about 330px high. Cards in the seven brand hues with ink details.",
+  "spacing": "Top radius 43.2px. Link rows about 47px apart. Button 204 by 52px radius 999px.",
+  "motion": "Tapping the mark throws cards; they fall, collide and rest on the letter shapes. Values of the simulation were not measured.",
+  "hover": "A small bar slides in before a link (margin and transform, 260ms cubic-bezier(0.23, 1, 0.32, 1)). Hovering the button lifts the small plane by 10px, -8px and scales it to 1.12.",
+  "responsive": "At 390px it is 999px high, title 40px/40.8px; links stay in two columns and the wordmark fits the width.",
+  "implementation": "Use a small 2D rigid-body engine with boxes for cards and simplified polygons for the letters. Fix the step, limit the number of cards, and put bodies to sleep. Start only when the footer is visible.",
+  "libraries": [
+   {
+    "name": "matter-js",
+    "why": "Optional 2D physics with polygons and sleeping bodies; the source does not reveal its engine."
+   }
+  ],
+  "customize": "Change the objects and mark. Keep the links outside the play area.",
+  "a11y_perf": "The mark is a real button with a name. Stop the loop when bodies rest. Reduced motion: draw the settled pile once.",
+  "prompt": "Build a playful footer on a white sheet with 43px rounded top corners, about 1000px high, 1319px inner width. Upper left: an 80px closing title, weight 600, tracking -0.04em, a 20px line, a 52px dark pill button and a text link. Upper right: two plain columns of 17px links with 47px row distance; on hover a short coloured bar slides in before the link over 260ms. The lower two thirds show the brand mark and a wordmark that spans the full inner width. Behind the same area runs a 2D canvas. When the footer enters, drop about 25 small cards, 60 by 40px, radius 8px, in six brand hues, from the mark. They fall under gravity, bounce slightly, collide with each other and come to rest on top of the letter shapes. The mark is a button: each press throws a few more cards in an arc, up to about 60, and the oldest leave. Keep letter collision shapes simple. Stop the loop when all bodies sleep or the footer is off screen. At 390px scale the wordmark to 350px, use 15 cards and stack the title over the links. With reduced motion draw a settled pile. Links must stay clickable above the canvas.",
+  "checks": [
+   "Links work while cards are moving",
+   "The loop stops when cards rest",
+   "A press on the mark adds cards",
+   "Reduced motion shows a still pile"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-two-cards-order-lookup-first",
+  "name": "Footer on a pale tint built from two white cards, order lookup on top",
+  "category": "footer",
+  "styles": [
+   "light",
+   "minimal",
+   "playful"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "laundry",
+   "travel-logistics",
+   "home-services",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "booking-service",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "service or shop where returning customers mainly want their order status",
+   "site end for a repair, delivery or rental service with an order number"
+  ],
+  "avoid_when": "Avoid the lookup card on the tracking page itself, where it repeats the main field.",
+  "purpose": "Serves the returning customer at the end of every page before listing links.",
+  "anatomy": "Card one: short question at the left, capsule with ID field and button at the right. Card two: brand column with logo, one sentence, address and hours with icons; three link columns; a hairline with three round social buttons sitting on its middle; copyright left and staff link right.",
+  "layout": "Band 1440x675px, padding 88px 0 28px. Cards 1200px wide; first about 136px high; second about 410px; about 20px apart. Grid 341px and three columns of 228px, gap 32px.",
+  "typography_color": "Band #eaf5fc, cards #ffffff. Question 25.6px/27.6px weight 500, tracking -0.7px, #0c2340. Column head 14px #627184, links 15px weight 500 #0c2340. Text 15px/24.8px #46566b. Social buttons #062f57 with white icons.",
+  "spacing": "Card radius 26px, padding about 40px. Capsule #f3f6f9, radius 999px, about 460px wide; button 93x44px. Social 40px discs.",
+  "motion": "Cards rise 34px and fade in over 0.9s cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Links change colour and move slightly over 200ms. Social buttons turn #f6a71c with #04203d icon and lift 3px. Field border darkens to #c8d5e2.",
+  "responsive": "At 390px question, field and full-width button stack; links in two columns of 137px with 32px gap; social row centred; total 1253px high.",
+  "implementation": "The lookup is a GET form to the tracking page with ?id=, so it works without script. Social buttons use a background in the card colour as padding so that they cut the hairline. In the capture service links and address appeared late because they came from an API; put them in the static markup.",
+  "libraries": [],
+  "customize": "Columns and lookup purpose are free, for example booking reference or store finder. Keep it as the first card.",
+  "a11y_perf": "Give the field a visible or hidden label, not only a placeholder. Use nav with a label per column. #627184 on white is about 5:1. Reserve height so late data does not move the page.",
+  "prompt": "Build a footer on a pale band #eaf5fc with padding 88px 0 28px. Two white cards, 1200px wide, radius 26px, 20px apart. Card one, about 136px high: a two-line question at 25.6px medium [order status question] at the left; at the right a grey capsule about 460px wide with an [Order ID] field and an amber 44px pill [Track] inside its right end; it submits by GET to the tracking page. Card two, 40px padding: grid 1.5fr 1fr 1fr 1fr with 32px gap: brand column with [logo], one sentence, address and hours with small icons, then three link columns with 14px grey heads and 15px medium links. Below, a hairline with three 40px navy round buttons for chat, phone and mail centred on it, then a row with copyright at the left and a small staff link at the right. Social hover: amber background, navy icon, 3px lift. Cards rise 34px and fade in once. At 390px stack the lookup with a full-width button and show links in two columns of 137px. Under reduced motion no rise. Label the field properly.",
+  "checks": [
+   "The lookup works with JavaScript off",
+   "The field has a real label",
+   "At 390px links are in two columns without overflow",
+   "Address and links are in the HTML and do not appear late"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-white-five-columns-help-line-boxed-group",
+  "name": "White five-column footer with a help line, a nested compare group and app discs",
+  "category": "footer",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "suite with solutions, industries and integrations pages",
+   "footer that must show direct contact numbers"
+  ],
+  "avoid_when": "Avoid with fewer than about 25 links; five columns look empty.",
+  "purpose": "Works as a sitemap and as a help desk: the question and the contact link come first, the numbers stay visible.",
+  "anatomy": "Top row: large logo at the left, \"how can we help\" with an underlined contact link at the right, hairline. Five columns: solutions, industries (with a second group \"compare\" under a rule), company, integrations, contacts with email, numbers, a rule, and app store icons in round discs. Long lists end in an underlined \"view all\". Last row after a hairline: copyright, legal links split by thin bars, social discs.",
+  "layout": "Footer 1440x783px in a 1010 to 1040px column, padding 48px 0 0. Five columns of 208px including 15px padding at each side, about 499px high.",
+  "typography_color": "Column heads 17.6px weight 600 #051441. Links 13.6px/20.4px weight 400 #051441. Help line 20px/24px weight 500. App head in #0036d9. Ground white, rules #d4d8f3.",
+  "spacing": "Links about 40px apart line to line. The compare group: 178px wide, border top 1px #d4d8f3, padding 12px 0 4px. Discs about 38px, fill #ebecf7.",
+  "motion": "Static.",
+  "hover": "Links ease over 300ms, discs over 500ms; the site link colour is #0036d9 on hover.",
+  "responsive": "At 390px the footer is 1141px high; columns wrap to two per row and the help line drops below the logo.",
+  "implementation": "CSS grid with five columns, two on phones. Mark each list as nav with its own label or use one nav with headings. Keep lists at seven or eight links and move the rest behind \"view all\".",
+  "libraries": [],
+  "customize": "Column count and rules are free. Keep the help line above the columns and the contact column last.",
+  "a11y_perf": "Use tel and mailto links. Icons in discs need names. Row spacing of 40px gives good touch targets.",
+  "prompt": "Build a white footer in a 1040px column with 48px padding at the top. First row: a logo about 170px wide at the left; at the right a 20px weight 500 line that asks how you can help, followed by an underlined contact link; under both a 1px #d4d8f3 rule. Then five equal columns of 208px. Heads are 17.6px weight 600 #051441, links 13.6px/20px #051441 with 40px from line to line. Lists have at most eight links and end in an underlined \"view all\" link. The second column holds two groups; the second group starts under its own 1px rule. The last column holds an email, up to three phone numbers as tel links, a rule, a small head in #0036d9 and a row of 38px round discs (#ebecf7) with app store icons. A last rule and a bottom row follow: copyright at the left, three legal links split by thin bars, social discs at the right, all 13px. Links turn #0036d9 over 300ms on hover. No motion. At 390px put the help line under the logo, set two columns per row with 32px row gaps and centre the bottom row. Give every icon link a name and wrap the link lists in one nav with a label.",
+  "checks": [
+   "Every list has at most eight links plus \"view all\"",
+   "Phone numbers are tel links",
+   "At 390px columns form two per row without overflow",
+   "The contact link is the first link after the logo"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-white-serif-heads-ask-assistants-row",
+  "name": "White four-column footer with serif italic heads and an ask-an-assistant icon row",
+  "category": "footer",
+  "styles": [
+   "minimal",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "hover",
+   "accordion"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "firms with several offices and many small pages",
+   "brands that want AI assistants to be one click away"
+  ],
+  "avoid_when": "Avoid a single link column with 14 items when half the footer is empty; split it in two. Avoid 10px legal text.",
+  "purpose": "Closes the page with addresses, links and the legal note in one calm block.",
+  "anatomy": "Logo row, then four columns: quick links, contact with a row of four assistant icons, office addresses with pin icons, campaign wordmarks. Below: disclaimer paragraph, centred social icons, copyright line.",
+  "layout": "1440 x 743px, white, top hairline. Columns about 288px wide. 14 links, 20px line height, 10px apart.",
+  "typography_color": "Column heads Cormorant Garamond 24px/32px weight 700 italic black. Links Inter 14px weight 400 black. Assistant label 14px weight 700. Disclaimer about 10px. Campaign words in red, light blue and mint.",
+  "spacing": "Assistant icons in 40px tiles, #f3f4f6, about 8px radius, 12px gap. Social icons about 20px with 12px gaps.",
+  "motion": "Static. Links and icons declare 150ms to 300ms transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the link groups become full-width rows with a plus or minus sign that open and close, with the campaign group open in the capture. City names show as small tinted chips above them. The assistant icons, disclaimer and social row stay visible. Height is 623 to 817px.",
+  "implementation": "Grid with repeat(4, 1fr); on phones the groups become native details elements. The assistant icons are plain links that open each assistant with a prefilled question about the company; encode the question in the URL and open in a new tab with rel noopener.",
+  "libraries": [],
+  "customize": "Columns, icon set and head font. Keep one serif accent for the heads and leave the rest plain.",
+  "a11y_perf": "Each icon needs a name such as \"Ask {assistant} about us, opens a new tab\". Use address elements. Raise the disclaimer to 12px.",
+  "prompt": "Build a white footer with a 1px #d1d5dc top rule. Container 1280px, 40px top padding, total height near 700px at 1440px.\n\nRow one: logo mark and name, 32px high. Row two, 40px lower: a grid of four equal columns, 32px gap. Column heads are h2 elements in Cormorant Garamond 24px/32px weight 700 italic, black, 20px below them the content.\n\nColumn 1: quick links, Inter 14px/20px, 10px apart, in two sub-columns if there are more than eight. Column 2: email, phone and head office, then a bold 14px line \"{Ask AI about us}\" and four 40px tiles (#f3f4f6, 8px radius, 12px gap) with assistant icons; each link opens that assistant with a prefilled question in a new tab. Column 3: office addresses, each with a 20px pin icon and 14px/20px text, 16px apart, in address elements. Column 4: up to three campaign wordmarks as links, 24px apart.\n\nRow three: disclaimer at 12px/18px #4a5565, max-width 900px. Row four, centred: five social icons at 20px in 44px targets, then the copyright line at 14px.\n\nHover and focus: links gain an underline and the accent colour in 150ms; tiles darken to #e5e7eb.\n\nAt 390px turn quick links, contact and campaigns into full-width disclosure rows, 48px high, label left and a plus or minus sign right, with 16px page margins; show cities as a row of small tinted chips and keep the assistant tiles visible below. All targets are at least 40px high. No animation. Add bottom padding equal to any fixed action bar.",
+  "checks": [
+   "Every icon link has a full accessible name",
+   "No text is smaller than 12px",
+   "At 390px the footer end is not covered by a fixed bar",
+   "Addresses use address elements"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/about",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "footer-wordmark-letters-turn-into-plans",
+  "name": "Accent-colour footer with a full-width wordmark whose letters turn into plan drawings",
+  "category": "footer",
+  "styles": [
+   "bold-color",
+   "editorial",
+   "luxury"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "real-estate",
+   "agency",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "brand sign-off for a studio, builder or property firm",
+   "footer where phone contact matters more than a newsletter"
+  ],
+  "avoid_when": "Avoid if the wordmark is long (more than about eight letters) or thin; each letter must be big enough to hold a drawing.",
+  "purpose": "Repeats the contact route at the largest size on the page and closes with a memorable brand moment.",
+  "anatomy": "Solid accent block. Top: call-to-contact line, very large phone links and a chat button at left; four link groups at right. Middle: a thin line of legal and credit text. Bottom: the logo lockup across the full width, split into parts: fixed parts, and one hoverable plot per letter holding a solid letter, a line-drawn plan version, a dimension rule and a note.",
+  "layout": "Footer 1143px tall. Link groups in 3 columns of 185px, gap 40px, starting at column seven; the fourth group wraps below. Wordmark width is 100% minus two gutters (1328px at 1440px), about 415px tall, capped at 1920px.",
+  "typography_color": "Background #bc6f45, text #f7f6f2. Contact line 27.6px/32.57px weight 500. Phone links 43.52px weight 500. Link group titles 14px at 70% cream, links 12.96px weight 600. Legal text 12.48px. Button 15px weight 600, #0a0a0a on #f7f6f2.",
+  "spacing": "Wordmark sits 80px below the legal line and one gutter (56px) above the bottom edge. Button 44px high, padding 0 20px, radius 100px.",
+  "motion": "Upper blocks rise 36px and fade over 900ms on enter. The wordmark is still until hovered.",
+  "hover": "From the shipped rules: the hovered letter lifts 5% over 600ms with cubic-bezier(0.16, 1, 0.3, 1); its solid fill fades out and its plan drawing fades in over 350ms; a rule under it scales from 0 to full width after 80ms; a small note fades in and centres after 160ms; every other part of the lockup drops to 50% opacity.",
+  "responsive": "At 390px links form two columns of 155px with a 40px gap, contact stacks on top, and the lockup shrinks to the 350px content width. Footer height 1126px.",
+  "implementation": "Build the lockup as positioned SVGs in one ratio box, one element per letter, so each letter has its own hover area. Stack solid and plan SVGs in the same box and only change opacity. Dim siblings with :has() on the parent. Draw each plan inside the exact outline of its letter: walls as strokes, doors as arcs, stairs as short lines. Drop the hover on touch screens.",
+  "libraries": [],
+  "customize": "The drawing can be anything tied to the trade: floor plans, circuit traces, stitching. Keep the lockup full width and keep the reaction to one letter at a time.",
+  "a11y_perf": "Cream on this terracotta is about 3.5:1, so keep small text heavier or darken the block to about #964317 for links. Expose the lockup as one image with the brand name. The notes are decoration only; do not hide real facts there.",
+  "prompt": "Build a footer as one solid accent block ([accent], cream text #f7f6f2). Top area on 12 columns: at left a 27.6px contact line, phone links at 43.5px, weight 500, and a 44px-high cream pill button for chat; from column seven, link groups in three 185px columns with 40px gaps, titles at 14px and 70% opacity. Then one row of small legal text at both ends. Finish with the wordmark spanning the full content width (1328px on a 1440px screen, about 415px tall, 56px above the bottom edge). Split the wordmark into one box per letter. Each box stacks the solid SVG letter and a line drawing of the same letter filled with a [floor plan or trade drawing], plus a thin rule and a small note under it. On hover of a letter: lift it 5% over 600ms with cubic-bezier(0.16, 1, 0.3, 1), crossfade solid to drawing over 350ms, scale the rule from 0 after 80ms, fade the note in after 160ms, and dim all other parts to 50% using :has(). At 390px use two link columns and a static wordmark at full content width. Check that small text has at least 4.5:1 contrast.",
+  "checks": [
+   "Only one letter reacts at a time and neighbours do not move",
+   "The drawing matches the solid letter outline exactly",
+   "Small footer text reaches 4.5:1 contrast",
+   "At 390px the wordmark fits the content width with no sideways scroll"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ }
+]

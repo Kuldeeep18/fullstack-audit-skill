@@ -1,0 +1,1434 @@
+[
+ {
+  "id": "email-capture-joined-button-glow-frame",
+  "name": "One-field email capture with a joined button and tinted frame",
+  "category": "form",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "trial start inside a hero",
+   "repeat sign-up strip between feature sections"
+  ],
+  "avoid_when": "Avoid when the next step needs phone number and company anyway; ask for them in one stepped form instead.",
+  "purpose": "Lowers the first step to one field and repeats the same control down the page so visitors can act wherever they stop.",
+  "anatomy": "An outer tinted frame holds one row: at-sign icon, thin vertical rule, text input, filled button attached to the right end. In the strip version a short bold title sits left of the field inside a white rounded card. In the closing band the field is dark with a white button inside a cyan outlined frame.",
+  "layout": "Hero version about 452px wide and 63px high including frame. Button 171 to 213px wide and 55px high. Strip card about 760 to 836px wide and 130px high, title left and field right.",
+  "typography_color": "Input 16px weight 400 with grey placeholder. Button 14px/21px weight 500 uppercase white on #0036d9, or #0036d9 on white when the band is blue. Strip title about 24px weight 600 #051441.",
+  "spacing": "Button radius 0 8px 8px 0 so it closes the shape; input side radius 8px 0 0 8px. Button padding 8px 32px. Strip card radius about 24px. Field shadow 0 10px 23px -3px rgba(64,77,111,0.21).",
+  "motion": "Border colour and shadow of the input change over 150ms ease-in-out on focus; the button uses a 500ms ease transition.",
+  "hover": "Buttons of this family scale to about 1.03 and follow the pointer slightly; no separate change was measured on this one.",
+  "responsive": "In the hero at 390px field and button stay on one row. In the closing band they stack: field about 225px wide, then the button at the same width below.",
+  "implementation": "Use a real form with a flex row, min-width: 0 on the input and no shrink on the button. Put focus-within on the frame so the whole control lights up. Validate on submit, show the message below the frame, and carry the address into the next step.",
+  "libraries": [],
+  "customize": "Label, icon and colours are free. Keep the square inner edges and the shared outline; without them it reads as two controls.",
+  "a11y_perf": "The source relies on a placeholder; add a visible or screen-reader label. Use type=email, autocomplete=email and a 16px font so phones do not zoom. Announce errors with aria-live.",
+  "prompt": "Build a single-field email capture used three ways on one page. Base control: a form row inside a 4px pale blue frame, total about 452x63px. Left part is a white input, radius 8px 0 0 8px, with an at-sign icon, a 1px vertical rule, and 16px text. Right part is a filled button 55px high with 32px side padding, #0036d9, white uppercase 14px weight 500 label and a small diagonal arrow, radius 0 8px 8px 0. The two parts touch with no gap. Shadow under the control: 0 10px 23px -3px rgba(64,77,111,0.21). On focus-within change the frame colour and shadow over 150ms. Variant two: a white card about 800px wide, radius 24px, with a 24px weight 600 title on the left and the control on the right. Variant three, for a blue closing band: dark transparent input with white text, white button with blue text, and a 1px cyan rounded frame with 20px padding. Add a real label, type=email, autocomplete, inline error text below the frame and a loading state on the button. At 390px keep variant one on one row; stack field and button at equal width in variants two and three.",
+  "checks": [
+   "Input and button share one outline with no visible gap",
+   "Submitting an invalid address shows a message tied to the input",
+   "At 390px the placeholder is readable and nothing scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/ai-voice-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-ai-generator-card-optional-parameters-pill",
+  "name": "Generator form card with a pill that reveals optional parameters and a full-width submit",
+  "category": "form",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "internal-tool",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "AI text generator with one or two required inputs",
+   "public tool that needs tone, length or language settings for advanced users"
+  ],
+  "avoid_when": "Avoid when the hidden options change cost or meaning; required choices must stay visible. Avoid with more than three required fields.",
+  "purpose": "Keeps the first use to two fields and one button while still offering control to people who look for it.",
+  "anatomy": "Card with title and one support line. Row of two outlined fields, or a tone select above one text field, or a tone select above a row of four short fields. Small outlined pill \"show optional parameters\" with a chevron. Full-width pill submit whose label names the result.",
+  "layout": "Card 1152px by 365px. Inner grid 1086px. Two fields of 531px by 56px with a 24px gap, stacked version 1086px each, four-field version 262px each. Toggle 233px by 37px, left aligned. Submit full width, about 53px high.",
+  "typography_color": "Card title 24px/32px, 400, white. Support 16px #a1a8b3. Field label 16px #a1a8b3 inside the field, floating to 12px on focus. Toggle 14px/24.5px, 500, white. Submit about 17px bold white on #8b5cf6. Field fill about #1e2328 on card about #292e33.",
+  "spacing": "Card radius 12px, border 1px solid #374151, shadow 0 4px 20px rgba(0,0,0,0.4), padding about 32px. Field radius about 4px. Toggle radius 20px, padding 5px 15px. Submit radius 25px. 24px between rows.",
+  "motion": "Floating label moves over 0.2s cubic-bezier(0, 0, 0.2, 1). The opened state of the optional area was not captured; use a 0.3s height transition.",
+  "hover": "No hover change measured on the form itself. Buttons declare background, shadow and border transitions of 0.25s.",
+  "responsive": "At 390px fields stack, the card is 522px to 688px high by field count and about 358px wide, and the submit label wraps to two lines (about 83px high). Shorten the label there.",
+  "implementation": "Use a real form with a disclosure button controlling a fieldset; keep its values when it closes and show a count such as \"2 set\". Animate with grid-template-rows 0fr to 1fr. After submit show a result region under the button with skeleton lines, copy and regenerate actions, and move focus to its heading.",
+  "libraries": [],
+  "customize": "Change fields, tones and labels. Keep required fields visible, one full-width submit and the toggle between them.",
+  "a11y_perf": "Labels must stay visible when the field has a value. Set aria-expanded on the toggle and aria-busy on the result area. Disable double submits but keep the button focusable. The output state was not captured, so test it on its own.",
+  "prompt": "Build a generator form card for a public AI tool. Card: 1152px wide, background #292e33, 1px solid #374151, 12px radius, shadow 0 4px 20px rgba(0,0,0,0.4), 32px padding, 24px between rows. Title [TOOL NAME] 24px/32px regular white and one support line 16px #a1a8b3. Row 1: two required fields side by side, each 56px high, 24px gap, fill #1e2328, 1px #374151 border, 4px radius, label inside that floats to 12px on focus in 200ms; focus border 2px #a78bfa. Row 2: a left-aligned pill button, 37px high (44px on touch), 20px radius, 1px #374151 border, 14px weight 500, chevron plus [SHOW OPTIONAL PARAMETERS]; it opens a fieldset with tone, length and language by animating grid rows from 0fr to 1fr in 300ms, turns the chevron 180 degrees and shows how many options are set when closed. Row 3: a full-width submit, 53px high, 25px radius, #7c3aed, bold white [GENERATE RESULT]. While loading keep the button width, show a spinner with [GENERATING] and three skeleton lines below. Results appear under the button with copy and try-again actions; errors appear in the same place with the inputs kept. At 390px stack the fields and use a one-line submit label. Reduced motion opens the options instantly.",
+  "checks": [
+   "The tool can be used with only the visible fields",
+   "Closing the options keeps their values",
+   "At 390px the submit label stays on one line",
+   "Errors keep the typed text",
+   "Focus moves to the result heading when it arrives"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/hashtags-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/headline-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-generator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-application-sticky-role-card-rounds",
+  "name": "Application form with a sticky card that shows the chosen role, pay and interview rounds",
+  "category": "form",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "job application with 10 to 17 fields",
+   "programme or loan application where people want to see the offer while they type"
+  ],
+  "avoid_when": "Avoid for forms with three or four fields; the side card would be longer than the form.",
+  "purpose": "Keeps the reason to finish in view. While the applicant fills in a long form, the offer and the next steps stay beside it.",
+  "anatomy": "Left, sticky: heading, short text, then a ruled card with \"applying for\", role, pay and a numbered list of four rounds in small square boxes; under it an email alternative. Right: one ruled panel with groups. Group one has a role select and a two-part switch for the track. Group two has personal fields in two columns, then upload and submit. The card changes when role or track change.",
+  "layout": "Left column about 475px, sticky at 126px. Panel about 790px wide. Fields in two columns of 358px with 12px row and 16px column gap; the select spans 732px. Field block 67px tall, input 44px. Section 1195px tall.",
+  "typography_color": "Heading 40px 600. Group titles about 17px 600. Labels 13px 600 #020617, optional mark in grey. Inputs 16px on white with a 1px #94a3b8 line. Active switch half #020617 with #eef6ff text. Card and panel line 1px #020617. Round boxes 24px with 13px 600 numbers.",
+  "spacing": "Panel padding about 28px. Inputs 9px 12px padding, radius 0. About 24px between groups.",
+  "motion": "Input line colour changes over 150ms, select chevron turns over 200ms.",
+  "hover": "Select and its open state get an ink line. The file button inverts to ink with pale text.",
+  "responsive": "At 390px the card comes first and is not sticky, fields use one column of 317px, section 2110px tall.",
+  "implementation": "Keep role and track in one state object that feeds both card and form. Set the sticky offset to header height plus 24px. Use native select unless you need rich options. Validate on blur and show errors under the field. Check file type and size before upload.",
+  "libraries": [],
+  "customize": "Change fields, groups and rounds. Keep the card short enough to fit a 720px tall window, or it will not stick well.",
+  "a11y_perf": "Mark optional fields in words, group fields with fieldset and legend, set autocomplete names and announce errors. The switch is a radio group. Say what happens with the data next to the upload.",
+  "prompt": "Build an application section with two columns. Left, 475px, sticky 126px from the top: heading at 40px, two lines of text, then a card with a 1px #020617 border and 16px padding that shows \"Applying for\", [role] at 18px weight 600, [pay], a hairline and an ordered list of four rounds, each with a 24px square number box. Under the card one line with an email alternative. Right, 790px: a panel with a 1px #020617 border and 28px padding. Group \"[Position]\": a role select over the full width and a two-part switch [track A | track B], where the active half is #020617 with pale text. Group \"[About you]\": inputs in two columns of 358px, gaps 12px and 16px, labels 13px weight 600 above, inputs 44px tall, white, 1px #94a3b8, radius 0. Mark optional fields with the word optional. End with file upload and a submit button. Changing role or track updates the card at once. Focus shows a 2px blue ring. At 390px put the card on top, not sticky, and use one column. Validate on blur, show errors below fields.",
+  "checks": [
+   "The card updates when role or track changes",
+   "The card stays visible while the form scrolls on desktop",
+   "At 390px fields form one column",
+   "Every input has a visible label and an error text slot"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-booking-split-raised-card-loose-cable",
+  "name": "Booking page with a raised form card, a loose cable and a next-steps row",
+  "category": "form",
+  "styles": [
+   "minimal",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "split-text",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "svg",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "demo or consultation booking with three required answers",
+   "a form page that must say what happens after sending"
+  ],
+  "avoid_when": "Avoid when the form needs more than about five fields; the card then grows past one screen and the empty left side looks unfinished.",
+  "purpose": "Keeps the request short, shows how little is left to answer and removes doubt about the next step.",
+  "anatomy": "Left: a very large title, two lines of lead and a decorative cable that enters from the screen edge and ends in a loose plug. Right: a raised pale card with a small status pill that counts the answers still needed, three labelled fields, optional choice chips, the main button beside a messenger link, and a reply-time note. Next section: a heading and three ruled columns for what happens after sending. Then one row of direct contact links.",
+  "layout": "Hero 1440 by 832px, clipped. Card about 620px wide and 705px high at the right, fields about 540px wide. Chips wrap with 8px gaps. After-sending row: 3 columns of 414.9px with 57.6px gaps, section 362px high. Contact links: 3 columns of 318px, 24px gap.",
+  "typography_color": "Switzer. Title 90.24px/88.44px weight 500, tracking -4.51px, #241e20. Lead 26px/33.8px #514b4d. Labels about 16px weight 500. Button 20px/24px weight 500 #241e20 on #f2d32e. Second heading 58.24px/61.15px weight 500; its text 19px/28.5px #514b4d.",
+  "spacing": "Card radius 48px with a light top inset and a wide soft shadow. Fields about 58px high, radius about 14px, 1px #928f90 border. Chips 42px high, radius 999px. Button 339 by 64px, padding 8px 8px 8px 32px. Columns have a 1px #e9e9e6 top rule and 20px top padding.",
+  "motion": "Title lines rise in 720ms cubic-bezier(0.16, 1, 0.3, 1); the lead rises in 480ms and the card fades in from scale 0.97 in 360ms, both cubic-bezier(0.22, 1, 0.36, 1). The next-steps columns rise 14px in 420ms. How the pill and the cable react to answers was not captured.",
+  "hover": "The button ground goes from #f2d32e to #e6c821 and its handset icon shakes by a few degrees.",
+  "responsive": "At 390px one column: section 984px high, title 44.85px/43.95px. The three columns stack in 350px with 24px gaps, heading 32px/33.6px; contact links stack without gaps.",
+  "implementation": "A normal form with native fields and checkboxes styled as chips. Count the valid required fields and write the number left into the pill. Treat the cable as an aria-hidden SVG; let it move towards the card as the count falls only if the form works fully without it.",
+  "libraries": [],
+  "customize": "Change fields, chips and the metaphor object. Keep three required answers, the count and the after-sending row; they carry the promise of a short request.",
+  "a11y_perf": "Keep visible labels and mark the chips as optional in text. Put the count in a polite live region and link errors to their fields. Hide the cable from assistive technology. Under reduced motion show everything in place.",
+  "prompt": "Build a booking page. The hero is a white section about 832px high with a 1360px inner width. Left: a title at 90px, weight 500, line height 0.98, tracking -0.05em, colour #241e20, then a 26px lead in #514b4d. Below it a decorative 10px accent cable enters from the left screen edge, hangs in a curve and ends in a loose dark plug. Right: a raised card about 620px wide, radius 48px, pale vertical gradient, light inner top edge and a wide soft shadow. Inside, in order: a small grey pill that says how many answers are still needed, three labelled fields 58px high with a 1px #928f90 border and 14px radius, a row of optional choice chips 42px high with 8px gaps, a 339 by 64px accent button #f2d32e beside a text link to a messenger, and a note with the reply time. Lower the number in the pill each time a required field becomes valid. On load the title lines rise from a mask in 720ms with cubic-bezier(0.16, 1, 0.3, 1) and the card fades in from scale 0.97 in 360ms. Next section: a 58px heading and three columns of 415px with a 1px top rule that explain what happens after sending. At 390px use one column, a 45px title and full-width fields, and keep the cable out of the text.",
+  "checks": [
+   "The pill shows the number of required answers still missing",
+   "The form can be sent with the keyboard alone",
+   "The chips are optional and labelled so",
+   "At 390px the page does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-chip-questionnaire-progress-in-button",
+  "name": "One-card questionnaire with answer chips and progress inside the button",
+  "category": "form",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input",
+   "accordion"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "html-native"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a quick self-check inside a pricing section",
+   "short surveys and triage with fixed answers"
+  ],
+  "avoid_when": "Avoid for more than six questions or answers longer than five words; chips then wrap into blocks that are hard to scan.",
+  "purpose": "Helps an unsure buyer choose a plan with five taps and no page change.",
+  "anatomy": "Card with title, small accent subtitle and a round info button. Five numbered questions, each with a wrapping row of outlined chips. Full-width button that shows how many answers are given. Text link to a longer tool and a native disclosure that explains the score.",
+  "layout": "Card about 670px wide, centred, inner width 614px. Chips flow in one row per question at desktop width.",
+  "typography_color": "Title Inter about 22px weight 900 #0f172b, subtitle 14px weight 700 #2596be, questions 14px weight 700, chips 14px weight 400 to 600 #314158. Button #2596be with white bold text. Explanation box #e3f1f7 with 14px slate text.",
+  "spacing": "Card 28px padding, 16px radius, 1px blue-grey border. Chips 2px #cde7f0 border, 8px radius, about 42px high, 8 to 12px gap. Questions about 24px apart. Info button 44 x 44px.",
+  "motion": "Static. Colours transition over 150ms.",
+  "hover": "No hover change measured on chips.",
+  "responsive": "At 390px chips wrap to two or three lines and the open disclosure takes the full card width; the button stays full width.",
+  "implementation": "Radio inputs with visible labels styled as chips. The button text reads the number of answered groups out of five, and it is enabled only when all are answered; if pressed early, scroll to the first open question. The info button toggles a paragraph under the header and sets aria-expanded.",
+  "libraries": [],
+  "customize": "Questions, chip words and result bands. Keep the progress count in the button and chips on one line at desktop width.",
+  "a11y_perf": "Each question is a fieldset with a legend. Do not use disabled on the button without a message; screen readers skip it. Selected chips need a check icon or a filled style, not only a border colour.",
+  "prompt": "Build a five-question self-check in one card. Card 670px wide, centred, white, 16px radius, 1px #cde7f0 border, 28px padding, soft shadow.\n\nHeader: title 22px weight 900 #0f172b, subtitle 14px weight 700 #2596be, and a 44px round outlined info button at the right that toggles a note box (#e3f1f7, 8px radius, 14px/22px text) under the header.\n\nQuestions 1 to 5, 24px apart. Each is a fieldset with a legend at 14px weight 700 and a wrapping row of radio chips: 42px high, 14px side padding, 8px radius, 2px #cde7f0 border, 14px text, 10px gap. Selected chip: border and text #0a5468, fill #e3f1f7, small check icon. Focus-visible: 3px outline in #2596be at 40%.\n\nBelow, a full-width button, 50px high, 8px radius, #2596be darkened to #1f7fa1 if needed for 4.5:1 contrast, label \"{Estimate my result} (n/5)\" where n is the number of answered questions. If pressed before five, move focus to the first unanswered question and show a short text message there. When complete, replace the button area with the result: band, one sentence of meaning, recommended option and a link to it.\n\nAdd a text link to the detailed tool and a native details element that explains the score.\n\nNo animation apart from 150ms colour changes. At 390px the card fills the width with 16px margins, chips wrap, and every chip keeps a 42px height.",
+  "checks": [
+   "The count in the button matches the answered questions",
+   "Pressing the button early moves focus to the first open question",
+   "Each question is announced with its legend",
+   "All chips are at least 42px high at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   }
+  ],
+  "recipe": "multi-step-form.html"
+ },
+ {
+  "id": "form-context-select-dashed-dropzone-analyze",
+  "name": "Analysis form: one context select, a large dashed drop area and a full-width pill action",
+  "category": "form",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "drag",
+   "typeahead"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "jobs-hr",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "saas-landing",
+   "internal-tool",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "upload one document and get a score or a check",
+   "file converter or parser that needs one setting"
+  ],
+  "avoid_when": "Avoid when several files or long settings are needed; use a table of uploads. Avoid it without saying what happens to the file, because people hesitate to upload personal documents.",
+  "purpose": "Asks for the two things an analysis needs, the target and the file, and makes the file area the largest thing on the card.",
+  "anatomy": "Card with a light-weight title. Question label with one helper line. Select with a divider and chevron, which looks searchable. Dashed drop area with a violet cloud icon, one instruction line and the accepted format. Full-width pill button, disabled until a file is present.",
+  "layout": "Card 1152px by about 657px at y 674, inner width 1086px. Drop area 1086px by about 225px, content centred. Button 1086px by 48px, about 48px below the drop area.",
+  "typography_color": "Title 28px/37px, 400, white. Label 16px to 18px white, helper 14px/20px #a1a8b3. Instruction about 18px white, format line about 14px to 16px #a1a8b3. Button 18px/31.5px, 600; disabled #6b7280 on #374151. Icon #8b5cf6. Card #292e33, select and drop area #252a31.",
+  "spacing": "Card radius 12px, border 1px solid #374151, shadow 0 4px 20px rgba(0,0,0,0.4), padding about 32px. Drop area radius 12px, border 2px dashed #374151. Button radius 25px, padding 8px 16px.",
+  "motion": "The drop area and button declare all 0.3s ease and the select 0.1s to 0.15s changes. Drag-over, upload and result states were not captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the card is about 810px high and 358px wide. Title and label wrap to two lines, the drop area is about 290px wide and its instruction takes three lines.",
+  "implementation": "Use a label around a visually hidden file input, so click, keyboard and phone file pickers work, and add drag events on top. Check type and size at once. After choosing, replace the instruction with file name, size and a remove button in the same box. Show progress in the button and put the result under the card heading.",
+  "libraries": [],
+  "customize": "Change icon, formats and the select question. Keep one setting, one file and one action, with the drop area at least 200px high.",
+  "a11y_perf": "The dashed line #374151 on #252a31 is far below 3:1, so use #7b8494 or lighter. The whole area needs a visible focus ring. State format and size limit before the choice. Say how long the file is kept.",
+  "prompt": "Build an analysis form card on #0f1419. Card: 1152px wide, #292e33, 1px solid #374151, 12px radius, 32px padding, shadow 0 4px 20px rgba(0,0,0,0.4). Title [CHECK NAME] 28px/37px regular white. 32px below, label [WHAT IS YOUR TARGET] 16px weight 600 white, helper 14px/20px #a1a8b3, then a searchable select, 44px high, #252a31, 1px #374151 border, 4px radius. 24px below, a drop area at full width, 225px high, #252a31, 2px dashed #7b8494, 12px radius, content centred: a 40px cloud icon in #a78bfa, [DROP YOUR FILE OR CLICK TO CHOOSE] at 18px white, [FORMATS AND SIZE LIMIT] at 14px #a1a8b3. States: drag over turns the border solid #a78bfa and the fill to a faint violet in 300ms; with a file the box shows a file icon, name, size and a remove button; a wrong type shows a red message inside the box. 48px below, a full-width pill button [ANALYSE], 48px high, 25px radius, #7c3aed, white 18px weight 600. If pressed without a file it moves focus to the drop area and says what is missing. While working the button shows [ANALYSING] and a progress line. Under it one 13px line on how long the file is stored. At 390px use 16px padding, a drop area 180px high with a one-line label [CHOOSE FILE], and no drag text. Reduced motion removes the fades.",
+  "checks": [
+   "The file can be chosen with keyboard only",
+   "A wrong file type is rejected before upload",
+   "The chosen file name and a remove button are visible",
+   "At 390px the button label fits on one line",
+   "The storage time is stated next to the action"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/resume-score",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-dashed-coupon-booking-sticky-copy",
+  "name": "Cut-out coupon enquiry form with sticky heading column",
+  "category": "form",
+  "styles": [
+   "editorial",
+   "retro",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "html-native",
+   "js-vanilla"
+  ],
+  "industries": [
+   "events",
+   "hospitality",
+   "travel-logistics",
+   "home-services"
+  ],
+  "project_types": [
+   "booking-service",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "enquiry or quote form with eight to ten fields",
+   "event booking page",
+   "final conversion section of a long page"
+  ],
+  "avoid_when": "Avoid for account, payment or identity forms, where the coupon look lowers trust, and for flows above ten fields; use steps there.",
+  "purpose": "Makes a ten-field enquiry feel like filling in a magazine coupon. The dashed edge also marks the one place on the page that asks for work.",
+  "anatomy": "Two columns split by a vertical hairline. Left, sticky: condensed heading, serif line, rule, note on other contact ways. Right: coupon with dashed border and scissors on the top edge. Fields: name (full width), phone and email, occasion and date, city and venue, guests and preferred product, free text (full width), then one button with a check icon.",
+  "layout": "Section 1440px by 1072px. Coupon about 650px wide at the right edge. Field grid: two columns of 277.9px with 22px row gap and 26px column gap; full rows 582px. Each field is 74px or 75px high. Copy column sticky at top 100px.",
+  "typography_color": "Heading: League Gothic 96px/84.48px -0.48px #121212. Copy: Source Serif 4 24px/33.12px #34332f. Labels: Libre Franklin 13px weight 620 #121212, \"(optional)\" in weight 400. Input text: Libre Franklin 16px; placeholder #5c5b56. Button #00f2fd on #121212 text, 16px weight 640.",
+  "spacing": "Coupon: 2px dashed #121212, about 32px padding, radius 0. Fields: transparent, no side borders, 2px solid #121212 bottom line. Section padding 0 0 158.4px.",
+  "motion": "Background and border colour of a field change in 160ms, cubic-bezier(0.16, 1, 0.3, 1), on hover and focus. The stylesheet also holds a 17 degree snip of the two scissor halves; it was not seen running.",
+  "hover": "Button offset plate moves -5px, 5px and its arrow 3px in 240ms.",
+  "responsive": "At 390px one column: heading 54.4px/47.9px, copy, note, then the coupon with a single 314px field column and 22px gaps; section height 1575px. The vertical rule and the sticky column are dropped.",
+  "implementation": "Real form with labels, autocomplete tokens (name, tel, email, address-level2), native date input and inputmode for the phone. Draw the edge with border 2px dashed; for even dashes use an SVG rect with stroke-dasharray. The scissors icon sits on the top border with a ground-coloured background. A second page of the same site uses the same fields inside a hand-drawn, slightly crooked solid frame: an SVG polygon stretched behind the form.",
+  "libraries": [],
+  "customize": "Safe: field set, labels, frame style (dashed or crooked), accent colour. Keep underline-only fields, bold labels above and the two-column rhythm. Mark optional fields, not required ones, when most are required.",
+  "a11y_perf": "Underline-only fields need a clear focus state: tint the field and thicken the line. Put errors next to the field with aria-describedby, not only in colour. Keep targets at 44px or higher. Do not disable the button while the form is incomplete.",
+  "prompt": "Build an enquiry section with two columns split by a 1px vertical rule, ground #eae9e4. Left column, sticky at top 100px: [heading] condensed 96px/84px #121212, one serif sentence 24px/33px #34332f, a hairline and a 13px italic note. Right column: a coupon about 650px wide with a 2px dashed #121212 border, 32px padding, square corners and a small scissors icon sitting on the top edge with the ground colour behind it. Inside, a grid of two 278px columns, 22px row gap and 26px column gap: [name] across both, [phone] and [email, optional], [occasion select] and [date], [city] and [venue, optional], [guests select] and [product select], [message, optional] across both, then a cyan #00f2fd button with a check icon and #121212 text at 16px semibold. Fields are 74px high in total: a 13px semibold label, then a transparent control with only a 2px #121212 bottom line. Hover and focus tint the control with 30% cyan in 160ms with cubic-bezier(0.16, 1, 0.3, 1); focus also adds a 2px outline. Show errors in text under the field. After success replace the coupon content with a short confirmation in the same frame. At 390px use one column, a 54px/48px heading, a non-sticky copy block and one 314px field column. Use native labels, autocomplete tokens and a native date input.",
+  "checks": [
+   "Every control has a visible label tied to it",
+   "At 1440px the heading stays in view while the coupon scrolls",
+   "At 390px all fields are in one column with no sideways scroll",
+   "Focus state is visible without relying on colour alone",
+   "Optional fields are marked in text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "form-enquiry-composes-chat-or-mail-message",
+  "name": "Enquiry form that composes a chat or email message instead of posting to a server",
+  "category": "form",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "copy"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "quote requests answered in a chat app",
+   "small firms without a form backend",
+   "job applications sent from the visitor’s own mailbox"
+  ],
+  "avoid_when": "Avoid when leads must be stored or routed automatically, or when most visitors use a shared computer without a mail or chat app.",
+  "purpose": "Collects the right facts in order, then hands them over in the channel where the reply will come.",
+  "anatomy": "Large form card with a small title and one line on optional fields, two-column fields, a long text field, then one filled action that names the channel and, in the wider version, an outlined second channel. A side column repeats direct contacts with copy buttons or lists what happens next.",
+  "layout": "Two versions. Version A: 1216px container, form about 598px of inner width with two field columns of 288.8px and 20px gap, beside a sticky intro at top 132px. Version B: form column 674px inside a 1440x1141px section, with a side column of contacts.",
+  "typography_color": "A: Mona Sans, section title 44.8px/48.4px weight 600 #0a2236. B: Archivo, form title 30px/33.6px weight 600, tracking -0.48px, #0a1f3f. Labels about 13px weight 600. Actions #0d416a or #1352b8 with white text.",
+  "spacing": "Fields 80px high with label. Version A button 598x56px, radius 14px, card radius 22px and 20px or more padding. Version B buttons 52px high, padding 0 24px, radius 6px.",
+  "motion": "Version A card fades and rises 18px. Version B enters with a 26px rise over 1s, cubic-bezier(0.22,1,0.36,1). Field border, shadow and background change over 150 to 300ms.",
+  "hover": "Version B: a darker fill rises inside the button from its bottom edge in 500ms. Field borders have a colour transition, but their end colours were not measured.",
+  "responsive": "At 390px fields form one column of 308px (A) or 300px (B); the buttons stack and the side column moves below.",
+  "implementation": "Validate as a normal form, then build a text block with one line per filled field and open the chat link or a mailto link with encodeURIComponent. Say before the button what will happen. Show the composed text in a copyable box afterwards, because app links can fail silently. Attachments cannot be passed through a mailto link, so tell the visitor to attach files there.",
+  "customize": "Fields and channels are free. Keep the channel name in the button and the sentence that explains the hand-over.",
+  "a11y_perf": "Mark optional fields in the label, connect errors with aria-describedby, and do not open the app from a script timer, or it will be blocked. Keep the field values after the hand-over.",
+  "prompt": "Build an enquiry section with two columns. The main column is a form card about 674px wide with a 30px/34px weight 600 title and one line: fields marked optional can be left out. Set fields in two columns of about 289px with 20px gap: [NAME], [COMPANY] optional, [PHONE], [EMAIL] optional, [PRODUCT OR SERVICE], [QUANTITY OR AMOUNT], then a full-width message area. Labels sit above the inputs at 13px weight 600; inputs are about 48px high with a 1px light border that darkens on hover and turns to the accent on focus within 300ms. The form does not post to a server. On submit, validate, build a plain message with one labelled line per filled field and open the visitor’s chat app with it. The primary button says [SEND ON CHAT APP], 52px high, and an outlined button next to it says [SEND BY EMAIL] and opens a mail draft. A sentence above the buttons explains that the visitor’s own app will open and that they still have to press send. After the click show the composed text with a copy button as a fallback. The side column lists direct contacts with copy buttons. At 390px use one 300px field column, stacked buttons and the contacts below. Keep all values if the app does not open.",
+  "checks": [
+   "Submitting opens a message that contains every filled field",
+   "Empty optional fields do not appear in the message",
+   "A copyable version of the text is shown after submit",
+   "At 390px fields are one column"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/contact",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/careers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-export-date-range-two-formats",
+  "name": "Single-purpose export card: date range and two file formats",
+  "category": "form",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "crm-erp",
+   "saas",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "internal-tool",
+   "crm",
+   "dashboard"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "letting staff export website enquiries without an admin panel",
+   "a simple report download link for a client",
+   "monthly export of invoices or logs"
+  ],
+  "avoid_when": "Avoid when people need to preview, filter or edit the data first; give them a table. Never leave this page open without sign-in, because the file holds personal data.",
+  "purpose": "Does one job on one screen: choose two dates, get a file.",
+  "anatomy": "One white card on an empty tinted page. Title, a two-line sentence that says what is included and which time zone applies, two date fields side by side, then two equal buttons: filled for the spreadsheet format, outlined for the print format.",
+  "layout": "Card about 448px by 317px, centred in both directions. Inner columns two equal of about 185px with a 13px gap; buttons follow the same two columns so all edges line up.",
+  "typography_color": "Sans close to Inter. Title about 23px bold #0b1220. Text about 16px, line height about 23px, #475569. Labels about 15px semibold. Dates about 15px medium. Buttons about 17px semibold: white on #0654e4, and #1454c4 text on white with a 1px blue border. Page #edf1fa.",
+  "spacing": "Card radius about 20px, padding about 33px, very soft shadow. Fields about 48px tall, radius about 12px, 1px grey border. Buttons about 51px tall, full radius. About 20px between groups.",
+  "motion": "Static.",
+  "hover": "No hover change measured. Suggested: filled button to #0548c4, outlined button fill #eef4ff, both 150ms.",
+  "responsive": "Phone layout not captured. Suggested at 390px: card fills the width minus 16px margins with 24px padding; dates stay side by side if each is at least 150px, buttons stack.",
+  "implementation": "Use a GET form with two native date inputs and two submit buttons that share a name and differ in value, so it works without script. Set the default range to the current month, limit the end to today, and link min and max between the fields. Build the file on the server in the stated time zone and stream it. Return a message in the card when no rows exist instead of an empty file.",
+  "libraries": [],
+  "customize": "Labels, formats and default range are free. Keep the sentence that states what is included and the time zone, and keep one filled button.",
+  "a11y_perf": "Native date inputs bring keyboard and phone pickers for free. Show a busy state on the pressed button only and disable both while the file is built. Protect the route with sign-in, log each export, and escape cells that start with =, +, - or @ to block spreadsheet formula injection.",
+  "prompt": "Build a one-task export screen. Page background #edf1fa, one white card centred, 448px wide, radius 20px, padding 33px, shadow 0 12px 40px at 6%. Title 23px bold #0b1220. Below, a 16px/23px #475569 sentence that says exactly what the file contains and which time zone the dates use. Then a two-column grid with a 13px gap. Row one: From and To, 15px semibold labels above native date inputs, 48px tall, radius 12px, 1px border #cfd8e3, focus border #0654e4 with a 3px pale ring. Row two: two submit buttons, 51px tall, full radius, 17px semibold: a filled blue one #0654e4 for CSV and an outlined one for PDF. Defaults: first day of this month to today. The To field cannot be before From or after today; show the error in text under the fields. On submit, show a small spinner and \"Preparing file\" on the pressed button and disable both. If no rows match, show \"No records between these dates\" in the card and send no file. Require sign-in and record who exported. Hover: filled darkens to #0548c4, outlined fills #eef4ff, 150ms. At 390px use 16px page margins, 24px card padding, dates side by side and the buttons stacked full width, 52px tall. No other motion.",
+  "checks": [
+   "Fields and buttons share the same two column edges",
+   "The form works with script turned off",
+   "An end date before the start date shows a text error",
+   "An empty range shows a message and downloads nothing",
+   "The route refuses visitors who are not signed in"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:lead-export-tool",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "form-gradient-panel-translucent-fields",
+  "name": "Full contact form on one large gradient panel with translucent fields",
+  "category": "form",
+  "styles": [
+   "soft-gradient",
+   "bold-color"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "closing section of a service page",
+   "sites whose brand is a gradient"
+  ],
+  "avoid_when": "Avoid without testing contrast: dark placeholder text on a translucent field over teal is hard to read. Avoid on pages that already show a form higher up.",
+  "purpose": "Ends a long page with a coloured block that has only one task.",
+  "anatomy": "Centred heading and one line above. Gradient panel with fields in two columns (name, company, email, phone), subject, a tall message field, and one dark teal pill button in the centre.",
+  "layout": "Section 1440 x 956px. Panel about 864px wide with a large radius. Two field columns with a gap of about 24px; subject and message in the same frame.",
+  "typography_color": "Heading grotesque 48px/48px weight 700 #0f172a, line Inter 18px/28px #0f172a at 80%. Panel runs from green-teal at the top to blue at the bottom. Fields white at about 40%. Button #0f766e, white 18px weight 500.",
+  "spacing": "Panel radius 40px. Button 223 x 60px, 16px 40px padding, full radius. Fields about 56px high with 12 to 16px radius. Section margins 64px on phones, 96px on desktop.",
+  "motion": "Static. Fields and button declare 150ms colour transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 976px high and the heading 36px/40px. The page around it overflowed by 35px on phones, so check the panel width.",
+  "implementation": "One grid with two columns that becomes one below 640px. Use white fields at 85% or more so text stays readable, and keep the gradient visible in the gaps. Paint the gradient on the panel only, not on a fixed background.",
+  "libraries": [],
+  "customize": "Gradient, field count and button colour. Keep one panel, one button and generous padding.",
+  "a11y_perf": "Placeholder-only labels fail when the field is filled; add labels above in white with 4.5:1 contrast or inside the field in dark text. Show errors on a solid background.",
+  "prompt": "Build a closing contact form. Section margin 96px top and bottom. Heading centred: 48px/48px weight 700 #0f172a, one line under it at 18px/28px in the same colour at 80%, 48px gap.\n\nPanel: max-width 864px, centred, 40px radius, 40px padding, background a vertical gradient from #1f9e8f at the top to #2f7fae at the bottom. Inside a grid of two equal columns, 24px column gap and 20px row gap: full name, company name, email, phone, then subject across both columns, then a message field 160px high across both columns.\n\nField: label above at 14px weight 600 white; input 52px high, 14px radius, background white at 90%, 16px text #0f172a, no border; focus shows a 3px white ring with a 2px #0f766e line inside. Error: white box under the field with #b42318 text at 13px.\n\nButton centred under the grid: 60px high, 40px side padding, fully rounded, #0f766e with white 18px weight 500 text; hover darkens it to #0b5f59 in 150ms; while sending it shows a spinner and keeps its width.\n\nAfter success replace the grid with a white message card that gives the reply time and a phone link.\n\nAt 390px: panel keeps 16px page margins, 24px radius and 20px padding, one column, full-width button, heading 36px/40px. Check that the page does not scroll sideways. No entrance animation.",
+  "checks": [
+   "Label and input text reach 4.5:1 at the lightest and darkest gradient point",
+   "At 390px the panel fits with no sideways scroll",
+   "Errors sit on a solid background",
+   "The button keeps its width while sending"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/partnership-firm-registration",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-handwritten-letter-in-envelope-photo-picker",
+  "name": "Contact form written as a letter that slides out of an envelope, with a photo list to pick the item",
+  "category": "form",
+  "styles": [
+   "handcrafted",
+   "playful",
+   "skeuomorphic",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle",
+   "keyboard",
+   "hover"
+  ],
+  "animations": [
+   "clip-reveal",
+   "rotate",
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "gsap",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "local-business",
+   "ecommerce",
+   "booking-service",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "small shop that answers each message personally",
+   "closing enquiry that should feel like a note, not a ticket"
+  ],
+  "avoid_when": "Avoid for legal, medical or business forms where every field must be scannable, and for languages whose word order breaks the sentence.",
+  "purpose": "Lowers the threshold of a contact form by turning five fields into one friendly sentence.",
+  "anatomy": "Tinted square with an envelope at the bottom: patterned lining, light sheet with a pointed lower edge, front flap with the sender address. On the sheet: greeting, a sentence with inline blanks (name, phone, email, area), an item picker in the same line, a larger optional note, a closing line and a button. A tilted photo stamp with a postmark sits at the top right. Contact channels stand at the left as rows with square icon tiles. A shorter version on the home page keeps one blank and lets the visitor pick the item from a row of small photo buttons.",
+  "layout": "Section 1440 x 855px, two halves: 535px channel column and an envelope panel about 768 x 700px. Sheet about 640px wide. Picker list 352 x 421px, opens below the blank. Home version: section 828px high, sheet content 525px wide, tilted slightly.",
+  "typography_color": "Greeting General Sans about 48px 300 #2b2420. Sentence about 21px 300 with a line height near 1.8. Placeholders #7a6758. Channel label 14px #7a6758 above a 21px value. Panel #e6ded2, envelope #cdbea8, sheet #f3f0ea.",
+  "spacing": "Blanks have only a 1px underline and take the width of their expected text. Channel rows 82px high with a 48px icon tile and 20px gap. Button 174 x 52px. Radius 0 everywhere.",
+  "motion": "The greeting and then each line are written in with clip-path inset(0 100% 0 0) to none, one after another. The stamp turns from about -1.3deg and scale 0.977 to rest. The picker fades in 220ms while it opens over 320ms.",
+  "hover": "A channel row shifts through its padding over 500ms, its tile rotates by -6deg and inverts to #2b2420. The button fills from below and its arrow moves 4.8px.",
+  "responsive": "At 390px the channels come first and the envelope takes the full width; the sentence wraps to one or two blanks per line. Section 1324px high, title 52px/49px.",
+  "implementation": "Keep it a normal form: inline inputs with visually hidden labels, field-sizing: content where supported plus a fixed minimum width. Build the picker as a listbox with thumbnail, name and tick. Cut the lower edge of the sheet with clip-path. On submit create one readable message string for the mail or the messaging link.",
+  "libraries": [
+   {
+    "name": "GSAP",
+    "why": "sequences the line-by-line writing in the source; CSS animation delays can do the same"
+   }
+  ],
+  "customize": "Wording, stamp picture and envelope pattern are free. Keep at most five blanks, one sentence size and the note outside the sentence.",
+  "a11y_perf": "Do not delay access to the fields while the letter writes itself: they must be focusable at once. Labels must make sense out of the sentence. Show errors below the letter as a list with links. Skip the writing effect under reduced motion.",
+  "prompt": "Build a contact section with a letter as the form. Desktop: left column 535px with title at 99px/93px weight 300, a short text and three contact rows (48px square icon tile, 14px label, 21px value). Right: a panel about 768 x 700px in #e6ded2 with an envelope in #cdbea8 at its base and a sheet in #f3f0ea, about 640px wide, rising out of it with a shallow pointed lower edge. On the sheet: \"Dear [business],\" at 48px weight 300, then one 21px sentence with inline blanks: \"my name is [____], and you can reach me on [phone] or by email at [optional]. I live in [area], and I am curious about [item picker].\" Blanks have only a 1px underline. The picker opens a 352px list with a 40px photo, name and tick per item. Below: an optional note field, a closing line and a 52px dark button \"Post my letter\". Place a tilted photo stamp with a postmark at the top right. When the section enters, reveal greeting and lines left to right with clip-path, one after another; fields stay usable meanwhile. Contact tiles rotate -6 degrees and invert on hover. At 390px stack the parts and let the sentence wrap with one or two blanks per line.",
+  "checks": [
+   "Each blank has a programmatic label",
+   "The picker works with arrow keys and Escape",
+   "Fields accept input before the writing effect ends",
+   "At 390px no blank is wider than the sheet"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-item-note-photo-half-underline-fields",
+  "name": "Short item enquiry: photo half joined to a paper form with underline fields and a prefilled note",
+  "category": "form",
+  "styles": [
+   "light",
+   "handcrafted",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "pets",
+   "real-estate",
+   "fashion-retail",
+   "automotive"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "real-estate",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "fallback for visitors who do not want to open a messaging app",
+   "detail page of a car, flat or single item"
+  ],
+  "avoid_when": "Avoid when you need more than six fields or file uploads.",
+  "purpose": "Keeps the item in sight while the visitor writes, and removes the blank-page problem with a first sentence.",
+  "anatomy": "One joined panel: photo of the item at the left, paper form at the right with a folded corner. Form: title that names the item, one helper line, name and phone, optional email and area, optional note that already contains a sentence, then a filled button beside a plain link to the messaging route.",
+  "layout": "Section 1440 x 828px on a tint. Panel about 995 x 590px, two equal halves. Fields in two columns of 196px with 20px gaps; required cells 107px high, optional 81px, the note spans both columns (412px).",
+  "typography_color": "Title General Sans 42.2px/43px 300, tracking -1.48px, #2b2420. Labels and help 14px/20.3px #7a6758 with \"optional\" in the label. Button 15px 500 #f3f0ea on #2b2420. Section #e6ded2, form #f3f0ea.",
+  "spacing": "Form padding about 40px. Fields have only a 1px bottom line, no box, radius 0. Button 172 x 52px.",
+  "motion": "Static apart from a 300ms opacity change on the photo.",
+  "hover": "The button fills from below with #7a6758: a layer scales from scaleY(0) to 1.",
+  "responsive": "At 390px the photo sits above the form and all fields use one 318px column with a gap of 18.6px. Title 28px/28.6px, section 1018px high.",
+  "implementation": "Prefill the textarea with a sentence built from the item name and send the item id in a hidden field. Validate on blur and on submit, and keep the typed text after an error.",
+  "libraries": [],
+  "customize": "Field list, photo and first sentence are free. Keep the two required fields first and the joined halves.",
+  "a11y_perf": "Underline-only fields need a clear focus state: thicken the line to 2px and darken it. Use labels, not placeholders. Set autocomplete name, tel and email and inputmode tel.",
+  "prompt": "Build an enquiry section for a single item. Background #e6ded2, about 828px high at 1440px. Centre one joined panel, about 995 x 590px, in two equal halves: left a cover photo of [item]; right a form on #f3f0ea with 40px padding, radius 0 and a small folded top right corner. Form: title \"A note about [item]\" at 42px/43px weight 300, tracking -1.5px, colour #2b2420; one 14px/20px helper line in #7a6758; then a two-column grid with 20px gaps: Your name and Phone (both required, phone with a format hint below), Email and Area (both marked optional in the label); then a full-width note field that already contains \"I would like to know more about [item]\". Fields have no box, only a 1px bottom line that becomes 2px and darker on focus. End with a 52px filled button in #2b2420 with an arrow, next to an underlined link to [messaging app]. On hover a #7a6758 layer rises from the bottom of the button with scaleY over about 260ms. At 390px put the photo above the form and use one column of 318px. Show errors in text under the field and keep the entries.",
+  "checks": [
+   "The note is prefilled with the item name",
+   "Optional fields are marked in their labels",
+   "Focus is visible on every field",
+   "At 390px the form is one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-quote-card-with-what-happens-next-list",
+  "name": "Quote form card beside a three-point \"what happens next\" list with filling number nodes",
+  "category": "form",
+  "styles": [
+   "light",
+   "minimal",
+   "playful"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "manufacturing",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "business rate request",
+   "lead form where the reply needs human work"
+  ],
+  "avoid_when": "Avoid for instant answers; show the price directly there.",
+  "purpose": "Removes the doubt about what follows after sending and collects only what a quote needs.",
+  "anatomy": "Pale band. Left: title, lead, three numbered lines (send, call within one working day, get the rate card). Right: white card with business name and type, contact and mobile, email and monthly volume, pickup frequency, a text area with an example, and a full-width button.",
+  "layout": "Band 1440x915px, padding 128px 0, in 1200px. Left 454px. Right card about 680px wide, inner 616px, fields in two equal columns, about 16px gap.",
+  "typography_color": "Title 49.6px/53.6px weight 500 #0c2340. Lead 18px/29.7px #46566b. List 15 to 16px #46566b, node 34px with 14px weight 500 number. Label 14px weight 500 #0c2340, input 16px. Button 16px weight 700 #04203d on #f6a71c. Band #eaf5fc.",
+  "spacing": "Card radius 20 to 26px, padding 32px. Fields radius 14px, 1px border #dee6ee, about 48px high. Button 616x52px, radius 999px. List gap 16px.",
+  "motion": "List points enter one after another; water rises in each number node over 0.9s and its surface drifts in a 1.6s loop. Text and card rise 34px in 0.9s cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Field border darkens to #c8d5e2; button gets the water fill.",
+  "responsive": "At 390px: title, list, then the card with fields in one column; 1424px high.",
+  "implementation": "Ask volume and frequency as selects with ranges, so nobody has to calculate. Keep email and text area optional if a phone number is given. After sending, replace the form with the same three-point list and mark point one as done. Link to it by an anchor from the hero button.",
+  "libraries": [],
+  "customize": "Fields and points are free. Keep a time promise in the list and keep it true.",
+  "a11y_perf": "Labels above fields, errors below them, autocomplete tokens for name, organisation, tel and email. Focus ring 4px rgba(2,172,241,0.22) as in the source plus a darker border. Stop the water loop under reduced motion.",
+  "prompt": "Build a quote request section on a pale band #eaf5fc with 128px vertical padding, 1200px container. Left column 454px: title at 49.6px medium [quote request title], an 18px lead and an ordered list of three points with 34px round number nodes: [Send this form], [We call within one working day], [You get a rate card to approve]. Right: a white card about 680px wide, radius 24px, 32px padding, fields in two columns with 16px gap: [Business name], [Business type] select, [Contact person], [Mobile], [Email], [Monthly volume] select with ranges, [Frequency] select, a full-width text area with an example as placeholder, and a full-width amber 52px pill [Request a quote]. Fields: 48px high, radius 14px, 1px pale border, 14px medium label above, focus ring 4px aqua at 22%. When the list enters the view its points appear one by one and each node fills with aqua from below in 0.9s, cubic-bezier(0.16, 1, 0.3, 1). At 390px use one column: title, list, form. After sending show the list again with point one ticked. Under reduced motion no water movement.",
+  "checks": [
+   "Every field has a visible label",
+   "The time promise appears next to the form",
+   "Errors show next to the field and keep the input",
+   "At 390px all fields are in one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-sentence-with-inline-selects",
+  "name": "Request form written as one large sentence with selectable phrases",
+  "category": "form",
+  "styles": [
+   "editorial",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input",
+   "keyboard",
+   "hover"
+  ],
+  "animations": [
+   "underline-grow",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "real-estate",
+   "travel-logistics",
+   "jobs-hr",
+   "hospitality",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "request page when there is no stock to list yet",
+   "search with three to five simple choices",
+   "quote request where the answers form a natural sentence"
+  ],
+  "avoid_when": "Avoid for more than five choices, for multi-select, or when the site is translated into languages with other word order unless each language has its own template.",
+  "purpose": "Turns a dull filter form into a sentence the visitor completes, with sensible defaults, so it can be sent after typing only a name and a phone number.",
+  "anatomy": "Grey question as the heading. Then one sentence in large type: plain ink words and four accent phrases (what, where, budget, when), each with an accent underline and a small chevron. Under it a row of three normal fields (optional note, name, phone), a filled pill button and a privacy note. A hairline, then two short help texts: current stock status, and direct contact links.",
+  "layout": "Container 1328px with 56px side margins, section padding-top 96px. Sentence wraps over three lines at 1440px with about 116px between baselines. Field row is a grid 1.6fr 1fr 1fr: 572, 358 and 358px, gap 20px, each 78px high with its label.",
+  "typography_color": "Question 43.52px/47px weight 500, tracking -1.52px, ink at 55%. Sentence 54.24px weight 500, tight tracking, #0a0a0a; selectable phrases in #964317 with a #bc6f45 underline. Labels 14px weight 600; \"(optional)\" in weight 500 grey. Field text 16px weight 450. Help 12.48px/18.7px #6b6b6b.",
+  "spacing": "Underline thickness 0.07em, about 3.8px. Fields: background #fbfaf8, radius 4px, 1px inset ring at 28% ink, 48px high. Button 205x48px, padding 0 24px, radius 100px. List panel 401x320px, radius 6px, shadow 0 14px 34px -12px rgba(10,10,10,0.35), 0 2px 6px rgba(10,10,10,0.08).",
+  "motion": "On load each underline draws from left to right: background-size 0% to 100% over 1.1s cubic-bezier(0.16,1,0.3,1). The list opens without animation. Chevron turns when the list is open.",
+  "hover": "Phrase: underline doubles from 0.07em to 0.14em over 400ms cubic-bezier(0.16,1,0.3,1) and the chevron moves down 0.08em (4.3px). Button turns #bc6f45 over 300ms.",
+  "responsive": "At 390px the sentence drops to about 26px with one phrase per line, fields stack in one 350px column with 20px gap, and the button is full width. Focused phrase shows a 2px rounded outline.",
+  "implementation": "Each phrase is a button with aria-haspopup=\"listbox\" that opens a listbox under it; keep a native select on touch devices if possible. Draw the underline as a background-image with background-size, so it follows the text and can animate. The hard part is reflow: phrases have different lengths, so let the sentence wrap naturally, keep punctuation glued to the phrase with a no-break span, and anchor the list to the button after layout. Options must be written with their article, \"a 2-room home\", so every combination reads as correct grammar. Send plain field values, not the sentence.",
+  "libraries": [],
+  "customize": "Sentence, options and accent are free. Keep a default in every slot, at most four slots, and keep contact fields outside the sentence.",
+  "a11y_perf": "Give each phrase an accessible name with its role in the sentence, for example \"Type of place, a 2-room home\". Support arrow keys, Home, End, Escape and type-ahead. Underline plus chevron show that the text is interactive, so colour is not the only cue. Skip the underline drawing under reduced motion.",
+  "prompt": "Build a request form as one sentence. Heading in 43.5px medium at 55% ink: [short question]. Below, at 54px medium with tight tracking and about 2.1 line spacing: \"I am looking for [a 2-room home] [anywhere in town], [with a flexible budget], to move in [as soon as possible].\" The bracketed parts are buttons in the dark accent colour with a 0.07em accent underline and a small chevron; each opens a listbox of 5 to 8 options under it, about 400px wide, radius 6px, soft shadow, 16px options, the chosen one tinted with a tick. Write options so the sentence is always grammatical. Draw underlines once on load from left to right in 1.1s with cubic-bezier(0.16, 1, 0.3, 1); on hover thicken to 0.14em and drop the chevron 4px in 400ms. Below, a grid 1.6fr 1fr 1fr with 20px gap: [Anything else? (optional)], [Your name], [Mobile number], 48px fields with 4px radius. Then a black 48px pill [Send my request] and a small privacy line. At 390px use 26px text, one phrase per line, stacked fields and a full-width button. Keyboard: arrows, Enter, Escape, type-ahead. Under reduced motion show underlines at once.",
+  "checks": [
+   "Every combination of options gives a grammatical sentence",
+   "Punctuation never starts a new line on its own",
+   "Each phrase can be opened, changed and closed by keyboard only",
+   "At 390px no phrase is cut and the page does not scroll sideways",
+   "The form can be sent without touching any phrase"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   },
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "form-single-product-checkout-price-in-button",
+  "name": "One-product checkout card with the price in the button",
+  "category": "form",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "roadside-auto",
+   "automotive",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "buying one physical product without a cart",
+   "deposit or booking payment with an address"
+  ],
+  "avoid_when": "Avoid when quantity, variants or several products are common; use a cart with a summary.",
+  "purpose": "Removes the cart step: product, price, address and payment are in one card.",
+  "anatomy": "Back link above. One card: small label, product name, price, then fields for name, mobile, optional email, registration number, full-width address, city, state and postcode; a line about payment and refunds with links; one full-width button that repeats the price and product.",
+  "layout": "Centred column 672px wide with a card whose fields span 454px. Two field columns of 220px with 14px gap; address spans both.",
+  "typography_color": "Name Outfit 24px/32px weight 700 white. Label Figtree 12px/16px weight 600 uppercase #f26a21; price about 18px weight 600 #f26a21. Field labels 13px weight 600. Button #0e9f6e with white 15px/22.5px weight 600 text.",
+  "spacing": "Field group 76px high, inputs with 12px radius, 1px border at 10 percent white and 6 percent white fill. Card radius 20px, shadow 0 24px 64px rgba(0,0,0,0.5). Button 47px high, full radius.",
+  "motion": "Static, apart from a 200ms border colour change on focus.",
+  "hover": "No hover change measured on the pay button.",
+  "responsive": "At 390px fields form one column of 316px; the card block is 903px high and the name 20px/28px.",
+  "implementation": "Use autocomplete tokens (name, tel, email, street-address, address-level2, address-level1, postal-code) and numeric input modes. Create the order on the server before the payment redirect and never trust the price from the page. Restore the values when payment is cancelled.",
+  "customize": "Fields and hue. Keep the price in the button and the refund link above it.",
+  "a11y_perf": "Mark the optional field, not only the required ones. Placeholder examples need labels too. Show errors beside fields and move focus to the first. Load no payment script until submit.",
+  "prompt": "Create a checkout page for one product. On a dark page (#12151b) centre a 672px column. Put a small back link [ALL PRODUCTS] above one card with #171a21 fill, 20px radius, a 1px white border at 10 percent and a deep shadow. Inside, stack a 12px uppercase orange label, the product name at 24px/32px weight 700, and [PRICE] in orange. Then a two-column field grid, 220px columns and 14px gap: [NAME] and [MOBILE], [EMAIL] marked optional and [REFERENCE NUMBER], a full-width [DELIVERY ADDRESS], [CITY] and [STATE], [POSTCODE] alone. Labels are 13px weight 600 above 12px-radius inputs with a real example as placeholder. Below the fields write one 12px line about the payment provider with a link to the refund policy and a help contact. End with one full-width 47px pill button in green #0e9f6e whose text repeats the amount and product: Pay [PRICE] for [PRODUCT]. Focus changes the input border to orange in 200ms. Add correct autocomplete tokens and numeric keyboards for phone and postcode. At 390px use one 316px column. While sending, disable the button and show progress in it. Keep all values if payment is cancelled.",
+  "checks": [
+   "The button text contains price and product",
+   "Browser autofill fills name, phone and address",
+   "At 390px all fields are one column",
+   "Values are kept after a cancelled payment"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-split-dark-panel-postcode-fills-region",
+  "name": "Split sign-up form: dark brand panel and a card where the postcode fills the region",
+  "category": "form",
+  "styles": [
+   "minimal",
+   "monochrome",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input",
+   "language-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "html-native",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "home-services",
+   "roadside-auto",
+   "jobs-hr",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "booking-service",
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "partner, driver or vendor applications",
+   "lead forms filled on phones by people who prefer another language",
+   "address capture with fewer typed fields"
+  ],
+  "avoid_when": "Avoid for forms longer than about ten fields; use steps instead. Do not lock the region fields after the lookup, because one postcode can cover several towns.",
+  "purpose": "States the offer once on the left and keeps the right side a calm, short form that asks for as little typing as possible.",
+  "anatomy": "Left panel: small white logo, language menu at the top right of the panel, an oversized outline of the brand mark cropped by the edge, then headline and two lines of text at the bottom. Right: white card on warm paper with three titled groups: about you (name, phone with fixed country prefix), where you work (postcode, then state and city), services (multi-select), then a full-width black submit button, of which only the top edge is in the capture. Short help lines sit under the fields that need them.",
+  "layout": "Left panel about 660px (44%) of a 1500px capture, full height and likely fixed while the form scrolls. Card about 571px wide, centred in the remaining 840px, 51px from the top. State and city share a row, about 233px each with a 14px gap; every other field is about 480px wide.",
+  "typography_color": "Headline: wide grotesque, about 66px, line height about 70px, weight 700, white on #000000. Panel text about 17px, line height 27px, #b5b5b5. Group titles: same wide grotesque about 18px bold #111111. Labels about 14px medium, values about 16px, help about 13px #6b6b63, all in a humanist sans close to Noto Sans. Page about #f7f6f1.",
+  "spacing": "Card radius about 28px, padding about 45px, 1px border about #e8e6de. Fields about 52px tall, radius about 12px, 1px border #96968f; the focused field has a 2px black border. About 28px from a field to the next label, about 40px between groups. Outline mark has about 1px strokes #5a5a5a on fill #060606.",
+  "motion": "Static in the capture. The state and city are filled after the postcode is typed, as the help line says.",
+  "hover": "No hover change measured. Suggested: field border to #55554f over 150ms.",
+  "responsive": "Phone layout not captured. Suggested at 390px: the panel becomes a black header about 220px tall with logo, language menu and a 34px headline; the card loses its border and uses 20px margins; state and city stay side by side.",
+  "implementation": "Grid 44% 56%; make the left panel sticky at 100dvh. Look up the postcode once it has the full number of digits, cancel older requests, and fill both selects without moving focus. Keep them editable and announce the result. If the lookup fails, leave the selects empty and say nothing alarming. Join the country prefix and phone input in one bordered box and use inputmode=\"numeric\" with autocomplete=\"tel-national\". Draw the outline mark as inline SVG with vector-effect non-scaling-stroke.",
+  "libraries": [],
+  "customize": "Mark, headline, groups and accent are free. Keep the black, paper and white set, the visible labels and the reason lines under phone and postcode.",
+  "a11y_perf": "Announce \"State and city filled in\" politely. The focus border must not change the field size; use an outline or box-shadow. Language options need lang attributes and must keep typed values after a switch. Placeholders never replace labels.",
+  "prompt": "Build a split application page. Grid 44% and 56%. Left: a sticky black panel, 100dvh, 57px side padding. Top row: white logo left, outlined language menu right (128px by 40px, radius 12px). Behind the text, a very large outline of the brand mark, 1px strokes #5a5a5a on #060606, cropped by the right edge. Bottom: headline 66px/70px weight 700 in a wide grotesque, white, and two lines of 17px #b5b5b5 text. Right: page #f7f6f1 with a white card, 571px wide, radius 28px, padding 45px, 1px border #e8e6de. Three groups with 18px bold titles. Group one: full name; mobile number with a fixed country prefix cell and a divider, help line \"We will call you on this number\". Group two: postcode with a help line that it fills in the region; then state and city selects side by side with a 14px gap. Group three: multi-select for services. Fields: 14px label above, 52px tall, radius 12px, 1px border #96968f, 16px text; focus shows a 2px black outline with no size change. Submit: full width, 56px, black, radius 14px. When the postcode is complete, look it up, fill both selects, keep them editable and announce it. Errors sit under the field in text with an icon. At 390px the panel becomes a 220px black header with a 34px headline, fields use 20px margins, and state and city stay side by side.",
+  "checks": [
+   "A full postcode fills state and city without moving focus",
+   "State and city can still be changed by hand",
+   "Focusing a field does not shift the layout",
+   "Switching language keeps typed values",
+   "At 390px the page does not scroll sideways"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:field-service-partner-app",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "form-travel-ticket-with-live-stub-summary",
+  "name": "Contact form drawn as a ticket whose stub fills in as you type",
+  "category": "form",
+  "styles": [
+   "skeuomorphic",
+   "bold-color"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "split-text",
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "general",
+   "telecom",
+   "travel-logistics",
+   "events"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "contact or quote request with five to eight fields",
+   "events, travel and shipping sites"
+  ],
+  "avoid_when": "Avoid for long or sensitive forms; the summary would repeat private data.",
+  "purpose": "Gives a plain contact form a recognisable shape and lets people check their answers before sending.",
+  "anatomy": "Title left and lead right. One wide ticket: accent frame around a white sheet. Main part: ruled rows with a bold label and small hint at the left and fields at the right (underlined text fields, single-choice pills, multi-choice pills with a plus, notes). A dashed perforation with half-round notches at top and bottom. The stub shows the reply time in large type, a live summary of answers, consent and the send button.",
+  "layout": "Section 1440 by 733px. Ticket 1360px wide; main part 791px, stub 373px. Rows are 71px or more, label column about 150px, fields in two columns.",
+  "typography_color": "Title 71.36px/72.79px weight 500, tracking -2.85px. Lead 26px/33.8px. Row label 16px weight 500, hint and field label 12.5 to 14px. Reply number about 52px.",
+  "spacing": "Frame about 20px of #f2d32e, outer radius 28px, sheet radius about 20px. Rows end with 15.3px padding and a 1px #e9e9e6 rule. Pills radius 999px, about 36px high.",
+  "motion": "Title lines rise in 720ms cubic-bezier(0.16, 1, 0.3, 1). Pills change colour in 180ms.",
+  "hover": "Button goes from #f2d32e to #e6c821.",
+  "responsive": "At 390px it is 1628px high: rows stack and the stub moves under the form with a horizontal perforation. Title 38.4px.",
+  "implementation": "Cut the notches with radial-gradient masks, or place two accent circles. Render the stub from form state with grey placeholder text until filled. Keep it a normal form with one submit.",
+  "libraries": [],
+  "customize": "Change labels, metaphor words and accent. Keep the stub short: four lines at most.",
+  "a11y_perf": "Fields with only an underline need visible labels and a clear focus style. Use fieldset and legend for pill groups. The stub is a copy, so hide it from screen readers or mark it as a summary.",
+  "prompt": "Build a contact form as a ticket. Above it: a 71px title at the left and a 26px two-line lead at the right. The ticket is 1360px wide: a 20px accent frame, #f2d32e, radius 28px, around a white sheet. Split the sheet into a 791px main part and a 373px stub with a dashed vertical line; at both ends of the line cut a half-round notch in the accent colour. The main part has five rows of at least 71px with 1px #e9e9e6 rules. Each row starts with a 16px bold label and a 13px hint, about 150px wide, followed by its fields: two underlined text inputs, two more inputs, four single-choice size pills, a wrapped set of multi-choice pills with a plus sign that turns to a tick, and a notes field. Selected pills are #241e20 with white text. The stub shows a large reply-time promise, four summary lines that copy the answers live, with grey placeholder text until filled, a consent checkbox and a 56px full-width pill submit. At 390px stack label over fields, move the stub to the bottom and turn the perforation horizontal. Keep visible labels and a 2px focus outline on all fields.",
+  "checks": [
+   "The stub updates while typing",
+   "Every pill group has a legend",
+   "Notches line up with the dashed line",
+   "At 390px the stub comes after the last field"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-two-field-check-with-reason-cards",
+  "name": "Two-field check form beside three stacked reason cards",
+  "category": "form",
+  "styles": [
+   "corporate",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "credit score, quote or availability checks that start with contact details",
+   "single-purpose campaign pages"
+  ],
+  "avoid_when": "Avoid if submitting does not give what the heading promises; a form named as a check must return a check or say what happens next.",
+  "purpose": "Explains why the check matters while the form stays in view and asks for only two details.",
+  "anatomy": "Left: breadcrumb pill, label, two-line headline, lead, three stacked reason cards with icon, title and one sentence. Right: white card with a coloured top edge, title, short promise, two labelled fields with icons, full-width button and consent text.",
+  "layout": "Section 900px high, container 1200px inside a 1280px frame. Left stack 572px wide, reason cards 572 x 98px with a 12px gap. Form card about 468 x 456px, centred vertically. Fine rings in the background.",
+  "typography_color": "Headline Geist 59.84px/62.23px weight 600 tracking -2.39px #0a1533. Card title 24px weight 600. Labels 14px weight 600 #0d2f78, input 16px, consent 13px #4a5878. Reasons: title 16px weight 600, text 14px. Accent #0e61fa on #f4f7fe.",
+  "spacing": "Form card 32px padding, 28 to 32px radius, 6px top edge, large soft shadow. Fields 48px high, 10px radius, 1px #c3d0e6 border. Button 403 x 48px, full radius. Reason cards 16px padding, 16px radius, white at 80%, 1px ring #dce4f2.",
+  "motion": "Fields change border and shadow over 200ms, button over 200ms with cubic-bezier(0.25, 1, 0.5, 1).",
+  "hover": "Button fill changes from #0e61fa to #0a4fd6.",
+  "responsive": "At 390px headline 34px/35.4px and section 869px high; the form follows the lead, and the reasons should go under the form.",
+  "implementation": "A plain form that works without script and is enhanced with inline validation. Use type tel with inputmode numeric and autocomplete tel and email. Show the next state in the same card: sending, sent, or an error with a phone link. Order the DOM as heading, form, reasons and place the reasons left with grid areas.",
+  "libraries": [],
+  "customize": "Fields (two or three), reasons and icon set. Keep three reasons and one button.",
+  "a11y_perf": "Keep visible labels; placeholders are examples only. Link the consent text to the button with aria-describedby. Errors in text next to the field, focus on the first one.",
+  "prompt": "Build a single-purpose check page. Section background #f4f7fe with faint concentric rings, min-height 900px on desktop, container 1200px, two columns: left 572px, right 468px.\n\nLeft: breadcrumb pill, 15px weight 600 #0e61fa label, h1 Geist 60px/62px weight 600 tracking -2.4px #0a1533 on two lines, lead 18px/30px #4a5878, then three stacked reason cards with a 12px gap: white at 80%, 16px radius, 16px padding, 1px ring #dce4f2, 40px tinted icon tile, title 16px weight 600 and one sentence at 14px/20px.\n\nRight: form card, white, 28px radius, 32px padding, 6px top edge #0e61fa clipped by the radius, large soft navy shadow. Title 24px weight 600, a 15px line about time needed, two fields with visible 14px weight 600 labels (48px high, 10px radius, 1px #c3d0e6 border, 18px icon at the left, example placeholder), a full-width pill button 48px high in #0e61fa with white 15px weight 600 text, and a 13px consent paragraph with an underlined policy link.\n\nFocus: border #0e61fa and a 3px ring at 20%, 200ms. Errors: #b42318 border plus text under the field. After submit, swap the card content for a confirmation that says what happens next and when.\n\nAt 390px order the page as heading, form, reasons; h1 34px/35px; card padding 24px; inputs at 16px text to stop zoom. Entry: text rises 18px over 900ms with cubic-bezier(0.16, 1, 0.3, 1), off under reduced motion.",
+  "checks": [
+   "The form comes before the reasons at 390px",
+   "Both fields have visible labels and correct autocomplete values",
+   "A failed submit moves focus to the first invalid field",
+   "The confirmation states what happens next"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-visit-booking-photo-choice-tiles",
+  "name": "Visit booking: choose the home by photo tile, then message, call or send a short form",
+  "category": "form",
+  "styles": [
+   "photo-led",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "coworking",
+   "events",
+   "automotive"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "site visit, viewing or test drive booking",
+   "enquiry where the subject is one of 4 to 12 items with photos"
+  ],
+  "avoid_when": "Avoid with more than about 12 items; use a search field or start from the item page instead.",
+  "purpose": "Makes the first step visual and quick, and offers the faster channel before the form.",
+  "anatomy": "Title. Two columns with small numbered labels. Left, \"1. Choose\": photo tiles, each with name and type over a dark gradient, the chosen one with a thin outline and a round tick; under them one full-width text option for anything else. Right, \"2. Tell us when\": two equal buttons, message and call, a note with hours, a hairline, then a form: purpose select, name, phone, optional email, optional date, message, send button and privacy note.",
+  "layout": "Section 1440x1583px, padding 112px 56px. Left grid 2 columns of 371px, gap 12px, tiles 371x278px (4:3). Right column about 525px; fields in two columns, message full width.",
+  "typography_color": "Title 60px/62.4px weight 500, second part grey. Step labels 14px weight 500 #6b6b6b. Tile name 14px weight 600 #f7f6f2, type 12.48px cream at 80%. Field label 14px weight 600, \"(optional)\" weight 500 grey, input 16px. Note 12.48px #964317 for the hours.",
+  "spacing": "Tile radius 4px. Tick disc about 28px at top right. Fields 48px high, radius 4px, 1px inset ring at 28% ink, background #fbfaf8. Buttons 44px high, radius 100px, 12px gap.",
+  "motion": "Tick and tint fade over 300ms, outline colour over 300ms. A tick pop from scale 0.7 is defined in the CSS.",
+  "hover": "Tile photo scales slowly over 1.2s cubic-bezier(0.16,1,0.3,1).",
+  "responsive": "At 390px tiles stay in two columns of 169px with 12px gap, then the contact buttons, then the form in one column; 1978px in total.",
+  "implementation": "Tiles are labels around radio or checkbox inputs, visually hidden but focusable; style with :has(:checked) and :has(:focus-visible). Choosing a tile rewrites the message text (\"I would like to visit [name]...\") and the prefilled chat link, but only while the visitor has not edited the message. Keep the subject in a normal form value too. Read a query parameter so item pages can link here with the tile already chosen.",
+  "libraries": [],
+  "customize": "Number of tiles, channels and fields are free. Keep the choice before the contact step and always keep an \"anything else\" option.",
+  "a11y_perf": "Wrap tiles in a fieldset with a legend. The photo alt can be empty because the name is text. Gradient behind the name needs enough black for 4.5:1. Use native date input with a visible format. Photos lazy-load at 371px width.",
+  "prompt": "Build a visit booking section with 112px 56px padding. Title at 60px [Book a site visit]. Two columns. Left, label \"1. Choose what you would like to see\": a fieldset with radio tiles in 2 columns of 371px, gap 12px, ratio 4:3, radius 4px, each a [photo] with a dark bottom gradient, 14px semi-bold [name] and 12.5px [type]. Selected tile: 2px accent outline and a 28px white tick disc at the top right, fading in over 300ms. Last option is a full-width text row [Something else]. Right, label \"2. Tell us when, the fastest way you like\": two equal 44px pills, black [Message to book] and outline [Call], a small note with hours, a hairline, then the form: [I want to] select, name and phone side by side, email and date side by side and marked optional, message, black pill [Send enquiry], privacy line. Fields 48px, radius 4px, 1px ring. Selecting a tile updates the prefilled message and the chat link unless the visitor has already edited the text. At 390px keep tiles in two columns of 169px and stack the fields. Use real inputs, visible focus and :has(:checked).",
+  "checks": [
+   "Choosing a tile updates the message and the chat link",
+   "An edited message is never overwritten",
+   "Tiles can be chosen with arrow keys and show focus",
+   "At 390px two tiles fit side by side without sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "newsletter-dark-band-inline-email-promise-tags",
+  "name": "Dark newsletter band with an inline email field and promise tags",
+  "category": "form",
+  "styles": [
+   "dark",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "saas"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "end of an article page",
+   "digest sign-up on a resource index"
+  ],
+  "avoid_when": "Avoid directly after another dark call-to-action band.",
+  "purpose": "Asks for one email address and answers the usual doubts beside it: how often, how much, and how to leave.",
+  "anatomy": "Left: label, heading over two lines, short text, three outlined tags such as \"zero spam\". Right: visible field label, email field and button on one line, small privacy note under it. Large thin icon lines are drawn in the background.",
+  "layout": "Band 1440x594px with 140px padding. Text about 5 of 12 columns; form about 580px wide at the right, aligned with the lower part of the text. Field and button 60px high.",
+  "typography_color": "Heading 53.28px/53.28px w700 -1.81px #eceae4. Text about 17px #9aa1ab. Field label Inter 11.2px uppercase. Band #0b0f15, button #eceae4 with #0b0f15 text and a #0aa2b5 lower edge.",
+  "spacing": "Tags 26px high, padding 0 9px, radius 4px, 1px rgba(236,234,228,0.1), 8px gap. Field radius about 10px with 1px rgba(236,234,228,0.1), button radius 10px and 149px wide.",
+  "motion": "Background lines are drawn with stroke-dashoffset over 2.2s cubic-bezier(0.65, 0, 0.35, 1), and fade in over 1.6s. Text rises 28px over 1.05s.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the parts stack with 80px padding, heading 30.4px, and the band is 654px high. Field and button stack at full width.",
+  "implementation": "Real form with type email, autocomplete email and one submit. After success replace the form by a confirmation line of the same height. Handle errors below the field.",
+  "libraries": [],
+  "customize": "Promise tags, frequency and text. Keep a single field and the visible label.",
+  "a11y_perf": "Field label stays visible, not only a placeholder. Field border on dark needs 3:1, so raise it above the 10% line from the capture. No line drawing under reduced motion.",
+  "prompt": "Build a newsletter band on #0b0f15 with 140px vertical padding and a 1320px shell. Left, 5 of 12 columns: an 11.2px uppercase label with an accent dot, a heading over two lines at 53px/53px weight 700 with -1.8px tracking in #eceae4, a short text at 17px in #9aa1ab, and three outlined tags (26px high, 4px radius, 1px rgba(236,234,228,0.1), 10.9px uppercase) that state \"zero spam\", the reading time and how it is made. Right, about 580px: a visible \"Email address\" label at 11.2px, then on one line an email field with 60px height, 10px radius and a border with at least 3:1 contrast, and a light button 149x60px (#eceae4, dark text, hard 4px #0aa2b5 lower edge, arrow socket). Under it a 13px note about privacy and leaving. The button uses the site hover: 1px up and a longer lower edge. On submit show a loading state in the button, then replace the form with a confirmation of the same height; show errors under the field in text. A thin line icon may be drawn once in the background over 2.2s. At 390px use 80px padding, stack all parts and make field and button full width. Under reduced motion nothing is drawn or moved.",
+  "checks": [
+   "Field has a visible label and email autocomplete",
+   "Error and success states are announced",
+   "Band height does not jump after success",
+   "Field and button are full width at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "select-listbox-square-clip-open",
+  "name": "Square custom select with ruled options and clip-path opening",
+  "category": "form",
+  "styles": [
+   "editorial",
+   "minimal",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard",
+   "form-input"
+  ],
+  "animations": [
+   "clip-reveal",
+   "fade",
+   "rotate"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "booking-service",
+   "marketing-site",
+   "saas-landing",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "select with about 6 to 15 plain text options in a branded form",
+   "filters on a listing page where the native menu breaks the look"
+  ],
+  "avoid_when": "Avoid on phones when the native picker is good enough, and for long lists that need typing to search.",
+  "purpose": "Carries the ruled, square look into the one control that browsers style badly, without changing how a select works.",
+  "anatomy": "Trigger: underlined field with value text and a chevron. Panel: bordered list under it with one hairline between options. The active option has a solid accent ground. The panel is taller than its content, so the last row is cut to show that it scrolls.",
+  "layout": "Panel 238px by 320px, wider than its 162px trigger, left aligned with it and placed over the content below. Rows about 42px high, so seven and a half rows are visible.",
+  "typography_color": "Options: Libre Franklin 15px weight 400 #121212 on #eae9e4. Active row ground #00f2fd. Open trigger is tinted with a pale mix of cyan and paper. Placeholder text #5c5b56.",
+  "spacing": "Panel border about 2px #121212, radius 0, no shadow. Row padding about 12px 14px, 1px hairline in a light grey between rows.",
+  "motion": "Panel opens by clip-path in 220ms with opacity in 120ms, cubic-bezier(0.16, 1, 0.3, 1). Chevron turns 180 degrees in 220ms.",
+  "hover": "Row under the pointer takes the accent ground. Trigger background and border colour change in 160ms.",
+  "responsive": "At 390px the trigger is full width inside the coupon and the panel should match its width.",
+  "implementation": "Start with appearance: base-select on a native select where it is supported and keep the native picker elsewhere; that removes most of the script. If a custom one is required, follow the ARIA combobox select-only pattern: button with aria-expanded and aria-controls, ul role listbox, li role option with aria-selected, arrow keys, Home, End, type-ahead, Enter, Escape, and focus back to the trigger. Mirror the value into a hidden input or the original select. Clip from inset(0 0 100% 0) to inset(0). Flip the panel upward if there is no room below.",
+  "libraries": [],
+  "customize": "Safe: width, number of visible rows, accent. Keep the cut last row as a scroll hint and the hairlines. If the panel covers strong colour blocks, keep its border at 2px.",
+  "a11y_perf": "Test with a screen reader; most custom selects fail in type-ahead and in reporting the chosen value. Close on outside click and on Tab. Do not trap page scroll in the list (overscroll-behavior: contain). Under reduced motion open at once.",
+  "prompt": "Build a square custom select that matches an editorial form. Closed: a field with a 13px semibold label above, value or placeholder text at 16px (placeholder #5c5b56), a chevron at the right end, transparent ground and only a 2px #121212 bottom line. Open: tint the field with a pale cyan and turn the chevron 180 degrees in 220ms. Under it show a panel 238px wide and 320px high at most, aligned to the left edge of the field and allowed to be wider than it, with ground #eae9e4, a 2px #121212 border, square corners and no shadow. Options are 42px rows at 15px with 14px side padding and a 1px light hairline between them; let the last visible row be cut in half as a hint that the list scrolls. The hovered or keyboard-active row gets a solid cyan #00f2fd ground. Open the panel with clip-path from inset(0 0 100% 0) to inset(0) in 220ms and opacity in 120ms, with cubic-bezier(0.16, 1, 0.3, 1). Support arrow keys, Home, End, typing the first letters, Enter to choose, Escape to close and return focus, and outside click to close. Announce the chosen value. Keep a native select as the source of the submitted value. At 390px make the panel as wide as the field and use the native picker on touch devices.",
+  "checks": [
+   "Whole control works with the keyboard only, including type-ahead",
+   "Escape closes the panel and returns focus to the trigger",
+   "The form submits the chosen value",
+   "Panel flips upward when there is less than 320px below the field"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ }
+]

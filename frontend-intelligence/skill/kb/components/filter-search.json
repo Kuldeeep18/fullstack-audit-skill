@@ -1,0 +1,1212 @@
+[
+ {
+  "id": "directory-letter-index-search-band",
+  "name": "Dark directory band with search, letter index and link columns",
+  "category": "filter-search",
+  "styles": [
+   "dark",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "typeahead",
+   "tabs",
+   "hover",
+   "filter"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "travel-logistics",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service",
+   "docs"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "list of 100 or more countries, cities or brands on a marketing page",
+   "internal linking block before the footer"
+  ],
+  "avoid_when": "Avoid with fewer than about 30 entries; show them all in columns instead.",
+  "purpose": "Offers three ways into a long list: type a name, pick a first letter, or take a popular entry.",
+  "anatomy": "Centred title, white lookup field, two rows of single letters led by a star button for popular entries, then a three-column list of links for the chosen letter. The active letter or star is a solid red square.",
+  "layout": "Section 556px tall at 1440px, 72px vertical padding. Field about 450px wide. Letters are 32px squares with a 12px gap in a centred wrapping row, 14 on the first line. Links in three columns about 219px apart, rows about 44px apart.",
+  "typography_color": "Title neo-grotesque 32px/40px 400 #ffffff. Letters 18px/28px 400 #ffffff, active on #e31b3b. Links about 18px #ffffff. Background very dark violet-navy #100e26.",
+  "spacing": "Field about 48px tall, 8px radius, white. Letter squares have no radius. About 48px between field, letters and links.",
+  "motion": "Letter colours change over 150ms cubic-bezier(0.4, 0, 0.2, 1). The list swap itself was not captured.",
+  "hover": "By class rule a letter turns white on the red fill, the same look as the active state; no measured capture.",
+  "responsive": "At 390px the section is 744px tall, title 28px/36px, field full width, letters wrap eight per row, and links sit in two columns.",
+  "implementation": "Render every link in the HTML grouped by letter, so search engines and people without script get the full list, then hide inactive groups. Letters are tabs, groups are tab panels. Leave out or disable letters with no entries. Reserve the height of the longest common group so the footer does not jump.",
+  "libraries": [
+   {
+    "name": "Radix Tabs",
+    "why": "Radix is detected on the site and the letters use aria-selected; it gives the arrow-key behaviour for the index."
+   }
+  ],
+  "customize": "Safe: accent, three or four link columns, popular set of six to twelve. Keep the star as the default view and the square active marker.",
+  "a11y_perf": "Give the star button a text name such as \"Popular\". White on #e31b3b is 4.68:1. Letters are 32px, so add padding to reach a 44px target on touch.",
+  "prompt": "Build a directory band for a long list of places. Background #100e26, white text, 72px vertical padding, content centred. Title 32/40 regular. 24px below, a white combobox 450px wide, 48px tall, 8px radius, with a hidden label, that filters all entries and opens the chosen page. 48px below, a tab list of letters: 32px squares, 12px gap, 18px text, wrapping and centred within about 620px; the first item is a star with the accessible name \"Popular\". The active tab has a #e31b3b fill with white text; hover gives the same fill over 150ms. Skip letters that have no entries. 48px below, the panel for the active tab: links in three columns of about 200px, 18px text, rows 44px apart, sorted down the page, underlined on hover. All groups exist in the HTML as real links; inactive ones are hidden. Reserve a minimum panel height of 160px so the page does not jump. Arrow keys move between letters. At 390px the title is 28/36, the field fills the width, letters wrap eight per row with 40px squares, and links use two columns. If the search has no match, show one line that says so. No entry animation.",
+  "checks": [
+   "All entries are present as links in the HTML",
+   "Arrow keys move between letters and update the list",
+   "The star tab has a text name for screen readers",
+   "Changing letters does not move the footer for groups of up to nine links",
+   "At 390px links are in two columns with no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/about-us/how-it-works",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "filter-bar-outline-pills-sort-grid-map-switch",
+  "name": "Listing filter bar: search, four outline pills, sort and a grid or map switch between two hairlines",
+  "category": "filter-search",
+  "styles": [
+   "minimal",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "filter",
+   "sort",
+   "click-toggle",
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "color-shift",
+   "rotate"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "automotive",
+   "jobs-hr",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "ecommerce",
+   "booking-service",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "listing page with 10 to 200 items and three to five filters",
+   "catalogue with a list view and a map view"
+  ],
+  "avoid_when": "Avoid with more than about six filters; move the rest into a \"more filters\" panel.",
+  "purpose": "Keeps every search control in one thin line, so photos start high on the page.",
+  "anatomy": "Page head: eyebrow, two-tone title, and at the right a large accent count with two small lines. Then the bar between two hairlines: search field with icon, four filter pills with chevron, free space, sort pill, segmented switch Grid and Map with icons. Under it a plain result count.",
+  "layout": "Head 281px high, padding 64px 56px 56px, count aligned to the bottom of the title. Bar full width, 70px high, items inside the 1328px container: search 288x44px, filters group 480px, sort and view group 367px, gap 12px. Result count row 44px high, 24px below the bar.",
+  "typography_color": "Title 60px/62.4px weight 500, tracking -2.4px. Count about 100px high digits, weight 500, #bc6f45, line-height 0.8. Pill text 14px weight 600 #0a0a0a. Active view #0a0a0a with #f7f6f2. Placeholder 14px weight 500 grey. Result count 14px weight 600.",
+  "spacing": "Bar borders 1px at 15% ink. Pills 36px high in 44px targets, padding 0 16px, radius 100px, 1.5px inset ring #0a0a0a. Search and switch: lighter 1px ring.",
+  "motion": "Pill background and text change over 300ms ease; chevron rotates over 300ms. The count number fades in over 450ms.",
+  "hover": "Outline pill fills with #0a0a0a and text turns #f7f6f2 while the ring disappears, over 300ms.",
+  "responsive": "At 390px the bar is 174px high: search takes the full width, filters scroll sideways in one row, sort and view sit in the third row. Title is 32px/33px; the count sits below it.",
+  "implementation": "Keep all filter state in the URL query, so results can be shared and the back button works. Each pill opens a popover with a listbox or checkboxes; after a choice show the value in the pill (\"3 BHK\") and invert it. The count is the live result number, not the total. Build the view switch as a radio group. Keep the bar static or make it sticky at the header height; the source did not stick it in the capture.",
+  "libraries": [],
+  "customize": "Filters, order and sort options are free. Keep one control height, the two hairlines and the inverted active state.",
+  "a11y_perf": "Announce result count changes in a polite live region. Search needs a real label. The sideways filter row must show a cut pill at the edge as a hint. Debounce search by about 200ms.",
+  "prompt": "Build the top of a listing page. Head with 64px top padding: 11.5px caps eyebrow, 60px two-tone title [items for sale, one promise], and at the right, bottom-aligned, the live result count as accent digits about 100px high with two 12.5px lines beside it. Below, a full-width bar 70px high between two 1px hairlines at 15% ink. Inside the 1328px container, 12px gaps: search field 288x44px with icon; four outline pills [Type], [Budget], [Area], [Rooms], each 36px high, radius 100px, 1.5px inset ring, 14px semi-bold text and a chevron; then, pushed right, a sort pill [Recommended] and a two-part switch [Grid | Map] with icons, active part black with cream text. A pill opens a popover list; after a choice it shows the value and stays inverted. Hover fills the pill black in 300ms. Below the bar print [12 properties] at 14px semi-bold. Store state in the URL. At 390px use three rows: full-width search, a sideways scrolling pill row with a cut pill at the edge, then sort and switch. Announce new counts politely.",
+  "checks": [
+   "Reloading the page keeps all filters",
+   "A filter in use looks different from an unused one",
+   "The count changes with the filters",
+   "At 390px only the pill row scrolls sideways, not the page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "filter-bar-scope-pills-status-search",
+  "name": "One-line filter bar: time scope pills, status select and wide search",
+  "category": "filter-search",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "filter",
+   "tabs",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "bootstrap",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "crm-erp",
+   "saas",
+   "home-services"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "erp",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "bookings, orders or tickets with a natural time split",
+   "lists with one main scope and one secondary filter"
+  ],
+  "avoid_when": "Avoid with more than two secondary filters; add a filter panel with chips for active filters.",
+  "purpose": "Puts the split people use most as pills, the rest in one select, and gives the spare width to search.",
+  "anatomy": "Three scope pills (upcoming, past, cancelled), a status select, and a search field with its icon in an attached cell. A second screen of the same product uses joined segments for item type with a status select in a card.",
+  "layout": "About 1404px wide and 50px tall in a 1500px capture. Pills about 119, 75 and 116px wide with 8px gaps, select about 184px, search about 862px and flexible, about 16px between groups.",
+  "typography_color": "Text about 17px. Pill idle: white, #5b6472 text, 1px border. Selected: gradient from blue #1e64fc to violet about #6b5dfc with white text. The segment version uses flat #0165ff. Placeholder about #9aa3ae.",
+  "spacing": "Pills fully round, about 47px tall. Select and search radius about 8px, about 50px tall. Icon cell about 42px with a 1px divider.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: search on its own first row, pills in a scrolling row, select at the end of that row.",
+  "implementation": "Treat pills as radio-like controls that change the query string; debounce search by about 250ms and cancel old requests. Show counts per scope when they are cheap. Say in the results line what was found and offer a reset. Match control heights: the capture mixes round and square controls of 47 and 50px, and one shared 44px height looks calmer.",
+  "libraries": [],
+  "customize": "Scopes and selects can change. Keep one selected style for the whole product instead of gradient on one screen and flat blue on another.",
+  "a11y_perf": "Give the search a visible or hidden label, since the placeholder disappears. Announce the result count politely. The placeholder grey fails 4.5:1; use #6b7480.",
+  "prompt": "Build a filter bar for a bookings list. One flex row, 12px gap, every control 44px tall. Group 1: a set of scope buttons (Upcoming, Past, Cancelled) with 8px gaps, full radius, 18px side padding, 16px text; idle is white with a 1px border #e1e6ee and text #5b6472, selected is solid #0165ff with white text. Show the count after the label in a lighter tone. Group 2: a status select, 184px wide, radius 10px, first option \"All statuses\". Group 3: search, fills the remaining width with a minimum of 280px, radius 10px, 44px icon cell at the left, clear button when it has text, placeholder that lists the searchable fields in #6b7480. All values are stored in the URL and restored on Back. Search waits 250ms after typing and cancels the previous request. Below the bar show one 14px line with the number of results and a \"Reset filters\" link when any filter is active. The \"/\" key focuses the search. Hover on idle pills: background #f4f7fc in 120ms; focus: 2px blue ring with 2px offset. Under 900px the search moves to its own row above the others. At 390px pills and select sit in one row that scrolls sideways inside its container with 16px page padding. Scope buttons use radio semantics with a group label; the result count is announced politely.",
+  "checks": [
+   "All controls have the same height",
+   "Reloading the page keeps scope, status and search",
+   "Search requests are debounced and stale results never replace newer ones",
+   "At 390px the search is on its own row"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ],
+  "recipe": "data-table.html"
+ },
+ {
+  "id": "filter-crowd-of-cards-steps-forward-by-status",
+  "name": "Crowd of tiny cards that step forward when their status is picked",
+  "category": "filter-search",
+  "styles": [
+   "playful",
+   "data-dense"
+  ],
+  "interactions": [
+   "filter",
+   "click-toggle"
+  ],
+  "animations": [
+   "canvas-2d",
+   "slide"
+  ],
+  "tech": [
+   "canvas-2d",
+   "js-vanilla",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "showing how a population splits by status",
+   "campaign, hiring or member overviews"
+  ],
+  "avoid_when": "Avoid if exact comparison matters more than feel; use bars then.",
+  "purpose": "Lets people see groups as a crowd, with exact counts on the filter tabs.",
+  "anatomy": "Centred heading and text over a wide canvas with small coloured cards that walk in from the left and stand as a crowd. Below: the chosen count and its meaning, then a row of six tabs, each with a mini card in the status colour, a count and a name. A note says one card is five people.",
+  "layout": "Section 1440 by 1153px. Heading block 786px wide, centred. Canvas 1440 by 437px. Tabs row 992px wide, tab 161 by 73px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Count line about 38px weight 600. Tab 15px/18.75px, count weight 600. Statuses: green, pale blue, cyan, ink, red.",
+  "spacing": "Active tab white, radius 16px, padding 13.6px 4px 12.8px, shadow 0 14px 24px -16px rgba(18,20,43,0.35). Others have no ground.",
+  "motion": "Picked cards move forward on the canvas while others stay behind. Tab ground, shadow and transform change in 180ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 905px high; the tabs wrap into rows.",
+  "implementation": "Keep a position and target for each card; sort by depth before drawing. A pick changes targets only. Limit cards to a few hundred by letting one stand for several people.",
+  "libraries": [],
+  "customize": "Change statuses and scale. Say the scale in words.",
+  "a11y_perf": "Tabs are a radio group with counts in the name. The canvas is decoration. Reduced motion: change opacity instead of position.",
+  "prompt": "Build a status crowd section on #eceef4, about 1150px high, all centred. Top: a 61px heading, weight 600, tracking -0.04em, and a 20px text in a 786px block. Below, a full-width canvas, 437px high, on which about 230 small rounded cards stand like a crowd in loose depth rows, each in the colour of its status and with a soft shadow. They walk in from the left when the section appears. Under the canvas print the chosen group: the count at 38px and one line on what it means. Then a row of six tabs, 161 by 73px: Everyone, Replied, In sequence, Finished, Unsubscribed, Bounced. Each has a mini card in its colour, a count in weight 600 and a name at 15px. The active tab is white with a 16px radius and a soft shadow. Picking a status makes its cards walk to the front and grow a little, while the others step back and lose strength; the number and sentence change at once. Tab changes take 180ms. Add a small note such as \"One card is five people\". At 390px let the tabs form two rows of three and draw half as many cards. For reduced motion change only the strength of the cards.",
+  "checks": [
+   "Counts of the five statuses add up to everyone or the overlap is explained",
+   "The picked group is in front",
+   "The scale of one card is stated",
+   "Tabs work with arrow keys"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "filter-floating-bottom-dock-colour-dots-view-select",
+  "name": "Photo catalogue with a floating dock at the bottom: colour dots and a view select",
+  "category": "filter-search",
+  "styles": [
+   "photo-led",
+   "dark",
+   "luxury",
+   "minimal"
+  ],
+  "interactions": [
+   "filter",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind",
+   "css-3d"
+  ],
+  "industries": [
+   "fashion-retail",
+   "footwear",
+   "automotive",
+   "home-services"
+  ],
+  "project_types": [
+   "ecommerce",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "lookbook where the same product appears in several colours and angles",
+   "long photo grid that visitors filter while scrolling"
+  ],
+  "avoid_when": "Avoid with more than about eight colours or several filter groups; also check cookie bars and chat buttons that use the same place.",
+  "purpose": "Keeps both filters under the thumb across a grid of more than 4000px.",
+  "anatomy": "Page title in very large capitals, short text at the lower right, then a four-column grid of portrait photos. Under each photo: colour and view at the left, number at the right. The dock floats at the bottom centre: \"All\" pill, one dot per colour, divider, \"All views\" select.",
+  "layout": "Title section 1440 x 595px. Grid 1342px wide, four columns of 311.5px, gap 40px 32px, items 588px high, photos about 312 x 556px. Dock about 292 x 44px, 16px from the bottom, buttons 32px.",
+  "typography_color": "Title Mona Sans condensed 216px/185.8px 860 capitals, tracking -2.6px, #1c1915. Captions 12.5px/17.5px 500, colour name at 80 percent, number #6a5f54. Dock #2a241f at 94 percent, active pill #f1ebe1 with #1c1915 text.",
+  "spacing": "Photo radius 6px. Dock padding 6px, radius full, 2px gaps between items.",
+  "motion": "Photos rise 28px and fade in over 800ms cubic-bezier(0.16, 1, 0.3, 1). The dock appears once the grid is in view: opacity and 24px rise over 500ms with the same curve.",
+  "hover": "The picture inside its frame scales to about 1.045 over 1.6s; the frame itself uses a 900ms transform with a light overshoot, cubic-bezier(0.2, 0.9, 0.25, 1.25).",
+  "responsive": "At 390px two columns of 171px, gap 32px 16px, title 72px/62px. The dock stays at the bottom, wide enough to be cut by the hosting badge; the capture measured 2px of sideways overflow to fix.",
+  "implementation": "Keep one state object with colour and view, write it to the URL and filter with CSS classes or a list render. Show the dock with an IntersectionObserver on the grid and hide it at the footer. Dots are 14px circles in 32px buttons; on touch raise the buttons to 44px.",
+  "libraries": [],
+  "customize": "Colours, view names and dock position are free. Keep two filters at most, the caption format and equal photo ratios.",
+  "a11y_perf": "Every dot needs the colour name as label and aria-pressed; add a ring for the active dot, not only a colour. Announce the number of photos after filtering. Load only the first eight photos eagerly.",
+  "prompt": "Build a photo catalogue with a floating filter dock. Page background #d8d0c3, margin 49px. Title in heavy condensed capitals, 216px/186px, tracking -2.6px, #1c1915, on two lines, with a 15px text at the lower right. Grid: 4 columns of 312px, 32px column gap, 40px row gap; each item is a button with a portrait photo (312 x 556px, radius 6px) and a 12.5px weight 500 caption: \"[Colour] · [View]\" left, \"No. [nn]\" right. Items rise 28px and fade over 800ms cubic-bezier(0.16, 1, 0.3, 1). Hover scales the picture inside its frame to 1.045 over 1.6s. Dock: fixed, bottom 16px, centred, 44px high, full radius, padding 6px, #2a241f at 94 percent. It holds an \"All\" pill (active: #f1ebe1 with dark text), one 32px button per colour with a 14px dot and a light ring when active, a divider and a select \"[All views]\". It rises 24px and fades in over 500ms when the grid enters and leaves at the footer. Both filters combine and are kept in the URL. At 390px use 2 columns of 171px with 16px gaps, title 72px/62px and 44px touch targets; the dock must fit into the width. Announce the number of results.",
+  "checks": [
+   "Colour and view filters combine",
+   "The dock is hidden outside the grid",
+   "Every dot has a readable name",
+   "At 390px there is no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "filter-panel-grouped-chips-folded-corner-counts",
+  "name": "Open filter panel with labelled chip rows, live counts and a folded corner on the active chip",
+  "category": "filter-search",
+  "styles": [
+   "light",
+   "minimal",
+   "handcrafted"
+  ],
+  "interactions": [
+   "filter",
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "morph",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "fashion-retail",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "real-estate"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "catalogue of 10 to 100 items with three or four short filter groups",
+   "stock list where zero results must be visible before the click"
+  ],
+  "avoid_when": "Avoid with more than about five groups or long value lists; the panel would push the products below the first screen.",
+  "purpose": "Shows every filter choice and its result count at once, so a visitor never opens a menu or lands on an empty list.",
+  "anatomy": "Page head in two halves: display title, one short paragraph and a line of guide links at the left; a tinted panel at the right. The panel holds one row per group: small group label, then its chips. Each chip has a label and a quiet count. The active chip is solid dark and its top right corner is folded. A chip with no results stays visible but pale and disabled. A result sentence sits under the head, above the grid.",
+  "layout": "Section 1440px wide with 46px side padding, 36px above. Panel about 768px wide and 300px high, label column about 120px, chips wrap inside the second column. Chips 44px high; the \"all\" chip measured 132px wide.",
+  "typography_color": "Title General Sans 99px/93px 300, tracking -1.485px, #2b2420. Intro 17.95px/27.8px 400. Chip 15px/23px 400: #2b2420 on #f3f0ea, active #f3f0ea on #2b2420. Labels 14px. Panel #e6ded2, hover chip #cdbea8.",
+  "spacing": "Chip padding 0 16px, radius 0, gap about 8px. Panel padding about 24px, no border, no shadow.",
+  "motion": "The folded corner grows from 0 to its size over 420ms cubic-bezier(0.34, 1.56, 0.64, 1), which overshoots slightly. Colours change over about 220ms.",
+  "hover": "An inactive chip turns from #f3f0ea to #cdbea8 and its corner folds by about 7.8px through clip-path; a small triangle grows with it from 0 to 7.8px.",
+  "responsive": "At 390px the panel sits under the intro at full width, each group label moves above its chips and the chips wrap over two or three lines.",
+  "implementation": "Register --ear with @property as a length so it can transition, then use clip-path: polygon(0 0, calc(100% - var(--ear)) 0, 100% var(--ear), 100% 100%, 0 100%) and a ::after triangle of the same size for the paper flap. Compute counts from the list filtered by all other groups. Keep the state in the URL.",
+  "libraries": [],
+  "customize": "Groups, labels and tints are free. Keep counts on every chip, one shape for all chips and the fold only for hover and active.",
+  "a11y_perf": "Use fieldset with legend and radio inputs, or buttons with aria-pressed. Announce the result sentence with aria-live=\"polite\". Raise the contrast of the pale disabled chip or add \"none\" as text.",
+  "prompt": "Build a catalogue head with an always-open filter panel. Desktop: page padding 46px; left half has a 99px/93px weight 300 title [catalogue name], tracking -1.5px, and an 18px/28px paragraph. Right half is a flat panel, about 768px wide, colour #e6ded2, padding 24px, radius 0. Inside, one row per filter group: a 14px label in a 120px column, then wrapping chips 44px high with 16px side padding and 8px gaps. Each chip shows [value] and a muted count. Inactive: #f3f0ea with #2b2420 text. Active: #2b2420 with #f3f0ea text and a folded top right corner of about 8px, made with clip-path driven by a registered --ear custom property and a small triangle for the flap. On hover an inactive chip turns #cdbea8 and folds its corner over 420ms cubic-bezier(0.34, 1.56, 0.64, 1). Chips with a count of 0 stay visible, pale and disabled. Under the head show \"[count] [items] available\" and update it live. At 390px put the panel under the text, place each label above its chips and let the chips wrap; there must be no sideways scroll. Store the choice in the URL query.",
+  "checks": [
+   "Counts change when another group is set",
+   "A zero-count chip cannot be activated",
+   "Only active and hovered chips show the fold",
+   "At 390px chips wrap and the page does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "filter-shortcut-finder-press-key-light-follows-row",
+  "name": "Shortcut list you can search by typing or by pressing the keys, with a light that marks the match",
+  "category": "filter-search",
+  "styles": [
+   "dark",
+   "minimal",
+   "technical",
+   "immersive"
+  ],
+  "interactions": [
+   "keyboard",
+   "typeahead",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "shader",
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "js-vanilla",
+   "webgl",
+   "css"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "gaming",
+   "ai"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing",
+   "game",
+   "internal-tool"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "keyboard shortcut page",
+   "help overlay in a tool",
+   "game control reference"
+  ],
+  "avoid_when": "Avoid with more than about thirty shortcuts unless they are grouped; the large rows need much space.",
+  "purpose": "Lets people find a shortcut from either side: by what it does or by the keys they just pressed.",
+  "anatomy": "A switch between two systems in the page header. A wide pill field. Then large text rows: action name left, keycaps right. The marked row has a band of grainy light behind it and opens a one-line explanation under its name.",
+  "layout": "Field about 860px wide and about 76px high. Rows 1371px wide, about 90px apart; marked row 134px high.",
+  "typography_color": "Action names 65.6px weight 400 #f2eeec. Explanation 19px. Keycaps 32.8px weight 500 in the system font on rgba(242,238,236,0.09); on the lit row dark text #121015 on rgba(255,255,255,0.45). Field text about 41px, placeholder #b5abaa at lower strength. Light: violet to orange-red.",
+  "spacing": "Marked band radius 20px, row side padding about 20px. Keycaps radius 6.6px, about 6px apart. Field fully round.",
+  "motion": "The band moves with transform and changes height over 520ms cubic-bezier(0.2,0.8,0.2,1). Rows rise 22px in 520ms on first view.",
+  "hover": "The exact trigger for the band was not captured; the first row is marked at rest.",
+  "responsive": "At 390px the keycaps are hidden and only names remain, about 34px, in a 350px column; section 640px high. Show the keys under the name when the page must be useful on a phone.",
+  "implementation": "One band element behind the list; set its y and height from the marked row. Compare keydown events with a map that uses code and modifiers, and call preventDefault only for listed combinations while the list is in view. Browsers keep some combinations for themselves, so add typing as the second way in. The system switch replaces the key names and the map.",
+  "libraries": [],
+  "customize": "Change light hue, rows and field text. Keep one band that travels, not one background per row.",
+  "a11y_perf": "Do not trap Tab, Escape or browser shortcuts. Announce the match in a live region. Keys are kbd elements inside the row. Under reduced motion the band jumps to its row and the light is still.",
+  "prompt": "Build a keyboard shortcut finder on #0e0a0c. Top: a two-part system switch, 40px high, that changes all key names. Then a pill field, 860 by 76px, rgba(242,238,236,0.09), with 40px text and a placeholder that says to search or press a shortcut. Below, a list of rows about 90px apart: action name left at 66px weight 400 in #f2eeec, keys right as kbd elements at 33px in the system font, on rgba(242,238,236,0.09), radius 7px, 6px apart. One row is always marked. Behind it lies a single band, radius 20px, 134px high, with a grainy moving light from violet to orange, and its row shows one extra 19px line with an explanation. When the mark changes, the band moves by transform and changes height over 520ms with cubic-bezier(0.2,0.8,0.2,1), and keys on it turn dark on 45 percent white. Typing filters rows by name; pressing a listed combination marks its row and stops the browser action; hover and arrow keys also move the mark. Never block Tab, Escape or unlisted keys. Announce the match politely. At 390px names are 34px with keys on a second line at 16px. Without WebGL use a gradient band; under reduced motion move the band at once.",
+  "checks": [
+   "Pressing a listed combination marks the right row",
+   "Typing part of a name filters the list",
+   "Tab and Escape keep their normal behaviour",
+   "At 390px each row still shows its keys"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "filter-sidebar-directory-dotted-leaders-counts",
+  "name": "Category sidebar set like a contents page with dotted leaders and counts",
+  "category": "filter-search",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "filter",
+   "accordion",
+   "click-toggle",
+   "sort",
+   "form-input"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "fashion-retail",
+   "real-estate"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "mobile-app",
+   "docs"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "browse page of a book, recipe or course library",
+   "shop with one main category level and counts"
+  ],
+  "avoid_when": "Avoid when people must combine many categories at once; this is one choice per group, not checkboxes.",
+  "purpose": "Shows every category with its size, so visitors know what is there before they click, in a form that suits a reading product.",
+  "anatomy": "Sticky column. First an All row with a short gold bar at the left, then collapsible groups. A group has a serif title with a count and a chevron, a three-part segmented switch, and rows with name, dotted line and count. Beside it, above the results: page title with intro and search field, then a bordered control card with a status switch plus one toggle pill in the first line and a sort switch in the second, and a result sentence.",
+  "layout": "Sidebar 280px, sticky at 112px with its own scroll (max height 100vh - 8rem). Results column 880px. Control card 880 by 125px. Segments 30 to 34px high.",
+  "typography_color": "Page title 44px/47.5px serif weight 400. Group title 22px serif. Rows 13 to 14px sans #343029, counts 12px #444748. Segments 12 to 13px, active weight 600 #0a0a0a on white. Sort label 12px uppercase, tracking 1.2px, #444748. Marker #c2a878.",
+  "spacing": "Control card padding 16px, radius 12px, border 1px #e5e5e5. Segmented tracks #f5f5f5, fully round, active part white with a light shadow, padding 6px 14px. Rows about 32px high.",
+  "motion": "The white active segment slides in the track over 200ms cubic-bezier(0.4,0,0.2,1); chevrons turn over 200ms.",
+  "hover": "Group title gets an underline. Chevron button gains rgba(10,10,10,0.05) and turns #0a0a0a.",
+  "responsive": "Below 1024px the sidebar and control card are hidden. At 390px there is a full-width search field, a three-part type switch, a Filters pill with icon and a Sort select in one row, then the result sentence.",
+  "implementation": "Keep all filters in the URL. Make the leader a flexible element with a dotted bottom border between name and count. Use a radio group for each switch and one shared moving element for the active segment. Recount after each change on the server and show zero rows as disabled.",
+  "libraries": [],
+  "customize": "Change groups, switches and accent marker. Keep the dotted leaders and right-aligned counts; they make the list read as a contents page.",
+  "a11y_perf": "Announce the result sentence in a live region. Read rows as name and count, and hide the dots. Sticky area with inner scroll must be reachable by keyboard.",
+  "prompt": "Build a browse page with a 280px sidebar and an 880px results column. The sidebar sticks 112px from the top and scrolls inside itself. It starts with an All row marked by a 2px #c2a878 bar. Below are collapsible groups: a 22px serif title, a small count, a chevron; a three-part segmented switch, 30px high, fully round on #f5f5f5 with a white sliding active part (200ms); then rows of 32px with the name left, a dotted leader that fills the space, and the count right at 12px in #444748. In the results column put a 44px serif title and one-line intro with a search pill at the right. Under it a white control card, radius 12px, 16px padding, 1px #e5e5e5 border. Line one: a status switch (All, Completed, Ongoing) and one outlined toggle pill. Line two: a small uppercase Sort label and a five-part switch. Then a sentence such as Showing N of N titles. Every change updates the URL, the counts and the sentence in a live region. Below 1024px hide both and show: a full-width search field, a three-part type switch, and one row with a Filters button and a Sort select. Filters opens a bottom sheet with the same groups.",
+  "checks": [
+   "Counts line up at one right edge",
+   "Filters survive a reload through the URL",
+   "At 390px search, filter and sort fit above the first result",
+   "The result count is announced after a change"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "filter-sidebar-selects-counts-checkbox-popover",
+  "name": "Filter sidebar of select fields with result counts and checkbox popovers",
+  "category": "filter-search",
+  "styles": [
+   "dark",
+   "data-dense"
+  ],
+  "interactions": [
+   "filter",
+   "form-input",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "jobs-hr",
+   "real-estate",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "real-estate",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "listing search with eight or more filter fields",
+   "catalogue with long option lists such as skills or brands"
+  ],
+  "avoid_when": "Avoid when a filter has fewer than six options; show them as open checkboxes. Avoid a sidebar that scrolls away on a list thousands of pixels long, as here.",
+  "purpose": "Packs many filters into a narrow column and shows how many results each choice will leave.",
+  "anatomy": "Bordered panel with a title. Outlined select fields stacked in groups split by hairlines: place, contract and level; a two-item checkbox group with its own small label; stack, function, date and sort; minimum salary. A field opens a popover list of violet checkboxes with \"name (count)\".",
+  "layout": "Column 260px wide beside an 844px result column with 32px between them, inside 1136px. Fields 226px by 56px, about 72px apart. Panel about 1000px high. Popover has the field width, 54px rows and shows about five and a half rows.",
+  "typography_color": "Title about 20px white. Field text 16px, label #a1a8b3, value white, floated label 12px. Group label 14px #a1a8b3. Checkbox outline #8b5cf6. Panel #1a1f2e with a 5% white overlay, field #1a1f2e, popover near #333649.",
+  "spacing": "Panel radius 12px, border 1px solid #2d3748, padding about 16px. Field radius 4px, padding 16.5px 32px 16.5px 14px. About 16px between fields and 32px around hairlines.",
+  "motion": "Floating labels move over 0.2s cubic-bezier(0, 0, 0.2, 1). Popover entrance was not measured; use a 150ms fade.",
+  "hover": "Rows in the popover highlight with a lighter fill (seen on the first row). No field hover change measured.",
+  "responsive": "The sidebar is a 3 of 12 column from the medium breakpoint (900px). At 390px it disappears and a filter button with a count badge replaces it.",
+  "implementation": "Use a multi-select listbox in a popover with a search box inside when there are more than 15 options. Get counts from the search backend with the current filters applied. Apply changes after a short debounce and update the URL. Make the panel position: sticky with its own scroll and max-height: calc(100dvh - 96px).",
+  "libraries": [
+   {
+    "name": "Radix Popover",
+    "why": "Positions and focuses the option list; pair it with native checkboxes for the multi-select."
+   }
+  ],
+  "customize": "Change groups, width from 240px to 300px and accent. Keep counts next to each option and the split into groups with hairlines.",
+  "a11y_perf": "Checkboxes in a listbox confuse assistive tech; use a real checkbox group inside the popover. Announce count changes politely. The empty label in some fields must have an accessible name. Load long option lists on open.",
+  "prompt": "Build a filter sidebar for a listing page. Grid: 260px sidebar, 32px gap, results fill the rest, total 1136px. Panel: background #252a38, 1px solid #2d3748, 12px radius, 16px padding, sticky 80px from the top, max height calc(100dvh - 96px) with its own scroll. Title [FILTERS] 20px white. Fields: 56px high, full width, #1a1f2e, 1px #374151 border, 4px radius, 16px text, label #a1a8b3 that floats to 12px when a value exists, chevron at right; 16px apart. Split them into groups with 1px #374151 lines and 32px around them. One small group shows two or three open checkboxes with 14px labels. Clicking a multi-select field opens a popover of the same width, #333649, 8px radius, shadow 0 8px 24px rgba(0,0,0,0.5), at most 300px high, with a search box when there are over 15 options and 44px rows: 18px violet checkbox and [OPTION] ([COUNT]) in 16px white. Options with zero results are dimmed. Changes apply after 300ms, update the URL, the chips above the results and the counts in the other fields. Do not repeat the sort control here if it is above the results. Under 900px hide the sidebar and show the same fields in a full-height sheet with a sticky [SHOW N RESULTS] button.",
+  "checks": [
+   "The sidebar stays visible while the results scroll",
+   "Every option shows a count that matches the filtered result",
+   "Selecting an option keeps the popover open",
+   "Under 900px filters open in a sheet with a visible result button"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "filter-two-row-chips-lane-and-topic",
+  "name": "News filter with one row of lanes and one row of topics",
+  "category": "filter-search",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "filter"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "news page that mixes updates, events and press",
+   "archive with ten or more topics"
+  ],
+  "avoid_when": "Avoid showing topics that have no entries; hide them or show a count.",
+  "purpose": "Splits a mixed archive first by kind, then by subject, with everything visible at once.",
+  "anatomy": "Section head. Small label \"show\" with three chips, small label \"topic\" with \"all topics\" and up to fourteen chips over several rows, then a line that explains the active lane, then the entries or an empty state with a next step.",
+  "layout": "Chips wrap across the full 1328px with 8px gaps; four rows at 1440px.",
+  "typography_color": "Chip Archivo 15px/18px weight 520 #0a1f3f on white; active white on #0a1f3f. Labels 14px #56677d.",
+  "spacing": "Chips 40px high, padding 10px 17px, full radius, 1px #b8c4d3 border.",
+  "motion": "Chip colours change in 350ms, cubic-bezier(0.16,1,0.3,1).",
+  "hover": "The chip border turns #0a1f3f.",
+  "responsive": "At 390px the topic chips wrap over many rows and push entries down; use one scrolling row or a select there.",
+  "implementation": "Keep lane and topic in the address. Recompute which topics have entries for the chosen lane and disable the rest. Reset the topic when the lane has none.",
+  "customize": "Names and number. Keep the lanes at two to four and topic names under 30 characters.",
+  "a11y_perf": "Use two labelled radio groups or toggle buttons with aria-pressed. Announce the number of results. Give the empty state a useful link.",
+  "prompt": "Build a two-level filter above a news archive in a 1328px container. Level one has the small 14px label [SHOW] and three chips: [NEWS], [EVENTS], [PRESS]. Level two has the label [TOPIC] and a wrapped set of chips that starts with [ALL TOPICS]. Chips are 40px high, 10px 17px padding, full radius, 1px #b8c4d3 border, 15px weight 520 text in #0a1f3f on white, 8px apart. The active chip in each level is #0a1f3f with white text; colours change in 350ms with cubic-bezier(0.16,1,0.3,1); hovering an idle chip darkens its border. Below, one 15px line explains the chosen lane and shows the number of results. Topics without entries in this lane are disabled and lighter, or hidden. Changing the lane keeps the topic if it still has entries, otherwise it returns to all. Store both choices in the address so the view can be shared. If nothing is found, show a calm empty state with one sentence, a button to clear the topic and a contact link. At 390px keep the lanes as chips and turn the topics into a single sideways scrolling row or a select. Announce the number of results to screen readers after every change.",
+  "checks": [
+   "A shared address opens the same filter state",
+   "Topics without entries cannot be chosen",
+   "The result count is announced",
+   "At 390px entries start within the first screen below the filter"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/events",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "finder-site-plan-linked-table-size-chips",
+  "name": "Plot finder: size chips, a coloured site plan and a full table that select the same item",
+  "category": "filter-search",
+  "styles": [
+   "technical",
+   "data-dense",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "filter",
+   "click-toggle",
+   "hover",
+   "sort",
+   "form-input"
+  ],
+  "animations": [
+   "color-shift",
+   "fade"
+  ],
+  "tech": [
+   "svg",
+   "react",
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "real-estate",
+   "coworking",
+   "events",
+   "hospitality",
+   "infrastructure"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "internal-tool",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "plotted development with 20 to 200 plots",
+   "exhibition stalls, parking bays or desks picked from a floor plan",
+   "seat or unit choice where exact area matters"
+  ],
+  "avoid_when": "Avoid without a checked drawing; a plan with wrong numbers causes legal trouble. Avoid for fewer than about eight items, where a simple list is faster.",
+  "purpose": "Answers \"which plots are my size and where are they\" by joining the brochure plan to the brochure table.",
+  "anatomy": "Intro row: eyebrow, title, short text at the left and the original coloured plan image at the right. Then a row of filter chips, each with a colour dot, a size range and a count. Then two columns: at the left a redrawn SVG plan with numbered plots, garden, club house and main road, a caption, and a select box with help text; at the right a note and a four-column table with every plot.",
+  "layout": "Section background #eeece4 across 1440px, padding 112px 0, content 1328px. Plan column is 7 of 12 columns and sticky at top 84px; table column about 525px. Table rows 37px high, 51 rows, so the plan stays in view while the table scrolls past. First column holds a colour dot and the plot number, then square feet, square metres and square yards, right-aligned.",
+  "typography_color": "Title 60px/62.4px weight 500, tracking -2.4px. Plot numbers 12.8px weight 600 #0a0a0a on the fill. Table 14px weight 500 with tabular figures, plot number weight 600, head 12.48px weight 600 #6b6b6b. Four fills in one ramp from small to large: #efede7, #ecd29d, #dfae84, #c98a62. Active chip #0a0a0a with #f7f6f2 text.",
+  "spacing": "Chips 36px high, padding 0 16px, radius 100px, inset ring 1.5px #0a0a0a, gap about 8px. Select panel on #f7f6f2 with radius 4px and about 20px padding; field ring 1px rgba(10,10,10,0.28). Row rule 1px at 10% ink.",
+  "motion": "Plot fill and opacity change over 300ms cubic-bezier(0.4,0,0.2,1); table rows change background over 200ms. No entrance motion on the plan itself.",
+  "hover": "Rows and plots show a pointer cursor. Row background shifts over 200ms. The matching plot should take the same highlight.",
+  "responsive": "Below 1024px the columns stack: plan first, then select, then table, and the plan is no longer sticky. At 390px headings are 32px/33px. Chips wrap or scroll sideways inside their own row.",
+  "implementation": "Trace the plan once as SVG with one path per plot and data-id equal to the table key. Keep one selected id and one active band in state; everything else is derived. Put colour bands on the data, not in the drawing: fill = band(size). When a chip is active, lower the opacity of other plots to about 0.25 instead of hiding them, so the plan keeps its shape, and filter the table rows. Scroll the table row into view only when the choice came from the plan. The select is the accessible and phone-friendly way to pick, so keep it even though it repeats the plan.",
+  "libraries": [],
+  "customize": "Bands, units, columns and the drawing are free. Keep one ordered colour ramp shared by chips, plan and table dots, and keep three ways to select the same item.",
+  "a11y_perf": "Plots of about 25px are too small to tap, so the select and table carry selection on phones. Print the band in text on the chip, since the ramp steps are close in colour. Announce the chosen plot and its size in a live region. Use a real table with scope on headers. Add a caption that the drawing is schematic.",
+  "prompt": "Build a unit finder that joins a plan and a table for [51 plots]. Section on #eeece4, 1328px content, 112px vertical padding. First a chip row: [All] plus four size bands, each a 36px pill with a colour dot, a range and a count; active chip is black with cream text. Under it a 12-column grid. Left 7 columns, sticky at 84px: an inline SVG plan with one path per plot, numbers at 12.8px semi-bold, fixed areas such as garden, club house and road labelled in place, a small caption that it is schematic, then a panel with a select [Choose a plot]. Right: a real table with number, sq ft, sq m and sq yd, 37px rows, tabular figures, 1px faint rules and a colour dot in the first cell. Use one four-step ramp for chips, plan fills and dots: #efede7, #ecd29d, #dfae84, #c98a62. State is one selected id and one band. A chip dims other plots to 25% opacity over 300ms and filters rows. Clicking a plot, a row or a select option selects the same item in all three, outlines it on the plan and shows its area in text. Below 1024px stack plan, select, table without sticky. Keep the plan fully visible at 390px and let the select do the picking.",
+  "checks": [
+   "Selecting in the plan, the table or the select always marks the same item in all three",
+   "With a band active the other plots are dimmed, not removed",
+   "The plan stays visible while the long table scrolls at 1440px",
+   "At 390px the table fits without sideways page scroll",
+   "The dot colour in each row equals the fill of that plot"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "popup-command-search-create-chips-grouped-results",
+  "name": "Command search dialog with create chips, grouped results and key hints",
+  "category": "filter-search",
+  "styles": [
+   "light",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "modal",
+   "typeahead",
+   "keyboard",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "js-vanilla",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing",
+   "dashboard",
+   "crm",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "one search for several kinds of record",
+   "quick create and quick jump from any page"
+  ],
+  "avoid_when": "Avoid when the site has one content type or fewer than about 30 pages; a normal field is enough.",
+  "purpose": "Lets a user jump to any record or start a new one from one place, by keyboard or pointer.",
+  "anatomy": "The header field is a button with a search icon, placeholder and a key hint chip. It opens a dialog: field row with an \"esc\" chip, a row of five outlined create chips, scrolling result groups with icon and label, and a fixed foot with key hints at the left and a full-text search link at the right. Results show the owner in grey, a slash and the name in black; accounts show a handle chip. The first result is already highlighted.",
+  "layout": "Dialog 672x642px, centred horizontally, about 90px from the top. Header trigger 36px high. In the picture: field row about 50px, chip row about 55px, result rows about 37px, foot about 34px.",
+  "typography_color": "Field text about 16px, results about 14px; owner grey about #6a7282, name near-black. Group labels about 14px in a lighter grey, about #99a1af. Highlight about #f0f0f0. Foot hints in monospace. White surface on a black veil of about 80%.",
+  "spacing": "Radius 12px. Shadow 0 10px 20px and 0 2px 6px, both black at 4%. Results are indented to the group label text. Hairlines between groups. Chips have full radius and a 1px border.",
+  "motion": "Opens with no animation (0s measured).",
+  "hover": "The border of the header trigger goes from #e5e7eb to #d1d5dc.",
+  "responsive": "Below 640px the class list sets the width to the viewport minus 32px with 16px margins. The phone header keeps the trigger between mark and menu button and drops the key hint. The open dialog was not captured on a phone.",
+  "implementation": "Use a native dialog with showModal, a combobox field and one listbox with labelled groups. Keep focus in the field and move the highlight with aria-activedescendant. Show popular records before typing. Wait about 150ms after a key, cancel the older request and keep the old results until new ones arrive, so the box does not jump. Open with Ctrl or Command and K; show the right key for the system.",
+  "libraries": [
+   {
+    "name": "cmdk",
+    "why": "React option that supplies filtering, groups and keyboard movement; not detected on the source site"
+   }
+  ],
+  "customize": "Change groups and create chips. Keep the fixed height, the preselected first row and the foot hints.",
+  "a11y_perf": "Name the dialog, return focus to the trigger on close, announce the result count politely. Create chips come after the field in tab order. Do not take over the shortcut while the user types in an editor.",
+  "prompt": "Build a command search. Trigger in the site header: a button that looks like a field, 36px high, 1px border #e5e7eb (#d1d5dc on hover), search icon, placeholder \"Search [records]...\" and at the right a small monospace chip with the shortcut, Ctrl K or Command K. It opens a modal dialog 672px wide and 642px high, 90px from the top, white, radius 12px, shadow 0 10px 20px plus 0 2px 6px, black at 4%, on a black veil of 80%, with no animation. Inside: 1) a 50px row with icon, borderless 16px input and an \"esc\" chip; 2) a row of outlined pills \"New [type]\", each with an icon; 3) a scrolling list in groups per record type, each with a small grey icon label and a hairline above. Results are 37px rows, 14px text, indented; owner in #6a7282, slash, name in black; accounts have a grey handle chip. The active row is #f0f0f0 with radius 6px and the first result is active at once. 4) a 34px fixed foot: arrow and enter hints in monospace at the left, \"Full-text search\" link at the right. Arrow keys move, Enter opens, Escape closes and returns focus. Before typing show popular records. Debounce 150ms and keep old results until new ones arrive. At 390px the dialog is the viewport width minus 32px, at most 100dvh minus 32px high, and key hints are hidden.",
+  "checks": [
+   "The shortcut opens the dialog and Escape returns focus to the trigger",
+   "Arrow keys move through all groups in order",
+   "Dialog height does not change while results load",
+   "At 390px the dialog keeps 16px side margins",
+   "The shortcut hint matches the operating system"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   },
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "search-header-mode-buttons-scope-select-active-chips",
+  "name": "Listing search header with mode buttons, scope select and removable filter chips",
+  "category": "filter-search",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "filter",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "jobs-hr",
+   "real-estate",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "booking-service",
+   "ecommerce",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "large listing search with a few common presets",
+   "results page where pre-applied filters must be visible and removable"
+  ],
+  "avoid_when": "Avoid when there are fewer than about 50 results; a simple filter is enough. Avoid presets that cannot be shown as selected.",
+  "purpose": "Offers three ways to start (preset, scoped text, inherited filter) and always shows which filters are limiting the list.",
+  "anatomy": "Centred title with a gradient phrase and a support line. Row of three preset buttons with a small emoji. Search row: scope select, wide field with a violet magnifier, filled button. Below it: label \"active filters\", removable chips, a \"clear all\" text button.",
+  "layout": "Column of 900px. Presets 198px, 155px and 155px by 52px with 16px gaps, centred. Search row: select 180px by 47px, field about 600px by 48px, button about 95px by 48px. The whole control block is 180px high.",
+  "typography_color": "Title 56px/65.4px, 700, white. Support 22px/33px #a1a8b3. Presets 15px/26px, 500, white. Label 14px #a1a8b3. Chip text 13px, 500, #c084fc on #2d3748. Clear link #c084fc.",
+  "spacing": "Presets: #1a1f2e, border 1px solid #2d3748, radius 8px, padding 12px 24px. Field radius about 12px, select and button 4px. Chip about 32px high, radius 16px, round remove icon.",
+  "motion": "Static. Buttons change colours over 0.25s cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "\"Clear all\" gets a background of rgba(45,45,45,0.08), which is invisible on this dark page. Use rgba(192,132,252,0.12).",
+  "responsive": "At 390px the block is 509px high: presets stack, then select, field and search button at full width, a filter button with a count badge, then the chips. Preset gap falls to 8px. The filter button is stretched into a wide oval; give it a normal shape.",
+  "implementation": "Keep all state in the URL so results can be shared and the back button works. Render chips from that state, not from separate component state. Use role=\"search\", a labelled select and type=\"search\". Put presets in a horizontal scroll row on phones to save about 120px.",
+  "libraries": [],
+  "customize": "Change presets, scope options and accent. Keep the chips directly under the search row and the clear-all link after them.",
+  "a11y_perf": "Give each remove button a name such as \"Remove filter: country\". Presets need aria-pressed. Announce the new result count politely. Make chip remove targets 24px or more, 44px on touch.",
+  "prompt": "Build a search header for a large listing page on #0f1419. Column 900px, centred, starting 144px from the top. Title [FIND PHRASE] with its last words in a violet gradient, 56px/65px bold white; support line 22px/33px #a1a8b3. Presets: three toggle buttons, 52px high, 24px side padding, 8px radius, #1a1f2e with a 1px #2d3748 border, 15px weight 500; the selected one has a #8b5cf6 border and a violet tint. Search row 24px below: a scope select 180px by 48px, a search field that fills the space, 48px high, 12px radius, #1a1f2e, with a 24px #c084fc magnifier, and a button [SEARCH] 95px by 48px in #7c3aed. Then a line with [ACTIVE FILTERS] in 14px #a1a8b3 followed by pill chips, 32px high, #2d3748, 13px #c084fc text [FIELD: VALUE], each with a round remove button, and a text button [CLEAR ALL]. Store every value in the URL and update results without a full reload. Hide the active line when nothing is set. At 390px: presets in one horizontal scroll row, scope and field stacked, search button full width, and a [FILTERS (N)] button, 48px high, that opens a bottom sheet with the full filter list. Announce the new count in a polite live region.",
+  "checks": [
+   "Reloading the URL restores presets, text and chips",
+   "Each chip can be removed by keyboard",
+   "The active filter line is hidden when no filter is set",
+   "At 390px the header is under 420px high",
+   "The filter button shows the number of active filters"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "search-pill-gradient-border-ai-prompt",
+  "name": "Header search pill with gradient border for plain-language requests",
+  "category": "filter-search",
+  "styles": [
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "ai",
+   "fashion-retail",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "ecommerce",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "marketplace search that accepts a described need",
+   "marking a smart search as different from a keyword field"
+  ],
+  "avoid_when": "Avoid if the search only matches keywords; the sparkle and the wording promise more than that.",
+  "purpose": "Invites visitors to describe what they need in a sentence, from any page.",
+  "anatomy": "White pill with a thin blue-to-violet border, a sparkle icon in blue-violet, a grey placeholder that starts with \"Describe\", and a round blue submit button inside the right end.",
+  "layout": "About 250px by 49px in the header of a 1500px capture, left of the bell and avatar. The placeholder is cut because the field is only about 135px wide; a wider or expanding field is needed.",
+  "typography_color": "Placeholder about 15px #9aa3ae. Border runs from violet to blue, about 1.5px; #2f7bff and #7b5cff are estimates, because the line is too thin to sample. Submit #0165ff with a white icon. Glow pale blue.",
+  "spacing": "Full radius, sparkle about 22px at 19px from the left, submit about 37px round with 6px margin, shadow about 0 4px 14px in blue at 20%.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: a round sparkle button that opens a full-screen search sheet.",
+  "implementation": "Gradient border: transparent border with two backgrounds, white on padding-box and the gradient on border-box. On focus expand to about 420px over 200ms, or open a panel under the header with a textarea, three example requests and recent searches. Send the text to a parser that returns filters, and show these filters as removable chips above the results, so the user can correct it. Fall back to keyword search when the parser fails.",
+  "libraries": [],
+  "customize": "Gradient and placeholder can change. Keep the round submit inside the pill and one gradient element in the header.",
+  "a11y_perf": "Give the field a label. The placeholder colour is too light; use #6b7480. Let Enter submit. Do not call the model on each key press.",
+  "prompt": "Build a header search that accepts plain-language requests. Shape: a pill 49px tall, 280px wide, white, full radius, with a 1.5px gradient border from #2f7bff to #7b5cff (transparent border, white background on padding-box, gradient on border-box) and a soft blue shadow 0 4px 14px at 20%. Inside: a 22px sparkle icon in the same gradient, 19px from the left; an input with a 15px placeholder in #6b7480 that starts with \"Describe\" and fits the field without being cut; and a 37px round submit button #0165ff with a white search icon, 6px from the right edge. On focus the pill grows to 420px in 200ms ease-out and a panel opens 8px below it: 420px wide, radius 16px, three example requests as buttons and up to five recent searches. Enter or the button submits. The server turns the text into filters (type, area, size, price, date) and the results page shows them as removable chips above the list, with the original sentence still in the field. If parsing fails, run a normal keyword search and say so in one line. Loading: the submit icon becomes a spinner and the field stays editable. Escape closes the panel and returns focus. Under reduced motion the width changes without animation. At 390px show a 44px round sparkle button that opens a full-screen sheet with a textarea, the examples and a full-width submit button.",
+  "checks": [
+   "The placeholder is fully visible at the default width",
+   "Submitted text appears as editable filter chips on the results page",
+   "The field works with keyboard only",
+   "At 390px search opens as a full-screen sheet"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "tool-code-finder-search-category-table-help-form",
+  "name": "Code finder: search, category chips, copyable table rows and a sticky help form",
+  "category": "filter-search",
+  "styles": [
+   "data-dense",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "typeahead",
+   "filter",
+   "copy",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "nextjs"
+  ],
+  "industries": [
+   "tax-compliance",
+   "government",
+   "finance-lending",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "public lookups of tax, product, industry or postal codes",
+   "reference tables that also bring leads"
+  ],
+  "avoid_when": "Avoid two search fields with near-equal purpose, as one source version has; merge them. Avoid text at 12px with tight tracking for long reading.",
+  "purpose": "Finds an official code from plain words, lets the user copy it, and offers help if unsure.",
+  "anatomy": "Centred header with a small tag and a two-tone title. Left card: search field, category chips, table with code and copy button, category tag, description with a view-more link, and rate columns. Right: sticky card with four small fields and one button.",
+  "layout": "Container 1120px, 3-column grid with a 32px gap: table card spans two (about 736px), form card one (about 352px), sticky at top 160px. Rows 60 to 63px high; the first 20 rows show in a scroll area with a sticky head. Block 648 to 919px high.",
+  "typography_color": "Title neue-grotesque 48px/48px weight 700 tracking -1.2px #101828 with the last word in the accent. Accent #2596be or #1e7c8a per tool. Table 14px, code weight 600, head 12px weight 600 uppercase #4a5565. Labels 12px uppercase.",
+  "spacing": "Cards 24px radius, 1px #f3f4f6 border, 32px padding, light shadow. Search 16px radius about 56px high. Chips 38px high, 8px 16px padding, 12px radius, 8px gap. Form fields 8px radius about 30px high, which is too small for touch.",
+  "motion": "Static. Colours transition over 150 to 200ms.",
+  "hover": "Rows get a #f9fafb tint at 50%; chips change colour over 200ms.",
+  "responsive": "At 390px one column; the help form comes first in the source because of its order rule. Place it after the table. The finder is 1,054px high for 20 rows; the table needs its own sideways scroll.",
+  "implementation": "Index codes, names and synonyms; rank exact code prefix first, then word matches, then fuzzy matches. Load the first page on the server and fetch results from an API for full data sets of ten thousand rows or more. Copy with the Clipboard API and confirm in the button for 1.5 seconds. Keep the query and category in the URL.",
+  "libraries": [],
+  "customize": "Columns, chips and accent. Keep the code in the first column with its copy control and one help form.",
+  "a11y_perf": "The search is a labelled input with a result count in a live region. Copy buttons need names with the code. Debounce by 150ms. Keep th scope and a caption. Set form fields to 44px.",
+  "prompt": "Build a code lookup tool. Container 1120px. Centred header: small tag (12px weight 600 uppercase, accent text on a 10% tint, full radius), h1 48px/48px weight 700 tracking -1.2px #101828 with the last word in the accent #1e7c8a, one-line lead 18px #4a5565.\n\nBelow, a 3-column grid with a 32px gap. Finder card spans two columns: white, 24px radius, 1px #f3f4f6 border, 32px padding. It holds one search field (56px high, 16px radius, icon, placeholder with a code example and a word example), a wrapping row of category chips (38px high, 12px radius, 8px gap, selected chip filled with the accent and white text), a result count, and a table with a sticky head inside a 560px high scroll area. Columns: code (weight 600, copy button), category tag, description with a \"view more\" toggle, and rates aligned right with tabular numerals. Rows 60px high with 1px #f3f4f6 lines and a #f9fafb hover.\n\nHelp card in column three: sticky at top 112px, 20px padding, title 18px weight 700, one line of text, four labelled fields 44px high, one accent button.\n\nSearch runs 150ms after typing. Rank exact code prefix, then whole words, then fuzzy matches; highlight the match. Copy shows a check for 1.5s and a polite announcement. Keep query and category in the URL. No match: show three suggestions and point to the help form.\n\nAt 390px stack finder, then help card; let the table scroll sideways inside its card with the code column fixed. No entrance animation.",
+  "checks": [
+   "Typing a code prefix returns the exact code first",
+   "Copying a code gives visible and spoken confirmation",
+   "A shared URL restores the query and category",
+   "At 390px the finder comes before the help form"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/hsn-code-finder",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/nic-code-finder",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-search-select-segments-result-rows-buy",
+  "name": "Finder tool: searchable country select, segmented type switch and result rows with a buy button",
+  "category": "filter-search",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "typeahead",
+   "filter",
+   "click-toggle",
+   "form-input"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "telecom",
+   "travel-logistics",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "pick a phone number, domain, seat or plate from live stock",
+   "small search tool inside a landing page"
+  ],
+  "avoid_when": "Avoid when results cannot be reserved; showing stock that is gone on click breaks trust.",
+  "purpose": "Lets visitors touch the real stock before sign-up and carries their choice into the purchase.",
+  "anatomy": "White card: select with flag and search button in one row; a segmented pill with three types; a hairline; a head row (number, type, capabilities, action); result rows with the item, a tinted type pill, four small round capability icons and an outlined buy button. The open select shows a search field and a flag list that covers the results.",
+  "layout": "Card about 945px wide, about 490px high, centred. Select about 744px wide and 52px high, button 122x52px. Result grid 282 / 141 / 282 / 141px with 10px gaps. List panel 744x256px, scrolls inside.",
+  "typography_color": "Items 14 to 15px black. Head row 11 to 12px #a3a3a3. Active segment fill #ffe7dd. Type pill 11px on #ffe7dd. Button white on #de6c33, buy button outlined in #de6c33. Section title serif 42px/50px.",
+  "spacing": "Card radius about 12px, padding about 32px, shadow 0 0 10px black at 10%. Search button padding 10px 36px, radius 6px. Segments and pills radius 50px. List panel radius 0 0 8px 8px with shadow 0 10px 15px -3px black at 10%.",
+  "motion": "The list fades and slides in over 150ms ease; row grounds change over 100ms; select border over 200ms.",
+  "hover": "Select border #cccccc to #d1d5db; list rows have a 100ms background transition, end colour not measured.",
+  "responsive": "At 390px the result grid keeps only the first two columns (about 115px and 61px in one version); capabilities and the buy button are hidden, so the main action is lost. Fix that: keep item and button.",
+  "implementation": "Use a combobox with a listbox pattern and type-ahead; 237 countries need filtering, not only scrolling. Results come from an API; show five skeleton rows while waiting and keep the card height fixed. The hard part is the hand-over: pass item, type and country to sign-up and hold the item for a few minutes.",
+  "libraries": [
+   {
+    "name": "Downshift",
+    "why": "Suggested, not detected in the source: an accessible combobox when the project already uses React"
+   }
+  ],
+  "customize": "Types, columns and tint are free. Keep one search row, one segmented filter and one action per result.",
+  "a11y_perf": "Capability icons need text names. The listbox needs arrow keys, Home, End and Escape. Load flags as one sprite. Announce the number of results.",
+  "prompt": "Build a stock finder card, 945px wide, centred under a serif title 42px/50px and one 18px line. White, radius 12px, 32px padding, shadow 0 0 10px black at 10%, fixed height about 490px. Row one: a country select, 744x52px, with flag, name and chevron, and next to it a filled button 122x52px, radius 6px. Opening the select shows a 256px high panel in the same width, joined to its lower edge, with a search field on top and a scrolling list of flags and names; it fades and slides in over 150ms and filters while typing. Row two: a segmented control in one pill with three equal types; the active one has fill #ffe7dd. Then a hairline and a results grid with columns 282, 141, 282 and 141px and 10px gaps: the item in 15px, a small tinted type pill, up to four 20px round icons with text names for what the item can do, and an outlined buy button. Show five rows and a way to load more. While loading show skeleton rows; with no match show a line and a link to other types. The buy button carries item, type and country into sign-up. At 390px stack select and button, and show each result as item with type below and the buy button at the right. Follow the combobox keyboard pattern.",
+  "checks": [
+   "Typing in the open select filters the list",
+   "Changing the type keeps the chosen country",
+   "The buy button is visible at 390px",
+   "The card height does not change while loading",
+   "Escape closes the list and keeps the old value"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/phone-number-generator",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "work-filter-sticky-aside-count-view-toggle",
+  "name": "Sticky work filter with counts, result status and gallery or index view",
+  "category": "filter-search",
+  "styles": [
+   "minimal",
+   "swiss-grid",
+   "light"
+  ],
+  "interactions": [
+   "filter",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift",
+   "fade"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "js-vanilla"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "real-estate"
+  ],
+  "project_types": [
+   "creative-portfolio",
+   "agency-site",
+   "ecommerce",
+   "blog"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "portfolio with 30 or more projects",
+   "resource library with a few categories"
+  ],
+  "avoid_when": "Avoid under about ten items, or when filters need more than one choice at a time.",
+  "purpose": "Keeps the filter beside a very long list, shows the size of each group, and offers a fast text view.",
+  "anatomy": "Left aside: bracketed label \"filter by category\", five rows with a two-digit index, category name and raised count. An accent bar marks the active row. Under a hairline: a two-part switch \"Plates / Index\" and the status \"63 / 63 shown\". Right: the work grid. The index view lists projects as text rows with a small thumbnail, name and round arrow.",
+  "layout": "12-column grid: aside 3 columns (300px), work area 980px. Aside content is sticky under the nav at 28px below the header offset. Filter rows are 300x43px with no gap. The aside column is as tall as the list (23530px).",
+  "typography_color": "Active name about 16px w600 #0b0f15, others #5f6570. Index and counts Inter about 9 to 10px. Label 11.2px w550 uppercase #5f6570. Switch active part: #0b0f15 fill with #f2f0ea text; other part transparent.",
+  "spacing": "43px row height, hairline 1px rgba(11,15,21,0.1), switch height about 30px with full radius and a 1px ring.",
+  "motion": "Row colour 0.3s ease; row shift 0.3s cubic-bezier(0.16, 1, 0.3, 1). Aside top offset changes over 0.5s cubic-bezier(0.4, 0, 0.2, 1) when the nav bar hides or shows.",
+  "hover": "Filter rows move 4px right and darken to #343b46. In the index view a row name moves 8px right and turns #056f7d, its thumbnail widens from 0 to 1.6 x clamp(44px, 4.6vw, 64px), and the round arrow fills with #0b0f15.",
+  "responsive": "At 390px the aside becomes a horizontal chip row (100px high in total) with 6px gap: active chip dark, others outlined, counts raised, a round arrow button at the edge for more. The view switch and the status sit in the row below.",
+  "implementation": "Keep category and view in the URL query so results can be shared. Render all cards in HTML and hide the ones that do not match, then update a status element with aria-live polite. After a filter change scroll to the start of the list only if the user is below it.",
+  "libraries": [],
+  "customize": "Categories, counts, view names and column split. Keep counts visible and keep the status text.",
+  "a11y_perf": "Use buttons with aria-pressed or a radio group. Load thumbnails lazily; the list is long. The chip row needs scroll padding so the arrow button does not cover the last chip.",
+  "prompt": "Build a filter for a long project list. At 1440px use a 12-column grid in a 1320px shell: a 300px aside and a 980px work area. The aside is sticky 28px below the floating nav. It holds an 11.2px uppercase label, then five filter buttons of 300x43px: two-digit index, category name at 16px weight 600, and a small raised count. The active row is #0b0f15 with a 2px accent bar at its left; others are #5f6570. On hover a row moves 4px right over 300ms cubic-bezier(.16,1,.3,1). Under a hairline place a pill switch with \"Plates\" and \"Index\", active part #0b0f15 with light text, and a status line \"63 / 63 shown\". Plates shows an image grid. Index shows one text row per project: number, name, category, round arrow; on hover the name moves 8px right and turns #056f7d and a thumbnail opens from 0 to about 100px width. Store filter and view in the URL. Announce the new count politely. At 390px turn the filters into a horizontal chip row with 6px gap and an edge arrow button, and put switch and status in the next row. All projects stay in the HTML so the list works without JavaScript.",
+  "checks": [
+   "Filter and view survive a page reload through the URL",
+   "Status text changes with each filter",
+   "At 390px chips scroll sideways but the page does not",
+   "Every filter is a focusable button with a pressed state"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]
