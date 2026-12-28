@@ -1,0 +1,1414 @@
+[
+ {
+  "id": "faq-accordion-tinted-open-row-help-strip",
+  "name": "Single-column FAQ accordion with tinted open row and help strip",
+  "category": "faq",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion",
+   "click-toggle"
+  ],
+  "animations": [
+   "height-expand",
+   "rotate",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ten or so common questions before the footer",
+   "support page with a contact prompt under the list"
+  ],
+  "avoid_when": "Avoid with fewer than five short answers; show them open instead.",
+  "purpose": "Keeps many answers compact, shows clearly which one is open, and catches people whose question is not listed.",
+  "anatomy": "Pill, heading with a gradient word, lead. Then ten question rows: button with question text and chevron. The first row starts open with a cyan tint and its answer below. Under the list, a centred inline strip: gradient chat icon, two-line prompt and a small button.",
+  "layout": "List 736px wide, centred. Rows 66px tall with about 16 to 24px between them. Section 1436px tall with 96px vertical padding. Help strip about 432px wide.",
+  "typography_color": "H2 Space Grotesk 36px/40px 700, -1.08px, #111827. Questions Manrope 16px/24px 600. Open row text cyan. Answers about 16px #4b5563.",
+  "spacing": "Row 20px padding, 12px radius. Closed: #f9fafb fill. Open: #ecfeff fill with 1px solid #a5f3fc. Help icon 48px, 12px radius, gradient #06b6d4 to #14b8a6, 16px gap.",
+  "motion": "Row colours and the chevron change over 300ms cubic-bezier(0.4, 0, 0.2, 1); the chevron turns 180 degrees. Rows fade up in order on first view.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px rows are 358px wide, questions wrap to two lines, heading 30px/36px, section 1756px tall.",
+  "implementation": "Use details and summary with a shared name attribute for one-open behaviour, and animate height with interpolate-size or a grid-template-rows 0fr to 1fr transition. Keep answers in the HTML for search. Leave 12px between the tinted row and its answer; in the source the answer sits tight under the row.",
+  "libraries": [
+   {
+    "name": "Radix Accordion",
+    "why": "Use only if old browsers need the animated height; its height keyframes are present in the site CSS."
+   }
+  ],
+  "customize": "Safe: list width 640 to 800px, tint colour, number of rows. Keep only one tinted row at a time and the help strip directly under the list.",
+  "a11y_perf": "Rows must be buttons or summary elements with visible focus. Do not nest headings inside buttons without keeping the level. Reduced motion: switch without the height animation.",
+  "prompt": "Build an FAQ section, white, 96px vertical padding. Centre a pill, a 36/40 bold Space Grotesk heading with one gradient word, and an 18/28 lead. Below, a 736px wide list of ten rows with 16px between them. Closed row: #f9fafb fill, 12px radius, 20px padding, 66px tall, 16px/24px semibold question in #111827 at left and a chevron at right. Open row: #ecfeff fill, 1px solid #a5f3fc, cyan-700 text, chevron rotated 180 degrees; the answer appears 12px below in 16px/26px #4b5563 with 20px side padding. The first row is open on load and only one row can be open. Animate height and opacity over 300ms with cubic-bezier(0.4, 0, 0.2, 1). Under the list centre an inline strip: a 48px gradient icon tile, a bold prompt with a small caption, and a compact gradient button, with 16px gaps. Use details and summary with a shared name so it works without script. Reveal rows 20px upward in sequence once. At 390px rows fill the width, the heading is 30/36 and the strip stacks. Under reduced motion open and close at once.",
+  "checks": [
+   "Only one row is open at a time",
+   "Rows open with Enter and Space and show focus",
+   "Answers exist in the HTML when closed",
+   "At 390px long questions wrap and the chevron stays aligned"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   }
+  ],
+  "recipe": "faq-accordion.html"
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "faq-beside-single-quote-slider",
+  "name": "Questions at the left and one partner quote slider at the right",
+  "category": "faq",
+  "styles": [
+   "light",
+   "editorial",
+   "corporate"
+  ],
+  "interactions": [
+   "accordion",
+   "click-toggle"
+  ],
+  "animations": [
+   "height-expand",
+   "crossfade"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "late page section that settles doubts",
+   "short FAQ of five questions"
+  ],
+  "avoid_when": "Avoid with more than six questions; the columns become very unequal.",
+  "purpose": "Answers practical doubts and shows a buyer voice in the same view.",
+  "anatomy": "Two columns, each with label, serif title and short rule. Left: five ruled questions with a small round plus that turns to a filled cross; the first is open. Right: one white quote card with verified tag, stars, italic serif quote, rule, initial, name and place; below it bars and two round arrows.",
+  "layout": "Section 1440x696px on a cream surface. Columns about 556px each in a container near 1216px, 88px padding.",
+  "typography_color": "Titles Cormorant Garamond 40px/46px weight 700 with a gold to red part. Questions Outfit about 14px weight 600, open one #c0392b. Quote serif italic 18px/30.6px #111111. Surface #fdf8f0.",
+  "spacing": "Ruled rows without gap, 1px lines. Quote card 14px radius, about 32px padding, soft shadow. Toggles about 24px round, red at 7 percent.",
+  "motion": "Answers open by max-height over 350ms; toggles change in 260ms. Quotes change with a short fade; the time was not measured.",
+  "hover": "Question text turns red in 220ms.",
+  "responsive": "At 390px the columns stack, section 1208px high with 44px padding and 26px/29.9px titles.",
+  "implementation": "Give the slider a fixed height from the longest quote so the page does not jump. Use grid rows 0fr to 1fr instead of max-height, which delays the closing.",
+  "customize": "Which side comes first. Keep one open question at load and one quote at a time.",
+  "a11y_perf": "Buttons need aria-expanded; the slider needs names on its arrows and no timer. Only publish quotes you can prove.",
+  "prompt": "Build a two-column section on #fdf8f0 with 88px vertical padding, columns of about 556px in a 1216px container. Both columns start with an 11px uppercase gold label, a 40px/46px serif title and a 40px short rule. Left column: five questions as flush rows with 1px lines between them. Each row is a button with 14px weight 600 text and a 24px round toggle on a pale red tint; the open row has red (#c0392b) text and a filled toggle that shows a cross. Its answer appears below in 14px/24px #555555 within 350ms. The first question is open at load and opening one closes the other. Right column: one white card, 14px radius, 32px padding, soft shadow: a small [VERIFIED PARTNER] tag, five gold stars, a quote in 18px/31px serif italic, a hairline, a round red initial, [NAME] and [ROLE, COUNTRY]. Under the card put short bars for the position at the left and two 32px round arrows at the right. Quotes fade on change; the card height is fixed to the longest quote. Do not advance by itself. At 390px stack the columns with 26px titles and 44px section padding. No height animation with reduced motion.",
+  "checks": [
+   "The section height stays the same when the quote changes",
+   "Only one answer is open at a time",
+   "Arrows have accessible names",
+   "At 390px questions come before the quote"
+  ],
+  "sources": [
+   {
+    "site": "client-site-02",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-black-rows-invert-to-white-when-open",
+  "name": "Black FAQ with outlined rows that invert to white",
+  "category": "faq",
+  "styles": [
+   "brutalist",
+   "dark"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "rotate",
+   "color-shift"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three to six short questions",
+   "a dark break near the page end"
+  ],
+  "avoid_when": "Avoid opening on hover, as the source does: rows jump under the pointer and touch users get another behaviour.",
+  "purpose": "Makes the open answer the brightest thing in a dark section.",
+  "anatomy": "Black section, centred heading, a column of separate rows with thick white borders. Each has the question and a plus. The active row turns white with black text, the plus turns to a cross and the answer appears below.",
+  "layout": "Section 1416 by 600px. Rows about 848px wide and 88px high, about 24px apart. Answer width 792px.",
+  "typography_color": "Heading Space Grotesk 48px/48px weight 900 uppercase white. Question JetBrains Mono 20px weight 700 uppercase. Answer 16px/24px. Plus 24px weight 700.",
+  "spacing": "Row border 4px #ffffff, padding 24px. Answer 16px below the question. Section padding 96px 0.",
+  "motion": "Colours change in 150ms and the plus turns by 45 degrees in 150ms cubic-bezier(0.4, 0, 0.2, 1). The answer appears at once.",
+  "hover": "Row inverts from black to white, and the answer is shown too in the source.",
+  "responsive": "At 390px the section is 672px high, heading stays 48px, questions wrap to two lines.",
+  "implementation": "Use details and summary and style details[open]. Remove the hover opening. Animate height with interpolate-size or leave it instant.",
+  "libraries": [],
+  "customize": "Change the texts. Keep separate rows and a full inversion.",
+  "a11y_perf": "Native disclosure gives keys and states. Keep a clear focus ring, for example 4px yellow, because borders are already white.",
+  "prompt": "Build a FAQ on pure black with 96px vertical padding. A centred uppercase heading at 48px, weight 900, white. Below it a centred column, 848px wide, of separate rows 24px apart. A row is a native details element with a 4px white border, no radius, 24px padding and a black ground. The summary has the question in a monospaced face at 20px weight 700 uppercase, white, and a 24px plus at the right end. When a row is open, it inverts completely: white ground, black text, and the plus turns 45 degrees into a cross in 150ms with cubic-bezier(0.4, 0, 0.2, 1). The answer appears 16px below the question at 16px with a 24px line height, in normal case, at most three short sentences. On hover only the border and the plus turn yellow #fde047; the row does not open. Focus shows a 4px yellow outline with a small gap. Several rows can stay open. At 390px keep 24px side margins, let questions wrap to two lines and hold the plus at the top right. Remove the default marker. With no script everything works.",
+  "checks": [
+   "Rows open by click, tap, Enter and Space, not by hover",
+   "An open row is fully inverted",
+   "Focus is visible on black",
+   "The FAQ works without script"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-category-tabs-hairline-rows-round-toggle",
+  "name": "Question list with underline category tabs, hairline rows and a round toggle",
+  "category": "faq",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "tabs",
+   "accordion",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "height-expand",
+   "fade",
+   "rotate",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "react",
+   "nextjs",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "general",
+   "government"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a help page with 12 to 30 questions in groups",
+   "a short six-question block at the end of a home page",
+   "policy or eligibility answers"
+  ],
+  "avoid_when": "Avoid tabs when visitors cannot guess the group; use one list with a search field then.",
+  "purpose": "Keeps many answers in a short, calm list that can be scanned by topic.",
+  "anatomy": "Row of four text tabs with a line under the active one. Below, rows divided by hairlines: question at the left, round toggle at the right (outlined plus when closed, filled blue with a cross when open), answer under the question. The home version drops the tabs and puts heading, text and an \"all questions\" pill at the left with six rows at the right.",
+  "layout": "FAQ page section 572px high at 1440px with 80px padding. Tabs 48px high with 24px gaps, 115 to 203px wide. Home version: 1440 x 900px, two columns.",
+  "typography_color": "Question Geist 16px/24px weight 600 tracking -0.48px #0a1533. Answer 16px/24px #4a5878. Tab 15px weight 600, active text and 2px line #0e61fa. Lines #dce4f2.",
+  "spacing": "24px from tabs to the first row. Tabs overlap the bottom hairline by 1px.",
+  "motion": "Rows open with grid-template-rows over 400ms, the icon turns and fills over 300ms, both cubic-bezier(0.25, 1, 0.5, 1). A changed tab panel fades in over 700ms with the same curve.",
+  "hover": "Colour transitions of 200ms are declared on tabs and rows; end states were not measured.",
+  "responsive": "At 390px the section is 540px high with 56px padding and the tabs scroll sideways in one row with 24px gaps.",
+  "implementation": "Animate grid-template-rows from 0fr to 1fr with an inner element that has overflow hidden and min-height 0; no height measuring. Each question is a button in a heading with aria-expanded and aria-controls. Keep all panels in the HTML so search on the page works. The hard part is the linked question: a URL hash must select the right tab, open the row and scroll it under the sticky header.",
+  "libraries": [],
+  "customize": "Change groups and accent. Limit a group to eight questions. Use the version without tabs for six or fewer.",
+  "a11y_perf": "Follow the tabs pattern with arrow keys. The whole row is the target, at least 48px high. Reduced motion switches panels and rows at once.",
+  "prompt": "Build a FAQ section on white, 80px vertical padding, 1200px container.\n\nTabs: one row with a 1px #dce4f2 bottom line. Each tab is a text button 48px high, 15px weight 600, 24px apart, #4a5878; the active one is #0e61fa with a 2px bottom border that covers the grey line. Four groups: {About us}, {Working together}, {Service A}, {Service B}. Changing tab fades the new list in over 300ms.\n\nList: no cards. Each item has a 1px #dce4f2 line under it. The question is a full-width button, min-height 64px, 16px/24px weight 600, #0a1533, letter-spacing -0.5px, text left, and at the right a 32px circle: closed, 1px #c3d0e6 border with a plus; open, #0e61fa fill with a white cross. The icon turns 45deg and the fill changes in 300ms, cubic-bezier(0.25, 1, 0.5, 1).\n\nAnswer: 16px/24px in #4a5878, max-width 720px, 20px bottom padding. Open and close with grid-template-rows 0fr to 1fr in 400ms, same curve. Several rows may be open at once. The first row of each group is open.\n\nMake a compact version for the home page: two columns (5 and 7), at the left an h2 of 46px/49px, one line and a pill \"{All questions}\"; at the right six rows without tabs.\n\nA link such as #question-id selects the tab, opens the row and scrolls it 100px below the top edge.\n\nAt 390px: 56px vertical padding, tabs scroll sideways in one line, circle 28px. Reduced motion: no transitions.",
+  "checks": [
+   "A direct link opens the right tab and row",
+   "Tabs work with arrow keys and rows with Enter and Space",
+   "Long answers open without a jump at the end",
+   "At 390px the tabs stay on one line and can be swiped"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-dark-rows-photo-avatars-oversize-question-mark",
+  "name": "Dark FAQ with round photo avatars, a giant question mark and scattered line drawings",
+  "category": "faq",
+  "styles": [
+   "dark",
+   "playful",
+   "illustration-led"
+  ],
+  "interactions": [
+   "accordion",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "height-expand",
+   "rotate",
+   "spring",
+   "pulse"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "home-services",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "five top questions on a home page with a link to the full list",
+   "friendly brand that needs one dark section between light ones"
+  ],
+  "avoid_when": "Avoid for legal or technical help pages; the pictures and drawings distract from long answers.",
+  "purpose": "Makes a short question list feel personal by giving each question a face that looks up when the row is used.",
+  "anatomy": "Left column: headline, one sentence, light button to the full page. Right column: five rows between hairlines. Row: round photo, question in large light type, round plus button. The open row shows the answer under the question and a filled light circle with a cross. Behind everything: a huge pale question mark cut by the right edge and small thin line drawings of [domain objects].",
+  "layout": "Section 1440 x 828px. Copy about 340px wide, vertically centred. Rows 767px wide, about 108px high, starting at x about 625. Avatar 66 to 79px. Question mark 274 x 662px at the bottom right.",
+  "typography_color": "Background #2b2420. Headline General Sans 74.6px/73px 300 #f3f0ea. Questions about 32px 300 #f3f0ea. Answer 18px/28px 400 #cdbea8, about 490px wide. Drawings and question mark in #7a6758 at low strength. Button 15px 500 #2b2420 on #f3f0ea, 203 x 52px.",
+  "spacing": "Section padding 72px 0. Row padding 16 to 24px, gap between avatar and text 14 to 24px. Hairlines 1px in a light tint at about 16%. Radius 999px only on avatars and plus buttons.",
+  "motion": "Opening animates grid-template-rows from 0fr to 1fr over 550ms and opacity over 400ms, cubic-bezier(0.23, 1, 0.32, 1). The plus rotates and inverts over 450ms. The question mark wags for a moment every 6s (rotation 7, -5, 4, -2 degrees between 62% and 92% of the loop). Small stars twinkle over 4.2s.",
+  "hover": "The avatar tilts by -13 degrees and grows with overshoot over 650ms, cubic-bezier(0.34, 1.56, 0.64, 1).",
+  "responsive": "At 390px the copy goes on top, rows are full width with smaller avatars, questions wrap to two lines, headline 40px/39px; section height 1009px.",
+  "implementation": "Rows are buttons with aria-expanded and a region. Animate the height with a one-row grid. Position the drawings absolutely behind the list with pointer-events none. Keep the rest of the 6s loop still so the wag reads as an occasional event.",
+  "libraries": [],
+  "customize": "Change drawings, photos and the big glyph. Keep the drawings low in contrast and let only one row open at a time.",
+  "a11y_perf": "Check the answer colour on the dark ground (about 8:1 here). The avatars are decorative and need empty alt text. Turn off wag and twinkle under reduced motion.",
+  "prompt": "Build a dark FAQ section, 828px tall at 1440px, background #2b2420, padding 72px 0. Left, vertically centred, about 340px wide: headline 75px/73px weight 300 in #f3f0ea, one sentence at 18px/28px in #cdbea8, and a light 52px button in #f3f0ea with dark text. Right, 767px wide: five question rows separated by 1px light hairlines at 16% opacity. Each row is a button with a round 72px photo, the question at about 32px weight 300 and a 38px outlined circle with a plus. Opening a row animates grid-template-rows from 0fr to 1fr over 550ms cubic-bezier(0.23, 1, 0.32, 1), shows the answer at 18px/28px in #cdbea8 with a maximum width of 490px, and turns the plus into a cross on a filled #f3f0ea circle over 450ms. On hover the photo tilts by -13 degrees and grows a little with overshoot over 650ms. Behind the content place one giant question mark, 274 x 662px, partly cut by the right edge, and about ten thin line drawings of [domain objects], all in #7a6758 at low strength. Every 6 seconds the question mark wags briefly: 7, -5, 4, -2, 0 degrees. At 390px stack copy and rows, headline 40px. Turn off wagging under reduced motion.",
+  "checks": [
+   "Only one answer is open at a time",
+   "Rows work with Enter and Space and report aria-expanded",
+   "Drawings never overlap text with noticeable contrast",
+   "At 390px questions wrap without pushing the plus button off the row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-dark-sticky-heading-boxed-rows",
+  "name": "Dark FAQ with a sticky heading and download at the left and boxed rows at the right",
+  "category": "faq",
+  "styles": [
+   "dark",
+   "corporate"
+  ],
+  "interactions": [
+   "accordion",
+   "keyboard"
+  ],
+  "animations": [
+   "height-expand",
+   "pinned-scroll"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ten or more questions on a product page",
+   "FAQ combined with a guide download"
+  ],
+  "avoid_when": "Avoid with fewer than six questions; the sticky side then has nothing to travel along.",
+  "purpose": "Keeps the topic and the download offer in view while visitors scan a long list.",
+  "anatomy": "Navy section. Left: multi-line heading and a filled button with a file icon. Right: a stack of outlined boxes, each with a question and a chevron, answer inside the same box.",
+  "layout": "Section 1327px high with 56px vertical padding, content 1010px. Left column about 290px, sticky at top 128px. Right column about 662px. Rows about 62 to 88px high with about 16px between them; 14 questions.",
+  "typography_color": "Heading 25.6px/30.7px weight 600 white. Questions about 16px weight 500 white. Answers 14px/21px #d9d9d9. Background #051441. Button 16px/24px weight 500 uppercase white on #0036d9.",
+  "spacing": "Box border 1px, a slightly lighter navy near #192a5c, radius about 6px, padding about 16px. Button 257x58px, padding 16px 40px, radius 5px.",
+  "motion": "Answer opens with max-height and opacity over 420ms cubic-bezier(0.2, 0.8, 0.2, 1). Row and chevron use 300ms ease.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it is one column, 1175px high with 48px padding, heading 28px/33.6px; the heading is no longer sticky.",
+  "implementation": "Use details and summary with a shared name for one-at-a-time behaviour, and animate the height with interpolate-size or a grid-template-rows wrapper. Sticky needs align-self: start on the left column and no overflow on ancestors.",
+  "libraries": [],
+  "customize": "Row style and side action are free. Keep the left column under 35% of the width and short enough to fit one screen.",
+  "a11y_perf": "Raise the box border contrast; #192a5c on #051441 is almost invisible, so the click area is unclear. Text at #d9d9d9 passes at 12.6:1. Add FAQPage data only if the answers are visible on the page.",
+  "prompt": "Build an FAQ section on #051441 with 56px vertical padding and a 1010px container split into 290px and 662px columns with a 58px gap. Left column: heading 26px/31px weight 600 white over up to four lines, then a filled button 58px high, #0036d9, radius 5px, uppercase 16px weight 500 label with a small file icon. It sticks at top 128px while the list scrolls. Right column: a stack of question boxes with 16px between them. Each box has a 1px border #3a4c86, radius 6px and 16px padding; the question is 16px/22px weight 500 white, with a chevron at the right. Opening a box rotates the chevron 180 degrees and expands the answer inside the same box, 14px/21px #d9d9d9, with height and opacity over 420ms cubic-bezier(0.2, 0.8, 0.2, 1). One box open at a time; all closed at first. Use details and summary, or buttons with aria-expanded. On hover or focus raise the border to white at 60%. At 390px use one column: heading, button, then boxes with 12px gaps, no sticky, 28px/34px heading. Under reduced motion open instantly.",
+  "checks": [
+   "The left column stays 128px from the top until the list ends",
+   "Opening one answer closes the previous one",
+   "Every question can be opened with the keyboard",
+   "At 390px the heading scrolls away normally"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/solutions/cloud-contact-center",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-flush-rows-one-panel-chevron-open-answer",
+  "name": "Help page FAQ: flush rows inside one large panel, open answer below the question, contact box at the end",
+  "category": "faq",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "height-expand",
+   "rotate"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "stand-alone help or questions page",
+   "five to twelve short policy questions with one place to ask more"
+  ],
+  "avoid_when": "Avoid above about 15 questions without groups or search. Avoid copying the source alignment: the question starts at the very edge of the row while the answer is indented, so the two do not line up.",
+  "purpose": "Collects all questions in one calm block on their own page and ends with a next step for people who found no answer.",
+  "anatomy": "Slash breadcrumb, left-aligned page title, then one wide bordered panel. Inside the panel: centred intro of two lines, a narrower stack of rows that touch each other with hairlines between them, and a bordered box with a short heading and one line about contacting support. Each row: question at left, chevron at right; the open row shows its answer below and is set apart from the next row by a gap.",
+  "layout": "Section 1052px high with 96px top and 64px bottom padding. Panel 1152px wide from y 261. Rows 800px wide, centred in the panel, 56px high plus a 1px line. The open answer area is 800px by 75px and a 16px gap follows the open row.",
+  "typography_color": "Page title 40px/60px, 700, white. Intro about 17px #a1a8b3, centred. Question 16px, 500, white. Answer 16px/24px #a1a8b3. Page #0f1419, panel #1e2328, rows #292e33, support box #252a31.",
+  "spacing": "Panel radius 16px, lines and borders 1px solid #374151. Row corners are 4px only on the first and last row. Answer indented about 24px. Support box radius 8px.",
+  "motion": "Answer height opens in 0.224s (measured). The chevron turns over 0.15s cubic-bezier(0.4, 0, 0.2, 1), the same time as the row margin that creates the gap.",
+  "hover": "No hover change measured on the rows. The breadcrumb parent goes from #a1a8b3 to #8b5cf6.",
+  "responsive": "At 390px the title is 32px/48px on two lines, the panel is about 358px wide, rows shrink to about 276px and long questions wrap to two left-aligned lines with the chevron still at the right. The block is 1069px high.",
+  "implementation": "Use details and summary with one shared name attribute only if a single open row is wanted. Give summary and answer the same 24px side padding so both texts align. Animate height with ::details-content or grid rows from 0fr to 1fr. Make the support box a real link or button; in the source it is plain text.",
+  "libraries": [],
+  "customize": "Change width from 640px to 800px, icon and accent. Keep rows joined with hairlines and only the open row separated; that gap is what marks it.",
+  "a11y_perf": "Each question must be a button or summary inside a heading. Text #a1a8b3 on #292e33 is 5.7:1. Allow links in answers to a dedicated support address by variable, not hard-coded text. Open instantly under reduced motion.",
+  "prompt": "Build a questions page on #0f1419. Container 1152px, 96px top padding under a 64px fixed bar. First a small breadcrumb [HOME] / [QUESTIONS], 16px, parent #a1a8b3, current page white. Then h1 [QUESTIONS TITLE], left aligned, 40px/48px bold white. 24px below, one panel at full container width: #1e2328, 1px solid #374151, 16px radius, 48px padding. In it a centred intro, 17px/26px #a1a8b3, max 580px. Then a list 800px wide, centred: rows of 56px that touch each other, background #292e33, 1px #374151 line between them, 8px radius only on the outer corners. Row: question 16px weight 500 white at left, 20px chevron at right, 24px side padding. Open row: answer in 16px/24px #a1a8b3 with the same 24px side padding and 20px below, height opens in 224ms cubic-bezier(0.4,0,0.2,1), chevron turns 180 degrees in 150ms, and a 16px gap appears under the row. Hover and focus: row background one step lighter, focus also a 2px violet outline. 32px below the list a box in #252a31 with [STILL STUCK] 16px weight 600, one line of text and a link to support. At 390px use a 32px title, 16px panel padding, full-width rows and left-aligned wrapped questions. Reduced motion opens rows at once.",
+  "checks": [
+   "Question and answer text start at the same x position",
+   "Rows open with Enter and Space",
+   "The support box contains a working link",
+   "At 390px the chevron keeps its size when the question wraps"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/faq",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-help-centre-policy-pill-rail-topic-groups",
+  "name": "Help centre: gold-edged head card, policy pill rail and topic groups that open to questions",
+  "category": "faq",
+  "styles": [
+   "light",
+   "editorial",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "accordion"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "html-native",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "docs",
+   "mobile-app",
+   "ecommerce",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "help page for an app with legal pages",
+   "support home with about eight to ten topics"
+  ],
+  "avoid_when": "Avoid when people search for exact errors; put a search field first in that case.",
+  "purpose": "Collects many answers under few topic names and links the policy pages from the same place.",
+  "anatomy": "Cream page with a faint dot grid and two blurred gold discs. Head card with a gold bar on its top edge: small tag, large serif title with a pale gold underline, intro, date pill. Below, a sticky rail of pill links at the left with the current page filled gold, and topic rows with a plus at the right. A topic opens to its questions; an open answer is serif text and ends with a Yes or No feedback line and a support link. Open rows turn the plus into a cross. A thin card asks if more help is needed and has a black button. A dark closing card repeats the contact route.",
+  "layout": "1200px. Head card 378px high. Grid 240px and the rest with a 48px gap; rail sticks at 112px. Topic rows about 79px high. Closing card 320px high.",
+  "typography_color": "Title 56px/61.6px serif weight 400, tracking -1.1px. Intro about 18px serif. Rail links 11px/16.5px uppercase, tracking 1.1px, #343029; current on #c2a878. Topics about 20px sans weight 700. Plus in #a88f5f. Page about #fff8f1. Dark card #0a0a0a with a 32px/40px white serif title and a gold button.",
+  "spacing": "Head and closing cards radius 24px, border 1px rgba(195,169,121,0.25). Rail pills 35px high, padding 8px 12px, 8px apart. Rows split by hairlines. Discs 352px and 256px wide, strongly blurred.",
+  "motion": "The plus turns over 200ms cubic-bezier(0.4,0,0.2,1).",
+  "hover": "Rail links change colour in 150ms. No other hover change was captured.",
+  "responsive": "Below 1024px the rail becomes a wrapping row of pills above the topics. At 390px the head card is 404px high with a 40px title, the closing card 349px high with 32px 24px padding.",
+  "implementation": "Use nested details elements: topics outside, questions inside. Open the right one from a URL hash. Set the dot grid with a radial-gradient background at 7 percent opacity. Icons must be SVG: in the capture the icon font failed and raw words such as gavel showed in every pill.",
+  "libraries": [],
+  "customize": "Change topics, tint and pill links. Keep topic names short and keep both support routes at the end.",
+  "a11y_perf": "Native disclosure works without script. Large blurs cost paint time; use a pre-blurred gradient. Mark the current pill with aria-current.",
+  "prompt": "Build a help centre page on cream #fff8f1 in 1200px, with a 7 percent opacity dot grid behind the first 520px and two soft gold radial glows. Head card: white at 80 percent, radius 24px, 1px rgba(195,169,121,0.25) border, a 5px gold bar on the top edge; inside a small tag, a 56px serif title with a pale gold underline block, a three-line intro and a pill with the last update. Below, a grid of 240px and the rest with a 48px gap. Left: a rail that sticks 112px from the top with pill links to policy pages, 35px high, 8px apart, 11px uppercase, each with an inline SVG icon; the current one is filled #c2a878. Right: topic rows as details elements, 79px high, 20px bold names, a plus at the far right that turns 45 degrees in 200ms, hairlines between; each topic opens to its questions, which are details elements too. After the list a white card with a short question and one black button for a support ticket. End with a dark #0a0a0a card, radius 24px, 40px padding, with a 32px serif title and a gold contact pill. Below 1024px place the pills in a wrapping row above the topics. At 390px use a 40px title. Open the matching topic from the URL hash.",
+  "checks": [
+   "A link with a hash opens the right topic and question",
+   "The page works with scripts off",
+   "Icons never show as words while fonts load"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-numbered-open-card-sticky-help",
+  "name": "Numbered FAQ cards with a highlighted open state and a sticky help card",
+  "category": "faq",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "accordion",
+   "click-toggle"
+  ],
+  "animations": [
+   "height-expand",
+   "rotate",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "finance-lending",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Home page FAQ with six to ten questions and a way to ask more",
+   "Service page FAQ as a plain stack"
+  ],
+  "avoid_when": "Avoid when there are more than about twelve questions; group them or move them to a help page.",
+  "purpose": "Answers the common doubts and keeps a human contact beside them for the question that is not listed.",
+  "anatomy": "Centred heading block. Two columns: question cards at the left, a sticky help card at the right with a small uppercase label, a short text and an outlined contact pill. Each question card has a two-digit number, the question and a round toggle icon. The open card has a blue border and a blue shadow. The plain version is one centred column without numbers.",
+  "layout": "Question cards 529px wide, open card 168px tall, 16px between cards. The blurred view behind the popup shows a frame of about 960px with the help card, about 400px wide, at the right. The help card sticks 96px from the top. Section 1061px tall with 80px padding. Plain version: 768px column with 58px rows and a 16px gap.",
+  "typography_color": "Heading: Poppins stack 38.4px/43px, weight 800, tracking -0.96px, #111827. Question 16px semibold. Answer 14 to 16px, 24px line height, #4b5563. Number in blue. Label 10px/15px bold uppercase #1e40af. Contact pill: 14px bold #1f2937, white, border #e5e7eb.",
+  "spacing": "Card radius 16px, border 1px: #e5e7eb closed, #93c5fd open. Open shadow 0 14px 40px -16px rgba(30,64,175,0.25). Contact pill 174px by 44px. Plain rows: radius 12px.",
+  "motion": "The answer opens by animating grid-template-rows over 300ms cubic-bezier(0, 0, 0.2, 1). The icon turns over 300ms and the border and shadow change over 150ms, both cubic-bezier(0.4, 0, 0.2, 1). On guide pages the plain rows rise 20px and fade in one after another.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the help card comes first in the source because of its order class; the section is 1469px tall with 56px padding and the heading is 26px/32.5px. Put the help card last on phones, since people have not read an answer yet.",
+  "implementation": "Buttons inside headings with aria-expanded, and a wrapper with display: grid whose row goes from 0fr to 1fr; the inner element needs overflow: hidden and min-height: 0. This animates to the real height without measuring. Service pages in the source use native details elements for the plain version, which need no script. A popup covered this section in the capture, so column sides and widths come from its blurred outline.",
+  "libraries": [],
+  "customize": "Change numbering, border hue and help text. Keep one open card styled differently from the closed ones, and open the first card by default.",
+  "a11y_perf": "Keep closed answers out of the tab order with visibility: hidden or the inert attribute. Under reduced motion open at once. Add FAQ structured data only when the text is on the page.",
+  "prompt": "Build an FAQ section with 80px vertical padding on white. Centre a small pill, a 38px/43px weight 800 heading in #111827 and a 16px/24px line. Below, in a 960px frame, use two columns with a 32px gap: question cards 529px wide at the left and a help card about 400px wide at the right that sticks 96px from the top. Render [seven] cards, 16px apart, white, 16px radius, 1px #e5e7eb border. The card header is a button with 20px padding: a two-digit number in #1e40af at 14px bold, the question at 16px semibold in #111827, and a 32px round icon at the right. When open, the border turns #93c5fd and the shadow becomes 0 14px 40px -16px rgba(30,64,175,0.25) over 150ms, the icon turns 180 degrees over 300ms, and the answer opens with grid-template-rows from 0fr to 1fr over 300ms cubic-bezier(0, 0, 0.2, 1). Answers are 15px/24px in #4b5563. The first card is open at load and only one stays open. The help card has a 10px bold uppercase label in #1e40af, an 18px bold line, a 14px text and a 44px outlined pill to [contact page]. Offer a plain version: one 768px column, 58px rows, 12px radius, no numbers. At 390px use 56px padding, a 26px/32px heading, one column, and place the help card after the questions. Reduced motion opens answers without animation.",
+  "checks": [
+   "Only one card is open at a time and the first is open at load",
+   "Closed answers cannot receive focus",
+   "The toggle reports its expanded state",
+   "At 390px the help card is below the questions"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-open-card-grid-tinted-floor-shadow",
+  "name": "Always-open FAQ cards in two columns with tinted floor shadow",
+  "category": "faq",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "six to eight questions with answers of one or two sentences",
+   "product page where answers should be visible to scanners and search"
+  ],
+  "avoid_when": "Avoid when answers run past about four lines; the cards become uneven and heavy.",
+  "purpose": "Removes the click from an FAQ so short answers can be scanned and indexed at once.",
+  "anatomy": "Centred pill, heading with a gradient phrase, lead. Then a 2 by 4 grid of cards, each with a question as heading and the answer under it. No icons, no toggles. A soft shadow in the page accent sits low under each card. A plainer variant uses one column of grey cards under a left-aligned heading, with no shadow.",
+  "layout": "Two columns of 556px with a 24px gap, cards 158 to 184px tall in equal-height rows. Section about 1160px tall with 96px vertical padding. Plain variant: one column about 940px wide, section 872px tall with 80px padding.",
+  "typography_color": "H2 Space Grotesk 48px/48px 700 #111827. Questions Space Grotesk about 20px 700 #111827. Answers Manrope about 16px/26px #4b5563.",
+  "spacing": "Card padding 32px, radius 24px, 1px solid #d1fae5 (green page) or #ffedd5 (orange page). Shadow 0 24px 60px -36px in the accent at alpha 0.35. The negative spread keeps the glow under the card only.",
+  "motion": "Static in the captured state; the heading block fades up 20px on first view.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 358px cards with a 24px gap; section 2314 to 2370px tall; heading 30px/36px.",
+  "implementation": "Grid with align-items: stretch and height 100% cards. The shadow is one line of CSS using a custom property for the accent. Add FAQPage structured data only if it matches the visible text.",
+  "libraries": [],
+  "customize": "Safe: accent of border and shadow, four to ten cards in even numbers. Keep the large negative spread; without it the glow surrounds the card and looks muddy.",
+  "a11y_perf": "Use h3 for questions. No interaction means no focus stops. Large blurred shadows on many cards can slow scrolling on weak phones; drop them below 640px if needed.",
+  "prompt": "Build an FAQ section where every answer is visible. Background: vertical gradient from #f9fafb to white, 96px vertical padding, 1136px content. Centre a small pill, a 48/48 bold Space Grotesk heading with one phrase in an accent gradient, and an 18/28 Manrope lead in #4b5563. Below, a grid of two 556px columns with a 24px gap and eight cards that stretch to equal height per row. Card: white, 24px radius, 32px padding, 1px border in the accent 100 level (for example #d1fae5), and a shadow of 0 24px 60px -36px in the accent colour at 35% opacity, so the glow appears only below the card. Inside: the question as an h3, Space Grotesk 20px bold #111827, then the answer, Manrope 16/26 #4b5563, one or two sentences. No icons, chevrons or toggles. Cards are not links and have no hover state. At 390px use one column of full-width cards with the same 24px gap and a 30/36 heading. Drive the border and shadow from one accent variable so other product pages can recolour it.",
+  "checks": [
+   "All answers are visible without interaction",
+   "Cards in a row have equal height at 1440px",
+   "The shadow shows only under the card, not at its sides",
+   "Changing one variable recolours border and shadow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ewaybill",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ekyc",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-open-large-questions-left-short-answers-right",
+  "name": "Always-open questions: large question left, short answer right, no lines",
+  "category": "faq",
+  "styles": [
+   "dark",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three to six short questions under a price list",
+   "facts that visitors should not have to open"
+  ],
+  "avoid_when": "Avoid when answers are longer than about three lines or there are more than six questions.",
+  "purpose": "Answers the last doubts without any click and lets the questions work as headings to scan.",
+  "anatomy": "Large section title, then rows with the question at the left and the answer at the right, aligned on the first line. Space separates the rows; there are no rules and no icons.",
+  "layout": "1371px wide, answer column starts at about 60 percent and is about 540px wide. Four rows, about 147px apart. Section 795px high with 172.8px top padding.",
+  "typography_color": "Title 65.6px/64.3px weight 400. Question 41.4px/44.8px weight 500, tracking -1px, #f2eeec. Answer 19px/29.5px #f2eeec. Page #0e0a0c.",
+  "spacing": "No borders and no fills. About 70px of free space between rows.",
+  "motion": "Rows rise 22px and fade in over 520ms cubic-bezier(0.2,0.8,0.2,1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the answer goes under its question; title 34px/33px, question 26px/28px; section 726px high.",
+  "implementation": "A definition list or headings with paragraphs, each pair in a two-column grid with baseline alignment.",
+  "libraries": [],
+  "customize": "Change column split and sizes. Keep the clear size gap between question and answer, because it replaces lines and icons.",
+  "a11y_perf": "Use heading elements for the questions so they appear in the page outline. No script and no hidden text.",
+  "prompt": "Build an open question list on #0e0a0c with 173px top padding and 35px sides. Title: 66px, weight 400, -0.035em tracking. Below, three to six rows as a grid with columns of 60 and 40 percent. Left: the question as a heading at 41px, weight 500, line height 1.08, -0.025em tracking, #f2eeec. Right: the answer at 19px with 29px line height, at most 540px wide and at most three lines, aligned to the first baseline of the question. Separate rows with 70px of space only: no rules, no boxes, no icons and nothing to open. One answer may hold an underlined link whose line gets 2px thick on hover. On first view each row rises 22px and fades in over 520ms with cubic-bezier(0.2,0.8,0.2,1), and appears at once under reduced motion. At 390px use one column: question at 26px, answer 12px below it, 44px between rows, title at 34px, 20px side margins. Keep every answer in the HTML so search and find-in-page work.",
+  "checks": [
+   "Every answer is visible without a click",
+   "Question and answer share a first baseline at 1440px",
+   "Questions are heading elements"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-pinboard-cards-search-category-chips",
+  "name": "Question board: tilted paper cards pinned to a board, with search, category chips and a clip beside it",
+  "category": "faq",
+  "styles": [
+   "handcrafted",
+   "playful",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "accordion",
+   "filter",
+   "typeahead",
+   "hover",
+   "play-media"
+  ],
+  "animations": [
+   "height-expand",
+   "rotate",
+   "video-loop"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind",
+   "video"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "local-business",
+   "ecommerce",
+   "booking-service",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "full FAQ page with 8 to 20 short answers",
+   "help page of a friendly consumer brand"
+  ],
+  "avoid_when": "Avoid with long answers or more than about 25 questions; the tilt makes long text tiring.",
+  "purpose": "Gives a plain FAQ page a physical idea and keeps it quick to search.",
+  "anatomy": "Head: title, text and one button left; search field, category chips with counts and a live count line right. Below: a wide tan board with two columns of paper cards, each with a brass pin, question, square plus button and category name. The open card shows its answer and a cross. Beside the board a sticky column with a portrait clip and a small box for visitors whose question is missing.",
+  "layout": "Section 1440px, padding 45px 46px 110px, 12-column grid with 36px and 46px gaps. Title area 535px, search area 767px, board 883 x 1209px, side column 419px, sticky at top 96px. Cards about 386px wide in two independent columns.",
+  "typography_color": "Title General Sans 99px/93px 300, tracking -1.485px, #2b2420. Question 22px 500. Answer 17.95px/27.8px 400. Category 14px #7a6758. Board #cdbea8, cards #f3f0ea, chips #e6ded2, pin #a07e48.",
+  "spacing": "Card padding about 24px, radius 0, no shadow. Board padding about 40px. Pin about 14px round with a 2px darker ring.",
+  "motion": "Answers open with grid-template-rows and opacity, 550ms and 400ms cubic-bezier(0.23, 1, 0.32, 1). Cards change rotation and position over 600ms.",
+  "hover": "A card lifts by 3px and its tilt drops to 40 percent of the resting value. Chips darken to #cdbea8 and fold their corner by 7.9px.",
+  "responsive": "At 390px one card column at full width, gap 34px, 2695px high in total. The clip shrinks and moves beside the title.",
+  "implementation": "Give each card a --tilt of about -1.5 to 1.5deg from its index, not from a random value, so server and client match. Use two flex columns instead of one grid so an open card pushes only its own column. Filter by category and by text in question and answer.",
+  "libraries": [],
+  "customize": "Board colour, pin and tilt range are free. Keep the tilt under 2deg, the cards at one width and the category on every card.",
+  "a11y_perf": "Two columns change the reading order, so fill them in source order. Straighten the open card for easier reading. Announce the number of matches. Provide a pause button for the clip and stop it under reduced motion.",
+  "prompt": "Build an FAQ page body as a pinboard. Head at 1440px: left a title at 99px/93px weight 300 with a short text and a 52px button; right a 767px search field in #e6ded2 and, below it, category chips with counts plus a live line \"[n] questions on the board\". Under it a board in #cdbea8, 883px wide, padding 40px, with two independent columns of paper cards about 386px wide in #f3f0ea, radius 0, padding 24px. Each card is turned between -1.5 and 1.5 degrees by a fixed per-index value and has a 14px brass pin (#a07e48) at its top centre, a 22px weight 500 question, a 34px square plus button and the category in 14px #7a6758. Opening a card animates grid-template-rows 0fr to 1fr over 550ms cubic-bezier(0.23, 1, 0.32, 1), swaps plus for a cross, straightens the card and moves only the cards below it in the same column. Hover lifts a card 3px and reduces its tilt to 40 percent. Beside the board keep a 419px column sticky at 96px with a portrait clip that has a pause button and a box \"Not found?\" with two contact links. At 390px show one column of cards. Search filters while typing and shows a clear empty message.",
+  "checks": [
+   "Opening a card never moves the other column",
+   "Search and category work together",
+   "Card angles are the same after a reload",
+   "At 390px cards do not stick out of the board"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-question-chips-show-one-answer",
+  "name": "FAQ as question chips with one open answer above them",
+  "category": "faq",
+  "styles": [
+   "light",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "fade",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "saas-landing",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "five to eight short questions near a form",
+   "FAQ that must stay low in height"
+  ],
+  "avoid_when": "Avoid for long answers with lists, or for pages where all answers must be printed.",
+  "purpose": "Answers one question at a readable size while the others stay visible as next steps, like in a chat.",
+  "anatomy": "Left: label, heading, sentence. Right: the active question with its number as a bold title and the answer below it in large text. Under it a wrapped set of outlined chips with the other questions, each with a small icon.",
+  "layout": "Section 1440x602 to 686px, 99px padding, 1320px shell. Heading takes about 5 of 12 columns, the answer area about 7. Chips are 42px high and 252 to 413px wide, wrapped with 8px gap.",
+  "typography_color": "Heading 53.28px/53.28px w700 -1.81px #0b0f15. Question about 21px w680. Answer about 18px/28px #343b46. Chip 14.72px/23.55px w400 #343b46. Number Inter 11.2px #5f6570.",
+  "spacing": "Chip padding 8px 14px, radius 9px, 1px rgba(11,15,21,0.19). About 32px between answer and chips.",
+  "motion": "Chip colours change in 0.15s cubic-bezier(0.4, 0, 0.2, 1). The answer block fades up on first view over 1.05s cubic-bezier(0.16, 1, 0.3, 1). The swap between answers was not measured; use a 200ms fade.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px everything is one column: heading 30.4px, chips wrap at full width, section 966 to 1398px high.",
+  "implementation": "Keep every question and answer in the HTML as details elements or hidden panels so search engines and find-in-page can reach them. A chip click swaps the active index and moves the old question back into the chip set at its original position. Set a minimum height for the answer area equal to the longest answer.",
+  "libraries": [],
+  "customize": "Question count, chip width and side of the answer. Keep one answer open at all times.",
+  "a11y_perf": "Chips are buttons; after a click move focus to the answer title or announce it with aria-live polite. Do not reorder chips in a way that loses focus. No fade under reduced motion.",
+  "prompt": "Build a compact FAQ in a 1320px shell with 99px vertical padding on #f2f0ea. Left, 5 of 12 columns: 11.2px uppercase label, a 53px/53px heading weight 700, one sentence, a small dark button. Right, 7 columns: one active question with its number and a 21px title weight 680, and its answer at 18px/28px in #343b46. Below the answer, 32px lower, all other questions appear as outlined chips: 42px high, padding 8px 14px, radius 9px, 1px rgba(11,15,21,0.19) border, 14.7px text, 8px gaps, wrapping. A click on a chip makes it the active question; the answer fades in over 200ms and the earlier question returns to the chips at its original position. Reserve the height of the longest answer so the section below does not move. On hover a chip border goes to #0b0f15 in 150ms. All answers exist in the HTML, also without JavaScript, as open details. After a click, move focus to the new answer title. At 390px use one column, heading at 30.4px, and chips at up to full width with wrapped text. Under reduced motion swap the answer at once.",
+  "checks": [
+   "All answers are in the HTML source",
+   "Section height does not change between answers",
+   "Focus moves to the new answer",
+   "Chips wrap without sideways scroll at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-question-rows-beside-heading-and-media-tile",
+  "name": "FAQ with heading, help link and a media tile at the left and hairline rows with round toggles at the right",
+  "category": "faq",
+  "styles": [
+   "light",
+   "minimal",
+   "playful"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "draw-svg",
+   "height-expand"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "pets",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "last objections before the footer of a service page",
+   "short FAQ that should not look like a help centre"
+  ],
+  "avoid_when": "Avoid when there is no useful clip or photo for the tile, or with more than about seven questions; the left column then ends far above the list.",
+  "purpose": "Answers the last questions, offers a person as a way out, and fills the empty space that a split FAQ leaves under its heading.",
+  "anatomy": "Left: title, one line with an underlined link to write a message, then a rounded media tile. Right: list between hairlines, question at the left and a round pale disc with a plus at the far right; the answer opens under its question. A thin line drawing appears when a row opens.",
+  "layout": "Estimated from the capture at 1440px: 1200px container, tile about 475px wide and 390px high, list about 640px wide, rows about 90px apart, disc about 40px.",
+  "typography_color": "Satoshi. Title about 50px weight 500 #0c2340; 32px/34.56px on phones, measured. Note about 15px #46566b, link #094e8f with an amber #f6a71c underline. Question about 17px weight 500 #0c2340. Disc pale blue with a #094e8f plus. Tile placeholder #f3f6f9. Page white, rules #dee6ee.",
+  "spacing": "Tile radius about 20px. Hairline 1px between rows and above the first. Disc fully round.",
+  "motion": "Rows fade in one after another on entry. Opening a row starts a stroke drawing of 254x31px that draws over 2.2s; the opening of the answer itself was not measured.",
+  "hover": "From the shipped rule: the question text turns #094e8f. Not measured on the page.",
+  "responsive": "At 390px the title, the note and then the list stack in one column; section 782px high. Whether the tile stays was not captured.",
+  "implementation": "Use details and summary, or a button with aria-expanded, and animate grid-template-rows from 0fr to 1fr for the answer. Turn the plus by 45 degrees when open. Give the tile a poster: in the capture its clip had not loaded and it stayed an empty grey box. Render questions on the server; here they came from a late data request.",
+  "libraries": [],
+  "customize": "Questions, tile content and the drawn motif are free. Keep the help link next to the title and keep the rows without boxes.",
+  "a11y_perf": "The whole row is the control, at least 44px high, with a visible focus ring. The disc and the drawing are decorative. Lazy-load the clip, mute it and offer pause. Under reduced motion open at once and show the drawing complete.",
+  "prompt": "Build a split FAQ for a service page. White ground, 1200px container, 128px vertical padding, two columns with about 85px between them. Left, about 475px: an h2 [FAQ title] at about 50px, weight 500, tracking -0.028em, #0c2340; under it one 15px line in #46566b that ends in a link [send us a message], #094e8f with an amber #f6a71c underline; then a media tile about 475x390px with 20px radius holding a muted [clip or photo of the work] with a poster. Right, about 640px: [4 to 7 questions] as rows between 1px lines in #dee6ee, with a line above the first. Row: question at 17px, weight 500, at the left, a 40px round pale disc with a plus at the right, about 90px from one row to the next, the full row clickable. Open state: plus turns to a cross, the answer opens below at 16px/26px in #46566b, and a small line drawing of the brand motif, about 254x31px, draws once under it in 2.2s. Hover: question turns #094e8f. Rows fade up one after another on entry, 0.9s with cubic-bezier(0.16, 1, 0.3, 1). At 390px stack title at 32px, note, list; put the tile last or leave it out. Questions and answers are in the HTML from the start. Under reduced motion nothing slides or draws.",
+  "checks": [
+   "Rows open with Enter and Space and report their state",
+   "The tile shows a poster before its clip loads",
+   "Questions are in the server HTML",
+   "At 390px the list follows the title and note in one column"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-rule-rows-large-questions",
+  "name": "Large-type questions on hairline rows",
+  "category": "faq",
+  "styles": [
+   "minimal",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "accordion",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "vue"
+  ],
+  "industries": [
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three to five questions at the end of a landing page",
+   "editorial page where questions act as headings"
+  ],
+  "avoid_when": "Avoid with more than about six questions; at this type size the list gets very tall.",
+  "purpose": "Makes a few questions easy to read and gives them the weight of section titles.",
+  "anatomy": "Small red label, then rows. Row: large question at left, small red state icon at the far right, hairline underneath. Answers are closed on load.",
+  "layout": "Section 515px tall at 1440px with 60px vertical padding. Rows span about 1270px and repeat about every 129px for three questions.",
+  "typography_color": "Label geometric sans medium 20px/28px #e3232c. Questions medium, about 35px, #000000. Background #f7f7f7.",
+  "spacing": "About 32px above and below each question. Hairline 1px mid grey. No radius or fill.",
+  "motion": "No open or close animation was captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 470px tall with 48px vertical padding; questions wrap.",
+  "implementation": "Use details and summary with a custom plus icon in SVG; the icon font of the source showed empty boxes. Keep the question in an h3 inside the summary. Animate height only where interpolate-size is supported.",
+  "libraries": [],
+  "customize": "Safe: question size from 24 to 36px, accent. Keep the hairline as the only divider and the icon aligned to the first line.",
+  "a11y_perf": "#e3232c on #f7f7f7 is 4.31:1, below 4.5:1 for the 20px label; use #c61921. The whole row must be the click target.",
+  "prompt": "Build a short questions section in an editorial style. Background #f7f7f7, 60px vertical padding, content up to 1270px wide. Start with a 20/28 medium label in #c61921, left-aligned. 24px below, a list of three to five details elements. Each summary is a full-width row with 32px vertical padding: the question as an h3 at 34/42 medium in black at left, and a 20px plus icon in #c61921 at the far right, aligned with the first text line. A 1px #a8acb1 line sits under every row. All rows are closed on load and more than one can be open. The open answer appears under the question, before the line, in 20/30 #343a40, limited to 760px, with 32px of space below; the plus turns into a minus. Animate height and opacity over 250ms where supported and switch at once under reduced motion. On hover the question gets an underline with a 6px offset. Focus shows a 2px outline around the row. At 390px use 48px section padding, 24/30 questions, 20px row padding and 17/26 answers, and keep the icon at the top right. Do not add cards, fills or shadows. Keep the answers in the HTML.",
+  "checks": [
+   "The whole row opens the answer by mouse and keyboard",
+   "Answers are in the HTML when closed",
+   "The icon stays aligned to the first line of a wrapped question",
+   "The label reaches 4.5:1"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/mexico-recharge/at-t",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-separate-bordered-row-cards",
+  "name": "FAQ as separate bordered rows, native disclosure or button driven",
+  "category": "faq",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "accordion"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing",
+   "local-business",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "five to eight short questions under an offer or a tool",
+   "pages that must work without script",
+   "five to ten questions at the end of a landing page",
+   "help section under a tool"
+  ],
+  "avoid_when": "Avoid for more than ten questions; group them with tabs or a search field.",
+  "purpose": "Removes the last doubts near the action without adding page length.",
+  "anatomy": "Heading, then one rounded box per question. Row: bold question left, marker or chevron right. The first row is open; the answer sits under a hairline in the same box. Often followed by a tinted closing band with one button and text links to related tools.",
+  "layout": "Narrow version 720px wide, centred, 12px gap, six rows. Wide version 1104px with six native disclosure rows about 48px high. Closing band 1104 x 216px.",
+  "typography_color": "Question 14 to 16px weight 700 #0f172b, answer 14px/22px #45556c. Heading Inter 24px/32px or 36px/40px weight 900.",
+  "spacing": "Row 1px #e2e8f0 border, 12px radius, faint shadow, 16px 20px padding; answer 14px 20px padding with a #f1f5f9 top line. Band #e3f1f7, 16px radius, 24px padding.",
+  "motion": "The chevron turns over 200ms cubic-bezier(0.4, 0, 0.2, 1). The panel itself opens at once (0s).",
+  "hover": "No hover change measured; rows declare a 150ms colour transition.",
+  "responsive": "At 390px the narrow list is 625px high with a 12px gap, heading 24px/32px; the wide list is 517px high, heading 20px/28px.",
+  "implementation": "details and summary are enough; hide the default marker and rotate a chevron with details[open]. For a smooth height use interpolate-size or a grid row from 0fr to 1fr. Use the name attribute only if one open row at a time is really wanted.",
+  "libraries": [],
+  "customize": "Width, gap and marker. Keep one box per question and the answer inside the same box. A dark variant with a circled plus icon also works.",
+  "a11y_perf": "The full row must be the click target, at least 44px high. Keep the question a heading inside the summary. Answers stay in the HTML for search.",
+  "prompt": "Build an FAQ with native details elements. Column 720px wide, centred, h2 36px/40px weight 900 #0f172b centred, 32px gap, then five to eight items with a 12px gap.\n\nItem: white, 1px #e2e8f0 border, 12px radius, shadow 0 1px 2px rgba(0,0,0,0.05), overflow hidden. Summary: flex row with space between, 16px 20px padding, min-height 52px, question 16px weight 700 #0f172b, an 18px chevron at the right in #62748e. Remove the default marker. Answer: 1px #f1f5f9 top line, 14px 20px padding, 15px/24px #45556c, links underlined.\n\nThe first item is open on load. Opening turns the chevron 180 degrees over 200ms with cubic-bezier(0.4, 0, 0.2, 1) and expands the height over 200ms where the browser can animate to auto; elsewhere it opens at once. Several items may be open at the same time.\n\nHover: summary background #f8fafc in 150ms. Focus-visible: 2px accent outline inside the box.\n\nAfter the list place a closing band: #e3f1f7, 16px radius, 24px padding, centred h2 24px/32px, one line of text, one button 44px high, and a 14px line with links to related tools.\n\nAt 390px use full width with 16px margins, h2 24px/32px and the same row padding. Under reduced motion no rotation or height animation.",
+  "checks": [
+   "Every item opens with keyboard and with JavaScript off",
+   "The whole question row is clickable",
+   "Answers are present in the page HTML",
+   "The first answer is open on load"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/cibil-msme-rank-calculator",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/legal",
+    "access": "public"
+   },
+   {
+    "site": "client-site-35",
+    "access": "public"
+   },
+   {
+    "site": "client-site-12",
+    "access": "public"
+   },
+   {
+    "site": "client-site-37",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/hashtags-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/headline-generator-for-linkedin",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-split-heading-ruled-native-details",
+  "name": "Split FAQ with ruled native disclosure rows",
+  "category": "faq",
+  "styles": [
+   "minimal",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "rotate",
+   "color-shift"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "general",
+   "real-estate",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "saas-landing",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three to eight buying questions near the end of a page",
+   "same component reused on several pages with different questions"
+  ],
+  "avoid_when": "Avoid for long help content or more than about ten questions; use a searchable help page.",
+  "purpose": "Clears last doubts in large, calm lines with no card chrome and no script.",
+  "anatomy": "Heading alone in the left column. Right column: a list of questions between hairlines, plus sign at the far right of each. The answer opens under the question.",
+  "layout": "Container 1328px on 12 columns. The question column is about 757px wide (seven columns), the heading takes the left. Row height about 73px, min-height 64px.",
+  "typography_color": "Heading Montserrat 60px/62.4px weight 500 with the second word at 55% ink. Question 27.6px/32.6px weight 500 #0a0a0a. Answer 20.8px/31.2px #6b6b6b. Rules #0a0a0a at 15%, page #f7f6f2.",
+  "spacing": "Row padding 20px 0, gap 24px between question and icon. Section padding 0 or 128px top and 128px bottom, column gap 40px.",
+  "motion": "Left heading rises 36px and fades over 900ms on enter. The icon rotates over 500ms, cubic-bezier(0.16, 1, 0.3, 1), when a row opens.",
+  "hover": "The question moves right by padding-left 0 to 8px and turns #bc6f45 over 500ms with the same easing.",
+  "responsive": "At 390px the heading (32px/33.28px) sits above the list, gap 40px; seven questions make a 672px-tall section.",
+  "implementation": "Use details and summary, hide the default marker, and rotate a plus icon with details[open]. Animate the height with interpolate-size: allow-keywords and ::details-content where supported; elsewhere it opens at once, which is fine. Use a shared name attribute if only one row should be open.",
+  "libraries": [],
+  "customize": "Text, number of rows and accent are free. Keep questions at heading size and the rules at a single hairline; smaller questions turn it into an ordinary accordion.",
+  "a11y_perf": "Native details gives keyboard and screen reader support. Keep the summary at least 64px tall. The padding hover moves text, so remove it under reduced motion and keep the colour change. Add FAQ structured data only if the answers are visible on the page.",
+  "prompt": "Build an FAQ section on #f7f6f2 with a 1328px container and a 12-column grid. Left columns: only a heading at 60px/1.04, weight 500, tracking -0.04em, with its second half at 55% ink. Right, seven columns wide (about 757px): [3 to 8 questions] as native details elements. Each summary is a flex row at least 64px tall with 20px vertical padding: the question at 27.6px, weight 500, and a thin plus icon at the far right. Separate rows with 1px rules at 15% ink, including one above the first and one below the last. No cards, no backgrounds. Answers use 20.8px/1.5 in #6b6b6b, about 60 characters wide. On hover the question shifts 8px right and turns the accent colour over 500ms with cubic-bezier(0.16, 1, 0.3, 1). When open, rotate the plus 45 degrees over 500ms and animate the height only where the browser supports it. Section padding 128px at the bottom. At 390px stack the heading (32px) above the list with a 40px gap. Remove the shift under reduced motion.",
+  "checks": [
+   "Rows open with Enter and Space without any script",
+   "Each summary is at least 64px tall",
+   "There is one hairline between rows",
+   "At 390px the heading is above the list"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/partners/affiliates",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   },
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-split-ruled-questions-colour-field",
+  "name": "Split FAQ on a colour field with ruled condensed questions",
+  "category": "faq",
+  "styles": [
+   "editorial",
+   "bold-color"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "booking-service",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "eight to ten pre-sale questions near the end of a page",
+   "short three-question version on a product page with a link to the full list"
+  ],
+  "avoid_when": "Avoid for long help content with search or categories; send people to a help page instead.",
+  "purpose": "Answers last doubts just before the footer and offers the form again to anyone whose question is missing.",
+  "anatomy": "Left: condensed title, serif line, black button that leads to the enquiry form. Right: list of questions, each a full-width row with the question left and a plus sign right, 3px rule on top and hairlines between. Open rows show a serif answer.",
+  "layout": "Section 1440px by 991px, padding 158.4px 0. Left column 423.4px with 22px gaps; list about 760px wide starting near x 619px. Closed rows about 74px high, nine items. Answers are limited to about 530px.",
+  "typography_color": "Ground #00f2fd. Title: League Gothic 84px/75.6px #121212. Questions: League Gothic 33.6px/33.6px, 0.168px tracking. Answers: Source Serif 4 17px/26.35px #0e3437. Intro 24px/33.12px #0e3437. Button #121212 with #f2f1ec text. The short version sits on #eae9e4.",
+  "spacing": "Rows about 20px padding, 1px #121212 rules, 3px on top. Button about 274px by 52px. Radius 0.",
+  "motion": "Plus sign turns by 45 degrees into a cross in 300ms, cubic-bezier(0.16, 1, 0.3, 1). The answer opens at once.",
+  "hover": "Question gets a 2px underline with 0.15em offset. Arrow in the button moves 3px.",
+  "responsive": "At 390px the columns stack (354px), padding 88px 0, title 44.8px/40.3px, section height 1234px. The three-question version is 570px high there.",
+  "implementation": "Native details and summary; add a shared name attribute only if one open item at a time is wanted. Hide the default marker, draw the plus with an SVG and rotate it on [open]. For a height animation use interpolate-size: allow-keywords with ::details-content as an enhancement.",
+  "libraries": [],
+  "customize": "Safe: ground colour, number of questions, button target. Keep the large condensed question size and full-width rules. Use the short version on product pages and link to the full list.",
+  "a11y_perf": "details is accessible without script; do not replace summary with a div. Keep the heading level inside summary consistent. Add FAQ structured data only if the visible text matches. Answers in #0e3437 on cyan have strong contrast; pure grey text on cyan does not.",
+  "prompt": "Build a split FAQ section on a flat cyan #00f2fd ground with a faint grain and 158px vertical padding at 1440px. Left column 423px: [title] condensed 84px/76px #121212, a serif line 24px/33px #0e3437, 22px gaps, and a square black button #121212 with #f2f1ec text and an arrow that leads to [enquiry form]. Right column about 760px: a 3px #121212 rule, then nine questions made with details and summary. Each closed row is about 74px high with a 1px rule below; the question is condensed 34px/34px #121212 at the left, a 24px plus icon at the right. On hover the question gets a 2px underline with a 0.15em offset. When open, the plus turns 45 degrees in 300ms with cubic-bezier(0.16, 1, 0.3, 1), and a serif answer 17px/26px #0e3437 appears under the question, at most 530px wide, with 20px space below. Several rows may be open at once. Add a short variant for product pages: paper ground #eae9e4, three questions, and an \"All questions\" text link with an arrow in place of the button. At 390px stack the columns with 88px padding and a 45px/40px title; rows keep at least 48px of tap height. No cards, no rounded corners, no shadows.",
+  "checks": [
+   "Questions open and close with Enter and Space and without JavaScript",
+   "Answer text is at most about 530px wide on desktop",
+   "At 390px the list is under the intro with no sideways scroll",
+   "Plus icon shows open and closed state"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "faq-split-sticky-heading-numbered-square-toggle",
+  "name": "Split FAQ with numbered rows, square toggles and optional group pills",
+  "category": "faq",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion",
+   "hover",
+   "tabs"
+  ],
+  "animations": [
+   "height-expand",
+   "rotate",
+   "color-shift",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "service or location page with six to ten questions",
+   "questions at the end of an article",
+   "product family page with separate questions per product"
+  ],
+  "avoid_when": "Avoid with over 12 questions in one list; use the grouped version then. Avoid groups when most questions are the same for all products.",
+  "purpose": "Gives a calm, scannable list where the open answer is clear and the contact button stays near the heading.",
+  "anatomy": "Left: label, heading, short note, small dark button. Right: rows with a small number, question in semi-bold, and a square toggle with a plus. The open row shows a cross in a filled dark square and the answer under the question. Grouped version: a row of five pills with icon and product name sits above the list and switches between sets of four questions, and a small card with a demo offer and button sits under the heading.",
+  "layout": "Section 1440x986px with eight rows. List about 750px wide, heading about 5 of 12 columns. Closed row about 85px, open row 191px. Toggle square 36x36px. Grouped version: section 1440x722px, pills 39 to 40px high with about 8px gap, side card about 400px wide.",
+  "typography_color": "Question 17.92px w600: #343b46 at rest, #0b0f15 when open or hovered. Number Inter 11.2px #5f6570. Answer about 16px/26px #343b46. Toggle open: #0b0f15 fill with light cross. Pill text about 14px w500; active #f2f0ea on #0b0f15, others #343b46.",
+  "spacing": "Row padding 24px vertical, 20px gap between number, text and toggle, 1px rgba(11,15,21,0.1) line under each row. Toggle radius about 9px, 1px rgba(11,15,21,0.19). Pills have radius 999px and the same 1px outline; the offer card has about 18px radius and 24px padding.",
+  "motion": "Height opens with grid-template-rows 0fr to 1fr plus opacity over 0.55s cubic-bezier(0.16, 1, 0.3, 1). Toggle background, border and icon change over 0.5s with the same curve; the plus rotates. In the grouped version a dark shape moves to the chosen pill and pill colours change over 0.3s.",
+  "hover": "Question goes to #0b0f15, toggle border to #0b0f15, and the plus rotates 90deg over 0.5s.",
+  "responsive": "At 390px the heading (30.4px) sits above the list, rows are full width, and the section is 1598px high (grouped version 1234px, with pills that wrap or scroll sideways). The toggle must stay clear of floating chat buttons.",
+  "implementation": "Use details and summary with a shared name for one open row, and animate with interpolate-size or the grid rows technique. For groups add a tablist that controls one panel per product, keep all panels in the HTML and open the first question after a switch. Align the toggle to the first text line, not to the centre, so two-line questions look right.",
+  "libraries": [
+   {
+    "name": "Framer Motion",
+    "why": "optional, for the sliding pill shape only; a CSS transform also works"
+   }
+  ],
+  "customize": "Row count, groups, number style and toggle shape. Keep number, question and toggle on one baseline.",
+  "a11y_perf": "Full row is the button with aria-expanded. Focus ring on the row. Add FAQ structured data only if the text is the same. No height animation under reduced motion.",
+  "prompt": "Build an FAQ section on #f2f0ea with 99px vertical padding in a 1320px shell. Left, 5 of 12 columns: small uppercase label, 53px/53px heading weight 700, one sentence and a small dark button. Right: a list about 750px wide with eight rows divided by 1px rgba(11,15,21,0.1). Row: 24px vertical padding, a number at 11px in #5f6570, the question at 17.9px weight 600 in #343b46, and a 36x36px square toggle with 9px radius, 1px rgba(11,15,21,0.19) border and a plus. The first row is open. Open state: question #0b0f15, toggle filled #0b0f15 with a light cross, answer at 16px/26px in #343b46 under the question. Open and close with grid-template-rows 0fr to 1fr and opacity over 550ms cubic-bezier(.16,1,.3,1). On hover the question and toggle border darken and the plus turns 90 degrees over 500ms. Only one row is open. Add an optional grouped mode: a tab row of 40px high round pills above the list, active pill #0b0f15 with #f2f0ea text and a shape that slides in 350ms, four questions per group, all groups in the HTML. The whole row is a button with aria-expanded and a visible focus ring; align the toggle to the first text line. At 390px place the heading (30.4px) above the list and keep 24px between toggle and page edge. Under reduced motion rows open at once.",
+  "checks": [
+   "The whole row is clickable",
+   "Only one answer is open",
+   "Two-line questions align with the toggle on the first line",
+   "Opening a row works with the keyboard",
+   "In the grouped version arrow keys move between tabs and every set is in the HTML"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "faq-topic-pills-tagged-questions-gold-open-row",
+  "name": "FAQ with topic pills, a topic tag per question and a gold-edged open row",
+  "category": "faq",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion",
+   "filter",
+   "tabs"
+  ],
+  "animations": [
+   "height-expand",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "ten or more questions in a few topics",
+   "service pages that reuse a shorter list without the pills"
+  ],
+  "avoid_when": "Avoid the pills with fewer than eight questions; use the plain list.",
+  "purpose": "Lets visitors cut a long list to one topic but still read everything in one place.",
+  "anatomy": "Label, title and one line that explains both ways to use the list. Row of pills with All first. Then separate bordered rows: question, small topic tag, round toggle. The open row has a warm fill, a gold left edge and a gold toggle.",
+  "layout": "Reading column 860px, rows with 12px gap; an open row is about 180px high. On service pages the column is 812px and sits beside a sticky card.",
+  "typography_color": "Mona Sans. Title 44px/49.3px weight 600 #0a2236. Question about 15px weight 600 #0b2c49. Answer about 14px #566b78. Active pill #0b2c49 with white text, idle pill white. Open row #f8f6f0 with edge #d2a238.",
+  "spacing": "Pills 38px high, padding 8px 14px, full radius, 13px/19.5px weight 600. Rows have a 1px #dce6ec border and about 14px radius; left edge about 3px when open.",
+  "motion": "Rows open over 300ms, cubic-bezier(0.4,0,0.2,1); pill colours change in 200ms. Rows rise 16px when they first appear.",
+  "hover": "Row and toggle colours change over 300ms.",
+  "responsive": "At 390px the rows fill 350px, title 30.4px/34px, section padding 28px; pills wrap.",
+  "implementation": "Buttons with aria-expanded and a grid-template-rows 0fr to 1fr transition. Filter by hiding rows, not by rebuilding the list, and open the first visible row after a filter change.",
+  "customize": "Topic names and accent. Keep the tag on each question so the All view stays easy to scan.",
+  "a11y_perf": "Use a radio group or toggle buttons for pills and announce the number of results. The open state must not rely on gold alone; the toggle icon also changes. Remove height animation for reduced motion.",
+  "prompt": "Build a question section on white with 72px vertical padding and a centred reading column of 860px. Start with a 13px weight 600 blue label, a 44px/49px weight 600 title in #0a2236 and one line that says the list can be filtered or read straight through. Add a row of topic pills, 38px high, 8px 14px padding, 13px weight 600; the first is [ALL], active pills are #0b2c49 with white text and the rest white with a hairline. Below, stack question rows with 12px gaps, each with a 1px #dce6ec border and 14px radius. A row shows the question at 15px weight 600, a tiny topic tag under it and a 32px round toggle at the right. The open row changes to a warm #f8f6f0 fill with a 3px #d2a238 left edge and a gold toggle, and reveals the answer in #566b78 at 14px. Expand with grid rows from 0fr to 1fr in 300ms. The first row is open on load, and after filtering the first visible row opens. At 390px rows fill the 350px column, the title is 30px and pills wrap. Use real buttons with aria-expanded and announce the number of matching questions. No height animation for reduced motion.",
+  "checks": [
+   "Choosing a topic hides the other rows and announces the count",
+   "Exactly one row is open after a filter change",
+   "Rows work with Enter and Space",
+   "At 390px pills wrap without sideways scroll"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ }
+]
