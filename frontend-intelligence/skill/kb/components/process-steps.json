@@ -1,0 +1,2152 @@
+[
+ {
+  "id": "api-workflow-branching-diagram-dark-canvas",
+  "name": "Branching API workflow diagram built from cards on a dark canvas",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "technical",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "float-loop"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "framer-motion",
+   "svg"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "travel-logistics",
+   "crm-erp"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing",
+   "internal-tool",
+   "erp"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "show which calls depend on which",
+   "explain an approval or document flow with follow-up actions"
+  ],
+  "avoid_when": "Avoid when the order is a plain line of three or four steps; use step cards instead.",
+  "purpose": "Shows the dependency order of an API at a glance: authenticate first, create the main record, then choose from five families of follow-up calls.",
+  "anatomy": "Rounded dark panel with a faint grid. Top node: authentication card. A vertical line passes through a small pill naming what is passed on. Middle node: larger green card for the primary action with a success line. The line then splits along a horizontal rail into five arrows, each ending in a tinted column. A column has an icon, an uppercase title and a stack of small operation rows with a coloured left bar and a chevron. A caption closes the panel.",
+  "layout": "Panel 1136px wide, about 1400px tall in a section of 1827px. Nodes about 320px wide, centred. Five columns of 195px with a 16px gap, all stretched to 547px.",
+  "typography_color": "Node title Space Grotesk about 20px 700 #ffffff. Column title about 12px 700 uppercase in the column colour. Rows about 12 to 14px 500, #d1d5db. Canvas #111827. Columns blue, green, violet, pink and red, each as a low-alpha fill with a stronger border.",
+  "spacing": "Panel 24px radius, padding 32 to 48px. Node cards 20px padding, 12px radius, gradient fill at alpha 0.15, border at alpha 0.3 to 0.5, 4px blur. Rows 12px padding, 8 to 12px radius, 8px gap, 3px colour bar.",
+  "motion": "Panel fades in, then blocks rise from translateY(30px) in flow order. In a sibling diagram the down arrows bounce: translateY(-25%) and back over 1s, infinite.",
+  "hover": "Operation row: border #4b5563 to the group colour at alpha 0.5, label #d1d5db to #ffffff, chevron #6b7280 to a bright group tone. Node: border alpha 0.3 to 0.5, tinted glow, title to a light group tone.",
+  "responsive": "At 390px columns stack in one 294px column with a 16px gap; the horizontal rail is hidden and the section grows to 3059px.",
+  "implementation": "Use semantic nested lists and draw lines with pseudo-elements: one vertical line per node gap and a rail that runs from the centre of the first column to the centre of the last. Avoid absolute coordinates so content can grow. Make rows links to the matching reference entry; on the source they react to hover but no target was seen.",
+  "libraries": [
+   {
+    "name": "React Flow",
+    "why": "Only if people must pan or edit the graph; a static CSS grid is better for reading."
+   }
+  ],
+  "customize": "Safe: number of branches from three to five, colours, row counts. Keep three levels and one dominant primary node; more levels need a different layout.",
+  "a11y_perf": "Provide the same order as headings and lists so it reads without the lines. Start the panel visible, because late reveals leave a very large empty dark box. Turn off the bounce under reduced motion.",
+  "prompt": "Build a workflow diagram on a dark rounded panel (#111827, 24px radius, 1136px wide, 48px padding, faint grid lines). Level one: a centred 320px node card with an icon, a 20px bold title and a validity caption. From it a 2px vertical line runs through a small rounded pill that names the value passed on. Level two: a centred 320px primary node, larger, with a green tint at 15%, a green border at 50% and a success line inside. Below it a vertical line meets a horizontal rail reaching from the centre of the first to the centre of the last column, and an arrow drops into each column. Level three: five equal 195px columns with a 16px gap in blue, green, violet, pink and red; each has a low-alpha fill, a 1px border, 12px radius, an icon with a 12px uppercase title, and a list of operation rows with a 3px colour bar, 14px text and a chevron. Rows link to the reference. On hover brighten the border, text and chevron in 150ms. Reveal levels in order, rising 30px, 150ms apart, with the panel itself always visible. At 390px stack columns, hide the rail and keep a short vertical line between groups. Build it with nested lists and pseudo-element lines, no absolute coordinates. Skip movement under reduced motion.",
+  "checks": [
+   "The rail ends exactly over the first and last column centres at 1440px",
+   "Reading order without CSS follows the flow",
+   "Adding a row to one column does not break any line",
+   "At 390px the page does not scroll sideways",
+   "The panel is never empty while loading"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ewaybill",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-four-columns-dark-big-numerals-status-pills",
+  "name": "Four dark step columns with accent numerals and the real status pill of each stage",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "intersection-observer"
+  ],
+  "industries": [
+   "real-estate",
+   "jobs-hr",
+   "saas",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "saas-landing",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "submission and review process where the user will later see statuses",
+   "what happens after you send a form"
+  ],
+  "avoid_when": "Avoid with five or more steps on one row or with long texts.",
+  "purpose": "Sets expectations before people send something, and teaches the status words they will meet in their account.",
+  "anatomy": "Black band, two-tone title, four columns. Column: hairline or cell border, large accent numeral, title, short text, and in the two review steps a pill that is the same as in the product. Variant: the four steps sit as joined cells with 1px lines between them.",
+  "layout": "Variant A: 4 columns of 308px, gap 48px 32px, 288px high, hairline on top, 28px padding-top. Variant B: 4 cells of 331px with 1px gaps over a lighter ground, 269px high, padding 32px. Band 666 to 749px high, 1328px content.",
+  "typography_color": "Background #0a0a0a. Title 60px/62.4px weight 500, cream with grey second part. Numeral 43.52px weight 500 #bc6f45. Step title 27.6px/32.6px (A about 20.8px) weight 500 #f7f6f2. Text 14 to 16px, cream at 70%. Pills: amber #f5ddb0 and pale grey #e4e3df with dark text, 12.48px weight 600.",
+  "spacing": "Hairline cream at 22%. Pill radius 100px, padding about 4px 12px, 16px under the text.",
+  "motion": "Columns rise 36px and fade in over 900ms cubic-bezier(0.16,1,0.3,1), one after another from left to right. In variant A an accent line also draws from the left along the top hairline of a step; it was seen part way, its timing was not measured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one 350px column: variant A 48px apart (1380px high), variant B as stacked cells with 1px lines (1017px high). Title 32px/33px.",
+  "implementation": "For variant B put the line colour on the grid and use gap 1px with black cells; no border logic is needed at any breakpoint. Import the pill component from the product, not a copy, so words and colours stay the same.",
+  "libraries": [],
+  "customize": "Three or four steps, any accent. Keep numerals in the accent and pills in their product colours.",
+  "a11y_perf": "Use an ordered list. #bc6f45 on #0a0a0a is about 5:1, fine for large numerals. Stagger must not hide steps without script.",
+  "prompt": "Build a four-step band on #0a0a0a with 112 to 128px vertical padding and a 60px two-tone cream title [how the process works]. Below, an ordered list in four equal columns inside 1328px. Version A: 308px columns, 32px gap, a hairline of cream at 22% on top and 28px padding. Version B: joined cells of 331px, 32px padding, separated by 1px lines made with grid gap over a lighter ground. Each step: numeral [01] at 43.5px medium in the accent #bc6f45, title at 21 to 27px medium cream, text at 14 to 16px in cream at 70%. Where the step matches a status in the product, show the real status pill below the text: [Pending review] in pale amber with dark text, [Approved, live] in pale grey. Reveal columns from left to right, each rising 36px and fading over 900ms with cubic-bezier(0.16, 1, 0.3, 1) and about 80ms stagger. At 390px stack to one column with a 32px title and keep the lines. No hover effect. With reduced motion show all steps at once.",
+  "checks": [
+   "Status pills look the same as in the product",
+   "Lines between cells stay 1px at all widths",
+   "At 390px steps are in one column in the right order",
+   "Text on black has at least 4.5:1 contrast"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-four-tanks-rising-water-level-numerals",
+  "name": "Four step cards as water tanks, each fuller than the one before",
+  "category": "process-steps",
+  "styles": [
+   "playful",
+   "illustration-led",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "float-loop",
+   "fade-up",
+   "stagger",
+   "draw-svg"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "svg",
+   "intersection-observer"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four-step how it works on a home page",
+   "any progress idea tied to a liquid, charge or fill level"
+  ],
+  "avoid_when": "Avoid when steps are options rather than stages; the rising level says \"progress\".",
+  "purpose": "Shows progress through four steps at a glance: the water level rises from step to step.",
+  "anatomy": "Tinted panel with a wave mark at the top left and slow bubbles. Four columns: title above, then a white tank card with a short text at the top and water at the bottom; a big numeral stands in the water, half under the surface.",
+  "layout": "Section padding 128px. Panel 1200px, grid of 4 columns of 263px, gap 20px, step 289px high at the first measure. Tank height grows by 28px per step from a 250px base, so tops line up and bottoms step down. Water level is a fixed share per step.",
+  "typography_color": "Section title 49.6px/53.6px weight 500 #0c2340, note at the right 16px #46566b. Step title 18px weight 500 #0c2340. Tank text 15px/24.8px #46566b. Numeral very large, #0c2340 above and tinted under water. Panel #eaf5fc, water #02acf1 to #72d1f7, cards white.",
+  "spacing": "Panel radius 32px, padding about 44px. Tank radius 20px, text padding about 20px.",
+  "motion": "When the panel enters, each tank fills: height over 0.9s and level by translate over 1.5s, both cubic-bezier(0.16,1,0.3,1), staggered from left to right. Numerals rise 0.8s. The surface drifts sideways with a wave mask. Bubbles rise in 9 to 13s linear loops. The wave mark draws over 2.2s and sways over 6s.",
+  "hover": "From the shipped rules, not measured on the page: the water of the hovered step rises by a further 7% of the tank height and its numeral moves up 10px.",
+  "responsive": "At 390px the panel is one column of 306px with 20px gap, 1475px in total; every tank keeps its own level, so the rise is still visible while scrolling.",
+  "implementation": "Give each step --i (index) and --lvl (0 to 1). Tank height: calc(250px + var(--i) * 28px). Water is a block of full height moved by translateY(calc((1 - var(--lvl)) * 100%)) with a wave-shaped mask on its upper edge; animate the mask position for the drift. The numeral is drawn twice, dark above and light inside the water clip, so the surface cuts through it.",
+  "libraries": [],
+  "customize": "Copy, colours and levels are free. Keep levels strictly rising and keep text above the highest water level.",
+  "a11y_perf": "Use an ordered list; numerals are decoration if the list is numbered. Keep text on white, never on the moving water. Stop drift and bubbles when off screen and under reduced motion; show tanks at their final level.",
+  "prompt": "Build a four-step section as water tanks. Heading row: 49.6px medium title at the left, a 16px note at the right. Panel 1200px wide, radius 32px, tint #eaf5fc, 44px padding, four columns of 263px with 20px gap. Each step: an 18px title, then a white tank with radius 20px and height calc(250px + index * 28px), so each tank is taller than the last. In the tank: a 15px text at the top and aqua water at the bottom, filled to 25%, 45%, 65% and 85%. The water has a wavy upper edge that drifts sideways in a slow loop. A very large numeral stands at the bottom and is cut by the surface: navy above, pale under water. When the panel is 30% visible the tanks fill from left to right, level over 1.5s with cubic-bezier(0.16, 1, 0.3, 1) and about 120ms stagger. Three outline bubbles rise through the panel in 9 to 13s loops. On hover the water rises another 7% and the numeral lifts 10px. Text never touches the water. At 390px use one column of 306px and keep the levels. With reduced motion show final levels with no drift or bubbles. Mark up as an ordered list.",
+  "checks": [
+   "Water levels rise from step one to step four",
+   "Text never overlaps the water at any width",
+   "Final state is shown at once under reduced motion",
+   "Numerals line up with the bottom of their tank"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "agency",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "libraries": [],
+  "id": "process-heading-left-numbered-card-grid-right",
+  "name": "Six numbered step cards in two columns beside the section heading",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "application or approval path with five to eight steps",
+   "onboarding sequence that needs one sentence per step"
+  ],
+  "avoid_when": "Avoid for three steps; use one row. Avoid when order is critical and users may read down the first column: number clearly or use a single column.",
+  "purpose": "Fits a longer process in one screen and keeps the heading in view while the steps scroll past.",
+  "anatomy": "Left column with eyebrow, headline and one paragraph that stays in view. Right: grid of two columns and three rows. Card: number at the top, free space, bold step name and one sentence at the bottom.",
+  "layout": "Full-width white band, 1440 x 788px. Cards 364 x 181px with 13px gap, so the grid is 741px wide. The heading column has position sticky with top 110px.",
+  "typography_color": "Headline Poppins 44px/47.5px 800, tracking -1.54px, #0b132a. Lead 17px/27.2px #3a4560. Number 13px 800 #0b132a. Step name about 15.5px 700. Text 13.5px #3a4560. Card fill #fff7ef on white.",
+  "spacing": "Card padding 22px, radius 20px, border 2px #0b132a, no shadow. Band lines 2px ink above and below.",
+  "motion": "Cards fade in while they enter the view, row by row. Exact values were not measured on this page.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the band is 1653px tall. Heading 39px/42.1px on top, no longer sticky, cards in one column 342px wide with 13px gap.",
+  "implementation": "Grid with about 460px and 741px columns, align-items: start on the heading so sticky works. Read order in the DOM is 1 to 6; CSS grid fills left to right by itself.",
+  "customize": "Change count (even numbers look best), fill and accent. Keep number at the top and text at the bottom of the card.",
+  "a11y_perf": "Use an ordered list. Sticky headings must fit the screen height; turn sticky off below about 700px viewport height.",
+  "prompt": "Build a process section as a full-width white band with 2px #0b132a lines above and below, 108px vertical padding, 1232px content. Two columns: left about 460px, right 741px. Left, sticky at top 110px: 12px caps eyebrow in #a4520a with 1.68px tracking, headline 44px/47.5px weight 800 in #0b132a, 17px/27px paragraph in #3a4560. Right: an ordered list as a grid of two 364px columns with 13px gaps and three rows. Each card is 181px tall, fill #fff7ef, 2px solid #0b132a, radius 20px, padding 22px, laid out as a column: number 01 to 06 at 13px weight 800 at the top, then [step name] at 15.5px bold and one 13.5px sentence of up to 90 characters pushed to the bottom with margin-top auto. No shadow and no hover effect, because the cards are not links. Fade the cards in row by row on first view, 300ms each, and show them at once under reduced motion. At 390px use one column: heading at 39px/42px, not sticky, then the six cards at full width with the same gap. Do not reorder the steps in the DOM.",
+  "checks": [
+   "Steps read left to right, then down",
+   "The heading stays 110px from the top while the cards scroll at 1440px",
+   "At 390px the heading is not sticky and cards are in one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/partners/affiliates",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-ink-patch-row-clip-fill",
+  "name": "Four-step row of colour-bar patches that fill with ink from the bottom",
+  "category": "process-steps",
+  "styles": [
+   "editorial",
+   "bold-color",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "clip-reveal",
+   "color-shift",
+   "stagger",
+   "draw-svg"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "intersection-observer"
+  ],
+  "industries": [
+   "events",
+   "general",
+   "home-services",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "booking-service",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three to five step how-it-works section",
+   "order or onboarding flow explained in one row"
+  ],
+  "avoid_when": "Avoid with more than five steps or steps with long text; patches are 329px wide and need equal height to look like a printed colour bar.",
+  "purpose": "Explains the process and shows progress by colour: each step turns into its own ink in order, like the control strip at the edge of a printed sheet.",
+  "anatomy": "Header with a title made of four one-word sentences and a serif intro. One bordered row of four joined patches. Each patch: big number, tiny ink name, line icon, condensed step title, short serif text. A coloured layer sits behind the content and is clipped away at first. Caption below.",
+  "layout": "Section 1440px by 958px. Grid of four columns, 329.3px each, gap 0, 438px high. Numbers top left, icon in the middle, text at the bottom.",
+  "typography_color": "Number: League Gothic about 96px. Ink name: Libre Franklin 12px weight 650. Step title: League Gothic about 54.4px. Text: Source Serif 4 17px/26.35px #34332f. Fills: #00f2fd, #ff1f8e, #ffe600, #121212; text on the black fill turns #f2f1ec.",
+  "spacing": "Patch padding 28px, 1px #121212 border shared between patches, radius 0. Section padding 158.4px 0.",
+  "motion": "When the row enters, patches fill one after another from the bottom edge upward: clip-path over 620ms, cubic-bezier(0.7, 0, 0.2, 1). Text and icon colours change with it in 400ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Each icon plays a short action: a chat bubble types (900ms, 3 steps, loop), a wrench turns 35 degrees twice (600ms, alternate), light rays blink twice (500ms), a photo strip drops in from -14px with -6 degrees (700ms). These rules come from the stylesheet.",
+  "responsive": "At 390px patches stack in one 352px column and each fills as it is reached; the section grows to 1852px.",
+  "implementation": "Put the fill in a ::before with inset 0, background var(--patch) and clip-path: inset(100% 0 0 0), and go to inset(0) with a class set by an observer. Use transition-delay of about 120ms per patch on desktop, none on phones. Swap text colour only for the black patch. Keep the icon parts as named groups in inline SVG so that hover rules can target them.",
+  "libraries": [],
+  "customize": "Safe: number of steps from three to five, colours, icons. Keep hard edges, joined borders and one direction of fill. If the brand has only one colour use four tints of it.",
+  "a11y_perf": "Use an ordered list; the visible number can be decorative. Content must be readable before the fill, so never hide text until it runs. Under reduced motion show the fills at once and stop icon loops. #121212 on #ff1f8e is about 5.2:1, fine for this text size; white on it is not.",
+  "prompt": "Build a four-step process row that looks like a printer's colour bar. Ground #eae9e4. Header: [title of four one-word sentences] condensed 84px/76px #121212 left, serif intro 24px/33px right. Row: four joined patches, 329px by 438px each at 1440px, gap 0, 1px solid #121212 borders, padding 28px, square corners. Patch content from top: a number about 96px condensed, a 12px bold ink label, a line icon about 72px, a step title about 54px condensed, and a serif text 17px/26px #34332f. Behind the content each patch has a fill layer: cyan #00f2fd, magenta #ff1f8e, yellow #ffe600, black #121212. Fill layers start clipped with inset(100% 0 0 0). When the row is 40% visible, open them to inset(0) over 620ms with cubic-bezier(0.7, 0, 0.2, 1), starting each patch about 120ms after the one before; on the black patch change text and icon to #f2f1ec over 400ms. Fills stay once done. On hover play one short icon action per patch: typing dots, a wrench turning 35 degrees twice in 600ms, rays blinking twice, a strip dropping 14px in 700ms. Under the row add a 13px italic caption. At 390px stack the patches in one column and fill each one when it enters. With reduced motion show the fills from the start.",
+  "checks": [
+   "Text is readable before, during and after each fill",
+   "Patches fill in reading order from the bottom edge up",
+   "Joined borders are 1px everywhere, never doubled",
+   "At 390px the patches form one column and fill one at a time"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-numbered-rail-short-connectors",
+  "name": "Compact numbered process with short connector ticks",
+  "category": "process-steps",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "tax-compliance",
+   "finance-lending",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Five to seven steps inside an article",
+   "Onboarding or claim steps in a help page"
+  ],
+  "avoid_when": "Avoid when steps need images, documents or long text; use a panel per step then.",
+  "purpose": "Shows the whole path in one look inside a reading column, without boxes that compete with the text around it.",
+  "anatomy": "A white card with a heading and an ordered list. Each step: a filled circle with a number, a step title and one line of text. A short vertical tick, not a full line, sits under each text block and leads to the next step. A second layout puts the same steps into white cards in two columns. A third puts eight steps on a solid gradient panel with white text.",
+  "layout": "Card 800px wide, 552px tall for five steps, so about 96px per step. Number column 40px, 16px gap, text column fills the rest. Two-column version: 500px cards, 118px tall, 24px gap.",
+  "typography_color": "Heading: Plus Jakarta Sans 24px/32px bold #111827. Step title 16px semibold #111827. Text 14px/20px #4b5563. Circle: gradient in the page hue, for example #9333ea to #7e22ce, white 16px bold number. Tick #e5e7eb.",
+  "spacing": "Circle 40px. Tick about 2px by 20px, 12px left of the text start. Card padding 32px, radius 16px. Two-column cards: padding 20px, radius 12px, border 1px #f3f4f6.",
+  "motion": "Static.",
+  "hover": "Only the two-column cards react: their shadow grows over 300ms. Exact end values were not measured.",
+  "responsive": "At 390px card padding is 16px, circles shrink to about 32px and text wraps to three lines. The two-column cards become one column of 338.5px with a 24px gap.",
+  "implementation": "An ordered list with a counter for the number and a pseudo-element for the tick on every item except the last. In the source the tick is aligned to the text column, not to the circle, so it looks detached; centre it under the circle.",
+  "libraries": [],
+  "customize": "Change the circle hue per page. Keep text to one line per step on desktop and do not number unordered facts.",
+  "a11y_perf": "Real list numbers must reach screen readers; hide the decorative counter only if the list keeps its own numbering.",
+  "prompt": "Build a compact process inside an article card: white, 800px wide, 32px padding, 16px radius, shadow 0 10px 15px -3px rgba(0,0,0,0.1), with a 24px/32px bold heading in #111827. The body is an ordered list of [five] steps. Every step is a grid with a 40px column and a text column, 16px apart, and takes about 96px of height. In the first column draw a 40px circle with a diagonal gradient from #9333ea to #7e22ce and a centred white 16px bold number. Under the circle, centred on it, draw a 2px by 24px tick in #e5e7eb with 6px of space above and below; leave it out on the last step. In the text column put a 16px semibold title in #111827 and one 14px/20px line in #4b5563. Provide a wide variant for full-width sections: steps become white cards in two 500px columns with a 24px gap, each 118px tall with 20px padding, 12px radius, a 1px #f3f4f6 border and shadow 0 4px 6px -1px rgba(0,0,0,0.1), which grows to 0 10px 15px -3px over 300ms on hover. At 390px use 16px card padding, 32px circles, a 12px gap and one column in both variants. No scroll animation. Use ol and li, let the text wrap freely, and keep the tick length tied to the row so it always ends before the next circle.",
+  "checks": [
+   "The last step has no tick",
+   "Ticks are centred under the circles",
+   "Steps are an ordered list",
+   "At 390px titles and text wrap without touching the circle"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-numbered-rows-two-tone-beside-heading",
+  "name": "Steps as ruled rows: small number, bold sentence and grey detail, beside a large heading",
+  "category": "process-steps",
+  "styles": [
+   "editorial",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "real-estate",
+   "finance-lending",
+   "home-services",
+   "laundry",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "local-business",
+   "booking-service",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three to five steps that need a sentence each",
+   "calm how-it-works block on a page with large photos"
+  ],
+  "avoid_when": "Avoid when steps need pictures or when there are more than about six.",
+  "purpose": "Explains a process in reading order with almost no graphic elements.",
+  "anatomy": "Left: large two-tone heading, sometimes a button. Right: list of rows. Each row: small number in its own narrow column, then one paragraph where the first sentence is dark and the rest is grey. Hairline on top of each row.",
+  "layout": "12-column grid in 1328px; list spans 6 columns, 640px, at the right. Row grid 2.5rem 1fr with 16px gap. Rows 123px high with 24px padding-top and 32px between them. A compact version without hairlines uses 65px rows.",
+  "typography_color": "Heading 60px/62.4px weight 500, tracking -2.4px. Row text 27.6px/32.6px weight 500, tracking -0.69px, #0a0a0a then #6b6b6b; compact version 14px/20.3px. Number 12.48px weight 500 #6b6b6b. On black: cream and cream at 55 to 75%.",
+  "spacing": "Section padding 128px 56px. Hairline 1px at 15% ink, or cream at 15% on black.",
+  "motion": "Rows rise 36px and fade in over 900ms cubic-bezier(0.16,1,0.3,1) as they enter.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px heading (32px/33px) sits above the list, both 350px wide; row text about 20px; the number column stays.",
+  "implementation": "An ordered list with CSS counters (decimal-leading-zero) in the first grid column. Wrap the first sentence in strong with inherited weight and colour ink. No script is needed apart from the optional reveal.",
+  "libraries": [],
+  "customize": "Works on light and black grounds. Keep the first sentence short enough to stand alone and keep the number small.",
+  "a11y_perf": "Use ol so that numbers are announced once. Grey text must stay at 4.5:1; #6b6b6b on #f7f6f2 passes, cream at 55% on black passes for large text.",
+  "prompt": "Build a how-it-works block without cards or icons. 12-column grid, 1328px, 128px vertical padding. Left 5 columns: heading at 60px medium with -0.04em tracking, first part black, second part grey [How it works, step by step]. Right 6 columns: an ordered list. Each row has a 1px hairline at 15% ink on top, 24px padding-top and 32px to the next row, and a grid of 2.5rem and 1fr with 16px gap. Column one: the number as 01, 02, 03 in 12.5px grey. Column two: one paragraph at 27.6px/1.18 medium, first sentence in ink, the rest in #6b6b6b, so a quick reader gets the process from the first sentences alone. Offer a dark version: background #0a0a0a, cream text, detail at 60% cream, hairlines at 15% cream. Reveal each row with a 36px rise and fade over 900ms, cubic-bezier(0.16, 1, 0.3, 1). At 390px place the heading above the list at 32px and set row text to 20px. No hover state. Under reduced motion show all rows at once.",
+  "checks": [
+   "Reading only the dark sentences explains the process",
+   "Numbers line up in one narrow column at every width",
+   "The list is an ordered list in the markup",
+   "At 390px heading and list stack in one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-ruled-rows-time-number-title-text",
+  "name": "Process as ruled rows with time, big number, title and text",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "saas",
+   "manufacturing"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "project phases with time and results",
+   "benefits list where each point has one sentence"
+  ],
+  "avoid_when": "Avoid when steps run at the same time or when pictures are needed to explain them.",
+  "purpose": "Shows a sequence with facts per step in a form that scans like a table and reads like a list.",
+  "anatomy": "Rows with hairlines. Full variant: time label with a thin line that runs towards the number, big number, title, then text with outlined tags for the results. Simple variant: big number, title, text. Benefit variant: small number, title, one sentence.",
+  "layout": "Rows 1320px wide. Full row 159px, simple row 107 to 117px, benefit row 90px. Full rows use the columns 180px, 88px, 1fr and 1fr; benefit rows use 64px, 1fr and 1.3fr. The title starts at about one quarter and the text at about 60% of the width.",
+  "typography_color": "Number about 35px w600 #0b0f15. Title about 21px w680 #0b0f15. Text about 15px #343b46. Time label Inter 11.2px uppercase #5f6570. Small number #056f7d.",
+  "spacing": "Row padding 32px vertical (28px in the benefit variant), 1px rgba(11,15,21,0.1) on top and on the last bottom edge, tags 26px high with 4px radius.",
+  "motion": "Each row rises 28px and fades in over 1.05s cubic-bezier(0.16, 1, 0.3, 1) as it enters.",
+  "hover": "Row colours change over 0.5s; in the benefit variant the title moves sideways over 0.5s cubic-bezier(0.16, 1, 0.3, 1). Exact distances were not measured.",
+  "responsive": "At 390px number, time label in the accent text colour, title and text stack in one column; five full rows are 2071px high in total. Keep the number on the same line as the title to save height.",
+  "implementation": "Ordered list with subgrid or a repeated grid template so columns line up over all rows. Use the same component with optional time and tags.",
+  "libraries": [],
+  "customize": "Columns, row count and tags. Keep one grid template for all rows and one line weight.",
+  "a11y_perf": "Use ol; hide the visible number from assistive tech if the list already counts. No risk for speed. No movement under reduced motion.",
+  "prompt": "Build a process list as ruled rows in a 1320px shell on #f2f0ea. Use an ordered list; each row is a grid with the same columns: time label 180px, number 88px, title 1fr, text 1fr. Rows have 32px vertical padding, a 1px rgba(11,15,21,0.1) line on top, and one more line under the last row; row height is about 159px with tags and 107 to 117px without. Time label: 11.2px uppercase in #5f6570. Number: \"01\" at 35px weight 600 in #0b0f15, tabular. Title: 21px weight 680. Text: 15px/24px in #343b46, followed by outlined tags for the results of the step, 26px high, 4px radius, 1px rgba(11,15,21,0.19). Rows fade in and rise 28px over 1.05s cubic-bezier(.16,1,.3,1) when they enter, once. On hover the title moves 6px right over 500ms and the number turns #056f7d. A compact variant without time and tags uses 28px padding and columns 64px, 1fr, 1.3fr. At 390px put number and title on one line, then text and tags below, with 20px side margins. Under reduced motion show all rows at once.",
+  "checks": [
+   "Columns line up over all rows at 1440px",
+   "List is an ordered list",
+   "At 390px number and title share one line",
+   "Rows are visible without JavaScript"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "process-scroll-rail-four-steps-one-hue-each",
+  "name": "Four-step protocol on a central rail where each step has its own hue and scene",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "immersive",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "fade-up",
+   "pulse"
+  ],
+  "tech": [
+   "framer-motion",
+   "react",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "roadside-auto",
+   "automotive",
+   "infrastructure"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "emergency or support flow with clear hand-offs",
+   "explaining who acts at each stage"
+  ],
+  "avoid_when": "Avoid for more than six steps or when steps have no meaningful picture.",
+  "purpose": "Makes a stressful process readable by tying each stage to one colour, one picture and one short text.",
+  "anatomy": "Centred label and two-tone title. Below, a thin vertical rail with numbered round nodes. Every row has a wide picture at the left, the node on the rail, and text at the right: step label, title, coloured subtitle and one bullet paragraph; text alignment alternates between left and right.",
+  "layout": "Rows 1152x316px with 96px between them; the full section is 1440x2309px with 96px padding. Pictures are about 505x316px. Nodes are 48px circles.",
+  "typography_color": "Title Outfit 48px/60px weight 700, tracking -1.2px. Step title about 24px weight 700 white. Text Figtree 14px at 62 percent of #eef0f4. Hues in order: orange #f26a21, green, violet, yellow; used on node, label, subtitle and bullet.",
+  "spacing": "Picture radius about 16px with a 1px translucent border. Node top offset 32px. Rail 1px wide.",
+  "motion": "The rail fill scales on the Y axis from 0 to 1 with scroll and changes colour along its gradient. The active node pulses in brightness, 1 to 1.18, every 2.4s. Rows rise 20px with a slight perspective.",
+  "hover": "The picture scales up over 700ms.",
+  "responsive": "At 390px the rail moves to the left edge with nodes at 24px, and picture and text stack with a 64px gap. The captures show text first in one step and picture first in the next; use one order for all steps, title 30px/37.5px and section 2591px high.",
+  "implementation": "Measure progress of the list with a view timeline or a scroll hook and scale the fill from the top. Mark a step active when its node passes about 60 percent of the viewport. Read each hue from a custom property on the row.",
+  "customize": "Pictures, hues and number of steps. For calmer reading keep all text left-aligned; the alternating alignment in the source gains little.",
+  "a11y_perf": "Use an ordered list; the rail and nodes are decorative. Colour must not be the only step marker, so keep numbers. With reduced motion show the rail full and no pulse. Lazy-load the pictures with fixed ratios.",
+  "prompt": "Build a four-step process section on a near-black background with a faint square grid and 96px vertical padding. Start with a 14px uppercase orange label and a centred 48px/60px weight 700 title in white and orange. Under it draw a vertical 1px rail through a 1152px wide list. Each step is a row 316px high, 96px apart: a 505x316px picture at the left (16px radius, thin translucent border), a 48px round node with the step number on the rail, and a text block at the right with [STEP 01] at 12px uppercase, a 24px white title, a one-line subtitle and one short paragraph at 14px. Assign one hue per step, for example orange, green, violet and yellow, and use it for the node ring, label, subtitle and bullet. As the list scrolls, a coloured fill on the rail grows from the top with scaleY, and the step nearest the centre gets a glowing ring that pulses in brightness every 2.4 seconds. Rows fade and rise 20px once. At 390px put the rail 24px from the left, stack picture above text and use 64px between steps. Mark up the steps as an ordered list. With reduced motion show the rail filled and still.",
+  "checks": [
+   "The rail fill follows scroll in both directions",
+   "Each step uses one hue in all its parts",
+   "At 390px picture and text are stacked beside a left rail",
+   "Steps are an ordered list"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-seven-columns-lit-by-scroll-line",
+  "name": "Seven-step process with a line and nodes that light up",
+  "category": "process-steps",
+  "styles": [
+   "minimal",
+   "technical",
+   "light"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "color-shift",
+   "rotate",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "gsap",
+   "intersection-observer"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "delivery process with five to seven short steps",
+   "what happens next after a form is sent"
+  ],
+  "avoid_when": "Avoid with more than seven steps or long copy; columns are only 189px wide.",
+  "purpose": "Shows order and progress in one row, and lets the reader see how much has already been explained.",
+  "anatomy": "Intro row, one horizontal rail with a teal fill, a node per step, then number, short title and three to six lines of text per column. Thin vertical rules between columns.",
+  "layout": "Seven equal columns of 188.6px over 1320px with no gap; cells 279px high with 45px top and 18.7px right padding. A five-step variant uses 244.8px columns with 24px gap and 54px cells.",
+  "typography_color": "Numbers about 40px w600, pale until lit, then #0b0f15. Step title about 20px w650. Text about 15px #343b46. Fill and node teal #0aa2b5; unlit nodes are outlined squares in the line colour.",
+  "spacing": "Rail 2px. Nodes about 14px, square when idle, rotated 45deg when lit. Section padding 99px.",
+  "motion": "Teal fill follows scroll. When it reaches a column, the node rotates to 45deg and fills over 500ms, the number darkens over 800ms, and the column rises 28px and fades over 1.05s, all cubic-bezier(0.16,1,0.3,1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 306px: the rail turns vertical on the left with nodes beside the numbers, 50.6px between steps, 1702px in total. The five-step variant uses 22px gaps.",
+  "implementation": "Put the rail in one pseudo-element scaled on X on desktop and on Y on phones from a --p variable. Set is-lit on a step when progress passes its index. Without scripts the finished state shows. The hard part is the last node: end the fill at the last node, not at the grid edge.",
+  "libraries": [],
+  "customize": "Five to seven steps, number style, node shape. Keep one rail and equal columns.",
+  "a11y_perf": "Use an ordered list so the order is announced. The pale numbers are decoration; do not rely on them for meaning. Reduced motion shows all steps lit.",
+  "prompt": "Build a process section with seven steps in one row. After an intro row (label, 53px heading left, short paragraph right) draw a 2px rail across the 1320px shell, with a teal #0aa2b5 fill over a 10% ink track. Under it place seven equal columns with no gap, about 189px each, 45px top padding, 19px right padding and a 1px vertical rule between them. At the top of each column a 14px outlined square node sits on the rail. Each column has a 40px number, a 20px title and up to six lines of 15px text. As the section scrolls through the viewport the fill grows from left to right; when it reaches a column the node turns 45 degrees and fills teal over 500ms, the number changes from pale to #0b0f15 over 800ms, and the text rises 28px and fades in over 1.05s with cubic-bezier(.16,1,.3,1). At 390px use a single column, make the rail vertical on the left, and leave about 50px between steps. Use an ordered list. With reduced motion show everything lit.",
+  "checks": [
+   "Fill ends exactly at the last node",
+   "Steps light in order and stay lit after passing",
+   "At 390px the rail is vertical and aligned with all nodes",
+   "Markup is an ordered list"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-stacked-step-cards-nudge-right-framed-screen",
+  "name": "Demo section: stacked step cards that slide right on hover, with one framed app screen",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "mobile-app",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "explain a live demo in four steps beside the booking button",
+   "mobile app set-up from install to first result"
+  ],
+  "avoid_when": "Avoid when the steps are links in disguise; the hover movement suggests that they can be clicked.",
+  "purpose": "Tells people exactly what they will see in the demo, next to the button that books it.",
+  "anatomy": "Two columns: eyebrow, headline, text, a filled and an outlined pill and a small line of conditions at the left; four stacked step cards at the right, each with a round number badge, a bold title and one line. Below, across the full width, a large framed figure with a phone screen in its centre and a caption strip.",
+  "layout": "Columns of about 594px. Step cards 594 x 84px with 12px gaps. Figure about 1232px wide and 600px tall, the phone about 270px wide in it. Section 1280 x 1155px.",
+  "typography_color": "Headline Poppins 42px/45px 800 #0b132a. Step title 15 to 16px 700, line 14px #3a4560. Badge 12px 700 white on red, green or orange. Caption 13px #66708c on a white strip.",
+  "spacing": "Step padding 16px 18px, radius 16px, border 2px #0b132a. Figure radius about 20px, shadow about 7px 7px 0 #0b132a.",
+  "motion": "Static until hover.",
+  "hover": "A step moves 6px to the right and gets the shadow 5px 5px 0 #f59332 over 250ms ease.",
+  "responsive": "At 390px the parts stack, steps keep 12px gaps, headline 41px/44px, section 1780px tall.",
+  "implementation": "An ordered list with flex rows. Use the translate property for the nudge, so it does not fight with other transforms. The figure leaves large white areas beside the phone on desktop; show two or three screens there or make the frame narrower.",
+  "libraries": [],
+  "customize": "Change steps, badge colours and picture. Keep four steps or fewer and the caption that says the screen is real.",
+  "a11y_perf": "If steps are not links, keep the default cursor and do not make them focusable. Describe the screen in the alt text. Remove the nudge under reduced motion.",
+  "prompt": "Build a demo section in 1280px with 68px 24px padding. Row one has two columns of 594px. Left: caps eyebrow in #a4520a, headline 42px/45px weight 800, 17px/27px text, a filled orange pill [Book a live demo] with hard shadow 5px 5px 0, an outlined pill [See the screens] and a 13px condition line. Right: an ordered list of four step cards, 594 x 84px, 12px gaps, white, 2px #0b132a border, radius 16px, padding 16px 18px: a 32px round number badge, a 16px bold title and one 14px line. On hover the card moves 6px to the right and shows a hard shadow 5px 5px 0 #f59332 within 250ms ease; the cursor stays normal because the cards are not links. Row two: one framed figure over the full width with a 2px border, radius 20px and shadow 7px 7px 0, with two or three real product screens centred on white and a caption strip at the bottom, \"[Actual screen: name]\", 13px, above it a 1px line. At 390px stack all parts at 22px side padding, headline 41px, figure with one screen. Remove the nudge with reduced motion.",
+  "checks": [
+   "Hovering a step does not move its neighbours",
+   "The figure has a caption that names the screen",
+   "At 390px steps are full width and in order"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "observed",
+  "id": "process-step-list-left-file-panel-right",
+  "name": "Four step buttons beside a dark file panel that shows the chosen step",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs"
+  ],
+  "animations": [
+   "fade",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "service that ends in a document file or application",
+   "three to five steps with a list of inputs each"
+  ],
+  "avoid_when": "Avoid for more than six steps or when readers must see all details at once.",
+  "purpose": "Keeps every step title in view while one panel shows what is prepared in the chosen step.",
+  "anatomy": "Left column: eyebrow, title and a vertical list of step buttons, each with number, icon tile, title and one line; the current one is tinted with a gold left edge. Right: a dark panel styled as a case file, with a header row that names the file and the step count, then the content of the step.",
+  "layout": "Section 1440x962px with 72px vertical padding. Step buttons 457x118px. File panel 631px wide with a 58px header row.",
+  "typography_color": "Title Mona Sans 44px/48.4px weight 600, tracking -1.32px, #0a2236. Eyebrow 13px weight 600 #14517b. Current step #eef4f8. Panel dark navy, read from a dimmed capture.",
+  "spacing": "Step buttons 0 16px inner padding. Panel header 0 24px with a 1px white line at 10 percent.",
+  "motion": "Parts of the section carry opacity and transform transitions of 400ms, the transform on cubic-bezier(0.2,0.8,0.2,1). The change of step itself was not captured.",
+  "hover": "No hover end state measured; the buttons have 200ms colour transitions.",
+  "responsive": "At 390px the section is 982px high with 28px padding and a 30.4px/33.4px title. A dialog covered the captures, so the phone order was not seen.",
+  "implementation": "Build a vertical tablist with one tabpanel. Give the panel the height of its longest step so the section never jumps. On phones turn it into an accordion with the panel content under its step.",
+  "customize": "Step names, file rows and accent edge. Keep the step count in the panel header.",
+  "a11y_perf": "Use tab roles, arrow keys and aria-selected. The gold edge must not be the only sign of the current step. Under reduced motion swap the panel content without movement.",
+  "prompt": "Build a section that explains a service in four steps. White background, 72px vertical padding, two columns in a 1216px container. Left column, 457px: a 13px weight 600 eyebrow in #14517b, a 44px/48px weight 600 title in #0a2236 with -1.32px tracking, then four step buttons, each about 118px high, with a small number, a 40px icon tile, a [STEP TITLE] and one line of text. The current step has a #eef4f8 fill and a 3px gold left edge. Right column, 631px: a dark navy panel with 20px radius that looks like a case file. Its 58px header row shows [FILE NAME] at the left and \"Step 01 / 04\" at the right, above a 1px white line at 10 percent. Below it list three to five rows for the chosen step, each with a tick icon, a label and a short status. Choosing a step changes the count and fades the new rows in over 400ms with a rise of a few pixels and cubic-bezier(0.2,0.8,0.2,1). Reserve the height of the longest step. At 390px use a 30px title and open the rows directly under the chosen step. Build it as a vertical tablist with arrow keys. With reduced motion, swap the rows at once.",
+  "checks": [
+   "Changing the step does not change the section height on desktop",
+   "Arrow keys move between steps and the panel follows",
+   "The count in the panel header matches the chosen step",
+   "At 390px the rows appear under their own step"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-step-navigator-checklist-panel",
+  "name": "Numbered step rail that switches a split checklist panel",
+  "category": "process-steps",
+  "styles": [
+   "corporate",
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs",
+   "multi-step"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "tailwind",
+   "framer-motion"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "saas-landing",
+   "docs"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "Explaining an application with five to twelve steps and documents for each",
+   "Onboarding guide where people come back to check one step"
+  ],
+  "avoid_when": "Avoid when readers must compare or print all steps: only one is visible at a time. Avoid the 12-step version on phones without a scrollable rail.",
+  "purpose": "Replaces a long list of steps with one focused panel, so the reader sees what to do and what to prepare for a single step and can move on when ready.",
+  "anatomy": "Centred intro with a small pill, two-line heading and paragraph. Then a rail of numbered circles joined by a thin line; the current circle is filled. Under it one wide card in two parts: a coloured side with icon, step title, short text, an inset help note and two buttons for previous and next; a white side with a checklist title and rows, each with a round tick, and an optional tips box.",
+  "layout": "Card 1280px wide at 1440px. The coloured side takes one third, about 427px, and the checklist two thirds, with rows 788 to 812px wide. Circles are 48px for five or six steps and 40px for twelve, spread edge to edge across the card width.",
+  "typography_color": "Step title: Plus Jakarta Sans 24px/32px or 20px/28px bold white. Side text 16px/24px in #dbeafe or #dcfce7. Side: diagonal gradient #1e40af to #2563eb, or green #15803d to #16a34a for a topic theme. Active circle: #2563eb or #16a34a with a white number; others white with grey border and grey number. Rows: #eff6ff or #f0fdf4.",
+  "spacing": "Rows: padding 16px, radius 8px, gap 16px; compact version 12px and 12px. Card radius about 16px, 12px in the compact version, shadow 0 20px 25px -5px rgba(0,0,0,0.1). Buttons: 38px tall, padding 8px 16px, radius 8px; previous is outlined in white at 30%, next is white.",
+  "motion": "Circle and button states change over 300ms, and one element on the rail transitions over 500ms, both cubic-bezier(0.4, 0, 0.2, 1); the 500ms element is most likely the progress line filling to the current step. The intro rises 20px while fading in on scroll. The change of panel content was not captured.",
+  "hover": "No hover change measured. Circles and buttons carry a 300ms transition on all properties.",
+  "responsive": "At 390px the card stacks: coloured side first, then the checklist with rows 316px wide and a 12px gap; the compact card grows from 406px to 892px. The rail keeps its circles in one row, 64px tall, which needs horizontal scrolling at twelve steps.",
+  "implementation": "Render all steps as sections and enhance to tabs: a tablist with numbered tabs, one tabpanel, and previous and next buttons that move the same state. Fill the line with a scaleX transform based on index divided by the last index. The hard part is height: panels differ, so animate height only on user action and keep the rail in view when the panel shrinks.",
+  "libraries": [],
+  "customize": "Change the theme hue per topic, step count and tips box. Keep one third to two thirds, a filled current circle and the previous and next pair inside the coloured side.",
+  "a11y_perf": "Name tabs with the step title, not only the number. Disable the previous button on the first step. Announce the new step title. Under reduced motion switch panels at once and fill the line without a transition.",
+  "prompt": "Build a step navigator for a guide with [6] steps. Above it, a centred pill, a 36px/40px bold heading in #111827 and an 18px/28px paragraph. The rail spans 1280px and holds 48px circles joined by a 4px line in #e5e7eb. The current circle is #2563eb with a white 16px number and shadow 0 10px 15px -3px rgba(0,0,0,0.1); completed circles stay filled; coming ones are white with a grey border. The line fills to the current step over 500ms cubic-bezier(0.4, 0, 0.2, 1). Under it place one card with 16px radius and shadow 0 20px 25px -5px rgba(0,0,0,0.1), split one third to two thirds. Left side: gradient from #1e40af to #2563eb, 48px translucent round icon, 24px/32px bold white title, 16px/24px text in #dbeafe, an inset note with white at 10% background, then an outlined previous button and a white next button, 38px tall with 8px radius. Right side: a bold checklist title and rows on #eff6ff with 16px padding, 8px radius, 16px gaps and a round tick icon each. Clicking a circle or button swaps the panel: old content fades out in 150ms, new content fades in with 20px of upward travel in 300ms. At 390px stack the coloured side above the list, use 12px row padding and make the rail scroll sideways with the current circle centred. Arrow keys move between steps. Without script, show every step in order.",
+  "checks": [
+   "Circles, previous and next always show the same step",
+   "Previous is disabled on step 1 and next on the last step",
+   "At 390px the current circle is visible in the rail",
+   "With JavaScript off all steps are readable",
+   "Focus is not lost when the panel content changes"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-steps-ghost-numerals-connector-arrows",
+  "name": "Step cards with ghost gradient numerals and arrow connectors",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react",
+   "framer-motion"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "onboarding in three steps",
+   "quick start guide in documentation",
+   "workflow overview with one endpoint per step"
+  ],
+  "avoid_when": "Avoid when steps can happen in any order; the arrows promise a sequence.",
+  "purpose": "Shows that setup is short and ordered, with enough detail in each card to act on.",
+  "anatomy": "Card top row: large faded two-digit numeral in the step colour and a gradient icon tile on the opposite side. Then title, three to five lines of text and three ticked points. Between cards, a white circular badge with an arrow sits on a thin line in the gap. Documentation variant: four cards, icon left and numeral right, no connectors, or a monospace endpoint chip at the bottom.",
+  "layout": "Three columns of 347px with a 48px gap; the 48px gap holds the connector. Variant: four columns of 266px with a 24px gap, cards 276 to 358px tall. Content width 1136px.",
+  "typography_color": "Numeral Space Grotesk about 60px 700 in a pale gradient of the step colour. Title about 20px 700 #111827. Text Manrope 14px #4b5563. Ticks green. Step colours: blue, cyan, green, plus pink in the four-step variant.",
+  "spacing": "Card padding 24 to 32px, 16 to 24px radius, 1px solid #f3f4f6, soft shadow 0 20px 25px -5px at low alpha in the three-step variant. Connector badge about 48px.",
+  "motion": "Cards reveal from opacity 0 and translateY(20px) in order. In one variant step icons scale from 0 to 1.",
+  "hover": "Documentation variant: border #f3f4f6 to #a5f3fc, a large soft shadow appears and the icon tile scales to 1.1 over 300ms.",
+  "responsive": "At 390px one column of 358px cards with a 24 to 32px gap; connectors are hidden. Three steps take 1662px in total.",
+  "implementation": "Use an ordered list with grid. Draw the connector as a pseudo-element on every card except the last, positioned at the middle of the gap. Put the numeral in CSS counters or real text, not an image. Stretch cards to equal height; the source lets them differ, which makes the arrow row look loose.",
+  "libraries": [],
+  "customize": "Safe: three or four steps, colours, icons. Keep numerals pale (they are texture, not text) and keep connectors only in the three-step version with the wide gap.",
+  "a11y_perf": "Use ol so the order is announced, and mark pale numerals as decorative because their contrast is very low. No library is needed for the connector.",
+  "prompt": "Build a three-step process section. Centre a pill, a 48/48 bold heading with a gradient phrase, and an 18/28 lead. Below, an ordered list as a grid of three 347px columns with a 48px gap in a 1136px container. Each card: white, 24px radius, 32px padding, 1px #f3f4f6 border, soft wide shadow. Top row: a two-digit numeral at 60px bold in a pale gradient of the step colour at left and a 56px gradient icon tile at right. Then a 20px bold title, 14px/22px #4b5563 text and three ticked points with green ticks. Step colours run blue, cyan, green. In the middle of each gap place a 48px white circle with a soft shadow and a cyan arrow on a thin horizontal line, drawn from a pseudo-element on every card but the last. All cards stretch to equal height. Reveal cards one after another from opacity 0 and 20px lower, 100ms apart. Provide a four-column variant for documentation: 266px cards, 24px gap, icon left, numeral right, no connectors, and a hover that tints the border, adds a shadow and scales the icon to 1.1. At 390px use one column and hide connectors. Under reduced motion show everything at once.",
+  "checks": [
+   "The list is an ol and is read in order",
+   "Connectors sit centred in the 48px gaps and disappear at 390px",
+   "All cards in the row have equal height",
+   "The numerals are hidden from assistive technology or duplicated as text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-steps-numerals-in-geometric-shapes",
+  "name": "Four step cards whose numerals sit in different geometric shapes",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "delivery process in four phases",
+   "onboarding overview without icons"
+  ],
+  "avoid_when": "Avoid with more than six cards; there are only four simple shapes, so they start to repeat without meaning.",
+  "purpose": "Gives each step its own mark without drawing icons: the shape makes the steps easy to tell apart while the shared gradient keeps them one set.",
+  "anatomy": "Split section heading. Four equal ruled cards. Each has a solid gradient shape at the top left with a white numeral inside: a circle, a square with one sharp and three round corners, a triangle, a plain square. Then a short title and four lines of text. A second version uses the same idea for six reasons or benefits: smaller shapes, a small dark two-digit index inside, and the shapes repeat in a changing order.",
+  "layout": "Four columns of 315px with 20px gaps, cards 340px tall. Shapes about 88px, the plain square about 70px. Section 1440 x 602px. Six-card version: three columns of 427px with 20px gaps, cards 300px or 280px tall, shapes about 56px.",
+  "typography_color": "Numeral about 48px 600 white. Title Plus Jakarta Sans about 20px 600 #020617. Text Inter about 14px #475569. Shape gradient 125deg #0046e6 to #00c7fd. Card fill #f2f4f6, border 1px #020617. In the six-card version the index is about 14px in #020617.",
+  "spacing": "Card padding 32px, radius 0. About 25px from shape to title and 25px from title to text.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the grid is 2 x 2 with 171px columns and 12px gaps, section 868px tall, heading 28px/30px. The six-card version falls to one column of 355px with 12px gaps.",
+  "implementation": "Make the shapes with border-radius and clip-path on one element. In the triangle move the numeral down by about 10%, because its optical centre is lower than its box centre. Use an ordered list and hide the painted numeral from screen readers if the list already counts.",
+  "libraries": [],
+  "customize": "Change gradient, card fill and text. Keep one shape family and equal numeral size.",
+  "a11y_perf": "White on the light cyan end of the gradient is weak; keep the numeral over the darker part or darken the end stop. No images are needed.",
+  "prompt": "Build a four-step process row. Four equal cards of 315 x 340px with 20px gaps, fill #f2f4f6, 1px #020617 border, radius 0, padding 32px. At the top left of each card place one solid shape about 88px in size with a 125 degree gradient from #0046e6 to #00c7fd and a white numeral of about 48px, weight 600. Use a different shape per step: 1 a circle, 2 a square with three rounded corners and one sharp corner, 3 a triangle, 4 a plain square of about 70px. In the triangle shift the numeral down about 10% so it looks centred. Under the shape: a 20px title, then up to four lines of 14px text in #475569. Above the row put a split heading: title left at 40px/43px weight 600, one sentence right at 16px/27px. No animation and no hover state. At 390px use two columns of 171px with a 12px gap and reduce card padding so text keeps at least 14 characters per line; below 360px use one column. Mark the cards up as an ordered list with [step title] and [step text] placeholders.",
+  "checks": [
+   "The four shapes differ and share one gradient",
+   "Numerals look centred in every shape",
+   "At 390px cards form two columns of equal height rows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-steps-scroll-filled-rail-action-strip",
+  "name": "Five process cards under a rail that fills with scroll, closed by an action strip",
+  "category": "process-steps",
+  "styles": [
+   "bold-color",
+   "corporate"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "swipe",
+   "scroll-snap",
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "css-scroll-driven",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "home-services",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "how a service runs from first call to delivery",
+   "order and delivery steps",
+   "a short onboarding path that ends in a booking"
+  ],
+  "avoid_when": "Avoid with steps that need more than about 25 words each, or when steps can happen in any order.",
+  "purpose": "Shows the whole service in one row and puts the first step one click away.",
+  "anatomy": "Label, heading and side text. A thin white rail with a small white ring node above each card. Five cards: coloured number tile left, \"Step n\" right, title, two or three lines of text; the last card has a tick. Below, a translucent strip with a short title, one line, a white pill button and an outlined pill.",
+  "layout": "Solid section 1440 x 900px, padding 121px and 54px, 1200px container. Five columns of 224px with 20px gaps, cards 268px high. The strip spans the full container under the cards.",
+  "typography_color": "Section #0a56e6, cards #0847c4 with a white 15% ring. Heading white, 28px at phone size and about 46px on desktop, weight 600. Label 15px weight 600 #d6e3ff, body text #d6e3ff. Nodes and rail white.",
+  "spacing": "Cards 24px padding and 24px radius. Rail 2px high; nodes 16px with a 4px ring.",
+  "motion": "The rail grows from scaleX 0 to 1 with scroll, linear. Nodes and cards rise 18px with a fade, also tied to scroll. No timers.",
+  "hover": "Cards declare a lift of 4px and a shadow over 300ms cubic-bezier(0.4, 0, 0.2, 1). The class was read, the state was not measured.",
+  "responsive": "At 390px the section is 844px high. Cards sit in a sideways snap row, each 78% wide, 12px gap, heading 28px/29.68px.",
+  "implementation": "An ordered list in a grid; the rail is one pseudo-element behind the nodes with transform-origin left and a CSS view timeline on the section. The full rail must be the default state, so browsers without scroll timelines show a finished line. On phones hide the rail or draw it per card, because a scroll-filled line does not fit a sideways row.",
+  "libraries": [],
+  "customize": "Change step count (four to six), number tile colours and the two actions. The rail colour must stand out from the section colour.",
+  "a11y_perf": "Use ol and li. The sideways row must be reachable by keyboard, so give it tabindex 0 and a label. #d6e3ff on #0847c4 is 6:1.",
+  "prompt": "Build a full-width process section, background #0a56e6, min-height 900px, padding 121px 0 54px, container 1200px.\n\nHeader: a 15px weight 600 label in #d6e3ff, an h2 in white (46px/49px, weight 600, letter-spacing -1.6px), one sentence in #d6e3ff.\n\nRail: a 2px track in white at 25% across the container, with a white line on top that scales on X from 0 to 1, transform-origin left, driven by the section scroll position (CSS view timeline, linear). Above each card centre sits a 16px white node with a 4px ring in #0a56e6.\n\nSteps: an ordered list, five equal columns, 20px gap. Card: #0847c4, 268px high, 24px padding, 24px radius, inset 1px ring white at 15%. Top row: a 40px rounded number tile in a different tint per card, and \"Step {n}\" at the right in 13px. Then a 20px weight 600 title and up to three lines of 15px text in #d6e3ff. The last card has a tick next to its title. Each card rises 18px with a fade as it enters. Hover: up 4px with a deeper shadow, 300ms.\n\nAction strip, 24px below: white at 10%, 24px radius, 24px padding, one row: short title and one line at the left, a white pill \"{Book step 1}\" and an outlined pill \"{Message us}\" at the right.\n\nAt 390px: h2 28px/30px, the steps become a sideways snap row with cards 78% wide and 12px gaps, the rail is hidden, the strip stacks. Without scroll timelines or with reduced motion the rail is full and cards are visible.",
+  "checks": [
+   "The rail is full when the last card is completely in view",
+   "All five cards have the same height",
+   "At 390px part of the next card is visible",
+   "Without scroll timeline support the rail shows complete"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-steps-three-columns-badge-over-media",
+  "name": "Three steps in columns with a number badge on top and a framed clip at the bottom",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "video",
+   "intersection-observer"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "how-to page that opens with one long video and then sums it up in three steps",
+   "short set-up, run, review flow"
+  ],
+  "avoid_when": "Avoid with more than four steps or with interface details that must be read; a 363px clip is too small for that. Avoid shipping without posters: two of the three clips and the main video were blank in the capture.",
+  "purpose": "Repeats a long explanation as three small steps that can be compared side by side.",
+  "anatomy": "Page title with a gradient product word, one wide video frame, then three equal columns. Each column: round number badge, bold title, two lines of text, framed clip or screenshot. Everything is left aligned.",
+  "layout": "Video frame about 1100px by 523px inside a 1152px container, block 628px high. Steps are a grid of three 363px columns with 32px gaps, 439px high; each media frame is 363px by about 240px. About 128px separates the video block from the steps.",
+  "typography_color": "Page title 35.2px/42.2px, 700, tracking -0.29px, white with an indigo-to-violet word. Badge number white bold on about #4f46e5 to #7c3aed. Step title 24px, 600, white. Text 16px/25.6px #a1a8b3. Page #0f1419, media frame #252a31.",
+  "spacing": "Badge 50px round with shadow 0 4px 15px rgba(79,70,229,0.15). Media radius 12px, main video radius 16px, all with 1px solid #374151 and shadow 0 4px 20px rgba(0,0,0,0.4).",
+  "motion": "Video, title and each step fade and move in over 0.8s ease-out, by opacity and transform. The start offset was not recorded on this page; the same rule on the home page starts 20px lower.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px steps stack in one column, each 389px high, with badge, title and text above a clip about 326px wide. The main video block shrinks to 335px and the title to 24px/28.8px.",
+  "implementation": "Grid with three columns and subgrid rows, so titles, texts and clips line up when a text runs to three lines. Give every clip a poster, fixed aspect-ratio 3/2 and object-fit cover. Load clips when they come near the screen and play only the visible ones.",
+  "libraries": [],
+  "customize": "Change badge hue and media ratio. Keep equal media heights on one line and the badge above the title, not beside it.",
+  "a11y_perf": "Use an ordered list, so the badge number is not the only sign of order. Four videos on one page need preload=\"none\". Offer a text or caption for the main video. Do not hide content without script.",
+  "prompt": "Build a how-to page body on #0f1419, container 1152px. Title [HOW TO USE PRODUCT], left aligned, 35px/42px bold white with the product word in a gradient #6366f1 to #a855f7. 48px below, one main video at 1100px by 523px with a poster, 16px radius, 1px solid #374151, shadow 0 4px 20px rgba(0,0,0,0.4) and visible controls. After 128px an ordered list as a grid of three equal columns, 32px gap. Each item, left aligned: a 50px circle with a gradient #4f46e5 to #7c3aed, white bold 18px number and shadow 0 4px 15px rgba(79,70,229,0.15); 16px below, [STEP] at 24px/32px weight 600 white; 8px below, up to two lines at 16px/25.6px #a1a8b3; 24px below, a 363px by 240px frame in #252a31, 12px radius, 1px #374151 border, with a muted looping clip of at most 8 seconds. Use subgrid so all clips start at the same height. Reveal each item once: opacity 0 and 20px lower to rest in 600ms ease-out when 20% is visible, 80ms apart. Show the poster until a clip can play. At 390px use one column, title 24px/29px, 48px between steps and clips at full column width. Under reduced motion there is no reveal and clips stay on their poster with a play button.",
+  "checks": [
+   "All three clips start at the same y position at 1440px",
+   "No frame is empty while a clip loads",
+   "Steps are an ordered list",
+   "At 390px each step is one column with the clip last"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/howtouse",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-steps-zigzag-badge-clip-hairlines",
+  "name": "Alternating how-to steps with number badge, short clip and centred hairlines",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "technical"
+  ],
+  "interactions": [
+   "play-media"
+  ],
+  "animations": [
+   "video-loop"
+  ],
+  "tech": [
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "install, sign in, configure, run guides",
+   "onboarding page for a browser extension"
+  ],
+  "avoid_when": "Avoid when steps need more than two lines of text or code; use a documentation layout instead. Avoid mixing videos with native controls and still images, as the source does; choose one.",
+  "purpose": "Turns setup into four small visible actions so the visitor sees how little work is needed.",
+  "anatomy": "Centred heading. Four rows. Each row: gradient number badge, bold title and one or two lines on one side; a recording or screenshot on the other. Sides swap on every row. A short centred hairline separates rows. A second page uses the same rows for three steps, with a small pill button under the first text.",
+  "layout": "Surface band in #1e2328, container 1152px. Rows are 349px to 370px high in two equal columns; media is 552px to 560px wide at about 16:9. Row starts are about 460px to 480px apart. Hairlines are about 690px wide, 60% of the container. Text is vertically centred to the media.",
+  "typography_color": "Heading about 38px bold white with a gradient phrase. Step title 24px/32px, 600, white. Text 17px/25.5px #a1a8b3. Badge about #6366f1 to #a855f7 with a white bold number.",
+  "spacing": "Badge 50px with a 16px gap. Media radius about 8px. About 50px above and below each hairline, 1px solid #374151.",
+  "motion": "Clips play in place (one showed a 6 second length). No scroll reveal was measured on this page.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px every row is one column in the same order: badge and text first, media below at full width, row height about 450px. The hairline keeps its 60% width.",
+  "implementation": "Keep text first in the HTML for all rows and swap sides with order on even rows at 900px and up. Set width, height and a poster on each clip. Pause clips outside the viewport.",
+  "libraries": [],
+  "customize": "Change number of steps from three to five, media ratio and accent. Keep the alternation, the equal columns and the short hairline.",
+  "a11y_perf": "Reading order must stay 1 to 4 for keyboard and screen readers, so never reorder the HTML. Add a text description for silent clips. Lazy-load media and respect reduced motion by showing the poster.",
+  "prompt": "Build a four-step setup guide on a #1e2328 band. Centred heading 38px/47px bold white with one gradient phrase, 64px above the first row. Container 1152px. Each step is a grid of two equal columns with a 32px gap, items centred vertically. Text side: a flex row with a 50px circular badge, gradient #6366f1 to #a855f7, white bold number, 16px gap, then title [ACTION] at 24px/32px weight 600 white and one or two lines at 17px/25px #a1a8b3. Media side: a 560px wide 16:9 clip of at most 8 seconds, muted, looping, 8px radius, with a poster and no native controls; add one small pause button. Odd rows put text left, even rows put text right by CSS order only; the HTML always has text before media. Between rows draw a centred 1px #374151 line, 60% of the container width, with 48px above and below. Play a clip only when half of it is visible. At 390px use one column: badge and text, then media at full width; keep the same line. Under reduced motion show the poster. End the list with the same install action as the hero.",
+  "checks": [
+   "HTML order is step 1 to 4 with text before media",
+   "Media alternates sides at 1440px",
+   "At 390px text always comes before its media",
+   "Only visible clips play",
+   "All media have the same ratio"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/indeed-auto-apply-bot",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/download-extension",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-stitched-line-drawn-by-scroll-three-stops",
+  "name": "Three steps under a stitched line that is sewn across the page by scrolling",
+  "category": "process-steps",
+  "styles": [
+   "handcrafted",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "gsap",
+   "scrolltrigger",
+   "css-scroll-driven",
+   "react"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "home-services",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three production or service stages",
+   "short process in a craft brand"
+  ],
+  "avoid_when": "Avoid with more than five steps on one line or when visitors must act between steps.",
+  "purpose": "Shows a short sequence and hints at the craft through one moving line.",
+  "anatomy": "Label and one-line heading with its second half in gold. A horizontal thread-like line made of short dashes with a small ring node at the start of each column. Under each node: \"Step 01\", a heavy capital title and two lines of text.",
+  "layout": "Section 1440 x 900px, content 1342px wide, three equal columns in a 222px high block. Nodes sit at the left edge of each column, not in its centre. The line runs past the last node to the right margin.",
+  "typography_color": "Heading Mona Sans condensed 95px/81.7px 860 capitals. Step label 12.5px 500 at 50 percent #1c1915. Step title about 40px 860. Text 15px/24px at 65 percent. Line and nodes #b8904f on #e8e1d5.",
+  "spacing": "Line to labels about 80px. Node about 24px, filled centre about 8px.",
+  "motion": "The dashed line grows with scaleX from 0 to 1, tied to scroll (0.222, then 0.556 were recorded). Each node scales from 0 to 1 when the line reaches it. The block rises 28px over 800ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the line is vertical at the left margin, nodes sit on it and the texts stand to its right. Heading 44px/38px.",
+  "implementation": "Do not scale a dashed background, because the dashes stretch. Reveal a fixed dashed line with clip-path inset from the right, driven by a view timeline or ScrollTrigger scrub. Fire the nodes at 0, 33 and 66 percent.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "used by the source for the scrubbed line; animation-timeline: view() covers it with a static fallback"
+   }
+  ],
+  "customize": "Dash length, line colour and texts are free. Keep left-aligned nodes and three to four steps.",
+  "a11y_perf": "Use an ordered list. All texts stay visible at any scroll position; only the line and nodes move. Show the full line under reduced motion.",
+  "prompt": "Build a three-step process section on #e8e1d5, 900px high at 1440px, page margin 49px. Top: a 12.5px label and a one-line heading in heavy condensed capitals, 95px/82px, first half #1c1915, second half in a #b8904f to #8e6b3d gradient. Below runs one horizontal stitched line across the full 1342px: dashes 12px long, 6px gaps, 2px thick, colour #b8904f. Three ring nodes, 24px with an 8px filled centre, sit on the line at the left edge of three equal columns. 80px under the line each column has \"Step 01\" in 12.5px at 60 percent ink, [step title] in 40px heavy capitals and two lines of 15px/24px text, maximum 300px wide. While the section scrolls from 80 percent to 40 percent of the viewport, reveal the line from left to right with clip-path (never scale it, so dashes keep their length) and scale each node from 0 to 1 when the line reaches it. Scrolling back reverses the effect. Texts do not depend on scroll. At 390px turn the line vertical at the left margin, place the nodes on it and the texts 40px to its right, heading 44px/38px. Mark it up as an ordered list and show the finished line under reduced motion.",
+  "checks": [
+   "Dashes keep their length while the line grows",
+   "Nodes appear exactly when the line reaches them",
+   "Texts are readable before the line is complete",
+   "At 390px the line is vertical"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-storyboard-five-beats-with-people",
+  "name": "Storyboard row: five beats of one story, each told by a person",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "bold-color",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "stagger",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "software used by several roles during one process",
+   "service journey from first contact to report"
+  ],
+  "avoid_when": "Avoid when one role does everything; the faces would repeat without a reason.",
+  "purpose": "Follows one record through the day and shows what each role gets from it, which feature lists cannot do.",
+  "anatomy": "Eyebrow, headline and one line. Then five equal cards in one row. Card: caps time label at the left and a pale big number at the right, a round photo with a first name, and four to six lines that say what this person does at that moment. A simpler version for three phases drops the person and uses a title.",
+  "layout": "Five columns of 232px with 18px gaps in 1232px, cards 247px tall. Three-phase version: 397 x 188px with 20px gaps. Section 1280 x 591px.",
+  "typography_color": "Time label Poppins 12px 700 caps, tracking about 1.2px, #a4520a. Number about 18px 800 in a pale orange. Name 15px 700 #0b132a. Text 14px/23px #3a4560. Card white, three-phase card #fff7ef, line 2px #0b132a.",
+  "spacing": "Padding 20px, radius 20px. Photo about 44px with a 2px ink ring. About 14px between the parts.",
+  "motion": "Cards fade in one after another on scroll; timing was not measured. Use 60 to 80ms steps and 400ms per card.",
+  "hover": "The card class moves -1px on both axes and shows the hard shadow 6px 6px 0 #0b132a.",
+  "responsive": "At 390px one card per row, full width, about 195px tall each.",
+  "implementation": "An ordered list in a five-column grid. Between 700 and 1100px use a scroll-snap row instead of two columns, so the order stays clear. The pale number is decoration; the list already counts.",
+  "libraries": [],
+  "customize": "Change roles, times and count from three to six. Keep time label first and one voice per card.",
+  "a11y_perf": "Pale numbers fail contrast, so do not rely on them. Use photos with consent, or initials. Content must be visible without the scroll effect.",
+  "prompt": "Build a storyboard row that follows one [record] through five moments. Container 1232px; eyebrow, headline at 44px/48px weight 800 on two lines, one 16.5px sentence. Then an ordered list with five equal cards of 232 x 247px and 18px gaps. Card: white, 2px #0b132a border, radius 20px, padding 20px. First line: a 12px caps time label such as \"[Before the call]\" in burnt orange at the left and a pale orange two-digit number at the right. Second line: a 44px round photo with a 2px ring and [first name or role] at 15px bold. Then four to six lines at 14px/23px in #3a4560 about what this person sees or does now. Hover: the card moves 1px up and left and gets a hard shadow 6px 6px 0 within 150ms. When the row enters the view the cards fade in and rise 10px, 70ms apart, 400ms each, once. From 700 to 1100px make it a scroll-snap row with 260px cards; at 390px stack the cards at full width. A second variant has three wider cards of 397 x 188px on #fff7ef with a title in place of the person.",
+  "checks": [
+   "All five cards fit in one row at 1440px",
+   "The order is clear at 390px and at 800px",
+   "Cards are visible when scripts are off"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-three-cells-ink-gap-outlined-box",
+  "name": "Three steps in one boxed row with 3px ink lines made from the grid gap",
+  "category": "process-steps",
+  "styles": [
+   "swiss-grid",
+   "editorial",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "general",
+   "home-services",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three-step explanation on a product page",
+   "short instruction block right after an interactive demo"
+  ],
+  "avoid_when": "Avoid with more than four steps or with texts of very different length; empty cell space becomes visible inside the heavy lines.",
+  "purpose": "Answers how it works in one look and stays quiet between two louder sections.",
+  "anatomy": "Condensed title at the left, then one outlined box split into three equal cells. Each cell: number, step title in condensed type, one or two lines of serif text. The lines between cells and the outer frame have the same weight.",
+  "layout": "Section 722px high with 158.4px padding above and below. Grid of three 435.7px columns with a 3px gap inside a 1319px box, cell height 267px, content aligned to the top left.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Number: League Gothic about 84px #121212. Step title: League Gothic 54.4px/51.1px. Text: Source Serif 4 17px/26.35px #34332f. Cells #eae9e4 with grain, lines #121212.",
+  "spacing": "Cell padding 32px, outer border 3px, gap 3px, radius 0. About 60px between the title and the box.",
+  "motion": "Static, except that the shared section title slides its colour copies into register on scroll.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the grid is one 348px column with the same 3px gap and frame, section height between 826px and 852px, padding 88px, title 44.8px/40.3px.",
+  "implementation": "Set the grid background to the line colour, the gap to 3px and an opaque background on each cell. The lines are then always complete, in one column or three, with no border rules per cell. Use an ordered list.",
+  "libraries": [],
+  "customize": "Safe: line weight from 1px to 4px, number size, cell colour. Keep gap and outer border equal and keep numbers at the top left of each cell.",
+  "a11y_perf": "Use ol and li, and hide the printed number from the accessibility tree if the list already numbers itself. Cells need an opaque ground, or the line colour shows through the text.",
+  "prompt": "Build a three-step block on paper #eae9e4. Padding 158px above and below, content 1319px. At the top left a condensed title [How it works] at 84px/76px, #121212, about 60px above the box. The box is an ordered list laid out as a grid of three equal columns with a 3px gap; its background and its 3px outer border are #121212, and each cell has the paper colour as an opaque ground, so the gaps appear as solid ink lines of exactly the same weight as the frame. Cells are about 436px by 267px with 32px padding and square corners. In each cell, aligned to the top left: the number in the condensed face at about 84px, a step title in the same face at 54px/51px (34px on phones), and one or two lines of serif text at 17px/26px in #34332f. No icons, no arrows, no shadow, no hover effect. At 390px the same grid becomes one 348px column and keeps the 3px gap, so horizontal lines separate the steps; the title drops to 45px/40px and the section padding to 88px. Cells take the height of their content on phones and equal heights on desktop. Hide the printed number from screen readers when the list already gives the order.",
+  "checks": [
+   "Frame and inner lines have the same weight at 1x and 2x",
+   "All three cells have equal width and height at 1440px",
+   "At 390px the cells stack and the lines between them stay 3px",
+   "The steps are marked up as an ordered list"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-three-circles-dashed-wave-connector",
+  "name": "Three round step icons joined by a dashed wave line",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "playful",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three easy steps on a landing page",
+   "light process section between two heavy card sections"
+  ],
+  "avoid_when": "Avoid with more than four steps; the wave gets cramped.",
+  "purpose": "Says \"it is quick\" with little text and one friendly line.",
+  "anatomy": "Centred tag, serif title, button and two tick notes above the steps. Then one row: three solid accent discs with white line icons, each inside a thin outer ring, a small numbered dot on the ring at the upper left, and a dashed line that dips and rises between the discs. Under each disc a small serif title and two centred lines.",
+  "layout": "Section 543px high. Grid of three 413.3px columns, 20px gap; the line is one SVG of 1280x128px behind the first row. Discs about 78px, rings about 100px.",
+  "typography_color": "Discs #de6c33, icons white. Ring and dashes pale grey #dcd9d6. Step titles serif about 16px #22201d. Text 13.5px/22.3px #84827f. Title serif 42px/50px.",
+  "spacing": "Button 169x47px, padding 10px 30px, radius 50px. About 70px between notes and discs, about 24px from disc to title.",
+  "motion": "Static.",
+  "hover": "Button background eases over 500ms.",
+  "responsive": "At 390px one 351px column with 44px gaps, 1043px high; the wave line is dropped.",
+  "implementation": "Place one SVG path with stroke-dasharray behind a three-column grid and let the white ring ground cover the line at each disc. Use preserveAspectRatio none with vector-effect non-scaling-stroke so the dashes keep their weight at every width.",
+  "libraries": [],
+  "customize": "Icons, accent and wave depth are free. Keep equal discs, a line that ends under the rings and at most two lines of text.",
+  "a11y_perf": "Use an ordered list and hide the line. #84827f text at 13.5px is about 3.8:1 on white: darken it to #6b6967.",
+  "prompt": "Build a three-step section on white in a 1280px container. Centre an outlined capitals tag, a serif title 42px/50px in #22201d, a filled pill button 169x47px and two notes with outline ticks. About 70px lower, an ordered list in three equal columns with 20px gaps. Each step starts with a 78px solid disc in #de6c33 holding a 28px white line icon, centred in a 100px white circle with a 1px #dcd9d6 ring; a 20px white dot with a 1px border sits on the ring at the upper left and shows the step number. Behind the discs runs one dashed line in #dcd9d6, 1.5px, drawn as an SVG path across all columns; between two discs it dips about 24px and comes back up, and the white circles cover it where it passes. Under each disc, 24px lower, a 16px serif title and two centred lines of 13.5px/22px text in #6b6967, no wider than 240px. No motion is needed; if you add some, draw the line once from left to right over 900ms when the row enters the view, and skip it under reduced motion. At 390px stack the steps with 44px gaps and remove the line. Hide the line and the icons from screen readers.",
+  "checks": [
+   "The dashed line is hidden behind the white circles",
+   "Dashes keep the same weight at 1024px and 1440px",
+   "Steps are an ordered list",
+   "At 390px no line is visible and steps are stacked"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-three-step-cards-with-click-through-demo",
+  "name": "Three outlined step cards followed by a framed click-through demo",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "set-up explanation for a self-service product",
+   "page where the steps should be proven with the real interface"
+  ],
+  "avoid_when": "Avoid when the steps need more than two lines each; use a guide page.",
+  "purpose": "First explains the task in three short cards, then shows the same task in a clickable copy of the product.",
+  "anatomy": "Outlined capitals tag, serif title, grey line. Three equal cards: tinted step pill, tinted icon tile, small serif title, two or three grey lines. Below: a product frame, either directly under the cards or after a second small head, with an embedded interactive walkthrough. Then one button and two tick notes.",
+  "layout": "Container 1280px. Grid of three 413.3px columns, 20px gap, card height 238 to 283px by text length. Demo frame about 1025px wide in the short version and 1280px in the full version. The whole section is 1049 to 1431px high.",
+  "typography_color": "Tag: 12px/16px capitals #777573 in a 1px box. Title: serif 42px/50px weight 400, tracking -0.4px, black. Sub line 18px/26px #777573. Step pill about 11px capitals #de6c33 on #fbeee6. Card title serif about 18px. Card text about 14.5px #777573.",
+  "spacing": "Cards: padding 24px, radius 24px, border 1px #dcd9d6, shadow 0 1px 2px #222525 at 4%. Icon tile about 44px, radius 12px, border 1px #f7dbc9, fill #fbeee6. Button 193x51px, radius 5px.",
+  "motion": "Static.",
+  "hover": "Button darkens from #de6c33 to #d64700. No card hover was measured.",
+  "responsive": "At 390px the grid becomes one 351px column with 20px gaps, the title drops to 28px/36px and the demo frame shrinks to the column width under the cards.",
+  "implementation": "Plain CSS grid with an ordered list. Load the walkthrough as a poster image with a start button and mount the iframe on click, because embeds of this kind are heavy. Give the frame a fixed ratio. On phones open the walkthrough full screen; at 351px width it is not usable inline.",
+  "libraries": [],
+  "customize": "Icons, tint and texts are free. Keep three cards, one tint for pill and tile, and the demo in the same section.",
+  "a11y_perf": "Use an ol so the order is announced. Title the iframe and offer a text or video alternative. The capture shows large empty frames while the embed loads; a poster avoids that.",
+  "prompt": "Build a how-it-works section on white with 30px vertical padding in a 1280px container. Centre an outlined capitals tag (12px, #777573, 1px box), a serif title 42px/50px, tracking -0.4px, black, and one grey line 18px/26px. Then an ordered list of three equal cards in columns of 413px with a 20px gap: white, 1px #dcd9d6 border, radius 24px, 24px padding, almost no shadow. Each card holds a tinted pill with its step number (11px capitals #b9501f on #fbeee6), a 44px icon tile in the same tint with radius 12px, an 18px serif title and two or three lines of 14.5px text #6b6967. Below, 60px lower, a second small head and a product frame, 1280px wide, radius 16px, with a slim window bar and three dots. The frame first shows a poster with a clear start button; a click mounts an interactive walkthrough in the same fixed ratio. End with a filled button 193x51px, radius 5px, and two notes with outline ticks. At 390px use one column with 20px gaps, a 28px title, and open the walkthrough full screen. No motion. Titles stay on one line in the cards where possible.",
+  "checks": [
+   "Cards have equal width and height at 1440px",
+   "The demo loads only after a click",
+   "The frame keeps its size while loading",
+   "Steps are an ordered list in the markup",
+   "At 390px cards are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/international-phone-number",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/ai-voice-agent/emotion-recognition",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/uk-toll-free-number",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-three-steps-timed-story-bars-dark",
+  "name": "Three steps on a dark band with story-style timer bars",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "crossfade"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three short setup steps",
+   "a compact how-it-works between larger sections"
+  ],
+  "avoid_when": "Avoid with long step text, because dimmed steps are harder to read.",
+  "purpose": "Leads the reader through three steps in order without scrolling.",
+  "anatomy": "Dark band with a heading and three columns. Each column is a button: thin track bar, step title, one or two lines. The active step has a yellow filling bar and full-strength text; the rest are dimmed.",
+  "layout": "Section 1440 by 484px. Three columns of 437px, 24px gap, each 144px high.",
+  "typography_color": "Heading 58.24px/61.15px weight 500, white on #241e20. Step title 26px weight 500, text 15.5 to 19px. Track rgba(255,255,255,0.14), fill #f2d32e.",
+  "spacing": "Section padding 115.2px 0. Bar about 6px high with round ends.",
+  "motion": "Bar fills by scaleX from 0 to 1 over 900ms cubic-bezier(0.76, 0, 0.24, 1); step text goes from opacity 0.35 to 1 in 500ms ease, one step after the other.",
+  "hover": "The step track goes from 14 to 34 percent white. The duration was not captured; about 200ms suits it.",
+  "responsive": "At 390px it is one column with 32px gaps, 658px high, padding 72px.",
+  "implementation": "Set a transform origin at the left and start the sequence once with an intersection observer. Clicking a step makes it active. Leave all steps at full opacity at the end.",
+  "libraries": [],
+  "customize": "Change text and fill colour. Keep three steps and end in a fully readable state.",
+  "a11y_perf": "Raise the dimmed text to at least 0.6 opacity: 0.35 fails contrast. Use an ordered list with buttons only if a click does something.",
+  "prompt": "Build a dark how-it-works band, background #241e20, 115px vertical padding, 1360px inner width. A 58px white heading, weight 500, sits above an ordered list of three equal columns, 437px wide with 24px gaps. Each step starts with a 6px round-ended track in 14 percent white, then a 26px title, then up to two lines at 16px. When the band enters the viewport, run the steps in order: the accent fill, #f2d32e, grows from left to right by scaleX over 900ms with cubic-bezier(0.76, 0, 0.24, 1), and the text of that step rises from 60 percent to full opacity over 500ms. When one bar is full, the next starts. After the last one everything stays at full strength. Clicking a step restarts from that step, and hovering a step lightens its track to 34 percent white in about 200ms. At 390px stack the three steps with 32px between them and keep the bars. Under reduced motion show all bars full and all text at full opacity from the start. Do not add numbers or icons; the bars carry the order.",
+  "checks": [
+   "After the sequence all three steps are fully readable",
+   "The sequence runs once",
+   "Steps form an ordered list",
+   "At 390px steps are stacked"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "process-vertical-rail-nodes-fill-with-water",
+  "name": "Six-step rail where a dashed water line runs down and each node fills",
+  "category": "process-steps",
+  "styles": [
+   "playful",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "draw-svg",
+   "slide",
+   "float-loop"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "svg",
+   "intersection-observer"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "manufacturing",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "fixed routine with five to eight short steps",
+   "about page of a service with a clear order of work"
+  ],
+  "avoid_when": "Avoid for fewer than four steps or when steps can happen in any order.",
+  "purpose": "Makes a routine easy to follow: the line shows how far you are and the counter repeats it in numbers.",
+  "anatomy": "Tinted rounded panel in two columns. Left, sticky: title, one line, a large counter \"2 of 6\". Right: vertical rail with six round nodes, each with an icon; beside each a title and a sentence. The line between nodes is a dashed water stream. Bubbles and a wave mark float in the panel.",
+  "layout": "Panel 1200px wide, about 950px high, inside a 1440x1085px section. Step column 601px, each step 147px high with 44px padding-bottom. Side column sticky at top 112px. Nodes about 50px across.",
+  "typography_color": "Title 49.6px/53.6px weight 500, tracking -1.4px, #0c2340. Counter number about 32px weight 500 #094e8f with 15px \"of 6\". Step title 18px weight 500 #0c2340, text 16px/26.4px #46566b. Panel #eaf5fc, water #02acf1, active ring #f6a71c, idle ring #c8d5e2.",
+  "spacing": "Panel radius 32px, padding about 56px. Node border 2px, white inside. Rail line about 6px wide.",
+  "motion": "Line height follows scroll with a 200ms linear transition. When it reaches a node, water inside rises over 0.9s cubic-bezier(0.16,1,0.3,1), the ring colour changes and the node scales to 1.12 over 0.45s. Bubbles rise in 9 to 13s loops; the wave mark sways over 6s.",
+  "hover": "Hovering a step scales its node to 1.12, turns the ring amber and raises its water, the same as the active state.",
+  "responsive": "At 390px the title sits above the rail, not sticky; panel spans 350px, 1310px high in total; nodes stay at the left with text at their right.",
+  "implementation": "Compute the active index from step positions at about 55% of the viewport height. Set --fill in pixels on the rail and let the line be a masked element with a repeating dash background that moves for the stream effect. Water in a node is a circle-clipped child moved by translateY from 100% to 0. A view timeline can drive the line without script.",
+  "libraries": [],
+  "customize": "Icons, copy and number of steps are free. Keep one line, one active ring colour and the numeric counter.",
+  "a11y_perf": "Ordered list with real headings. The counter is a duplicate, so hide it from screen readers. Steps must be readable before activation: do not lower their contrast too far. Stop the stream and bubbles under reduced motion and show all nodes filled.",
+  "prompt": "Build a six-step process panel: 1200px wide, radius 32px, tint #eaf5fc, 56px padding, two columns. Left column, sticky at 112px: title at 49.6px medium [process title], a 16px line and a counter, [2] at 32px plus \"of 6\" at 15px, that follows the active step. Right column 601px: an ordered list on a vertical rail. Each step is 147px high: a 50px white circle with 2px pale border and an icon, then an 18px title and a 16px grey sentence. A 6px aqua line made of dashes runs down the rail with scroll, its dashes drifting slowly like water. When the line reaches a node, water fills the circle from below in 0.9s with cubic-bezier(0.16, 1, 0.3, 1), the ring turns amber and the node scales to 1.12; finished nodes stay filled with a normal ring. Hovering a step previews the same state. Add two or three outline bubbles rising in 9 to 13s loops behind the text. At 390px put the title above, remove sticky, keep nodes left. Under reduced motion show a full line, filled nodes and no loops.",
+  "checks": [
+   "The counter matches the highlighted node",
+   "The line end and the active node arrive together",
+   "All step texts are readable without scrolling effects",
+   "At 390px nodes and text stay side by side without overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "process-visit-stops-sticky-title-lit-rail",
+  "name": "Visit itinerary with a sticky title and a rail of stops that light up beside photos",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "corporate",
+   "photo-led"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "nextjs",
+   "intersection-observer"
+  ],
+  "industries": [
+   "manufacturing",
+   "real-estate",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "booking-service",
+   "real-estate"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "factory or site visit explained before booking",
+   "guided tour or onboarding day"
+  ],
+  "avoid_when": "Avoid for abstract steps without a place or photo.",
+  "purpose": "Tells a visitor exactly what a visit covers, in the order it happens, and leaves the booking action in view.",
+  "anatomy": "Dark section. Left: title, short text and a white button that stay while the list scrolls. Right: ordered stops; each has a numbered node on a vertical line, a title, a short text and a photo at the right.",
+  "layout": "Left column sticks at top 154px. List 763px wide, six stops of 220px with 86px gaps; photos about 330x220px. Section 1440x2119px.",
+  "typography_color": "Title Archivo 59px/59px weight 600, tracking -1.77px, white. Lead 22px/34px #a9bacf. Stop title about 21px weight 600 white, text 14px #a9bacf. Active node #0a88d8. Section #071833.",
+  "spacing": "Section padding 115px. Nodes about 48px round with a 1px border; line 1px. Photos 6px radius. Button 162x42px, radius 6px.",
+  "motion": "Node and line of a reached stop turn azure over 600ms. Each photo settles from scale 1.14 to 1 in 1.9s, cubic-bezier(0.22,1,0.36,1).",
+  "hover": "Button: a dark fill rises from its lower edge in 500ms.",
+  "responsive": "At 390px the title is on top and not sticky, the rail moves to the left edge with text above photo, stops are 350px wide with 48px gaps, section 2667px high, title 33.6px.",
+  "implementation": "Use position sticky with align-self start on the head. Mark stops as reached with an IntersectionObserver whose line sits at 55 percent of the height. Draw the line per stop, not as one element, so each part can change colour.",
+  "customize": "Number of stops and photos. Keep one photo per stop at one ratio.",
+  "a11y_perf": "Use an ordered list. Text must be readable before a stop is active. Skip the photo settle for reduced motion. Load photos lazily with a blurred placeholder.",
+  "prompt": "Create a visit itinerary section on #071833 with 115px vertical padding and a 1328px container. Left column, about 400px: a 59px/59px weight 600 white title with -1.8px tracking, one 22px/34px paragraph in #a9bacf and a white 162x42px button with 6px radius. This column sticks 154px below the top of the window while the right column scrolls. Right column, 763px: an ordered list of six stops, each 220px high with 86px between them. A stop has a 48px round node with its number on a 1px vertical line, a 21px weight 600 title, a 14px text of up to three lines, and a 330x220px photo with 6px radius at the right. When a stop reaches 55 percent of the window height, its node fills with azure #0a88d8, gets a soft glow, and the line below it turns azure, all in 600ms; earlier stops stay lit. Each photo settles from scale 1.14 to 1 inside its frame in 1.9 seconds with cubic-bezier(0.22,1,0.36,1). At 390px place the title above the list, not sticky, stack photo below text and use 48px gaps with a 34px title. With reduced motion show all stops lit and photos at rest.",
+  "checks": [
+   "The left column stays visible until the last stop",
+   "Reached stops stay lit when scrolling on",
+   "Photos do not leave their frames while scaling",
+   "At 390px nothing in the section is sticky"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/events",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-chain-cards-with-travelling-lead",
+  "name": "Product chain of linked cards with a lead that travels along the line",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade-up",
+   "stagger",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "agency",
+   "manufacturing"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "showing how separate products work together",
+   "data flow from first contact to payment"
+  ],
+  "avoid_when": "Avoid if the products are independent; the line promises an order.",
+  "purpose": "Explains a product family as one path, so each product has a clear place in the customer journey.",
+  "anatomy": "Heading and sentence. A thin line runs across the section behind the top of the cards and a short bright segment moves along it. Five equal cards: dark hexagon icon, small \"01 · find\" label with a verb, product name, one line of description, and a \"see product\" link with an arrow at the bottom.",
+  "layout": "Five columns of 248px with 20px gap, card 248x256px. Section 621px high with 99px vertical padding.",
+  "typography_color": "Name about 21px w680 #0b0f15. Label Inter about 10px w550 uppercase #056f7d. Text about 14.5px #343b46. Card #faf9f6 on #f2f0ea.",
+  "spacing": "Card padding 22px, radius 18px, 1px rgba(11,15,21,0.1). Icon about 36px.",
+  "motion": "The moving segment runs from translateX(-100%) to 0 in 7s linear, infinite. Cards enter 28px from below over 1.05s cubic-bezier(0.16, 1, 0.3, 1) with a stagger.",
+  "hover": "Card lifts 3px and takes a stronger border rgba(11,15,21,0.19) and a soft shadow over 0.6s cubic-bezier(0.16, 1, 0.3, 1); the icon turns #0aa2b5 with a #04161a glyph over 0.4s; the link underline grows over 0.5s. A hidden 8px strip under the card keeps the pointer inside while it lifts.",
+  "responsive": "At 390px the cards stack in one 350px column with 16px gap, the line turns vertical and the segment moves down (translateY(-100%) to 0). Section height 1430px.",
+  "implementation": "One absolute line with overflow hidden and a gradient child of full width. Use cards as links. Switch line direction with a media query and a second keyframe. The 8px ::after strip prevents hover flicker at the lower edge.",
+  "libraries": [],
+  "customize": "Card count (3 to 6), verbs and line colour. Keep verbs in order and one line for all cards.",
+  "a11y_perf": "Use an ordered list. The line is decoration. The loop has low contrast and can stay, but stop it under reduced motion.",
+  "prompt": "Build a product chain section on #f2f0ea with 99px vertical padding. Heading at 53px weight 700 at the left and one sentence. Below, an ordered list of five linked cards in five equal columns (248px at a 1320px shell) with 20px gap. Card: 256px high, fill #faf9f6, 22px padding, radius 18px, 1px rgba(11,15,21,0.1) border. Content: a dark hexagon icon of 36px, a label such as \"01 · Find\" at 10px uppercase in #056f7d, the product name at 21px weight 680, one or two lines at 14.5px in #343b46, and \"See product\" with an arrow at the bottom. A 1px line runs behind the cards at icon height across the full width; a bright accent segment travels along it from left to right in 7s linear, without end. Cards rise 28px and fade in over 1.05s cubic-bezier(.16,1,.3,1), 80ms apart. On hover a card lifts 3px over 600ms, its border darkens to rgba(11,15,21,0.19) with a soft shadow, and the icon turns #0aa2b5 with a #04161a glyph over 400ms; add an invisible 8px strip under the card so the hover does not flicker. At 390px stack the cards with 16px gap, turn the line vertical and let the segment move down. Under reduced motion show a still line.",
+  "checks": [
+   "Cards are read in process order",
+   "Hover at the lower card edge does not flicker",
+   "At 390px the line is vertical",
+   "The moving segment never covers card text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-detail-included-list-beside-drawn-route",
+  "name": "What is included card beside a dotted route with four stops from question to aftercare",
+  "category": "process-steps",
+  "styles": [
+   "handcrafted",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "svg",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "travel-logistics",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "second section of a detail page that must explain what happens after the enquiry",
+   "delivery or booking flow with three or four stops"
+  ],
+  "avoid_when": "Avoid when the process has more than five steps or needs long instructions per step.",
+  "purpose": "Answers two buying doubts side by side: what do I get, and what happens next.",
+  "anatomy": "Left: paper card inside a wide tinted frame with a title, four rows with square tick tiles and a sign-off line with a round seal. Right: title and one muted line, a gently waving dotted line with four outlined icon circles and labels, a small round item photo that rides on the line, and a two by two grid with an explanation for each stop.",
+  "layout": "Section 1440 x 828px, padding 54px 46px. Card about 535px wide with a frame of about 14px. Right column about 650px. Explanation grid two columns of 302px, gap 27px 46px, cells 111px high. A three-stop version sits in the visit section with a 768px-wide text column.",
+  "typography_color": "Title General Sans 49.6px/50.6px 300, tracking -1.74px, #2b2420. Included rows about 22px. Step title 17.95px 500, step text 14px/19px #7a6758. Dots and circles #2b2420 on #f3f0ea; frame and tick tiles #e6ded2.",
+  "spacing": "Card padding about 45px, row gap about 28px, circles about 48px, radius 0 on cards.",
+  "motion": "A round photo of about 45px rides on the route: one capture shows it beside the first stop, a capture of the three-stop version shows it at the last stop. What drives it, scroll or time, and how long it takes were not measured; linking it to the section scroll is a suggestion.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, gap 25px: card first, then the route at full width with labels below the circles, then the four explanations as one list. Section 1345px high, title 32px/33px.",
+  "implementation": "Draw one SVG path with stroke-dasharray for round dots and stroke-linecap round. Move the photo with offset-path using the same path data and a CSS view timeline or one Web Animations call. Place circles in HTML at fixed percentages so labels stay real text.",
+  "libraries": [],
+  "customize": "Icons, number of stops (three to five) and the rider picture are free. Keep the shallow wave and one line weight.",
+  "a11y_perf": "Render the stops as an ordered list and hide the drawing from assistive technology. Under reduced motion park the photo at the first stop.",
+  "prompt": "Build a two-part section, 828px high at 1440px, page padding 46px, background #f3f0ea. Left, about 535px wide: a card with a 14px frame in #e6ded2, padding 45px, title \"What comes with [item]\" at 50px/51px weight 300, tracking -1.7px, then four rows of about 22px text with 28px square tick tiles in #e6ded2, and a small sign-off line with a round seal at the bottom. Right, about 650px wide: title \"[Item] route\" in the same style, a muted line, then a dotted SVG path that waves gently through four outlined 48px circles with line icons; label each circle below ([Ask], [Visit], [Home], [After]). A 45px round photo of the item fades in at the first stop and travels along the path to the last stop as the section scrolls through the view. Below, a 2 x 2 grid with 27px and 46px gaps: icon, 18px weight 500 title and 14px/19px text in #7a6758. At 390px use one column: card, full-width route, then the four texts as a list, titles at 32px/33px. Mark the stops up as an ordered list and keep the photo still under reduced motion.",
+  "checks": [
+   "The rider stays on the dotted line at every width",
+   "Four stops and four explanations use the same order and icons",
+   "At 390px the route labels do not overlap",
+   "With reduced motion nothing travels"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-reveal-accordion-letter-unfolds-sequence",
+  "name": "Folded paper strip that opens into a message sequence with waits",
+  "category": "process-steps",
+  "styles": [
+   "skeuomorphic",
+   "minimal"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "flip-3d",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css-3d",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "email or onboarding sequences",
+   "steps with waiting time between them"
+  ],
+  "avoid_when": "Avoid for more than seven panels, or for steps with long text.",
+  "purpose": "Shows steps and waits as parts of one strip and gives waiting its own space.",
+  "anatomy": "Heading and text left. Right: a paper strip that starts folded like an accordion. White panels hold a step number and subject line; tinted panels between them hold only the waiting time. Behind it a faint day ruler with large outlined numbers.",
+  "layout": "Strip about 480px wide; step panels about 80px and wait panels about 65px high when open. Ruler across the full width.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Step label 14px weight 600 #ad2004, subject 17px weight 600. Merge fields in a monospaced face. Ruler numbers about 150px, outline only.",
+  "spacing": "Panels join without gaps. Wait panels pale red #ffe4dc.",
+  "motion": "Panels turn around their shared edges as scroll moves: folds go from about 84 degrees to about 10 degrees, alternating in sign.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the strip is full width under the text.",
+  "implementation": "Nest panels so that each one hangs on the lower edge of the one before, with alternate rotateX signs. Reserve the open height to avoid layout shifts. Shade panels with a gradient whose strength follows the angle.",
+  "libraries": [],
+  "customize": "Change steps and waits. Keep waits as separate tinted panels.",
+  "a11y_perf": "Use an ordered list with waits in text. End fully open. Reduced motion: open from the start.",
+  "prompt": "Build a sequence section in two columns. Left: a two-line 61px heading, weight 600, tracking -0.04em, and a 20px text. Right: a paper strip, 480px wide, made of joined panels: step one, wait, step two, wait, step three. Step panels are white, about 80px high, with a 14px red label \"Step 1\" and a 17px subject in weight 600; merge fields inside the subject are set in a monospaced face. Wait panels are pale red #ffe4dc, about 65px high, and hold only the waiting time, such as \"Wait 3 days\". Before the section reaches the middle of the screen the strip is folded flat like an accordion: neighbouring panels are turned around their shared edge by about 84 degrees in opposite directions, with perspective and a light shade on every second panel. Scrolling opens it to nearly flat. The box keeps its full height from the start, so nothing below moves. Behind the section print a faint day ruler with large outlined numbers 1, 4, 8, 12 and 15 that match the steps. At 390px the strip goes under the text at full width. Mark up the strip as an ordered list, and show it open under reduced motion.",
+  "checks": [
+   "Panels stay joined while turning",
+   "Content below does not move when the strip opens",
+   "Waits are readable as text",
+   "Reduced motion shows the strip open"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "timeline-alternating-events-scroll-drawn-axis",
+  "name": "Alternating milestone timeline with a scroll-drawn centre line",
+  "category": "process-steps",
+  "styles": [
+   "dark",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "slide",
+   "fade",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "intersection-observer",
+   "css-scroll-driven"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "saas",
+   "manufacturing"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "company history with four to eight milestones",
+   "release history on a product page"
+  ],
+  "avoid_when": "Avoid with one-line facts only, or with more than ten events.",
+  "purpose": "Lets readers follow company growth at their own pace, with one clear path down the page.",
+  "anatomy": "Dark section with a centred label, heading and one sentence. A vertical centre line runs down; events sit left and right in turn. Each event has a year in accent colour, a small outlined tag, a bold title and two lines of text. A round node marks each event on the line. A brighter point leads the drawn part of the line.",
+  "layout": "Timeline 1320px wide and 1073px high with six events. Each event is half the width, 660px, 169px high, with 52px padding towards the line. Left events are right-aligned to the line, right events left-aligned.",
+  "typography_color": "Heading 53.28px/53.28px w700 -1.81px #eceae4 centred. Title 17.92px/22.4px w600 #eceae4. Text about 14.5px #9aa1ab. Year about 12px w600 #0aa2b5. Tag Inter 9.28px/14.85px w600 uppercase #9aa1ab. Background #0b0f15.",
+  "spacing": "52px between text and line, 63px under each event, 72px at the end. Top padding of the section head 126px.",
+  "motion": "The line is drawn with scroll progress. When it reaches a node, the node fills with the accent and the event enters from opacity 0 and 20px sideways, away from the line, to rest over 0.7s cubic-bezier(0.16, 1, 0.3, 1). The year colour changes over 0.5s.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the total height stays about 1073px. Put the line at the left edge and all events to its right in one column.",
+  "implementation": "One absolute line with scaleY set from scroll progress. Toggle a class per event with IntersectionObserver at the same trigger height as the line tip. Sideways movement needs overflow clip on the section. Use an ordered list so the order stays clear without the line.",
+  "libraries": [],
+  "customize": "Event count, tag text, node shape and side padding. Keep the single line and equal event widths.",
+  "a11y_perf": "Use ol with time elements. Text must be visible without JavaScript. The capture showed snow over 14px grey text, so keep the area behind text clear. Under reduced motion show the full line and all events.",
+  "prompt": "Build a milestone timeline on #0b0f15. Centred intro: 11px uppercase label, a 53px/53px heading weight 700 with -1.8px tracking in #eceae4, and one grey sentence. Under it a 1320px wide ordered list with six events and a 1px vertical line in the centre. Each event takes half the width (660px), is about 169px high and has 52px padding on the side of the line. Odd events sit left with right-aligned text, even events sit right. Event content: year in accent #0aa2b5, a small outlined uppercase tag of 9.3px, a title 17.9px/22.4px weight 600 in #eceae4, and two lines of 14.5px text in #9aa1ab. A small round node sits on the line at each year. Draw the line with scaleY from scroll progress, with a brighter dot at its tip. When the tip reaches a node, fill the node with the accent and move the event in from 20px sideways with opacity 0 to 1 over 700ms cubic-bezier(.16,1,.3,1). At 390px place the line at the left and put all events in one column to its right, left-aligned. Without JavaScript or under reduced motion show the full line and every event.",
+  "checks": [
+   "Events appear in date order for screen readers",
+   "At 390px all text is on one side of the line",
+   "An event never appears before the line reaches it",
+   "All events are visible without JavaScript"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "saas",
+   "ai",
+   "crm-erp",
+   "telecom",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "libraries": [],
+  "id": "timeline-rollout-phases-with-proof-gate",
+  "name": "Vertical rollout timeline where every phase ends in a green proof-to-move-on box",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "css-scroll-driven",
+   "nextjs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "software onboarding or pilot plan by day range",
+   "implementation service with acceptance criteria per stage"
+  ],
+  "avoid_when": "Avoid when phases have no testable exit condition. Do not copy the source rectangle around the whole list: an extra 2px outline and row lines collide with the cards. Leave the rail outside any frame.",
+  "purpose": "Shows how long adoption takes and gives the buyer a test for each stage, so progress is judged by results and not by dates.",
+  "anatomy": "Eyebrow, headline and one paragraph, then four rows. Row: numbered disc on a thin vertical rail at the left, white outlined card at the right. Card order: day range as eyebrow, icon plus phase name, one sentence, green box with a tick, the bold words \"Proof to move on\" and the condition.",
+  "layout": "Section 1180px wide and 1108px tall. The list is about 900px wide and centred; disc about 48px, card about 830px, one phase about every 222px.",
+  "typography_color": "Headline Poppins 44px/47.5px 800, tracking -1.54px, #0b132a. Lead 17px/27.2px #3a4560. Day range 12px/15px 700 caps, tracking 1.68px, #a4520a. Phase name about 17px 800. Text 14.5px #3a4560. Proof text 13px #17603f on #e4f3ea. Disc #f38b26 with 13px 800 ink numeral.",
+  "spacing": "Card radius 18px, border 2px #0b132a, no shadow. Proof box radius 10px, 2px ink border, about 45px tall. Disc border 2px. Rail about 2px in pale orange.",
+  "motion": "Rows fade in as they enter the view, one after another. The exact values were not measured on this page; use opacity 0 to 1 and 10px upward over 400ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 1780px tall with 72px vertical padding and a 28px/30.24px headline. Rail and discs stay at the left, cards fill the rest and the proof box wraps to several lines.",
+  "implementation": "Use an ordered list. Each item is a grid of 48px and 1fr with the rail as a pseudo-element behind the disc, from the disc centre to the next item, so it stops at the last disc. Do not draw borders on the list or on the items.",
+  "customize": "Change the number of phases (three to six), day ranges and icons. Keep one proof box per phase and keep green only for the proof box.",
+  "a11y_perf": "The number must be list semantics and not only a drawing. Green is backed by a tick and by words. Rows must be visible without script; show them at once under reduced motion.",
+  "prompt": "Build a vertical rollout timeline section, 1180px wide on a page tint #fff7ef. Top left: 12px caps eyebrow in #a4520a with 1.68px tracking, headline at 44px/47.5px weight 800 in #0b132a, 17px/27px paragraph in #3a4560. Below, centre an ordered list 900px wide with four phases. Each item is a grid: 48px column with a 48px disc in #f38b26, 2px ink border and a 13px bold numeral such as 01, then a white card with 2px #0b132a border, 18px radius and 22px padding. A 2px pale orange rail runs behind the discs and ends at the last one. Card content in order: [Days 1-2] as a small caps label, a 18px line icon with the phase name at 17px bold, one 14.5px sentence, and a proof box: fill #e4f3ea, 2px ink border, 10px radius, 12px padding, tick icon, bold \"Proof to move on:\" and [a condition someone can check] in 13px #17603f. Leave 20px between cards and draw no frame around the list. Reveal each row once with opacity and 10px upward movement over 400ms; show all rows at once under reduced motion. At 390px keep the rail and discs at the left, use a 28px/30px headline and let the proof text wrap.",
+  "checks": [
+   "Every phase has a proof box with a testable condition",
+   "The rail ends at the last disc",
+   "No outer frame touches the cards",
+   "At 390px discs and cards stay side by side without sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt/rollout",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "timeline-vertical-gradient-spine-amount-rows",
+  "name": "Vertical timeline with a two-colour spine and amount cards",
+  "category": "process-steps",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "slide",
+   "fade",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "framer-motion"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Funding, growth or milestone history of one client",
+   "Payment or release history with an amount or version per entry"
+  ],
+  "avoid_when": "Avoid for more than about ten entries without grouping by year, and avoid if entries have no order in time.",
+  "purpose": "Turns a list of dated amounts into a visible path, with one line whose colour change suggests progress.",
+  "anatomy": "A heading with an icon. A thin vertical line down the left, blue at the top and red at the bottom. For each entry a ring node on the line and a white card with a small year chip, a name below it and an amount at the right.",
+  "layout": "Block 1158px wide and 530px tall for five entries. Cards start 80px from the left on desktop, so the line and nodes have their own lane. Cards are about 80px tall with roughly 20px between them.",
+  "typography_color": "Year chip: about 12px bold #1e40af on #eff6ff. Name: 14px semibold #111827. Amount: 16px bold green about #16a34a. Line: gradient from #1e40af to #ef4444. Node: 24px ring in the same two colours with a white centre.",
+  "spacing": "Card padding about 16px, radius 12px, border 1px #f3f4f6, very light shadow. Line about 2px wide.",
+  "motion": "Each entry slides 12px from the left and fades in, one after another, once on scroll. Rows also have a 150ms colour transition.",
+  "hover": "No hover change measured.",
+  "responsive": "The 80px indent applies from 768px. On phones the source hides the line and the nodes and the cards take the full width; the amount stays at the right of the year chip. The prompt keeps a narrow lane instead, so the order stays visible.",
+  "implementation": "An ordered list with a pseudo-element for the spine, positioned from the centre of the first node to the centre of the last. Set the indent with one custom property that drives node, line and card offset together. The source line runs past the last card while later cards are still hidden; reveal the line with scaleY in step with the entries instead.",
+  "libraries": [],
+  "customize": "Change the two line colours and what the right side shows. Keep one node size and the same card height for all entries.",
+  "a11y_perf": "Use time elements for years. The order must be clear without the line. Skip the slide under reduced motion.",
+  "prompt": "Build a vertical timeline of [5] dated entries. It is an ordered list 1158px wide with an 80px left lane. In the lane draw a 2px line from the centre of the first node to the centre of the last, with a vertical gradient from #1e40af to #ef4444. Each entry has a 24px ring node centred on the line, made from the same gradient with a white 12px centre, and a white card with 16px padding, 12px radius, a 1px #f3f4f6 border and a very light shadow. In the card put a year chip at the top left, 12px bold #1e40af on #eff6ff with 4px 10px padding and full radius, [event name] at 14px semibold in #111827 below it, and [amount] at 16px bold #15803d at the right, on the chip line. Leave 20px between cards. When the list enters the viewport, the line grows from the top with scaleY over 900ms ease-out, and each entry slides 12px from the left with a fade over 400ms, 120ms after the previous one, so nodes appear as the line reaches them. Run it once. At 390px reduce the lane to 36px and the node to 16px, and let long names wrap under the amount. With reduced motion show the full line and all entries at once. Use list markup and time elements.",
+  "checks": [
+   "The line starts and ends at the centre of a node",
+   "Nodes appear in order from top to bottom",
+   "At 390px cards are not wider than the screen",
+   "Without motion all entries and the full line are visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ }
+]

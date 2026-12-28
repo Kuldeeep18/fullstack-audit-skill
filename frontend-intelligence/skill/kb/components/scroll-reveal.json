@@ -1,0 +1,429 @@
+[
+ {
+  "id": "reveal-stagger-rise-card-grid",
+  "name": "Card grid that rises in with a short stagger",
+  "category": "scroll-reveal",
+  "styles": [
+   "corporate",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "framer-motion",
+   "intersection-observer",
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Benefit or value cards in groups of three to six",
+   "Quiet entrance used the same way on many pages"
+  ],
+  "avoid_when": "Avoid for content above the fold, for long lists, or when every block on the page does it; the reader then waits for text all the way down.",
+  "purpose": "Introduces a group of equal cards in reading order so the eye scans them one after another.",
+  "anatomy": "A centred heading block (tag pill, heading with a gradient word, one paragraph) followed by a card grid. Each card: a gradient icon square, a title and two lines of text.",
+  "layout": "Section 924px tall with 112px vertical padding. Grid of three 384px columns with a 32px gap; cards are 218px tall.",
+  "typography_color": "Heading 48px/48px bold #111827. Paragraph 18px/28px #4b5563. Card title 20px bold. Card background: gradient from #f9fafb to white. Icon square: blue gradient with a white icon.",
+  "spacing": "Card padding 28px, radius 16px, border 1px #f3f4f6.",
+  "motion": "When the group enters the viewport: heading block and cards go from opacity 0 and 30px below to their final place, once. Mid-capture offsets of 3.8, 6.8, 12.5 and 16.6px on neighbouring cards show that they start one after another. The step was not timed; 100ms is a start value. Other pages use the same reveal with 16, 20, 24 or 28px travel.",
+  "hover": "From the shipped classes, the card border turns #bfdbfe and the shadow grows to extra large over 300ms cubic-bezier(0.4, 0, 0.2, 1). Icons carry a 300ms transform transition whose end value was not measured.",
+  "responsive": "At 390px the grid becomes two columns of 163px with a 12px gap, padding falls to 56px for the section and about 16px for cards, and the heading is 24px/32px.",
+  "implementation": "Observe the grid once and set a class; each card uses a transition-delay from an index custom property. CSS and one IntersectionObserver are enough. The source uses inline styles from a React motion library, which leaves cards invisible if script fails; add the hidden state only when script runs.",
+  "libraries": [],
+  "customize": "Change travel between 16 and 30px and stagger between 60 and 120ms. Keep the total under 800ms, animate once, and use one travel value for the whole site.",
+  "a11y_perf": "Content must be readable without script. Under reduced motion show cards at once. Animate transform and opacity only.",
+  "prompt": "Build a benefits section with 112px vertical padding and a centred heading block: a small tinted pill, a 48px/48px bold heading in #111827 with one gradient word, and an 18px/28px paragraph in #4b5563 at most 650px wide. Under it place six cards in three 384px columns with a 32px gap. Each card has a gradient from #f9fafb to white, a 1px #f3f4f6 border, 16px radius and 28px padding, and holds a 56px rounded icon square with a blue gradient and white icon, a 20px bold title and a 16px grey text of two lines. When 20% of the grid enters the viewport, reveal the cards once: opacity 0 to 1 and translateY 30px to 0, 500ms ease-out, with a 100ms delay step in reading order. The heading block uses the same movement first. On hover, a card gets a light blue border and soft shadow and its icon grows to 1.1 over 300ms. At 390px use two columns with a 12px gap, 16px card padding, 40px icons and a 24px/32px heading, and cut the delay step to 60ms. Apply the hidden start state only when script is available. With reduced motion, show everything immediately without movement.",
+  "checks": [
+   "All cards are visible when JavaScript is disabled",
+   "The full reveal ends within 1.1 seconds",
+   "Cards animate only the first time",
+   "At 390px the grid has two columns and no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-reveal-css-view-timeline-rise-pop",
+  "name": "Script-free section reveals driven by the CSS view timeline",
+  "category": "scroll-reveal",
+  "styles": [
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css",
+   "css-scroll-driven",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "content-heavy sites that want quiet entry motion without a library",
+   "cards, list rows and small icons that should arrive as they are scrolled to"
+  ],
+  "avoid_when": "Avoid for content that must be visible in captures, print or browsers without support unless the visible state is the default.",
+  "purpose": "Gives one shared entry motion to every page while shipping no observer or animation library.",
+  "anatomy": "Two load animations for hero parts (rise for text, pop for the side card) and two scroll-tied versions of the same keyframes for sections (reveal and reveal-pop). A third keyframe grows thin rules from the left.",
+  "layout": "No layout effect: transform and opacity only. Used on heading groups, cards, list rows and progress rules.",
+  "typography_color": "Not applicable to the motion itself; it is used on navy #0a1533 text and white cards over #f7faff, #ffffff and #0a56e6 sections.",
+  "spacing": "No spacing change. Movement stays inside the section, which clips overflow.",
+  "motion": "Load: rise 900ms and pop 700ms, both cubic-bezier(0.16, 1, 0.3, 1), once. Scroll: the same rise and pop keyframes run with duration auto and linear timing, which indicates a view timeline. The rule fill uses the same method. Shipped start states: rise is opacity 0 with translateY(18px), pop is opacity 0 with translateY(8px) and scale 0.96, a side variant is opacity 0 with translateX(-40px), the rule fill is scaleX(0). Which part of the entry range is used was not captured.",
+  "hover": "No hover change measured.",
+  "responsive": "The hero rise is switched off for one element group below 640px and the pop card is not shown below 1024px. Scroll reveals stay on.",
+  "implementation": "Define keyframes from the hidden state only, so the end state is the normal style. Apply animation-timeline view() with animation-range entry 0% entry 60% inside @supports and inside a prefers-reduced-motion no-preference query. The hard part is safety: outside those queries the elements must be fully visible, and items already in view at load must not stay half faded.",
+  "libraries": [],
+  "customize": "Travel distance and range end. Keep one easing family and keep the range short so text is solid before it reaches the middle of the screen.",
+  "a11y_perf": "Runs off the main thread because only transform and opacity change. Never hide text without the support query. Test print and full-page capture.",
+  "prompt": "Create a small motion layer in CSS with no script. Define two keyframes that contain only a from block: rise (opacity 0, translateY 18px) and pop (opacity 0, scale 0.96, translateY 8px). Define a third, fill, from scaleX(0) with transform-origin left.\n\nLoad use: .anim-rise runs rise for 900ms and .anim-pop runs pop for 700ms, both once with cubic-bezier(0.16, 1, 0.3, 1) and fill-mode both. Use them only in the first screen: heading group first, side card 100ms later.\n\nScroll use: .reveal, .reveal-pop and .scroll-fill reuse the same keyframes with animation-timing-function linear, animation-timeline view() and animation-range entry 0% entry 60%, so each element is finished when it is about a third of the way up the viewport. Stagger is natural because rows enter at different scroll positions; do not add delays.\n\nPut all scroll rules inside @supports (animation-timeline: view()) and inside @media (prefers-reduced-motion: no-preference). Outside them every element is fully visible. Below 640px reduce travel to 12px and skip the load animation for secondary text. Do not animate headings that are the largest contentful element from opacity 0; use transform only for them. Verify that a printed page, a browser without scroll timelines and reduced motion all show complete content.",
+  "checks": [
+   "With scroll timelines unsupported, every section is fully visible",
+   "With reduced motion on, no element has opacity below 1",
+   "Text reaches full opacity before it passes the middle of the viewport",
+   "No JavaScript is needed for any reveal"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ],
+  "recipe": "scroll-reveal.html"
+ },
+ {
+  "id": "scroll-reveal-directional-stagger-system",
+  "name": "Small-distance directional reveal system for a long marketing site",
+  "category": "scroll-reveal",
+  "styles": [
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "slide",
+   "stagger",
+   "scale"
+  ],
+  "tech": [
+   "framer-motion",
+   "react",
+   "intersection-observer"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "give long pages one shared entry behaviour",
+   "signal reading order in card grids and lists"
+  ],
+  "avoid_when": "Avoid on long tables and references; the same site leaves those pages without any reveal, which is right.",
+  "purpose": "Gives every section the same short entrance so a very long page feels consistent, with direction used to show structure.",
+  "anatomy": "Five entrance types: heading block rises 20px; cards rise 20px (30px on product pages) one after another; list rows slide in 20px from their column side; the two halves of a split enter 30px from opposite sides; pills and small tiles scale from 0.9, step icons from 0.",
+  "layout": "No layout effect. Elements keep their final box; only opacity and transform change.",
+  "typography_color": "Not applicable to type; the reveal starts from opacity 0 so text colour is unchanged at rest.",
+  "spacing": "Offsets measured: 20px for headings, cards and rows, 30px for split columns and product-page blocks.",
+  "motion": "Trigger: element enters the viewport. From opacity 0 with translateY(20px), translateY(30px), translateX(-20px), translateX(20px), translateX(-30px), translateX(30px), scale(0.9) or scale(0), to opacity 1 and none. Some values overshoot by under 1px. Duration and delay were not captured; use about 500ms, ease-out, with 80 to 100ms between items.",
+  "hover": "No hover change measured.",
+  "responsive": "The same reveals run at 390px, where one-column stacks make the stagger less visible. Prefer vertical offsets on phones.",
+  "implementation": "Define the five variants once and reference them by name. Observe each group, not each child, with a threshold near 0.2 and trigger once. Start before the element is fully in view; in the captures fast scrolling left large blank areas because reveals fired late. CSS scroll-driven animations with animation-timeline: view() can replace the library where supported.",
+  "libraries": [
+   {
+    "name": "Framer Motion",
+    "why": "Detected on the site and matches the inline-style reveals; whileInView with once covers every variant."
+   }
+  ],
+  "customize": "Safe: offsets of 12 to 30px, stagger of 50 to 120ms. Keep one easing and one duration for all variants, and never combine more than one direction in a grid.",
+  "a11y_perf": "Render content visible by default and hide it only when script is ready, or search engines and slow phones see blank sections. Under reduced motion use opacity only or nothing. Clip horizontal overflow on sections with sideways entries.",
+  "prompt": "Create a reveal system for a long marketing site with five named variants: rise (opacity 0, translateY 20px) for heading blocks and cards; rise-large (30px) for product diagrams; from-left and from-right (20px for list rows, 30px for the two halves of a split section); and pop (scale 0.9) for pills and small stat tiles. All end at opacity 1 with no transform. Use one duration of 500ms and one ease-out curve, cubic-bezier(0.16, 1, 0.3, 1), with 80ms between siblings and a cap of 6 steps so long grids do not lag. Trigger per group with an IntersectionObserver at about 20% visibility and a 10% bottom margin so content is ready before the reader reaches it; run once. Content must be visible in the server HTML; add the hidden state only when script has loaded. Animate opacity and transform only. Exclude tables, documentation, legal text and anything above the fold except the hero. On screens under 768px use only vertical movement. Under prefers-reduced-motion show everything immediately. Clip horizontal overflow on any section using sideways variants. Expose the variants as a small component with a name and an index prop.",
+  "checks": [
+   "With script disabled every section is visible",
+   "Scrolling quickly to the footer never shows a blank section for more than half a second",
+   "Each element animates once",
+   "Reduced motion removes all movement"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/about",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ewaybill",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   }
+  ],
+  "recipe": "scroll-reveal.html"
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "scroll-reveal-panels-tip-up-from-blur",
+  "name": "Panels that tip up from a slight backward lean and sharpen as they enter",
+  "category": "scroll-reveal",
+  "styles": [
+   "dark",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "tilt-3d",
+   "blur-in",
+   "fade-up"
+  ],
+  "tech": [
+   "framer-motion",
+   "css-3d",
+   "react"
+  ],
+  "industries": [
+   "roadside-auto",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "numbered capability lists",
+   "dark interfaces with glass panels"
+  ],
+  "avoid_when": "Avoid on dense text or long lists; blur on many large panels is costly.",
+  "purpose": "Adds a little depth to a plain stacked list without pinning the scroll.",
+  "anatomy": "Vertical stack of wide panels with a number ring at the left, title, coloured subtitle and one line. Headings use a simpler version: blur and rise only.",
+  "layout": "Panels about 765px wide, centred, with a thin line that links the number rings. Perspective is 900px.",
+  "typography_color": "Panel title Outfit about 20px weight 700 white; subtitle 13px weight 600 in the hue of the group (orange, green, violet); text Figtree 14px at 62 percent of #eef0f4.",
+  "spacing": "Panels about 140px high with 16px radius, 1px translucent border and about 32px between them.",
+  "motion": "Panels go from opacity 0, translateY 40px, scale 0.97, rotateX about 4deg and blur 2px to rest, tied to entry. Headings go from translateY 28px and blur 10px. Page headers on inner pages use 750ms with cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Panel rises 2px in 300ms and its border takes the group hue at 38 percent.",
+  "responsive": "Same values at 390px, where panels are 358px wide. Reduce translateY to 24px there for a calmer page.",
+  "implementation": "Set perspective(900px) in the transform itself, so no parent needs it. Trigger once by IntersectionObserver at 15 percent and remove will-change and the filter when finished. CSS view timelines can do the same without script.",
+  "customize": "Keep rotateX at or below 6 degrees and panel blur at or below 3px. Stagger by 80ms at most.",
+  "a11y_perf": "Content must be visible without script. For reduced motion fade only. Never blur text for longer than the entrance, and do not re-run it when scrolling back.",
+  "prompt": "Create an entrance effect for a stack of wide panels on a dark page. Each panel is about 765px wide and 140px high, 16px radius, 6 percent white fill, a 1px translucent border, with a 44px ring that holds the number, a 20px title, a 13px coloured subtitle and one 14px line. Before entry a panel has opacity 0 and the transform perspective(900px) translateY(40px) rotateX(4deg) scale(0.97), plus a 2px blur. When 15 percent of it is in view it moves to its rest state in 750ms with cubic-bezier(0.16,1,0.3,1); following panels start 80ms later when they enter together. Section headings use a flatter version: opacity 0, 28px down and 10px blur to rest. Every element animates once and then drops its filter and will-change. A thin line connects the number rings from top to bottom. On hover the panel rises 2px in 300ms and its border takes the accent at 38 percent. At 390px panels are 358px wide and the start offset is 24px. If script is off, everything is visible. With reduced motion only opacity changes, in 200ms.",
+  "checks": [
+   "Panels are readable when script is disabled",
+   "No filter remains on a panel after the entrance",
+   "Scrolling back does not replay the effect",
+   "With reduced motion no transform is applied"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-reveal-rise-with-photo-settle",
+  "name": "Site-wide reveal: text rises, photos uncover while the image settles",
+  "category": "scroll-reveal",
+  "styles": [
+   "editorial",
+   "luxury",
+   "photo-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "clip-reveal",
+   "scale",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "intersection-observer",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "real-estate",
+   "agency",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "agency-site",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one consistent entrance for a whole marketing site",
+   "photo-heavy pages where a plain fade feels weak"
+  ],
+  "avoid_when": "Avoid in dashboards and forms, and on content above the fold, where it delays reading.",
+  "purpose": "Gives every page the same calm entrance and makes photographs feel uncovered, not loaded.",
+  "anatomy": "Two behaviours. Text and blocks: opacity plus a rise. Photos: a frame with hidden overflow, an outer layer that slides in, an inner layer that slides the other way, and an image that scales down to rest.",
+  "layout": "No layout effect: frames keep their final size from the start, so nothing shifts. Works on any grid.",
+  "typography_color": "Not tied to type. On this site it runs on #f7f6f2, #0a0a0a and #e7e3d9 sections without changes; photo frames show #e7e3d9 before the image arrives.",
+  "spacing": "Rise distance 36px on every block. Photo radius 4px. No shadow.",
+  "motion": "Blocks: opacity 0 to 1 and translateY(36px) to 0, 900ms, cubic-bezier(0.16, 1, 0.3, 1), when they enter. Photos: outer and inner translate over 1s with the same easing, image scale 1.18 to 1 over 1s. Siblings are staggered (delay not measured, about 80ms by eye).",
+  "hover": "No hover change; photos that also link scale to about 1.03 to 1.04 as a separate rule.",
+  "responsive": "Same values at every width. On phones fewer blocks share a row, so stagger mostly disappears.",
+  "implementation": "One IntersectionObserver adds a data attribute once and disconnects per element. Put the start state behind a js class on the html element so content is visible without script; the source does this with a no-js class. For the photo curtain, translate the outer layer from 100% and the inner from -100% so the picture appears fixed while its frame opens. clip-path: inset() gives the same look with one element.",
+  "libraries": [],
+  "customize": "Distance (24 to 40px) and duration (700 to 1000ms) are safe. Use one easing for the whole site; mixed curves are what makes reveals look cheap.",
+  "a11y_perf": "Show everything at once under reduced motion. Trigger early (about 10% visible) so fast scrolling does not show blank screens; captures of this site show half-faded sections. Never hide the largest contentful element of the page.",
+  "prompt": "Create a reveal system for a marketing site with two utilities. Utility one, for text and cards: start at opacity 0 and translateY(36px), end at opacity 1 and 0, over 900ms with cubic-bezier(0.16, 1, 0.3, 1). Utility two, for photos: the frame keeps its final size, has overflow hidden, a 4px radius and a neutral placeholder colour; reveal it with clip-path inset(100% 0 0 0) to inset(0) over 1s while the image inside scales from 1.18 to 1 with the same easing. Trigger each element once with a single IntersectionObserver when about 10% is visible, with a bottom margin so it starts just before it is needed. Items in the same row start about 80ms apart, with a maximum of four steps. Only apply the hidden start state when script is available, using a class on the html element. Never apply it to the main heading or hero image. With prefers-reduced-motion show everything in its final state. Do not re-run when scrolling back up. Animate only transform, opacity and clip-path, and remove will-change after the animation.",
+  "checks": [
+   "With script disabled all content is visible",
+   "No layout shift is recorded while photos reveal",
+   "Each element animates once only",
+   "With reduced motion nothing moves"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-reveal-single-rise-800ms-once",
+  "name": "One shared scroll reveal: rise 20px or 40px over 800ms",
+  "category": "scroll-reveal",
+  "styles": [
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "intersection-observer",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "calm entrance for feature rows and card walls",
+   "one motion rule for a whole landing page"
+  ],
+  "avoid_when": "Avoid on app screens, dense lists and content above the fold. At 800ms, fast scrollers meet half-visible cards; the captures show whole walls still dim while in view.",
+  "purpose": "Gives a long page a single, quiet entrance so the eye follows new blocks without separate effects in each section.",
+  "anatomy": "Two sizes of the same move. Small: text blocks and media frames in feature rows. Large: testimonial cards. Each element reveals by itself when it enters the view.",
+  "layout": "Layout is not affected: only opacity and transform change, so boxes keep their final size and position.",
+  "typography_color": "Does not apply to type. On a dark page a white card at partial opacity reads as dark grey, so the fade is more visible than on a light page.",
+  "spacing": "Travel is 20px for text and frames, 40px for cards.",
+  "motion": "Trigger: entering the viewport, once. From opacity 0 and translateY(20px) or translateY(40px) to opacity 1 and 0. Duration 0.8s, ease-out, on both properties. Six elements used the 20px version and nine the 40px version on the home page. The how-to page declares the same 0.8s ease-out rule for its video, steps and tips.",
+  "hover": "No hover change measured.",
+  "responsive": "The same values apply on phones. Because blocks are stacked there, only one or two elements animate at a time.",
+  "implementation": "Set the hidden state only under a .js class. Use one IntersectionObserver with threshold 0.15 and rootMargin \"0px 0px 10% 0px\" so elements start slightly before they are visible, then unobserve. Prefer 500ms and at most 80ms stagger for card walls. In browsers with scroll-driven animations, animation-timeline: view() with an entry range can replace the script.",
+  "libraries": [],
+  "customize": "Duration 400ms to 800ms and travel 12px to 40px are safe. Keep one easing and a single direction for the entire page.",
+  "a11y_perf": "Never hide text without script. Under prefers-reduced-motion set opacity 1 and transform none. Remove will-change after the reveal. Do not reveal the largest contentful element, because it delays the paint metric.",
+  "prompt": "Create one reusable scroll reveal for a landing page with two sizes. Attribute data-reveal=\"sm\" moves an element from opacity 0 and translateY(20px) to rest; data-reveal=\"lg\" starts 40px lower. Both animate only opacity and transform with ease-out. Use 600ms for sm and 800ms for lg, and run once per element. Apply sm to text blocks and media frames, lg to cards. Trigger with a single IntersectionObserver, threshold 0.15, root margin extended 10% below the viewport so the move begins just before the block is seen, and unobserve after the first hit. For groups of cards that enter together add a stagger of 80ms, capped at 240ms, so nothing waits longer than one second. The hidden state must exist only when a js class is present on the html element, so the page is complete without scripts. Do not apply it to the hero, the header, form fields or any list that users filter. When prefers-reduced-motion is set, render everything at rest with no transition. At 390px keep the same values but reduce the large travel to 24px. After the reveal remove inline styles so hover transforms on cards still work. The page height must be identical before and after each reveal.",
+  "checks": [
+   "Each element animates at most once",
+   "Page height does not change during reveals",
+   "With JavaScript off all content is visible",
+   "With reduced motion no transform is applied"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/howtouse",
+    "access": "public"
+   }
+  ]
+ }
+]

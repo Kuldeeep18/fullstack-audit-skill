@@ -1,0 +1,206 @@
+[
+ {
+  "id": "demo-deadline-calendar-with-day-detail",
+  "name": "Compact month calendar with deadline days and a synced day detail",
+  "category": "schedule-timeline",
+  "styles": [
+   "dark",
+   "technical",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle",
+   "filter",
+   "hover"
+  ],
+  "animations": [
+   "color-shift",
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "tax-compliance",
+   "crm-erp",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "crm",
+   "dashboard",
+   "saas-landing",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "filing or renewal deadlines for many clients",
+   "calendar tile in a dashboard"
+  ],
+  "avoid_when": "Avoid when events have start and end times; use a week view then.",
+  "purpose": "Answers what is due, when, and how far the team is, in one small panel.",
+  "anatomy": "Left card: month name, warning chip, seven weekday letters, day grid. Deadline days are tinted with a dot; the chosen day is a white square. Under the grid a filter row with filing types. Right column: due date, title, explanation, big progress figure \"31/34\" with a bar, three client rows with a status tag, and a line about automatic reminders.",
+  "layout": "Grid of 7 columns of 37px with 3px gap, day cells 30px high. In a window about 640px wide the left card takes about 47%. On phones the cells are 38.8px wide.",
+  "typography_color": "Month 15px w650 #f5f9fe. Days 11.2px w600 #d2deeb, weekend days dimmer. Deadline tint rgba(43,203,220,0.17). Status tags: teal for received, orange #ff7d52 for reminder sent, outline for ready. Figure about 26px w700.",
+  "spacing": "Cell radius 6px, client rows about 32px high with 6px gaps, card padding about 14px.",
+  "motion": "Cell colour and shadow change over 0.5s cubic-bezier(0.4, 0, 0.2, 1); filter chips over 0.3s. The progress bar width animates when the day changes.",
+  "hover": "Deadline day tint grows from 17% to about 23% (final value about 28%).",
+  "responsive": "At 390px the calendar takes the full 292px inner width and the detail goes below it.",
+  "implementation": "Build days as buttons in a grid with roving tabindex and arrow keys. State is the selected date plus the active filter; the detail reads from it. Show status with text and colour. Use tabular figures.",
+  "libraries": [],
+  "customize": "Types, status names and accent. Keep one selected day and the clear order: date, progress, people.",
+  "a11y_perf": "Each day button needs a full label such as \"7 September, tax deposit due, 31 of 34 done\". Day cells are under 44px on phones, so allow at least 40px height there. No bar animation under reduced motion.",
+  "prompt": "Build a deadline calendar panel, about 610px wide inside a dark window (#0f2b4a, 1px rgba(205,228,255,0.14) border). Left card, 47%: month name at 15px weight 650, a small orange warning chip, weekday letters at 9px, and a day grid of 7 columns (37px) with 3px gaps and 30px high cells, 6px radius, 11.2px numbers. Days with a deadline have a rgba(43,203,220,0.17) tint and a small dot; hover raises the tint to 28%. The selected day is a white square with dark text. Under the grid a row of type filters as small chips. Right column: \"Due 7 Sep\" in accent, the title of the filing at 16px weight 650, one grey line, a figure \"31/34\" at 26px weight 700 with the label \"clients filed\" and a 4px progress bar, then three client rows, each with a name and a status tag: \"documents in\" teal, \"reminder sent\" orange, \"ready to file\" outlined. A last line states that reminders go out by themselves. Clicking a day or a filter updates the right column over 500ms and the bar grows to the new value. Days are buttons with arrow-key movement and full labels. At 390px place the detail below the grid and make cells at least 40px high. Mark the data as an example.",
+  "checks": [
+   "Arrow keys move between days",
+   "Status is readable without colour",
+   "Detail matches the chosen day",
+   "Cells are at least 40px high at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-itinerary-day-list-with-quote-bar",
+  "name": "Itinerary builder panel with day rows and a quote bar",
+  "category": "schedule-timeline",
+  "styles": [
+   "dark",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "stagger",
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "travel-logistics",
+   "events",
+   "hospitality"
+  ],
+  "project_types": [
+   "saas-landing",
+   "booking-service",
+   "crm",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "trip proposal with days, stays and a price",
+   "event or course programme that ends in a quote"
+  ],
+  "avoid_when": "Avoid when each day has many timed entries; use a calendar or an hourly schedule.",
+  "purpose": "Turns a trip into a short readable plan and keeps the price and the state of the quote in view.",
+  "anatomy": "A three-part switch chooses the destination, each part with its name and the number of nights and days. Below, a panel head with the trip title and the party. Then four day rows on a thin vertical line: icon tile, small \"day n\" label, bold summary, and an optional tag for the stay. A quiet line says how many more days follow. A near-black bar closes the panel with the price per person, a margin tag in the accent colour and a quote status with a check.",
+  "layout": "Window about 640px wide with a 564px inner column. Day rows are 564x33px with 8px gaps. The vertical line is 1px wide, 15px from the left, and starts and ends 12px inside the list. Icon tiles are about 30px, so the line runs through their centres. The hero that holds it is 963px high.",
+  "typography_color": "On the dark theme colours: panel #0f2b4a, text #f5f9fe, secondary #d2deeb, accent #74e4f0, line rgba(205,228,255,0.26). Quote bar is near black. Day label is about 9px capitals in the capture; raise it to 11px. Active switch part is white with dark text.",
+  "spacing": "8px between rows, 12px between icon tile and text. Panel padding about 16px.",
+  "motion": "Rows drop in one after another from 10px above with opacity over 0.55s cubic-bezier(0.16, 1, 0.3, 1). The quote status fades in from 4px lower over 0.5s with the same curve. Switch colours change over 0.3s cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Switch parts change background and text colour over 0.3s.",
+  "responsive": "At 390px the inner column is 286px, rows keep the icon and line, and the stay tag can go under the summary. The hero is 1511px high.",
+  "implementation": "One data object per destination: title, party, days, price, margin. Key the list by destination so the entry animation restarts after a switch, and set animation-delay from the row index. Show the quote status only after the last row has landed. Keep the row count equal per destination, so the bar does not move.",
+  "libraries": [],
+  "customize": "Destinations, icons, day count and the facts in the bar. Keep the line through the icons and one bar at the bottom.",
+  "a11y_perf": "Rows are an ordered list, so the day number is not only visual. The switch uses the tabs pattern. A margin is internal data, so leave it out of anything a customer sees. Under reduced motion show all rows at once.",
+  "prompt": "Build an itinerary panel for a travel tool. It sits in a dark window (#0f2b4a, 14px radius, 1px rgba(205,228,255,0.14) border) with an inner width of 564px. On top place a three-part switch; each part shows a destination and \"4 nights, 5 days\" in small text. The active part is white with dark text; colours change over 300ms. Below, a head row with the trip title in bold and the party, such as \"2 adults, 1 child\", in #d2deeb. Then an ordered list of four day rows, 33px high with 8px gaps. Behind the icons runs a 1px vertical line in rgba(205,228,255,0.26), 15px from the left, starting and ending 12px inside the list. Each row has a 30px round-cornered icon tile (flight, boat, temple, beach), the label \"Day 1\" at 11px, a bold one-line summary, and at the right an optional tag for the stay. Under the list add \"+ 1 more day\" in muted text. Close with a near-black bar: price per person in bold, a small accent tag, and at the right a check with \"Quote sent\". When the destination changes, rows drop in from 10px above with a fade over 550ms cubic-bezier(.16,1,.3,1), 80ms apart; after the last row the quote status fades in over 500ms. The bar must not move between destinations. At 390px the inner width is 286px and stay tags go under the summary. Use the tabs pattern with arrow keys. Under reduced motion show everything at once. Mark the content as an example.",
+  "checks": [
+   "The vertical line passes through the centre of every icon tile",
+   "The quote bar stays at the same place for each destination",
+   "Rows are an ordered list with the day number in text",
+   "Nothing is cut at 286px inner width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gantt-day-view-now-line-status-bars",
+  "name": "One-day Gantt with status-coloured bars, tinted past and a labelled now line",
+  "category": "schedule-timeline",
+  "styles": [
+   "light",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "svg"
+  ],
+  "industries": [
+   "travel-logistics",
+   "coworking",
+   "hospitality",
+   "home-services",
+   "crm-erp",
+   "automotive"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "dashboard",
+   "internal-tool",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "trips, jobs or bookings within one day",
+   "spotting a job that has started without a resource"
+  ],
+  "avoid_when": "Avoid for more than about ten overlapping jobs, or for multi-day work; use a scrolling resource grid instead.",
+  "purpose": "Shows what is running at this moment and what is late, with position in time rather than a list of times.",
+  "anatomy": "Panel title at the left and a four-item legend at the right. Hour labels in a row. Framed plot with faint vertical lines every two hours. The area before now has a pale tint. Bars are packed into as few rows as possible; two jobs share a row when their times do not touch. Each bar holds a bold start time and the customer. A dark now line crosses all rows and carries a pill with the current time on top.",
+  "layout": "Plot about 1150px by 180px in a 1500px capture for a span of about 17 hours, so about 68px per hour. Rows about 35px apart, bars about 26px tall. Five rows hold seven jobs. The final hour label is right-aligned so it stays in the frame.",
+  "typography_color": "Panel title about 16px bold. Hour labels about 12px #4a524d. Bar text about 13px: time bold, name regular. Bars: running #e1a219 with near-black text, booked blue about #2b73c2 (seen only in the legend, no booked bar is in the capture), no resource #c23b25 with white text, done #ccd5d0 with grey text. Past tint #edf7ef. Now line #0f2f20, 2px; pill same colour with pale yellow-white 12px bold text.",
+  "spacing": "Bar radius about 6px, bar padding about 8px, panel radius about 14px and padding about 17px, plot border 1px with radius about 8px, legend swatch about 10px with 6px gap.",
+  "motion": "Static in the capture. The now line should step once a minute without easing.",
+  "hover": "No hover change measured. Suggested: a tooltip with full route and times after 300ms, also on focus.",
+  "responsive": "Phone layout not captured. Suggested: at 390px show a list with start time and status, or a horizontally scrolling plot at 68px per hour that opens centred on now. Never squeeze 17 hours into 350px.",
+  "implementation": "Position with percentages: left = (start - dayStart) / span, width = duration / span, in a relative container. Pack rows with a greedy pass: sort by start, place in the first row whose last end is before this start. Hard parts: text in short bars (hide the time below about 90px, then show only a dot plus tooltip), the now line crossing bar text (draw the line under the text or give the text a bar-coloured background), and jobs that pass midnight (clip and mark with an arrow). Compute \"now\" in the business time zone, not the browser zone.",
+  "libraries": [],
+  "customize": "Change the span, row height and colours. Keep the tinted past, the single dark now line, and the rule that red means action is needed.",
+  "a11y_perf": "Render bars as an ordered list of links with full text such as \"7:15 AM to 8:30 PM, running\". Colour must be backed by the status word in the name. In the capture the now line runs through the start time of one bar; prevent that. The pill also hides the hour label under it; drop or fade a label that is closer than 40px to the pill.",
+  "prompt": "Build a one-day schedule panel. White card, radius 14px, padding 17px. Header: title 16px bold at the left; legend at the right with four 10px swatches (running #e1a219, booked #2b73c2, no resource #c23b25, done #ccd5d0) and 13px labels. Under it a row of hour labels every two hours, 12px grey. Plot: 180px tall, 1px border, radius 8px, 1px vertical guides every two hours. Time maps to percent of the span (for example 5 AM to 10 PM). Tint the area before the current time #edf7ef. Bars: 26px tall, rows 35px apart, radius 6px, 8px padding, text 13px with the start time bold then the customer, one line with ellipsis. Pack bars greedily: a job goes in the first row that is free at its start, so non-overlapping jobs share a row. Running bars use dark text, red bars white text, done bars grey text and no time. Draw the current time as a 2px vertical line #0f2f20 across all rows, under bar text, with a full-radius pill of the same colour on top reading \"Now h:mm\". Move it every minute in the business time zone. Bars are links; hover and focus show a tooltip with full details after 300ms. When a bar is under 90px wide show only the name; under 40px show only colour and the tooltip. At 390px replace the plot with a time-sorted list and mark the current time between rows.",
+  "checks": [
+   "Two jobs that do not overlap can share one row",
+   "The now line does not cover bar text",
+   "Bar left and width match start and duration within 1px",
+   "Every bar has an accessible name with times and status",
+   "At 390px no text is clipped inside bars"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ],
+  "recipe": "schedule-gantt.html"
+ }
+]

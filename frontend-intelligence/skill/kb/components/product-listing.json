@@ -1,0 +1,1201 @@
+[
+ {
+  "id": "card-space-listing-visit-or-details",
+  "name": "Space listing card with area tag, facts, monthly price and two equal actions",
+  "category": "product-listing",
+  "styles": [
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "sort",
+   "click-toggle",
+   "modal"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "real-estate",
+   "coworking",
+   "hospitality"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "offices, flats or rooms at one address",
+   "offers where a visit request is the main goal"
+  ],
+  "avoid_when": "Avoid the captured dark-on-brown header text: near-black on #977957 is about 4.3:1, weak for the small eyebrow. Avoid the pattern when cards need more than three facts.",
+  "purpose": "Lets people compare size and price, and gives a direct choice between a visit request and more facts.",
+  "anatomy": "Section header with eyebrow, title and a sort select at the right. Four cards: photo, title of up to three lines, area tag, size, monthly price, availability, then a solid and an outlined button of equal width.",
+  "layout": "Four columns of about 340px with about 28px gaps in a 1500px crop. Card about 568px tall: photo about 233px, text about 240px, buttons about 48px at the bottom.",
+  "typography_color": "Section title about 39px bold. Card title about 20px/24px semibold #0b1220; tag about 16px medium blue #0b5cd6 on #eaf3ff; size about 16px and price about 18px with \"/month\" smaller; availability about 14px grey. Solid button #0165ff, outlined 2px border in the same blue.",
+  "spacing": "Card radius about 24px, padding about 21px. Tag about 35px tall, full radius. Buttons radius about 12px, 10px gap, each about 144px wide.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested: two columns under 1100px, one at 390px, buttons stay side by side at about 150px each.",
+  "implementation": "Use subgrid rows or a flex column with the button row pushed down, so buttons align when one title has three lines (in the capture only the buttons align, while tag and price shift by 8px). Store area and price as data and keep the building name out of titles to avoid repetition. Sorting goes to the URL. The request button opens a short form with the space already chosen.",
+  "libraries": [],
+  "customize": "Facts and photo ratio can change. Keep two buttons at most and only one solid.",
+  "a11y_perf": "Button names must include the space name. Set photo sizes and lazy-load after the first row. If the section uses an owner colour as background, compute the text colour from it.",
+  "prompt": "Build a listing section for spaces at one address. Header row: eyebrow 13px uppercase with 0.1em tracking, title 38px bold, and at the right a labelled sort select, 44px tall, with newest, price low to high and size. Grid: four equal columns, 28px gap. Card: white, radius 24px, overflow hidden, built as a subgrid so title, tag, facts, price and buttons align across a row. Photo 340 by 233px, cover. Body padding 21px. Title 20px semibold, 24px line height, max two lines with ellipsis. Area tag 32px tall, full radius, #eaf3ff with 15px medium #0b5cd6. Facts line 16px #55606e, for example desks and size. Price 18px semibold near-black with \"/month\" at 15px. Availability 14px with a green dot, or \"From {date}\". At the bottom two buttons of equal width, 48px tall, radius 12px, 10px gap, 16px semibold: solid #0165ff to request a visit, and a 2px outlined one for details. The request opens a dialog with the space already selected and asks for name, contact and a time. Hover: photo scales to 1.03 in 400ms inside its frame; none under reduced motion. If the section background is an owner colour, choose black or white header text by contrast, at least 4.5:1. Under 1100px two columns; at 390px one column with 16px margins and both buttons side by side.",
+  "checks": [
+   "Buttons and price align across a row when titles have different lengths",
+   "Header text reaches 4.5:1 on any owner colour",
+   "Button names include the space name",
+   "At 390px both buttons fit one row without wrapping"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "directory-company-card-initials-tags-openings",
+  "name": "Full-width company card with violet initials, icon links, tags and an indented openings list",
+  "category": "product-listing",
+  "styles": [
+   "dark",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "jobs-hr",
+   "crm-erp",
+   "general",
+   "coworking"
+  ],
+  "project_types": [
+   "marketing-site",
+   "crm",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "directory of companies, vendors or partners with sub-items",
+   "account list with open records under each account"
+  ],
+  "avoid_when": "Avoid rendering hundreds of these at once: the captured page has 181 cards and is 82157px high. Paginate or collapse the description.",
+  "purpose": "Lets a reader judge an organisation and jump directly to one of its open items without another page.",
+  "anatomy": "Header: round avatar with two initials, name, row of three small links with external icons. Then a full-width description, tag chips with a small sign, team size in dim text, a bold \"openings\" label and an indented plain list of links.",
+  "layout": "One column of 1136px cards, 228px to 487px high depending on content, 24px apart. Avatar 56px, text starts at about 72px. Description runs the full 1070px or so, up to five lines.",
+  "typography_color": "Page title 56px bold white, support line about 18px bold #a1a8b3. Name 20px, 600, white. Links and description 14px/22.4px #a1a8b3. Tags 12px/18px white on #2d3748. Team size 13px #6b7280. Openings label 14px/21px, 600, white. Avatar #8b5cf6 with dark #0f1419 initials.",
+  "spacing": "Card padding 24px, radius 12px, border 1px solid #2d3748, #1a1f2e with a 5% white overlay. Tags 24px high, 8px gaps, radius 16px. Openings list indented about 16px, 24px rows.",
+  "motion": "Static. The card declares all 0.3s ease; tags fade over 0.3s.",
+  "hover": "Header links: #a1a8b3 to #c084fc, icon included. Tag: #2d3748 to rgba(249,249,250,0.24). On phone captures the card under the pointer has a violet border, so the border also changes; its value was not recorded.",
+  "responsive": "At 390px cards are about 358px wide and 787px high, because descriptions wrap to 15 or more lines and the third header link breaks into two lines. Clamp the text there.",
+  "implementation": "Use article elements with an h2 name. Clamp the description to three lines with a toggle. Set the initials as the base layer and place the logo above it with an onerror handler that hides it; several captured avatars show a broken image icon instead of the initials.",
+  "libraries": [],
+  "customize": "Change avatar hue, tag signs and number of openings shown (up to five in the source). Keep header, description, tags, openings in this order and the indent of the list.",
+  "a11y_perf": "Limit line length: 1070px at 14px gives about 170 characters per line; cap at 80 characters. Team size #6b7280 is 3.0:1, raise it. Use content-visibility: auto with contain-intrinsic-size for long lists.",
+  "prompt": "Build a directory of organisations on #0f1419. Page title 56px/65px bold white, centred, support line 18px #a1a8b3. List: one column, 1136px wide, 24px gaps, 20 items per page. Card: background #252a38, 1px solid #2d3748, 12px radius, 24px padding. Header row: 56px circle in #8b5cf6 with two initials in 20px bold #0f1419; a logo may cover the circle, and if it fails the initials stay visible. Beside it [ORGANISATION] at 20px weight 600 white and under it three links at 14px #a1a8b3 with 14px icons: [WEBSITE], [PROFILE], [ALL ITEMS]. 20px below, a description at 14px/22px #a1a8b3, max 80 characters per line, clamped to three lines with a [MORE] button. Then tags: 24px pills, #2d3748, 12px white text, 8px gaps. Then [TEAM SIZE] at 13px #a1a8b3. Then label [OPEN ITEMS] 14px weight 600 white and up to five links at 14px, 24px rows, 16px indent. Hover: links turn #c084fc; the card border turns #8b5cf6 in 300ms ease. At 390px padding is 16px, the three header links move to their own line below the name, and the description is clamped to four lines, so a card stays under about 420px.",
+  "checks": [
+   "A missing logo shows initials, never a broken image",
+   "Description lines are at most about 80 characters",
+   "At 390px a collapsed card is under 450px high",
+   "At most 20 cards render per page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/companies-hiring-remote/united-states",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "grid-contact-sheet-all-stock-beside-copy",
+  "name": "Contact sheet of all available items as tight photo tiles beside a short intro",
+  "category": "product-listing",
+  "styles": [
+   "photo-led",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "spring",
+   "scale",
+   "fade",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "gsap",
+   "css-grid"
+  ],
+  "industries": [
+   "pets",
+   "fashion-retail",
+   "automotive",
+   "real-estate"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "small stock of ten to twenty unique items",
+   "home page preview that links straight to each detail page"
+  ],
+  "avoid_when": "Avoid with more than about 20 items or with items that look alike; without names the tiles then say nothing.",
+  "purpose": "Shows the complete stock at a glance and answers \"how many are there\" with a number, without prices or card text.",
+  "anatomy": "Left column: large light headline in two lines, one sentence, an accent line with the live item count, and a solid button at the bottom. Right: a sheet of portrait tiles, one per item, with nothing but the photo. A small dark label with the item name shows on the tile under the pointer.",
+  "layout": "Section 1440 x 828px. Copy column about 400px wide at the left edge (46px). Tile sheet at the right: 5 columns of 167px, tiles 167 x 223px (3:4), 3 rows, gap 12px, aligned to the bottom right.",
+  "typography_color": "Headline General Sans 74.6px/73px 300, tracking -1.5px, #2b2420. Text 18px/28px 400. Count line about 18px 500 #7a6758. Button 15px 500 #f3f0ea on #2b2420, 191 x 52px.",
+  "spacing": "Tile gap 12px on desktop and 6px on phones, radius 0, no border and no shadow. Button padding 0 24px.",
+  "motion": "Tiles pop in from scale 0.86 and opacity 0 with a slight overshoot (1.01) in a stagger; the order is not strictly left to right. Copy lines rise 24px.",
+  "hover": "The tile grows by a transform with a changing origin over 600ms cubic-bezier(0.23, 1, 0.32, 1), so tiles at the edge grow inwards. The name label fades and slides in over 300ms.",
+  "responsive": "At 390px the copy moves on top and the sheet becomes 4 columns of 85px with 6px gaps. The last cell turns into a dark \"See all\" tile that shows the count and an arrow, and replaces the button.",
+  "implementation": "Compute the tile width from the container so that all rows fit in one screen: min(width share, height share x 3 / 4) with container query units. Set transform-origin per column. Make each tile a link whose accessible name is the item name, and size images near 340px wide for 2x screens.",
+  "libraries": [],
+  "customize": "Change column count, photo ratio and the count line. Keep the tight gap, bare photos and the single visible label.",
+  "a11y_perf": "The label must also show on keyboard focus, and touch users need the name in the alt text because there is no hover. Load tiles lazily with a fixed ratio. Skip the pop under reduced motion.",
+  "prompt": "Build a one-screen stock preview, 828px tall at 1440px, on #f3f0ea. Left column about 400px wide: a two-line headline at 75px/73px weight 300 in #2b2420, one sentence at 18px/28px, a line \"[count] available today\" at 18px weight 500 in #7a6758, and at the bottom a solid 52px button in #2b2420. Right: a contact sheet of 15 portrait photo tiles in 5 columns, each 167 x 223px, gap 12px, radius 0, no text, aligned to the bottom right. Every tile is a link. On hover or focus the tile grows slightly over 600ms cubic-bezier(0.23, 1, 0.32, 1) with a transform-origin that points inwards at the edges, and a small dark label with [item name] slides in over 300ms. When the section enters, tiles pop from scale 0.86 and opacity 0 with a tiny overshoot in a loose stagger. Calculate the tile size from both the free width and the free height so all rows always fit on the screen. At 390px put the copy on top and show 4 columns of 85px with 6px gaps; replace the button with a last dark tile that says \"See all\", the count and an arrow. Under reduced motion show the tiles at once.",
+  "checks": [
+   "All tiles fit in one screen at 1440 x 900",
+   "Each tile has an accessible name although no text is visible",
+   "At 390px the sheet has four columns and a dark last tile with the count",
+   "Hover does not move neighbouring tiles"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "grid-owner-listings-status-overflow",
+  "name": "Owner listing grid with type tag, approval chip, price line and overflow menu",
+  "category": "product-listing",
+  "styles": [
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "filter",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "bootstrap",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "fashion-retail",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "dashboard",
+   "real-estate",
+   "booking-service",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a seller managing own rooms, homes or products",
+   "listings that pass through approval"
+  ],
+  "avoid_when": "Avoid when owners edit many items in bulk; a table with checkboxes is faster.",
+  "purpose": "Shows what is listed, what state it is in and what it costs, with editing one click away.",
+  "anatomy": "Card photo with a type tag top left and a round overflow button top right. Row with name and approval chip. Location with pin. Price with unit. Divider. One outlined Edit button. Above the grid: page title, an add button, and a filter card with joined type segments and a status select.",
+  "layout": "Three columns of about 451px with about 25px gaps in a 1500px capture. Card about 354px tall: photo about 163px, body about 190px. Filter card about 73px tall across the content width.",
+  "typography_color": "Name about 17px semibold #0b1220; location about 15px and price about 14px #64707d; type tag about 13px #55606e on near-white; approval chip about 13px semibold #14714c on #e9fbf2. Edit about 19px on white. Selected segment white on #0165ff.",
+  "spacing": "Card radius about 20px, 1px border, body padding about 17px. Tag about 33px tall and chip about 26px, full radius. Overflow disc about 31px. Edit button about 54px tall, which is larger than needed; 40px fits better.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested: two columns under 1100px, one at 390px; filter segments scroll sideways inside their own row.",
+  "implementation": "Keep one status chip with a fixed set (draft, in review, approved, rejected, paused) and show the reason for a rejection in the card. Put destructive actions only in the overflow menu with a confirm step. Format price from number, currency and unit (hour, month). Read filters from the URL so Back works after editing.",
+  "libraries": [
+   {
+    "name": "Radix UI",
+    "why": "Overflow menu with focus handling and correct roles."
+   }
+  ],
+  "customize": "Card fields and column count can change. Keep the tag on the photo, the chip beside the name and one visible action. Only the approved chip was captured; the other status tones in the prompt are additions that follow the same pale-fill, dark-text rule.",
+  "a11y_perf": "The menu button name must include the listing name. Price is the most compared value, so raise it above 14px if owners check prices often. Lazy-load photos after the first row.",
+  "prompt": "Build an owner listing grid. Three columns, 25px gap, cards white, radius 20px, 1px border #e9edf3. Photo 163px tall, cover. On the photo: a type tag top left (33px tall, near-white, full radius, 13px) and a 32px round white overflow button top right with a menu for preview, duplicate, pause and delete. Body padding 17px: first row has the name 17px semibold, cut to one line, and a status chip at the right, 26px tall, full radius, 13px semibold. Status tones: approved #14714c on #e9fbf2, in review #8a5200 on #fff4e0, rejected #a3261b on #fdecea, draft #475569 on #f1f3f8. Then a pin icon with city 15px grey, then price 15px medium with its unit (\"/hr\", \"/mo\"). A 1px divider, then one outlined Edit button, 40px tall, full radius. A rejected card shows the reason in one line above the button. Above the grid place a white filter card, 73px tall, radius 20px, with joined type segments (selected is #0165ff with white text) and a status select. Filters live in the URL. Zero results show a message with a reset link. Delete asks for confirmation and names the listing. Hover: border #c9d6ea in 150ms. Under 1100px two columns; at 390px one column with the segments scrolling inside their row.",
+  "checks": [
+   "Names longer than one line do not push the status chip out",
+   "Going back from the edit page restores the filters",
+   "The overflow button has a name with the listing title",
+   "At 390px the page does not scroll sideways although segments do"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "list-product-index-rows-title-left-arrow-right",
+  "name": "Compact product index: section title left, ruled rows with name, italic note and arrow right",
+  "category": "product-listing",
+  "styles": [
+   "editorial",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "agency",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "send readers of an about or story page to the product pages",
+   "short index of three to seven products or services without pictures"
+  ],
+  "avoid_when": "Avoid where the visitor must recognise items by their look, or for more than about eight items; use picture tiles or a grouped index then.",
+  "purpose": "Offers every product as a plain link after a page of story, without repeating the picture tiles used on other pages.",
+  "anatomy": "Two halves. Left: one condensed section title and nothing else. Right: a list that opens with a heavier rule; each row is one link with the product name in condensed type, a small italic serif note directly below it and an arrow at the far right. A thin rule closes every row.",
+  "layout": "Section 767px high at 1440px, 158.4px padding above and below, content 1319px. List 647px wide at the right edge of the content, five rows of 89px, no gap. Title aligned with the top of the list.",
+  "typography_color": "Title: League Gothic 84px/75.6px, tracking -0.42px, #121212. Name: League Gothic about 34px #121212. Note: Source Serif 4 italic about 13px #5c5b56. Arrow #121212, about 20px. Ground #eae9e4 with grain.",
+  "spacing": "Row rules 1px #121212, first rule about 3px. Radius 0, no shadow, no row ground.",
+  "motion": "Static, except the title whose cyan, magenta and yellow copies slide into register on scroll.",
+  "hover": "From the stylesheet: the arrow moves 5px right in 240ms, cubic-bezier(0.16, 1, 0.3, 1), and the name gets a 2px underline.",
+  "responsive": "At 390px the title (44.8px/40.3px) sits above the list, section padding is 88px and the section is 696px high. Rows keep name, note and arrow; a long note wraps to two lines and the row grows.",
+  "implementation": "An unordered list with one link per item. The link is a two-column grid, 1fr auto, with name and note in the first cell and the arrow centred in the second. Put border-top on the list and border-bottom on each item.",
+  "libraries": [],
+  "customize": "Safe: number of rows, note text, side of the title. Keep the arrow on the right edge and the notes to one short line; they make the rows easy to scan.",
+  "a11y_perf": "The whole row is the link, so the 89px height is the tap area. Hide the arrow from assistive tech. Show the underline on focus-visible too, and drop the arrow travel under reduced motion.",
+  "prompt": "Build a compact product index on paper #eae9e4 with a faint grain. Section padding 158px above and below at 1440px, content width 1319px, two equal halves with a 24px gap. Left half: only a condensed section title [Short statement about the range] at 84px/76px, weight 400, tracking -0.42px, #121212, aligned with the top of the list. Right half, 647px wide: an unordered list that opens with a 3px #121212 rule. Each of the five rows is one link, 89px high, closed by a 1px #121212 rule. In the row, left: [product name] in the same condensed face at about 34px and directly below it [one-line note] in serif italic at 13px, #5c5b56. Right, centred in height: a 20px arrow in #121212. No pictures, no prices, no row background and no rounded corners. On hover and on keyboard focus the arrow moves 5px right in 240ms with cubic-bezier(0.16, 1, 0.3, 1) and the name gets a 2px underline; nothing else moves. At 390px put the title above the list at 45px/40px, use 88px section padding and one column; long notes wrap to a second line and the row grows with them while the arrow stays at the right edge. With reduced motion keep the underline and remove the arrow travel.",
+  "checks": [
+   "The whole row is clickable, not only the name",
+   "Arrows line up on the right edge in every row",
+   "Hover does not change the row height",
+   "At 390px a two-line note does not run under the arrow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-card-colour-variants-price-choose-size",
+  "name": "Variant grid: colour chips with dots above cards with wishlist, slashed price and a choose size action",
+  "category": "product-listing",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "filter",
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "fashion-retail",
+   "footwear",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one garment in several colours",
+   "small clothing range where size must be chosen before the bag"
+  ],
+  "avoid_when": "Avoid for large ranges that need size, price and fit filters.",
+  "purpose": "Shows a whole small range in one row and starts the purchase from the card.",
+  "anatomy": "Head: serif title left, item type and size range below it, style count at the right. Row of pill chips, each with a colour dot; the active one is dark. Cards: photo with a round wishlist button at the top right, name, colour and fit, a details link, then a bottom line with price, slashed old price and \"choose size +\".",
+  "layout": "Section 1440 x 752px, padding 54px 57.6px 58px. Five columns of 252px, gap 24px 16px, cards 474px high, photos about 252 x 336px (3:4).",
+  "typography_color": "Title Georgia 49px/54.9px 400, tracking -1.7px, #22221e. Name Arial 13px 600, details 12px to 13px #68665f, price 14px 700. Chip 12px/18px. Active chip white on #262820.",
+  "spacing": "Chips 38px high, padding 9px 14px, radius 50px, 1px border #cbc4b8. Wishlist button about 36px, round, light.",
+  "motion": "The photo scales over 350ms.",
+  "hover": "The photo scales to 1.035 inside its frame. Links get an underline.",
+  "responsive": "At 390px two columns of 174px with a 15px and 10px gap; chips wrap into two rows; \"choose size\" moves to its own line below the price. Section 1499px high.",
+  "implementation": "Open the size list inside the card or in a bottom sheet and add to the bag from there. Render the list on the server: the first capture shows an empty \"loading\" line and \"0 styles\", which costs trust and search visibility.",
+  "libraries": [],
+  "customize": "Column count, photo ratio and chip colours are free. Keep the price line order and one action per card.",
+  "a11y_perf": "Write colour names beside the dots. Mark the old price with hidden text such as \"was\". The wishlist button needs aria-pressed and a name with the product.",
+  "prompt": "Build a small-range product section on #fcfaf6, padding 54px 58px at 1440px. Head: title [collection] in Georgia 49px/55px weight 400, -1.7px tracking, #22221e; below it a 13px line \"[item type] · [size range]\" in #68665f; \"[n] styles\" at the right on the same line. Then pill chips, 38px high, padding 9px 14px, radius 50px, 1px border #cbc4b8, 12px text, each with an 11px colour dot; \"All colours\" is active: #262820 with white text. Below: 5 columns of 252px, 16px column gap, 24px row gap. Card: 3:4 photo with a 36px round light wishlist button 8px from the top right corner; name 13px weight 600; \"[colour] · [fit]\" 12px muted; underlined \"Product details\" link; bottom line with price in 14px weight 700, slashed old price in 12px and \"Choose size +\" at the right with a thin underline. On hover scale the photo to 1.035 over 350ms inside its frame. \"Choose size\" opens a size list in the card; picking one adds the item to the bag. At 390px use 2 columns of 174px with a 10px gap, wrap the chips and put \"Choose size +\" on its own line. Render products on the server so no loading line or zero count appears.",
+  "checks": [
+   "The first HTML response contains the products",
+   "Colour names are written next to dots",
+   "At 390px price and action do not overlap",
+   "The wishlist state is announced"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "product-card-details-plus-quote-pair",
+  "name": "Trade product card with a details button and a quote button",
+  "category": "product-listing",
+  "styles": [
+   "light",
+   "corporate",
+   "photo-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "manufacturing",
+   "automotive",
+   "infrastructure"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "products sold on request, without a price",
+   "featured range above a full catalogue"
+  ],
+  "avoid_when": "Avoid when prices are public; show the price and one buy action instead.",
+  "purpose": "Serves two kinds of trade buyers in one card: those who read first and those who want a price now.",
+  "anatomy": "Split section head: label, title and short rule at the left; text and outlined link at the right. Four cards: picture with a tag at the top right and a type pill at the bottom left, name, one or two lines, then filled \"details\" and outlined \"quote\" buttons side by side.",
+  "layout": "Four columns of 279.5px, gap 22px; cards 280x392px. A second version has 278x386px cards with 24px gap and a centred head.",
+  "typography_color": "Card name Cormorant Garamond about 18px weight 700 #111111. Text Outfit 13px #555555. Buttons 12px weight 600: white on #c0392b, and #c0392b on white with a 2px border. Section #f7f5f1.",
+  "spacing": "Card radius 14px, 1px #e5e0d8 border, shadow 0 2px 12px at 6 percent. Buttons 7px radius, 8px gap. Section padding 88px.",
+  "motion": "Cards rise 32px and fade over 700ms, one after another.",
+  "hover": "By the shipped rules the card rises 6px with shadow 0 16px 48px at 14 percent, and the picture scales to 1.06.",
+  "responsive": "The first version becomes one 362px column at 390px; the second uses two 174px columns with 14px gap.",
+  "implementation": "Pass the product name to the quote form in the link, so the visitor does not type it again. Align the button row with margin-top auto. In two narrow columns stack the buttons.",
+  "customize": "Tag, type and accent. Keep the filled button for one action across the whole site.",
+  "a11y_perf": "Name both buttons with the product. Keep hover-only overlays free of unique content. Load pictures lazily at 560px width.",
+  "prompt": "Create a featured product row for a maker that sells on request. Section: #f7f5f1, 88px vertical padding, 1216px container. Head in two parts: at the left a gold 11px uppercase label with 3px tracking, a 50px/55px serif title and a 48px short rule; at the right one 15px paragraph and an outlined red link button to all products. Grid: four 280px columns with a 22px gap. Card: white, 14px radius, 1px #e5e0d8 border, about 392px high. The upper 55 percent is the product picture on a neutral field, with an optional gold tag at the top right and a dark translucent type pill at the bottom left. Below: a serif 18px name, a 13px/21px text of at most two lines in #555555, and at the bottom two equal small buttons, [VIEW DETAILS] filled #c0392b and [GET QUOTE] outlined, 39px high, 7px radius, 8px apart. The quote link carries the product name into the form. On hover the card rises 6px and the picture scales to 1.06 inside its frame in 300ms. Cards rise 32px and fade in sequence on entry. At 390px use one 362px column. Skip movement for reduced motion.",
+  "checks": [
+   "Button rows align across the four cards",
+   "Opening a quote link shows the product name in the form",
+   "At 390px one card fills the column and both buttons fit",
+   "Picture scaling stays inside the card"
+  ],
+  "sources": [
+   {
+    "site": "client-site-02",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-card-portrait-status-label-ask-chip-tilt",
+  "name": "Portrait listing card with a status label, optional clip and an ask button that appears on hover",
+  "category": "product-listing",
+  "styles": [
+   "photo-led",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "hover-play",
+   "pointer-tracking"
+  ],
+  "animations": [
+   "tilt-3d",
+   "scale",
+   "crossfade",
+   "stagger",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "css-grid",
+   "css-3d",
+   "gsap",
+   "video"
+  ],
+  "industries": [
+   "pets",
+   "fashion-retail",
+   "automotive",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "stock of unique items where each has its own photo",
+   "shop that sells through a message instead of a cart"
+  ],
+  "avoid_when": "Avoid when price or technical data decides the choice; the card has no place for more than two short text lines.",
+  "purpose": "Lets the photo do the selling and still answers where the item is, whether a clip exists and how to ask about it.",
+  "anatomy": "Portrait photo without frame. Bottom left inside the photo: a light label with place and, when there is a clip, a small play mark and the word video. Under the photo: name, then one muted line with type, variant and age. A dark ask button slides over the photo on hover or focus. In the main catalogue every second column starts lower.",
+  "layout": "Five columns of 247px with 28px column gap and 64px row gap, items 494px high; columns two and four start 48px lower. On a category page the grid is four columns of 302px, gap 40px 46px, items 500px high, no offset. Photo ratio 3:4.",
+  "typography_color": "Name 25px 500 #2b2420 in the catalogue. Meta 14px/20.3px 400 #7a6758. Label 13px 500 #2b2420 on #f3f0ea. Ask button #f3f0ea on #2b2420, hover #7a6758. Photo placeholder #e6ded2.",
+  "spacing": "Label inset about 12px from the left and bottom edge. No radius, border or shadow on the card.",
+  "motion": "Cards enter from opacity 0 and scale 0.92 to 1. A second photo or clip fades over the first in 700ms. Photo zoom takes 1s cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "The photo plane tilts a few degrees towards the pointer (perspective 800px) and grows to about 1.018; the image inside zooms to about 1.04; the second photo fades in; the ask button goes from opacity 0 and a small offset to full over 300ms.",
+  "responsive": "At 390px two columns of 171px with a 16px gap, no column offset on the category page. The ask button is not available without hover, so the whole card opens the detail page.",
+  "implementation": "Make the photo and name one link and keep the ask button a separate link above it. Read the pointer position on the card, write two custom properties and use them in rotateX and rotateY; update inside requestAnimationFrame. Attach the clip source only on hover or focus. Reset the grid offset below 640px.",
+  "libraries": [],
+  "customize": "Photo ratio, label words and column count are free. Keep one label position, two text lines and the same ratio for every photo.",
+  "a11y_perf": "Show the ask button on focus-visible as well as hover. Do not start clips without intent. Skip tilt for coarse pointers and reduced motion. Set width and height on images to stop layout shift.",
+  "prompt": "Build a listing grid for unique items. Desktop: 5 equal columns of about 247px, 28px column gap, 64px row gap, with columns 2 and 4 pushed down by 48px. Card: a 3:4 photo with no radius, border or shadow; inside it, 12px from the lower left corner, a small label in #f3f0ea with 13px weight 500 text \"[place]\" and, if a clip exists, a play mark and \"video\". Below: [name] at 25px weight 500 in #2b2420 and one 14px line \"[type] · [variant] · [age]\" in #7a6758. On pointer hover tilt the photo a few degrees towards the pointer with perspective 800px and scale 1.018, zoom the picture inside to 1.04 over 1s cubic-bezier(0.23, 1, 0.32, 1), cross-fade to the second photo or muted clip over 700ms and reveal a dark \"Ask about [name]\" button on the photo over 300ms. The button also appears on keyboard focus and is a separate link. Cards enter once from opacity 0 and scale 0.92. At 390px use 2 columns of 171px with a 16px gap, no tilt and no hidden button; a tap opens the detail page.",
+  "checks": [
+   "Every photo has the same ratio",
+   "The ask button is reachable with the keyboard",
+   "Tilt is absent on touch devices",
+   "At 390px there are two columns of equal width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-card-price-first-fact-row-open",
+  "name": "Two-up listing cards without boxes: wide photo, price first, then a row of small facts",
+  "category": "product-listing",
+  "styles": [
+   "photo-led",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "underline-grow"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "automotive",
+   "coworking"
+  ],
+  "project_types": [
+   "real-estate",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "search results where photo and price decide",
+   "similar items row at the end of a detail page"
+  ],
+  "avoid_when": "Avoid for long result lists that people scan quickly; two large photos per row make the page long (12 items take 3923px).",
+  "purpose": "Gives each home a large picture and answers the first question, the price, right under it.",
+  "anatomy": "Photo with a small light pill at the top left for availability. Under it: price, name, type and place, hairline, then a row of two to four facts, each a small label over a value. No card background, border or shadow.",
+  "layout": "Grid of 2 columns of 652px, gap 56px 24px, inside 1328px; 3 columns from 1700px. Item 604px high; photo about 652x435px (3:2). On a detail page the same card runs in 3 columns of 427px, 474px high.",
+  "typography_color": "Price 27.6px/32.6px weight 500, tracking -0.69px, #0a0a0a. Name 14px weight 600. Type and place 14px weight 500 #6b6b6b. Fact label 12.48px #6b6b6b, value 14px weight 600 #0a0a0a. Pill #f7f6f2 at 90% with 12.48px weight 600 text.",
+  "spacing": "Photo radius 4px. Pill 10px from the corner, radius 100px. Hairline 1px at 15% ink. Facts 24px apart.",
+  "motion": "Photos fade in on load by opacity and scale over 900ms cubic-bezier(0.16,1,0.3,1). No scroll reveal on the cards.",
+  "hover": "Photo scales to 1.035 inside its frame over 900ms; the name gets a 1px underline that grows from left to right over 500ms cubic-bezier(0.16,1,0.3,1).",
+  "responsive": "Below 768px one column of 350px; facts become a two-column grid with 163px columns and gap 12px 24px; an item is 394 to 485px high.",
+  "implementation": "Put the link on the name and stretch it over the card with a pseudo-element. Price comes first visually, but keep the heading (name) first for screen readers or make the price part of the link text. Facts are a definition list with the same order in every card; leave out missing facts instead of showing a dash. Support \"Price on request\" in the same style.",
+  "libraries": [],
+  "customize": "Photo ratio, columns and facts are free. Keep price as the largest text and at most four facts.",
+  "a11y_perf": "The whole card must be one tab stop. Photos need sizes of 50vw on desktop and 100vw on phones, and lazy-loading from the second row. Pill text needs its light background to stay readable on any photo.",
+  "prompt": "Build open listing cards for [homes]. Grid 1328px wide: 2 columns of 652px, column gap 24px, row gap 56px; 3 columns from 1700px; 1 column under 768px. No card box, border or shadow. Card: a 3:2 photo with 4px radius and a small cream pill at the top left [Only 1 left]; below it the price at 27.6px medium with -0.025em tracking, then the name at 14px semi-bold, then type and place at 14px grey, a 1px hairline at 15% ink, and up to four facts in a row: 12.5px grey label above a 14px semi-bold value, 24px apart. Missing facts are left out. The name is the link and covers the card. Hover: photo scales to 1.035 inside its frame in 900ms with cubic-bezier(0.16, 1, 0.3, 1) and the name gets an underline that grows from left to right in 500ms. When an image loads fade it in with a slight settle. At 390px facts sit in two columns of 163px. Support a text price such as [Price on request] with the same style. Lazy-load below the first row.",
+  "checks": [
+   "Each card has exactly one tab stop",
+   "Price is the largest text in the card",
+   "Cards without some facts still line up at the hairline",
+   "At 390px there is one column and no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "product-cards-hue-coded-price-and-buy-pill",
+  "name": "Three product cards with their own hue, price and buy button",
+  "category": "product-listing",
+  "styles": [
+   "dark",
+   "glassmorphism",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "blur-in"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "roadside-auto",
+   "automotive",
+   "telecom"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three or four physical products sold one by one",
+   "add-on devices next to a service"
+  ],
+  "avoid_when": "Avoid for a large catalogue or for plans that must be compared row by row.",
+  "purpose": "Lets a visitor buy one product directly from the overview without a cart.",
+  "anatomy": "Section label, two-tone title, one line. Each glass card: icon tile in the product hue, small tag at the top right, name, orange subtitle, short text, four bullet points, hairline, then price with a tax and payment line at the left and a buy pill in the product hue at the right. Under the grid: text link and three assurance pills.",
+  "layout": "Three columns of 389px with 24px gap inside 1216px. Cards 389x493px. Section 1440x1086px with 80px padding.",
+  "typography_color": "Title Outfit 48px/48px weight 700, tracking -1.2px, white and #f26a21. Card name about 22px weight 700 white. Text Figtree 14px at 62 percent of #eef0f4. Price about 28px weight 800. Hues: orange #f26a21, blue near #1b3a8f, green #0e9f6e.",
+  "spacing": "Card radius about 20px, 1px border at 14 percent white, 6 percent white fill. Buy pill 110x47px, padding 12px 24px. Shadow 0 8px 32px rgba(0,0,0,0.35).",
+  "motion": "Cards rise 48px and fade as they enter.",
+  "hover": "Border, shadow and transform have 200ms transitions. The end state was not captured; card rules in the shipped CSS lift 4px to 6px with a deeper shadow.",
+  "responsive": "At 390px one column of 358px with 20px gap, section 2098px high, title 30px/36px. Price and button stay in one row.",
+  "implementation": "Set a --hue property per card and use it for tile, tag and button. Push the price row down with margin-top auto. Link the button to a dedicated one-product checkout page.",
+  "customize": "Hues, tags and bullets. Keep price and button in one row and the tax note beside the price.",
+  "a11y_perf": "Dark blue on near-black is weak: give that button a light border or a brighter blue. Name each button with its product. Avoid backdrop blur on low-end phones.",
+  "prompt": "Build a product section on a near-black page (#12151b) for three items sold separately. Header: 14px uppercase orange label with 2.8px tracking, a 48px weight 700 title in white and #f26a21, one line of text. Grid: three 389px columns, 24px gap, equal cards about 493px high. Card style: 6 percent white fill, 1px white border at 14 percent, 20px radius, shadow 0 8px 32px rgba(0,0,0,0.35). Give every card a custom hue. Contents in order: a 44px icon tile tinted with the hue, a small tag at the top right ([POPULAR], [BEST VALUE]), a 22px name, a 13px subtitle, a two-line description, four bullets, a hairline, then a bottom row with [PRICE] at 28px weight 800 and a 12px line on taxes and payment at the left, and a [BUY NOW] pill of 110x47px in the hue at the right. Below the grid add a text link to all products and three outline pills with icons for payment, delivery and support. On hover the card lifts 4px in 200ms. Cards rise 48px and fade on entry. At 390px use one 358px column with 20px gaps and keep price and button in one row. Each button leads to a page that sells only that product.",
+  "checks": [
+   "Price rows line up across all three cards",
+   "Every buy button names its product for screen readers",
+   "At 390px price and button stay on one line",
+   "The blue button is clearly visible on the dark card"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-grid-cover-shelf-seven-up-ribbon-tag",
+  "name": "Cover shelf: seven bare covers in a row with a corner ribbon tag",
+  "category": "product-listing",
+  "styles": [
+   "light",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "fashion-retail",
+   "events"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "books, films, albums or games by group",
+   "related items under a detail page",
+   "full listing of tagged titles"
+  ],
+  "avoid_when": "Avoid when items have no strong portrait artwork or need price and facts to be compared.",
+  "purpose": "Lets the artwork do the selling and shows many titles in one row without card chrome.",
+  "anatomy": "Serif section title at the left and a small uppercase View all link with an underline at the right. One row of covers in 2:3 with name and category below. Special titles carry a small gold tag at the top left with a star and an uppercase word. No boxes, no buttons.",
+  "layout": "1280px container with 40px side padding. Seven equal columns of 150.9px, gap 32px 24px. On the home shelf the cover is about 120 by 180px, left-aligned and narrower than its column, so the visible space between covers is about 55px; section 323px high, about 64px between sections. The full listing page uses eight columns of 132.5px with a gap of 44px 20px and adds author names.",
+  "typography_color": "Section title 32px/41.6px serif weight 500 #0a0a0a. Item name 15px/20.6px sans weight 600 #0a0a0a, two lines at most. Category 14px weight 400 #444748. The dense listing sets the category above the name at 10px uppercase and the name in 14px/19.3px serif weight 600. Tag 9px weight 700, tracking 1.1px, #0a0a0a on #c2a878.",
+  "spacing": "Cover radius 8px with a 1px rgba(0,0,0,0.05) ring and a 4px 0 16px rgba(0,0,0,0.04) shadow. Tag radius 0 0 4px. About 12px between cover and name.",
+  "motion": "Image transform 300ms cubic-bezier(0,0,0.2,1). On the listing page the image changes over 500ms.",
+  "hover": "Shelf: the image declares a 300ms transform, amount not measured. Listing page, measured: scale 1 to 1.03, grayscale from 0.35 to near 0 and a darker ring.",
+  "responsive": "At 390px three columns of 108.7px with a 16px gap and covers at full column width; the shelf shows two rows (section 562px high). The listing keeps three columns with 40px between rows and names at 12px.",
+  "implementation": "CSS grid with repeat counts per breakpoint, aspect-ratio 2/3 and object-fit cover. Cap the number of items per breakpoint in CSS so rows are always full: seven on desktop, six on phones. Clamp names to two lines.",
+  "libraries": [],
+  "customize": "Change column count with the container: seven, five, three. Keep the cover ratio equal for all items and use the tag for one meaning only.",
+  "a11y_perf": "Make cover and name one link with one text name. Keep the grayscale start mild or drop it; it makes the listing look disabled. Serve covers near 300px wide, lazy load below the first row.",
+  "prompt": "Build a shelf section for a media catalogue. Container 1280px with 40px side padding. Head row: a serif title, 32px weight 500, left; a 12px uppercase View all link with a thin underline, right. Below, one row of seven equal columns (151px each, 24px gap). Each item is a single link: a 2:3 cover, 120 by 180px, left-aligned in its column, with radius 8px, a 1px rgba(0,0,0,0.05) ring and a faint side shadow; 12px below it the name at 15px weight 600, clamped to two lines; then the category at 14px in #444748. Use no card box and no button. Special items get a small tag at the top left corner of the cover: #c2a878 fill, 9px uppercase bold text with a star, radius only at the lower right corner. Hover scales the image to 1.03 inside the clipped frame over 300ms ease-out and darkens the ring. Leave 64px between shelves. At 390px use three columns of about 109px with 16px gaps, covers filling the column, and show six items so both rows are full. A dense listing variant uses eight columns of 132px, 44px row gap and adds the author line. Lazy load covers below the first shelf.",
+  "checks": [
+   "All covers in a row share one height",
+   "At 390px three columns fit with no sideways scroll",
+   "Rows on the home shelf are full at 390px and 1440px",
+   "Hover does not move names or neighbours"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-grid-offset-columns-inset-second-photo",
+  "name": "Listing grid with every second column lowered and a small second photo set into the first",
+  "category": "product-listing",
+  "styles": [
+   "photo-led",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-snap",
+   "swipe"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "react",
+   "intersection-observer"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "fashion-retail",
+   "agency",
+   "coworking"
+  ],
+  "project_types": [
+   "real-estate",
+   "creative-portfolio",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "eight to sixteen listings on an about or collection page",
+   "products with an outside and an inside photo"
+  ],
+  "avoid_when": "Avoid in search results with sorting; the offset columns hide the order. Avoid when a second photo is missing for many items.",
+  "purpose": "Makes a plain grid feel curated and shows outside and inside of each home without a carousel.",
+  "anatomy": "Head row: a rolling count number, a two-tone title and a short note. Grid of open items without boxes. Each item: large portrait photo, small second photo overlapping its lower right corner with a page-coloured edge, category label, name with arrow, place, price, hairline, two by two facts, optional dark availability pill.",
+  "layout": "Four columns of 314px, row gap 64px, column gap 24px inside 1328px. Item about 803px high. Second and fourth column start about 100px lower. Large photo about 270px wide and 360px high; inset photo about 130x165px, reaching the right edge of the column and about 25px below the large photo.",
+  "typography_color": "Label 11.52px caps weight 600, tracking 2.76px, #6b6b6b. Name 27.6px/32.6px weight 500, tracking -0.69px, #0a0a0a. Place 12.48px #6b6b6b. Price 27.6px weight 500 #964317. Fact label 12.48px #6b6b6b, fact 14px weight 600. Pill #0a0a0a with #f7f6f2 text, 12.48px weight 600.",
+  "spacing": "Photo radius 4px; inset photo has a border of about 6px in #f7f6f2. Hairline 1px at 15% ink. Pill radius 100px. Section padding 144px 0.",
+  "motion": "Each item rises 36px and fades in over 900ms cubic-bezier(0.16,1,0.3,1), with a small delay from left to right. The inset photo follows its own transform transition of 900ms.",
+  "hover": "From the shipped rules, not measured on the page: the large photo scales to 1.05 over 1.4s and the small photo rises 10px over 900ms, both cubic-bezier(0.16,1,0.3,1); the arrow shifts 3px over 300ms. Keyboard focus gives the same photo states.",
+  "responsive": "Below 768px the grid becomes a snap row: items 78% of the width at 390px and 46% from 640px, gap 16px, no column offset. Section height falls from 3019px to 1136px.",
+  "implementation": "Shift even columns with transform or margin-top on :nth-child(4n+2) and :nth-child(4n), and add the same amount as bottom padding on the grid. Use margin, not transform, if you also animate transform on the item. The inset photo is an absolutely placed image with a border in the page colour. Make the whole item one link.",
+  "libraries": [],
+  "customize": "Offset from 60 to 120px works. Keep only one offset value and keep both photos the same ratio across items.",
+  "a11y_perf": "Reading order stays row by row, so keep DOM order equal to the visual row order. The inset photo is decorative if the main photo has the full alt text. Lazy-load both and set sizes to 24vw. Remove the rise under reduced motion.",
+  "prompt": "Build a listing grid for [homes]. Head row: a large accent count, a 60px two-tone title and a 20.8px note at the right. Grid: 4 columns of 314px inside 1328px, column gap 24px, row gap 64px; push columns two and four down by 100px. Items have no card box. Each item is one link: a portrait photo about 270x360px with 4px radius, a second photo about 130x165px overlapping its lower right corner with a 6px border in the page colour, then an 11.5px uppercase grey label, a 27.6px medium name with an arrow at the right, a 12.5px place line, a 27.6px price in the dark accent, a hairline, and four facts in two columns (12.5px grey label, 14px semi-bold value). Optional black pill [Only 1 left]. Reveal items with a 36px rise and fade over 900ms, cubic-bezier(0.16, 1, 0.3, 1), staggered left to right. Hover or focus: main photo scales to 1.05 over 1.4s, the small photo rises 10px over 900ms, the arrow moves 3px. Under 768px use a horizontal snap row with items 78% wide, 16px gap and no offset. Keep DOM order equal to row order. With reduced motion show everything at once.",
+  "checks": [
+   "Columns two and four start lower by the same amount",
+   "The inset photo edge matches the page background",
+   "At 390px one item and part of the next are visible and the page itself does not scroll sideways",
+   "The lowered columns do not overlap the next section"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "product-listing-category-counts-text-only-cards",
+  "name": "Parts catalogue with a counted category list and small text-only product cards",
+  "category": "product-listing",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense",
+   "minimal"
+  ],
+  "interactions": [
+   "filter",
+   "hover",
+   "pagination"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "manufacturing",
+   "automotive",
+   "infrastructure"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a hundred or more parts without good photos",
+   "trade buyers who search by part name"
+  ],
+  "avoid_when": "Avoid when parts are told apart by shape; then show drawings or photos.",
+  "purpose": "Makes a big range easy to scan by name and says how much is in each group before the click.",
+  "anatomy": "Left: bordered box titled with a red rule, first row \"all\" with the total, then one row per category with a count pill. Right: result line (\"showing 15 of 125\"), then a grid of small white cards, each with a centred name and a \"view details\" link with an arrow.",
+  "layout": "Sidebar about 260px, sticky at top 20px. Grid of four 205px columns with 24px gap, cards 205x127px, 15 per page. Section padding 88px.",
+  "typography_color": "Name Space Grotesk 17px/23.8px weight 700, tracking -0.17px, #111111. Link about 12px weight 600 #c0392b. Sidebar Outfit 13.5px, #1e1e1e, active #c0392b weight 600. Result line 14px #555555.",
+  "spacing": "Sidebar rows 210x42px, padding 10px 12px, 7px radius; active and hover fill red at 7 percent. Cards 8px radius, 1px #e5e5e5 border, shadow 0 1px 4px at 5 percent.",
+  "motion": "Cards fade and rise 12px in 300ms after each filter change.",
+  "hover": "Card border goes to #d0d0d0 and the shadow to 0 8px 24px at 10 percent in 220ms. Sidebar rows get the red tint. The link arrow gap grows.",
+  "responsive": "At 390px the full category list sits above two 174px columns with 14px gap, which pushes products about 900px down; replace it with a select or a closed filter button.",
+  "implementation": "Filter by URL parameter so that a category can be linked. Offset the sticky top by the height of the sticky header; 20px in the source lets the header cover the title of the box. Reserve two name lines per card so links align.",
+  "customize": "Columns (3 to 5) and card height. Keep the counts, and add a search field once there are more than 50 parts.",
+  "a11y_perf": "Use links with aria-current for categories and announce the result count. Make the card one link. Text cards need no images, so 125 items stay light.",
+  "prompt": "Build a trade catalogue page with a sidebar and a grid. Sidebar: 260px wide, white, 1px #e5e0d8 border, 10px radius, title [PRODUCT CATEGORIES] with a red 2px rule, then rows of 42px height and 7px radius: category name at 13.5px and a small count pill at the right. The first row is [ALL PRODUCTS] with the total. The active row is weight 600 #c0392b on a 7 percent red tint. The sidebar sticks below the site header. Main: a 14px line \"Showing [N] of [TOTAL] products\", then a grid of four 205px columns with a 24px gap. Each card is white, 127px high, 8px radius, 1px #e5e5e5 border and a very light shadow, with the part name centred at 17px weight 700 on up to two lines and a 12px red link [VIEW DETAILS] with an arrow at the bottom. The entire card is the link; on hover its shadow grows to 0 8px 24px at 10 percent in 220ms. Fifteen cards per page with pagination below. When a category is chosen, update the address, the count line and the cards, which fade and rise 12px in 300ms. At 390px replace the sidebar with one filter button that opens a sheet, and use two 174px columns with a 14px gap.",
+  "checks": [
+   "Counts in the sidebar match the result line",
+   "The sidebar title is not covered by the sticky header",
+   "At 390px products are visible within the first screen after the title",
+   "A filtered view can be opened by its address"
+  ],
+  "sources": [
+   {
+    "site": "client-site-02",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-listing-three-ranked-lists-colour-centre",
+  "name": "Three weekly lists side by side with solid colour rows in the centre",
+  "category": "product-listing",
+  "styles": [
+   "light",
+   "data-dense",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "svg"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas",
+   "gaming"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "show what is popular now in three content types",
+   "front page of a registry, marketplace or template library"
+  ],
+  "avoid_when": "Avoid when the ranking is not updated; a stale \"this week\" list harms trust. Do not colour all three columns.",
+  "purpose": "Shows live activity on the platform and sends visitors straight to an item in one of three catalogues.",
+  "anatomy": "Centred title with a small mark inside the sentence and a fading hairline at each side. Three columns, each with icon and label, five compact rows and one underlined link that states the size of the catalogue. Outer rows: monospace name, then a line with downloads and likes. Centre rows: saturated gradient fill, bold name, one-line summary, like count in a corner chip.",
+  "layout": "Container 1280px, 80px above. Grid of 3 columns of 400px, gap 24px, each 474px high. Row pitch about 72px with rows about 62px high and about 376px wide. A blurred wash 1261x427px sits behind the grid.",
+  "typography_color": "Column label 18px/28px, 600, #000000. Title about 20px, 700, #000000. Item name in the outer columns: monospace about 15px, near-black, cut with an ellipsis. Meta 13 to 14px #99a1af. Centre rows: white bold name and pale summary 13.4px/18.4px, #e5e7eb. Wash runs from #c6d2ff through #ffe2e2 to #f9fafb at 60 to 80%.",
+  "spacing": "Outer rows about 9px side padding, centre rows about 12px, 8px radius, 1px border #f3f4f6 on white; 10px between rows. Link sits about 40px under the last row.",
+  "motion": "One tiny status icon spins in reverse for 6s, linear, infinite. The lists themselves are static.",
+  "hover": "Rows carry a 150ms transition, cubic-bezier(0.4, 0, 0.2, 1). In a phone capture a focused or pressed row in the third list turns its name red, about #c10007, and gets a pale grey fill. The other lists were not captured in that state; giving each list its own hue is a suggestion that matches the header links.",
+  "responsive": "At 390px the grid is one column in the order list one, two, three. Rows keep their height, names are cut with an ellipsis, and each link stays under its own list.",
+  "implementation": "Three ordered lists in a grid with minmax(0, 1fr) columns, so long names can be cut. Each row is one link. Set the gradient of a centre row from two colours stored with the item and pass them as custom properties. The wash is one absolute element with 50% radius and about 40px blur, behind the lists and not clickable. Render on the server and refresh hourly.",
+  "libraries": [],
+  "customize": "Change content types, colours and number of rows. Keep equal row height in all columns and colour in the centre column only.",
+  "a11y_perf": "White text on light orange or yellow fails contrast; darken the gradient start or add a scrim. Meta grey #99a1af on white is only about 2.6:1, so use #6a7282. Say \"downloads\" and \"likes\" in hidden text beside the icons.",
+  "prompt": "Build a \"popular this week\" section with three ranked lists. Container 1280px, 80px top padding. Title centred, 20px bold, with a small mark inside the sentence and a hairline at each side that fades outwards. Below, a grid of three equal columns, gap 24px. Each column has a centred icon and label (18px/28px, 600, black), five rows and one underlined text link such as \"Browse [count] items\" about 40px below. All rows are 62px high, 10px apart, radius 8px, 12px side padding, and each is a single link. Outer columns: white rows with a 1px #f3f4f6 border, a 15px monospace item name in #101828 cut with an ellipsis, and a 13px meta line in #6a7282 with downloads and likes. Centre column: rows filled with a two-colour diagonal gradient per item, white bold name, one-line summary 13.4px/18.4px, and a translucent chip with the like count at the top right. Behind the grid put one blurred oval wash about 1260x430px, pale indigo #c6d2ff to pale rose #ffe2e2 to #f9fafb. On hover and focus an outer row turns #f9fafb and its name takes the colour of its content type, over 150ms. At 390px use one column; rows keep their height. Use ordered lists and hidden labels for the numbers.",
+  "checks": [
+   "All rows in the three columns have the same height",
+   "A long name is cut with an ellipsis and does not widen its column",
+   "At 390px the lists stack without sideways scroll",
+   "White text on every gradient row passes 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "related-items-previous-next-cards-beside-three",
+  "name": "End of a detail page: previous and next as portrait buttons beside three more items",
+  "category": "product-listing",
+  "styles": [
+   "light",
+   "photo-led"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-snap",
+   "swipe"
+  ],
+  "animations": [
+   "scale",
+   "crossfade"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "pets",
+   "fashion-retail",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "real-estate",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "ordered catalogue where visitors browse item by item",
+   "portfolio case with neighbours and suggestions"
+  ],
+  "avoid_when": "Avoid when the order of the catalogue means nothing to the visitor; then show suggestions only.",
+  "purpose": "Offers two ways on, step through the list or jump to a similar item, without a return to the index.",
+  "anatomy": "Left column: title, two stacked bars (round thumbnail, small label \"previous\" or \"next\", item name, arrow), and a text link to the full list at the bottom. Right: three listing cards.",
+  "layout": "Section 1440 x 685px, padding 110px 46px. Left column 419px, then three cards of 276px with 28px gaps, each 464px high. Bars 419 x 84px.",
+  "typography_color": "Title General Sans 74.6px/73px 300, tracking -1.49px, #2b2420. Bar label 14px #7a6758, name 17.95px 500. Bars #e6ded2 on page #f3f0ea.",
+  "spacing": "Bar padding 10px 20px 10px 10px, thumbnail about 60px round, bar gap about 12px, radius 0.",
+  "motion": "Arrows move over 260ms and photos over 1s, both cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "The arrow in a bar moves about 5px; card photos scale up slightly and cross-fade to a second picture over 700ms.",
+  "responsive": "At 390px the left column comes first at full width; the cards become a snap strip with 12px gaps where each card takes 62% of the viewport width.",
+  "implementation": "Grid with a 419px track and a nested three-column grid. For phones switch the nested grid to flex with overflow-x auto and scroll-snap-type x mandatory, and pull it to the screen edge with negative margins. Wrap from the last item to the first.",
+  "libraries": [],
+  "customize": "Number of cards and tint are free. Keep the two bars equal and the arrow directions consistent.",
+  "a11y_perf": "Put both bars in a nav with a label. Use rel prev and next. Arrows are decoration, so hide them from assistive technology.",
+  "prompt": "Build the closing section of an item page on #f3f0ea with 110px vertical and 46px side padding. Desktop grid: a left column of 419px and three product cards of 276px with 28px gaps. Left column: title \"More [items]\" at 75px/73px weight 300, tracking -1.5px, colour #2b2420; under it two stacked link bars, each 84px high, background #e6ded2, padding 10px 20px 10px 10px, radius 0, 12px apart. A bar holds a 60px round thumbnail, a 14px label \"Previous [item]\" or \"Next [item]\" in #7a6758 above the 18px weight 500 name, and an arrow at the far right, pointing left for previous and right for next. At the bottom of the column place an underlined text link to the full list. The cards show a 3:4 photo with a small status label, the name and one muted line. On hover move the arrow 5px over 260ms cubic-bezier(0.23, 1, 0.32, 1) and zoom card photos to 1.04 over 1s. At 390px stack the left column first with the title at 40px/39px, then show the cards as a horizontal snap strip, 62vw per card, 12px gaps, so the next card is visibly cut.",
+  "checks": [
+   "Previous on the first item leads to the last item or is absent",
+   "The two bars have the same size",
+   "At 390px the card strip scrolls but the page does not"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "related-products-full-colour-tiles-tilt-zoom",
+  "name": "Rest of the range: four 4:5 tiles, each on its product colour, with a small zoom and tilt on hover",
+  "category": "product-listing",
+  "styles": [
+   "bold-color",
+   "editorial",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "rotate"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "fashion-retail",
+   "footwear",
+   "hospitality"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "related products at the end of a detail page",
+   "range overview with three to six items that each own a colour"
+  ],
+  "avoid_when": "Avoid when pictures come in mixed styles. A photo with its own white box inside the colour tile, as one item in the source, breaks the row; use cut-outs for all.",
+  "purpose": "Keeps visitors inside the range and repeats the colour that each product page uses.",
+  "anatomy": "Small condensed heading, then a row of four links. Each link: portrait colour tile with a product cut-out, product name in condensed type, one italic line. The current product is left out of the row.",
+  "layout": "Section 714px high at 1440px, no top padding and 158.4px below. Grid of four 311.4px columns with a 24.48px gap. Tile ratio 4:5, about 389px high; the whole item is 481px high.",
+  "typography_color": "Heading: League Gothic 54.4px/51.1px #121212. Name: League Gothic 33.6px. Note: Source Serif 4 13px/18.85px italic #5c5b56. Tiles: #121212, #00f2fd, #ff1f8e, #ffe600 or #dedcd5 on page #eae9e4.",
+  "spacing": "About 24px from heading to tiles, about 12px from tile to name, 4px from name to note. Radius 0, no border, no shadow.",
+  "motion": "Static on load.",
+  "hover": "Image scales to 1.05 and rotates -2deg inside the clipped tile over 400ms, cubic-bezier(0.16, 1, 0.3, 1). The name gets a 2px underline.",
+  "responsive": "At 390px a grid of two 169px columns with 16px gaps, heading 33.6px/31.6px, section height about 790px.",
+  "implementation": "Set the tile colour with a custom property from product data and clip with overflow hidden. Transparent cut-outs in WebP or AVIF keep the colour visible to the edges. Filter out the current product on the server.",
+  "libraries": [],
+  "customize": "Safe: colours, tile ratio, three to six items. Keep one colour per product across the whole site and keep the image inside the tile; the movement must not change the grid.",
+  "a11y_perf": "Make the whole item one link whose name is the product name. Remove scale and rotation under reduced motion and keep the underline. Lazy-load images, as this row is at the end of the page.",
+  "prompt": "Build a related-products row for the end of a detail page on paper #eae9e4, content 1319px. Heading [The rest of the range] in a condensed grotesque at 54px/51px, #121212, then a grid of four equal columns, 311px each, with 24px gaps. Every item is one link. Its top part is a 4:5 tile with square corners in the colour that belongs to the product, for example #121212, #00f2fd, #ff1f8e, #ffe600 or #dedcd5, holding a transparent product cut-out that fills most of the height. Below, with about 12px space, the [product name] in the condensed face at 34px and one line [short note] in serif italic at 13px, #5c5b56. Leave out the product of the current page. On hover the image, not the tile, scales to 1.05 and turns -2 degrees in 400ms with cubic-bezier(0.16, 1, 0.3, 1), clipped by the tile, and the name gets a 2px underline. Keyboard focus shows the same result plus an outline. No borders, shadows, prices or buttons. At 390px use two columns of 169px with 16px gaps and a 34px heading. With reduced motion only the underline appears. Leave 158px below the row on desktop and 88px on phones.",
+  "checks": [
+   "The current product does not appear in the row",
+   "The image never leaves its tile on hover",
+   "Tiles keep a 4:5 ratio at 1440px and at 390px",
+   "At 390px there are two equal columns and no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "template-row-card-document-thumb-three-level-actions",
+  "name": "Template card with document thumbnail, zoom button and three levels of actions",
+  "category": "product-listing",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "internal-tool",
+   "docs"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "library of letters, contracts or forms to send, download or read",
+   "file list where the preview matters more than metadata"
+  ],
+  "avoid_when": "Avoid for more than about ten items per page: 50 of these cards made a 20389px page. Avoid publishing the names of people who wrote the samples without consent.",
+  "purpose": "Lets people compare templates by sight and gives a clear first choice: send it, then download it, then read it in place.",
+  "anatomy": "Left: dark stage with a portrait thumbnail and a round zoom button at its top right. Right: title, organisation with building icon, optional place with pin, skill chips, author line in italics, then three actions in one row: wide filled \"email\", outlined \"download\", text \"view\" with a chevron.",
+  "layout": "Card 1152px by 330px. Stage about 353px by 280px, thumbnail about 212px wide and 280px high. Actions: 393px, 165px and 137px wide, all 43px high, about 16px apart. 32px between cards.",
+  "typography_color": "Title 24px/32px, 600, white. Organisation 16px/24px white. Chips 13px white on #374151. Author 14px italic #a1a8b3. Actions 14.4px/25.2px, 600: white on #8b5cf6, violet text on outline, violet text only.",
+  "spacing": "Card #1e2328 with a 5% white overlay, radius 16px, border 1px solid #374151, shadow 0 8px 32px rgba(0,0,0,0.4), padding about 24px. Chips 24px high, radius 16px, 1px #4b5563 border in one version. Buttons radius 8px, padding 8px 16px. Zoom button about 40px, rgba(30,35,40,0.8).",
+  "motion": "Static. Buttons change over 0.25s cubic-bezier(0.4, 0, 0.2, 1). Neither the zoom result nor the open \"view\" state was captured; the chevron suggests that the text expands inside the card.",
+  "hover": "Zoom button: background opacity 0.8 to 0.9. Card and action changes were not measured.",
+  "responsive": "At 390px the card is one column, 700px to 800px high: stage on top, then text, then three full-width buttons stacked in the same order.",
+  "implementation": "Grid 353px 1fr. The stage opens a dialog with the full page; use the native dialog element. \"View\" is a disclosure with the letter as real text, good for search and copying. \"Email\" opens a small inline field, not a new page.",
+  "libraries": [],
+  "customize": "Change action labels and chip data. Keep one filled action, the descending weight of the three actions and the thumbnail on a darker stage.",
+  "a11y_perf": "Give each action a name that includes the title, since they repeat on every card. Violet #8b5cf6 text on the card is 3.2:1; use #a78bfa. Lazy-load thumbnails at 424px wide with fixed size.",
+  "prompt": "Build a template list on a dark page (#0f1419). Card: 1152px wide, background #292e33, 1px solid #374151, 16px radius, 24px padding, shadow 0 8px 32px rgba(0,0,0,0.4), 32px between cards, ten per page. Grid: 353px stage and flexible text column with a 24px gap. Stage: 280px high, background #20242a, 8px radius, with a portrait page thumbnail 212px wide, top aligned, and a 44px round button at top right, rgba(30,35,40,0.8), magnifier icon, that opens the full page in a dialog. Text column: title [TEMPLATE] 24px/32px weight 600 white; row with 20px building icon and [ORGANISATION TYPE] 16px; up to six chips, 24px high, 13px white on #374151, 16px radius, 8px gaps; source line 14px italic #a1a8b3. Actions, 24px below, 43px high, 8px radius, 14.4px weight 600: [EMAIL ME THIS], 393px, filled #7c3aed, mail icon; [DOWNLOAD PDF], 165px, 1px #8b5cf6 border and #a78bfa text; [VIEW TEXT], text only with a chevron, which expands the full text inside the card in 300ms. Hover: one step darker or a faint violet fill in 250ms. At 390px use one column: stage, text, then the three actions stacked at full width and 44px high. All sample content is invented.",
+  "checks": [
+   "Only one action per card is filled",
+   "Expanding the text does not move the thumbnail",
+   "The dialog closes with Escape and returns focus",
+   "At 390px the actions stack in the order email, download, view",
+   "Each action has a unique accessible name"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples/frontend-cover-letters/front-end%20developer-cover-letter",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "topup-card-number-field-offer-rows-photo-band",
+  "name": "Purchase card over a photo band: recipient field and offer rows",
+  "category": "product-listing",
+  "styles": [
+   "photo-led",
+   "light",
+   "data-dense"
+  ],
+  "interactions": [
+   "form-input",
+   "accordion",
+   "click-toggle"
+  ],
+  "animations": [
+   "height-expand",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "tailwind",
+   "radix"
+  ],
+  "industries": [
+   "telecom",
+   "finance-lending",
+   "travel-logistics",
+   "gaming"
+  ],
+  "project_types": [
+   "ecommerce",
+   "booking-service",
+   "marketing-site",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "mobile top-up, gift card or credit purchase",
+   "choose one of several packs for another person"
+  ],
+  "avoid_when": "Avoid with more than about eight offers in one group without filters; the card is already 1210px of offers.",
+  "purpose": "Puts the whole purchase on the landing page: who receives it, what they get and what it costs, with one button per offer.",
+  "anatomy": "Tall white card with a thin red outline, centred over a wide photo that shows at both sides. Inside: title, recipient label and phone field with a country selector, a promotion notice (violet tag, days-left tag, date, one line, info icon), then offer groups. Each group has a title, a caption and offer rows. An offer row has tags, optional name, two value pairs (you pay at left, they get or valid for at right), then a quiet details button beside a wide red select button. An outlined button reveals the rest of a group. Validity note and terms link close the card.",
+  "layout": "Section 1906px tall at 1440px. Card about 672px wide, content 622px. The photo band starts about 120px below the card top and ends about 125px above its bottom, so the card overlaps it at both ends. Phone field 622px wide. Groups are 48px apart. Details button 178 by 44px, select button takes the rest.",
+  "typography_color": "Card title 28px/36px 400 #2d2d32. Group title about 24px/32px. Labels 14px/20px #96969b, values 18px/28px #2d2d32, old price struck through in grey. Tags 12px: white on #4200ff when solid, #4200ff on white when outlined. Select button white on #e31b3b; details button #e31b3b text.",
+  "spacing": "Card 1px solid #e31b3b, 12px radius. Offer rows 1px solid #dcdce1, 8px radius, about 16px padding and 16px apart. Buttons 4px radius, 8px padding. Tags 4px radius. Section fill #fafafc with 64px vertical padding.",
+  "motion": "Details open and close with a height animation of 400ms ease-out by keyframe name. Buttons change over 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the card is nearly full width with 16px side margins, the photo is hidden behind it, and the details button shrinks to a 44px square with an info icon so the select button keeps its size. Section height 1850px. With a known market the field starts with its flag and dialling code.",
+  "implementation": "Make each group a list and each offer an article with its own form button. Put the photo in an absolutely positioned layer with top and bottom insets behind the card. Validate the number with a phone library and filter offers by the detected operator. Show the total in the visitor currency with Intl.NumberFormat.",
+  "libraries": [
+   {
+    "name": "Radix Accordion",
+    "why": "Radix is detected and the block runs its accordion height keyframes for the details."
+   },
+   {
+    "name": "libphonenumber-js",
+    "why": "Formats and validates the recipient number per country; recommended, not detected."
+   }
+  ],
+  "customize": "Safe: tag colour, group count, photo. Keep the pay and receive pair on one line in every offer, and keep one solid button per offer.",
+  "a11y_perf": "#96969b labels on white are 2.94:1; use #737378. Each select button needs the offer in its name. Tags must be text, not colour only. A struck price needs hidden text such as \"was\". Load the photo lazily because the card covers most of it on phones.",
+  "prompt": "Build a purchase card over a photo band. Section fill #fafafc. Behind the content runs a full-width photo, inset 120px from the section top and bottom; centred above it is a white card, 672px wide, 24px padding, 12px radius, 1px #e31b3b border, overlapping the photo at both ends. Inside, with 48px between groups: a centred 28/36 title; a labelled phone field, 48px tall, with a country selector at its left behind a thin divider; a promotion notice box with a solid #4200ff tag, an outlined days-left tag, a date line, one sentence and an info button. Then offer groups, each with a 24/32 title and a 14/20 caption. An offer is a bordered box (1px #dcdce1, 8px radius, 16px padding): a row of 12px tags with 4px radius, an optional name, two value pairs on one line (14px #737378 label over an 18px #2d2d32 value, left for price with an optional struck old price, right for what the recipient gets), then a button row: an outlined details button 178px wide and a solid red select button filling the rest, both 44px tall. Details expand in place over 300ms. Show three offers per group and an outlined \"see all\" button with the hidden count. End with the validity note and a terms link. At 390px the card fills the width minus 32px, the photo is hidden, and details becomes a 44px info button. Choosing an offer marks it, keeps it visible and moves to payment.",
+  "checks": [
+   "Price and received value are on the same line in every offer",
+   "Every select button has a unique accessible name",
+   "At 390px the select button is at least 240px wide",
+   "Details open with the keyboard and push content down",
+   "The phone field shows an error for an invalid number"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/cuba/recharge",
+    "access": "public"
+   }
+  ]
+ }
+]

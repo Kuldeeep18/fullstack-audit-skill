@@ -1,0 +1,665 @@
+[
+ {
+  "id": "card-visit-info-open-now-hours",
+  "name": "Visit card with address, grouped opening hours, live open state and one action",
+  "category": "product-detail",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "home-services",
+   "pets",
+   "laundry",
+   "general"
+  ],
+  "project_types": [
+   "local-business",
+   "booking-service",
+   "real-estate",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "side card on a branch, clinic or shop page",
+   "contact sections for places with walk-in hours"
+  ],
+  "avoid_when": "Avoid for businesses without a visit address or with hours that differ by service.",
+  "purpose": "Answers where, when and \"is it open now\" beside the photos, and leads to the available items.",
+  "anatomy": "Two blocks with a line icon at the left: address, then opening hours with a green open-now label in the heading line and one row per group of days (days left, times right). A full-width button closes the card.",
+  "layout": "About 463px by 254px in a 1500px capture, right column beside a 742px media block, 60px gap. Icon column about 35px. Hour rows about 28px apart.",
+  "typography_color": "Block labels about 13px semibold #64748b, uppercase, about 0.08em tracking. Open label same size bold green about #0b7a55. Values about 16px #0b1220, days #64748b. Icons about 20px in blue #0b5cd6. Button #0165ff, white 16px semibold.",
+  "spacing": "Radius about 20px, 1px border #e6eaf1, padding about 25px, 28px between blocks, button about 45px tall and full radius, about 20px above it.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: the card goes above the gallery, full width, 20px padding.",
+  "implementation": "Store hours per weekday with exceptions for holidays and compute the state in the time zone of the place. Group equal neighbouring days (\"Monday to Saturday\"). Handle midnight and split shifts. If closed, say when it opens next. Update each minute on the client so cached pages stay right. Add LocalBusiness structured data from the same source.",
+  "libraries": [],
+  "customize": "Add phone or parking as more icon blocks. Keep grouped days, right-aligned times and one button. The closing-soon and closed states in the prompt are additions; the capture shows the open state.",
+  "a11y_perf": "Use a description list for days and times. The state is text, not only colour. Use tabular figures. The address should link to a map.",
+  "prompt": "Build a visit card for the page of one place. White, 463px wide in the side column, radius 20px, 1px border #e6eaf1, padding 25px, sticky 24px under the header on desktop. Block 1: a 20px blue pin icon in a 35px column, label \"Address\" 13px semibold uppercase #64748b with 0.08em tracking, value 16px near-black that links to a map. Block 2, 28px lower: a clock icon, label \"Opening hours\", and on the same line the live state 13px bold: \"Open now\" in #0b7a55, \"Closes at 22:00\" in #a15c00 during the last hour, or \"Closed, opens Monday 07:00\" in #a3261b. Below, one row per group of equal days, 28px apart: days at the left in grey, times at the right in near-black with tabular figures; the row of today is semibold. Closed days read \"Closed\". Compute the state in the time zone of the place, with holiday exceptions, split shifts and hours past midnight, and refresh it every minute. The card ends with one full-width button, 45px tall, full radius, #0165ff, that scrolls to the available items. Leave out blocks without data. Mark the hours as a description list and add LocalBusiness data from the same record. At 390px the card is full width with 20px padding and comes directly after the hero. Hover on the button darkens it 8% in 150ms.",
+  "checks": [
+   "The open state is right for a visitor in another time zone",
+   "Equal neighbouring days are grouped in one row",
+   "Closed places show the next opening time",
+   "At 390px day and time stay on one line"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "product-detail-book-head-meta-more-menu-tabs-author-aside",
+  "name": "Title detail page: cover, fact line, two actions, status menu, tabs and author card",
+  "category": "product-detail",
+  "styles": [
+   "light",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "ecommerce",
+   "mobile-app",
+   "blog"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "book, course, film or podcast detail",
+   "digital product with a start and a save action"
+  ],
+  "avoid_when": "Avoid for goods with variants, stock and shipping; those need a buy box.",
+  "purpose": "Puts the start action beside the cover, keeps list management in a small menu, and gives details in tabs below.",
+  "anatomy": "Cover at the left. At the right: title with a report button and a more button at the far edge, two status chips, a fact line with icons (genre, language, chapters, views), genre pill, author link, star rating, then a filled Start reading and an outlined Add to library button. A rule. Then tabs (About, Table of contents) with synopsis and tag pills, and a sticky author card at the right.",
+  "layout": "Grid of 240px and the rest with a 40px gap in 1200px; head 360px high. Lower part in 12 columns: text about 790px, author card about 380px, sticky at 112px.",
+  "typography_color": "Title 42px/40px sans weight 700 #0a0a0a. Facts 14px/20px #343029. Section heads 16px/22.4px weight 600, tracking 0.8px. Synopsis 13px/21px. Primary 16px weight 600 uppercase white on #0a0a0a. Mature chip #e11d48 on #fff1f2 with #fda4af border. Tag pills 11px uppercase #e11d48 on #fff1f2. Author link #2f6bff. Author card: serif name and text.",
+  "spacing": "Main buttons 224 by 54px, padding 16px 32px, radius 2px. Round tools 40px. Tag pills padding 4px 12px, 12px apart. Author card padding 32px, 1px #e5e5e5, #fafafa. Cover radius 8px.",
+  "motion": "Static apart from 150ms colour and opacity changes.",
+  "hover": "Start reading fades to 90 percent opacity. Report turns #ba1a1a with a reddish border. More button gets #f5f5f5. Author link gains an underline.",
+  "responsive": "At 390px the cover is full width at about 356 by 535px, the title drops to 30px/37.5px with the two round tools beside it, and buttons stack below. Head 919px high, so the start action falls below the first screen; use a smaller cover or a fixed bottom action.",
+  "implementation": "More opens a 200 by 179px menu under the button, right-aligned, 8px below it, with a separator after the first entry, for moving the item between lists. Keep tab state in the URL hash. Render the chapter list on the server.",
+  "libraries": [
+   {
+    "name": "radix-ui dropdown menu",
+    "why": "keyboard and focus handling for the status menu when you do not have one"
+   }
+  ],
+  "customize": "Change facts and tab names. Keep one filled action and put all list states in the menu.",
+  "a11y_perf": "Menu items need menu roles and arrow keys. Stars need a text value. The 11px #e11d48 tags on #fff1f2 fall just short of 4.5:1; use #be123c. Set the cover as the priority image.",
+  "prompt": "Build a detail page for a serial story in 1200px. Head grid: 240px cover (2:3, radius 8px) and a text column, 40px gap. Text column: a 42px weight 700 title with two 40px round outlined tools at the far right (report, more); two small chips, one neutral and one #e11d48 on #fff1f2; a 14px fact line with icons and 24px gaps (genre, language, chapters, views); an author link in #2f6bff; five stars with a value; then two buttons of 224 by 54px, radius 2px: a filled #0a0a0a Start reading and an outlined Add to library. The more button opens a white 200px menu, 8px below and right-aligned, 4px radius, soft shadow, with four list states and a separator after the first. Under a rule use a text column and a 380px author card that sticks 112px from the top (32px padding, #fafafa, 1px #e5e5e5, avatar, serif name, short text, outlined profile button). The text column has two underline tabs, About and Table of contents; About holds the synopsis and pill tags. At 390px show the cover at about half width, centred, a 30px title, facts that wrap, and a fixed bottom bar with the start action.",
+  "checks": [
+   "The start action is visible in the first screen at 390px and 1440px",
+   "The menu opens inside the viewport and works with arrow keys",
+   "There is only one filled button in the head"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-detail-print-stack-gallery-folded-fact-card",
+  "name": "Item detail opening with a stack of prints as gallery and a folded paper fact card",
+  "category": "product-detail",
+  "styles": [
+   "photo-led",
+   "handcrafted",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "play-media"
+  ],
+  "animations": [
+   "rotate",
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "pets",
+   "fashion-retail",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "real-estate"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "detail page for a one-of-a-kind item",
+   "enquiry-led product with few facts and no cart"
+  ],
+  "avoid_when": "Avoid for products with options, price tables or many specifications; the card is made for four facts.",
+  "purpose": "Puts the real photo, the four facts people ask first and one contact action into a single screen.",
+  "anatomy": "Left: large photo in a light mat, with the edges of two more sheets turned slightly behind it, a count label, square arrow buttons and a row of small thumbnails below; clips carry a play mark. Right: paper card with a folded corner, breadcrumb and availability dot on one line, name, type, a 2 by 2 fact grid, a filled button, a tinted button and a small text link.",
+  "layout": "Section 1440 x 828px, one screen under the 72px header. Photo stack about 565px wide and 650px high. Card about 480px wide with inner width 400px, centred vertically. Fact grid two columns of 188px, gap 17.6px 24px, cells 50px high. Buttons 400 x 52px.",
+  "typography_color": "Name General Sans 74.6px/73px 300, tracking -1.49px, #2b2420. Fact labels 14px #7a6758, values about 18px #2b2420. Button 15px 500, #f3f0ea on #2b2420; second button #2b2420 on #e6ded2. Section #e6ded2, card #f3f0ea, sheets behind #cdbea8, fold #7a6758.",
+  "spacing": "Mat about 14px around the photo. Card padding about 40px, radius 0, no shadow; fold about 36px.",
+  "motion": "The sheets behind the photo rotate and shift over 800ms cubic-bezier(0.23, 1, 0.32, 1). Controls fade and move over 300ms.",
+  "hover": "The two sheets fan out: one to about 3.4deg with a 14px shift, the other to about -4.6deg with an 11px shift. Arrow buttons change from light to #cdbea8 over 220ms.",
+  "responsive": "At 390px the photo comes first, full width, then thumbnails, then the card. Fact grid two columns of 147px with a 24px gap, name 40px/39px, section 1127px high.",
+  "implementation": "Place two empty sheets behind the photo with position absolute and small rotations; only the top sheet holds media. Keep the stage at a fixed ratio so the card never jumps between photos. Size the stage from the viewport height so photo and card stay in one screen.",
+  "libraries": [],
+  "customize": "Colours, fold size and the four facts are free. Keep one filled action, the mat and the quiet sheets.",
+  "a11y_perf": "Give arrows real names and expose \"photo 1 of [n]\". Support arrow keys inside the gallery. State availability as text, not only as a coloured dot. Preload the first photo only.",
+  "prompt": "Build the first screen of an item detail page: 828px high at 1440px, background #e6ded2. Left: a portrait photo about 565 x 650px in a 14px light mat (#f3f0ea). Behind it place two empty sheets in #cdbea8, rotated by about 1 and -1 degrees so only their edges show; on hover they fan to 3.4 and -4.6 degrees with shifts of about 12px over 800ms cubic-bezier(0.23, 1, 0.32, 1). Add a small \"1 / [n]\" label at the top left, 44px square arrow buttons at both sides and a row of thumbnails about 64px wide below; clips show a play mark. Right: a card in #f3f0ea, about 480px wide, padding 40px, radius 0, with a 36px folded corner in #7a6758 made by clip-path. Inside: breadcrumb and \"[status]\" with a dot on one line, [name] at 75px/73px weight 300, [type] in #7a6758, a 2 x 2 grid of facts (14px label over 18px value, gap 18px 24px), a 52px full-width filled button in #2b2420, a second 52px button in #e6ded2 and a small underlined text link. At 390px stack photo, thumbnails and card, name 40px/39px, keep the facts in two columns.",
+  "checks": [
+   "Photo and card fit in one screen at 1440 by 900",
+   "Changing the photo does not move the card",
+   "Availability is written as text",
+   "At 390px the fact grid keeps two columns without overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-detail-ruled-facts-sticky-price-card",
+  "name": "Property detail body: ruled fact sections beside a sticky price and contact card",
+  "category": "product-detail",
+  "styles": [
+   "minimal",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "coworking",
+   "automotive",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "listing page for a home, plot, venue or vehicle",
+   "any offer page where the price and the contact must stay in reach through long facts"
+  ],
+  "avoid_when": "Avoid the side card when the facts are shorter than the card; a sticky element with nothing to travel along looks misplaced.",
+  "purpose": "Lets a buyer read all facts in one calm column while price, key numbers and three ways to act stay in view.",
+  "anatomy": "Left column with six blocks: overview (bold opening paragraph, then grey text), configuration table, highlights with small star marks, amenities as soft pills, location with a small street plan and three distances, details with sources. Right column: one card with label, price, status line, two key facts, filled button, two outline buttons and a note with office hours.",
+  "layout": "Content 1328px in a 12-column grid with 40px column gap. Left spans 7 columns, 758px. Right spans 4 columns starting at column 9, 416px, sticky at top 92px. Blocks sit in one column with 64px gap; each after the first has a hairline on top and 32px of padding above its label. Fact table: label column about 190px, value column fills.",
+  "typography_color": "Block label 11.52px/16px caps weight 600, tracking 2.76px, #6b6b6b. Opening paragraph 27.6px/32.6px weight 500, tracking -0.69px, #0a0a0a. Text 20.8px/31.2px weight 500 #6b6b6b. Fact label 14px weight 500 #6b6b6b, value 14px weight 600 #0a0a0a. Price 43.52px/47px weight 500. Status line 14px weight 600 #964317. Card on #edebe3.",
+  "spacing": "Section padding 112px 56px. Card padding 32px, radius 4px, no shadow. Buttons 352x44px, radius 100px, stacked with about 8px gap; the filled one is #0a0a0a, the others have a 1.5px inset ring. Amenity pills on #e7e3d9, radius 100px, 8px gap.",
+  "motion": "Static.",
+  "hover": "Buttons only: the filled pill turns #bc6f45 over 300ms and its arrow loops; outline pills fill with #0a0a0a and text turns #f7f6f2.",
+  "responsive": "Below 1024px one column with 64px gap; the card follows the facts as a normal 457px-high block, no longer sticky. Section padding 80px 20px at 390px, highlights in one column, fact labels sit above their values, distances stay in three columns of 106px. A fixed bottom bar takes over from the card on phones: price and name at the left, round call and message buttons, and a filled booking pill. It appears after the hero and leaves at the enquiry form.",
+  "implementation": "Plain grid and position: sticky. Put align-self: start on the card or it stretches and never sticks. Use a definition list for facts. State the source of each claim under the value in small grey text and end with a sources block; that is the trust signal here. Keep price text ready for \"Price on request\" at the same size as a number.",
+  "libraries": [],
+  "customize": "Blocks can be added, removed or reordered. Keep one hairline and one label style for all of them, and keep exactly one filled button in the card.",
+  "a11y_perf": "Labels should be real h2 elements even though they are small. Buttons are 44px high. The sticky card must be shorter than the viewport minus the header; reduce its content under 700px height. Text #6b6b6b on #f7f6f2 passes 4.5:1; do not go lighter.",
+  "prompt": "Build the body of a [property] detail page. Container 1328px, 12-column grid, 40px gap, 112px vertical padding on a warm off-white #f7f6f2. Left column spans 7: six blocks with 64px between them, each block after the first with a 1px hairline at 15% ink, 32px padding above and an 11.5px uppercase semi-bold label with 0.24em tracking in grey. Blocks: overview with a 27.6px medium opening paragraph and 20.8px grey text; facts as a definition list with a 190px label column and semi-bold 14px values, source notes in small grey; highlights in two columns with small accent marks; amenities as soft beige pills with 8px gap; location with a simple street plan and three distance figures; details and sources. Right column spans 4 from column 9: a sticky card at top 92px, background #edebe3, radius 4px, padding 32px, no shadow, holding [label], [price] at 43.5px medium, one accent status line, two key facts, one black pill button [Book a visit], two outline pills [Call] and [Message], and a note with hours. Set align-self start on the card. Below 1024px use one column, unstick the card, and add a fixed bottom bar with the price and the main action. No entrance animation.",
+  "checks": [
+   "The card stays 92px from the top until the left column ends",
+   "Only one button in the card is filled",
+   "At 390px facts keep label and value on one row or stack without overflow",
+   "The card fits in a 768px high viewport"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "product-detail-spec-table-with-enquiry-checklist",
+  "name": "Industrial product page with a sticky use list, spec table and enquiry checklist",
+  "category": "product-detail",
+  "styles": [
+   "light",
+   "corporate",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "draw-svg"
+  ],
+  "tech": [
+   "css-grid",
+   "nextjs",
+   "html-native"
+  ],
+  "industries": [
+   "manufacturing",
+   "infrastructure",
+   "automotive"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "made-to-order material without a price",
+   "B2B product with grades and sizes"
+  ],
+  "avoid_when": "Avoid for off-the-shelf goods that can be bought at once.",
+  "purpose": "Lets a buyer check fit by data and tells them which facts the maker needs for a price.",
+  "anatomy": "Hero: breadcrumb, large name, lead, smaller text, two buttons, and a tall photo with a small label chip that carries a line-art mark of the product. Body: narrow sticky list of applications at the left; at the right the specification table in groups, a ticked list of advantages, an outlined note with a cross-section drawing, \"what to include in your enquiry\" as ruled rows, and a text link that starts the enquiry with the product name. Then three related products.",
+  "layout": "Hero 1440x735px, text 650px, photo about 536x668px. Body grid with a 423px side column (top 146px) and a 763px main column, blocks 86px apart. The specification block is 1366px high.",
+  "typography_color": "Name Archivo 63.4px/62.1px weight 600, tracking -2.03px, #0a1f3f. Lead 22px/34px #2d3c53. Block titles 30px/33.6px weight 600. Table and list text 14px to 15px #56677d. Link and marks #1352b8 and #0a88d8.",
+  "spacing": "Rows about 53px with 1px #d7dfe8 lines and a short azure dash as marker. Buttons 170x52px, radius 6px. Photo radius 6px.",
+  "motion": "Hero parts rise 22px in 1s; the photo settles from scale 1.08 in 1.8s, cubic-bezier(0.16,1,0.3,1). Line-art marks draw in 1.5s.",
+  "hover": "Related photos scale to about 1.07 in 1.2s and their mark turns -90 degrees by the shipped rules.",
+  "responsive": "At 390px the hero is one 350px column, name 36.8px/36px; the side list comes first and nothing is sticky.",
+  "implementation": "Keep specs as data with group, name, value and unit, and render a real table with th scope row. Pass product and size to the enquiry form through the link. Offer the same data as a PDF.",
+  "customize": "Groups, uses and drawing. Keep the enquiry checklist; it raises the quality of requests.",
+  "a11y_perf": "Give each table group a caption or row group header. On phones let the table wrap to two columns, not scroll. Describe the cross-section drawing in text.",
+  "prompt": "Build a product page for a made-to-order industrial product. Hero: 735px high, white, two columns. Left, 650px: breadcrumb at 14px, [PRODUCT NAME] at 63px/62px weight 600 with -2px tracking in #0a1f3f, a 22px/34px lead, a 15px text, then a blue (#1352b8) and an outlined button, 52px high, 6px radius. Right: a portrait photo of about 536x668px with 6px radius and a white chip at the lower left that shows a small line drawing and [USE]. Body: a 423px side column that sticks at 146px with the title [APPLICATIONS] and ruled rows, and a 763px main column with blocks 86px apart. Block one: a specification table grouped into [MATERIAL], [SIZE] and [COATING], row label left, value right, about 53px per row, 1px #d7dfe8 lines. Block two: advantages as a two-column ticked list. Block three: an outlined note with a cross-section drawing and one paragraph. Block four: [WHAT TO INCLUDE IN YOUR ENQUIRY], ruled rows with a short azure dash, followed by a link that opens the enquiry form with the product already filled in. Close with three related products. At 390px use one column, a 37px title, no sticky part and full-width buttons. Photo settles from scale 1.08 in 1.8 seconds; skip it for reduced motion.",
+  "checks": [
+   "Specifications are a real table with row headers",
+   "The enquiry form opens with the product filled in",
+   "The side list stops at the end of the body",
+   "At 390px the table fits without sideways scroll"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/products/gi-flat-strip-armoured-cable",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-detail-square-options-delivery-check-size-table",
+  "name": "Clothing detail page with square size and colour buttons, a postcode delivery check and disclosure rows",
+  "category": "product-detail",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input",
+   "accordion"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "fashion-retail",
+   "footwear",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "garment with one size axis and one colour axis",
+   "store that ships by carrier and shows cost before checkout"
+  ],
+  "avoid_when": "Avoid when a product has more than two option groups; use selects or a configurator.",
+  "purpose": "Answers size, colour, delivery cost and returns before the visitor adds the item to the bag.",
+  "anatomy": "Left: large photo with a zoom label, a row of five thumbnails and a hint line. Right: name, price with slashed old price, short text, current choice and stock line, square size buttons, square colour buttons with names, full-width bag button, outlined wishlist button, boxed delivery check with postcode field, three disclosure rows (size guide with a table, details and care, delivery and returns), then reviews with a star input and a comment field.",
+  "layout": "Content 1170px wide with 57.6px side padding, two equal columns of about 514px. Photo 514 x 686px (3:4). Size buttons about 42px square. Section 1628px high.",
+  "typography_color": "Name Arial 46px/52.9px 400 #22221e. Price about 18px 700. Text 14px/21px #68665f. Labels 13px 700. Selected option white on #262921. Photo ground #eee9df. Table head #262820, selected row tinted.",
+  "spacing": "Options with 1px #cbc4b8 borders, radius 0, gap 8px. Delivery box about 20px padding with a 1px #dbd5c9 border. Disclosure rows about 45px high with hairlines.",
+  "motion": "Static apart from a 200ms image transform for the zoom.",
+  "hover": "No hover change measured on the options.",
+  "responsive": "At 390px photo, thumbnails and text stack; name 28px/32px; option buttons keep their size and wrap; bag button full width. Section 2525px high.",
+  "implementation": "Keep size and colour in the URL path so each variant has its own page. Use native details elements. Highlight the row of the chosen size in the size table. Validate the postcode length before the request and show cost and date below the field.",
+  "libraries": [],
+  "customize": "Option names, disclosure topics and colours are free. Keep the order choice, bag, delivery, details; it follows the questions of a buyer.",
+  "a11y_perf": "Use radio groups for options with visible labels. Unavailable sizes need text, not only a grey tone. Star rating must be a radio group. The size table needs header cells and its own horizontal scroll on phones.",
+  "prompt": "Build a clothing detail page on #fcfaf6, 1170px wide, two columns of about 514px. Left: a 3:4 photo (514 x 686px) on #eee9df with a small \"+ Zoom\" label at the lower right, five 40px thumbnails below (current one with a dark border) and a 12px hint line. Right, in this order: name at 46px/53px in #22221e; price 18px bold with the slashed old price; 14px/21px description in #68665f; \"Colour: [x] · [Size]: [y]\" and stock line; a radio group of 42px square size buttons; a radio group of colour buttons with names; selected options are #262921 with white text, others have a 1px #cbc4b8 border, radius 0. Then a full-width 50px bag button in #262820 with a bag icon at the right, an outlined wishlist button, and a bordered box \"Check delivery to your [postcode]\" with field, button and result line. Then three native details rows with hairlines: size guide (table with dark head, chosen size highlighted, three measuring tips), details and care, delivery and returns. Then reviews with a five-star radio group and a comment field. At 390px stack everything, name 28px/32px, options wrap, bag button full width. Put size and colour in the URL so every variant can be shared.",
+  "checks": [
+   "Changing size or colour updates the URL",
+   "The size table marks the chosen size",
+   "The delivery result appears next to the field",
+   "At 390px only the table may scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-floor-plan-beside-room-size-list",
+  "name": "Floor plan drawing beside a ruled list of every room and its size",
+  "category": "product-detail",
+  "styles": [
+   "technical",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover",
+   "modal"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "coworking",
+   "events"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "home, office or suite detail page",
+   "any drawing whose printed numbers are too small to read on a phone"
+  ],
+  "avoid_when": "Avoid when the sizes are not confirmed; the list turns a drawing into a promise.",
+  "purpose": "Makes the plan readable: the drawing gives the layout, the list gives the sizes as real text.",
+  "anatomy": "Tinted band. First row: label, title, bold description and the whole site layout drawing. Second row: label, a second title, then at the left a list grouped by floor, at the right the plan image with both floors side by side and a caption. End note: sizes as printed, in feet and inches.",
+  "layout": "Band 1440x1830px on #eeece4, padding 112px 0. First row: text about 370px, drawing about 800px wide. Second row: list about 380px, plan image sticky at top 92px, spanning 7 of 12 columns, about 760px.",
+  "typography_color": "Label 11.52px caps weight 600, tracking 2.76px, #6b6b6b. Title of the first row 60px/62.4px, of the second 43.52px/47px weight 500. Floor name 14px weight 600. Room 14px weight 500 #0a0a0a, size 14px weight 500 #6b6b6b, right-aligned with tabular figures. Caption 12.48px.",
+  "spacing": "Rows about 33px high with a 1px rule at 10 to 15% ink. 32px between floors. Image radius 4px.",
+  "motion": "Only the headings rise and fade over 900ms. The drawing does not move.",
+  "hover": "The drawing links to full size; its image scales slightly over 1.2s cubic-bezier(0.16,1,0.3,1).",
+  "responsive": "At 390px the order is title, drawing, list; the band is 2182px high. The drawing is full width, so its inner numbers are not readable there; the list carries them.",
+  "implementation": "Use a definition list or a two-column table per floor. Keep room names equal to those in the drawing. The drawing is sticky with align-self start while the longer list scrolls. Open the full image in a viewer with pinch zoom. Give the plan image in PNG or SVG, since JPEG blurs thin lines.",
+  "libraries": [],
+  "customize": "Units, groups and background are free. Keep list and drawing next to each other on desktop.",
+  "a11y_perf": "The list is the text alternative of the drawing; say so in the alt text (\"Ground and first floor plan, sizes listed beside\"). Write sizes with real words for screen readers, such as \"12 feet 8 by 11 feet 6\". Lazy-load large plans.",
+  "prompt": "Build a floor plan section on a warm tint #eeece4 with 112px vertical padding. Two columns in 1328px. Left about 380px: 11.5px caps label [PLANS], 43.5px medium title [rooms and sizes], then one list per floor: floor name at 14px semi-bold, then rows about 33px high with a 1px rule, room name at the left and size at the right in grey tabular figures. Right: the plan image about 760px wide with both floors side by side, radius 4px, sticky at 92px from the top while the list scrolls, and a 12.5px caption with a bold first part. The image links to a full-size view; on hover it scales slightly in 1.2s. Finish the list with a small note on units and source. At 390px order: title, plan at full width, list; no sticky. Room names in the list must equal those in the drawing. Alt text says that the sizes are listed beside it. Do not animate the drawing.",
+  "checks": [
+   "Every room in the drawing appears in the list with the same name",
+   "The plan stays in view while the list scrolls at 1440px",
+   "At 390px sizes can be read without zooming",
+   "The full-size plan opens and can be closed by keyboard"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "product-spec-groups-three-column-brand-bullets-terms-row",
+  "name": "Specification groups in three open columns with a brand-shaped bullet and a folded terms row",
+  "category": "product-detail",
+  "styles": [
+   "editorial",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "html-native",
+   "svg",
+   "tailwind"
+  ],
+  "industries": [
+   "real-estate",
+   "infrastructure",
+   "automotive",
+   "manufacturing",
+   "home-services"
+  ],
+  "project_types": [
+   "real-estate",
+   "ecommerce",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "building specification of a home or office",
+   "what is included in a build, vehicle or package"
+  ],
+  "avoid_when": "Avoid for values that people compare across products; use a table.",
+  "purpose": "Shows eight or more groups of technical facts without a table and without boxes.",
+  "anatomy": "Tiny tracked label, large title, full-width hairline. Then groups in a three-column grid; each group has a small bold name and one or two short lines, each with a small roof-shaped mark in the accent colour. Another hairline, a disclosure row for terms with a plus sign, a second hairline and a small disclaimer.",
+  "layout": "Section 1440x1162px, padding 112px 56px. Grid of 3 x 416px, column gap 40px, row gap 36px. Rows align at the top, so short groups leave air.",
+  "typography_color": "Label 11.52px weight 600, tracking 2.765px, uppercase, #6b6b6b. Title 60px/62.4px weight 500, tracking -2.4px, #0a0a0a. Group name about 14px weight 600. Lines about 14px #6b6b6b. Marks #bc6f45. Page #f7f6f2.",
+  "spacing": "Hairlines 1px rgba(10,10,10,0.15). About 10px between group name and lines. Mark about 9px wide with a 12px gap to the text.",
+  "motion": "The heading block fades and rises once over 0.9s cubic-bezier(0.16,1,0.3,1). The grid is static.",
+  "hover": "Disclosure row: text turns to terracotta and its left padding grows to 8px over 0.5s cubic-bezier(0.16,1,0.3,1).",
+  "responsive": "At 390px one column of 350px with 36px between groups, title 32px/33.3px, section 1791px high.",
+  "implementation": "A dl does not fit several lines well, so use h3 plus ul per group. Draw the mark with a list-item mask or an inline symbol so it takes the accent colour. The terms row is a native details element. Order the groups by what buyers ask first, not by the brochure.",
+  "libraries": [],
+  "customize": "Mark shape, groups and column count of two to four. Keep one line of text per fact and no boxes.",
+  "a11y_perf": "Marks are decorative. Keep the grey at #6b6b6b or darker for this small text. On phones consider folding groups after the fourth. Print styles should open the terms.",
+  "prompt": "Build a specification section for a product page. Page #f7f6f2, padding 112px 56px at 1440px. Head: an 11.5px uppercase label tracked 0.24em in #6b6b6b [Specifications], then a title 60px/62.4px, weight 500, -2.4px tracking, #0a0a0a, up to two lines. A full-width 1px line in rgba(10,10,10,0.15). Below, a grid of three equal columns, 40px column gap and 36px row gap, with eight to eleven groups. Each group: an h3 at 14px semibold [Flooring] and a list of one or two short facts at 14px/20px in #6b6b6b. In front of each fact stands a small mark, 9px wide, in #bc6f45, taken from a detail of the brand symbol. No cards, no icons per group. After the grid a second line, then a native disclosure row [Terms and conditions] at 14px semibold with a plus sign at the far right; on hover the text turns #bc6f45 and moves 8px right in 0.5s, cubic-bezier(0.16, 1, 0.3, 1). End with a 12px disclaimer. The head may fade up once in 0.9s; the grid does not move. At 390px use one column with 36px between groups and a 32px/33.3px title. In print, open the disclosure.",
+  "checks": [
+   "Groups form three columns at 1440px and one at 390px",
+   "Each fact fits on two lines or fewer",
+   "The terms row opens with the keyboard",
+   "Marks take the accent colour from a token"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-detail-self-opening-book-product-panel",
+  "name": "Service page as a product: a book cover that opens itself, price, promise chips and benefit cards",
+  "category": "product-detail",
+  "styles": [
+   "skeuomorphic",
+   "soft-gradient",
+   "light"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "flip-3d",
+   "rotate"
+  ],
+  "tech": [
+   "css-3d",
+   "css",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "tax-compliance",
+   "general",
+   "finance-lending"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "fixed-price services sold like a product",
+   "guides, reports or courses with a cover"
+  ],
+  "avoid_when": "Avoid if the source layout is copied at phone width: that page is 35px wider than a 390px screen. Also avoid the sticky rail with a second sticky column when the main text is short.",
+  "purpose": "Gives an intangible service a cover, a price and a spec list, so it reads like something you can buy.",
+  "anatomy": "Left: sticky brand rail. Main white panel: back link and 3D book at the left, title with two buttons at the top right, price with a small suffix, fee note, paragraph, wrapping promise chips, benefits as outlined cards with a bookmark mark, topics accordion. Below: long text with a sticky action, FAQ, then a contact form.",
+  "layout": "Rail 275px wide, sticky, 900px high. Panel 1005px wide. Book column about 180px, content column about 780px. Benefit cards in 2 columns of 377px with a 24px gap, 66px high. Reading column about 740px beside a sticky button.",
+  "typography_color": "Title Inter about 30px weight 700 #101828. Price about 30px weight 700 with a 14px grey suffix. Book title 18px/22.5px weight 700 white on a violet gradient. Body 14px in the panel, 18px/28px #1e2939 in the long text. Action #00bc7d with white text; second button outlined in the same green.",
+  "spacing": "Buttons 36px high, 8px 16px padding, 8px radius. Chips: 1px #bfe8d2 border on #f3fbf7, full radius, about 32px high. Benefit cards 1px #e5e7eb, 4px radius. Panel radius 16px, soft shadow.",
+  "motion": "On load two keyframe animations run once for 1s with cubic-bezier(0.68, -0.55, 0.265, 1.55). The cover goes from rotateY 0 and rotateX 5deg to rotateY -35deg at scale 1.01. The first page follows to rotateY -25deg at scale 1.03. The curve overshoots. The still capture shows the cover only slightly turned with two page edges visible, so the final resting angle is not certain.",
+  "hover": "Benefit cards change border and text colour (all 150ms); cards and accordion icons use 150 to 300ms transitions. Exact colours were not captured.",
+  "responsive": "At 390px the rail buttons become a 2 x 2 grid of 171px, the book sits above the title and benefits stack. Fix the 35px overflow by letting chips wrap and capping the book width at 100%.",
+  "implementation": "Book: a parent with perspective 1200px, a page stack made of two white layers, and a cover with transform-origin left center and backface hidden. Animate the cover to rotateY -35deg and the first page to -25deg, both from rotateX 5deg. Pages behind get a small translateX. Keep the resting angle in normal styles so the state is right when animation is off.",
+  "libraries": [],
+  "customize": "Cover hue and texture, price format, number of chips. Keep the book as the only 3D object and keep one price.",
+  "a11y_perf": "Cover text repeats the title, so hide it from assistive tech. White on #00bc7d is about 2.5:1; darken the button to about #007a55. Mark the price clearly with what it includes. One animation at load is fine; disable it under reduced motion and show the rested state.",
+  "prompt": "Build a service detail page that looks like a product page. Main white panel 1005px wide, 16px radius, soft shadow, 48px padding, on a #f3f4f6 page; optional sticky brand rail 275px wide at the left.\n\nInside, two columns: book 180px, content the rest, 40px gap. The book is CSS 3D: parent perspective 1200px; two white page layers offset 6px and 12px to the right; a cover 170 x 340px with transform-origin left, a violet-to-pink gradient, a pale spine line, and the service name in Inter 18px/22px weight 700 white near the bottom. On load, once, over 1s with cubic-bezier(0.68, -0.55, 0.265, 1.55), the cover turns from rotateX 5deg to rotateY -35deg at scale 1.01 and the first page to rotateY -25deg at scale 1.03; both stay there.\n\nContent: h1 30px weight 700 #101828 with a filled button (#007a55, white, 36px high, 8px radius) and an outlined one at the right; price 30px weight 700 with a grey suffix \"{from}\"; a 12px note on what the fee excludes; a 14px paragraph; wrapping promise chips (#f3fbf7 fill, 1px #bfe8d2 border, check icon, 32px high, 8px gap); a benefits heading; cards in two columns with 24px gap, 66px high, 1px #e5e7eb border, 4px radius, a small bookmark at the top right; then an accordion of topics with hairlines.\n\nUnder it place long text at 18px/28px, max 740px, beside a sticky action button at top 112px.\n\nAt 390px: one column, book centred at 140px wide, buttons full width, one card column, chips wrap, no sideways scroll. Reduced motion: show the open book with no animation.",
+  "checks": [
+   "The page has no horizontal overflow at 390px",
+   "With reduced motion the cover shows its rested open angle at once",
+   "The price states what is excluded",
+   "Only one element on the page uses 3D"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/partnership-firm-registration",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-detail-sticky-lead-form-criteria-tags",
+  "name": "Service or scheme page with a sticky lead form and criteria shown as tags",
+  "category": "product-detail",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "form-input",
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "booking-service",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "scheme or product pages where eligibility decides interest",
+   "lead pages with one form always in view"
+  ],
+  "avoid_when": "Avoid the full aside as one sticky block: form, help card and related list are taller than the viewport, so the lower cards are cut. Make only the form sticky. Avoid gold text on white; #d4af37 is about 2:1.",
+  "purpose": "Puts facts, eligibility and the form on one screen so a reader can qualify and enquire.",
+  "anatomy": "Main: optional icon tile with a count tag, overview, fact tiles (amount, time, rate, subsidy), check-card grids for features and benefits, an eligibility panel with three tag groups, document cards, numbered process cards, accordion. Aside: form card, help card, related links.",
+  "layout": "Section padding 96px 0, container about 1216px. Main about 795px, aside about 373px, gap about 48px. Card grids: 2 columns of 389px, 16px gap, items 56 to 58px high. Aside sticky at top 112px.",
+  "typography_color": "Headings Sora 24px/32px weight 700 #121212. Text DM Sans 16 to 18px #2b2b2b. Form card #121212 or gold #d4af37 with white text; fields white at 10 to 15% fill. Tags: neutral, gold and blue (#0d47a1 on a 10% tint) for the three criteria groups.",
+  "spacing": "Cards 16px padding, 12px radius, 1px #f3f4f6 border or #f8fafc fill. Aside cards 24px padding, 16px radius, 24px apart. Fields and button 48px high, 12px radius.",
+  "motion": "Main blocks rise 20px and aside cards slide 20px from the right with opacity 0 to 1, one after the other on load. Duration was not captured; 500ms with a 100ms stagger is a good fit.",
+  "hover": "Related links change colour over 150ms; buttons use all 300ms.",
+  "responsive": "At 390px one column of 358px, section padding 64px 0; the form falls below all content, about 3,000px down. Add a jump button near the top.",
+  "implementation": "Grid with minmax(0, 1fr) and a fixed 373px aside. Store criteria as data so tags, filters and the eligibility check share one source. Give each criteria group a heading so colour is not the only key.",
+  "libraries": [],
+  "customize": "Accent, form fields and tag groups. Keep the form to three or four fields and keep one filled card in the aside.",
+  "a11y_perf": "Placeholders are used as labels on the source; add visible labels. Form errors need text and aria-describedby. Do not hide main content behind load motion.",
+  "prompt": "Build a service or scheme detail page. Section padding 96px 0, container 1216px, two columns: main fluid (about 795px) and aside 373px, 48px gap.\n\nMain column, headings in Sora 24px/32px weight 700 #121212, text DM Sans 16px/26px #2b2b2b, 48px between blocks:\n1. four fact tiles in a row for amount, timeline, rate and subsidy, each with an icon, a 12px label and a 16px weight 700 value;\n2. overview paragraph;\n3. benefits as cards in two columns, 16px gap, 58px high, 16px padding, 12px radius, check icon and one line of text;\n4. eligibility panel in #f8fafc, 16px radius, 24px padding, with three labelled tag rows (business types, categories, purposes), tags 28px high with full radius and a different tint per group;\n5. document cards in the same 2-column grid with a file icon;\n6. process cards with a 40px round number;\n7. accordion with bordered rows.\n\nAside: only the form card is sticky, top 112px. Form card #121212, 16px radius, 24px padding, white 18px heading, one line of reply time, three or four labelled fields (48px high, 12px radius, white 10% fill, 1px white 20% border) and a full-width button. A pale help card and a related list follow in normal flow.\n\nMotion: blocks rise 20px and fade over 500ms with a 100ms stagger, once, off under reduced motion. At 390px use one column, 64px padding, and a button near the top that scrolls to the form.",
+  "checks": [
+   "The sticky form fits inside an 800px high viewport",
+   "Each criteria group has a text heading",
+   "All form fields have visible labels",
+   "At 390px a control near the top leads to the form"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ]
+ }
+]
