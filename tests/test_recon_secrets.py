@@ -156,3 +156,32 @@ def test_hardcoded_jwt_and_weak_hmac_secrets_detected_and_redacted(tmp_path: Pat
         assert raw not in md
         assert raw not in json.dumps(data)
         assert raw not in sarif_text
+
+def test_multi_secret_and_jwt_lines_never_leak_plaintext(tmp_path: Path):
+    app = tmp_path / "app"
+    app.mkdir()
+    first = "firstRealSecretValue123"
+    second = "secondRealSecretValue456"
+    jwt_sign = "jwtSigningSecretValue789"
+    jwt_verify = "jwtVerifySecretValue012"
+    db_password = "dbPasswordValue345"
+    assignment = "assignmentSecretValue678"
+    rule_secret = "ruleLineSecretValue901"
+    (app / "config.js").write_text(
+        "\n".join([
+            f'const a = {{ apiKey: "{first}", authToken: "{second}" }};',
+            f'const token = jwt.sign(payload, "{jwt_sign}");',
+            f"const decoded = jwt.verify(token, '{jwt_verify}');",
+            f'const cfg = {{ databaseUrl: "postgres://user:{db_password}@localhost/db", apiKey: "{assignment}" }};',
+            f'const apiKey = "{rule_secret}"; eval(userInput);',
+        ]) + "\n",
+        encoding="utf-8",
+    )
+    md, data, sarif = _run_recon(app, tmp_path)
+    for raw in (first, second, jwt_sign, jwt_verify, db_password, assignment, rule_secret):
+        assert raw not in md
+        assert raw not in json.dumps(data)
+        assert raw not in json.dumps(sarif)
+    hotspots = data["hotspots"]
+    assert "config.js:2" in {h["loc"] for h in hotspots["jwt-hardcoded-secret"]["hits"]}
+    assert "config.js:3" in {h["loc"] for h in hotspots["jwt-hardcoded-secret"]["hits"]}
