@@ -1,0 +1,70 @@
+[
+ {
+  "id": "canvas-snow-overlay-with-user-switch",
+  "name": "Full-screen snowfall canvas over the page with an off switch",
+  "category": "particle-field",
+  "styles": [
+   "seasonal",
+   "playful",
+   "immersive"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "particles",
+   "canvas-2d",
+   "rotate",
+   "fade"
+  ],
+  "tech": [
+   "canvas-2d",
+   "js-vanilla",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "fashion-retail",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "snow, petals, confetti or leaves over a whole site",
+   "short seasonal effect that visitors can turn off"
+  ],
+  "avoid_when": "Avoid on long reading pages, data tables and forms; particles over small text slow reading. Avoid more than one overlay canvas at a time.",
+  "purpose": "Adds weather that links all sections while content below stays fully clickable.",
+  "anatomy": "Two fixed canvases above the page: one for flakes, one for falling presents. Flakes come in two forms, small round dots and six-arm crystals. They change tint with the section below: white on dark sections, light blue on paper. A small lamp icon with the words \"falling snow on\" in the footer, and an icon in the nav bar, switch the effect.",
+  "layout": "Both canvases are position fixed at 0 0, 1440x900px at desktop and 390x844px on a phone, z-index 60 and 61, above the nav at 50. About 60 to 90 flakes are visible at once at 1440px; crystals are about 8 to 24px wide.",
+  "typography_color": "Flakes are near white on #0a1c33 and #0b0f15, and soft blue about #a9c6e8 on #f2f0ea. Switch text is about 14px in #d2deeb with the state word in #74e4f0.",
+  "spacing": "No layout space is used. The switch has an icon with an 8px gap to its text.",
+  "motion": "Flakes fall and sway without a fixed loop while crystals rotate slowly. The canvas fades in and out over 0.6s cubic-bezier(0.16, 1, 0.3, 1) when switched.",
+  "hover": "No hover change measured.",
+  "responsive": "The canvas matches the phone viewport at 390x844px. In the capture the flakes are as large as on desktop, so they cover more text; use about half the count and two thirds of the size.",
+  "implementation": "The capture could not read which drawing context the source canvases use; a 2D context is the simple choice here. One requestAnimationFrame loop with a fixed array of particles: x, y, radius, speed, sway phase, angle. Draw crystals once to an offscreen canvas and reuse the bitmap. Limit devicePixelRatio to 2, pause when the tab is hidden, and reset particles at the top. For the tint, read which section crosses the canvas centre or draw each flake with a colour that depends on the section edges. The hard part is cost during scroll, so keep the loop free of layout reads.",
+  "libraries": [],
+  "customize": "Shape, count (30 to 90), wind and tint. Keep pointer-events none, the switch and the tab pause.",
+  "a11y_perf": "Never start under prefers-reduced-motion. Set aria-hidden and pointer-events none. Give the switch a button role with aria-pressed and store the choice. Start after first paint, and stop the loop if frame time stays above 20ms.",
+  "prompt": "Build a snow overlay for a whole site. Use one fixed canvas that fills the viewport with pointer-events none, aria-hidden and z-index 60, above a nav at z-index 50. Draw 60 to 90 particles at 1440px: two thirds small dots and one third six-arm crystals 8 to 24px wide, pre-rendered to an offscreen canvas. Each particle stores position, speed, sway phase and angle; it falls, sways sideways, rotates slowly and returns to the top when it leaves the bottom. Tint particles near white over dark sections and soft blue #a9c6e8 over light sections #f2f0ea. Limit devicePixelRatio to 2, pause when the document is hidden, and read no layout inside the loop. Add a real button in the footer that shows an icon and \"Falling snow on\" or \"off\", uses aria-pressed, and saves the choice. Switching fades the canvas over 0.6s cubic-bezier(0.16,1,0.3,1) and then stops the loop. At 390px use half the particles and two thirds of the size, so text stays readable. Do not start at all under prefers-reduced-motion. Start only after the page is idle.",
+  "checks": [
+   "Links under the canvas are clickable",
+   "The switch stops the animation loop, not only its visibility",
+   "No animation starts under reduced motion",
+   "Loop pauses in a hidden tab",
+   "At 390px fewer than 45 particles are drawn"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

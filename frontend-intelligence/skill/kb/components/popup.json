@@ -1,0 +1,575 @@
+[
+ {
+  "id": "popup-callback-solid-head-short-form",
+  "name": "Compact callback dialog with a coloured head and three or four fields",
+  "category": "popup",
+  "styles": [
+   "corporate",
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "modal",
+   "form-input",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "react",
+   "nextjs",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "home-services",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a \"call me back\" button in the header or in a card",
+   "short lead capture for phone-led services",
+   "one shared dialog opened from many places"
+  ],
+  "avoid_when": "Avoid opening it without a click. On both source sites it was already open in most captures without a recorded click, also on a page whose main content is a form.",
+  "purpose": "Takes a name and a number in under half a minute without leaving the page.",
+  "anatomy": "Head: icon tile, title, one line with the promise and the hours, round close button. Body: labelled name field, labelled mobile field with an example, optional service select marked as optional, full-width pill button, consent line. A second version has a gold gradient head, four icon fields and a gold button.",
+  "layout": "Version A: 480 x 598px, centred, maximum height is the viewport minus 24px, scrolls inside. Version B: about 448px wide, centred with 16px outer padding at z-index 50.",
+  "typography_color": "A: head #0a56e6, title Geist 26px/32.5px weight 600 tracking -0.78px white, line 15px/24px #d6e3ff, button #0e61fa. B: head in a gold gradient, title Sora 20px/28px weight 700 #121212, line DM Sans 14px/20px #121212 at 70%.",
+  "spacing": "A: 28px outer radius, head 28px 24px 24px padding, body 20px 24px 24px with a 16px gap on a phone. Close button 40px, white at 15%.",
+  "motion": "A pops from 8px down and scale 0.96 to rest in 700ms cubic-bezier(0.16, 1, 0.3, 1). Field borders and rings change in 200ms. Version B declares 300ms on its button; its opening was not captured.",
+  "hover": "Button fill and shadow transitions of 200ms are declared; the end state was not measured in the dialog.",
+  "responsive": "At 390px version A is the viewport width minus 32px: head 201px and body 417px high, one column, 310px wide fields.",
+  "implementation": "Use the native dialog element and showModal, which gives focus trapping, Escape and the backdrop. Backdrop A is #0a1533 at 55%; B is black at 60% with a 4px blur. Keep one dialog in the page and pass the opener context (service name, page) to a hidden field. The hard part is the phone keyboard: limit height with dvh units and let the body scroll, not the page.",
+  "libraries": [],
+  "customize": "Change head colour, promise, hours and the optional field. Keep it at three visible fields; ask the rest on the call.",
+  "a11y_perf": "Placeholders are not labels: version B has only placeholders and should gain labels. Give the close button a name, return focus to the opener, use tel and name autocomplete tokens, and show errors as text under the field.",
+  "prompt": "Build one shared callback dialog with the native dialog element, opened by any button that has data-callback.\n\nSize: width min(480px, 100% minus 32px), max-height calc(100dvh - 24px), 28px radius, overflow auto, white. Backdrop #0a1533 at 55%.\n\nHead: background #0a56e6, padding 28px 24px 24px. A 44px icon tile with 14px radius in white at 15%, then the title \"{Talk to an advisor}\" in 26px/32px weight 600 white, then a 15px/24px line in #d6e3ff: \"{We call back within n hours, days and times}\". A round 40px close button, white at 15%, top right.\n\nBody: padding 20px 24px 24px, 16px gap. Fields with visible 14px weight 600 labels: {Name}; {Mobile number} with inputmode tel and an example number; {What do you need help with?} as a select with the word \"Optional\" at the right of its label. Fields are 48px high, 12px radius, 1px #c3d0e6 border, and on focus a #0e61fa border with a 4px ring at 15%, 200ms. Then a full-width 52px pill button in #0e61fa, and a 13px consent line with a privacy link.\n\nOpen: from scale 0.96, 8px down and opacity 0 in 300ms with cubic-bezier(0.16, 1, 0.3, 1). Close in 150ms. No movement under reduced motion.\n\nStore which button opened it in a hidden field. After submit show a thank-you state with the expected call time in the same dialog.\n\nOpen only on a click. Never open by timer or scroll. At 390px keep the same order; the body scrolls when the keyboard is open.",
+  "checks": [
+   "It opens only after a click",
+   "Escape, the backdrop and the close button all close it and focus returns to the opener",
+   "Every field has a visible label",
+   "With the phone keyboard open the submit button can be reached by scrolling"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   },
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "popup-connect-account-guided-steps-preview-panel",
+  "name": "Wide connection dialog with numbered steps and a dark preview of the task",
+  "category": "popup",
+  "styles": [
+   "light",
+   "dark",
+   "technical"
+  ],
+  "interactions": [
+   "modal",
+   "multi-step",
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "radix",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "developer-tools",
+   "ai"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "connecting an outside account or tool with several manual steps",
+   "pasting an API key, webhook address or export file",
+   "onboarding steps that happen partly in another tab"
+  ],
+  "avoid_when": "Avoid when OAuth or an official integration exists; use that instead. Never use this pattern to collect session cookies or passwords from other services, which exposes the account and often breaks the terms of that service.",
+  "purpose": "Keeps a person oriented through a task that leaves the app: the left shows what the outside screen looks like, the right lists the exact steps and takes the result.",
+  "anatomy": "Left dark panel: short promise heading, one proof line, then two stacked preview cards; the first imitates the outside tool with labelled rows, redacted value bars and the button to press, the second shows where the result goes. Right white panel: three progress dots and a close icon, back button beside a title and two-line description, four step cards (number disc, icon tile, title, one-line help, outward arrow if it opens a tab), the last card holds the text area. Footer: outlined skip button left, Next button right, disabled until the field is filled.",
+  "layout": "Dialog about 1454px by 1028px in a 1500px capture, so nearly full width. Left panel about 538px (37%), right about 916px (63%). Right padding about 35px. Step cards about 846px wide, first three about 99px tall, last about 233px, 15px apart. Footer pinned to the bottom of the panel.",
+  "typography_color": "Sans close to Inter. Left heading about 36px semibold white, proof line about 21px pale lavender #c9c9f5. Right title about 25px bold #1f2230, description about 20px #6b7080, inline link indigo #4848d8 bold. Step title about 23px semibold, help about 20px grey. Paste field mono about 20px, placeholder #a3a7b3. Left background from #18124e at the top to #06061e at the bottom; first preview card has an orange edge about #ea6c2a with a glow. Overlay grey about #9c9ca2.",
+  "spacing": "Dialog radius about 24px. Step cards radius about 16px, 1px border #ececf2. Number disc about 35px pale blue #eaf3fc, icon tile about 51px with a 1px border. Text area radius about 12px, 1px indigo border when focused. Buttons about 57px tall, radius about 12px; disabled Next #f0f0f0 with grey text.",
+  "motion": "Static in the capture. Suggested: dialog fades and scales from 0.98 over 180ms ease-out; dots change colour between steps.",
+  "hover": "No hover change measured. Suggested: cards with an outward arrow get a border #c9cbf0 and the arrow moves 2px up and right.",
+  "responsive": "Phone layout not captured. Suggested at 390px: full-screen sheet, hide the preview panel or place it behind a \"Show me\" link, step cards stack with 16px padding, footer sticks to the bottom.",
+  "implementation": "Use a dialog primitive with focus trap and scroll lock. Lay out the two panels with grid 37% 63% and let only the right panel scroll, with the footer outside the scroll area. Focus the first step on open rather than the paste field. Validate on paste: parse the value, show a green line with what was found or a red line with what is missing, and enable Next only when valid. Build the preview from real HTML, not a screenshot, so it stays sharp and can highlight the control for the current step.",
+  "libraries": [
+   {
+    "name": "@radix-ui/react-dialog",
+    "why": "Focus trap, Escape handling and labelling for the dialog; a native dialog element also works."
+   }
+  ],
+  "customize": "Panel art, step count and icons are free. Keep the order of number, icon, title, help; keep the skip button, so nobody is trapped.",
+  "a11y_perf": "Mark the preview aria-hidden because it repeats the steps. Make steps an ordered list. Say in text that a link opens a new tab. Treat a pasted key as a secret: mask it after paste, send it over HTTPS only and never log it. Explain why Next is disabled.",
+  "prompt": "Build a dialog that guides a user through connecting an outside service with an API key. Max width 1200px, height up to 90vh, radius 24px, grey overlay. Grid 37% and 63%. Left panel: dark gradient #18124e to #06061e, 48px padding, 36px semibold white heading, 20px lavender line, then two preview cards with radius 20px: one imitates the outside settings page with mono labels, redacted bars and the button to press, with an orange edge #ea6c2a and glow; the second shows the key arriving in our app. Right panel: white, 35px padding. Top row: three 12px progress dots, active one indigo #4848d8, and a close icon. Then a 57px back button beside a 25px bold title and a two-line 18px grey description. Then an ordered list of step cards, 1px border #ececf2, radius 16px, 15px apart: 35px number disc #eaf3fc, 51px icon tile, 21px semibold title, 18px grey help, outward arrow when it opens a tab. The last card holds a mono text area with an indigo focus border. Check the value on paste and show a clear success or error line. Footer outside the scroll area: outlined \"Later\" left, Next right, disabled #f0f0f0 until valid, then indigo. Fade and scale from 0.98 in 180ms, none under reduced motion. At 390px use a full-screen sheet, hide the preview behind a \"Show me\" button, and stick the footer to the bottom.",
+  "checks": [
+   "Focus stays in the dialog and returns to the opener on close",
+   "Next is enabled only after a valid value and the reason is written on screen",
+   "The footer stays visible while the steps scroll",
+   "At 390px the dialog fills the screen and the preview does not push the steps below the fold"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:outreach-automation-app",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "popup-cookie-corner-card-to-bottom-sheet",
+  "name": "Cookie notice: small corner card on desktop, full-width bottom sheet on phones",
+  "category": "popup",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "fade",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "ecommerce",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "consent with only accept and decline",
+   "small non-blocking notice"
+  ],
+  "avoid_when": "Avoid when the law or your tools need separate choices per purpose; add a settings view then. On phones avoid covering more than a fifth of the screen.",
+  "purpose": "Asks for consent without blocking the page and gives both answers in one place.",
+  "anatomy": "White card: one sentence, an underlined \"learn more\" link, then accept (filled) and decline (outlined) at the right.",
+  "layout": "Fixed, 350px by 176px, about 30px from the right and bottom edges, z-index 20. Buttons are right aligned with a gap of about 13px.",
+  "typography_color": "Text about 15.75px #212529. Link #422ad5 underlined. Accept 15.75px/24.5px, 600, #e0e7ff on #422ad5. Decline dark text on white with a light border.",
+  "spacing": "Padding 27px, radius 9px, border 1px solid #e6e6e6, shadow 0 8px 24px rgba(0,0,0,0.14). Buttons 45px high, padding 9px 18px, radius 4.5px.",
+  "motion": "Opacity and transform over 0.2s ease. Start values were not measured; use 8px from below.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it becomes a sheet across the full width at the bottom, 175px high, with square corners and a light shadow above.",
+  "implementation": "Render it after hydration only when no choice is stored, as a region with a label, not a modal. Load optional scripts only after accept. Add padding-bottom to the page equal to its height on phones so the footer stays reachable.",
+  "libraries": [],
+  "customize": "Change corner, copy and hue. Keep both buttons the same size and in the same row.",
+  "a11y_perf": "Give decline the same visual weight as accept where rules ask for it. Do not trap focus, but place it early in the tab order. Respect safe-area insets on phones. It covers list text at 1440px in the captures, so keep it small.",
+  "prompt": "Build a consent notice that does not block the page. Desktop: a fixed card at bottom right, 30px from both edges, 350px wide, white, 1px solid #e6e6e6, 9px radius, 27px padding, shadow 0 8px 24px rgba(0,0,0,0.14). Content: one sentence [WHAT WE STORE AND WHY] at 15.75px/22px #212529; 9px below, an underlined link [LEARN MORE] in #422ad5; 18px below, a right-aligned row with two buttons of equal size, 45px high, 18px side padding, 4.5px radius, 13px apart: [ACCEPT] and [DECLINE], both outlined or both filled so neither is favoured. Enter: opacity 0 to 1 and 8px upward in 200ms ease; leave in reverse. Behaviour: show only when no choice is stored, load optional scripts only after accept, store the choice for [PERIOD], and offer a footer link to reopen it. It is a labelled region, not a modal; Escape does nothing and focus is not trapped. At 390px it is a sheet over the full width at the bottom, no radius, 18px padding plus the safe-area inset, at most 175px high, and the page gets the same amount of bottom padding while it is open. Reduced motion shows it without movement.",
+  "checks": [
+   "No optional script loads before accept",
+   "Accept and decline have equal size",
+   "At 390px the footer can still be reached while the sheet is open",
+   "The notice can be reopened from the footer"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/job-application-automation",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "popup-corner-card-for-second-audience",
+  "name": "Small corner card that speaks to a second audience",
+  "category": "popup",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "employers on a site made for applicants",
+   "suppliers or partners on a customer site"
+  ],
+  "avoid_when": "Avoid next to a chat button or cookie notice in the same corner, and as a repeat of the main offer.",
+  "purpose": "Catches the few visitors who are here for another reason, without changing the page for all others.",
+  "anatomy": "White card at the lower right: close icon, round blue icon disc, bold question with the key words in blue, one line, full-width small pill button.",
+  "layout": "340x157px, fixed near the lower right corner (y 719 to 876 in a 900px window), above all content.",
+  "typography_color": "Question Inter 14px/17px weight 700 #141414 with #104ce4. Line about 12px. Button Montserrat 12px/15px weight 600 white on #104ce4.",
+  "spacing": "Padding 25px 20px 15px, gap 15px, radius 10px, 1px #c4cfe5 border, shadow 0 4px 4px rgba(12,49,99,0.25). Button 298x31px, 50px radius.",
+  "motion": "Rises 16px and fades in once, 400ms ease-out.",
+  "hover": "The button and close icon change fill within 200ms.",
+  "responsive": "It was not seen in the phone captures. Recommended: leave it out at 390px and place the same offer as a normal block above the footer.",
+  "implementation": "Show it after the first scroll, store the dismissal and do not show it again for 30 days. Hide it when the matching section is on screen.",
+  "customize": "Icon, question and button. Keep it below 160px high and to one action.",
+  "a11y_perf": "Use an aside with a label, not a modal; do not move focus to it. Raise the close button from 20px to 44px of touch area and the button to at least 36px. No rise for reduced motion.",
+  "prompt": "Create a small corner card for a second audience, for example [EMPLOYERS] on a page for [APPLICANTS]. It is an aside, 340px wide and about 157px high, fixed 24px from the right and bottom edges, white, 10px radius, 1px #c4cfe5 border, shadow 0 4px 4px rgba(12,49,99,0.25). At the left a 48px round #104ce4 disc with a white icon; at the right a 14px/17px weight 700 question whose key words are blue, and a 12px line of at most two rows. Below, a full-width pill button, 36px high, #104ce4, white 13px weight 600 text [ONE ACTION]. A close button sits in the top right corner with a 20px icon and a 44px touch area. The card appears once, after the visitor has scrolled past the hero, by rising 16px and fading in over 400ms ease-out. It never takes the focus and never blocks the page. Closing it is remembered for 30 days. Hide it while the page section with the same offer is visible or while another fixed element uses the corner. At 390px do not show the card; put the same content as a normal block above the footer. With reduced motion only fade.",
+  "checks": [
+   "The card does not take keyboard focus when it appears",
+   "After closing it stays away on the next page",
+   "It covers no button of the main page at 1440x900px",
+   "It is not shown at 390px"
+  ],
+  "sources": [
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "popup-lead-form-photo-value-split",
+  "name": "Split lead popup: photo with value points beside a three-field form",
+  "category": "popup",
+  "styles": [
+   "photo-led",
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "modal",
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css-grid",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "real-estate",
+   "agency",
+   "home-services"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "service businesses that call leads back",
+   "offering a free check or assessment",
+   "exit intent or delayed lead capture"
+  ],
+  "avoid_when": "Avoid on first paint or on every page; it interrupts reading. Do not bake the headline into the photo file, because it cannot be read by assistive tools, translated or resized.",
+  "purpose": "Gives a reason to respond on one side and the smallest possible form on the other, with a polite way out.",
+  "anatomy": "Left: photo of two people at work that fades into a deep navy area with a three-line headline (two words in yellow), one support line, three ticked points, a thin rule and a small legal status line, with a yellow diagonal accent in the corner. Right: close icon, question-like title, one line that says how little is asked, three labelled fields, a wide filled button with an arrow beside a plain \"later\" text button, and consent text.",
+  "layout": "Dialog about 1142px by 727px, two equal halves of about 570px. Form padding about 40px. Fields about 494px wide. Button about 353px wide with the later link to its right.",
+  "typography_color": "Form title about 38px, line height about 1.1, weight 600, tight tracking, dark teal navy #0a2c40, in a wide grotesque close to Instrument Sans. Support about 18px #5f6f7c. Labels about 16px semibold with an amber star. Placeholder about 18px grey. Consent about 14px #6d7a85. Button #0c3c66 with white 18px semibold text. Left headline about 46px bold white with yellow about #f5c81a on navy #001e48; points about 20px white.",
+  "spacing": "Dialog radius about 16px. Fields about 59px tall, radius about 16px, fill #f6f8fc, 1px border #e4eaea, 61px between field and next field top. Button about 70px tall, radius about 18px. Point rows about 39px apart with 29px ring ticks.",
+  "motion": "Static in the capture. Suggested: overlay fades 150ms, dialog fades and rises 12px over 220ms ease-out.",
+  "hover": "No hover change measured. Suggested: button darkens 8% and the arrow moves 4px over 150ms.",
+  "responsive": "Phone layout not captured. Suggested at 390px: bottom sheet with a 120px photo strip or no photo, title 26px, fields 52px tall, button full width with the later link below.",
+  "implementation": "Use the dialog element or a dialog primitive. Place the photo as a background with a navy gradient overlay and write the headline and points as real HTML over it. Open after about 30 seconds or 50% scroll, once per visitor, and store the dismissal for at least 14 days. Validate on blur, use inputmode=\"tel\" and autocomplete for name, tel and email. After sending, replace the form with a thank-you state in the same box so the size does not jump.",
+  "libraries": [],
+  "customize": "Photo, colour pair and the three points are free. Keep three fields or fewer, the visible close icon and the plain later option.",
+  "a11y_perf": "Move focus to the title on open, not to the first field, so phone keyboards do not cover the offer. Close on Escape and overlay click. Give the close icon a 44px target and a name. Load the photo only when the popup is about to open. Errors need text, not only colour.",
+  "prompt": "Build a lead popup, 1142px by about 727px, radius 16px, two equal columns, on a dark overlay. Left column: photo covering the top half, fading by gradient into solid navy #001e48. Over it, as real text: headline 46px bold white with one yellow phrase #f5c81a, one 20px support line, three points with 29px yellow ring ticks at 39px pitch, a 1px white rule at 40% opacity, and a 15px status line. Right column: white, 40px padding, 44px close button top right. Title 38px/1.1 weight 600 #0a2c40 phrased as a question the visitor wants answered; 18px grey line that says how few fields there are. Three fields with visible labels 16px semibold: name, phone, email; inputs 59px tall, radius 16px, fill #f6f8fc, 1px border #e4eaea, focus border #0c3c66 plus a 3px pale ring. Submit button 353px by 70px, #0c3c66, radius 18px, white 18px semibold label with arrow; beside it a plain \"Maybe later\" text button. Consent note 14px below. Open once after 30 seconds or 50% scroll; remember dismissal for 14 days. Fade and rise 12px in 220ms, instant under reduced motion. Swap to a thank-you state without changing size. At 390px show a bottom sheet with title 26px, fields 52px tall, a full-width button, the later link under it, and hide the photo.",
+  "checks": [
+   "The left headline and points are selectable text",
+   "Escape, overlay click, close icon and the later button all close it",
+   "A dismissed popup does not return on the next page",
+   "At 390px all three fields and the button fit without sideways scroll",
+   "The box keeps its size when the thank-you state appears"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:funding-advisory-site",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "popup-split-callback-gradient-panel",
+  "name": "Split callback popup with a proof panel and a short form",
+  "category": "popup",
+  "styles": [
+   "corporate",
+   "bold-color",
+   "glassmorphism"
+  ],
+  "interactions": [
+   "modal",
+   "form-input"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "blur-in"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "home-services",
+   "real-estate"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "Callback request on a consultative service site",
+   "Lead capture opened by a header action on any page"
+  ],
+  "avoid_when": "Avoid opening it by itself early in a visit. In the captures it covered nearly every page within a few screens and stayed over the content; open it from a click, or once per visitor after real engagement.",
+  "purpose": "Collects three details for a callback while the left panel answers the doubts that stop people from sending them.",
+  "anatomy": "Left panel: glass pill, headline with one yellow phrase, short paragraph, four rows of icon square and promise, a glass quote card with five stars, then a line with two facts. Right panel: title, one line, three labelled fields with small blue icons (the phone field has a fixed country code segment), a gradient submit button, a divider with text, two contact buttons, three tiny reassurances. A round close button sits at the top right.",
+  "layout": "Dialog 980px by 592px at 1440px, centred; the left panel takes about 44% (431px) and the form about 56%. Backdrop covers the viewport at z-index 9998. The dialog height is limited to the smaller of 92dvh and 880px.",
+  "typography_color": "Left gradient: navy #0b1f5c through #12307a to crimson #b52a44 with a faint pattern. Headline: Poppins stack 28px/31.36px, 800, tracking -0.7px, white, with a yellow phrase. Paragraph 14px/22.75px white at 80%. Pill 11px semibold uppercase. Submit: #1e40af to #ef4444. Chat button: #10b981 with 13px bold white text.",
+  "spacing": "Dialog radius 24px, shadow 0 40px 100px -20px rgba(15,23,42,0.55). Backdrop rgba(2,6,23,0.7) with 12px blur. Pill padding 4px 10px. Contact buttons 237px by 44px, full radius. Fields about 46px tall with a 12px radius.",
+  "motion": "Two captured mid-transition frames show the dialog fading in while it rises from roughly 80px below and grows from about 0.98 to 1, together with the backdrop. Duration was not measured; 300ms ease-out fits. Fields change border, shadow and background over 150ms.",
+  "hover": "Contact buttons and the close button transition colours over 150ms cubic-bezier(0.4, 0, 0.2, 1); end values were not measured.",
+  "responsive": "At 390px it becomes a full-width sheet with rounded top corners and a drag handle. The proof panel shrinks to a header of about 125px with pill, one-line title and one sentence; the fields are about 50px tall and reassurances stack. In the capture the sheet floats about 90px above the bottom edge with square lower corners; anchor it to the bottom instead.",
+  "implementation": "Use the native dialog element with showModal() for the focus trap, Escape and inert background. Lay out with grid columns 44% and 56%, one column below 768px. The hard part is the on-screen keyboard: use dvh units and scroll the form area, not the whole sheet. Store a dismissed flag so it does not reopen.",
+  "libraries": [],
+  "customize": "Change promises, quote and fields. Keep three fields or fewer, one gradient submit and the 44/56 split; the dark half gives the white form its focus.",
+  "a11y_perf": "Label the dialog with its title, move focus to the first field, and return it on close. Tie each label to its input, use type tel and email with autocomplete, and show errors as text. The close button must be at least 44px. Skip the travel under reduced motion.",
+  "prompt": "Build a callback dialog with the native dialog element. Backdrop: rgba(2,6,23,0.7) with 12px blur. Panel: 980px by about 592px, 24px radius, shadow 0 40px 100px -20px rgba(15,23,42,0.55), split 44% and 56%. Left panel: gradient to the bottom right from #0b1f5c through #12307a to #b52a44; a glass pill at 11px uppercase; a 28px/31px, weight 800 white headline with one yellow phrase; a 14px paragraph in white at 80%; four rows with a 32px glass icon square and one short promise; a glass quote card with five stars and [quote]; one line with two facts. Right panel, white: a 24px bold title, a one-line hint, three fields 46px tall with 12px radius and small blue icons beside their labels: name, phone with a fixed country code segment, and email. Then a full-width pill submit with a gradient from #1e40af to #ef4444, a divider with small text, two equal 44px pill buttons (green #10b981 for chat, white outlined for call) and three tiny reassurances. Open it from a button click, fading in while it rises and scales from 0.98 over 300ms. At 390px show a sheet anchored to the bottom, full width, rounded only at the top, with a handle and a 125px gradient header; the fields scroll inside. Trap focus, close with Escape, backdrop and a 44px close button, and never reopen after dismissal.",
+  "checks": [
+   "The dialog opens only after a user action or once per visitor",
+   "Focus moves into the dialog and returns to the trigger on close",
+   "At 390px the sheet touches the bottom edge and its form scrolls inside",
+   "Every field has a visible label and an autocomplete value",
+   "Escape closes the dialog"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "popup-split-image-short-lead-form",
+  "name": "Auto-opening enquiry popup split into a poster image and a three-field form",
+  "category": "popup",
+  "styles": [
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "modal",
+   "form-input"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "tax-compliance",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one offer that has poster artwork",
+   "a callback request on long service pages"
+  ],
+  "avoid_when": "Avoid opening it by itself while someone reads or uses a tool: in the captures it covers the page on almost every template. Avoid showing it before its image has loaded; one capture shows an empty white tile.",
+  "purpose": "Collects a name, email and phone number from visitors who scroll without acting.",
+  "anatomy": "Dark scrim, white panel with a pale cyan wash at the top. Left: portrait poster with a soft shadow. Right: bold question, one helping line, three outlined fields with placeholders, black pill button, a small link for existing customers. Close icon in the top right corner.",
+  "layout": "Scrim 1440 x 900px, z-index 1000. Panel about 690 x 375px, centred. Poster 260 x 275px or taller, form column 360 x 298px, 16px gap, close icon 20px. On the page it appeared part way down the scroll.",
+  "typography_color": "Text Inter 12px/18px black, question bold. Button 14px/20px white on #000000, 336 x 36px. Scrim black at 70%. Fields 1px grey border with about 6px radius.",
+  "spacing": "Button 8px 24px padding, full radius. Close icon 12px from the corner. Panel radius about 12 to 16px.",
+  "motion": "The panel fades in; captures show it half transparent. Duration was not captured, and neither was the rule that opens it; it was already open in most captures.",
+  "hover": "Close icon #000000 to #99a1af. Button #000000 to #101828. Existing-customer link #000000 to #2b7fff.",
+  "responsive": "At 390px the panel is at most 320px wide in one column, with a cyan wash at the bottom. The home page capture shows the poster on top and the form under it, about 710px in total, so the panel fills most of the screen; another capture without a loaded poster is 535px high. Hide the poster on phones.",
+  "implementation": "Use the native dialog element with showModal, so focus and the Escape key are handled. Open it on intent (button, exit or 60% scroll on content pages), once per visitor per week, never on pages that already have a form in view. Preload the poster before opening.",
+  "libraries": [],
+  "customize": "Poster, question and trigger rule. Keep three fields at most and a clear close control.",
+  "a11y_perf": "Placeholders are the only labels in the source, so add real labels. Raise the text to 14px. The close button needs a 44px target. Return focus to the trigger after closing.",
+  "prompt": "Build an enquiry dialog with the native dialog element. Scrim black at 70%. Panel 690px wide, white, 16px radius, with a linear wash from #cdeef6 at the top to white at 25%.\n\nTwo columns, 24px padding, 32px gap. Left: a poster image 260px wide, ratio about 3:4, 8px radius, soft shadow, with a fixed box so the panel never resizes. Right, about 336px wide: a 16px weight 700 question, a 14px helping line, three fields with visible 13px labels (full name, email, phone), each 44px high with a 1px #d1d5dc border and 6px radius, then a black pill button, full width, 44px high, white 14px text. Below it a 13px text link for existing customers. A close button with a 44px target sits in the top right corner.\n\nHover: close icon to #99a1af, button to #101828, link to #2b7fff, all 150ms.\n\nOpen: panel fades and scales from 0.97 over 200ms; close over 150ms; instant under reduced motion. Trigger only from a button or after 60% scroll on article pages, at most once in seven days, never while a form field has focus.\n\nSubmit shows a spinner in the button, then a thank-you message in the same panel with the reply time. Errors appear as text under the field.\n\nAt 390px the panel is the viewport minus 32px (max 320px), the poster is hidden, the form is one column, and the panel scrolls inside if the keyboard is open.",
+  "checks": [
+   "Focus stays inside the dialog and returns to the trigger",
+   "Escape and the close button both close it",
+   "It never opens over a form that is in use",
+   "All three fields have visible labels"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/instant-services",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/hsn-code-finder",
+    "access": "public"
+   },
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "video-poster-button-opens-dialog",
+  "name": "Video poster button that opens a centred dialog",
+  "category": "popup",
+  "styles": [
+   "light",
+   "minimal",
+   "illustration-led"
+  ],
+  "interactions": [
+   "modal",
+   "play-media",
+   "click-toggle"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "radix",
+   "video",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "docs",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "short explainer near the top of a page",
+   "demo video that must not slow the first load"
+  ],
+  "avoid_when": "Avoid for silent loops under ten seconds; play them in place.",
+  "purpose": "Offers a video without loading a player until someone asks for it, and gives it a focused view when it plays.",
+  "anatomy": "Section with one large poster image that is a full button, with a dark translucent circle and a white ring and triangle in the middle. Click opens a white dialog with a centred title, a small red close icon at top right and the video area, over a dark overlay. A press-page variant is a line drawing whose loop frames a red triangle.",
+  "layout": "Section 525px tall with 32px by 16px padding; poster about 768 by 461px, centred. Play circle about 110px. Dialog about 672 by 440px in a 1440 by 900px window, slightly above the middle.",
+  "typography_color": "Dialog title about 24px 400 #2d2d32 on #ffffff. Close icon #e31b3b. Overlay #111111 at 70% opacity. Section fill near-white #fafafc.",
+  "spacing": "Dialog radius about 8px. Poster has no radius or border.",
+  "motion": "The overlay has a fade-in animation by class name; its timing was not captured. The video itself did not load in the capture, so the dialog body is blank there.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the poster is 358px wide and the section 279px tall; keyboard focus draws a dark 2px outline around the whole poster.",
+  "implementation": "Use the native dialog element with showModal, or a dialog component. Insert the iframe or video source only when the dialog opens and remove it on close so sound stops. Show a loading state inside a fixed 16:9 box; the source left an empty white area.",
+  "libraries": [
+   {
+    "name": "Radix Dialog",
+    "why": "Radix is detected and the overlay carries its data-state attribute; it handles focus trap and close behaviour."
+   }
+  ],
+  "customize": "Safe: poster, dialog width up to 960px, title. Keep the whole poster clickable and the player out of the first load.",
+  "a11y_perf": "Name the button \"Play video:\" plus the title. Return focus to the poster on close. Captions are required. The close target must be 44px although the icon is small.",
+  "prompt": "Build a video block with a dialog player. Section: #fafafc, 32px vertical and 16px side padding. Centre one button, 768px wide with a fixed 16:9 or 5:3 ratio, showing a poster image; in its middle sits a 110px circle, black at 55%, with a 2px white ring and a white triangle. The button has the accessible name \"Play video\" plus the title, a visible 2px #111111 focus outline, and on hover the circle scales to 1.05 over 150ms. Clicking opens a modal dialog: #111111 overlay at 70%, a white panel 960px wide at most (90vw), 8px radius, a header row with a centred 24/32 title and a 44px close button with a red #e31b3b icon at right, and a 16:9 video area that shows a spinner on a dark fill until the player is ready. Load the player only at this moment and start it with sound off unless the visitor pressed play directly. Fade the overlay and panel in over 200ms without movement. Close with the button, Escape or a click on the overlay; then stop and remove the player and return focus to the poster. At 390px the poster fills the width minus 32px and the dialog fills the width minus 16px. Provide captions and skip the scale under reduced motion.",
+  "checks": [
+   "No player request is made before the click",
+   "Closing stops the sound and returns focus to the poster",
+   "The video area shows a loading state, never a blank panel",
+   "Escape and overlay click close the dialog",
+   "The page behind does not scroll while the dialog is open"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/about-us/how-it-works",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/news",
+    "access": "public"
+   }
+  ]
+ }
+]

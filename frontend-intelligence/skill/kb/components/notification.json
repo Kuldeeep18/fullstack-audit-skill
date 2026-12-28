@@ -1,0 +1,266 @@
+[
+ {
+  "id": "banner-blocking-setup-task-with-action",
+  "name": "Inline warning banner for a missing setup task with a direct action",
+  "category": "notification",
+  "styles": [
+   "light"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "finance-lending"
+  ],
+  "project_types": [
+   "dashboard",
+   "booking-service",
+   "ecommerce",
+   "crm",
+   "erp"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "payment account not connected",
+   "verification or billing missing for part of the features"
+  ],
+  "avoid_when": "Avoid for messages without an action, and do not stack several banners; merge them into one setup list.",
+  "purpose": "Says what is blocked, what still works and how to fix it, in one line above the affected content.",
+  "anatomy": "Warning icon, bold sentence with the needed action, normal sentence that says what stays available, and one button at the far right that names the destination.",
+  "layout": "Full content width, about 1404px by 79px in a 1500px capture, between the page header and the filters. Text and button are centred vertically and pushed to opposite ends.",
+  "typography_color": "Text about 15px #5c4a0a, first sentence bold. Background about #fff3cd, border about #fbe3a0. Button #ffc107 with near-black text about 19px.",
+  "spacing": "Radius about 20px, side padding about 17px, icon about 20px with about 9px gap, button about 44px tall with radius 8px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: icon and text on top, full-width button under it.",
+  "implementation": "Render it on the server from the same rule that blocks the feature, so it goes away by itself when solved. It has no close button because the state is real; if you allow dismissal, bring it back after some days. Send the user to a filtered list of affected items, not to a general settings page.",
+  "libraries": [],
+  "customize": "Tone can move to blue for information or red for a stop. Keep one button and two short sentences at most. The information and stop colours in the prompt are additions; only the amber version was captured.",
+  "a11y_perf": "Use a section with a label, not role alert, because it is present at load. Dark text on #ffc107 passes. The icon needs no name when the text says it all.",
+  "prompt": "Build an inline banner for a missing setup step. Place it between the page header and the content it affects. Container: full content width, min-height 64px, background #fff3cd, 1px border #fbe3a0, radius 16px, padding 16px 17px, flex row with space between and 16px gap. Left: a 20px warning line icon and text 15px #5c4a0a. First sentence, bold: what must be done. Second sentence, regular: what still works meanwhile. Two sentences are the maximum. Right: one button, 40px tall, radius 8px, background #ffc107, near-black 15px semibold text that names the target, not \"Fix now\". It opens a list filtered to the affected items. The banner is rendered from the same rule that blocks the feature and disappears when the rule passes; there is no close icon. Variants with the same layout: information (#e8f1ff, border #c7dcff, text #123a73) and stop (#fdecea, border #f7c9c4, text #7c1d14). Show only one banner per page; with two or more problems show one banner that links to a setup checklist and states the count. Hover darkens the button 6% in 150ms, focus shows a 2px dark ring. Under 640px stack the content: text first, then the button at full width, 44px tall. Give the section an aria-label such as \"Setup needed\".",
+  "checks": [
+   "The banner disappears when the condition is solved",
+   "The button leads to the affected items",
+   "Only one banner shows at a time",
+   "At 390px the button is full width below the text"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "consent-inline-strip-in-page-flow-equal-buttons",
+  "name": "Consent question as an inline strip with two equal buttons",
+  "category": "notification",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "gaming"
+  ],
+  "project_types": [
+   "game",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "analytics consent on a page where a floating bar would cover controls",
+   "one-question opt-in"
+  ],
+  "avoid_when": "Avoid when the law or your set-up needs detailed categories; use a dialog with choices for that.",
+  "purpose": "Asks for permission without covering the game or the text, and gives both answers the same weight.",
+  "anatomy": "One bordered strip with a single question at the left and two identical buttons at the right.",
+  "layout": "Under the stage at the stage width of about 745px, or in the 860px text column before the footer. Height 66px.",
+  "typography_color": "Text 14px/23.1px weight 500 #e1def0. Buttons 14px weight 500 #fff2dc on #353249. Strip about #211f36.",
+  "spacing": "Buttons 80 by 40px, radius 7px, 1px rgba(255,255,255,0.26) border, about 8px apart. Strip radius about 10px and 1px rgba(255,255,255,0.11).",
+  "motion": "Static.",
+  "hover": "Button border turns #ffbf77 for both answers.",
+  "responsive": "At 390px the question takes two lines and the two buttons sit below it as equal halves.",
+  "implementation": "Load analytics only after Allow. Save the answer with a date and remove the strip. Reserve its space or place it where removal moves nothing important. Offer the choice again from the footer or privacy page.",
+  "libraries": [],
+  "customize": "Change text and colours. Keep the two buttons equal in size, fill and border.",
+  "a11y_perf": "Use a labelled section, not a dialog, because it does not block the page. Buttons are 40px high on desktop; use 44px on phones.",
+  "prompt": "Build a consent strip that sits in the normal page flow, not over it. Width follows its column (745px or 860px), height 66px, background #211f36, 1px rgba(255,255,255,0.11) border, radius 10px, padding 12px 16px. Left: one plain question at 14px weight 500 in #e1def0 that names what is measured. Right: two buttons, Decline and Allow, 80 by 40px, 8px apart, both on #353249 with #fff2dc text, 1px rgba(255,255,255,0.26) border and radius 7px. They must look identical so neither answer is pushed. Hover turns the border #ffbf77 on either one. At 390px the question goes on top and the buttons share the row below as two equal halves, 44px high. Load no analytics script before Allow. After an answer, store it with a date, remove the strip and keep the scroll position. Mark it up as a labelled section with real buttons. Add a link elsewhere on the site to change the answer.",
+  "checks": [
+   "No analytics request is sent before Allow",
+   "Both buttons have the same size, fill and border",
+   "The strip never covers other content"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/controls",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/course-maker",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "inline-quota-banner-free-uses-left-sign-in",
+  "name": "Inline banner that counts free uses left and offers sign-in",
+  "category": "notification",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "ai",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "internal-tool",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "free AI tool with a small number of anonymous runs",
+   "trial limit shown inside an app without a modal"
+  ],
+  "avoid_when": "Avoid when the limit is not enforced or when sign-in still gives no more uses. Avoid placing it above the fold on phones if it pushes the form away.",
+  "purpose": "Sets the limit before the first use so the later sign-in request is no surprise, and gives the benefit of signing in.",
+  "anatomy": "Full-width bordered strip above the form: info icon, bold count line, smaller benefit line, sign-in button on the right.",
+  "layout": "1152px by 78px, directly above the tool card with about 31px between them. Button 120px by 40px, vertically centred at the right edge with 16px inset.",
+  "typography_color": "Count 16px white. Benefit about 14px #a1a8b3. Icon light blue, about #29b6f6. Button 16px/28px, 500, white on #8b5cf6. Surface #1e2328.",
+  "spacing": "Padding 6px 16px, radius 8px, border 1px solid #374151. Button radius 4px.",
+  "motion": "Static. Button colour and shadow change over 0.25s cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Button goes from #8b5cf6 to #7c3aed with a slightly higher elevation shadow.",
+  "responsive": "At 390px the strip grows to between 142px and 166px, by page, because text and button stay side by side and the text wraps to six lines. Stack them instead.",
+  "implementation": "Render the count from the server or storage and update it after every run in an aria-live=\"polite\" region. Switch to a warning tone at one use left and replace the submit button with sign-in at zero. Enforce the limit on the server.",
+  "libraries": [],
+  "customize": "Change limit text, tone colours and button. Keep the count first, the benefit second and the banner next to the form it limits.",
+  "a11y_perf": "Do not use role=\"alert\" on load; it interrupts. White on #8b5cf6 is 4.2:1, use #7c3aed. The icon needs no label when the text says the same.",
+  "prompt": "Build a quota strip that sits directly above a free tool form, separated by 24px. Width equals the form (1152px), minimum height 78px, background #1e2328, 1px solid #374151 border, 8px radius, padding 12px 16px. Layout: flex row, centred vertically, 12px gap. Left: a 22px info icon in #29b6f6. Middle, growing: first line [N] free [RESULTS] left, 16px weight 500 white; second line [BENEFIT OF SIGNING IN], 14px #a1a8b3. Right: button [SIGN IN], 120px by 40px, 4px radius, #7c3aed, white 16px weight 500, hover one step darker in 250ms. States: default as described; one use left turns the icon amber and the border #b45309; zero left changes the first line to [LIMIT REACHED], fills the strip with a faint violet tint and replaces the form submit with the same sign-in action while keeping the typed values. Update the number after every successful run inside an aria-live polite region, not role alert. The limit itself is checked on the server. At 390px stack the button under the text at full width so the strip stays near 130px high, and reduce the second line to one short sentence.",
+  "checks": [
+   "The count changes after each successful run without a reload",
+   "Typed values survive the zero-left state",
+   "At 390px the button is below the text and full width",
+   "The change is announced politely by a screen reader"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/hashtags-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/headline-generator-for-linkedin",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "panel-exception-queue-severity-dots",
+  "name": "Exception queue: problems written as sentences, ranked by severity dot",
+  "category": "notification",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "travel-logistics",
+   "crm-erp",
+   "manufacturing",
+   "finance-lending",
+   "home-services"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "expiring documents, missing assignments and jobs not closed",
+   "one inbox for rule-based warnings from several modules"
+  ],
+  "avoid_when": "Avoid for raw logs or messages people cannot act on; each row must lead to a fix.",
+  "purpose": "Collects what needs a decision today and says the problem in words, so staff do not hunt through modules.",
+  "anatomy": "Header with panel title, red-tinted total and, at the right, a dot with the number of urgent items. Rows: severity dot, problem title of two to four words, context line with record and deadline, chevron. Urgent rows come first.",
+  "layout": "Panel about 477px wide beside the day list in a 1500px capture. Rows about 61px. Dot column about 18px, chevron at the right edge, header about 46px.",
+  "typography_color": "Title about 15px medium near-black; context about 13px #5f6b64; total about 13px red-brown on #fceae4; urgent text about 14px medium #b8321f. Dots: urgent #cf3a26, warning #dba018.",
+  "spacing": "Side padding about 17px, dot 8px, dot to text about 11px, dividers 1px, row padding about 12px.",
+  "motion": "Static in the capture. When an item is solved, fade and collapse its row over about 200ms.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. The row already fits 390px; place this panel above other lists on phones.",
+  "implementation": "Store rules, not messages: each rule returns a record id, severity, title, context and target URL. Sort by severity then deadline. Show about five rows and link to the full queue. Group repeats (\"3 trips not closed\") when one rule gives more than three rows. Solved items must leave the list on the next refresh without a manual dismiss.",
+  "libraries": [],
+  "customize": "Rules, words and colours can change. Keep the title as the problem, not the record name, and keep at most two severities.",
+  "a11y_perf": "Add the severity as hidden text before the title. The link name should contain title and record. Use a polite live region only for new urgent items.",
+  "prompt": "Build an exceptions panel for an operations dashboard. White card, radius 14px, 1px border. Header 46px, 17px side padding: title 16px bold, then a total pill (13px, text #9b2c1a on #fceae4, full radius); at the far right an 8px red dot and \"{n} urgent\" in 14px medium #b8321f. Body: a list of links, rows 61px, 1px dividers. Row grid: 18px dot column, fluid text, 16px chevron. Dot 8px: red #cf3a26 for urgent, amber #dba018 for warning; only these two levels. Line 1 states the problem in two to four words, 15px medium. Line 2 gives the record, route or document and the deadline as remaining time, 13px #5f6b64, joined with middle dots and cut with an ellipsis. Sort by severity, then nearest deadline. Show five rows and a \"See all\" row. If one rule produces more than three items, merge them into one row with a count. Each row opens the exact screen where the problem is fixed. When an item is solved it fades and collapses in 200ms; without motion under reduced motion. Hover and focus: fill #f8faf8 in 120ms. Empty state: a check icon and \"Nothing needs a look\". Screen readers hear the severity word before the title. At 390px the panel is full width, rows may grow to three lines, and it sits above the work list.",
+  "checks": [
+   "Urgent rows always come before warnings",
+   "Each row leads to a screen where the problem can be solved",
+   "Severity is available as text",
+   "The urgent total equals the number of red dots in the full queue"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ]
+ }
+]

@@ -1,0 +1,69 @@
+[
+ {
+  "id": "preloader-parts-assemble-hexagon-aperture",
+  "name": "Preloader that assembles the logo and opens through a hexagon",
+  "category": "page-transition",
+  "styles": [
+   "technical",
+   "immersive",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "clip-reveal",
+   "rotate",
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "gaming",
+   "events",
+   "developer-tools"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "first visit intro while a WebGL scene loads",
+   "short brand moment before a hero"
+  ],
+  "avoid_when": "Avoid on content pages reached from search; this site plays it on inner pages too, which delays reading.",
+  "purpose": "Covers loading time with a short logo build, then reveals the page through the shape of the logo itself.",
+  "anatomy": "Full-screen cover, geometric mark in five pieces with a thin hexagon outline, company name, two-line tagline. The cover has a growing hexagonal hole.",
+  "layout": "Mark centred horizontally with its centre at 38% of the height at every width, about 200px wide at 1440px. The name sits under it and the two-line tagline below that.",
+  "typography_color": "Tagline Mona Sans about 36px bold in two lines, the second in the accent. Cover uses the page background or stage colour; captured version used the navy winter skin.",
+  "spacing": "Tagline lines are about 45px apart, baseline to baseline. Hexagon outline about 1px accent.",
+  "motion": "Five pieces fly from offsets of 14 to 29% with 3.6 to 12deg rotation and scale 0.92 to their places. Outline sides scale in on X, a glint passes, text lines rise from 108% in masks. Then a clip-path polygon with evenodd cuts a hexagon at the mark centre that grows until the cover is gone.",
+  "hover": "No hover change measured.",
+  "responsive": "Same composition at 390px, sized by vmax so the hole always clears the corners.",
+  "implementation": "Pure CSS keyframes. The cover clip-path lists the outer rectangle, then the six hexagon points as calc(50% ± r * 0.866) and calc(38% ± r * 0.5); animate r from 0vmax past 120vmax with identical point counts so it interpolates. Remove the node after the animation ends and record the visit in sessionStorage. The hard part is not blocking: render the page under the cover from the first byte.",
+  "libraries": [],
+  "customize": "Shape of the aperture, piece offsets, tagline. Keep the total under about two seconds and play it once per session.",
+  "a11y_perf": "Hide the cover from assistive tech, never trap focus, and skip it entirely for reduced motion. It hides the LCP element, so do not use it on landing pages from ads or search.",
+  "prompt": "Create a one-time intro cover in CSS. A full-screen panel holds a geometric mark built from five SVG pieces, centred horizontally with its centre at 38% of the height, about 200px wide at 1440px. Pieces start 14 to 29% away from their place, rotated between 4 and 12 degrees, at scale .92 and opacity 0, and settle with cubic-bezier(.16,1,.3,1). A 1px accent hexagon outline draws around them side by side. Under it the name and a two-line tagline of about 36px rise out of line masks from 108%. Then the panel opens: animate clip-path as an evenodd polygon made of the full rectangle plus a six-point hexagon centred at 50% 38%, growing its radius from 0 to about 120vmax so the live page shows through the hole. Total time stays under 2 seconds. The page renders underneath from the start, the panel ignores pointer events, and the node is removed on animationend. Play it once per session and only on the home page. If prefers-reduced-motion is set, do not render it. At 390px keep the same vertical position and scale the mark down.",
+  "checks": [
+   "Panel is removed from the DOM after it opens",
+   "Second page view in the session shows no intro",
+   "Page is readable and focusable if JavaScript fails",
+   "Nothing plays under reduced motion"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1359 @@
+[
+ {
+  "id": "billing-claim-colour-field-two-outcome-tracks",
+  "name": "Oversize billing claim on a colour field with two outcome tracks and a price check",
+  "category": "pricing",
+  "styles": [
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "range-slider"
+  ],
+  "animations": [
+   "clip-reveal"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "infrastructure"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "pay-per-use pricing with one simple rule",
+   "a mid-page break that states the billing promise"
+  ],
+  "avoid_when": "Avoid when the billing rule has exceptions that do not fit two lines; the large claim would mislead.",
+  "purpose": "States one pricing rule at poster size and proves it with a picture of both outcomes.",
+  "anatomy": "Full accent colour field. A two-line claim at poster size. Two ruled-less rows: outcome name at left, a track in the middle, the cost statement at right. Row one shows only thin ring ticks; row two shows ticks followed by solid minute blocks with a white handle. Bottom: short payment text, dark button and link at left; a number field with an example rate at right.",
+  "layout": "Section 1440 by 1110px, inner 1360px. Track row is a flex line with 4px gap: 89px of ring ticks, three 213px minute blocks, one 692px block, a 14 by 86px handle; blocks are 72px high.",
+  "typography_color": "Claim 164.16px/151.03px weight 500, tracking -9.85px, #241e20 on #f2d32e. Rows and copy 26px/32.5px. Button 266 by 64px, 20px weight 500, white on #241e20.",
+  "spacing": "Section padding 129.6px 0. Ring ticks are a repeating gradient: 3px ink, 6px gap. Field is a white pill with a 2px #241e20 border, about 60px high.",
+  "motion": "Blocks are uncovered left to right by clip-path inset from 100 percent to 0 over 420ms cubic-bezier(0.76, 0, 0.24, 1), one after another.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the claim is 56px/51.52px, padding 80px, height 980px; row labels sit above their tracks.",
+  "implementation": "Make the track a flex row of blocks whose clip-path depends on an index variable and a playing class. Keep ring ticks as a CSS gradient. A range input over the second track can drive how many minutes are filled. The rate check matches the typed prefix against a small local table.",
+  "libraries": [],
+  "customize": "Change colour field, claim and rule. Keep the unequal pair: one row that stays empty and one that fills.",
+  "a11y_perf": "Give both tracks a text equivalent such as \"not charged\". Dark on yellow passes easily; do not use white text here. The prefix check needs a clear \"not listed\" message.",
+  "prompt": "Build a billing promise section on a full-width #f2d32e field with 130px vertical padding and a 1360px inner width. Set a two-line claim at 164px, line height 0.92, weight 500, tracking -0.06em, colour #241e20. Below, two rows with 26px text. Each row has the outcome at the left, a 72px-high track in the middle and the cost at the right in weight 500. Row one is the free outcome: its track holds only thin vertical ticks, 3px wide with 6px gaps, then nothing. Row two is the paid outcome: the same ticks, then solid dark blocks, 4px apart, one per billed unit, ending in a white 14 by 86px handle with a dark border. When the section enters, uncover the blocks from left to right with clip-path, 420ms each, cubic-bezier(0.76, 0, 0.24, 1). Let the handle change the number of units and update the cost text. At the bottom left add a three-line payment explanation, a 64px dark pill button and a text link. At the bottom right add a labelled pill input that recognises a prefix or plan code and prints the example rate under it. At 390px reduce the claim to 56px and stack labels over tracks.",
+  "checks": [
+   "The free row never shows a filled block",
+   "Moving the handle changes the stated cost",
+   "Claim stays inside the viewport at 390px",
+   "An unknown prefix gives a clear message"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hero-pricing-live-meter-phone-mock",
+  "name": "Pricing hero with a working dial pad that shows the charge as it runs",
+  "category": "pricing",
+  "styles": [
+   "minimal",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input"
+  ],
+  "animations": [
+   "count-up",
+   "canvas-2d"
+  ],
+  "tech": [
+   "js-vanilla",
+   "canvas-2d",
+   "css-grid"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "infrastructure"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "usage-based prices that vary by place or type",
+   "showing that failed attempts cost nothing"
+  ],
+  "avoid_when": "Avoid for flat plans, and never show sample rates without the word example.",
+  "purpose": "Explains per-unit billing by letting the visitor spend a pretend amount.",
+  "anatomy": "Left: title, lead, pill button and link, a rule, then three dotted facts in green, red and ink. Right: pale stage with one white device card: status row with an \"answers\" switch, chosen country and state chip, masked number, rate line, waveform, three figures (talk, billed, charge), country chips, a 12-key pad and a round red end button.",
+  "layout": "Section 1440 by 855px. Stage about 720px wide and 770px high; card about 450px wide. Keys in 3 columns of 58px, gaps 9px by 22px. Waveform canvas 410 by 42px.",
+  "typography_color": "Title 68.37px/69.74px weight 500, tracking -2.73px. Lead 26px/33.8px. Number about 36px, figures about 20px with 12.5px labels in #6b6466. Talking chip #12793d on #e2f5e8, end #d42e22.",
+  "spacing": "Section padding 27px 40px 54px. Keys are 58px circles with a 1px #e6e5e2 border. Card radius about 20px. Stage #f4f4f2 radius 36px.",
+  "motion": "Title lines rise in 720ms cubic-bezier(0.16, 1, 0.3, 1), lead in 480ms. Keys react in 120ms, switch in 240ms. The timer and charge run; billed time jumps to the next full minute.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it stacks, 1336px high, title 40.6px/41.4px, keys keep 58px with 18px column gap.",
+  "implementation": "Keep one call state and one clock. Billed units are the ceiling of seconds over 60; charge is units times rate, and zero if the switch says no answer. Use tabular figures so numbers do not jump.",
+  "libraries": [],
+  "customize": "Change the unit, rates and places. Keep talk, billed and charge side by side; the rounding rule is the point.",
+  "a11y_perf": "Do not announce each second; announce the final charge. Buttons need names such as \"end sample call\". Pause when hidden.",
+  "prompt": "Build a pricing hero for usage billing, 1360px inner width, about 855px high. Left: a two-line 68px title, weight 500, tracking -0.04em, a 26px lead, a 56px accent pill button with a text link beside it, a hairline, and three facts at 16px with green, red and black dots for charged, free and rate basis. Right: a #f4f4f2 stage, radius 36px, with one white card, 450px wide, radius 20px, soft shadow. Card rows: \"sample, example rates\" with a switch that decides whether the attempt succeeds; a code badge and place name with a state chip; a masked number at 36px; the rate per unit; a 42px high waveform; three figures labelled used, billed and charge; a row of small place chips; a keypad of 58px round keys in three columns; and a red round stop button. Choosing a place changes the rate. Running the sample counts used time, rounds billed time up to the next full unit and updates the charge. With the switch off the attempt ends at zero. Use tabular figures. Keys respond in 120ms. At 390px stack the card under the text and keep key size. Label all rates as examples and announce only the final charge.",
+  "checks": [
+   "A failed attempt always ends at zero",
+   "Billed time rounds up to the next unit",
+   "Changing the place changes the rate",
+   "At 390px the keypad fits without sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "offer-pair-hairline-divider",
+  "name": "Two starter offers split by a vertical hairline",
+  "category": "pricing",
+  "styles": [
+   "minimal",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "booking-service",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "two introductory deals under a hero",
+   "two regional or audience offers of equal weight"
+  ],
+  "avoid_when": "Avoid when offers need conditions or a comparison; there is room for one line only.",
+  "purpose": "Gives new customers a low-price way in without a full price table.",
+  "anatomy": "One centred red eyebrow stating who can use the offer. Below, two centred halves separated by a thin vertical line. Each half: flag and market name, one line with quantity and price, one red button.",
+  "layout": "Section 320px tall at 1440px. Two halves of about 410px each, line about 180px tall between them.",
+  "typography_color": "Eyebrow neo-grotesque 14px/20px 600 uppercase, 0.35px tracking, #e31b3b. Name 24px/32px 400 #2d2d32. Offer line 18px/28px #737378. Button 16px/24px 400 #fafafc on #e31b3b. Background #ffffff.",
+  "spacing": "48px vertical and 16px side padding. Button 124 by 48px, 12px 32px padding, 4px radius. Line 1px #dcdce1.",
+  "motion": "Static. No entry effect.",
+  "hover": "By stylesheet rule the red button darkens to #881023; not captured on this block.",
+  "responsive": "At 390px names are 20px/24px and the section grows to 474px, which fits the two offers stacked.",
+  "implementation": "A two-column grid with a border on the second cell. Render offers from data with currency formatting, and hide the whole section for signed-in customers who cannot use it.",
+  "libraries": [],
+  "customize": "Safe: two or three offers, eyebrow text. Keep one line per offer and identical buttons.",
+  "a11y_perf": "Two buttons with the same label need the offer in their accessible names. #fafafc on #e31b3b is 4.49:1, so use pure white (4.68:1).",
+  "prompt": "Build a compact strip with two starter offers under a hero. White background, 48px vertical and 16px side padding, content centred. Top: a 14/20 semibold uppercase eyebrow with 0.35px tracking in #e31b3b that says who qualifies. 24px below, a grid of two equal columns, 820px wide in total, separated by a 1px #dcdce1 vertical line about 180px tall. Each column is centred: a 24px flag or icon beside a 24/32 regular name in #2d2d32, 8px below it one 18/28 line in #737378 with quantity and price, 16px below that a button 48px tall with 32px side padding, 4px radius, #e31b3b fill and white 16px text. On hover and focus the button darkens to #881023 over 150ms. Each button carries a hidden suffix with the offer name. No cards, shadows, badges or countdowns. At 390px stack the offers with a horizontal hairline and 24px of space between them, name 20/24, buttons at least 160px wide. Read prices from data and format them for the visitor currency. Do not show the strip to people who cannot use the offer.",
+  "checks": [
+   "The two halves have equal width and aligned buttons",
+   "Each button has a unique accessible name",
+   "At 390px offers are stacked with a horizontal line between them",
+   "Prices are formatted for the visitor currency"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "offer-two-delivery-models-cards",
+  "name": "Two delivery-model cards: do it yourself or have it done",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "agency",
+   "telecom"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "self-service plan beside a managed service",
+   "two ways to buy the same product"
+  ],
+  "avoid_when": "Avoid with three or more tiers, or when both options suit the same person.",
+  "purpose": "Sorts buyers by capability instead of size, which answers \"is this for us?\" before \"how much?\".",
+  "anatomy": "Centred heading and one line. Two equal cards: line icon, title, who it is for, price with unit, hairline, tick list. One centred button serves both.",
+  "layout": "Cards about 401px wide with a 30px gap, inner width 345px, centred in the page. Section 716px high.",
+  "typography_color": "Heading Poppins 25.6px/30.7px weight 600 #051441. Intro 17px/25.5px #5f6368. Card title about 21px weight 600. Price about 32px weight 700 #0036d9 with a 16px grey unit. List 16px #40475b with green ticks.",
+  "spacing": "Icon 28px, card padding about 28px, 1px pale grey border, radius about 16px, hairline between price and list.",
+  "motion": "Cards change shadow and border colour over 300ms ease.",
+  "hover": "Transitions for box-shadow and border-color are set at 300ms; the end values were not measured.",
+  "responsive": "At 390px the cards stack in one column; the section is 1151px high with 48px padding.",
+  "implementation": "Two-column grid with align-items: stretch. Use the same row structure in both cards (subgrid where available) so price and hairline line up even when descriptions wrap differently.",
+  "libraries": [],
+  "customize": "Icons, price style and list length are free. Keep the two cards visually equal; marking one as preferred defeats the sorting question.",
+  "a11y_perf": "Write currency and period in text. If cards are clickable, use one link per card and a visible focus ring.",
+  "prompt": "Build a two-option section that sorts buyers by how they want to work. Centre a heading 26px/31px weight 600 #051441 and one line at 17px/26px #5f6368. Below, two equal white cards, 400px wide, 30px gap, centred, 1px #e3e5e8 border, radius 16px, padding 28px. Each card, left aligned: a 28px line icon in #0036d9; title 21px/26px weight 600; one sentence on who it is for, 16px/24px #40475b, room for two lines; price 32px weight 700 #0036d9 followed by a 16px unit; a 1px hairline; then three to five items at 16px/24px with a small green tick, sub-notes in 14px grey indented under their item. Use the same row tracks in both cards so prices and hairlines align. Do not highlight either card. Under the pair, one centred filled button, 47px high, radius 5px, #0036d9, white uppercase 14px label. On hover or focus-within a card gets a #0036d9 border and a soft shadow 0 12px 30px rgba(21,62,153,0.12) over 300ms ease. At 390px stack the cards with a 16px gap and keep the button full width.",
+  "checks": [
+   "Prices sit on one line across both cards at 1440px",
+   "Both cards look equal in weight at rest",
+   "At 390px cards stack with no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/alternative/retell",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-brutal-three-cards-larger-yellow-centre",
+  "name": "Three hard-edged price cards with a larger yellow centre and a black tag",
+  "category": "pricing",
+  "styles": [
+   "brutalist",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three simple monthly plans",
+   "young brands with few features per plan"
+  ],
+  "avoid_when": "Avoid with more than six lines per plan.",
+  "purpose": "Makes three plans readable in seconds and points at the middle one without small print.",
+  "anatomy": "Centred two-line heading. Three cards: name, price with a small period, ticked lines, full-width button. The middle card is larger, yellow, with a black \"most popular\" tag over its top edge and a solid black button.",
+  "layout": "Container 1280px, padding 96px 24px. Columns of 363px with 32px gaps; side cards 363 by 364px, centre 381 by 466px.",
+  "typography_color": "Heading Space Grotesk 60px/60px weight 900 uppercase. Plan 24 to 30px weight 700. Price about 48px (centre about 60px) weight 700 JetBrains Mono with a 20px grey period. Lines 14px, centre 16px weight 700.",
+  "spacing": "Card padding 32px, 4px border, 6px 6px 0 shadow; centre 12px 12px 0. Button 291 by 60px, 2px border. Tag about 160 by 40px.",
+  "motion": "Static.",
+  "hover": "Side cards move 4px right and down in 200ms ease and their shadow shrinks from 6px to 2px. Buttons change colour in 150ms.",
+  "responsive": "At 390px one column of 326px with 32px gaps, 1732px high; the centre card stays second.",
+  "implementation": "Scale the centre with padding and font size, or with a 1.05 scale (its border and size suggest that). Align cards to the centre of the row.",
+  "libraries": [],
+  "customize": "Change prices and the accent. Keep one filled card.",
+  "a11y_perf": "Give each button the plan in its name. The tag must be text. Moving a card on hover suggests a click; do it only if the card is a link.",
+  "prompt": "Build a pricing section in a 1280px container with 96px vertical padding. Top, centred: a two-line uppercase heading at 60px, line height 1, weight 900. Below: three cards in a row with 32px gaps, vertically centred. The side cards are 363 by 364px, white, 4px black border, no radius, 32px padding, hard shadow 6px 6px 0 black. The centre card is about 5 percent larger, 381 by 466px, filled with yellow #fde047 and with a 12px 12px 0 shadow; a black tag with white 16px uppercase text, \"Most popular\", sits centred on its top edge. Every card has the plan name at 24px weight 700 uppercase, the price at 48px, weight 700, monospaced, with \"/mo\" in small grey type, three or four lines with a tick at 14px, and a full-width button, 60px high, 2px black border, uppercase 16px weight 700. Side buttons are white with black text; the centre one is black with white text. On hover a button inverts its colours in 150ms and shows its focus state in the same way. At 390px stack the cards, keep the featured one second, and keep the shadow inside the screen. No motion on load. Say the billing period and tax rule in one line under the cards.",
+  "checks": [
+   "Only one plan is filled",
+   "The tag stays on the top edge of the card",
+   "Button names include the plan",
+   "At 390px shadows do not cause sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-bundle-two-products-flow-row-offer-panel",
+  "name": "Bundle section: two product tiles joined by a plus, a four-step flow and a dark offer panel",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "dark",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "stagger",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "telecom"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "sell two products of one company together",
+   "partner offer with a time-limited benefit"
+  ],
+  "avoid_when": "Avoid when the two products share no data; the flow row would have nothing to show.",
+  "purpose": "Explains why two products belong together before it names the discount.",
+  "anatomy": "Head row: eyebrow, headline and text at the left; at the right two small tiles with product name and role and a plus sign between them. Second row: four equal boxes that name the path of one record from product one to product two. Third row: a dark rounded panel with offer label, headline, text, orange button and a calm line at the left, and three offer points with orange dots at the right.",
+  "layout": "Section 1280 x 765px, padding 68px 24px. Tiles about 165 x 78px and 138 x 78px. Flow boxes 298 x 80px with 14px gaps. Panel 1232px wide and about 345px tall, split in two halves.",
+  "typography_color": "Headline Poppins 42px/45px 800 #0b132a. Text 16.5px/26px #3a4560. Box title 15px 700, line 13px #66708c. Panel #0b132a, panel headline about 25px 800 white, text #c7cedf, label #f38b26. Button 15px 700 #0b132a on #f38b26.",
+  "spacing": "Boxes padding 16px 18px, radius 16px, 2px #0b132a line. Panel padding about 32px, radius about 22px. Button 55px high, 14px 24px padding. 20px between the rows.",
+  "motion": "Flow boxes fade and rise one after another when they enter the view; timing was not measured. About 80ms between boxes works.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 350px with 14px gaps, headline 28px/30px, section 1662px tall.",
+  "implementation": "Three stacked grids. In the flow row a thin arrow between boxes would make the order clear; the source relies on reading order. Use an ordered list for the flow.",
+  "libraries": [],
+  "customize": "Change product names, steps and offer points. Keep the order pair, flow, offer.",
+  "a11y_perf": "Read the plus as \"plus\" with hidden text. Give end date and renewal price of the offer in the panel. Keep text in the panel at 4.5:1.",
+  "prompt": "Build a bundle section in 1280px with 68px 24px padding, three rows with 20px between them. Row one: left an eyebrow, a headline at 42px/45px weight 800 and two lines of text; right two small tiles about 78px high with [product one, its job] and [product two, its job], white, 2px #0b132a border, radius 14px, and a bold plus sign between them. Row two: an ordered list of four boxes, 298 x 80px, 14px gaps, white, 2px border, radius 16px, padding 16px 18px, each with a 15px bold step and a 13px line; add a small arrow between boxes. The boxes fade in and rise 10px, 80ms apart. Row three: a panel in #0b132a, radius 22px, padding 32px, two halves. Left: orange caps label, 25px white headline, text in #c7cedf, an orange pill button 55px high and a 14px line that removes risk. Right: three points with an orange dot, a white bold phrase ([months free], [saving], [guided setup]) and one line with the exact condition. At 390px use one column with 14px gaps, headline 28px/30px, arrows pointing down. State what happens to the price after the free period.",
+  "checks": [
+   "The plus stands between the two product tiles at all widths",
+   "The renewal condition is visible in the panel",
+   "At 390px the four steps stay in order"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-capacity-slider-tickets-unit-icons",
+  "name": "Three price tickets with countable units and a slider that says which one fits",
+  "category": "pricing",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "range-slider",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "crossfade",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp",
+   "infrastructure"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "plans that differ by one capacity number",
+   "pricing pages in two currencies"
+  ],
+  "avoid_when": "Avoid if plans differ mainly in features; the unit icons would explain nothing.",
+  "purpose": "Lets the buyer count what a plan holds and see the right plan for their number.",
+  "anatomy": "Yellow field with a faint pattern of slots. Title left, currency pills right, a labelled slider. Three tickets in cyan, pink and red: name, audience line, price, period, rows of tiny unit icons (filled up to the chosen number, outlined for spare capacity), three figures. A button sits under each ticket. The fitting ticket rises, shows a \"fits you\" tag and gets the solid button.",
+  "layout": "Section 1440 by 1108px. Tickets 424 by 530px in 3 columns, 23px gap. The home teaser uses the same three blocks in 1026px, without the slider. Icons up to 25 per row; the largest plan shows 100.",
+  "typography_color": "Title 88.16px/87.28px weight 600. Plan name about 32px weight 500, price about 80px weight 600 tight. Figures 17px with weight 700 numbers. Ink on all three hues.",
+  "spacing": "Section padding 117px 0 123px. Ticket radius 22 to 26px, padding about 34px, shadow 0 30px 44px -30px rgba(90,74,0,0.75). Buttons 52px high, 1.5px ink outline or solid.",
+  "motion": "Icons switch in 160ms ease; the fitting ticket moves in 480ms cubic-bezier(0.23, 1, 0.32, 1); the tag fades and moves in 120ms.",
+  "hover": "Plan blocks rise 8px on hover.",
+  "responsive": "At 390px one column of 350px, 1837px high, title 42.4px; the slider stays above the tickets.",
+  "implementation": "Fit is the first plan whose limit is at least the slider value. Render icons once and toggle a class by index. Format money with Intl.NumberFormat, and keep both price lists in data instead of converting.",
+  "libraries": [],
+  "customize": "Change unit, limits and currency. Keep the same icon size in all tickets, so the piles compare truly.",
+  "a11y_perf": "Slider needs a label and value text. Icons are decoration; the figure says the limit. State the fit in text. Beyond the largest plan show a contact message.",
+  "prompt": "Build a pricing section on a flat #fee203 field with a faint repeated outline pattern. Top row: an 88px title, weight 600, tracking -0.045em, at the left and two currency pills at the right. Then a line that reads \"I will use 12 units\" where the number follows a slider below it, about 640px wide, with a solid filled part and a hatched rest. Under it are three tickets, 424 by 530px, 23px gaps, radius 24px, in cyan #04b4da, pink #fd42ab and red #fc3711, ink text. Each ticket has the plan name at 32px, one audience line, the price at 80px, \"a month\", a block of tiny unit icons and three 17px lines with bold numbers. Draw exactly as many icons as the plan allows, for example 5, 25 and 100, all the same size, at most 25 per row. Icons up to the slider value are solid white, the rest are outlines. The smallest plan that covers the value rises about 14px in 480ms with cubic-bezier(0.23, 1, 0.32, 1), gets a dark \"Fits you\" tag and a solid button; other buttons are outlined. Buttons sit under the tickets. Currency pills swap the price list. At 390px stack the tickets in one column.",
+  "checks": [
+   "Icon count equals the stated limit",
+   "Moving the slider past a limit moves the tag to the next plan",
+   "Both currencies come from data",
+   "At 390px tickets stack in order"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-cards-product-pills-region-toggle",
+  "name": "Pricing head with product pills, region select, billing switch and ribbon card",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs",
+   "form-input"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "bootstrap"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "several products priced in several countries",
+   "two public plans plus an enterprise contact card"
+  ],
+  "avoid_when": "Avoid when you sell one product in one currency; the pills and the select become noise.",
+  "purpose": "Lets a visitor set product, country and billing period before reading a price, so the number they see is the one they will pay.",
+  "anatomy": "Lavender header with title and a capsule of four product pills. Under it a bar with product name left and country select right, which stays under the site header. Then a monthly/annual switch and three cards: two plans with price, terms, outlined button and tick list, and one contact card with a filled button and phone link. The preferred plan has a vertical green ribbon at its top left corner.",
+  "layout": "Header 338px high. Pills 130 to 152px wide, 47px high, 8 to 16px apart. Select 240x43px. Product bar sticky at top 81px. Three cards about 317px wide with 30px gaps in a 1010px row; the enterprise card is sticky at top 158 to 164px while the longer plans scroll.",
+  "typography_color": "Page title Gilroy 36px/43.2px weight 700 #051441. Product name 24px/28.8px weight 600. Plan name about 18px weight 500 uppercase #0036d9. Price about 48px weight 700 #051441. Notes 13.6px/20.4px #40475b. Active pill #0036d9 text and border on white.",
+  "spacing": "Pill radius 800px, padding 12px 24px, border 1px #ececff. Cards radius 8px, border 1px #d4d8f3, preferred card with shadow 0 0 20px rgba(63,110,253,0.15). Ribbon about 23x103px, green #00ab40, notched end. Buttons 47px high.",
+  "motion": "Panels switch with a 150ms linear opacity fade. The sticky bar moves with a 200ms ease on top.",
+  "hover": "Main buttons in the header scale to 1.03; no other price-card hover was measured.",
+  "responsive": "At 390px pills wrap on two rows in a 299 to 342px header, title stays 36px/43.2px, cards stack in one column.",
+  "implementation": "Keep product as a route, country and period as state in the URL. Store prices as data per country and period, format with Intl.NumberFormat, and reserve width for the longest price. The switch is a checkbox with role switch. The ribbon is writing-mode: vertical-rl with a clip-path notch.",
+  "libraries": [],
+  "customize": "Plan names, ribbon colour and pills are free. Keep one ribbon only and one filled button per row.",
+  "a11y_perf": "Announce the new price with aria-live when period or country changes. Put \"most popular\" in text before the plan name, since vertical type is hard to read. White on #00ab40 is only 3:1; darken the ribbon.",
+  "prompt": "Build a pricing page head. Lavender area #f8f9ff, 338px high: centred title 36px/43px weight 700 #051441, then a capsule holding four product pills, each 47px high, radius 800px, padding 12px 24px, 14px weight 500; the active pill is white with #0036d9 text and border. Next a bar with product name (24px weight 600) left and a country select 240x43px right; it sticks below the 81px site header. Then a centred switch labelled Monthly and Annual. Then three cards in a 1010px row, 317px wide, 30px gap, radius 8px, 1px #d4d8f3 border, padding 28px. Plan cards: name 18px uppercase #0036d9, price 48px weight 700, two lines of 14px terms, an outlined 47px button, a bold line, and a tick list. The preferred plan has a soft blue glow and a vertical ribbon at its top left, 23x103px, green #00802f, white 10px uppercase text, notched lower end. The third card says contact us, with a filled button and phone link, and stays sticky at top 164px while longer cards scroll. Changing country or period fades prices over 150ms and updates an aria-live region and the URL. At 390px wrap the pills on two rows, stack the cards, and drop sticky on the contact card.",
+  "checks": [
+   "Price text does not shift the layout when the period changes",
+   "The chosen country and period survive a reload",
+   "The contact card never covers the plans at 390px",
+   "Only one card carries a ribbon"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/pricing/interactions-hub",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/pricing/ai-voice-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-credit-packs-three-coloured-tiles",
+  "name": "Three small top-up tiles for one-off credit packs",
+  "category": "pricing",
+  "styles": [
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one-off credits, tokens or minutes beside a subscription",
+   "a secondary offer below the main plans"
+  ],
+  "avoid_when": "Avoid as the main price list: the tiles have no feature lines and, in the source, no button.",
+  "purpose": "Offers extra volume without competing with the plans above.",
+  "anatomy": "Left: a two-line heading and one sentence on what the packs are for and that they do not expire. Right: three equal tiles in different hues, each with the amount at the top, the unit in the middle and the price at the bottom. Faint coin rings fill the background.",
+  "layout": "Section 1440 by 651px. Tiles 226 by 262px in 3 columns of 225.7px with 20px gaps, at the right of a 1319px width.",
+  "typography_color": "Heading Geist 61.44px/62.67px weight 600, tracking -2.46px, #12142b. Text 20px/30px #464b67. Amount about 34px weight 600, unit about 16px, price about 24px weight 600. Tiles #4cd527, #ff7a1a and #0063fd; ink on the first two, white on blue. Ground #fff6bf.",
+  "spacing": "Section padding 172.8px 0 216px, top radius 43.2px. Tile padding 25.6px, radius 22px, inner 1px rgba(255,255,255,0.28) line, shadow 0 24px 34px -26px rgba(18,20,43,0.7).",
+  "motion": "Tiles rise 22px and fade in 700ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "No hover change measured. The tiles declare a 320ms transform transition.",
+  "responsive": "At 390px the tiles stay in 3 columns of 111px with 8px gaps; section 460px high, padding 88px 0 112px, heading 32px/32.64px.",
+  "implementation": "A list of three items in a grid. Use flex column with space-between inside each tile. If packs can be bought here, make each tile one link or add a real button.",
+  "libraries": [],
+  "customize": "Change hues, amounts and currency. Keep three equal tiles and the same order of amount, unit and price.",
+  "a11y_perf": "Read amount, unit and price as one sentence in the accessible name. White on #0063fd and ink on green and orange have enough contrast; do not swap them.",
+  "prompt": "Build a secondary pricing section for one-off packs. Ground pale yellow #fff6bf with rounded 43px top corners, a faint pattern of outlined rings, 173px top and 216px bottom padding, 1319px inner width. Left: a two-line heading at 61px, weight 600, tracking -0.04em, colour #12142b, and a 20px sentence in #464b67 that says what the packs are for and whether they expire. Right: three equal tiles, 226 by 262px, 20px gaps, radius 22px, 26px padding, a 1px white inner line at 28 percent and a narrow shadow 0 24px 34px -26px in dark ink. Colours: #4cd527 and #ff7a1a with ink text, #0063fd with white text. Each tile shows the amount at 34px weight 600 at the top, the unit at 16px in the middle and the price at 24px weight 600 at the bottom, spread with space between. Make each tile one link to checkout with a visible focus ring. The tiles rise 22px and fade in over 700ms with cubic-bezier(0.23, 1, 0.32, 1). At 390px place the text first and keep the three tiles side by side, about 111px wide with 8px gaps, with smaller type so that the longest price fits on one line. Do not add badges or feature lists.",
+  "checks": [
+   "All three tiles have the same size",
+   "At 390px the three tiles fit side by side without overflow",
+   "The longest price stays on one line",
+   "Each tile is read as amount, unit and price"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-enquiry-offer-list-glow-plan-card",
+  "name": "Price-on-request section with offer checklist and glowing plan card",
+  "category": "pricing",
+  "styles": [
+   "dark",
+   "glassmorphism",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "usage-based or negotiated pricing with no public table",
+   "enterprise plan next to a free sandbox"
+  ],
+  "avoid_when": "Avoid when prices can be public; hiding them costs trust with self-serve buyers.",
+  "purpose": "Replaces a price table honestly: lists what every customer gets, then offers a free start and a sales conversation side by side.",
+  "anatomy": "Centred pill, heading in white and gradient, lead. Left: small title and eight ticked inclusions in two columns. Right: glass card with icon tile, plan name, caption, a three-line paragraph, and two equal buttons (gradient for the free start, translucent for sales).",
+  "layout": "Section 804px tall with 128px vertical padding. Two halves of about 536px; checklist is two 268px columns with a 16px gap.",
+  "typography_color": "H2 Space Grotesk 48px/48px 700 #ffffff with a cyan to teal phrase. Lead Manrope 18px/28px #9ca3af. List 14px light grey. Buttons 16px/24px 600 #ffffff. Background gradient #111827 to #1f2937 with faint vertical lines.",
+  "spacing": "Sales button 235 by 56px, 16px 24px padding, 12px radius, rgba(255,255,255,0.1). Card about 32px padding, 24px radius, thin cyan border with an outer cyan glow. Tick circles about 24px.",
+  "motion": "Fades up 20px on first view. Buttons transition over 150ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 1350px tall; checklist becomes one 358px column with a 16px gap and the card follows, with buttons stacked.",
+  "implementation": "Grid with two columns; list as ul. Draw the glow with one box-shadow layer instead of a blurred sibling element. Add a short line about how a quote is built (volume, services, support level) so the section answers the price question.",
+  "libraries": [],
+  "customize": "Safe: number of inclusions in pairs, card accent. Keep one plan card only and keep the free action as the filled button.",
+  "a11y_perf": "Use darker gradient stops for the filled button. Ticks are decorative; hide them. Nothing here needs script.",
+  "prompt": "Build a price-on-request section on a dark gradient (#111827 to #1f2937) with 128px vertical padding and 1136px content. Centre a pill, a 48/48 bold Space Grotesk heading (first sentence white, second in a cyan to teal gradient) and an 18/28 #9ca3af lead. Under it, two equal columns with a 64px gap, vertically centred. Left: a 24px bold white subtitle and eight inclusions in two 268px columns with a 16px gap; each has a 24px cyan-tinted circle with a tick and 14px text. Right: one glass card with 24px radius, 32px padding, a thin cyan border and a soft cyan glow. It holds a gradient icon tile beside the plan name (20px bold) and a caption, a three-line paragraph in #9ca3af explaining that the quote depends on volume, services and support, and two 56px buttons with 12px radius: a filled gradient one for the free start with an arrow, and a translucent white 10% one for the sales conversation. Fade the block up 20px once on scroll. At 390px stack: heading, one-column checklist, card, full-width buttons. Keep text at 4.5:1 and skip the movement under reduced motion.",
+  "checks": [
+   "The checklist has two columns at 1440px and one at 390px",
+   "The free action is the only filled button",
+   "The section explains how a price is decided",
+   "Button text reaches 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "pricing-four-plans-one-time-terms-dark-business",
+  "name": "Four plan cards sold as one-time terms, with a term switch and a dark business card",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "corporate",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "prepaid access without automatic renewal",
+   "personal plans next to one organisation plan"
+  ],
+  "avoid_when": "Avoid when plans renew by themselves; the main promise would be false.",
+  "purpose": "Removes the fear of a hidden subscription and separates private users from organisations.",
+  "anatomy": "Title; three ticked facts on the free trial divided by lines; a \"no automatic subscription\" line and a save hint; a two-part term switch. Four cards: free, highlighted with a ribbon tag and a blue outline, top personal plan, and a navy business card with custom price. Each has name, text, price, payment note, \"for a single user\" and a button. Below: an info strip on the free plan, then a ruled comparison table with the plan names.",
+  "layout": "Section padding 80px 120px, content 1200px. Four equal cards about 290px wide in one row. Switch about 400x46px, centred.",
+  "typography_color": "Title Montserrat 40px/48px weight 700 #141414. Plan names 20px weight 600 #1c3789. Price about 20px weight 600. Payment note 14px italic. Page gradient white to #eaf3ff. Business card navy gradient with white text.",
+  "spacing": "Cards 10px to 15px radius, shadow 0 4px 4px at 25 percent. Highlight border 2px #1091ff. Buttons about 46px high, 50px radius, #104ce4.",
+  "motion": "Blocks rise 50px and fade in as they enter.",
+  "hover": "Buttons change fill and border in 300ms.",
+  "responsive": "At 390px the cards stack in one column with the highlighted one second.",
+  "implementation": "Hold the chosen term in state and render price and payment sentence from it, for example the total and the monthly equivalent. Reserve space for the longest text so buttons align. Format prices with Intl.NumberFormat per region.",
+  "customize": "Number of terms and features. Keep the exact payment sentence under each price and the dark card for the organisation plan only.",
+  "a11y_perf": "Make the switch a radio group. The ribbon must be text. Announce price changes. Do not leave a large empty area in short cards, as in the source; align the price near the top.",
+  "prompt": "Build a pricing section for prepaid access on a gradient from white to #eaf3ff with 80px 120px padding. Centre a 40px weight 700 title. Below, three ticked facts in a row, divided by thin lines, explain the free trial, what stays free and when to upgrade. Then one line with a card icon: [NO AUTOMATIC SUBSCRIPTION], and a two-part pill switch, 400x46px, for [1 MONTH] and [3 MONTHS]; the active half is #104ce4 with white text. Four equal cards follow in a 1200px row: [FREE], [PRO] with a 2px #1091ff border and a small [BEST CHOICE] ribbon at its top edge, [UNLIMITED], and [BUSINESS] as a navy gradient card with white text, a custom price and a white [BOOK A DEMO] pill. Each card shows name at 20px weight 600, two lines of text, the price, one italic sentence that states the exact payment (one payment of [AMOUNT] for [TERM]), who it is for, and a full-width 46px pill button; buttons line up at the bottom. Changing the term updates price and sentence together and is announced. Under the cards put a pale strip with the limits of the free plan and a comparison table with thin rules. At 390px stack the cards. Radius 12px, soft shadow, 300ms colour changes.",
+  "checks": [
+   "Price and payment sentence change together",
+   "Buttons align across all four cards",
+   "The switch works with arrow keys",
+   "At 390px cards stack and nothing scrolls sideways"
+  ],
+  "sources": [
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en/pricing",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-joined-columns-grouped-features-everything-in",
+  "name": "Joined four-column price grid with grouped features and \"everything in\" strips",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four plans with 10 to 20 features each, where plans build on each other",
+   "price block reused on many landing pages"
+  ],
+  "avoid_when": "Avoid when plans are unrelated; the cumulative strip only works for a ladder.",
+  "purpose": "Shows the complete plan content in one frame without a separate comparison table.",
+  "anatomy": "One rounded frame split by vertical hairlines into four plan columns. Column head: name, audience line, price, unit, pill button. A horizontal hairline runs through all columns. Then a small italic strip \"everything in the previous plan plus\", then groups with icon and capitals head (calling, messaging, analytics, platform), each with ticked lines and small info dots, and a row of tiny integration chips. The third column is tinted and has a flag at its top right. Below the frame one button leads to the full comparison.",
+  "layout": "Frame about 1120px wide in a 1440px section, 1030px high including the button. Columns about 280px, inner content 248px. Group heads 45px high.",
+  "typography_color": "Plan name about 19px bold black. Audience line 12px. Price about 30px bold. Unit 12px grey. Button 14px medium, tracking 1px. Group heads 12px capitals black. Features 13px #3d3935. Ticks green. Tint of the marked column about #fffaf8.",
+  "spacing": "Button 247x44px, padding 11px 23px, radius 56px: outlined #e0ddd9 for the two lower plans, filled #de6c33 for the two higher. Group head padding 22px 0 6px. Strip: fill #f7f6f4, radius 2 to 4px. Chips radius 4px, 9.5px text. Flag: accent with one rounded corner.",
+  "motion": "Static.",
+  "hover": "Buttons and info tips ease over 250 to 500ms.",
+  "responsive": "At 390px the four columns become four separate stacked blocks, 3346px high in total, each with its own head, button and full list.",
+  "implementation": "Use a four-column grid with subgrid rows for name, price, button and strip so the heads align whatever the text length. On phones collapse the feature groups in details elements; the source shows everything and becomes very long.",
+  "libraries": [],
+  "customize": "Plan count (three or four), groups and tint are free. Keep the joined frame, the aligned heads and the cumulative strip.",
+  "a11y_perf": "Info dots must be buttons with real tooltips that open on focus. 9.5px chip text is too small; use at least 11px. Give each plan a heading so users can jump between them.",
+  "prompt": "Build a pricing grid as one white frame, about 1120px wide, 1px #e0ddd9 border, radius 12px, split into four equal columns by vertical hairlines. Column head: plan name 19px bold, audience line 12px, price 30px bold, unit 12px grey, then a pill button 44px high, radius 56px, 14px medium. The two lower plans have outlined buttons, the two higher ones have filled buttons in the accent. A horizontal hairline under the heads runs across all columns; use subgrid so names, prices and buttons line up. Under it, columns two to four start with a small strip, fill #f7f6f4, italic 12px, that says everything in the previous plan is included. Then feature groups: a 12px capitals head with a small icon and 22px of space above, followed by 13px lines #3d3935 with green ticks and optional info buttons. End each column with a row of small integration chips, text at least 11px. Tint the third column #fffaf8 and hang a small accent flag from its top right corner. Below the frame centre one button to the full comparison. At 390px stack the plans as separate cards and collapse each feature group after the first in a details element. No motion apart from 250ms button colour changes.",
+  "checks": [
+   "Names, prices and buttons align across the four columns",
+   "Each plan above the first says what it inherits",
+   "Only one column is tinted and flagged",
+   "Info tips open on focus as well as on hover",
+   "At 390px plans are stacked and feature groups can be collapsed"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/comparison/kixie-alternative",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/voip-phone-system-pl",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-outcome-first-compact-plan-cards",
+  "name": "Compact plan cards that lead with the problem they remove",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "price teaser on a guide or adoption page",
+   "plan overview after a quiz"
+  ],
+  "avoid_when": "Avoid as the only price page; buyers still need the full list and the terms.",
+  "purpose": "Helps people choose by the result they need first and leaves the full feature list to the price page.",
+  "anatomy": "Three white cards. Each starts with a caps line that states the outcome, then plan name at the left and price at the right on one line, a hairline, a sentence that says when to start here, three ticks and one text link with an arrow at the foot. The middle card carries a label across its top edge that says most teams start there, and an orange shadow instead of an ink one.",
+  "layout": "Three columns of 364px with 20px gaps in 1180px. Cards 368px tall. Section 1180 x 726px.",
+  "typography_color": "Heading Poppins 44px/48px 800. Outcome line 12px 700 caps, tracking 1.2px, #a4520a. Name about 24px 800 #0b132a, price about 20px 800 with a 12px unit #66708c. Text 14px #3a4560. Link 14px 700 #a4520a. Label 12px 700 caps #0b132a on #f38b26.",
+  "spacing": "Padding 24px 22px, radius 20px, border 2px #0b132a, shadow 6px 6px 0 #0b132a, middle card #f38b26. Tick rows about 12px apart.",
+  "motion": "Static.",
+  "hover": "No hover change measured on the card; links follow the text link colour change to #843f06.",
+  "responsive": "At 390px one column of 362px with 20px gaps, section 1510px tall.",
+  "implementation": "Flex column with the link pushed to the bottom, so all links share one line. Let the label overlap the border with a negative top position and leave 20px of space above the grid.",
+  "libraries": [],
+  "customize": "Change outcomes, names and prices. Keep three ticks and the outcome line above the plan name.",
+  "a11y_perf": "Put the plan name first in the DOM as the heading and place the outcome line visually above, or include both in the heading. Link text must contain the plan name.",
+  "prompt": "Build a row of three compact plan cards for a guide page: 364 x 368px each, 20px gaps, in a 1180px container. Card: white, 2px #0b132a border, radius 20px, padding 24px 22px, hard shadow 6px 6px 0 #0b132a. Order inside: a 12px caps line in burnt orange that names the outcome, such as \"[Stop chasing updates]\"; one row with [plan name] at 24px weight 800 left and [price] at 20px weight 800 right with \"[/unit/month]\" at 12px below it; a 1px line; a 14px/22px sentence that starts with \"Start here when ...\"; three tick rows of 14px; and at the bottom a bold text link \"[See plan name]\" with an arrow. The middle card has an orange shadow in place of the ink one and a 12px caps label \"[Most teams start here]\" on an orange pill that sits across its top edge, centred. Above the row: eyebrow, headline at 44px/48px weight 800 on two lines, one sentence. No motion. At 390px stack the cards with 20px gaps and keep the label on the second one. Prices must come from the same data as the main price page.",
+  "checks": [
+   "Name and price share one line in every card",
+   "Links align at the bottom of all cards",
+   "The label does not cover the outcome line"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-pack-rows-gradient-sphere-lit-choice",
+  "name": "Prepaid packs as wide rows with a gradient sphere and one lit row",
+  "category": "pricing",
+  "styles": [
+   "dark",
+   "minimal",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "telecom",
+   "gaming"
+  ],
+  "project_types": [
+   "saas-landing",
+   "ecommerce",
+   "mobile-app",
+   "game"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "credits, minutes or coin packs",
+   "price list with the same features in every pack"
+  ],
+  "avoid_when": "Avoid when packs differ in features; a table or cards show differences better.",
+  "purpose": "Makes amount and price the only things to compare, since every pack has the same features.",
+  "anatomy": "Small section title, five rows. Each row: glossy sphere in its own hue, large amount, one line that translates the amount into real use and unit price, large price, buy pill with the amount in its label. The recommended row has a filled background and a light pill. A small print line and a separate tick list of features follow.",
+  "layout": "Rows 1371 by 102px with an 8px gap. Columns: sphere about 64px, amount, note starting near 480px, price right-aligned near 1100px, pill 220px. Feature list below in two columns of 671px.",
+  "typography_color": "Amount 41.4px weight 500. Price 65.6px weight 400. Note 15px/23.3px #b5abaa. Pill 19px weight 500 #f2eeec on rgba(242,238,236,0.09); recommended pill #0e0a0c on #f2eeec. Spheres: pale blue, peach, pink, mint, amber.",
+  "spacing": "Row padding 18px 28px, radius 20px. Pill 52px high, padding 0 26px. Feature list gap 18px 28px with 36px indent for the tick.",
+  "motion": "Rows rise 22px and fade in over 520ms cubic-bezier(0.2,0.8,0.2,1). Background changes in 200ms ease.",
+  "hover": "From the stylesheet, not captured: a row gets the quiet 9 percent light background of the recommended row, and the pill rises 2px and goes to 16 percent.",
+  "responsive": "At 390px each row becomes a block: sphere left, amount and price on one line, note below, full-width pill under it. List 350px wide, section 1156px high.",
+  "implementation": "A list with grid rows and subgrid so columns line up. Paint spheres with two radial gradients. Give the lit row its background by class, and leave it lit when another row is hovered.",
+  "libraries": [],
+  "customize": "Change hues, amounts and which row is lit. Keep the unit price in every note, one lit row, and the same type size for all prices.",
+  "a11y_perf": "Use tabular numbers. The pill label contains the amount, so each link has its own name. Say in words that a pack is recommended, not only by fill.",
+  "prompt": "Build a price list for prepaid packs on #0e0a0c, 1371px wide at 1440px. Five rows, 102px high, 8px apart, radius 20px, padding 18px 28px, on one shared column grid: a 64px glossy sphere (two radial gradients, one hue per row), the amount at 41px weight 500, a 15px note in #b5abaa that says what the amount covers and the unit price, the price at 66px weight 400 aligned right in tabular numbers, and a round pill, 220 by 52px, whose label repeats the amount. Pills are rgba(242,238,236,0.09) with light text. One recommended row has a rgba(242,238,236,0.09) background, a #f2eeec pill with dark text and a small word that says it is the usual choice. Hover gives any row the same quiet background in 200ms and lifts its pill 2px. On view the rows rise 22px and fade in over 520ms with cubic-bezier(0.2,0.8,0.2,1). Under the rows put a 15px line on currency, expiry and refunds, then a two-column tick list of what every pack includes, 19px, 18px row gap. At 390px each row is a block: sphere left, amount and price on one line, note below, then a full-width pill.",
+  "checks": [
+   "Prices share one right edge at 1440px",
+   "Each note contains a unit price",
+   "At 390px amount and price stay on one line",
+   "Only one row is marked as recommended"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-plan-switch-live-benefit-panel",
+  "name": "One benefit panel with priced plan tabs in its header",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "tabs"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "showing what a plan contains before the full price table",
+   "pages where plans differ by a few items"
+  ],
+  "avoid_when": "Avoid as the only pricing view: only one plan is visible at a time, so visitors cannot compare. Pair it with a table.",
+  "purpose": "Answers what one price buys and lets the visitor change the plan in the same place.",
+  "anatomy": "Card with a tinted header: a sentence that contains the current price at the left, three plan tabs at the right, each with old price, saving tag, price and plan name. Body: a count line, then check items in four columns, each with a bold name, a small grey note and a tag on items that need the higher plan. One centred button repeats plan and price.",
+  "layout": "Card about 1230px wide inside a 1440px section with 16px vertical padding, 461px high. Item grid: 4 columns of 282.5px, 20px column gap, 10px row gap, items 58px high.",
+  "typography_color": "Title Inter 28px/42px weight 900 #0a5468. Items 14px/20px weight 700 #0f172b, notes 12px #62748e. Plan tag 10px weight 900 uppercase #006045 on a pale green fill. Selected tab: green to teal gradient with white text.",
+  "spacing": "Card 16px radius, 1px blue-grey border, soft shadow. Header fill #e3f1f7. Tabs about 90 x 40px with 8px radius inside a white track.",
+  "motion": "Static. Tabs declare 150ms transitions.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the item grid is one column of 336px, the title is 20px/30px and the panel is 733px high.",
+  "implementation": "A tablist with three tabs and one panel. Title, count, items and button all read the selected plan. Keep the panel height stable by reserving the tallest plan, or the page jumps when tabs change. Fade only the items that are new.",
+  "libraries": [],
+  "customize": "Number of columns, header sentence and tag words. Keep price in the title, the tab and the button, always from one value.",
+  "a11y_perf": "Use arrow keys between tabs. 10px tags are too small: use 11 to 12px. The item check is decorative; items not in the plan should be absent, not greyed.",
+  "prompt": "Build a plan contents panel. One white card, max-width 1230px, 16px radius, 1px #cde7f0 border, soft shadow, overflow hidden.\n\nHeader: background #e3f1f7, 20px 24px padding, flex row. Left: an h2 at 28px/42px weight 900 #0a5468 that reads \"What you get for {price}\". Right: a tablist in a white track with 12px radius and 4px padding, three tabs. Each tab has the old price struck at 12px beside a small saving tag, the price at 16px weight 800, and the plan name at 11px. The selected tab has a fill from #067a43 to #0a7f95 and white text; others have #0a5468 text.\n\nBody: 24px padding. A 14px weight 700 line \"{n} services ({lower plan} included)\". Then a grid of four equal columns, 20px column gap and 10px row gap. Item: green check, name 14px/20px weight 700 #0f172b, note 12px/16px #62748e under it, and an 11px tag with the plan name on items that this plan adds. Centre one button below, 48px high, 12px radius, text \"{Plan} for {price}\".\n\nChanging the tab swaps title, count, items and button from one data object. Reserve the height of the longest plan so nothing below moves. New items fade in over 150ms; skip this under reduced motion.\n\nAt 390px stack the header, make the tabs three equal cells across the full width, use one item column, and set the h2 to 20px/30px. Tabs work with arrow keys and announce the selected plan.",
+  "checks": [
+   "Title, tab and button always show the same price",
+   "Changing tabs does not move content below the panel",
+   "Tabs work with arrow keys",
+   "At 390px the three tabs fit without scrolling"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-radio-plan-list-with-detail-panel",
+  "name": "Pricing picker: product pills, a radio list of plans and one detail panel",
+  "category": "pricing",
+  "styles": [
+   "dark",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "home page teaser for a price page with several products and plans",
+   "four or more plans where a row of full cards would be too tall"
+  ],
+  "avoid_when": "Avoid on the price page itself, where buyers need to compare plans side by side.",
+  "purpose": "Fits a product by plan matrix into one screen: pick a product, pick a plan, read one clear offer.",
+  "anatomy": "Centred head, a segmented pill with four products, then two columns. Left: four plan rows with icon tile, name, audience line and a radio dot; one row has a small \"popular\" flag on its corner. Right: a large panel with plan name in gold, price at the right, one line, four icon benefits in a row, a button with an arrow and two tick notes. A thin strip with three service promises closes the section.",
+  "layout": "Section 1440x812px, padding 72px 0 88px. Plan rows are 300x74px with 12px gaps; the panel fills the rest of a container about 1030px wide and has the same total height as the list.",
+  "typography_color": "Ground: linear-gradient(162deg, #12243c 0%, #0a1526 62%, #070f1d 100%) with a warm glow in the top right corner. Label #f6c56a 13px capitals. Title: serif 46px/51.5px white with a phrase in an orange to gold gradient. Body 13.5px/20px white at 55%. Active product pill: gradient from orange to gold with dark text.",
+  "spacing": "Rows: padding 16px 18px, radius 18px. Active row: fill #e06a3e at 13%, border #e06a3e at 45%, shadow 0 12px 30px -18px #e06a3e. Panel radius about 24px with a 1px light border.",
+  "motion": "On every change the panel content rises 12px and fades in over 500ms, cubic-bezier(0.2, 0.7, 0.2, 1). Rows ease background, border and shadow over 300ms. Tiny drifting star dots exist in the shipped CSS as decoration.",
+  "hover": "Rows and pills ease colour, background and border over 300ms.",
+  "responsive": "At 390px the section is 1349px high. The product pill becomes a sideways scroller with small previous and next arrows, and the list turns into an accordion: the detail panel opens directly under the chosen plan row.",
+  "implementation": "Keep one data object: product, plan, price, benefits. Render rows as a radiogroup and the panel as a live region. The hard part is the phone layout: place the panel inside the list after the active row (DOM order) and pull it to the right column with grid placement on wide screens. Reserve panel height for the longest plan to stop jumps.",
+  "libraries": [],
+  "customize": "Products, plans, glow and gradient are free. Keep the row and panel heights aligned and only one accent for the active state.",
+  "a11y_perf": "Use role radiogroup with arrow keys for plans and tabs for products. White at 55% on the navy ground is borderline for 13.5px text; raise it to 70%. Announce the new price politely. Skip the rise under reduced motion.",
+  "prompt": "Build a dark pricing picker, 1440px wide, about 812px high, padding 72px 0 88px. Ground: linear gradient at 162deg from #12243c through #0a1526 at 62% to #070f1d, with a warm orange glow in the top right corner. Centre a 13px tracked gold label #f6c56a and a white serif title 46px/52px with one phrase in an orange-to-gold gradient. Under it a segmented pill with four product names; the active one is filled with the same gradient and has dark text. Then a two-column area about 1030px wide. Left column 300px: four plan rows, 74px high, 12px apart, radius 18px, each with an icon tile, plan name, audience line and a radio dot. The active row has #e06a3e at 13% as fill, a 45% border and a coloured shadow. Mark one row with a small corner flag. Right: one panel as tall as the list, 1px light border, radius 24px: plan name in gold serif, price in white at the right, one line, four benefits with icons, one orange pill button with an arrow and two tick notes. On change the panel content fades in and rises 12px over 500ms, cubic-bezier(0.2, 0.7, 0.2, 1). At 390px make the product pill scroll sideways and open the panel directly under the chosen row. Plans work as radio buttons with arrow keys.",
+  "checks": [
+   "Changing the product updates plans, price and benefits together",
+   "The panel height does not change between plans at 1440px",
+   "At 390px the detail panel sits directly below the selected plan row",
+   "Arrow keys move the plan selection",
+   "Text on the navy ground is at least 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-three-plans-feature-rows-with-stage-tags",
+  "name": "Three plan cards whose feature rows carry a small tag for the stage they serve",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "bold-color",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "per-seat software with eight or more features per plan",
+   "plans that build on each other"
+  ],
+  "avoid_when": "Avoid when plans differ in one number only, or when the tags would repeat the feature name.",
+  "purpose": "Keeps long feature lists readable: every row has a bold name, a plain sentence and a tag such as before, during, after, coach or connect, so buyers can scan the tags alone.",
+  "anatomy": "Centred heading, then a pill switch with monthly, quarterly and annual and a small green saving label in the last two. Three equal cards. Card head: caps line with the audience, plan name, one sentence, price with currency, unit in two small lines, billing line and outcome text. Then two buttons (try, buy) and \"what you get\" with eight rows: tick disc, bold name, sentence, outlined tag at the right. Middle card has a badge across its top edge and filled buttons, the first has outlined ones, the third card is dark with one contact button.",
+  "layout": "Section 1440 x 1730px. Three columns of about 397px with 20px gaps. Feature list 347px wide, rows about 53px with 11px gaps. Switch about 446px wide, options 116 x 46px.",
+  "typography_color": "Heading Poppins 44px/48px 800 centred. Audience 12px 700 caps #66708c. Plan name 30px 800. Price about 40px 800 with a small orange currency sign. Row name 13px 700 #0b132a, sentence 12px #3a4560. Tag 11px 700 caps #3a4560. Dark card #0b132a with white and #c7cedf. Badge and buttons #f38b26. Saving label #17603f on #e4f3ea.",
+  "spacing": "Card padding about 25px, radius about 20px, border 2px #0b132a, shadow about 7px 7px 0. Switch padding 5px, 4px gaps, active option white with shadow 2px 2px 0. Tag radius 999px with a 1px line. Buttons 48px high.",
+  "motion": "After a billing change the price enters from 4px below with a fade.",
+  "hover": "Card moves -1px on both axes and its shadow grows to 9px 9px 0. Buttons do the same with 7px.",
+  "responsive": "At 390px one column; feature lists are 592 to 756px tall, the switch stays in one row 68px tall.",
+  "implementation": "Keep plans, features and tags in one data file that the checkout uses as well. Render the switch as radio inputs. Use the same row grid for all plans: 20px, 1fr, auto. Do not animate the whole card on a billing change, only the number.",
+  "libraries": [],
+  "customize": "Change tags, features and prices. Keep the tag column, one filled middle card and one dark top plan.",
+  "a11y_perf": "Read the saving as part of the option label. Text of 12px is at the limit; prefer 13px. Announce the new price. State taxes and minimum seats near the price.",
+  "prompt": "Build a pricing section with three equal cards, 397px wide, 20px gaps. Above, centred: eyebrow, heading at 44px/48px weight 800, two lines of text and a pill switch with [Monthly], [Quarterly, save n%], [Annual, save n%]; options 46px high, the active one white with a 2px hard shadow, savings as small green labels. Card: padding 25px, radius 20px, 2px #0b132a border, hard shadow 7px 7px 0 #0b132a. Content: 12px caps audience line, 30px plan name, one sentence, price at 40px weight 800 with the unit in two small lines, billing line, outcome text, one or two 48px pill buttons, a caps label \"[What you get]\" and eight feature rows. A row is a grid of 20px, 1fr and auto: orange tick disc, bold 13px name with a 13px sentence below, and at the right an outlined caps tag of one word that names the stage: [Before], [During], [After], [Coach], [Connect]. Middle card: a \"[Best value]\" badge across the top edge and orange buttons. Third card: #0b132a fill, light text, one contact button. Changing the period swaps the price with a 4px rise and fade in 200ms. Hover lifts a card by 1px and grows its shadow to 9px. At 390px use one column, middle plan first.",
+  "checks": [
+   "Each feature row has exactly one tag",
+   "Changing the period updates all prices and billing lines",
+   "The three cards have equal height on desktop",
+   "At 390px tags stay on the right without wrapping"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-three-plans-shared-tray-customer-question",
+  "name": "Three plans with a shared-benefits tray, a raised middle card and the buyer question as subtitle",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one-time service packages with a clear step up",
+   "buyers who know their problem but not the plan name"
+  ],
+  "avoid_when": "Avoid struck-through prices that were never charged. Avoid long repeated lists: the third plan repeats the second, so the page grows to 2112px.",
+  "purpose": "Lets a buyer find their own question on a card and choose the matching plan.",
+  "anatomy": "Centred heading and one line with a help link. Tray: three small numbered cards for what every plan includes. Then three plan cards: name, a quoted customer question in the accent, old price with a saving tag, large price, button, list of items. The middle card has a ribbon tag on its top edge, a small choice tag and a solid button; the others have outlined buttons. Below: short trust items.",
+  "layout": "Container 1104px, column with a 36px gap. Three equal columns of about 350px. Tray full width with three cells. Cards align at the top and grow with their list.",
+  "typography_color": "Heading Inter 36px/40px weight 900 #0f172b. Plan name 24px/32px weight 900. Question about 16px weight 700 #2596be. Price about 44px weight 900 #0a5468, old price struck in slate, saving tag dark text on #fef3c6. Items 14 to 15px, new items in bold.",
+  "spacing": "Cards 24 to 28px padding, 16px radius, 3px border: #e3eef2 at rest, #0bbf6a for the middle card with a #e6f9f0 to white fill and a 4px outer ring. Buttons 56px high, 12px radius, 2px #2596be border. Tray #e3f1f7 with 1px #cde7f0, 20px padding.",
+  "motion": "Static. Cards and buttons declare 150ms transitions.",
+  "hover": "No hover change measured on the cards.",
+  "responsive": "At 390px one column. Tray 316px high. Plan cards are 592, 734 and 797px high in the order basic, recommended, premium, with a 16px inner gap.",
+  "implementation": "Render plans from one data file with an includes field, so a higher plan lists only what is new under the line \"Everything in {lower plan}, plus\". Use subgrid rows for name, question, price and button so they line up across cards even when a question wraps.",
+  "libraries": [],
+  "customize": "Plan count of two or three, tints and questions. Keep one raised card and one solid button.",
+  "a11y_perf": "Say the old and new price in words for screen readers. The ribbon text must be inside the card heading group. The solid button uses a pale gradient under white text; darken it to reach 4.5:1.",
+  "prompt": "Build a pricing section for three one-time service plans. Container 1104px, column layout, 36px gaps. Heading centred, Inter 36px/40px weight 900 #0f172b, one line below at 18px/28px #45556c with a help link.\n\nTray: background #e3f1f7, 1px #cde7f0 border, 16px radius, 20px padding, title 18px weight 700 #0a5468 \"{Every plan includes}\", then three white cells in a row, each with a number, a bold name and one short line.\n\nPlans: three equal columns, 20px gap, subgrid rows so names, questions, prices and buttons align. Card: white, 16px radius, 28px padding, 3px #e3eef2 border. Order: name 24px weight 900; the buyer's own question in quotes, 16px weight 700 in #1f7fa1; old price struck, 14px, beside a saving tag on #fef3c6; price 44px weight 900 #0a5468; a button 56px high, 12px radius; a list with 10px gaps. Plans two and three start with \"Everything in {previous plan}, plus\" and list only the additions, in bold.\n\nRecommended plan: border #0bbf6a, fill from #e6f9f0 to white, 4px outer ring in the same green at 15%, large shadow, a ribbon pill centred on the top edge, solid button with white text on #067a43. Other buttons: white, 2px #2596be border, #0a5468 text.\n\nAt 390px stack the cards with the recommended one first or second, 24px padding, full-width buttons. No motion beyond 150ms colour changes. Announce prices as \"was {a}, now {b}\".",
+  "checks": [
+   "Prices and buttons line up across all three cards at 1440px",
+   "Only one card is raised",
+   "Higher plans list only what they add",
+   "Old and new prices are clear to a screen reader"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-three-tier-inline-email-slashed-price",
+  "name": "Three-tier dark pricing with an email field in each card and a slashed old price",
+  "category": "pricing",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "one-off or yearly licence sold to an email account",
+   "browser extension or desktop tool without a full sign-up step",
+   "three plans with four features each"
+  ],
+  "avoid_when": "Avoid when buyers must sign in anyway; three copies of the same field add noise. Avoid the slashed price unless the higher price was really charged, because fake discounts are unlawful in many places.",
+  "purpose": "Removes the sign-up step before payment: the visitor types the account email inside the chosen plan and goes straight to checkout, while a guarantee panel above lowers the risk.",
+  "anatomy": "Title and one support line. A wide guarantee panel with heading, text and policy link. Three cards: plan name, one-line audience, old price with a diagonal red slash next to the new price, billing period, hairline, four check rows, a sentence explaining the email, the email field, a pill button. The middle card is enlarged, has an indigo edge, a glow and a pill label that overlaps its top edge; the third card has a pale green value label.",
+  "layout": "Grid of three 380px columns with 48px gaps (1236px in total). Cards are 695px high; the middle card is scaled 1.05 to about 399px wide. The guarantee panel above is about 1200px by 170px. Section 1292px high with 96px padding.",
+  "typography_color": "Title 51.2px/61.4px, 700, white. Support 22px/29.3px #d1d5db. Plan name about 24px bold. New price 40px bold white, old price about 26px #9ca3af with a red slash. Check rows 15px, green icons about #28a745. Button 16px/28px, 600. Labels: white on #4f46e5; dark green on about #e3f1e4.",
+  "spacing": "Card surface about #292e33 (#1e2328 with a 5% white overlay), radius 16px, border 1px solid #374151, padding about 28px. Middle card border #4f46e5 with an indigo outer glow. Labels are about 40px high pills placed half over the edge. Button 322px by 57px, padding 14.4px 16px, radius 28px. Check rows repeat every 40px.",
+  "motion": "Cards and buttons use 0.3s ease and 0.25s cubic-bezier(0.4, 0, 0.2, 1) transitions. No entrance animation was measured for this block.",
+  "hover": "No hover change measured. The captured buttons are in the disabled state: #6b7280 text on #374151 until an email is typed.",
+  "responsive": "At 390px the grid becomes one 326px column with 96px gaps so the overlapping labels keep clear space. The middle card stays scaled, at about 343px. Title 35.2px/42.2px, section padding 48px.",
+  "implementation": "Use subgrid or a fixed row order so prices, hairlines and buttons line up across cards. Draw the slash as a rotated 2px pseudo-element and put both prices in the text as \"was\" and \"now\". Validate the email on submit rather than by disabling the button. Use real width or padding for the bigger card instead of transform: scale, which blurs text.",
+  "libraries": [],
+  "customize": "Change plan count to two, colours and label text. Keep a single emphasised card, the same feature order in each card and the gap that leaves room for the labels.",
+  "a11y_perf": "The disabled button measures 2.1:1 and gives no reason; keep it enabled and show an inline error. Each field needs its own label, autocomplete=\"email\" and type=\"email\". Announce the old price with visually hidden text. Do not rely on the label colour to mark the recommended plan.",
+  "prompt": "Build a pricing section on #0f1419 with 96px vertical padding. Title 51px/61px bold white, support line 22px #d1d5db, both centred. Below, a 1200px guarantee panel: #1e2328, 1px #374151 border, 16px radius, 32px padding, heading 26px bold, text 17px, inline policy link. Then a grid of three 380px columns with 48px gaps. Card: #292e33, 1px #374151 border, 16px radius, 28px padding. Order inside: [PLAN] 24px bold; [AUDIENCE] 15px; price line with old price 26px #9ca3af crossed by a diagonal 2px red stroke, then the new price 40px bold white; [PERIOD] 17px; hairline; four check rows of 40px with green icons; one sentence naming what the email is for; an email input 57px high on #1e2328; a full-width 57px pill button. Middle card: 5% larger, 2px #4f46e5 border, soft indigo glow, and a 40px pill label [RECOMMENDED] centred on its top edge. Third card: a pale green label #e3f1e4 with dark green text. The button is always enabled, filled violet #7c3aed with white text; submitting an empty or invalid email shows a message under the field. At 390px use one 326px column with 96px gaps, 48px section padding and a 35px title. Prices must be readable by screen readers as was and now.",
+  "checks": [
+   "Prices, hairlines and buttons align across the three cards",
+   "Submitting without an email shows a field error",
+   "Labels never overlap the plan name or the card above on a phone",
+   "Only one card is emphasised",
+   "Button text reaches 4.5:1 contrast"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   }
+  ],
+  "recipe": "pricing-toggle.html"
+ },
+ {
+  "id": "pricing-three-tiers-dark-centre-quote-based",
+  "name": "Three quote-based tiers with a dark centre tier and duration as the headline",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "swipe"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "services that are quoted per project",
+   "engagement models such as project, retainer and staff"
+  ],
+  "avoid_when": "Avoid when real prices are known; hiding them in this layout looks evasive. Avoid with more than four tiers.",
+  "purpose": "Helps buyers choose a way to work when no fixed price exists, by comparing scope and time.",
+  "anatomy": "Three cards. Each: tier name, one-line type, optional best-for line, hairline, large value (duration or billing form) with a small caption, check list of five to six items, and a full-width button at the bottom. The centre card is dark with a \"most popular\" tag and an accent button. A note under the row covers special cases.",
+  "layout": "Three 429px columns with 16px gap, card height 588px, or 608px in the version with a best-for line. Section 1440x1072px. Side cards and centre card have equal height; the button is fixed to the bottom.",
+  "typography_color": "Tier name about 23px w680. Value about 34px w700. Text about 15.2px. Side cards #faf9f6 with #0b0f15; centre #0b0f15 with #eceae4 and accent checks. Tag: #04161a on #0aa2b5, about 10px uppercase, 4px radius.",
+  "spacing": "Card padding 32px, radius 18px, 1px rgba(11,15,21,0.1). Centre card has a hard accent lower edge of about 4px. Button 52px high, full card width (363px).",
+  "motion": "Cards fade in over 0.5s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Buttons rise 1px with a longer lower edge. Cards use a lift with a hidden 8px strip under them; the distance was not measured.",
+  "responsive": "At 390px the cards form a sideways snap row: 82vw wide with 400px maximum, snap to the centre, 12px gap, so the edge of the next card is visible. Start with the popular card in view.",
+  "implementation": "Flex row with scroll-snap under 1024px and a grid above. Card is a flex column and the button gets margin-top auto. Use the arrows or an edge fade to show that more cards follow.",
+  "libraries": [],
+  "customize": "Tier names, values and list length (keep it equal per card). Keep only one dark card.",
+  "a11y_perf": "Put the tag text in the card heading for screen readers. Snap rows need keyboard focus on card buttons to scroll them into view. Check the grey caption on the dark card for 4.5:1.",
+  "prompt": "Build a three-tier section for services without fixed prices, on #f2f0ea in a 1320px shell with 99px padding. Three equal cards of 429x588px with 16px gap, 32px padding, 18px radius. Each card: tier name at 23px weight 680, a one-line type in grey, a hairline, a large value such as a duration at 34px weight 700 with a 10px uppercase caption, a list of five or six check items at 15.2px, and a full-width 52px button fixed at the bottom. Side cards are #faf9f6 with a 1px rgba(11,15,21,0.1) border and outlined buttons. The centre card is #0b0f15 with #eceae4 text, accent #0aa2b5 checks, an accent button with #04161a text, a hard 4px accent lower edge, and a \"Most popular\" tag at its upper right in 10px uppercase. All cards have the same height. Cards fade in over 500ms. On hover a card lifts 4px and its button lower edge grows by 1px. Below, add one line for custom needs with a text link. Under 1024px turn the row into a sideways snap list: cards 82vw wide, at most 400px, 12px gap, snap to centre, and open it with the centre card in view. Under reduced motion remove fade and lift.",
+  "checks": [
+   "All cards and buttons align at 1440px",
+   "At 390px part of the next card is visible",
+   "Popular state is given in text",
+   "Dark card text reaches 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pricing-three-tint-tier-cards-limit-first",
+  "name": "Three tinted tier cards that lead with the limit",
+  "category": "pricing",
+  "styles": [
+   "light",
+   "corporate",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Loan bands by amount",
+   "Plans separated by capacity such as seats or storage"
+  ],
+  "avoid_when": "Avoid when tiers have more than five features each; at 229px a card gets very tall.",
+  "purpose": "Lets people pick the band from its maximum amount, then read who it suits and what comes with it.",
+  "anatomy": "A white panel with a heading and three equal cards. Each card: tier name, the maximum amount in large text, a stage label, a short description and a list of short benefits with ticks. Every tier has its own hue. A plainer version on another page has three white plan cards with a thin grey border: plan name, monthly price in indigo and a green tick list, with no featured plan and no button.",
+  "layout": "Panel 800px wide; three cards of 229px by 396px with a 24px gap. The plan version uses the same widths at about 320px tall.",
+  "typography_color": "Panel heading: Plus Jakarta Sans 24px/32px bold #111827. Text 14px/20px #374151. First tier: gradient #f0fdf4 to #dcfce7 with border #bbf7d0. The others follow the same recipe in other hues. The amount is the largest text in a card; its size was not measured. In the plan version the price is about 24px bold.",
+  "spacing": "Cards: padding 20px, radius 12px, border 2px. Panel padding 32px, radius 16px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "Below 768px cards form one column with a 16px gap. The amount should then sit on the same line as the tier name to save height.",
+  "implementation": "Grid with three equal columns and cards as flex columns so benefit lists start at the same line. Use subgrid to align name, amount, text and list across cards when descriptions differ in length.",
+  "libraries": [],
+  "customize": "Change hues and benefits. Keep the order name, limit, stage, text, benefits in every card and order tiers from small to large.",
+  "a11y_perf": "Tier names need headings. Do not depend on hue to tell tiers apart. Repeat the word up to before each limit.",
+  "prompt": "Build a panel with three tier cards that separate offers by their limit. Panel: white, 800px wide, 32px padding, 16px radius, shadow 0 10px 15px -3px rgba(0,0,0,0.1), 24px/32px bold heading. Cards: three columns of 229px with a 24px gap, equal height of about 396px, 20px padding, 12px radius, 2px border. Tier one uses a diagonal gradient from #f0fdf4 to #dcfce7 with border #bbf7d0; tier two #eff6ff to #dbeafe with #bfdbfe; tier three #faf5ff to #f3e8ff with #e9d5ff. Card order from the top: [tier name] at 18px bold in #111827; the limit as [Up to amount] at 24px bold in the dark step of the hue (#166534, #1e40af, #6b21a8); a 12px semibold stage label; a 14px/20px description in #374151; then a list of three to five short benefits, each with a 16px tick in the hue and 8px of space between items. Use subgrid rows so all five parts line up across the cards. Order tiers from the smallest limit to the largest. Do not mark one tier as popular unless there is data for it. At 390px use one column with a 16px gap, 16px panel padding, and place name and limit on one line. No motion and no hover state, because the cards are not links. If a tier has an action, add one full-width 44px button at the bottom of every card.",
+  "checks": [
+   "The limits line up on one row at 1440px",
+   "Tiers are ordered from small to large",
+   "At 390px cards form one column",
+   "Tiers can be told apart without colour"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+[
+ {
+  "id": "odometer-rolling-digit-columns",
+  "name": "Odometer numbers built from rolling digit columns",
+  "category": "number-counter",
+  "styles": [
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "count-up",
+   "slide",
+   "fade",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "intersection-observer"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "dashboard",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "metric strips in a hero or product section",
+   "result figures on case study cells"
+  ],
+  "avoid_when": "Avoid for live values that update often, and for prices where a rolling wrong figure could mislead.",
+  "purpose": "Makes figures feel mechanical and draws the eye once, without the flicker of a counting number.",
+  "anatomy": "Number wrapper, one clipped column per digit holding 0 to 9, static symbols such as plus, slash, percent and units in a smaller accent style.",
+  "layout": "Inline-flex on the baseline. Column height equals one line, so the block does not change size.",
+  "typography_color": "Inter with tabular figures, about 40 to 100px bold #0b0f15 on paper. Suffix may be smaller, raised and teal #056f7d. Label 11.2px uppercase #5f6570.",
+  "spacing": "Columns touch; label sits about 8 to 12px under or above. In strips each cell has a 1px left rule and 20px padding.",
+  "motion": "Each column moves with transform over 1.7s cubic-bezier(0.2,0.9,0.1,1), digits settling at different times (delay not measured, about 60ms works), while the wrapper fades in over 1.05s. Triggered once when about half visible.",
+  "hover": "No hover change measured.",
+  "responsive": "Same motion at 390px. Strips change from four columns to two or three, numbers about 26 to 34px.",
+  "implementation": "For each digit render a column with 0 to 9 and set translateY(calc(var(--d) * -10%)). Start all at 0 and set the target on intersection, with transition-delay by index. Put the final value in the DOM as text for screen readers and hide the columns. The capture caught many half-rolled numbers, so make sure the final state is also reached when the user jumps down the page.",
+  "libraries": [],
+  "customize": "Duration 1.2 to 2s, delay, number of rounds. Keep the overshoot-free easing and fixed column height.",
+  "a11y_perf": "Add visually hidden text with the real number and aria-hidden on the columns. Only transforms animate, so it is cheap. Under reduced motion render the final digits.",
+  "prompt": "Build an odometer number component. Input is a string such as 4.9/5, 150+, 6,000+ or 99.9%. For every digit render a one-line-high clipped column with the digits 0 to 9 stacked; other characters stay static and may be styled smaller and in teal #056f7d. All columns start at 0. When the number is half visible, move each column to its digit with a transform transition of 1.7s and cubic-bezier(.2,.9,.1,1), each digit 60ms after the previous one, while the whole number fades in over 1s. Run once. Use a sans with tabular figures, weight 600 to 700, size from the parent, line-height 1.1, so the width does not jump. If the element is already above the viewport when the page jumps, show the final value at once. Include the real value as visually hidden text and hide the columns from assistive technology. With reduced motion or without JavaScript, print the plain number. Show it in a four-column strip with 1px dividers, 11px uppercase labels, and two columns at 390px.",
+  "checks": [
+   "Final value matches the input string exactly",
+   "Element size is the same before and after the roll",
+   "Jumping to the page end still shows final numbers",
+   "Screen reader reads the number once"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   },
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ }
+]
