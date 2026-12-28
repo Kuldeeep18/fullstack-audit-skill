@@ -62,7 +62,8 @@ SQL = {".sql"}
 CSS = {".css", ".scss", ".sass", ".less"}
 CONF = {".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".xml", ".properties", ".rules", ".tf"}
 SOURCE = JS | MARKUP | PY | PHP | RB | SQL | CSS | {".go", ".java", ".kt", ".cs", ".rs"}
-SPECIAL_NAMES = {"dockerfile", "docker-compose.yml", "docker-compose.yaml", "procfile", "makefile", "gemfile"}
+SPECIAL_NAMES = {"dockerfile", "docker-compose.yml", "docker-compose.yaml", "procfile", "makefile", "gemfile", "pipfile", "go.mod"}
+REQUIREMENTS_NAME = re.compile(r"requirements(?:[-_].*)?\.(?:txt|in)$")
 MAX_BYTES = 1_500_000
 TEST_PATH = re.compile(r"(^|/)(tests?|__tests__|specs?|e2e|cypress|playwright|fixtures?|mocks?|__mocks__|stories|examples?|seeds?|seeders)(/|$)|\.(test|spec|stories)\.\w+$", re.I)
 
@@ -72,12 +73,26 @@ def is_env_file(name: str) -> bool:
     return n == ".env" or n.startswith(".env.") or n.endswith(".env")
 
 
+def is_requirements_file(p: Path) -> bool:
+    """True for requirements*.txt/.in and files under a requirements/ folder."""
+    name = p.name.lower()
+    if REQUIREMENTS_NAME.fullmatch(name):
+        return True
+    return p.parent.name.lower() == "requirements" and p.suffix.lower() in {".txt", ".in"}
+
+
 def want_file(p: Path) -> bool:
     name = p.name
     if name in SKIP_FILES or name.endswith((".min.js", ".min.css", ".map", ".bundle.js", ".chunk.js")):
         return False
     ext = p.suffix.lower()
-    return ext in SOURCE or ext in CONF or is_env_file(name) or name.lower() in SPECIAL_NAMES
+    return (
+        ext in SOURCE
+        or ext in CONF
+        or is_env_file(name)
+        or name.lower() in SPECIAL_NAMES
+        or is_requirements_file(p)
+    )
 
 
 def load_exclusions(root: Path, cli_excludes: list[str]) -> list[str]:
@@ -224,6 +239,23 @@ PHP_DEPS = {
 }
 
 
+def _normalize_py_name(name: str) -> str:
+    """PEP 503 normalization: runs of -, _ and . collapse to a single -."""
+    return re.sub(r"[-_.]+", "-", name.lower())
+
+
+def _python_manifest_text(text: str) -> str:
+    """Lowercase, drop # comments, and PEP 503-normalize a Python manifest.
+
+    A # starts a comment at the start of a line or after whitespace, so a
+    commented-out requirement never counts as a dependency. Normalizing the
+    whole text lets flask_login, python_jose and firebase_admin match their
+    hyphenated PY_DEPS keys.
+    """
+    lines = [re.sub(r"(^|\s)#.*$", "", line) for line in text.lower().splitlines()]
+    return _normalize_py_name("\n".join(lines))
+
+
 def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = None) -> dict:
     found: dict[str, list[str]] = defaultdict(list)
     versions: dict[str, str] = {}
@@ -252,10 +284,11 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
                         add(JS_DEPS[dep], rel)
                         if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit", "@remix-run/node", "@remix-run/react"):
                             versions.setdefault(dep, str(ver))
-        elif name in ("requirements.txt", "requirements-prod.txt", "pyproject.toml", "pipfile", "setup.py", "setup.cfg"):
-            text = get_text(p).lower()
+        elif name in ("pyproject.toml", "pipfile", "setup.py", "setup.cfg") or is_requirements_file(p):
+            text = _python_manifest_text(get_text(p))
             for dep, label in PY_DEPS.items():
-                if re.search(rf"(^|[\s\"'\[,]){re.escape(dep)}([\s=<>~!\[\]\"',;]|$)", text, re.M):
+                dep = _normalize_py_name(dep)
+                if re.search(rf"(^|[\s\"'\[,]){re.escape(dep)}([\s=<>~!\[\]\"',;()]|$)", text, re.M):
                     add(label, rel)
         elif name == "composer.json":
             try:
