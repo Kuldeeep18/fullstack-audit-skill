@@ -1,0 +1,2606 @@
+[
+ {
+  "id": "design-language-api-platform-slate-cyan-accents",
+  "name": "API platform design language: slate and white, cyan brand, product accents",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "technical",
+   "soft-gradient",
+   "glassmorphism",
+   "corporate"
+  ],
+  "interactions": [
+   "hover",
+   "accordion",
+   "tabs",
+   "copy"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "pulse",
+   "scale"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "framer-motion",
+   "svg"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "saas-landing",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "developer platform with several related products",
+   "site that joins marketing pages and documentation in one look"
+  ],
+  "avoid_when": "Avoid for brands that need warmth or a strong visual idea; this system is clear and safe, and near many other SaaS sites.",
+  "purpose": "Keeps a large set of product, reference and legal-data pages coherent through a small set of repeated parts and one colour rule per product.",
+  "anatomy": "Repeated parts: frosted header, dark product-tinted hero with a wave edge, icon pill plus gradient-phrase heading, white bordered cards with gradient icon tiles, method chips, dark code surfaces, saturated closing band, dark footer. White and #f9fafb sections alternate, with a dark slate band about every third section on the home page.",
+  "layout": "Container 1200px with 32px side padding, giving 1136px. Splits are two 536px columns with a 64px gap. Grids: 3 by 357 to 363px or 4 by 266px with 24 to 32px gaps. Section padding 128px main, 96px product pages, 64 to 80px inner pages.",
+  "typography_color": "Space Grotesk 700 with -0.03em tracking for headings, Manrope for text, monospace for code. Text #111827, #4b5563, #6b7280. Brand gradient #0891b2 to #14b8a6. Dark surfaces #111827, #0f172a, #020617. Product accents green, orange, cyan, indigo and sky.",
+  "spacing": "Radius scale 8px buttons in bars, 12px buttons and inputs, 16px cards, 24px large cards, 32px reference panels, 9999px pills. Borders 1px #f3f4f6 on white, white at 10% on dark. Shadows appear on hover, tinted by accent.",
+  "motion": "One entrance: opacity 0 to 1 with 20 to 30px travel, in sequence. Interface changes 150 to 300ms with cubic-bezier(0.4, 0, 0.2, 1). Only small status dots loop (opacity pulse over 2s). Reference tables do not move.",
+  "hover": "Cards tint their border to the accent 200 level, gain a soft shadow and scale the icon tile to 1.1. Arrow icons move 4px right. Text links change colour only.",
+  "responsive": "Tailwind breakpoints 640, 768, 1024 and 1280px. At 390px every grid is one column at 358px, H1 36px, section headings 30px, section padding 96px. The home page grows from 13970px to 25220px, so trim content for phones.",
+  "implementation": "Create tokens for neutral, brand and product accents, then build eight components: header, hero, section heading, card, method chip, code window, closing band and footer. Test the font fallback: many captures show the system fallback with tight tracking and colliding letters.",
+  "libraries": [
+   {
+    "name": "Tailwind CSS",
+    "why": "Utility classes on the source match its scale exactly."
+   },
+   {
+    "name": "Framer Motion",
+    "why": "Detected; drives the inline-style reveals."
+   },
+   {
+    "name": "Lucide",
+    "why": "All icons carry its class names; one stroke set keeps the look even."
+   }
+  ],
+  "customize": "Safe: brand hue, font pair, accent families. Hold together: one accent per product, white bordered cards, dark code surfaces, -0.03em headings and quiet motion.",
+  "a11y_perf": "Fix three points when reusing it: white text on cyan, green, sky and orange 500-level gradients (2.43:1 to 2.80:1), #9ca3af on white (2.54:1), and reveals that leave blank areas during fast scrolling.",
+  "prompt": "Design a site for a developer platform with several API products. Base: white and #f9fafb sections, text #111827 and #4b5563, dark bands on #111827 to #020617 about every third section. Brand: a gradient from #0e7490 to #0f766e for global actions. Each product gets one accent family used for its hero tint, icon tiles, buttons and hover borders. Type: Space Grotesk bold with -0.03em tracking for headings (60, 48, 36, 30, 24, 20px, line-height 1.0 for the two largest), Manrope for text (20, 18, 16, 14px), monospace for paths and codes. Grid: 1136px content; splits of two 536px columns with a 64px gap; card grids of three or four with 24 to 32px gaps; section padding 128px on the home page, 96px on product pages, 80px on inner pages. Parts: frosted fixed 80px header, dark tinted hero with a white wave edge and a glass fact panel, icon pill above each heading with one gradient phrase, white 16px-radius cards with 1px #f3f4f6 borders, method chips, dark code windows, accent closing band, dark footer. Motion: elements rise 20px and fade in once, 80ms apart; hover changes last 150 to 300ms; only status dots loop. Reference tables stay static. At 390px every grid is one column, H1 is 36px and section padding 64 to 96px. Text contrast is at least 4.5:1.",
+  "checks": [
+   "Each product page uses one accent plus the brand button",
+   "All content aligns to one 1136px width at 1440px",
+   "Reference tables have no entry animation",
+   "Headings keep readable spacing with fallback fonts",
+   "At 390px no page scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-black-field-grainy-light-thin-grotesque",
+  "name": "Design language: near-black pages, grainy coloured light and very large thin grotesque titles",
+  "category": "design-language",
+  "styles": [
+   "dark",
+   "minimal",
+   "immersive",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "theme-toggle",
+   "hover"
+  ],
+  "animations": [
+   "shader",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "webgl"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "single-product software site",
+   "launch page with few words and strong mood"
+  ],
+  "avoid_when": "Avoid for dense information or shops; the scale of type and space leaves room for little content.",
+  "purpose": "Uses one typeface, one text colour and one kind of light, so a small site feels complete without photos or illustration.",
+  "anatomy": "Four parts: a near-black page, one grotesque in a few fluid sizes, rounded panels lit by a grainy shader with its own palette of two or three hues per page, and round pills. No cards with borders, no icons beyond the basics, no shadows.",
+  "layout": "Full-width layout with side margins clamp(20px, 2.4vw, 40px). Gaps clamp(16px, 2vw, 28px). Sections clamp(104px, 12vw, 192px) apart. Sticky bar 68px on desktop and 60px on phones.",
+  "typography_color": "One grotesque: display clamp(46px, 9.6px + 8.4vw, 152px)/0.92 weight 400, tracking -0.04em; heads clamp(34px, 22.4px + 3vw, 68px) weight 400; row titles clamp(26px, 18.4px + 1.6vw, 42px) weight 500; lead 20 to 26px; body 17 to 19px; small 15px. Dark: #0e0a0c, #f2eeec, #b5abaa, #8a8283. Light theme tokens: #ffffff, #f2f1f5, #141218, #5b5763, #6e6a76.",
+  "spacing": "Radius 20px for every panel, 14px for recordings, 999px for controls. Quiet fill at 9 percent of the text colour, 16 percent on hover. One line style: 1px at 16 percent.",
+  "motion": "One easing, cubic-bezier(0.2,0.8,0.2,1). Reveals rise 22px in 520ms; titles rise 0.25em in 620ms; controls take 180ms. The light moves all the time but slowly.",
+  "hover": "Links from #b5abaa to #f2eeec; pills lift 2px; underlines go to 2px.",
+  "responsive": "Fluid sizes carry most changes; layout switches at 1080, 960, 720 and 360px. At 390px display is 46px and heads 34px.",
+  "implementation": "Write the scale as custom properties with clamp and switch theme by replacing roles on the root. Share one shader module with colour uniforms per page, and give each panel a flat colour under its canvas.",
+  "libraries": [],
+  "customize": "Change typeface, hue list and copy. Keep one family, two weights (400 and 500), one radius for panels and grain in all light fields.",
+  "a11y_perf": "Several WebGL canvases per page cost battery: render only what is in view and at low resolution. Offer a still version under reduced motion. Do not set body text on the light itself.",
+  "prompt": "Set up a design language for a one-product software site. Dark roles: page #0e0a0c, text #f2eeec, secondary #b5abaa, dim #8a8283, quiet fill at 9 percent of the text colour, line at 16 percent. Light roles: #ffffff, #f2f1f5, #141218, #5b5763, #6e6a76. One grotesque family in weights 400 and 500. Fluid sizes: display clamp(46px, 0.6rem + 8.4vw, 152px) with line height 0.92 and -0.04em; section heads clamp(34px, 1.4rem + 3vw, 68px) at -0.035em; row titles 26 to 42px weight 500; lead 20 to 26px; body 17 to 19px with 1.55 line height; small 15px. Side margin clamp(20px, 2.4vw, 40px), section space clamp(104px, 12vw, 192px). Panels have radius 20px and no border or shadow; they hold a slow, grainy light field from one shared shader, with its own palette of two or three hues per page. Controls are round pills, 40, 52 or 60px high; one is filled with the text colour, others use the quiet fill. One easing for everything, cubic-bezier(0.2,0.8,0.2,1): reveals rise 22px in 520ms, controls respond in 180ms. Use no icons as decoration and no photos. At 390px display is 46px. Under reduced motion light fields are still and reveals are off.",
+  "checks": [
+   "Only one type family and two weights load",
+   "All panels share one radius",
+   "Both themes keep text at 4.5:1 or more",
+   "Light fields stop when out of view"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-black-gold-advisory",
+  "name": "Design language: near-black bands, gold accents and cream cards for a finance firm",
+  "category": "design-language",
+  "styles": [
+   "luxury",
+   "corporate",
+   "light",
+   "dark"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "float-loop",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "loan, investment or advisory firms that want a premium tone",
+   "dark page heads over white reading pages",
+   "a small site with few templates"
+  ],
+  "avoid_when": "Avoid when the brand must feel young or low-cost, and avoid if the team will set gold text on white, because it cannot be read well.",
+  "purpose": "Links money and trust to one metal colour while the reading area stays plain white.",
+  "anatomy": "Every inner page opens with a near-black band with blurred gold and green orbs and a dot grid. The body is white or slate with 16px cards. Cream cards mark the values of the firm. Gold is used for icons, numbers, chips and buttons. A gold-to-green band closes the page above a slate footer. A round green chat button stays in the corner.",
+  "layout": "1216px of content. Sections have 96px vertical padding, 64px on phones. Grids of three columns with 24 or 32px gaps. Page head 128px top and 80px bottom padding on a phone, 348px high.",
+  "typography_color": "Sora for headings: 48px/48px, 30px/36px and 20px/28px weight 700, 18px/28px weight 600. DM Sans for text: 18px/32px, 16px/24px, 14px/20px. Ink #121212, text #2b2b2b, gold #d4af37, dark gold #b8860b, cream #fffbf0, slate #f8fafc, #f1f5f9 and #e2e8f0, card line #f3f4f6, chat green #25d366.",
+  "spacing": "Radii 12px for buttons, 16px for cards, full for pills. Large buttons 64px high with 32px side padding. Cards 24 or 32px padding.",
+  "motion": "Cards rise 25px and page heads 20px with a fade, staggered. Three blurred discs drift in the closing band. State changes take 150 or 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Measured on the article index: cards gain a large shadow, photos scale to 1.05, titles turn gold, idle pills go from #f1f5f9 to #e2e8f0, and the chat button scales to 1.1.",
+  "responsive": "At 390px h1 and the closing heading are 24px/32px, section headings stay near 30px/36px or drop to 24px/32px in guides, and all card grids become one column of 358px.",
+  "implementation": "Define gold twice: a bright gold for dark surfaces and fills, a dark gold for text on white. Put the button gradient (in the images it runs from a bright yellow to a dark gold) with #121212 text in one class. The hard part is restraint: gold on more than about a tenth of a screen stops working as an accent.",
+  "libraries": [],
+  "customize": "Change the metal (gold, copper, silver) and the second accent. Keep the ink near black, not blue, or the warm tone is lost.",
+  "a11y_perf": "#d4af37 on white is 2.1:1 and #b8860b is 3.3:1, so neither suits small text there; use about #8a6508 (5.3:1). #121212 on #d4af37 is 8.9:1. Load two families with at most five weights in total.",
+  "prompt": "Set up a design system for {a finance advisory firm} and apply it to an about page and an article list.\n\nTokens: ink #121212, text #2b2b2b, gold #d4af37, gold-dark #b8860b, gold-text #8a6508 (the only gold allowed for text on white), cream #fffbf0, slate-50 #f8fafc, slate-100 #f1f5f9, slate-200 #e2e8f0, card line #f3f4f6, second accent {deep green}.\n\nType: headings in Sora: 48px/52px, 30px/36px, 20px/28px weight 700 and 18px/28px weight 600. Text in DM Sans: 18px/32px for intros, 16px/24px for body, 14px/20px for meta.\n\nShape: buttons 12px radius, 52 or 64px high; cards 16px radius with 24 or 32px padding; pills full radius. Primary button: gradient from #d4af37 to #b8860b, #121212 text, weight 600, shadow 0 10px 15px -3px rgba(212, 175, 55, 0.25).\n\nPage head: #121212 band with two blurred orbs (gold at 20%, green at 15%) and a dot grid at 5%, breadcrumb, current item in gold, h1 in white, one line in #cbd5e1. Sections: white and slate-50 in turn, 96px vertical padding, 1216px container. Cream cards only for mission and values. Closing band: dark gold to deep green, white text, one dark button.\n\nMotion: cards rise 25px with a fade, 500ms, 80ms apart, once. Hover: card shadow in 150ms, photo scale 1.05 in 300ms.\n\nAt 390px: 64px section padding, h1 28px/34px, one-column cards, 16px side space. Under reduced motion nothing moves.\n\nCheck: gold covers at most a tenth of any screen, and no gold text smaller than 24px on white.",
+  "checks": [
+   "No text on white uses #d4af37",
+   "Buttons with gold fill have dark text",
+   "Each page has one dark band at the top and one coloured band at the end",
+   "Only two font families are loaded"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-bone-espresso-gold-tailor-atelier",
+  "name": "Design language: bone and stone grounds, espresso capsules, gold accents and tailor tools",
+  "category": "design-language",
+  "styles": [
+   "luxury",
+   "editorial",
+   "illustration-led",
+   "light"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-scrub"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade-up",
+   "marquee",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css",
+   "nextjs",
+   "react",
+   "gsap",
+   "scrolltrigger"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "hospitality",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "maker or fashion label with few photos",
+   "corporate brand page beside a plain shop"
+  ],
+  "avoid_when": "Avoid for playful or price-led brands, and do not mix it with a shop in another style: the source shop uses Georgia, Arial and olive black, and the break is visible.",
+  "purpose": "Gives a small label a tailored identity through type, two earth tones and trade tools.",
+  "anatomy": "Full-screen sections alternate between two close light tones. Each holds one label, one giant heading with a metallic phrase, a short text and one object: emblem, swatch fan, cards, stitched line. Faint tool drawings fill the edges. Dark parts are always floating capsules or the final sheet: navigation, corner instrument, filter dock, footer.",
+  "layout": "Sections 100svh (900px at 1440px) with padding 108px 49px 54px. Content width 1342px. Fixed parts keep 16 to 20px distance to the edges.",
+  "typography_color": "Mona Sans variable: condensed 860 capitals for display, 400 to 500 for text. Grounds #d8d0c3 and #e8e1d5, light #f1ebe1, ink #1c1915, dark #2a241f, muted #6a5f54, gold #b8904f and #8e6b3d.",
+  "spacing": "Radius: full for controls, 32px and 26px for cards, 6px for photos, 44px for the footer. Shadow under dark floating parts: 0 18px 40px -22px at 55 percent.",
+  "motion": "Entrances rise 28px over 800ms cubic-bezier(0.16, 1, 0.3, 1). Drawings 1.7s cubic-bezier(0.55, 0, 0.3, 1). Objects 900ms cubic-bezier(0.2, 0.8, 0.2, 1). Controls 500ms cubic-bezier(0.32, 0.72, 0, 1). A footer button pauses motion.",
+  "hover": "Small and slow: chip shift of 3px, swatch lift of 22px, photo scale of about 1.045 over 1.6s.",
+  "responsive": "At 390px sections stay one screen (844px), display drops to 44 to 72px, rows become strips or vertical lines and the corner instrument disappears.",
+  "implementation": "Define grounds, ink and gold as tokens and one .screen class for section size. Give every section exactly one object. Reuse one dark surface style for all floating parts.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "used for word lighting and the stitched line; CSS scroll timelines can replace it"
+   }
+  ],
+  "customize": "Swap tools and objects for those of another trade and gold for another metal. Keep two close grounds, one display voice and dark floating parts.",
+  "a11y_perf": "Gold is for large type and surfaces only. Empty sections before reveal look broken when scripts fail, so keep content visible by default. Limit fixed parts to two on phones.",
+  "prompt": "Create a design language for a maker brand. Grounds: full-screen sections alternate between #d8d0c3 and #e8e1d5. Ink #1c1915, light #f1ebe1, dark surface #2a241f, gold #b8904f with deep gold #8e6b3d. Type: one variable grotesque; headings condensed, weight 860, capitals, line height 0.86, 92 to 144px at 1440px and 44 to 60px at 390px, with one phrase in a gold gradient; text 15px/24px at 70 percent ink; labels 12.5px weight 500. Section recipe: 900px high, padding 108px 49px 54px, label, heading, short text and exactly one object such as a swatch fan, numbered cards, a stitched process line or a floating emblem. Fill the edges with faint 1.5px line drawings of [trade tools] that draw themselves over 1.7s. All floating parts (navigation capsule, filter dock, corner instrument) share one dark surface: #2a241f at 94 percent, 1px inner light line, shadow 0 18px 40px -22px at 55 percent, full or 14px radius. The page ends in a dark sheet with 44px round shoulders. Motion: rise 28px over 800ms cubic-bezier(0.16, 1, 0.3, 1); hovers are small and slow. Add a \"Pause motion\" button and respect reduced motion. Use the same system in the shop pages.",
+  "checks": [
+   "Adjacent sections use different grounds",
+   "Gold is never used for small text on light ground",
+   "All floating parts share one surface style",
+   "Shop and brand pages use the same type"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-brutalist-mono-violet-yellow",
+  "name": "Design language: black frame, hard shadows, monospaced text and candy accents",
+  "category": "design-language",
+  "styles": [
+   "brutalist",
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "low-budget products that want a loud identity",
+   "event, tool and indie launches"
+  ],
+  "avoid_when": "Avoid for banks, health or public services, and for dense product screens.",
+  "purpose": "Builds a strong identity from borders, type and colour alone, without images.",
+  "anatomy": "The page sits in a black frame. Sections are split by thick lines. All parts are boxes with thick borders and hard shadows. A few things break the grid by a small tilt: labels, stickers, one quote slab. Black sections give rest: a three-figure strip with figures in yellow, violet and lime, and the FAQ.",
+  "layout": "Container 1280px, sections 96px padding, reading pages 896px. Frame 12px. Figure strip 228px high with 3 columns of 379px.",
+  "typography_color": "Space Grotesk weight 900 uppercase for headings: 128, 96, 60, 48 and 30px, line height 1. JetBrains Mono for all else: 24, 20, 16 and 14px, weight 500 to 700. Black #000000, white, paper #f9fafb, violet #8b5cf6, yellow #fde047, pink #f472b6, lime #bef264, red #dc2626.",
+  "spacing": "Border 4px outside and 2px inside; radius 0; shadows 3px, 6px and 12px without blur, always to the lower right.",
+  "motion": "One 20s ticker. State changes in 150 to 200ms. No scroll reveals.",
+  "hover": "Boxes move 4px into their shadow; links flood yellow with a black border.",
+  "responsive": "At 390px headings are 60 and 48px, the frame 8px, padding 24px at the sides. Check for overflow from shadows: the source page scrolls 6px sideways.",
+  "implementation": "Set tokens for the two border widths, three shadows and five colours. Write one box and one press utility and build all parts from them. Load both fonts with fallback metrics.",
+  "libraries": [],
+  "customize": "Change the accents, with black text on each. Keep border, shadow direction and zero radius the same everywhere.",
+  "a11y_perf": "White on violet only for large bold text. Long texts in capitals are hard to read: use capitals for titles and labels only. Focus needs its own colour, since black borders are everywhere.",
+  "prompt": "Apply a hard-edged visual system to a small product site. Frame the page with a 12px black border. Colours: black, white and paper #f9fafb, with accents violet #8b5cf6, yellow #fde047, pink #f472b6 and lime #bef264; red #dc2626 only for problems. Headings: a wide grotesque in weight 900, uppercase, line height 1, at 96px for the hero, 60px for sections and 30px for cards. All other text is a monospaced face at 24, 20, 16 and 14px in weight 500 to 700. Every box has a 4px black border, 2px for inner parts, no radius and an unblurred black shadow to the lower right: 3px for small chips, 6px for buttons and cards, 12px for one large object per section. Sections have 96px vertical padding and are divided by 4px lines. Break the grid only with small tilts: labels 2 degrees, stickers up to 12 degrees, one slab at 1 degree. Use one black band for three large figures and one for questions. On hover a clickable box moves 4px into its shadow in 150ms; menu links turn yellow with a black border. One ticker band may run at 20s. No photos, blur, gradients behind text or scroll reveals. At 390px use 60px and 48px headings, an 8px frame and make sure that shadows cause no sideways scroll.",
+  "checks": [
+   "No rounded corners or blurred shadows appear",
+   "All shadows point to the lower right",
+   "Only clickable boxes react to hover",
+   "At 390px the page does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "dashboard"
+  ],
+  "libraries": [],
+  "id": "design-language-cream-ink-orange-hard-shadow",
+  "name": "Design language: cream page, ink outlines, hard offset shadows and one orange",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "nextjs",
+   "react"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "software for small teams that should look direct and friendly",
+   "site and product that need one simple shared skin"
+  ],
+  "avoid_when": "Avoid for quiet premium brands and for screens dense with data, where 2px outlines on every box become noise.",
+  "purpose": "Gives a serious sales tool a plain-spoken look through a few strict rules that any component can follow.",
+  "anatomy": "Cream page. Full-width white bands between ink lines alternate with open cream sections, and one or two ink bands per page. Every section starts with a caps eyebrow, a heavy tight headline and one short lead. Cards are outlined, important ones have a hard shadow. Pills for actions, tags and tabs. Orange marks actions, green marks proof.",
+  "layout": "Container 1280px with 24px sides; 1180px on adoption pages, 1080px on city pages, 712 to 840px for legal text. Grids of 3 or 4 equal cards with 12 to 20px gaps. Section padding 68px, 108px on the partner page.",
+  "typography_color": "One family, Poppins. Hero 62px/65px 800, tracking -2.48px; sections 44px/47.5px 800, tracking -1.54px; body 16 to 17.5px; card text 13.5 to 14.5px; eyebrow 12px 700 caps, tracking 1.68px. Page #fff7ef, white, ink #0b132a, text #3a4560, muted #66708c, orange #f38b26 (hover #e07512), dark orange text #a4520a, tint #fff1e2, line #e1d6c8, proof green #17603f on #e4f3ea.",
+  "spacing": "Border 2px ink. Radius 20px for cards, 12 to 16px for inner boxes, full for pills. Shadows without blur: 3px or 4px for buttons, 6px for cards; accent-coloured on dark panels.",
+  "motion": "Short changes of 150ms to 250ms ease; content fades or rises 10 to 14px once. Nothing else moves outside the seasonal layer.",
+  "hover": "Filled buttons move 1px up-left and their shadow grows from 4px to 6px. Plain buttons and links get a pale orange fill.",
+  "responsive": "At 390px grids become one column, hero 43 to 51px, section titles 28px/30px on most pages and 39 to 41px on some. Settle on one phone size. Shadows stay at 6px.",
+  "implementation": "Define tokens for ink, page, accent, accent text, tint, line, radius and three shadow steps. Build button, card, pill and band from them, then compose pages. Set the eyebrow in #a4520a and not in the brighter orange.",
+  "customize": "Swap the accent and its dark text partner together. Keep 2px ink, blur-free shadows and heavy tight headlines; they are the identity.",
+  "a11y_perf": "Bright orange on cream fails for text, so use it for fills with ink text. One font family in three weights keeps loading small. Focus needs its own ring, because everything already has an outline.",
+  "prompt": "Create a site skin with these rules. Page #fff7ef. Ink #0b132a for headlines, outlines and shadows. Text #3a4560, muted #66708c. Accent #f38b26 for fills only, always with ink text; accent text and eyebrows #a4520a; tint #fff1e2; soft line #e1d6c8; proof green #17603f on #e4f3ea. Typeface: one geometric sans such as Poppins. Hero 62px/65px weight 800 with -0.04em tracking, section titles 44px/47px weight 800 with -0.035em, body 17px/27px, card text 14px/22px, eyebrow 12px bold caps with 0.14em tracking. Every box has a 2px solid ink border. Cards: 20px radius, 22px padding, shadow 6px 6px 0 ink with no blur. Buttons: full radius, 40 to 48px tall, shadow 4px 4px 0; on hover they move 1px up-left and the shadow grows to 6px within 150ms. Secondary buttons are white without a shadow. Sections alternate: open on cream, then a full-width white band with 2px ink lines above and below, and at most two ink bands per page whose panels use orange shadows. Layout: 1280px container, 24px sides, 3 or 4 equal cards per row, 68 to 108px section padding. Each section starts with eyebrow, headline and one lead. Motion: one fade with 10px rise per block, nothing in loops. At 390px one column, hero 44px, section titles 28px/30px, 22px sides.",
+  "checks": [
+   "All shadows have zero blur",
+   "Accent orange is never used for small text on light",
+   "Every section follows eyebrow, headline, lead",
+   "At 390px all card grids are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/partners/affiliates",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/legal",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-dark-violet-utility-saas",
+  "name": "Dark violet utility style for an automation product with many tool and listing pages",
+  "category": "design-language",
+  "styles": [
+   "dark",
+   "minimal",
+   "technical",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover",
+   "form-input",
+   "filter",
+   "accordion"
+  ],
+  "animations": [
+   "fade-up",
+   "pulse",
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "jobs-hr",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "software product with a landing page, free tools, templates and a large listing",
+   "site where most pages are generated from data and must look related"
+  ],
+  "avoid_when": "Avoid when the brand needs warmth, photography or a distinct typeface; this style is neutral and widely used. Avoid mixing it with a separate light blog theme as the source does, unless that split is planned.",
+  "purpose": "Gives functional pages one calm dark shell so forms, results and recordings stand out, with violet as the single sign of action.",
+  "anatomy": "Fixed bar, 1152px column, cards with hairline borders, one gradient phrase per main heading, one filled violet button per section, white objects (recordings, documents, review cards) as the brightest things, black footer. Page types: landing, integration, tool, template library, category index, listing, contact, help and legal.",
+  "layout": "Container 1152px for marketing and tools, 1136px to 1160px for listings, 900px for search, 800px for FAQ. 24px and 32px gaps. Section padding 48px, 64px, 80px, 96px or 128px. Fixed bar 64px on desktop and 80px on phones. Breakpoints 600px, 900px and 1200px.",
+  "typography_color": "One sans family. Titles 40px to 56px at 600 to 700, section titles 32px to 40px, card titles 18px to 27px, body 14px to 17.6px, data chips 10px to 13px. Page #0f1419, surface #1e2328 or #1a1f2e, line #374151 or #2d3748, text #ffffff, #d1d5db, #a1a8b3, accent #8b5cf6, hover #7c3aed, light #c084fc.",
+  "spacing": "Radius by role: 4px fields and small buttons, 8px buttons and rows, 12px cards, 16px large cards and chips, 25px to 28px pill actions. Borders always 1px. Shadows rgba(0,0,0,0.4) 0 4px 20px.",
+  "motion": "Home page: blocks rise 20px or 40px and fade over 0.8s ease-out once, and the glow behind the main recording breathes over 4s. The how-to page declares the same 0.8s fade. Tool, listing, template and legal pages are static. State changes take 0.2s to 0.3s.",
+  "hover": "Clickable objects lift 2px to 5px with a violet edge or glow; links change to violet; the outlined bar button inverts to white.",
+  "responsive": "At 390px every grid is one column except tiles and directory links, which use two. Headings fall to 28px to 36px, section padding to 48px or 64px, side margin about 16px. No captured page scrolled sideways.",
+  "implementation": "Start from role-based variables and about ten primitives: Bar, Section, Heading with accent phrase, Card, Button, Chip, Field, Tile, MediaFrame, Footer. Generate tool, template and category pages from typed data and validate all generated text before it is published.",
+  "libraries": [],
+  "customize": "Change accent hue, font and radius set together. Keep the surface ladder, the hairlines, the single accent phrase and the one-button rule; they make unlike pages feel related.",
+  "a11y_perf": "Main risks seen: violet text and white-on-violet under 4.5:1, a disabled look on live purchase buttons, 10px to 11px chips, pages of 58000px to 82000px, and blank video frames. Fix with a darker fill, a lighter link violet, 12px minimum text, pagination and posters.",
+  "prompt": "Design a dark utility style for a software product and apply it to all pages. Page #0f1419; cards #1e2328 with a 1px #374151 line; controls #252a31; footer #000000. Text #ffffff, #d1d5db, #a1a8b3. One accent: buttons #7c3aed, lines and focus #8b5cf6, links #a78bfa, names and active values #c084fc. One sans family that is really loaded. Sizes: page title 32px to 56px bold, section title 28px to 40px bold, card title 18px to 24px weight 600, body 16px to 17.6px/28px, smallest text 12px. Exactly one phrase per main heading has a violet gradient. Container 1152px, 900px for search, 800px for FAQ; gaps 24px or 32px; section padding 64px to 128px. Radius: 4px fields, 8px buttons, 12px cards, 16px large cards, pill for generator submits. One filled button per section. White content such as recordings, documents and real reviews is the brightest thing on the page and gets a frame, never a device mockup. Motion: blocks on the landing page rise 20px in 600ms ease-out once; tool and listing pages do not animate. Hover: lift 2px to 5px with a violet edge, 200ms to 300ms. At 390px use one column with 16px margins, two columns only for category tiles, 48px section padding, and an 80px bar with brand and menu. Reduced motion removes all movement.",
+  "checks": [
+   "Each section has at most one filled button",
+   "Each main heading has one gradient phrase",
+   "All body text is at least 14px and all text at least 12px",
+   "No page scrolls sideways at 390px",
+   "Tool and listing pages have no scroll animation",
+   "Text contrast is at least 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/indeed-auto-apply-bot",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-dusk-city-arcade-slanted-type",
+  "name": "Design language: dusk city arcade with slanted condensed type and hard-edged keys",
+  "category": "design-language",
+  "styles": [
+   "dark",
+   "illustration-led",
+   "playful",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "gaming",
+   "events"
+  ],
+  "project_types": [
+   "game",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "browser or indie game site",
+   "event or sports campaign with a dark theme"
+  ],
+  "avoid_when": "Avoid for long reading or formal services; the uppercase slanted titles tire quickly and set a playful tone.",
+  "purpose": "Carries the mood of the game art into plain help pages, so the manual feels like part of the game.",
+  "anatomy": "Four parts repeat everywhere: slanted condensed uppercase titles with two strokes in front, violet-navy panels with thin light lines, sunset yellow and coral as the only accents, and small physical keys (keycaps, Play slab) with a hard lower edge. The home page adds a layered city skyline as backdrop.",
+  "layout": "Home: 1368px wrap in three columns, then 1060px. Guides: one 860px column. Header 81px, footer 105px with the wordmark left and links right.",
+  "typography_color": "Display: condensed italic grotesque weight 800, line height 0.95, tracking -0.025em, uppercase; 97, 80, 44 and 32px. Text: matching normal-width grotesque weight 500 at 21, 18, 16 and 14px. Keys and tiny labels: system font 12 to 13px weight 600. Colours: ink #141326, paper #fff2dc, sun #ffbf77 and #ffcb70, coral #ff766c, panels #211f36 and #353249, muted #d6d2e8 and #c4bfd9.",
+  "spacing": "Radius by size: keycap 5px, button 8px, control 9px, panel 12 to 16px. Lines rgba(255,255,255,0.11). Hard edges 2px on keycaps and 4px on buttons, never blurred.",
+  "motion": "Very little: a 150ms lift on the main button and instant colour changes elsewhere.",
+  "hover": "Text links and wordmark move to #ffbf77; accent links move to #fff2dc; card borders take the accent.",
+  "responsive": "Titles drop from 44px to 32px. Main breakpoint 860px. Phone margins about 16px.",
+  "implementation": "Define the five colours, one display shorthand and one line colour as custom properties. Make the heading strokes, keycap and slab three small classes. Load only the needed weights of the two families.",
+  "libraries": [],
+  "customize": "Change the two accents and the backdrop for another setting. Keep one slanted face for titles only, hard edges only on things that can be pressed, and one line colour.",
+  "a11y_perf": "#fff2dc and #ffcb70 on #141326 are easy to read. Coral is for marks, not small text. Compress the skyline as SVG or one wide AVIF.",
+  "prompt": "Set up a design language for a game site. Tokens: ink #141326 for the page, paper #fff2dc for titles, #d6d2e8 for text, panels #211f36, controls #353249, sun #ffcb70 and #ffbf77 for actions and current states, coral #ff766c for marks and edges, line rgba(255,255,255,0.11). Titles: an italic condensed grotesque, weight 800, uppercase, line height 0.95, tracking -0.025em, at 97, 80, 44 and 32px, with two short slanted coral strokes before section heads. Text: the normal width of the same family at weight 500, 21, 18, 16 and 14px. Keys use the system font at 12px. Radius grows with size: 5px keycap, 8px button, 12 to 16px panel. Only pressable things get a hard lower edge: 2px in #111022 on keycaps, 4px coral on buttons. No blur shadows on cards. The home page is a 1368px three-column stage with a layered dusk skyline behind; guide pages use one 860px column on flat ink. Hover changes colour only, except the main button, which lifts 4px in 150ms. At 390px section heads are 32px with 16px margins. Keep coral out of small text.",
+  "checks": [
+   "Hard lower edges appear only on buttons and keycaps",
+   "No more than two accent hues are used on a page",
+   "Section heads are 44px on desktop and 32px at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/controls",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/time-trial",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "design-language-electric-blue-pill-job-platform",
+  "name": "Design language: electric blue, full pills and two-tone titles for a job platform",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "corporate",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "framer-motion",
+   "css"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "consumer software with a business side",
+   "product in several languages"
+  ],
+  "avoid_when": "Avoid where many blue products compete and the brand has no other mark.",
+  "purpose": "Keeps a friendly consumer side and a serious business side under one set of parts.",
+  "anatomy": "Consumer pages are white and pale blue with grey-blue interface drawings; business pages add navy sheets. Everything clickable is a full pill. Every title has one blue part. Large pale rings from the logo mark the page edges.",
+  "layout": "Page sides 80px (120px on pricing), content 1200px to 1280px. Header 64px. Grids of 2, 3, 4 and 5 columns with 20px to 30px gaps.",
+  "typography_color": "Montserrat: titles 36px to 40px, weight 600 to 800; text 18px to 20px weight 500; menu 14px. Inter for small dense text. Blue #104ce4 (dark #0e42cc), navy #0f1053, ink #141414, text #5b5b5b, lines #c4cfe5 and #e1e7f2, tints #e6edf9, #f0f4fd, #eaf3ff.",
+  "spacing": "Pills 50px radius, 37px to 64px high. Cards 10px to 15px radius with 1px lines and little shadow. Section padding 80px.",
+  "motion": "Blocks enter by 50px from below or from the sides, with a fade.",
+  "hover": "Buttons darken in 300ms; a light strip may cross the main pill in 900ms.",
+  "responsive": "Main changes at 1200, 960, 576 and 420px. Sides become 24px to 30px, titles 20px to 28px, grids one or two columns.",
+  "implementation": "Tokens for two themes (consumer and business) on the same parts. Allow 30 percent longer text for other languages and avoid fixed heights in pills and cards.",
+  "customize": "Blue and ring motif. Keep one blue part per title and full pills for actions only.",
+  "a11y_perf": "Weight 500 text at 18px and more reads well; small 12px buttons do not. The ring images should be CSS or SVG. Fade only for reduced motion.",
+  "prompt": "Set up a design system for a software product with a consumer side and a business side. One geometric sans carries the brand: titles 36px to 40px, line height 1.22, weight 600 to 800, always with one part in #104ce4 and the rest in #141414; text 18px to 20px weight 500 in #5b5b5b; menus 14px. A neutral sans may serve small dense text. Actions are full pills (50px radius), 37px in the header, 46px in cards and 60px to 64px as main action, blue #104ce4 that darkens to #0e42cc in 300ms, or white with a thin #c4cfe5 border. Cards have 10px to 15px radius and a 1px #e1e7f2 line, with almost no shadow. Consumer pages use white, #f0f4fd and gradients to #eaf3ff; business pages start and end with a navy #0f1053 sheet with 50px inner corners. Pictures are simplified interface drawings in blue-greys with one or two real parts. Pale rings of 378px sit half outside the page. Section padding is 80px, sides 80px. Content enters once by 50px with a fade. At 390px sides are 24px, titles 28px, grids one or two columns. Let all boxes grow with their text, because translations can be 30 percent longer. Fade only for reduced motion.",
+  "checks": [
+   "Each title has exactly one blue part",
+   "Full pills are used for actions and tags only",
+   "Text 30 percent longer does not break any card",
+   "Business pages reuse the same parts with the navy theme"
+  ],
+  "sources": [
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en",
+    "access": "public"
+   },
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en/pricing",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-fleet-desk-green-amber",
+  "name": "Deep green and amber language for a daily operations desk",
+  "category": "design-language",
+  "styles": [
+   "bold-color",
+   "data-dense",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "travel-logistics",
+   "automotive",
+   "hospitality",
+   "crm-erp"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "back-office tools for a family or regional business that already has brand colours",
+   "screens read all day in bright offices"
+  ],
+  "avoid_when": "Avoid when success and warning states must be green and amber on neutral ground; here both hues already belong to the brand.",
+  "purpose": "Gives a working tool the colours of the business while keeping lists plain and quick to read.",
+  "anatomy": "Dark green holds navigation and the one answer banner. Amber marks the current page, the main create action on dark ground and running jobs. White panels on a green-tinted page hold lists. Red is only for missing resources and urgent items. Every state is a dot plus a word.",
+  "layout": "Sidebar about 253px, content about 1185px, 17px gaps, three full rows. Panels align to one pair of edges.",
+  "typography_color": "One geometric-humanist sans close to Geist. Sizes about 28, 19, 16, 15, 13, 12px; weights 400, 500, 700. Ink #02150b, secondary about #5f6b64. Green #0a3d2a, lighter green #124b38, action green #0b6541, amber #efbf50, running amber #e1a219, red #c23b25, page #eff5f1, border about #dfe8e2.",
+  "spacing": "Radii about 18px sidebar, 16px banner, 14px panels, 8 to 9px controls, 6px pills and bars. Panel padding 17px. Borders 1px, shadows almost none.",
+  "motion": "Static in the capture. Keep to 120 to 150ms colour changes.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Tokens stay the same; use 16px page padding and a single column.",
+  "implementation": "Name tokens by role (nav, banner, page, panel, action, running, alert). Two create buttons exist on the screen: amber on the dark banner and green in the light top bar, so define the button per surface. Because amber text on white fails contrast, use a brown text token on pale yellow for pills.",
+  "libraries": [],
+  "customize": "Any dark brand hue plus one warm accent works. Keep the dark areas to navigation and one banner, and keep red for action needed.",
+  "a11y_perf": "Never put amber text on white. Check #5f6b64 at 13px on the page tint. Numbers need tabular figures.",
+  "prompt": "Apply this visual language to an operations tool. Surfaces: page #eff5f1, panels white with a 1px border #dfe8e2 and almost no shadow, navigation and one answer banner in #0a3d2a, tiles inside the banner #124b38. Accents: amber #efbf50 for the active menu item and for the primary button on dark ground, green #0b6541 for the primary button on light ground, amber #e1a219 for running work, red #c23b25 only where someone must act, grey #ccd5d0 for finished work. Type: one sans family; page title 19px bold, banner sentence 28px bold, panel title 16px bold, row title 15px medium, meta 13px in #5f6b64, axis and badge text 12px; tabular figures for time and counts. Radii: 18px sidebar, 16px banner, 14px panel, 9px control, 6px pill and timeline bar. Spacing: 17px gaps and panel padding, 61px list rows, 37px menu rows. Rules: status is always a dot plus a word; pills use dark brown text #7a5208 on pale yellow #fcf0cc, never amber text on white; at most one dark block in the content area; no gradients. Motion: 120 to 150ms colour changes only. Focus: 2px ring in amber on dark, green on light. At 390px use 16px page padding, one column and the same tokens.",
+  "checks": [
+   "Only navigation and one banner use the dark green surface",
+   "Red appears only on items that need action",
+   "Status text passes 4.5:1 on its pill",
+   "Primary button colour follows the surface it sits on"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "design-language-green-cyan-gradient-service-brand",
+  "name": "Design language: green to cyan action gradient on white and pale cyan, glass header, mixed-voice headings",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "friendly business service brands with many tools and landing pages",
+   "teams that need sales pages and calm tools under one roof"
+  ],
+  "avoid_when": "Avoid copying the full spread: pages switch between teal, navy, violet and black buttons and eight font families. Choose one action colour and two families.",
+  "purpose": "Makes paperwork services feel quick and approachable while tools stay readable.",
+  "anatomy": "Constant parts: ticker strip, floating glass pill header, green to cyan gradient for the main action, white footer with serif heads. Page families: collage and marketing pages, paper-coloured brochure pages, slate-text tool pages with white cards, and book-cover service pages.",
+  "layout": "Header 1280px. Content widths 1104 to 1280px. Sections on sales pages use fluid padding between 32 and 72px. Tools use a fluid column plus a 352 to 360px side card.",
+  "typography_color": "Text #0f172b, #314158, #45556c, #62748e on tools; #101828 and #4a5565 elsewhere. Gradient #0bbf6a to #0cabc8. Deep teal #0a5468, tool blue #2596be, tints #e3f1f7 and #f1f9fc, borders #cde7f0 and #e2e8f0. Inter for text and tools (weights 700 and 900 in headings), a neue-grotesque plus Cormorant Garamond italic for marketing.",
+  "spacing": "Radius: full for actions and header, 12px for fields and rows, 16px for panels, 24px for tool cards. Borders 1px in blue-grey; 2 to 3px only for selectable items. Large soft shadow only on the header and floating cards.",
+  "motion": "Little motion: marquees of 45s and longer, 150ms colour changes, 300ms header change, one self-opening 3D cover. Few scroll reveals.",
+  "hover": "Gradient actions darken to #09a65c and #0b9cb6. Text links move from slate or deep teal to #2596be. White buttons take a #f8fafc or #f1f9fc fill.",
+  "responsive": "Phones: 78px bar with logo, call and menu; headings drop to 24 to 36px; section padding 28 to 48px; sales pages add a fixed priced button at the bottom.",
+  "implementation": "Define tokens for one action gradient, one deep text accent, three tints, four radii and two families, then a tool theme and a marketing theme that change only heading voice and background. Audit pages for stray button colours.",
+  "libraries": [],
+  "customize": "Swap the gradient hues together and keep the pale tint in the same hue. Keep the pill header and the two-theme split.",
+  "a11y_perf": "White on the gradient is 2.4:1 to 2.7:1: darken to about #067a43 and #0a7f95 or use dark text. #2596be on white is 3.4:1, so use #0a5468 for small links. Limit moving strips to one per screen.",
+  "prompt": "Set up a design system for a business service brand with sales pages and free tools.\n\nColour tokens: action gradient left to right #067a43 to #0a7f95 (white text), decorative gradient #0bbf6a to #0cabc8 for art and large type only, accent-deep #0a5468, accent #2596be for borders and icons, tints #e3f1f7 and #f1f9fc, borders #cde7f0 and #e2e8f0, text #0f172b, #314158, #45556c, #62748e, saving tag #fef3c6.\n\nType: Inter for everything in tools (h1 36px/40px weight 900, h2 24px/32px weight 900, body 16px/26px, labels 14px weight 700, hints 12px). Marketing headings use a light grotesque 40 to 48px with one Cormorant Garamond bold italic word. No third family.\n\nShape: header and actions fully rounded, fields and rows 12px, panels 16px, cards 24px. Borders 1px; selectable items 2px. One large soft shadow for floating parts.\n\nLayout: header pill 1280px, content 1104px for tools and 1200px for marketing, 16px grid gaps, side cards 360px. Section padding clamp(2rem, 5vw, 4.5rem).\n\nMotion: 150ms colour, 300ms header, one logo or news marquee per screen at 45s or slower, everything off under reduced motion.\n\nHover: gradients darken one step, links change to accent-deep with an underline, white buttons get #f1f9fc.\n\nPhones (390px): 78px bar, h1 24 to 30px, 16px margins, fixed bottom action on priced pages. Build a sample page with header, offer hero, three plans, a tool card and the footer from these tokens only.",
+  "checks": [
+   "All action buttons use one gradient or its outline version",
+   "No page loads more than two font families",
+   "Text on actions reaches 4.5:1",
+   "Radii come only from the four defined steps"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/cibil-msme-rank-calculator",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-ice-page-ink-ruled-boxes-blue-gradient",
+  "name": "Design language: ice-blue page, square ink-ruled boxes and one blue gradient",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover",
+   "tabs"
+  ],
+  "animations": [
+   "fade",
+   "slide",
+   "marquee"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "agency",
+   "telecom"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "suite of AI or calling products plus custom services under one roof",
+   "technology firm that wants a precise look without a dark theme"
+  ],
+  "avoid_when": "Avoid for consumer brands that need warmth; without the festive layer the system is cool and strict.",
+  "purpose": "Holds many page types together with few rules: one page tint, one line weight, square boxes, tight headings and a single gradient for what matters.",
+  "anatomy": "Page tint, section with a split header (title left, one sentence right), square ruled boxes for content, ink buttons for normal actions and gradient or blue buttons for sales actions, gradient words in statements, product colours only inside screenshots. A boxed header that opens to full width on scroll. A seasonal layer sits on top and can be removed.",
+  "layout": "Container 1320px with 56px side padding, 1208px for text pages, 768px for legal text. Grids of 2, 3 and 4 columns with 20 to 40px gaps. Section headings take the left half, supporting text starts at 50% or is right aligned.",
+  "typography_color": "Headings Plus Jakarta Sans 40px/43px 600, tracking -1.2px (-0.03em); statement 46px 500; body Inter 16px/27px #475569; bullets #1e293b; caps labels 12 to 13px 600 to 700; inner-page titles Outfit 48px 600. Colours: page #eef6ff, ink #020617, line #cbd5e1, tints #e8f0f9, #e7eff8, #f2f4f6, primary #0046e6, accent #0090ff, cyan #00c7fd. Gradient 125deg over these three with the middle at 46%.",
+  "spacing": "Radius 0 on content boxes; 10 to 16px only on buttons, widgets and text-page tables. Box line 1px #020617. Blue shadow 0 18px 40px at 18% only on floating items. Card padding 28 to 32px.",
+  "motion": "Interface changes 180 to 220ms ease; slides 650ms and layout changes 400ms cubic-bezier(0.22, 1, 0.36, 1). Loops: logo and project rows 70 to 88s linear.",
+  "hover": "Links go from ink to blue, buttons brighten 3 to 10% or lift 1 to 2px. Ruled boxes do not move.",
+  "responsive": "At 390px side padding is 17.6px, headings 28px/30px, grids fall to one column, except step cards and tabs, which use two.",
+  "implementation": "Define the raw colours as custom properties and derive tints with color-mix from primary and page, so a dark theme needs only new base values. Make one ruled box class and one split header component. Keep the festive skin behind a data attribute.",
+  "libraries": [],
+  "customize": "Change the primary hue and the page tint together. Keep the square boxes, the 1px ink line and the rule that the gradient marks one thing per view.",
+  "a11y_perf": "#475569 on #eef6ff passes 4.5:1. White on the cyan end of the gradient does not; end button gradients at #0090ff or use dark text. Two heading families are enough; the third for inner pages can go.",
+  "prompt": "Set up a light design system for a technology company with several products. Page colour #eef6ff, text #020617, secondary text #475569, hairline #cbd5e1, tints #e8f0f9 and #f2f4f6, primary #0046e6 with a gradient of 125 degrees to #0090ff at 46% and #00c7fd at 100%. Content boxes: 1px solid #020617, radius 0, no shadow, padding 28 to 32px. Only buttons, floating widgets and tables in text pages have a radius of 10 to 16px. Headings in a geometric sans at 40px/43px weight 600 with -0.03em tracking; body in a neutral sans at 16px/27px. Every section starts with a split header: title in the left half, one sentence in the right half. Container 1320px with 56px side padding; 768px for legal text. Normal buttons are ink with pale text, sales buttons are blue or gradient. Use the gradient on one word or one button per view. Links turn blue in 180ms; buttons lift at most 2px; boxes never move. Longer motion uses cubic-bezier(0.22, 1, 0.36, 1) for 400 to 650ms. At 390px: 18px side padding, headings 28px/30px, one column. Derive tints with color-mix so a dark theme only changes base values.",
+  "checks": [
+   "No content box has a radius or shadow",
+   "The gradient appears on one element per view",
+   "All sections use the split header",
+   "Secondary text passes 4.5:1 on the page tint"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-marketplace-operator-blue",
+  "name": "Calm blue marketplace language shared by public pages and owner tools",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "minimal",
+   "illustration-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "bootstrap"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "saas"
+  ],
+  "project_types": [
+   "booking-service",
+   "real-estate",
+   "dashboard",
+   "saas-landing",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "two-sided marketplaces with public, owner and staff areas",
+   "service products that need trust and quiet screens"
+  ],
+  "avoid_when": "Avoid when dense data is the main content; large radii and 20px padding use a lot of space.",
+  "purpose": "Makes three audiences feel at home in one system: photos and drawings in public, the same cards and blue in the tools.",
+  "anatomy": "Off-white page, white cards with thin borders, one bright blue for action, navy for the second action and for dark panels, violet only for premium marks. Pale tints for icon tiles and state chips. Line-drawn buildings with amber windows as the brand picture. Text gradient from navy to blue to violet in marketing headings.",
+  "layout": "Tool content about 1404px wide with 48px margins; public content about 1266px; staff area with a 268px sidebar. Usual splits are 2 to 1 with 25px gaps and grids of three or four equal cards.",
+  "typography_color": "One family close to Figtree. Sizes about 58, 40, 30, 25, 19, 16, 14, 13px; headings bold with tight tracking, body regular. Ink #0b1220, secondary #64748b. Blue #0165ff, navy #1d2b54, tint #edf3ff, page #f9fafc, green #0b7a55 on #e9fbf2, amber #a15c00 on #fef0dc, red #c62828 on #fdeaea, violet #5b21b6 on #ebe8fe. Text colours of small labels are estimates from compressed stills.",
+  "spacing": "Radii about 20px for cards, 14px for inner cards, 12px for toolbar buttons, full for pills. Borders 1px #e9edf3. Shadow only on floating bars. Gaps 17 to 25px, card padding 18 to 30px.",
+  "motion": "Static in the captures.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured in the images. Keep the tokens, reduce card padding to 16 to 20px and use one column.",
+  "implementation": "Write tokens once and share them between public, owner and staff apps. The captures show drift that a token set would stop: primary buttons appear as full pills, 12px and 5px corners at 37, 45 and 54px heights, and some buttons still have default framework green and yellow. Define three heights (36, 44, 52) and one shape per role.",
+  "libraries": [],
+  "customize": "Blue and the drawing subject can change. Keep one action colour, tinted states with dark text, thin borders and one card radius.",
+  "a11y_perf": "Bright blue #0165ff with white text is about 4.9:1, so do not lighten it. Amber chips need the dark amber text. Keep focus rings visible on both white and navy.",
+  "prompt": "Apply this language to a marketplace with public pages, an owner area and a staff area. Tokens: page #f9fafc, card white, border 1px #e9edf3, ink #0b1220, secondary #64748b, action #0165ff, navy #1d2b54, tint #edf3ff. State pairs, always dark text on a pale tint: green #0b7a55 on #e9fbf2, amber #a15c00 on #fef0dc, red #c62828 on #fdeaea, violet #5b21b6 on #ebe8fe (premium only). Type: one friendly geometric sans; 58px medium for marketing headlines, 40px and 30px bold for page titles, 19px semibold for section titles, 16px body, 14px and 13px for meta; -0.02em on sizes above 24px. Shape: cards 20px, nested cards 14px, inputs and toolbar buttons 12px, pills full. Buttons have three heights only: 36, 44 and 52px, full radius for page actions. Per screen there is one blue button; the second action is outlined, destructive is red text. Shadows only on floating bars (0 8px 24px at 6%). Icons: 1.75px line, inside 39 to 45px tinted tiles. Illustration: outline buildings, 1.5px stroke #5f6d8c, windows lit in #ffb84d. Marketing headings may fill two or three words with a gradient from #061a33 to #0b57d6 to #6d3df0; never inside the tools. Layout: 1404px tool width, 1266px public width, 2 to 1 splits with 25px gaps. At 390px: one column, 16px margins, 16px card padding, titles 28px.",
+  "checks": [
+   "One blue filled button per screen",
+   "Buttons use only the three defined heights",
+   "State chips use dark text on a pale tint and pass 4.5:1",
+   "Text gradients appear only on marketing pages"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "design-language-navy-gold-pale-blue-funding-desk",
+  "name": "Design language: deep navy, small gold marks and pale blue bands for a funding adviser",
+  "category": "design-language",
+  "styles": [
+   "corporate",
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover",
+   "accordion",
+   "form-input"
+  ],
+  "animations": [
+   "fade-up",
+   "rotate",
+   "pulse",
+   "height-expand"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "framer-motion",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "advisory and compliance firms",
+   "services that must look serious and approachable"
+  ],
+  "avoid_when": "Avoid for playful or low-price brands; the navy and gold pair reads as finance at once.",
+  "purpose": "Keeps a long, fact-heavy site calm: one family, one dark blue for action, and gold only as a small signal.",
+  "anatomy": "Roles: navy for heroes, vision and closing bands; white, #fafbfc and #eef4f8 alternate for content; gold for labels on dark, open rows and underlines. Repeated parts: a label with a small dot, tight title, cards with hairlines, one filled button, a role note near every figure.",
+  "layout": "Container 1216px in a 1440px page. Card grids of 3 or 4 columns with 16px to 20px gaps. Article column 720px, FAQ column 860px, form dialog 920px.",
+  "typography_color": "Mona Sans in weights 400 to 600. Titles 62px, 60px, 48px, 44px with tracking near -3 percent. Body 14px to 15px #566b78, ink #0a2236, notes #71818b. Navy #071d32 and #0b2c49, action #0d416a, gold #d2a238 and #e8cc7a, lines #dce6ec.",
+  "spacing": "Section padding 72px, 28px on phones. Controls 56px high with 14px radius; cards 16px to 22px radius; dialog 24px; pills full. Shadow is used on the header, dialog and lead cards only, tinted navy.",
+  "motion": "Content fades and rises 16px to 18px once. Signature loops are small: seals turn in 40s, map lights twinkle in 2.6s, glows drift in 14s and 18s.",
+  "hover": "Buttons rise 2px in 200ms and the blue one darkens to #0b3557; borders darken in 300ms; icon tint scales to 1.14.",
+  "responsive": "Breakpoints at 640, 768, 1024, 1280 and 1536px. Titles shrink to 40px and 30.4px. Card grids become snap rows or one 350px column.",
+  "implementation": "Define the colours, --section-y and radii as custom properties and build from label, title, card and button parts. One reveal component with once-only entry is enough.",
+  "customize": "Hue of navy and gold can move together. Keep gold below about 5 percent of any screen and keep one button colour per surface.",
+  "a11y_perf": "Gold #d2a238 on white fails for text; use #9a6a14 there. Many small loops run at once, so stop them off screen and for reduced motion. Do not open a dialog before the visitor has read a screen.",
+  "prompt": "Set up a design system for an adviser in a serious field. Use one grotesque family with weights 400, 500 and 600. Titles: 62px hero, 44px sections, line height about 1.05, tracking -3 percent, colour #0a2236 or white. Body: 14px to 15px/1.6 in #566b78, notes 12px to 13px in #71818b. Surfaces: white, #fafbfc and #eef4f8 alternate; heroes, one statement band and the closing band use a gradient from #071d32 to #0b2c49. Action colour is #0d416a, white on dark bands. Gold (#e8cc7a on navy, #9a6a14 for text on white, #d2a238 for shapes) marks labels, open rows and short underlines only. Shapes: 56px buttons with 14px radius, cards with 16px to 22px radius and a 1px #dce6ec border, full-radius pills. Shadows are navy tinted and reserved for the header, dialogs and one lead card. Section padding is 72px, 28px at 390px; container 1216px. Each section starts with a dot label, a title and one line. Content enters once with a 16px rise. Buttons rise 2px on hover in 200ms. Put a short role note near every figure that could be read as a promise. On phones, titles become 40px and 30px, and card grids become snap rows. Stop all loops for reduced motion.",
+  "checks": [
+   "Gold covers only labels, marks and thin lines",
+   "Every surface has a single filled button colour",
+   "All section titles share size, weight and tracking",
+   "Text contrast is at least 4.5:1 on every surface"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "design-language-navy-wide-grotesque-steel-maker",
+  "name": "Design language: wide grotesque titles, steel greys and one plant blue for a manufacturer",
+  "category": "design-language",
+  "styles": [
+   "corporate",
+   "swiss-grid",
+   "light",
+   "photo-led"
+  ],
+  "interactions": [
+   "hover",
+   "tabs",
+   "copy"
+  ],
+  "animations": [
+   "fade-up",
+   "clip-reveal",
+   "scale",
+   "draw-svg"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "manufacturing",
+   "infrastructure"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "maker of industrial material",
+   "supplier that sells by specification"
+  ],
+  "avoid_when": "Avoid without real photos of the plant and product; the plain style then looks empty.",
+  "purpose": "Makes a supplier look exact and reachable: big calm titles, true photos, hard numbers, direct contacts.",
+  "anatomy": "Every section starts with a very large title at the left, a short note at the right on the same line, and a thin rule that fades from azure to grey. White and pale zinc sections alternate, broken by dark navy blocks. Lists use ruled rows with a short azure dash. Small line-art marks show each product type.",
+  "layout": "Container 1360px at most with gutters from 20px to 56px and column gap up to 32px. Grids of 3, 4 and 5 columns. Main and side columns 763px and 423px.",
+  "typography_color": "Archivo in one family: 79.4px heroes, 59px sections, 30px blocks, 22px lead, 17px text; weights 400, 520, 560 and 600; tracking about -3 percent on titles. Ink #0a1f3f, text #2d3c53, notes #56677d, blue #1352b8, azure #0a88d8, navy #0a2a5a and #071833, zinc #eef2f6, line #d7dfe8.",
+  "spacing": "Section padding clamp(72px, 8vw, 120px). Radius 6px for photos and controls, 8px for cards. Shadows are long, narrow and navy (0 24px 50px -30px).",
+  "motion": "Parts rise 22px to 26px in 1s, photos settle from scale 1.08 to 1.14 in 1.6s to 2.4s, wipes take 1s to 1.3s; main easing cubic-bezier(0.22,1,0.36,1). Line art draws in 1.5s.",
+  "hover": "Fills rise from the lower edge in 500 to 700ms; text links lose and redraw their underline in 800ms; photos zoom in 1.2s.",
+  "responsive": "Main changes at 1023px and 640px. Heroes fall to 40px, section titles to 33.6px, all grids to one 350px column.",
+  "implementation": "Fluid tokens with clamp for titles, section space and gutters. Build a section head part and a ruled list part first; they carry most pages. Native scrolling is enough; the site ships a smooth-scroll library, but its effect was not measured.",
+  "customize": "Exchange blue and line-art motif. Keep one family, the split section head and small radii.",
+  "a11y_perf": "Azure #0a88d8 is for marks, not small text. Long movements of 1s and more need a reduced-motion switch, including the scroll library.",
+  "prompt": "Set up a design system for an industrial maker. One slightly wide grotesque family does everything: heroes 79px/78px, sections 59px/59px, blocks 30px/34px, lead 22px/34px, text 17px/28px, all titles weight 600 with about -3 percent tracking. Colours: ink #0a1f3f, text #2d3c53, notes #56677d, action blue #1352b8, azure #0a88d8 for marks and lines, dark navy #071833 for breaks, pale zinc #eef2f6 for every second section, lines #d7dfe8. Each section head is one row: title at the left, a 17px note of up to two lines at the right, and a 1px rule below that fades from azure to grey. Lists are ruled rows with a 12px azure dash. Cards are white with 8px radius; photos, buttons and fields have 6px. Section padding is clamp(72px, 8vw, 120px), gutters clamp(20px, 4vw, 56px), container 1360px. Use true photos of [PLANT] and [PRODUCT], figures with units, and simple line drawings for product types. Parts rise 22px in 1 second and photos settle from scale 1.1 in about 2 seconds, both with cubic-bezier(0.22,1,0.36,1). Hover fills rise from the lower edge. At 390px use a 40px hero, 34px titles and one column. Turn off all movement for reduced motion.",
+  "checks": [
+   "All section heads use the same row and rule",
+   "Only one type family is loaded",
+   "Radii are 6px or 8px, apart from chips",
+   "At 390px hero titles are 40px and section titles about 34px"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/about",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/manufacturing",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/events",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-newspaper-print-shop-cmyk",
+  "name": "Design language: a newspaper made in a print shop, with ink colours, misprint effects and drawn machines",
+  "category": "design-language",
+  "styles": [
+   "editorial",
+   "retro",
+   "bold-color",
+   "playful",
+   "immersive"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-scrub",
+   "drag",
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "shader",
+   "pinned-scroll",
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "threejs",
+   "webgl",
+   "gsap",
+   "scrolltrigger",
+   "lenis",
+   "canvas-2d",
+   "css-grid"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "hospitality",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site",
+   "booking-service",
+   "ecommerce"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "photo, print, event or publishing brand that needs a strong own world",
+   "small product range that should feel like a publication"
+  ],
+  "avoid_when": "Avoid for services where trust depends on a calm and plain look, such as medical or legal, and for teams that cannot produce many small drawings and texts in the same voice.",
+  "purpose": "Shows how one idea, the printed paper, can rule layout, colour, motion, forms and small texts, so that 2D sections and 3D scenes feel like one thing.",
+  "anatomy": "Seven rules. 1) Structure comes from newspapers: masthead, page numbers, ruled rows, columns, classified ads, coupons with scissors. 2) Grounds are flat inks on warm paper with grain. 3) Titles are large, condensed and black. 4) Effects come from printing: plates out of register, dots that become a picture, stamps that land, letters that are struck, prints that develop. 5) Each product owns one ink. 6) Explanations are working toys, drawn flat with outlines, or 3D objects in thin frames. 7) Each figure has a caption, and missing facts are marked openly.",
+  "layout": "Content 1319px at 1440px on 12 columns, section padding 158.4px, one repeated section head, square corners. Home: header, short hero, dark media row, pinned 3D scene of several screens, pinned output scene, ruled lists, colour fields, coupon form, questions, dark footer. Product pages share one eleven-part template.",
+  "typography_color": "League Gothic for titles (96px, 84px, 54.4px, 33.6px), Source Serif 4 for reading (24px and 17px, 13px italic), Libre Franklin for interface (12px to 16px). Paper #eae9e4, ink #121212, cyan #00f2fd for the main action, yellow #ffe600, magenta #ff1f8e, red #e8262b in drawings.",
+  "spacing": "Rules of 3px, 2px and 1px in place of cards. Radius 0. Shadows only under loose prints: 0 10px 14px at 18% up to 0 18px 28px at 45%.",
+  "motion": "Two main curves: cubic-bezier(0.16, 1, 0.3, 1) for arrivals and hover, 160ms to 420ms, and cubic-bezier(0.7, 0, 0.2, 1) for ink that fills. Scroll drives plates, discs, routes and pinned scenes. Content does not fade up by default; only objects with a printing reason move.",
+  "hover": "Links grow a 2px underline, buttons show an offset plate, product pictures scale to 1.03 or 1.05 with a slight turn, ghost buttons invert.",
+  "responsive": "Main change at 900px. Phones keep the pinned scenes, use a 61px bar with logo, booking button and menu, 18px side padding, titles at 54.4px and 44.8px, and show results before forms.",
+  "implementation": "Start with tokens, grain, rules and the section head, then build the still page. Add one effect per section after that, each with a plain still state. Load 3D code only when its section is near. Keep one smooth-scroll instance and one frame loop for all scenes, and share the halftone and plate effects as reusable parts.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "product turntable, output scene and product viewers"
+   },
+   {
+    "name": "gsap ScrollTrigger",
+    "why": "pins scenes and ties plates, discs and routes to scroll"
+   },
+   {
+    "name": "lenis",
+    "why": "smooths wheel input so that scrubbed scenes do not step; optional"
+   }
+  ],
+  "customize": "Safe: another print world, for example a riso shop, ticket office or map maker, with its own inks and objects. Keep the discipline: one idea, one title face, square corners, effects with a reason. Remove half of the effects before adding a new one.",
+  "a11y_perf": "The amount of motion is the main risk: give each effect a still end state for reduced motion and avoid strong full-screen flashes. Several canvases on one page need lazy start and pause off screen. Duplicate title layers must be hidden from screen readers.",
+  "prompt": "Design a brand site as if it were a newspaper made in a print shop. World: warm paper #eae9e4 with a faint grain, near-black ink #121212, and three flat inks, cyan #00f2fd for the main action, yellow #ffe600 and magenta #ff1f8e. Titles use one condensed grotesque in weight 400, 96px on heads and 84px on sections, line height 0.88 to 0.9. Reading text is a serif at 24px and 17px, the interface a neutral sans at 13px to 16px. Content is 1319px wide on 12 columns, sections have 158px padding, corners are square, and rules of 3px, 2px and 1px replace cards. Take structure from print: masthead with date, page number in the sticky bar, ruled rows, columns, classified ads, dashed coupons for forms, numbered figure captions. Take motion from print too: title plates in cyan, magenta and yellow slide into register, pictures resolve from dots, stamps land, letters are struck, ink fills a panel. Use cubic-bezier(0.16, 1, 0.3, 1) between 160ms and 420ms for small moves; let scroll drive large ones. Do not add general fade-up effects. Give each product one ink as page colour and one working demo. Mark missing facts with a small editor tag and never invent them. On phones use 18px side padding, titles at 54px and 45px, a 61px bar and one column. Every effect has a finished still state for reduced motion.",
+  "checks": [
+   "Every animated effect has a printing or product reason",
+   "Only square corners appear on boxes, fields and buttons",
+   "Each product page uses one ink as ground and the shared template",
+   "With reduced motion all content is visible and no scene is pinned",
+   "No invented contact data or quotes appear on the page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "design-language-night-road-orange-vehicle-services",
+  "name": "Design language: night-road black, one signal orange and hue-coded glass cards",
+  "category": "design-language",
+  "styles": [
+   "dark",
+   "glassmorphism",
+   "technical"
+  ],
+  "interactions": [
+   "hover",
+   "accordion"
+  ],
+  "animations": [
+   "pulse",
+   "tilt-3d",
+   "fade-up",
+   "marquee"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "framer-motion",
+   "canvas-2d",
+   "css"
+  ],
+  "industries": [
+   "roadside-auto",
+   "automotive",
+   "telecom"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "mobile-app"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "vehicle, safety and device services",
+   "apps used at night or outdoors"
+  ],
+  "avoid_when": "Avoid for long reading, for medical or legal tone, and where bright daylight use is common.",
+  "purpose": "Suggests a road at night: dark ground, glowing signals, and one hue per service.",
+  "anatomy": "Near-black page with a faint square grid and blurred light spots drawn on canvas; glass panels; two-tone headings; uppercase spaced labels; orange for the brand and actions, with green, blue, violet and yellow for categories. Inner pages reuse the same shell with numbered text sections in two columns.",
+  "layout": "Container 1216px to 1280px. Three-column cards of 389px, four-column tiles, 1152px timeline, 672px checkout, 768px FAQ. Text pages use two 568px columns with 64px by 80px gaps.",
+  "typography_color": "Outfit for titles (60px, 56px, 48px, weight 700 to 800, tracking about -2.5 percent), Figtree for text (14px to 18px). Page #12151b, hero #080a10. Text #ffffff, then #eef0f4 at 82, 62 and 42 percent. Accent #f26a21 with #ff8f45 and #d4530c.",
+  "spacing": "Section padding 80px to 96px. Cards 16px to 20px radius, 6 percent white fill, 1px border at 12 to 14 percent, shadow 0 8px 32px at 35 percent. Pills full radius.",
+  "motion": "Light spots are painted on canvas; their movement and speed were not measured. Panels tip up from 4 degrees with a 2px blur. Active nodes pulse in 2.2s to 2.4s, button glow in 3.2s, ambient orb in 12s.",
+  "hover": "Cards lift 2px to 6px, borders take their hue at 38 to 48 percent, buttons rise 1px.",
+  "responsive": "Breakpoints 640, 1024 and 1280px. Titles fall to 36px or 30px, grids to one 358px column with 16px sides, and the hero strip becomes a marquee.",
+  "implementation": "Store surfaces as white with alpha, so panels work over canvas and photos. Set --hue per component. Share one canvas behind long sections instead of one per section, and stop it off screen.",
+  "customize": "Change orange to another signal colour. Keep category hues for categories only; brand actions stay in one colour.",
+  "a11y_perf": "Text at 42 percent is too weak for body copy; use 62 percent or more. Blur, canvas and shadows together drain phones, so drop canvas below 768px. Stop loops for reduced motion.",
+  "prompt": "Set up a dark design system for a vehicle or safety service. Page #12151b, hero #080a10, with a faint square line grid and a few blurred light spots in orange, green and violet that drift slowly behind the content. Surfaces are white with alpha: 6 percent fill, 1px border at 14 percent, 16px to 20px radius, shadow 0 8px 32px rgba(0,0,0,0.35). Titles use a round geometric sans at weight 700 to 800: 56px hero, 48px sections, tracking -2.5 percent, always in two tones with one part in #f26a21. Text uses a humanist sans, 14px to 18px, in #eef0f4 at 82 or 62 percent. Above each title sits a 14px uppercase orange label with 2.8px tracking. Actions are full-radius pills, orange gradient #f26a21 to #ff8f45 with a soft orange glow, or glass with a white border. Give each service or step one hue (orange, green, blue, violet, yellow) and use it for icon tile, border on hover and small text. Section padding is 96px, 80px at 390px, where grids become one 358px column and titles 30px. Panels enter once with a 40px rise and a 4 degree lean. Cards lift 4px on hover. For reduced motion turn off drift, pulse and lean.",
+  "checks": [
+   "Body text is never below 62 percent opacity",
+   "Each category uses exactly one hue on every page",
+   "Only one animated canvas runs at a time",
+   "Titles show two tones with orange in one part only"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-one-orange-line-night-to-day",
+  "name": "Design language: one orange line that leads from a dark night scene to a light page and back",
+  "category": "design-language",
+  "styles": [
+   "illustration-led",
+   "bold-color",
+   "light",
+   "dark"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "hover"
+  ],
+  "animations": [
+   "draw-svg",
+   "pinned-scroll",
+   "scroll-scrub",
+   "slide"
+  ],
+  "tech": [
+   "svg",
+   "gsap",
+   "scrolltrigger",
+   "nextjs",
+   "lenis",
+   "css"
+  ],
+  "industries": [
+   "footwear",
+   "fashion-retail",
+   "manufacturing",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "agency-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "one-page site for a trading or wholesale company",
+   "business with a simple flow and few photos"
+  ],
+  "avoid_when": "Avoid for multi-page catalogues; the idea needs one long page to tell.",
+  "purpose": "Gives an ordinary trading company a memorable idea that also explains what it does.",
+  "anatomy": "One line in one weight is the only illustration tool. It is a neon tube at night, a ring around the product, the ground under the supply journey, the shelf under the range, a lace between the reasons and an open circle around the QR code. The page runs from night to day, through one full orange field, and back to night for contact and footer.",
+  "layout": "Order of grounds: #260a02, #fff8f1, #fff8f1, #fff8f1, #ff9417, #fff8f1, #260a02. Page margin 63px at 1440px, 20px on phones. Section padding 86 to 144px. Two pinned stages take about 7750px of a 12643px page.",
+  "typography_color": "Julius Sans One 400 for all headings: 63.9px, 58px/62.6px, 31.5px and 30px. Plus Jakarta Sans 17px/27.2px for text, 600 for buttons, 15px for notes. Colours #260a02, #7a2200, #ff7a00, #ff9417, #ffc21e, #ffe9d3, #fff8f1, #1e1a16.",
+  "spacing": "Buttons are 52px pills with 26px side padding. Fields have 10 to 12px radius. Lines about 5px with round ends.",
+  "motion": "One curve, cubic-bezier(0.6, 0, 0.15, 1), 350 to 450ms for parts; long moves follow the scroll. Light flickers once, lines draw, products slide and turn.",
+  "hover": "Night: glow and yellow. Day: an orange line around white pills, dark buttons turn #7a2200.",
+  "responsive": "At 390px pinned sideways motion disappears, scenes stack, headings are about 32px/34px and the line moves to the left edge where it accompanies text.",
+  "implementation": "Set stroke width and colour as tokens used by all SVGs. Build night and day as two token sets on a section attribute. Draw all scenes on one grid with the same ground height.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "drives the two pinned stages in the source"
+   },
+   {
+    "name": "Lenis",
+    "why": "shipped by the source to smooth the scrubbed stages; optional"
+   }
+  ],
+  "customize": "Colour, objects and the way the line changes are free. Keep one line weight, one thin capital face and the night, day, night order.",
+  "a11y_perf": "#ff7a00 on #fff8f1 is only about 2.5 to 1: use it for drawings, never for text. The thin capital face needs at least 28px. Give a static version of both stages for reduced motion.",
+  "prompt": "Create a design language for a one-page trading company site built on one idea: a single line. Line: 5px, round ends, #ff7a00, the only illustration style. Let it change role in each section: neon outline of [product] in the opening, ring around the real product, ground line under five supply scenes, shelf under a row of products, [trade object] that links the reasons, open circle around the QR code, glowing wordmark in the footer. Grounds in order: night #260a02, day #fff8f1 for three sections, one full #ff9417 field, day again, night for contact and footer. Text #1e1a16 on day, #ffe9d3 on night. Headings in a thin wide capital face, weight 400, 58px/63px, 64px in the opening, 31px for sub titles; text in a rounded grotesque 17px/27px; no text in #ff7a00. Buttons: 52px pills with 26px side padding; #ffc21e at night, #1e1a16 or white with a thin line by day. Motion: long moves follow the scroll, small ones take 350 to 450ms with cubic-bezier(0.6, 0, 0.15, 1). Page margin 63px, 20px at 390px, where headings are 32px/34px and all scenes stack without pinning. Provide complete static drawings for reduced motion.",
+  "checks": [
+   "All drawings share one line weight",
+   "Orange #ff7a00 is never used for text",
+   "The page starts and ends on the night ground",
+   "At 390px nothing is pinned sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "design-language-pale-device-yellow-ink-utility",
+  "name": "Design language: moulded pale devices, ink and one safety yellow",
+  "category": "design-language",
+  "styles": [
+   "skeuomorphic",
+   "minimal",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover",
+   "drag",
+   "tabs"
+  ],
+  "animations": [
+   "fade-up",
+   "split-text"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "js-vanilla"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "manufacturing"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "a product with a physical ancestor such as phone, meter or radio",
+   "a small site that must be remembered by its objects"
+  ],
+  "avoid_when": "Avoid if you cannot build three or more real interactive objects; the style is empty without them.",
+  "purpose": "Gives a software product a tactile identity while type and layout stay very plain.",
+  "anatomy": "White and #f4f4f2 bands, one dark band and one full accent field per page. Large plain headings. Each section has one object to operate: dial, keypad, sockets, slider. Small white app windows on flat colour stages. One cable links sections.",
+  "layout": "1360px content width with 40px margins, 12-column feel, 24px gutters. Sections 123.84px top and bottom. Heading at left with support text at right is the usual section head.",
+  "typography_color": "One family, Switzer. Display 68 to 71px, section 58.24px/61.15px, both weight 500 with tracking near -0.03em; lead 26px, body 19px/28.5px, UI 12.5 to 15px. Ink #241e20, text #514b4d, UI grey #6b6466, accent #f2d32e, hover #e6c821, tint #fcf3c4, green #12793d, red #d42e22.",
+  "spacing": "Radii: 36px stages and devices, 20px cards, 14 to 16px controls, 999px pills. Device light: inset 0 2px 1px #ffffff, inset 0 -2px 4px rgba(36,30,32,0.07), wide drop shadow. Rules 1px #e9e9e6.",
+  "motion": "Entry: 14px rise and fade in 420ms cubic-bezier(0.22, 1, 0.36, 1). Title lines rise from a mask in 720ms cubic-bezier(0.16, 1, 0.3, 1). Controls 90 to 180ms. Longer reveals use cubic-bezier(0.76, 0, 0.24, 1).",
+  "hover": "Accent darkens one step; small icons act once; nothing scales.",
+  "responsive": "Main breakpoints 640px and 900px. At 390px margins are 20px, sections 72 to 80px, headings 32px, and every device is rebuilt for a narrow width instead of scaled.",
+  "implementation": "Set tokens for ink, accent, tint, three state colours, four radii and one moulded shadow. Build device panel, stage, pill button and app card as base parts. Use green and red only for state.",
+  "libraries": [],
+  "customize": "Change the accent, but choose one that carries dark text. Keep one family, one accent and the moulded shadow recipe.",
+  "a11y_perf": "Never put white text on the yellow. Give each object a plain control equivalent. Loops need pause and reduced-motion rules.",
+  "prompt": "Apply this visual system to a product site. Colours: white page, #f4f4f2 band, ink #241e20, body #514b4d, one accent #f2d32e with hover #e6c821 and tint #fcf3c4; green #12793d and red #d42e22 only for states. Per page use one dark band and one full accent field at most. Type: one neutral grotesque, weight 500 for all headings, 68px page title, 58px section title with -0.03em tracking, 26px lead, 19px body, 13 to 15px in app windows. Content is 1360px wide with 40px margins and about 124px vertical section padding. Section heads put the title at the left and two or three lines of text at the right. Surfaces: large panels look like moulded plastic: a vertical white to #e9e9e6 gradient, a white inner highlight on top, a faint inner shade below and a wide soft drop shadow, radius 36px. White app cards, radius 14px, sit on flat colour stages. Buttons are accent pills with a dark round icon disc. Every section has one object the visitor can operate. Entry motion is a 14px rise in 420ms with cubic-bezier(0.22, 1, 0.36, 1); controls answer within 180ms. At 390px use 20px margins, 32px headings and rebuild objects for the width.",
+  "checks": [
+   "Only one accent colour is used outside state colours",
+   "No white text sits on the accent",
+   "Each main section has one operable object",
+   "At 390px headings are about 32px and nothing scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-paper-black-field-service",
+  "name": "Design language: black, paper and wide grotesque for a field-service partner product",
+  "category": "design-language",
+  "styles": [
+   "monochrome",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input",
+   "language-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "home-services",
+   "roadside-auto",
+   "jobs-hr",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "mobile-app",
+   "booking-service",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "apps for workers and vendors in several languages",
+   "products used outdoors that need strong contrast",
+   "brands that want calm without a colour accent"
+  ],
+  "avoid_when": "Avoid when status colours carry most of the meaning, such as control rooms, or when the brand depends on colour.",
+  "purpose": "Keeps screens quick to read for many kinds of users by using contrast, size and clear words instead of colour.",
+  "anatomy": "Three surfaces: black for brand and action, warm paper for the page, white for cards and fields. Two type voices: a wide grotesque for headlines and group titles, a humanist sans with broad script support for everything else. Line icons in small paper-grey tiles. One black button per screen. Selection is shown by a black border, an inverted icon tile and a filled ring.",
+  "layout": "Desktop form screens split 44% black and 56% paper with a 571px card. Phone screens use a fixed top bar, a list with 20px margins and a fixed bottom action, scaled from the capture to a 390px phone.",
+  "typography_color": "Black #000000 for brand panels and #121212 for buttons; paper #f7f6f1; card #ffffff; tile #f0efe8; card border #e4e4de; field border #96968f; text #161616, second text #5c5a54, help #6b6b63. Headline about 66px/70px weight 700 wide; group title about 18px wide bold; option name about 16px semibold; body about 14 to 16px; caps label about 11.5px with wide tracking.",
+  "spacing": "Radii step down with size: desktop card 28px, option card 16px, field, button and menu 12px, icon tile 9px. Fields 52px tall, buttons about 51px tall. Card padding 45px on desktop and 17px in phone cards.",
+  "motion": "Static in the captures. Suggested: 120 to 150ms colour changes only.",
+  "hover": "No hover change measured.",
+  "responsive": "Desktop form and phone list were captured on different screens. Suggested: the black panel becomes a header under 900px and cards lose their side borders under 480px.",
+  "implementation": "Define surface, line, text and action tokens and build every state from them. Load one wide display font only for headings in scripts it supports and fall back to the body family for other scripts, with a slightly larger line height. Use an oversized outline of the brand mark as the only decoration, on black surfaces.",
+  "libraries": [],
+  "customize": "The wide font and mark are free. If you add an accent, use it for one job only. Keep the paper and white pair and the single black button.",
+  "a11y_perf": "Contrast is high by default; check help text #6b6b63 on paper, which is close to 5:1. The captures show no alert colour; the red #b3261e in the prompt is an addition for errors, always with an icon and text. Test with longer Indian language strings and leave 30% free width.",
+  "prompt": "Apply this design language. Surfaces: black #000000 for brand panels, warm paper #f7f6f1 for pages, white for cards and inputs. Action: one filled button per screen, #121212, white 16px semibold label, 51px tall, radius 12px, full width on phones. Lines: card border #e4e4de, field border #96968f, focus and selected 2px #121212 drawn without moving content. Text: #161616 main, #5c5a54 second, #6b6b63 help. Type: a wide bold grotesque for headlines (66px/70px on desktop, 34px on phones) and group titles (18px); a humanist sans with broad script support for labels 14px, values 16px, help 13px and caps labels 11.5px with 0.08em tracking. Radii by size: 28px card, 16px option card, 12px field and button, 9px icon tile. Icons: 20px line icons in 40px tiles #f0efe8. Selection: dark border, inverted tile, filled ring; never colour alone. Decoration: one oversized outline of the brand mark, 1px #5a5a5a, cropped at the edge of a black panel, nothing else. Words: headings are short questions or plain nouns, and fields explain why a detail is needed. Errors use #b3261e with an icon and text. Motion: 120 to 150ms colour changes only. At 390px: 20px margins, fixed top bar 52px, fixed bottom action with safe-area padding. Leave 30% spare width for longer languages and switch language without losing input.",
+  "checks": [
+   "Each screen has one filled black button",
+   "Selected and focused states do not shift content",
+   "Help text passes 4.5:1 on paper and white",
+   "Longer translations wrap without being cut",
+   "No accent colour is used except for errors"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:field-service-partner-app",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "design-language-photo-scrim-wide-display-red",
+  "name": "Consumer calling site: dark portrait photos, extra-wide titles, one red",
+  "category": "design-language",
+  "styles": [
+   "photo-led",
+   "minimal",
+   "dark",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "hover",
+   "typeahead",
+   "form-input"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "radix"
+  ],
+  "industries": [
+   "telecom",
+   "travel-logistics",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "mobile-app",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "consumer service sold on human connection",
+   "large set of country or product pages with one look"
+  ],
+  "avoid_when": "Avoid without a strong photo set; the interface alone is very plain. Avoid mixing two templates with different fonts and reds, as the source does on its campaign pages.",
+  "purpose": "Lets photos of people give warmth while a strict, almost colourless interface keeps lookup and purchase quick.",
+  "anatomy": "Repeated parts: translucent 64px bar over the photo, darkened portrait hero with an extra-wide centred title, one white lookup field, white splits with a red eyebrow, thin red line icons, very dark violet directory band, photo app band, black footer. Dark and white blocks alternate.",
+  "layout": "Centred content of 1024 to 1280px inside a 1440px page. Hero 464 to 820px tall. Sections use 64px vertical and 16px side padding, 72px for the directory and 112px for the app band. Text blocks are at most 624px wide.",
+  "typography_color": "Extra-wide display face for page titles only, 60px/72px 400. Neo-grotesque for everything else: 40px/48px, 36px/44px, 32px/40px, 28px/36px and 24px/32px titles at weight 400, text 18px/28px and 16px/24px, eyebrows 14px/20px 600 uppercase. Colours #e31b3b, #2d2d32, #737378, #dcdce1, #fafafc, #100e26, #000000.",
+  "spacing": "Button radius 4px, fields 8px, purchase card 12px, pills only in the header. Lines 1px #dcdce1. Almost no shadows.",
+  "motion": "Nearly static. Interface colours, chevrons and flags change over 150 to 200ms with cubic-bezier(0.4, 0, 0.2, 1). No scroll reveal was captured.",
+  "hover": "Text links on dark go to #e31b3b, links on white gain an underline, outlined buttons fill red, header items get a white 10% pill.",
+  "responsive": "At 390px titles are 32 to 40px, sections keep 64px vertical padding, splits put the picture first, the footer becomes accordion rows, and the header keeps logo, sign-up and menu.",
+  "implementation": "Start with tokens and five blocks: photo band, lookup field, split, directory and footer. Keep one scrim value for all photos. Use the wide face for h1 only, subset it, and preload it, since it sets the largest element on the page.",
+  "libraries": [
+   {
+    "name": "Radix UI",
+    "why": "Detected on the site; menus, tabs, dialog and accordion behaviour come from one set of primitives."
+   }
+  ],
+  "customize": "Safe: accent hue, photo subjects, neutral typeface. Hold together: wide face only for page titles, regular weight for all other titles, one accent, photos of people in dark treatment.",
+  "a11y_perf": "Watch three points: placeholder and label grey #96969b on white (2.94:1), white header text over white sections, and large hero photos on slow phones. No motion needs a reduced version.",
+  "prompt": "Design a consumer service site where photos of people carry the emotion and the interface stays plain. Page title face: extra-wide display sans (for example Krona One), regular, 60/72, white, centred, used once per page on a photo under a 60% black scrim. All other type: one neo-grotesque (for example Schibsted Grotesk) with regular-weight titles at 40/48, 36/44, 32/40, 28/36 and 24/32, text at 18/28 and 16/24, and 14/20 semibold uppercase eyebrows. Colours: #e31b3b for buttons, links, eyebrows and line icons only; text #2d2d32 and #737378; lines #dcdce1; surfaces white and #fafafc; one #100e26 band; black footer. Shape: 4px buttons, 8px fields, 12px purchase card, pills only in the header, no shadows. Page order: 64px translucent header over the photo, hero with one 600px lookup field and three shortcuts, small offer strip, two or three splits of copy and picture, app band on a close-up photo, directory with letter index, black footer with store badges and currency select. Sections have 64px vertical padding and content of 1024 to 1280px. Motion is limited to 150ms colour changes and rotating chevrons. At 390px titles are 32 to 40px, splits show the picture first, and footer columns become accordions. Text keeps 4.5:1 everywhere.",
+  "checks": [
+   "The wide display face appears only in page titles",
+   "Red is used only for actions, links, eyebrows and icons",
+   "Every photo with text uses the same scrim",
+   "There is no scroll-triggered animation",
+   "All pages share one font pair and one red"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/about-us/how-it-works",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/calling-cards",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/rates",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-royal-blue-navy-communication-suite",
+  "name": "Royal blue and navy suite look: geometric sans, small radii, pale lavender surfaces and narrow page column",
+  "category": "design-language",
+  "styles": [
+   "corporate",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "tabs",
+   "accordion"
+  ],
+  "animations": [
+   "draw-svg",
+   "pulse",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "swiper",
+   "bootstrap"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "finance-lending",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "multi-product business software with many page types",
+   "service brand that must look dependable and quick to extend"
+  ],
+  "avoid_when": "Avoid when competitors use the same blue and the brand has no second idea; the drawings carry the identity here.",
+  "purpose": "Keeps dozens of product, industry, price and event pages consistent with a small set of parts, and spends the effort on drawn voice and workflow diagrams.",
+  "anatomy": "Shared parts: floating two-tier header that docks, small centred titles, white cards with lavender borders, underline tabs, one navy section per page, one blue gradient card that overlaps two sections, a dark form card before the footer. Signature pieces: glowing voice orbs, waveforms, loops and connector lines in blue.",
+  "layout": "Content column only 1010 to 1040px on a 1440px screen, so lines stay short and artwork may run beyond the column. Three- and four-column grids with 15px side padding. Sections 450 to 950px high.",
+  "typography_color": "Geometric sans 13.6 to 16px for text with titles of only 25.6 to 40px, weight 600 to 700; a second, softer grotesque on newer product pages. Ink #051441, body #40475b, menu #333c60, accent #0036d9, darker #001c73, surfaces #f8f9ff, #ebecf7, borders #d4d8f3, success #00ab40, warm accent #f27501.",
+  "spacing": "Buttons 47px high, padding 12px 32px, radius 5px, 14px capitals weight 500. Cards radius 8px; newer pages 16 and 32px. Shadow 0 4px 21px #4d5266 at 14%.",
+  "motion": "Loops only inside drawings: voice bars, orb pulse of 1 to 1.035, flowing dashes. Page parts fade up 30px over 600ms ease-out.",
+  "hover": "Text links and menu turn #0036d9 over 300ms; buttons scale to about 1.025 and follow the pointer slightly.",
+  "responsive": "At 390px titles keep 28 to 36px, grids become one column, the header is one row of about 62px. Long pages reach 13000 to 20200px on phones, so shorten sections.",
+  "implementation": "Tokens for ink, accent, three surfaces and one border; one section head component; one card; one tab set. Draw diagrams as SVG with CSS keyframes. Hand down one type family: the source mixes two similar ones between page generations.",
+  "libraries": [],
+  "customize": "Blue can move to any deep hue with a matching navy. Keep the narrow column, small titles, lavender borders and the rule of one navy section and one overlapping card.",
+  "a11y_perf": "Long pages are rendered lazily; in the capture whole sections stayed blank until they were near, so reserve their height and never hide content behind a script. Stop all loops under reduced motion.",
+  "prompt": "Design a marketing system for a business communication suite. Colours: ink #051441, body #40475b, accent #0036d9, deep #001c73, surfaces white, #f8f9ff and #ebecf7, borders #d4d8f3, success #00ab40; one warm accent #f27501 only for figures. Type: one geometric sans; section titles 26 to 32px weight 600, page titles 36 to 40px weight 700, text 14 to 16px with line height 1.5 to 1.7, button text 14px capitals weight 500. Layout: a 1010 to 1040px content column on wide screens; drawings and photos may run past it. Parts: white cards with a 1px lavender border and 8px radius, underline tabs, accordions in bordered rows, buttons 47px high with 5px radius (filled, outlined, white on blue). Every page uses at most one navy section, one blue gradient card that straddles two sections, and one navy form card before the footer. The identity comes from blue line drawings on the subject: waveforms, loops, connector lines, glowing orbs, made in SVG with slow loops. Page parts may fade up 30px over 600ms once. Links turn accent on hover, buttons scale to 1.025. At 390px use one column, 28px section titles and a 62px header row. Stop loops and fades under reduced motion.",
+  "checks": [
+   "Section titles stay between 25 and 40px",
+   "Only one navy section and one overlapping card per page",
+   "Buttons share height, radius and capitals",
+   "Loops run only inside drawings and stop under reduced motion",
+   "Content is present in the HTML without scripts"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/post-conversation-analytics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "design-language-serif-red-gold-heritage-exporter",
+  "name": "Design language: heavy serif titles, brick red actions and gold labels for a heritage exporter",
+  "category": "design-language",
+  "styles": [
+   "corporate",
+   "luxury",
+   "light"
+  ],
+  "interactions": [
+   "hover",
+   "accordion"
+  ],
+  "animations": [
+   "gradient-shift",
+   "fade-up",
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "manufacturing",
+   "automotive",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "family maker that sells to distributors",
+   "trade brand that wants to look established"
+  ],
+  "avoid_when": "Avoid for technical products that need long data tables; the serif face is weak at small sizes.",
+  "purpose": "Signals age and trust with a classic serif, while red keeps the request action easy to find.",
+  "anatomy": "Every section opens with a gold label between two short lines, a serif title with the last words in a moving gold to red gradient, and a short two-colour rule. White, warm grey and cream sections alternate with near-black ones. Cards are white with hairlines.",
+  "layout": "Container about 1216px, section padding 88px, four-column product grids, three-column reasons, split text and photo blocks.",
+  "typography_color": "Cormorant Garamond weight 700 for titles (84px, 54px, 48px, 40px), Outfit for text (13px to 17px), Space Grotesk for figures and part names. Red #c0392b and #96281b, gold #c9a84c, ink #111111, text #555555, surfaces #ffffff, #f7f5f1, #fdf8f0, dark #0a0a0a.",
+  "spacing": "Cards 14px radius, controls 7px. Buttons 52px high with 13px by 26px padding and a 2px border. Shadow 0 4px 24px at 7 percent, 0 16px 48px at 14 percent on hover.",
+  "motion": "Title gradient moves back and forth in 5s. Blocks rise 32px and fade in 700ms; split blocks enter 40px from the side.",
+  "hover": "Buttons rise 2px and darken in 300ms; cards rise 4px to 6px; footer links turn white.",
+  "responsive": "Breakpoints at 480, 767, 991 and 1199px. Section padding halves to 44px, titles fall to 24px to 35px, cards to one or two columns.",
+  "implementation": "Set colours, radii and two shadows as custom properties and build a section head part with label, title and rule. Load only weight 700 of the serif.",
+  "customize": "Swap red for another deep colour. Keep gold for labels and figures and the serif for titles only.",
+  "a11y_perf": "Gold #c9a84c on white is too weak for the 11px labels; use a darker gold there. Limit the moving gradient to one title per screen and stop it for reduced motion.",
+  "prompt": "Set up a design system for a long-standing maker that sells to distributors. Titles use a classic high-contrast serif at weight 700: 84px hero, 54px centred sections, 40px in split blocks, line height 1.1 to 1.15, colour #111111 or white, with the last one or two words in a gradient from #c9a84c to #c0392b. Text uses a clean geometric sans, 14px to 17px/1.7 in #555555. Part names and figures use a technical grotesque at weight 700. Each section opens with an 11px uppercase label with 3px tracking between two short lines, the title, and a 48px rule in gold and red. Surfaces alternate between white, #f7f5f1, #fdf8f0 and near-black #0a0a0a. Actions are brick red #c0392b, 52px high, 7px radius, 2px border; the second action is outlined. Cards are white, 14px radius, 1px #e5e0d8 border, shadow 0 4px 24px at 7 percent. On hover buttons rise 2px and darken to #96281b, cards rise 6px, both in 300ms. Blocks fade and rise 32px once in 700ms. Section padding is 88px and 44px at 390px, where titles shrink to 32px and 26px. On white, use a darker gold such as #8a6d1f for small labels.",
+  "checks": [
+   "The serif face is used only for titles and quotes",
+   "Small gold labels reach 4.5:1 on white",
+   "Red marks actions and active states only",
+   "Section padding is 88px on desktop and 44px on phones"
+  ],
+  "sources": [
+   {
+    "site": "client-site-02",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-seven-hue-paper-post-office",
+  "name": "Design language: seven flat hues, paper objects and hatching for not yet",
+  "category": "design-language",
+  "styles": [
+   "bold-color",
+   "playful",
+   "illustration-led"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "drag",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "spring",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "webgl",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "multi-product software that wants a friendly voice",
+   "brands with a multi-colour mark"
+  ],
+  "avoid_when": "Avoid for sober fields such as law or medicine, or if you cannot draw custom scenes.",
+  "purpose": "Gives each product a hue and each idea a paper object, so a wide suite stays easy to tell apart.",
+  "anatomy": "One hue per product for hero, menu card, FAQ button and feature index. White paper objects: letters, tickets, boxes, calendar pages. Diagonal hatching always means planned, empty or lost, while solid means done. The main button is ink with a thin stripe of all hues on its lower edge.",
+  "layout": "1319px inner width in up to 88rem, sheets with 43.2px top corners. Heroes are full-screen colour fields with text left and one scene right.",
+  "typography_color": "Geist for all, Geist Mono for code. Hero 88.16px/87.28px, section 61.44px/62.67px, both weight 600 with tracking near -0.04em; text 20px/30px; UI 15 to 17px weight 600. Ink #12142b, #464b67, #5a5f7f. Hues #fd42ab, #fc3711, #ff7a1a, #fee203, #4cd527, #0063fd, #04b4da. Ground #eceef4, lines #d9dde8.",
+  "spacing": "Pills 999px for buttons, 44px and 52px high. Objects 12 to 24px radius. Shadows are long and narrow: 0 30px 60px -28px rgba(18,20,43,0.38).",
+  "motion": "Three curves: cubic-bezier(0.23, 1, 0.32, 1) for most, cubic-bezier(0.77, 0, 0.175, 1) for swaps, and overshoot such as cubic-bezier(0.34, 1.4, 0.5, 1) for paper. Press 150ms, states 180 to 260ms, moves 420 to 640ms, entry 700ms.",
+  "hover": "Buttons: a strip rises from the lower edge, 5px on plain ones; the ink button strip grows from 3.5 to 8px and its ground goes to #2a2e52.",
+  "responsive": "Breakpoints at 44rem, 56rem and 60rem. At 390px heroes are 34 to 49px, headings 32px, sections 88px and 112px padding; scenes are redrawn for the narrow width.",
+  "implementation": "Set --hue, --on-hue and --hue-soft on each page and let parts read them. Write one hatch utility. Keep scenes in one shared unit so they scale. Use WebGL only for a few heroes and plain CSS for the rest.",
+  "libraries": [],
+  "customize": "Change hues and object family. Keep the hatch rule, one typeface and ink text.",
+  "a11y_perf": "White text only on blue and ink. Every scene has a reduced-motion state, and every drag has a click or key path. Many scripts per page: load scenes when they come into view.",
+  "prompt": "Apply this visual system to a software suite. Seven flat hues: pink #fd42ab, red #fc3711, orange #ff7a1a, yellow #fee203, green #4cd527, blue #0063fd, cyan #04b4da, on a ground of #eceef4 with ink #12142b, body #464b67 and lines #d9dde8. Give every product one hue and use it for its hero, its menu card, the plus buttons in its FAQ and the head of its feature index. Text is ink on every hue except blue. Use one neutral grotesque: hero 88px, section 61px, both weight 600 with -0.04em tracking, 20px body, 15 to 17px interface text. Show ideas as white paper objects such as letters, tickets, boxes and calendar pages with 12 to 24px corners and long soft shadows. Diagonal hatching always means planned, empty or lost; solid colour means done. Buttons are 44 or 52px pills; the main one is ink with a 3.5px stripe of all hues on its lower edge that grows to 8px on hover. Sections are sheets with 43px top corners. Motion: 700ms entry with a 22px rise, 180 to 260ms for states, a small overshoot only for paper objects, curve cubic-bezier(0.23, 1, 0.32, 1). At 390px use 32px headings, 24px sheet corners and redrawn scenes. No photos, no gradients behind text.",
+  "checks": [
+   "Each product keeps one hue on all its pages",
+   "Hatching is used only for planned, empty or lost",
+   "White text appears only on blue or ink",
+   "Every scene has a still version"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-single-hue-plant-floor",
+  "name": "Single-hue design language for a plant ERP, with the domain drawn into the charts",
+  "category": "design-language",
+  "styles": [
+   "bold-color",
+   "data-dense",
+   "illustration-led"
+  ],
+  "interactions": [
+   "theme-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "manufacturing",
+   "crm-erp",
+   "infrastructure"
+  ],
+  "project_types": [
+   "erp",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "operations software that needs an identity without decoration",
+   "products with a strong physical subject such as water, grain or parcels"
+  ],
+  "avoid_when": "Avoid when several categories must be told apart by colour on one screen; a single hue leaves only lightness to work with.",
+  "purpose": "Uses one hue at several depths for shell, charts and actions, so red and amber are free to mean trouble.",
+  "anatomy": "Four layers: saturated brand panel for navigation, very pale tint for the page, white panels for work, and a chart body in stepped depths of the same hue. Red marks one worst case per group, amber marks low stock and demo state. Small codes in square tiles name lines, sites and steps.",
+  "layout": "Fixed left panel about 270px, then one full-width white card, about 1174px wide in a 1500px capture, that stacks the production lines as sections with a 1px divider instead of a grid of small tiles.",
+  "typography_color": "Text face is a humanist sans close to Instrument Sans; large counts use a slightly condensed bold cut. Scale about 34, 24, 18, 15, 13px. Ink #051628, secondary #647079, brand #1467c3, action #0b6cd6, chart steps #9fcff3, #60b0ec, #288cda, #1869c4, page #f1f6fc, alert red about #c8362c, warning brown about #8a5a14 on cream #fdf0d6.",
+  "spacing": "Radii: 24px panels, 12px controls, 9px code tiles, full pills for state. Borders 1px pale blue; shadows very soft. Panel padding about 24px.",
+  "motion": "Static in the capture. Limit motion to state changes of 150 to 250ms.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. The stacked one-section-per-line structure moves to a phone without re-ordering; only the chart body needs a second form.",
+  "implementation": "Define the hue as a ramp of eight tokens (50 to 800) and map them to roles: page, tint, chart 1 to 4, panel, action. Generate the dark theme by role, not by inversion, because a theme toggle is part of the shell. Reserve red and amber tokens for status components so they cannot be used as decoration.",
+  "libraries": [],
+  "customize": "Swap the hue and the drawn metaphor (water, belt, grain). Keep one hue for the shell and charts, keep red to one item per group, and keep the pale page.",
+  "a11y_perf": "Neighbouring chart depths are close; add labels, not only shade. Check 13px secondary text on the pale page. Inline SVG scenes should stay under a few kilobytes and be hidden from screen readers.",
+  "prompt": "Apply this design language to an operations ERP. One hue only, as an eight-step ramp. Example in blue: page #f1f6fc, chips #e4f0fb, chart #9fcff3, #60b0ec, #288cda, #1869c4, navigation panel #1467c3, action #0b6cd6. Ink #051628, secondary text #647079. Status colours are outside the ramp and never decorative: red #c8362c for the single worst item in a group, amber-brown #8a5a14 on cream #fdf0d6 for warnings. Type: one humanist sans, sizes 34 bold (page title, -0.02em), 24 bold for counts with tabular figures, 18 semibold for panel titles, 15 for controls and 13 for labels. Radii: 24px for panels and the sidebar, 12px for controls, 9px for small code tiles, full for state pills. Borders 1px in the pale tint; shadows at most 0 8px 24px at 8% opacity. Compose screens as full-width sections stacked by production line or site in one card with 1px dividers, not as a grid of small tiles. Draw the subject of the business into the main chart (water level, belt, stack height) with flat shapes from the ramp; place text in HTML on top. Name things with short codes in square tiles. Motion only for state changes, 150 to 250ms, none under reduced motion. At 390px keep the same tokens, reduce panel padding from 24px to 16px and the title to 26px.",
+  "checks": [
+   "Red appears on at most one item per group",
+   "Shell, chart and action colours come from one hue ramp",
+   "Counts use tabular figures",
+   "Body text passes 4.5:1 on the page tint"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:plant-monitoring-console",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "design-language-soft-mist-blue-dot-saas",
+  "name": "Design language: pale mist page, ink navy type and a blue dot signature",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "minimal"
+  ],
+  "interactions": [
+   "range-slider",
+   "tabs",
+   "play-media"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "developer-tools",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "self-serve SaaS sites with pricing, help and tool pages",
+   "products that should feel light but still have one strong panel per page"
+  ],
+  "avoid_when": "Avoid for dense data screens; the large radii and wide shadows use too much room. Avoid if the brand already looks like many other blue SaaS sites and needs to stand apart.",
+  "purpose": "Keeps a technical tool friendly: soft page, big calm headings, and a small dot that repeats in every control.",
+  "anatomy": "Mist page with a lavender glow and a faint dot grid near the main object. White floating pieces: pill navigation, cards, chips. One dark navy panel per page for the answer or closing action. Signature: a small dot, used in the badge, in buttons before the label, and under the current link.",
+  "layout": "Content width about 1350px with 75px side margins in a 1500px capture. Hero in two halves with the working tool on the right. Player block narrower at about 1205px.",
+  "typography_color": "One geometric sans close to Plus Jakarta Sans. Heading about 76px, line height 1.0, weight 600, tight tracking; paragraph about 22px; controls about 15 to 16px semibold; small labels about 12 to 13px. Page about #f3f6fa, ink #06122a, second text #3f4a63, blue #3c6cd8, violet #5a60d2 only at the end of the slider fill, teal #0096c0 for switches, dark panel #061230 with a corner glow #242a66.",
+  "spacing": "Radii: pills full, tool card 32px, dark panel 26px, video 24px, list card 22px. White pieces have a 1px pale border and a wide, low shadow. Buttons 45 to 57px tall.",
+  "motion": "Static in the captures. Suggested: 150ms colour changes, dot scales in on the current link.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: 20px margins, headings 40px, radii reduced to 20px for cards, one column.",
+  "implementation": "Set tokens for page, card, ink, blue, panel and three radii. Paint the glow as one radial gradient on the section and the dot grid as a second repeating radial gradient with a mask that fades out. Build the dot as a pseudo-element with a halo made by box-shadow, so it can be reused by badge, button and link.",
+  "libraries": [],
+  "customize": "Blue and font can change. Keep the dot in the same three places, one dark panel per page and one glow per section.",
+  "a11y_perf": "White on #3c6cd8 is close to 4.8:1, so do not lighten the blue for text buttons. The dot is decoration; also mark the current page with aria-current. Use gradients, not large blurred images, for the glow.",
+  "prompt": "Apply this design language. Page #f3f6fa with one lavender radial glow #dee4f6 near the main object and a faint dot grid that fades out by mask. Ink #06122a for headings, #3f4a63 for text, #7a8296 for small notes. One geometric sans for all roles: heading 76px/1.0 weight 600 tracking -0.04em, paragraph 22px/32px, controls 15 to 16px semibold, labels 12 to 13px. Primary action: pill button #3c6cd8 with white label, 45px tall in the header and 57px in the page, with a 7px white dot and pale halo before the label. Repeat the dot in the section badge (white pill 34px tall) and as a 5px mark under the current nav link; use it nowhere else. White pieces have a 1px border #e6ebf3 and a shadow 0 16px 48px at 8%; radii: 32px tool card, 24px media, 22px list card, full for chips. Each page has one dark panel #061230 with a violet corner glow #242a66 for the answer or closing action, and its button is white. Switches are teal #0096c0. Content width 1350px. The hero shows a working tool on the right, not a picture. Motion: 150ms colour changes; the dot scales from 0 to 1 on the current link. At 390px: one column, 20px margins, heading 40px, card radius 20px and padding 20px. No motion beyond colour under reduced motion.",
+  "checks": [
+   "The dot appears only in badge, button and current link",
+   "Each page has at most one dark panel",
+   "White text on the blue passes 4.5:1",
+   "At 390px headings are 40px or less and nothing scrolls sideways"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:lead-extraction-saas",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "design-language-trust-blue-guided-service",
+  "name": "Guided service look: glass header, gradient accents and stacked fact panels",
+  "category": "design-language",
+  "styles": [
+   "corporate",
+   "light",
+   "soft-gradient",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover",
+   "accordion",
+   "form-input",
+   "swipe"
+  ],
+  "animations": [
+   "fade-up",
+   "gradient-shift",
+   "pulse",
+   "stagger"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "framer-motion",
+   "swiper"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "Lending, tax or registration firm with many service pages",
+   "Any advisory business that sells help with a paper process"
+  ],
+  "avoid_when": "Avoid for luxury, creative or minimal brands. Avoid copying its pressure devices together: popup, floating buttons, header action and end bands ask for the same thing up to four times on one screen.",
+  "purpose": "Makes official, paper-heavy topics feel manageable: clear blue surfaces, facts in small boxes, visible steps and a person one tap away.",
+  "anatomy": "Fixed glass header with a pill link group. Pale heroes with a cross-grid texture and two glows on brand pages, dark blue heroes with a glass stat card on service pages. Two-word accents in headings. Card grids and coloured panels for facts, a sticky facts card, numbered steps, tables, an FAQ, a call band, a newsletter band and a dark footer. Two floating contact buttons on every page.",
+  "layout": "1216px content, 112px section padding, 800px and 384px split on service pages. Centred section openings above left-aligned cards.",
+  "typography_color": "Plus Jakarta Sans with bold headings from 24 to 72px, 14 to 18px text. Blue #1e40af to #2563eb as main colour, red #ef4444 as gradient end, green #22c55e for chat, #111827 and #4b5563 text on white and #f9fafb.",
+  "spacing": "Full-radius buttons and pills, 16px card radius, 24px panel radius. Thin #e5e7eb borders and light shadows; tinted blue shadows under blue buttons.",
+  "motion": "Blocks rise 16 to 30px and fade in once; card grids add a short stagger whose step was not timed. Loops are limited to one gradient phrase over 8s, slow background glows, 1s ping rings and, on dark heroes, cards that float 14px over 6s. Service articles are static after a 500ms hero entrance.",
+  "hover": "Cards lift 2px with a blue border #bfdbfe and a larger shadow; pills grow by 4 to 5%; arrows move 4px; all within 150 to 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "responsive": "Phone pages keep every section in one column with 56px padding, which makes them long: about 5900 to 26000px. Keep small tiles in two columns, fold link groups and place the facts card first.",
+  "implementation": "Build a component set of about twelve parts, all driven by data: hero, panel, tile grid, facts card, steps, table, FAQ, band, newsletter, footer, popup and floating contact. Limit the hues per page to blue plus one. Delay or cap the popup, because on the captured pages it covers content while people read.",
+  "libraries": [
+   {
+    "name": "Swiper",
+    "why": "Only for the curved video rail; other rows can use CSS scroll snap"
+   }
+  ],
+  "customize": "Change hues, textures and hero images. Keep blue as the only action colour, facts in boxes, steps with numbers and one quiet reading column.",
+  "a11y_perf": "Main risks: small 10 to 12px text, white text on light green and orange, loops without a stop, and a modal that opens by itself. Fix these before copying the look.",
+  "prompt": "Design a site for a firm that helps clients with [loans, registrations and filings]. Frame: 1216px content, 112px section padding at desktop and 56px at 390px, white and #f9fafb surfaces. Header: fixed, 69px, white glass, links in one pill, a green round chat button and one blue gradient pill. Type: one geometric sans; titles 48 to 60px bold in #111827 with one phrase in a blue or blue to red gradient; text 16px/24px in #4b5563. Colour: actions #1e40af to #2563eb, gradient end #ef4444 only in special moments, green for chat, plus one extra hue per topic. Brand pages use pale heroes with a faint 40px cross grid at 5% and two soft glows. Service pages use a dark blue hero with breadcrumb and a glass stat card, then an 800px column of 16px radius panels beside a 384px facts card that sticks at 96px. Explain processes with numbered circles, rules with green and red lists, levels with a threshold pill, and options with a table that tints one column. Corners: 8, 12, 16 and 24px, full for buttons. Motion: blocks rise 20px and fade once over 500ms; cards 80ms apart; cards lift 2px on hover over 300ms; one 8s gradient loop per screen. End pages with an FAQ, one call band and a dark footer. Ask for contact in at most two places per screen, and open a popup only once per visit, after real engagement. Respect reduced motion everywhere.",
+  "checks": [
+   "No more than two contact requests are visible at once",
+   "Only blue is used for primary actions",
+   "At most one looping animation is visible per screen",
+   "A popup opens at most once per visit and can be closed with Escape",
+   "At 390px facts come before the article"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-viewport-blue-advisory",
+  "name": "Design language: one-screen blue advisory system with ringed cards and CSS-only motion",
+  "category": "design-language",
+  "styles": [
+   "corporate",
+   "light",
+   "bold-color",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-scrub"
+  ],
+  "animations": [
+   "fade-up",
+   "scale",
+   "marquee",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "css-scroll-driven",
+   "svg",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing",
+   "docs"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "a service firm with many pages that must look like one family",
+   "advice, tax, legal or lending sites",
+   "a base theme for tools and calculators"
+  ],
+  "avoid_when": "Avoid for brands that need warmth or photos in the lead, and avoid one-screen sections if the content per section is long.",
+  "purpose": "Makes a paperwork business look orderly and calm: one typeface, one blue, thin rings and one idea per screen.",
+  "anatomy": "A 76px header, then sections that are each one screen high on white, #f7faff or solid blue. A section opens with a 15px accent label with a small rising-arrow mark, a tight heading and one line. Content sits in ringed white cards, solid blue panels or ticked rows. Faint chart lines and bars lie behind solid sections. Every page ends with an enquiry section and an action card above the sitemap.",
+  "layout": "1200px of content in a 1280px container with 40px side padding. Section padding 121px top and 54px bottom at 900px, 85px and 87px on a phone. Grids of 2, 3 or 5 columns with 12 to 20px gaps.",
+  "typography_color": "Geist only. H1 59.84px/62.23px tracking -2.39px (66px/67.32px on the home page), h2 45.92px/48.68px tracking -1.61px, both weight 600; text 15 to 16px/24px. Ink #0a1533, muted #4a5878, faint #7a88a6, lines #dce4f2 and #c3d0e6, surfaces #f7faff, #f3f6fc, #f4f7fe, accent #0e61fa with #0a4fd6 pressed and #eaf1ff tint, solid #0a56e6 and #0847c4 with #d6e3ff text, amber #f5a524. Group colours #0e61fa, #3346a8, #0f7a52, #a35f00.",
+  "spacing": "Radii 12px for rows and fields, 16px for tiles, 24px for cards, 32px for panels, full for buttons. Buttons 48 or 52px high. Rings are 1px shadows, so they do not change size.",
+  "motion": "All in CSS. Load: rise 18px in 900ms, pop from scale 0.96 in 700ms, cubic-bezier(0.16, 1, 0.3, 1). Scroll: the same keyframes tied to the view. Open and close 400ms cubic-bezier(0.25, 1, 0.5, 1). Loops are slow: 30s seal, 46 to 55s streams.",
+  "hover": "Filled buttons go from #0e61fa to #0a4fd6 in 200ms. Cards lift 2px and the arrow moves 2px up and right, measured on a tool card.",
+  "responsive": "At 390px h1 is 34 to 38px and h2 26 to 30px, card rows become snap rows or icon-left rows, tables become cards and a 62px action bar is fixed at the bottom.",
+  "implementation": "Put colours, radii, easing and header height in CSS variables. Build three section tones (white, pale, solid) and let children read text colours from the tone. The hard part is the one-screen rule: use min-height with svh units and fluid gaps tied to viewport height, so a small laptop does not cut content.",
+  "libraries": [],
+  "customize": "Swap the blue family first, then the amber. Keep group colours for groups only, never for buttons of another group.",
+  "a11y_perf": "White on #0e61fa is 5.1:1 and #4a5878 on #f7faff is 6.8:1. #7a88a6 on white is 3.6:1, so keep it for large or decorative text. No animation library is needed.",
+  "prompt": "Set up a design system for {an advisory firm} and apply it to a home page with six sections.\n\nTokens: ink #0a1533, muted #4a5878, line #dce4f2, line-strong #c3d0e6, surface #f7faff, surface-2 #f3f6fc, accent #0e61fa, accent-pressed #0a4fd6, accent-tint #eaf1ff, solid #0a56e6, solid-2 #0847c4, on-solid #d6e3ff, amber #f5a524. Group colours: #0e61fa, #3346a8, #0f7a52, #a35f00.\n\nType: one grotesque (Geist), weights 400 and 600. H1 60px/62px, -2.4px; h2 46px/49px, -1.6px; text 16px/24px; label 15px weight 600 in accent with a 16px rising-arrow icon.\n\nShape: radii 12, 16, 24, 32 and full. A border is always a 1px ring shadow in line colour. Buttons are pills, 48px high.\n\nSections: min-height 100svh, padding 121px 0 54px, 1200px content. Order the tones white, solid, pale, white, solid, pale, never the same twice. Solid sections carry a faint white line chart at 8% strength behind the content.\n\nMotion in CSS only: load rise 18px in 900ms and pop from 0.96 in 700ms with cubic-bezier(0.16, 1, 0.3, 1); the same keyframes on a view timeline for later sections; accordions 400ms with cubic-bezier(0.25, 1, 0.5, 1). Hover: card 2px up, button to accent-pressed, 200ms.\n\nAt 390px: padding 85px 0 87px, h1 36px, h2 28px, 20px side space, card grids become snap rows, and a fixed 62px bar with three actions. Reduced motion removes all movement.",
+  "checks": [
+   "Every colour in the build comes from a token",
+   "No section cuts content at 1366 x 700px",
+   "Two neighbouring sections never share a tone",
+   "Body text reaches 4.5:1 on all three tones"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-warm-ink-terracotta-property",
+  "name": "Design language: warm paper, near-black, terracotta and photo-led calm",
+  "category": "design-language",
+  "styles": [
+   "editorial",
+   "luxury",
+   "photo-led",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-scrub",
+   "click-toggle"
+  ],
+  "animations": [
+   "fade-up",
+   "clip-reveal",
+   "draw-svg",
+   "count-up",
+   "scale"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "lenis",
+   "css",
+   "svg",
+   "webgl"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "infrastructure",
+   "home-services"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "local-business",
+   "agency-site",
+   "booking-service"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "regional property, building or interiors company that wants to look established",
+   "photo-led site that mixes marketing pages with listings and forms"
+  ],
+  "avoid_when": "Avoid for playful consumer brands or dense software; the slow pace and large type need short copy and good photographs.",
+  "purpose": "Makes a small local company look careful and trustworthy by using few colours, large plain statements and drawings taken from its own trade.",
+  "anatomy": "Pages alternate paper, sand and near-black bands. Each band has one two-tone heading, one idea and one action. Repeated parts: hairline rules, pill buttons, 4px-radius photos, ruled rows, numbered steps, status pills, plan drawings and distance maps, an eight-point star mark, and a solid accent footer.",
+  "layout": "Container is full width minus gutters: 1328px at 1440px, gutter 56px, 20px on phones. Twelve-column grid with 16 to 32px gaps. Section padding 128 to 144px on desktop, 80 to 96px on phones. Headings usually take the left five columns and content the right six or seven.",
+  "typography_color": "One family, Montserrat, from 11.52px eyebrows to 128px names, weights 500 to 700. Paper #f7f6f2, sand #e7e3d9 and the mix #eeece4, ink #0a0a0a, grey #6b6b6b, terracotta #bc6f45, rust #964317 for small accent text on paper. Status: amber #f5ddb0 with #8a5a12, grey #e4e3df with ink, pink #f3d2c4 with #9b2c1c.",
+  "spacing": "Radius 4px for photos, cards and fields, 100px for buttons and chips. Rules 1px ink at 15%, or cream at 15% on dark. Almost no shadows; only map cards float. Controls 36px or 44px high, fields 48px.",
+  "motion": "One easing, cubic-bezier(0.16, 1, 0.3, 1). Blocks rise 36px over 900ms, photos settle from 1.18 over 1s, lines draw over 0.9 to 1.6s, numbers count or roll. One set piece per page at most: a pinned hero, a pinned three-step story or a 3D map.",
+  "hover": "Fills turn terracotta, underlines redraw, arrows loop, photos scale 3 to 5% over 0.9 to 1.6s, rows shift 8px.",
+  "responsive": "Type drops to about half on phones (60 to 32px, 92 to 40px); grids become one or two columns; card rows become snap scrollers; detail pages gain a fixed bottom action bar. Main switches at 768px, 1024px and 1280px.",
+  "implementation": "Start from tokens: five colours, one easing, two radii, one gutter variable (1.25rem on phones, larger on desktop). Build shared parts first: section shell, two-tone heading, pill, ruled list, photo frame with reveal. Then add one custom piece per page drawn from the trade: floor plan, site plan, map. Keep scripts per page so listing pages stay light.",
+  "libraries": [
+   {
+    "name": "Lenis",
+    "why": "Shipped on the source for smooth scrolling behind the scrubbed scenes; optional elsewhere."
+   }
+  ],
+  "customize": "Swap the accent for any earthy mid-tone and the drawings for your trade. Keep paper plus near-black plus one accent, the single easing and the hairline rules; those carry the identity.",
+  "a11y_perf": "Terracotta on paper is about 3.5:1, so use it only for large numbers, icons and lines, and rust for small text. The pinned hero, map and videos should load only on the pages that use them. Provide static versions under reduced motion.",
+  "prompt": "Design a photo-led site for a [property, building or interiors company]. Colours: paper #f7f6f2, sand #e7e3d9, near-black #0a0a0a, grey #6b6b6b, one earthy accent such as #bc6f45, and its darker form #964317 for small accent text. One geometric sans, weights 500 to 700: 92px page titles, 60px section headings, 27.6px item headings, 20.8px leads, 14px interface text, 11.5px uppercase eyebrows with +0.24em tracking. Every heading has two tones: full ink for the claim, 55% ink for the detail. Page width minus 56px gutters (20px on phones), 12 columns, 128px section padding. Alternate paper, sand and near-black bands, one idea per band. Shapes: 4px radius on photos, cards and fields, full pills for buttons and chips, 1px rules at 15% ink, no shadows. Motion: one easing, cubic-bezier(0.16, 1, 0.3, 1); blocks rise 36px over 900ms, photos settle from 1.18 to 1 over 1s, lines draw. Use drawings from the trade (floor plan, site plan, distance map) as the special moments, at most one set piece per page. Close with a solid accent footer and a full-width wordmark. Phones: 32px headings, one column, snap rows for cards.",
+  "checks": [
+   "Only one accent hue appears outside photographs",
+   "All animations use the same easing curve",
+   "Small accent text uses the darker accent and passes 4.5:1",
+   "Section padding is 128px or more at 1440px and 80 to 96px at 390px",
+   "No page has more than one pinned or 3D set piece"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-warm-linen-paper-props-light-grotesque",
+  "name": "Design language: warm linen and espresso, light large grotesque, square edges and paper props",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "handcrafted",
+   "photo-led",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "rotate",
+   "crossfade",
+   "clip-reveal",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "nextjs",
+   "react",
+   "gsap",
+   "lenis"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "premium small shop with real phone photos",
+   "personal service that sells by conversation"
+  ],
+  "avoid_when": "Avoid for dense data products or for brands that need strong colour coding.",
+  "purpose": "Makes amateur photos of real items look valuable and gives a small business a warm, consistent voice.",
+  "anatomy": "Three layers. Base: linen page, tinted bands and dark brown bands. Type: one light grotesque, very large and tight. Props: each content type gets a paper object: prints for photos, folded sheets for facts and features, a letter for the form, pinned cards for questions, a passport slip for breed facts, tickets for delivery, stamps and postmarks for promises. Everything has square edges; only faces, seals and arches are round.",
+  "layout": "Page padding 46px at 1440px, 16px on phones. Many sections are exactly one viewport minus the 72px header (828px). Splits use a 535px text column and a 768px object column. Content width about 1348px.",
+  "typography_color": "General Sans in all roles. Page titles 99px/93px 300, section titles 74.6px/73px 300 with -0.02em tracking, sub titles 25px 500, body 17.95px/27.8px, small 14px/20.3px, buttons 15px 500. Colours: #f3f0ea page, #e6ded2 band, #cdbea8 paper and hover, #7a6758 secondary text, #2b2420 ink and dark band, #a07e48 brass accents only.",
+  "spacing": "Radius 0. Shadows only under white prints: 0 18px 36px -18px #2b2420 at 45 percent. Section padding 72 to 110px. Grid gap 28 to 46px.",
+  "motion": "One curve for most moves, cubic-bezier(0.23, 1, 0.32, 1), and one overshoot curve, cubic-bezier(0.34, 1.56, 0.64, 1), for small props. Colours 220ms, objects 500 to 900ms, photo zoom 1s. Loops are slow, 4.8 to 9s.",
+  "hover": "Paper reacts like paper: prints turn by one to four degrees, corners fold, buttons fill from below, photos zoom to about 1.04.",
+  "responsive": "At 390px titles drop to 52px and 40px, objects keep their form at full width, listing grids use two columns, and phone sections stay close to one screen (780px).",
+  "implementation": "Set colours and the two curves as tokens. Build four base parts first: print (white border and shadow), folded sheet (clip-path with a registered length), chip and button. All props use these parts, so new page types stay cheap.",
+  "libraries": [
+   {
+    "name": "GSAP",
+    "why": "fits the scroll-driven page turn, which the source sets through inline styles"
+   },
+   {
+    "name": "Lenis",
+    "why": "shipped by the source for smooth scrolling; native scrolling is a safe default"
+   }
+  ],
+  "customize": "Change the brown family to another warm neutral family and choose new props from the domain. Keep one light typeface, square edges, one accent and one prop per content type.",
+  "a11y_perf": "#7a6758 on #e6ded2 reaches only about 4.0 to 1, so use it for larger text or darken it there. Every clip needs a pause button. All tilts and loops stop under reduced motion.",
+  "prompt": "Create a design system for a small premium shop with real, everyday photos. Colours: page #f3f0ea, tinted band #e6ded2, paper and hover #cdbea8, secondary text #7a6758, ink and dark band #2b2420, brass accent #a07e48 for tiny marks only. Type: one light neo-grotesque in every role. Page title 99px/93px weight 300, section title 75px/73px weight 300, both with about -0.02em tracking; sub title 25px weight 500; body 18px/28px; small 14px/20px; button 15px weight 500. Shape: radius 0 everywhere except round thumbnails, seals and arches. Shadow only under white-bordered photo prints: 0 18px 36px -18px at 45 percent ink. Layout: 46px page padding, sections about one viewport high, split 535px text and 768px object. Give each content type one paper object: photo print, folded sheet, letter, pinned card, ticket, passport slip; never mix two in one section. Motion: cubic-bezier(0.23, 1, 0.32, 1) for almost everything, colours 220ms, objects 500 to 900ms, photo zoom 1s to 1.04; small props may overshoot. Prints tilt by one to four degrees. At 390px use 16px padding, titles of 52px and 40px and two-column listings. Stop tilts, clips and loops under reduced motion.",
+  "checks": [
+   "No rectangle has rounded corners",
+   "Brass appears only on small marks",
+   "Each section uses at most one paper object type",
+   "Body text reaches 4.5 to 1 contrast on every band"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-warm-serif-orange-golden-hour",
+  "name": "Warm software brand: soft serif titles, one burnt orange, cream bands and golden-hour landscapes",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "photo-led",
+   "editorial"
+  ],
+  "interactions": [
+   "hover",
+   "tabs"
+  ],
+  "animations": [
+   "marquee",
+   "fade-up",
+   "pinned-scroll"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "business software that wants to feel human and calm",
+   "redesign of a dated blue software site without a new product look"
+  ],
+  "avoid_when": "Avoid for dense admin screens or developer documentation, where serif titles and photo grounds cost space.",
+  "purpose": "Separates a technical product from blue competitors with warm paper colours, a serif voice and outdoor light, while the product screens stay plain and factual.",
+  "anatomy": "Recurring parts: outlined or plain capitals label, two-colour serif title, one line of text, then one strong module per section. Modules are large rounded cards. Product screens always float on a landscape photo. One dark navy band for pricing breaks the cream rhythm. Every action pair is one filled pill and one text or outlined pill.",
+  "layout": "Container 1280px on a 1440px screen, card stacks at 1232px. Section padding 60 to 96px. Section grounds alternate: white, #fcf3e7, white, navy, white, #fbf8f2, white, cream gradient, white. Radii step from 28px cards to 24 and 20px tiles to 999px buttons.",
+  "typography_color": "Titles: soft display serif, 46 to 60px, weight 400, line height about 1.05 to 1.2, tracking about -0.02em, #2a1410 or #171821 with one phrase in #e06a3e. Body: neutral grotesque 14.5 to 17px #3b3d4a. Labels 11 to 13px capitals, tracking 1.8 to 2.4px, #e06a3e. Support colours: amber #f4a63c, gold #f6c56a, espresso #2a1410, navy #12243c.",
+  "spacing": "Hairlines are #171821 at 12% or #e06a3e at 14%. Shadows are small and warm, for example 0 2px 8px -4px #2a1410 at 12%. Buttons are 43 to 49px high with 30 to 34px side padding.",
+  "motion": "Few and slow: logo marquee 36s, integration columns 43s, sticky card stack, content rise of 12px over 500ms. One shared curve family, cubic-bezier(0.22, 0.7, 0.2, 1), at 250 to 550ms.",
+  "hover": "Small and soft: fill darkens to #d64700, tiles move by a few pixels, 180 to 340ms.",
+  "responsive": "At 390px titles drop to 30 to 40px, section padding to 58 to 70px, photo grounds behind the hero are removed, stacks and tabs turn into plain columns, and a fixed 48px action strip stays at the bottom.",
+  "implementation": "Write tokens for five grounds, two inks, one accent, three radii and one curve. Inner pages of the same site use a lighter serif, 5px button corners and #de6c33; decide on one version and keep it. The hard part is photo light: grade all landscapes to the same golden hour so cards share one shadow colour.",
+  "libraries": [],
+  "customize": "The accent can move to terracotta or ochre and the scenery can change. Keep the serif and grotesque split, the single accent phrase per title and the cream to white rhythm.",
+  "a11y_perf": "White on #e06a3e is about 3.3:1: darken buttons to about #c2521f for small text. Two serif cuts and three grotesque weights are enough; subset and preload the title font. Do not ship desktop photos to phones.",
+  "prompt": "Design a software marketing site with a warm voice. Tokens: ink #2a1410 and #171821, body #3b3d4a, accent #e06a3e (use #c2521f where white small text sits on it), amber #f4a63c, gold #f6c56a, grounds white, #fbf8f2, #fcf3e7 and one navy #12243c. Titles: a soft display serif, weight 400, 46 to 60px, line height 1.05 to 1.2, tracking -0.02em, always with exactly one phrase in the accent. Body: a neutral grotesque, 15 to 17px, line height 1.6. Labels: 12px capitals, tracking 2.4px, accent. Layout: 1280px container, 60 to 96px section padding, grounds alternating white and cream, with a single navy band for pricing. Cards: radius 28px, inner tiles 20px, buttons 999px, 1px hairlines at 12% ink, small warm shadows. Place product screens as white windows on golden-hour landscape photos that are graded alike. Each section has one label, one title, one line and one module. Motion is rare: slow marquees of 36 to 43 seconds, a sticky card stack, and 12px rises over 500ms with cubic-bezier(0.22, 0.7, 0.2, 1). At 390px use 30 to 40px titles, one column, no hero photo and a fixed 48px action strip. Respect reduced motion by stopping loops.",
+  "checks": [
+   "Every section title has at most one accent phrase",
+   "Only one dark band appears per page",
+   "Buttons are pills and cards use 28px or 20px radius",
+   "White button text reaches 4.5:1",
+   "Product screens sit on graded landscape photos, not on flat colour"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-water-line-navy-amber-service",
+  "name": "Design language: white and ice blue service brand, navy type, amber actions and water as the only motif",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "playful",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "form-input"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade-up",
+   "clip-reveal",
+   "float-loop"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "travel-logistics",
+   "fashion-retail",
+   "hospitality"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "local service with online booking and order tracking",
+   "brand whose work can be shown by one physical element such as water, thread or heat"
+  ],
+  "avoid_when": "Avoid for data-heavy tools or serious advisory firms; the decoration costs space and the round shapes read as friendly.",
+  "purpose": "Makes a routine service feel clean and dependable, and keeps one obvious action on every page.",
+  "anatomy": "White pages with full-width bands in ice blue or mist grey. White rounded cards on the bands. One sans family. One amber pill per view for booking. One motif, water, used in four jobs: a three-line wave mark under page titles, rising bubbles and wave strokes at band edges, a wave edge inside button fills, and water level as progress.",
+  "layout": "Container 1200px with 24px gutters. Sections use clamp(76px, 9vw, 128px) of vertical padding. Page heads are centred, 333px high at 1440px. A sticky 85px header stays on top.",
+  "typography_color": "Satoshi throughout. Page title 60.8px/63.2px weight 500, tracking -2.128px. Section title 49.6px/53.6px weight 500, tracking -1.389px. Card title 20.8px. Lead 18px/29.7px. Body 15px or 16px. Text #0c2340, body #46566b, muted #627184. Navy #04203d, #062f57, #094e8f. Aqua #02acf1 for drawing, #0073a8 for aqua text. Amber #f6a71c for actions with #04203d text. Surfaces #ffffff, #eaf5fc, #f3f6f9. Lines #dee6ee and #c8d5e2. Success #0e7f58, warning #8f5400, error #b9342a.",
+  "spacing": "Radius scale 14px fields, 20px cards, 26px sheets, 32px panels, 999px buttons and chips. Card shadow 0 16px 36px -26px rgba(6,47,87,0.32); floating shadow 0 22px 44px -26px rgba(6,47,87,0.34).",
+  "motion": "Two easings: cubic-bezier(0.16,1,0.3,1) for entries, cubic-bezier(0.65,0,0.35,1) for loops and image reveals. Text rises 34px over 0.9s. Images open from the top with clip-path over 1.25s while scaling from 1.14. Wave marks draw over 1.2s, then some keep flowing in 3.6s to 5.2s loops.",
+  "hover": "Buttons fill with dark navy from below behind a moving wave edge and the label turns white over 0.4s. Nav links grow an amber underline. Quiet links gain a #f3f6f9 fill.",
+  "responsive": "At 390px titles drop to 36.8px and 32px, section padding to 76px, gutters to 20px, columns to one. The amber booking pill stays in the 73px header with a shorter label.",
+  "implementation": "Put colours, radii, the two easings and the section clamp in CSS variables. Build the wave as one inline SVG component with pathLength 1, so the same dash animation fits every size. Reuse one mask image for all wave edges. The hard part is restraint: give each water effect a meaning (action, progress, page title) and use no other decoration.",
+  "libraries": [],
+  "customize": "Replace water by the element of the trade and swap the hues. Keep one motif, one action colour, one type family and the radius scale.",
+  "a11y_perf": "Use #0073a8, not #02acf1, for text on white. Dark navy on amber passes contrast; white on amber does not. Stop all loops under reduced motion and when off screen. Animate transform and dash offset only.",
+  "prompt": "Create a design system for a local pickup-and-return service. Base: white pages with full-width bands in ice blue #eaf5fc and mist grey #f3f6f9, white cards on top. Type: one friendly geometric sans, weight 500 for all headings: page title 60.8px/63px with -2.1px tracking, section title 49.6px/53.6px with -1.4px, card title 20.8px, lead 18px/29.7px, body 15px to 16px. Colours: text #0c2340, body #46566b, navy fills #062f57 and #04203d, drawing colour #02acf1, readable aqua text #0073a8, one action colour #f6a71c with #04203d text. Radius: fields 14px, cards 20px, sheets 26px, panels 32px, buttons and chips fully round. Container 1200px, section padding clamp(76px, 9vw, 128px). Choose one motif from the trade, here water, and give it four jobs only: a three-line wave under page titles that draws in 1.2s, faint waves and bubbles at band edges, a wave edge in the button hover fill, and a water level that shows progress. Entries: text rises 34px and fades over 0.9s with cubic-bezier(0.16, 1, 0.3, 1); images open from the top with clip-path in 1.25s with cubic-bezier(0.65, 0, 0.35, 1). One amber pill per view leads to [Book]. At 390px titles are 36.8px and 32px, sections 76px, one column, and the booking pill stays in the header. With reduced motion everything appears at once and loops stop.",
+  "checks": [
+   "Each screen has at most one filled amber action besides the header",
+   "Aqua text on white uses the darker aqua",
+   "All radii come from the 14, 20, 26, 32 and full scale",
+   "With reduced motion no wave or bubble moves",
+   "At 390px no page scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-white-developer-catalogue-friendly-dark-islands",
+  "name": "Design language: white developer catalogue with grey rules, dark islands and one friendly mascot",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "minimal",
+   "technical",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "float-loop"
+  ],
+  "tech": [
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "developer platform with both marketing and dense record pages",
+   "open catalogue that should feel friendly, not corporate"
+  ],
+  "avoid_when": "Avoid for products that need a strong brand colour on every screen, or for photo-led brands.",
+  "purpose": "Lets thousands of user-made items carry the colour while the frame stays quiet, and adds warmth with one character.",
+  "anatomy": "White page, near-black actions, nine cool greys. Owner/name paths are monospace in ranked lists and on record pages; app names, project names and search results stay in the one humanist sans. Colour appears in three places only: category hues on hover, user content such as gradient rows, and the mascot. One or two near-black panels per page act as islands. Chapters open with a pale dome and side hairlines.",
+  "layout": "Container 1280px with 16px side padding for hero, lists and header; 1024px for card groups; 1152px for the project grid. Gaps 20, 24 and 32px. Record pages split the container into text and facts rail.",
+  "typography_color": "Sans: 48/48 bold hero, 30/36 bold chapters, 24/32 and 20/28 semibold cards, 18/28 leads, 16/24 text, 14/20 interface. Mono for owner/name paths and code. Greys: #101828, #1e2939, #364153, #4a5565, #6a7282, #99a1af, #e5e7eb, #f3f4f6, #f9fafb. Hues: #432dd7, #c10007, #1447e6.",
+  "spacing": "Radius 8px for chips and buttons, 12px for cards, menus and dialogs, about 26px for soft project cards, full for pills. Borders 1px #f3f4f6 or #e5e7eb. Shadows are barely visible. 80 to 112px between chapters.",
+  "motion": "Very little: 150ms transitions with cubic-bezier(0.4, 0, 0.2, 1), no scroll reveals, menus open at once. One exception: drawn solids bob by 10px over 7 to 13s in the dark panel.",
+  "hover": "Colour or border change in one step; catalogue links take their own hue.",
+  "responsive": "At 390px 16px side padding, all groups in one column except project cards in two, hero heading 36px/40px, search stays in the header.",
+  "implementation": "Define greys, three category hues and the radius steps as tokens, with a dark theme that swaps the greys and keeps the hues. Create one chip, one card and one record row and reuse them on all pages. Set a monospace token for owner/name paths and use it in lists and record pages.",
+  "libraries": [],
+  "customize": "Change hues, faces and mascot. Keep the rule that the frame has no brand colour, the mono paths and the limit of two dark islands per page.",
+  "a11y_perf": "The light greys are the weak point: #99a1af on white is about 2.6:1, so use it for icons only and #6a7282 for small text. Test the dark theme separately. Two font families with two or three weights are enough.",
+  "prompt": "Set up a design language for a developer catalogue. Ground: pure white. Greys: #101828 for main actions, #1e2939 and #364153 for headings in records, #4a5565 for long text, #6a7282 for secondary text, #99a1af for icons only, #e5e7eb and #f3f4f6 for borders, #f9fafb for code. No brand colour in the frame. Give each catalogue one hue, for example #432dd7, #c10007 and #1447e6, used only for hover, focus and the current page. Type: one humanist sans, 48/48 bold for the hero, 30/36 bold for chapters, 20/28 semibold for cards, 16/24 for text, 14/20 for interface, and one monospace for owner/name paths in lists and record pages and for all code. Radius: 8px for chips and buttons, 12px for cards, menus and dialogs, full for pills. Borders 1px, shadows almost invisible. Containers: 1280px for lists, 1024px for card groups, 16px side padding. Actions are solid near-black with white text; secondary ones are outlined. Use one or two near-black panels (#101828 to #0b0f19) per page as islands, and pale grey domes that fade to white to open chapters. Allow saturated colour only in user content and in one illustrated [mascot]. Motion is 150ms, cubic-bezier(0.4, 0, 0.2, 1), colour and border only; menus open at once and nothing reveals on scroll. At 390px use one column, a 36/40 hero heading and keep search in the header. Provide light, dark and system themes from the same tokens.",
+  "checks": [
+   "No brand hue appears in the frame at rest",
+   "Owner/name paths in lists and record headers are set in monospace",
+   "Small text uses #6a7282 or darker on white",
+   "No page has more than two near-black panels",
+   "Dark theme works from the same tokens"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   },
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "design-language-white-reading-room-serif-gold",
+  "name": "Design language: white reading room with serif titles, tiny uppercase labels and one gold",
+  "category": "design-language",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "theme-toggle",
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "scale"
+  ],
+  "tech": [
+   "tailwind",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "mobile-app",
+   "blog",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "reading, publishing or course platforms",
+   "catalogue products where covers bring the colour"
+  ],
+  "avoid_when": "Avoid when there is no artwork; without colourful covers the pages turn blank and grey.",
+  "purpose": "Keeps the interface almost without colour so covers stand out, while serif titles give it the tone of print.",
+  "anatomy": "White or lightly tinted pages, serif for names and titles, sans for interface, black pills for the main action, one gold for tags and labels. Hairlines and pale borders in place of heavy cards. Status colours are few: blue for ongoing, rose for mature content.",
+  "layout": "1280px container with 40px side padding; sections 64px apart, 96px before the footer. Profile 968px, sidebar pages 280px + 880px. Fixed floating header 86px.",
+  "typography_color": "Serif: 64/300, 56/400, 44/400, 32/500, 24 and 22/400. Sans: 15/600 names, 14/400, 12/600 uppercase labels with 0.1em tracking, 9 to 11px for tags. Text #0a0a0a, #1e1b15, #343029, #444748. Gold #c2a878 for fills and #a88f5f for text. Lines #e5e5e5, pale fill #f5f5f5. Reader tokens: 20px serif, #1e1b15 on #ffffff, muted #6b665e, accent #c2a878.",
+  "spacing": "Radius: 4px small covers and tags, 8px shelf covers and small cards, 12px panels, 24px large panels, round for pills. One soft header shadow, 1px lines elsewhere.",
+  "motion": "150ms colour changes, 300ms cover scale, 700ms cross-fade for the main pick. One spring: 800ms cubic-bezier(0.34,1.56,0.64,1) for pill fills. The stylesheet also holds gift and badge keyframes that were not seen running.",
+  "hover": "Covers scale about 3 percent; links underline or darken; pills fill from a dot.",
+  "responsive": "Breakpoints 640, 768, 1024 and 1280px. Shelves go from seven to three columns. Titles 56px to 40px, 44px to 34px.",
+  "implementation": "Hold all colours as role tokens (surface, on-surface, outline, reader) and switch dark mode by class. Keep separate reader tokens so font size and page colour change only the reading view. Load two families as variable fonts.",
+  "libraries": [],
+  "customize": "Change the gold and page tints. Keep the split of serif for content and sans for controls, and black as the only main button colour. The source mixes in orange, pink and two blues for actions; use fewer.",
+  "a11y_perf": "Gold #a88f5f on white is about 3.1:1, too weak for 10 to 12px text; darken it to about #7a6438. Labels under 11px should be raised. Replace icon fonts by SVG.",
+  "prompt": "Set up a design language for a reading platform. Page white; soft tints such as #f8f4f1 or #fff8f1 only on ranking and help pages. Container 1280px with 40px sides and 64px between sections. Type: a text serif for titles, names and reading text (64px weight 300, 56 and 44px weight 400, 32px weight 500, 22px weight 400) and a clean sans for controls (15px weight 600 names, 14px text, 12px uppercase labels weight 600 with 0.1em tracking). Colours: #0a0a0a text and main buttons, #343029 body, #444748 secondary, #e5e5e5 lines, #f5f5f5 quiet fills, gold #c2a878 for tags and markers, #7a6438 for gold text. Main action: a black pill with uppercase text; one per view. Cards use a 1px line and radius 12px, large panels 24px, covers 8px. Shadows only on the floating header and on open menus. Covers bring all other colour; hover scales them 3 percent in 300ms. Interface changes take 150ms, a featured cross-fade 700ms. Keep separate tokens for the reader: 20px serif, page, text, muted, rule and accent, so readers can change them. Provide dark values for every role. At 390px titles fall to 40, 34 and 30px and shelves to three columns.",
+  "checks": [
+   "Every colour used is a role token with a dark value",
+   "Only one filled black action appears per view",
+   "Small gold text passes 4.5:1",
+   "Reader settings do not change the interface"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "language-warm-paper-dark-stage-teal-key",
+  "name": "Warm paper and dark stage design language with one teal accent",
+  "category": "design-language",
+  "styles": [
+   "editorial",
+   "technical",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-scrub",
+   "accordion",
+   "tabs"
+  ],
+  "animations": [
+   "clip-reveal",
+   "count-up",
+   "pinned-scroll",
+   "stagger"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "gsap",
+   "scrolltrigger",
+   "lenis",
+   "threejs",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp",
+   "ai"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "software agency site that must show engineering skill",
+   "multi-product company site with many industry pages",
+   "B2B service site with long pages and few photographs"
+  ],
+  "avoid_when": "Avoid for photo-led retail or hospitality brands; the system depends on type, rules and product screens rather than imagery.",
+  "purpose": "Gives a very long site one voice: calm paper sections for reading, near-black stage sections for drama, and a single teal that always means active, live or clickable.",
+  "anatomy": "Numbered label eyebrow, tight grotesque heading on the left, one muted paragraph on the right, then a ruled structure below. Hairlines and vertical rails replace most card shadows. Near-black bands interrupt the paper every few sections. Real product screens in browser frames carry proof.",
+  "layout": "Shell 1320px at a 1440px viewport. Section head is a 12-column grid: heading left, paragraph in columns 9 to 12. Section padding 99px, tight sections 72px, dark bands 140 to 158px.",
+  "typography_color": "Headings Mona Sans 53.28px/53.28px w700 -1.81px #0b0f15. Labels Inter 11.2px/15.68px w550 +0.67px uppercase #5f6570. Body Mona Sans 16 to 18px #343b46. Paper #f2f0ea, raised #faf9f6, sunk #e8e5dc, stage #0b0f15 with text #eceae4, teal #0aa2b5, teal text #056f7d, warning orange #e4531f.",
+  "spacing": "Radius 18px for cards, 14px for tiles, 9 to 10px for buttons, 4px for tags. Hairline 1px rgba(11,15,21,0.1); stronger outline rgba(11,15,21,0.19).",
+  "motion": "Everything enters once: 28px rise with fade over 1.05s cubic-bezier(0.16,1,0.3,1). Headings rise line by line from a mask. Numbers roll as digit columns over 1.7s. Two or three pinned scenes per site, never on ordinary content pages.",
+  "hover": "Buttons lift 1px and their bottom edge deepens from 4px to 5px; text links draw a 1px underline; ruled cells fill with the raised paper colour over 500ms.",
+  "responsive": "At 390px section headings drop to 30.4px, section padding to 56px, tight padding to 40px, dark bands to 88px, and every multi-column grid becomes one column.",
+  "implementation": "Define paper, raised, sunk, ink 1 to 3, line 1 to 2, teal, teal-ink and the matching stage tokens as CSS variables. Components read tokens only, so a dark theme or an event skin is an override file. The hard part is restraint: keep teal under a few percent of the surface and allow only one pinned scene per screenful of ideas.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "drives the pinned scenes; the ordinary reveals only need IntersectionObserver"
+   },
+   {
+    "name": "Lenis",
+    "why": "smooth wheel input for the scrubbed scenes; optional"
+   }
+  ],
+  "customize": "Swap the accent hue and the display face. Keep the paper to stage alternation, the 1px rules, the label style and the single accent; those four carry the identity.",
+  "a11y_perf": "Label grey #5f6570 on #f2f0ea is fine, but numerals in rgba(11,15,21,0.19) are decoration only and need aria-hidden. Provide reduced-motion versions of the pinned scenes and show the final numbers in the markup.",
+  "prompt": "Set up a site-wide design language for a software agency. Two surfaces alternate: warm paper #f2f0ea with ink #0b0f15, and a near-black stage #0b0f15 with text #eceae4. Raised panels use #faf9f6, sunk areas #e8e5dc, secondary text #343b46 and #5f6570. The only accent is teal #0aa2b5, with #056f7d for teal text on paper; it marks active, live and clickable things and nothing else. Headings use a wide variable grotesque at 53px/53px weight 700 with -0.034em tracking. Labels use a neutral sans at 11px, weight 550, uppercase, +0.06em. Content sits in a 1320px shell with a faint vertical hairline just outside each side. Section heads place the heading left and a short paragraph in the last four of twelve columns. Separate content with 1px rules at 10% ink instead of shadows. Vertical padding is 99px for normal sections, 72px for tight ones and about 150px for dark bands. Reveals run once: 28px rise and fade over 1.05s with cubic-bezier(0.16,1,0.3,1). At 390px headings become 30px, padding 56px, and all grids stack in one column. Honour prefers-reduced-motion by showing final states.",
+  "checks": [
+   "No section uses an accent colour other than teal, except the orange warning dot",
+   "Section heading is 53px at 1440px and about 30px at 390px",
+   "No page scrolls sideways at 390px",
+   "With reduced motion on, all text and numbers are visible without scrolling effects"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

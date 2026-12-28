@@ -1,0 +1,1245 @@
+[
+ {
+  "id": "code-lookup-table-tinted-key-column",
+  "name": "Long code lookup table with tinted monospace key column",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "data-dense",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "tax-compliance",
+   "finance-lending"
+  ],
+  "project_types": [
+   "docs",
+   "internal-tool",
+   "erp"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "error code reference",
+   "any two-column code and meaning list"
+  ],
+  "avoid_when": "Avoid as the only access to hundreds of rows; add a filter and a sticky header, which the source lacks across 336 rows.",
+  "purpose": "Makes a code easy to find by eye, because the key column forms a continuous coloured band beside plain text.",
+  "anatomy": "Large rounded card: pill, heading, two-line description, and a source button at top right. Then a table with two columns. The first cell of each row is tinted and holds a bold monospace code; the second holds the message. Hairlines separate rows. Each table section uses its own tint.",
+  "layout": "Card 1136px wide, 32px padding; table 1070px wide. Code column about 57px. Header row 45px, body rows 53px. One table holds 336 rows and is 17808px tall.",
+  "typography_color": "Heading Space Grotesk 36px/40px 700. Description Manrope 18px/32px #4b5563. Codes monospace 14px 600; messages Manrope 14px 400 #374151. Tint pairs: #c2410c on #fff7ed, #6d28d9 on #f5f3ff, #0e7490 on #ecfeff, #047857 on #ecfdf5.",
+  "spacing": "Card 32px radius, 1px solid #f3f4f6, shadow 0 1px 2px rgba(0,0,0,0.05). Row hairline 1px solid #f3f4f6. Source button 8px 16px padding, 12px radius, #f9fafb with 1px #e5e7eb.",
+  "motion": "Static. Nothing on the page enters, loops or moves.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the card padding drops and the two columns remain, so messages wrap. The page reaches 51780px, which needs in-page navigation.",
+  "implementation": "Use a real table with th scope=\"row\" for the code. Add 16px left padding to the code cell; in the source the number touches the edge of its tint. Give each row an id so a code can be linked. Use content-visibility: auto per 50-row tbody. Filter client-side on both columns with a match count.",
+  "libraries": [],
+  "customize": "Safe: tint per section, row height 40 to 53px. Keep the tint on the key column only and one tint per table.",
+  "a11y_perf": "All tint pairs pass 4.5:1 (4.88:1 to 6.48:1). Sticky header needs an offset for the 80px site header. Do not animate long tables.",
+  "prompt": "Build a code lookup table for documentation. Card: white, 1136px wide, 32px radius, 32px padding, 1px #f3f4f6 border, very light shadow. Header: a pill, a 36/40 bold Space Grotesk heading, an 18/32 #4b5563 description limited to 900px, and a small outlined button at top right to the official source. Under it a search field that filters codes and messages and shows the number of matches. Table: full width, two columns. Header row 45px, 14px semibold, sticky 80px from the top on white. Body rows 53px with 1px #f3f4f6 hairlines. The first cell is a row header, 96px wide with 16px side padding, filled with a 50-level tint and set in 14px semibold monospace in the 700 level of the same hue, for example #c2410c on #fff7ed; the filled cells form one continuous vertical band. The second cell is 14px/20px #374151. Use a different hue per table section: orange, violet, cyan, green. Give every row an id equal to its code, and highlight the row when linked. No reveal animation and no row hover. At 390px card padding is 16px, the code column 72px, messages wrap. Render rows in blocks with content-visibility auto.",
+  "checks": [
+   "The tint forms an unbroken vertical band",
+   "A link with a row id scrolls below the sticky headers",
+   "Filtering by code or word shows the match count",
+   "Code cells are row headers",
+   "At 390px there is no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs/error-codes",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-country-rates-zebra-sticky-head",
+  "name": "Long country rate table with a sticky head, zebra rows and requirement links",
+  "category": "data-table",
+  "styles": [
+   "data-dense",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "js-vanilla"
+  ],
+  "industries": [
+   "telecom",
+   "travel-logistics",
+   "finance-lending",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "internal-tool",
+   "docs",
+   "erp"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "public price list with more than 100 rows",
+   "tariff, shipping zone or fee tables"
+  ],
+  "avoid_when": "Avoid without a search or a letter index; 162 rows in one scroll are slow to use.",
+  "purpose": "Publishes every price openly, in one page that search engines can read.",
+  "anatomy": "Breadcrumb, light serif title, one line, a small bordered sign-up strip, then the table: country, prefix, message support, number type, price per minute, price per month and a link for legal requirements. Rows of one country follow each other, one per number type.",
+  "layout": "Table 1279px wide, 162 rows of 44px on a #f5f5f5 ground; the block is 13194px high. Head sticks at top 86px, directly under the floating header. All columns are centred.",
+  "typography_color": "Cells: neutral sans 15px weight 400 #212529, head 15px bold. Links #2ea3f2. Title light serif 40px/40px. Rows alternate white and #f5f5f5.",
+  "spacing": "Borders 1px #eeeeee. Cell height 44px, padding about 10px.",
+  "motion": "Static. A spinner (1s linear) and a 500ms fade are used while the table loads.",
+  "hover": "No row hover was measured.",
+  "responsive": "At 390px the block is 16787px high and stays a table; check it for sideways scroll and pin the first column.",
+  "implementation": "Print the table on the server and use content-visibility auto on groups of rows. Sticky head cells need an opaque ground and a z-index under the site header. Improve on the source: add a search field, a number type filter and right-aligned numbers. Group rows of one country with rowspan or a bold first row.",
+  "libraries": [],
+  "customize": "Columns and zebra tone are free. Keep the sticky head offset equal to the header height and one unit per column, printed in the head.",
+  "a11y_perf": "Link text such as \"view requirements\" repeats over 100 times; add the country in hidden text. #2ea3f2 on white is under 3:1, use a darker blue. Load requirements in a dialog on demand.",
+  "prompt": "Build a public rate table page in a 1280px container on #f5f5f5. Top: breadcrumb, light serif title 40px, one line that explains the unit and the update date. Then a tool row: a search field for the country, three filter pills for the type and a result count. Then one table with a sticky head at top 86px (the height of the fixed site header), head cells white and opaque, 15px bold, with the unit in each head. Columns: country (left-aligned, bold), prefix, message support (yes or a dash), type, price per minute, price per month (numbers right-aligned with tabular figures) and requirements. Rows are 44px high, 15px #212529, 1px #eeeeee rules, alternating white and #f5f5f5. Rows of one country are grouped: the country name is printed once and spans its types. The requirements cell holds a link in #0b66b5 that opens a dialog; add the country name to its accessible text. Filtering hides rows at once and updates the count; an empty result shows a short line and a reset link. Render all rows on the server so the page works without scripts. At 390px pin the country column, hide the prefix, and let the rest of the table scroll inside its own box, not the page.",
+  "checks": [
+   "The head stays visible under the site header during the whole scroll",
+   "Numbers align at the decimal point",
+   "Search narrows 160 rows without a page load",
+   "At 390px only the table box scrolls sideways",
+   "Every requirements link names its country"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/global-number-charges",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-deadline-rows-in-card",
+  "name": "Compliance list with a right-aligned deadline per row",
+  "category": "data-table",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "tax-compliance",
+   "finance-lending",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Yearly filings after a registration",
+   "Upcoming tasks or renewals in a client portal"
+  ],
+  "avoid_when": "Avoid when users must sort or filter by date; use a real table with controls.",
+  "purpose": "Answers two questions per line, what and by when, with the date always in the same place.",
+  "anatomy": "A white card with a heading and a stack of pale rows. Each row has a bold name at the left, a coloured deadline at the right and one grey line below the name. A tinted note with a bold lead closes the list, for an exemption or a relief. A penalties list appears to use the same row, with the offence at the left, the fine at the right and the consequence below; this is inferred from the text order, because a popup covered it.",
+  "layout": "Card 800px wide, 572px tall for four rows and a note. Rows are 736px wide and about 84px tall with a 12px gap.",
+  "typography_color": "Heading: Plus Jakarta Sans 24px/32px bold #111827. Name 16px semibold #111827. Deadline 14px medium in the page hue, for example #7e22ce. Detail 14px/20px #4b5563. Note 14px #166534 on #f0fdf4.",
+  "spacing": "Card padding 32px, radius 16px. Rows: padding 16px, radius 12px, background #f9fafb. Note: padding 12px, radius 8px, border 1px #dcfce7.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "Card padding is 16px at 390px. Let the deadline drop under the name when both do not fit, still in its colour.",
+  "implementation": "A description list or a table with two visible columns. A flex row with wrap and a 16px gap lets the date drop by itself. In a portal add a status colour for overdue items.",
+  "libraries": [],
+  "customize": "Change the accent hue and the note. Keep the deadline on the right edge and in one colour for all rows.",
+  "a11y_perf": "Use time elements where a real date exists. Do not show lateness by colour alone.",
+  "prompt": "Build a compliance list in a white card 800px wide with 32px padding, 16px radius and shadow 0 10px 15px -3px rgba(0,0,0,0.1). Heading 24px/32px bold in #111827. Below it stack [four] rows, 12px apart. Each row has a #f9fafb background, 16px padding and 12px radius. The first line is a flex row with space between and wrapping: [filing name] at 16px semibold in #111827 on the left and [deadline] at 14px medium in #7e22ce on the right, at least 16px apart. The second line is one sentence at 14px/20px in #4b5563. After the rows add a note with #f0fdf4 background, 1px #dcfce7 border, 8px radius, 12px padding and 14px/20px text in #166534, starting with a bold lead word such as [Relief:]. Provide a portal version of the row: add a 10px status dot and a text status before the deadline, amber #b45309 for due within 30 days and red #b91c1c for overdue, and a link that opens the task; the row background becomes #f3f4f6 on hover over 150ms. At 390px use 16px card padding and let the deadline move under the name when space is short. No other motion. Sort rows by the next due date and use time elements for real dates.",
+  "checks": [
+   "Deadlines share one right edge at 1440px",
+   "At 390px no deadline is cut",
+   "Overdue items are marked with text as well as colour",
+   "Rows are ordered by due date"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-explainer-accent-head-tinted-first-column",
+  "name": "Explainer table with a solid accent head and a tinted first column",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "blog",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "types of a thing, what each is and what it means for the reader",
+   "short feature explanation with a reason column"
+  ],
+  "avoid_when": "Avoid for more than about eight rows or for numbers that must be sorted.",
+  "purpose": "Explains three to five options in full sentences, in a form that search engines and assistants can quote.",
+  "anatomy": "Centred serif title and one line. Rounded table with a solid accent head row, three columns (name, what it is, what it means for you), hairline rows, and a first column with bold names on a pale tint.",
+  "layout": "Table 1278px wide in a 1280px container. Columns about 24%, 30% and 46%. Rows 57px for one line and 81px for two lines. Section padding 30 to 54px.",
+  "typography_color": "Head: about 14.5px medium white on #de6c33. First column 14.5px medium black on about #fff8f4. Text about 14.5px/24px in dark grey. Title: serif 42px/50px, black. Rules 1px in a pale warm grey.",
+  "spacing": "Cell padding about 16px 22px. Outer radius about 12px with a very soft shadow.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the table rows change to block layout, so every row becomes a stacked group: name, then the two texts. The section grows from 634 to 1282px in height. The title is 28px/36px.",
+  "implementation": "Real table markup with th scope for head and first column. On phones set tr and td to display block, hide the head visually and print each column name before its cell from a data-label attribute. Display block removes table semantics in some browsers, so restore them with role attributes.",
+  "libraries": [],
+  "customize": "Accent and column count (two to four) are free. Keep the bold tinted first column and full-sentence cells.",
+  "a11y_perf": "White 14.5px text on #de6c33 is about 3.3:1; darken the head. Use a caption that repeats the title. Clip the rounded corners on a wrapper, not on the table.",
+  "prompt": "Build an explainer table for a marketing page. Above it centre a serif title 42px/50px, black, and one line of 18px text. The table is as wide as a 1280px container, with 12px rounded outer corners and a very soft shadow. Head row: solid accent (#b9501f so that white text passes contrast), 14.5px medium white, left-aligned, 16px by 22px cell padding. Three columns at 24%, 30% and 46%: the name of the option, what it is, and what it means for the reader. Four to six rows with 1px pale grey rules. The first column has 14.5px medium black text on a pale tint of the accent (#fff8f4); the other cells use 14.5px/24px dark grey sentences of one or two lines. Rows are 57px high for one line and about 81px for two. No hover and no motion. At 390px turn each row into a stacked card-like group: the option name on the tint, then each text with its column name as a small grey label above it; hide the head row visually but keep it for screen readers; set the title at 28px/36px. Use a caption, th scope attributes for head and first column, and keep table roles when the display changes to block.",
+  "checks": [
+   "The first column cells are row headers in the markup",
+   "White head text passes 4.5:1",
+   "At 390px each text shows its column name",
+   "The table never scrolls sideways at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/business-phone-system",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/comparison/kixie-alternative",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/international-phone-number",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-people-leaderboards-metric-chips-follow",
+  "name": "Two people leaderboards with metric chips and an action or score per row",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "data-dense"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "gaming",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "mobile-app",
+   "dashboard",
+   "game",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "top creators and top members of a community",
+   "sales or support team leaderboards"
+  ],
+  "avoid_when": "Avoid where public ranking of people is sensitive, for example staff performance without consent.",
+  "purpose": "Ranks people by several measures without several tables, and lets visitors act on a row at once.",
+  "anatomy": "Two equal cards. Head with icon tile, scope line and serif title. A row of small filter chips, the active one black. Ten rows: medal disc, round avatar with initials, name with verified tick, one line of facts, and at the right either a black Follow pill (creators) or a serif score over a tiny unit (members).",
+  "layout": "Two columns of about 590px with a 20px gap, 832px high. Inner row width 548px, row height 68px, gap 12px.",
+  "typography_color": "Chips 11px/16.5px sans weight 600, active #ffffff on #0a0a0a. Name 14px weight 600 #0a0a0a. Facts 12px #444748. Follow pill 10px uppercase weight 700 white on #0a0a0a. Tick #1e80ff. Initials on gradient discs or on beige #f5ede2.",
+  "spacing": "Chips padding 4px 12px, radius 9999px, 1px border, 27px high. Row padding 12px 0 with hairlines. Avatars about 44px.",
+  "motion": "Static; colour changes 150ms.",
+  "hover": "No row hover was measured on these cards. Chips and Follow pills declare a 150ms colour change.",
+  "responsive": "At 390px the cards stack. Give the chip row sideways scrolling or let it wrap, since five chips do not fit in one line.",
+  "implementation": "Chips are tabs that change the sort key; fetch each list once and keep it. The scope line in the head must change with the chip. Reserve the row height while loading. Follow is a toggle with an instant local change and a rollback on error; ask guests to sign in and return them to the same row.",
+  "libraries": [],
+  "customize": "Change measures and row action. Use one action type per card. Keep ten rows and the same height in both cards.",
+  "a11y_perf": "Use tab roles with arrow keys, and give each Follow button the name of the person. Pills under 30px high need extra touch padding on phones.",
+  "prompt": "Build two equal leaderboard cards side by side, about 590px each with a 20px gap, white, radius 12px, 1px #e5e5e5 border. Head: a 36px beige icon tile, a 10px uppercase line that names the current measure, a 22px serif title. Under it a row of chips: 11px weight 600, 27px high, padding 4px 12px, fully round, 1px border; the active chip is #0a0a0a with white text. Then ten rows of 68px with hairlines: a 28px rank disc (gold, silver and bronze for the first three, grey after), a 44px round avatar with initials, a flexible column with a 14px weight 600 name plus an optional tick and a 12px facts line, and one element at the right. In the first card that is a small black Follow pill; in the second a serif score over a 10px uppercase unit. Pressing a chip changes the order, the facts line and the head line without changing the card height. Follow switches to a quiet Following state at once and rolls back on error. At 390px stack the cards, let the chips scroll sideways inside the card, and make the Follow target 44px high. Chips and pills change colour in 150ms on hover.",
+  "checks": [
+   "Changing a chip does not change the card height",
+   "The head line always names the active measure",
+   "Follow buttons include the person name for screen readers"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-public-register-file-size-download",
+  "name": "Dense public register table with filter row and file-size downloads",
+  "category": "data-table",
+  "styles": [
+   "data-dense",
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "filter",
+   "pagination",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "government",
+   "tax-compliance",
+   "finance-lending",
+   "infrastructure"
+  ],
+  "project_types": [
+   "internal-tool",
+   "dashboard",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "searchable registers of notices, tenders or circulars",
+   "document archives where each row is one file",
+   "records people cite by an official number"
+  ],
+  "avoid_when": "Avoid copying the look of the source: full black cell borders, a glossy image button, serif sizes in one column and centred filters make it harder to scan. Keep its data model and use the fixes in this record.",
+  "purpose": "Lets a visitor narrow thousands of official documents by type, section and year, then read who issued each one, when, and how large the file is before downloading.",
+  "anatomy": "Panel title bar, one filter row (category, section, year) with a submit button, a result count on the left and print or export icons on the right, then the table: serial number, organisation, department, office, subject, category, section, issue date, publish date, document number, and a download cell with file icon and size.",
+  "layout": "Panel about 1476px wide in a 1500px capture. Eleven columns with about these widths: number 73, organisation 175, department 147, office 146, subject 313, category 68, section 102, issue date 117, publish date 117, document number 117, download 88. Row heights about 38px for two lines, up to about 66px for four. Subject gets the most room and wraps fully; dates and numbers are centred.",
+  "typography_color": "Source: Arial-like sans about 13px black, bold about 14px headers on pale blue #aed8e4, rows alternate #eaeaea and #d2d2d2, 1px black borders. Recommended: system sans 14px/20px #1f2933, headers 12px semibold #46555f on #eef5f8, white rows with a 1px #e3e8ec bottom rule, tabular figures for dates and numbers.",
+  "spacing": "Source cell padding about 4px. Recommended: 12px side and 10px vertical padding, panel radius 12px, filter controls 40px tall with 12px gaps.",
+  "motion": "Static.",
+  "hover": "No hover change measured. Suggested: row fill #f5f9fb, no movement.",
+  "responsive": "Phone layout not captured; eleven columns cannot fit. Suggested at 390px: each row becomes a card with subject as title, issuer line, one meta line for section and dates, document number, and a full-width download button with the size.",
+  "implementation": "Use a real table with a caption, a sticky header and a sticky subject column. Merge organisation, department and office into one cell with two lines, and drop columns that repeat the active filter. Filter through URL parameters so results can be shared, apply on change and keep a submit button only as a fallback without script. Page on the server with 50 rows. Format the download as one link, for example \"PDF, 0.5 MB\", named after the subject.",
+  "libraries": [],
+  "customize": "Columns and filters are free. Keep the total count, the full subject text, both dates and the file size, which are what register users look for.",
+  "a11y_perf": "Set scope on headers and a caption with the active filters. The link name must include the subject, not only the size. Announce the new result count after filtering. Never load thousands of rows at once. Give print its own stylesheet instead of an icon that opens a popup.",
+  "prompt": "Build a public document register. Panel max width 1476px, white, radius 12px, 1px border #e3e8ec. Header: 20px semibold title, then a left-aligned filter row with 40px selects for category, section and year, plus a search field; changes apply at once and update the URL. Below: the result count on the left in 14px semibold, and CSV and print buttons on the right. Table with a sticky header: 12px semibold #46555f on #eef5f8. Columns: number 56px, issuer 260px (organisation in semibold with department and office on a second grey line), subject flexible with at least 313px and never cut, section 110px, issued 110px, published 110px, document number 150px in tabular figures with a copy icon, and file 110px. Body text 14px/20px #1f2933, 10px by 12px padding, 1px #e3e8ec rule between rows, no vertical lines. The file cell is one link with a file icon and text such as \"PDF, 0.5 MB\", with an accessible name that includes the subject. Row hover #f5f9fb. Hide a column when a filter makes every value the same. 50 rows per page with first, previous, next, last and a page field. States: skeleton rows while loading, a clear \"no documents match\" message with a reset button, and an error with retry. At 390px show cards: subject 16px semibold, issuer, dates, number and a 44px download button with the size. No motion.",
+  "checks": [
+   "Filters are stored in the URL and survive a reload",
+   "Every download link name contains the subject and the size",
+   "The header stays visible while rows scroll",
+   "At 390px rows are cards and the page does not scroll sideways",
+   "The result count changes when a filter changes"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:public-document-register",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "data-table-ranking-cards-medal-discs-metric-right",
+  "name": "Full ranking page: three top-ten cards with medal discs and right-aligned figures",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "editorial",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "gaming"
+  ],
+  "project_types": [
+   "mobile-app",
+   "dashboard",
+   "ecommerce",
+   "game"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "reading, music or app charts",
+   "game or sales leaderboards",
+   "top items by three measures"
+  ],
+  "avoid_when": "Avoid when the measure is often zero; a column of zeros should be hidden until there is data.",
+  "purpose": "Compares three different rankings side by side while each list stays easy to read on its own.",
+  "anatomy": "Page head with small label, large serif title and a two-line intro. Then three white cards on a warm tint. Card head: icon in a small beige tile, a tiny uppercase scope line and a serif title. Ten rows split by hairlines: disc with rank, cover, name and byline, and at the far right a serif figure over a tiny uppercase unit.",
+  "layout": "1200px width, three columns with a 20px gap. Cards about 387 by 990px, inner row width 345px, rows 88px high. Page head 182px.",
+  "typography_color": "Title 56px/61.6px serif weight 400, tracking -1.1px. Intro about 20px serif. Card title 22px/27.5px serif. Scope 10px/15px sans weight 600, tracking 1.8px, #444748. Name 14px weight 600. Byline 12px #444748. Figure 18px serif, unit 10px. Discs: gold #c2a878, silver about #d4d4d4, bronze about #c98a55, others #f5f5f5. Page tint about #f8f4f1.",
+  "spacing": "Cards radius 12px, border 1px rgba(230,230,230,0.8), light shadow 0 1px 0 rgba(10,10,10,0.04). Row lines 1px rgba(230,230,230,0.7). Row padding 12px 0. Disc about 28px. Cover about 45 by 64px, radius 4px.",
+  "motion": "Static.",
+  "hover": "Row background goes from clear to #fafafa in 150ms.",
+  "responsive": "At 390px cards stack in one column and names are cut with an ellipsis so the figure stays on the line; title 40px/44px. Page height 6534px.",
+  "implementation": "Ordered list with a grid row: disc, cover, text, figure. Text column needs min-width 0 for the ellipsis. Use tabular numbers and a number formatter for thousands. On phones a segmented switch between the three cards would cut the long scroll.",
+  "libraries": [],
+  "customize": "Change measures, icons and tint. Keep the figure column right-aligned and the medal colours for places 1 to 3 only.",
+  "a11y_perf": "Show the rank as text in the disc and keep dark text on gold. Each row is one link with name, author and figure. Lazy load covers after the first five.",
+  "prompt": "Build a ranking page on a warm tint #f8f4f1, 1200px wide. Head: a 12px uppercase label, a serif title at 56px weight 400 with 62px line height, and a 20px serif intro of two lines. Below, three white cards in equal columns with a 20px gap, radius 12px, 1px rgba(230,230,230,0.8) border. Card head: a 36px beige tile with an icon, a 10px uppercase scope line with 1.8px tracking, and a 22px serif title. Then an ordered list of ten rows, 88px high, split by hairlines. Row grid: a 28px disc with the rank, a 45 by 64px cover with radius 4px, a flexible text column with a 14px weight 600 name and a 12px byline, and a right-aligned figure in 18px serif over a 10px uppercase unit. Discs for places 1, 2 and 3 are gold #c2a878, silver #d4d4d4 and bronze #c98a55; the rest are #f5f5f5. Clamp names to one line with an ellipsis so figures never wrap. The row is one link; hover sets #fafafa in 150ms. At 390px use a 40px title and one card per row, or a three-part switch that shows one card at a time. Hide a card whose figures are all zero.",
+  "checks": [
+   "Figures share one right edge in every card",
+   "A long name is cut before it touches the figure",
+   "Only the first three discs use medal colours"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-route-legs-with-numbered-map-to-phone-list",
+  "name": "Numbered route map over a leg table that becomes a labelled list on phones",
+  "category": "data-table",
+  "styles": [
+   "dark",
+   "data-dense",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg",
+   "html-native",
+   "css"
+  ],
+  "industries": [
+   "gaming",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "game",
+   "docs",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "level walkthrough",
+   "walking tour with stops",
+   "delivery or bus route explained in words"
+  ],
+  "avoid_when": "Avoid when a real map with streets is needed; this drawing only shows order and shape.",
+  "purpose": "Joins picture and instructions: the numbers in the drawing are the same numbers as in the table.",
+  "anatomy": "Section heading, a wide map panel with every checkpoint numbered in a ring on the route line, one short overview paragraph, then a table with leg name, checkpoint range and directions. Start and finish rings are filled.",
+  "layout": "860px column. Map panel full width, about 340px high. Table columns about 145px, 130px and the rest.",
+  "typography_color": "Heading 44px/41.8px italic condensed weight 800. Table head 18px weight 700 #ffcb70 on #342f4b. First column 18px weight 700 #fff2dc. Directions 18px/29.7px weight 500 #d6d2e8. Ring numbers: system font about 15px weight 600. Rows #211f36.",
+  "spacing": "Panel and table radius 12px, border 1px rgba(255,255,255,0.11). Cell padding about 16px. Row hairlines rgba(255,255,255,0.11).",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the head row disappears. Each leg becomes a block: name at the left, a short prefix plus range at the right in the accent, then the directions below at full width. The map keeps all numbers and scales down to about 358px wide.",
+  "implementation": "Keep one real table. Under the breakpoint set rows to grid with two columns, let the directions cell span both, and add the short prefix through a pseudo element from a data attribute. Restore table roles with explicit role attributes, since changing display can drop them in some browsers. Generate the SVG from the same data as the rows.",
+  "libraries": [],
+  "customize": "Any number of legs. Keep the same numbering in drawing and table, and keep one colour per route across the whole site.",
+  "a11y_perf": "Ring labels at phone scale get small; keep them at 10px or more by scaling the rings up in the phone viewBox. The table holds all information, so the drawing can be marked as decorative or given a one-line name.",
+  "prompt": "Build a route walkthrough in an 860px column on #141326. First a map panel, full width, about 340px high, #17152b with a faint square grid, radius 12px, 1px rgba(255,255,255,0.11). In it an inline SVG polyline in #ffcb70, 5px wide, with a numbered ring at each checkpoint; the first and last rings are filled. Then one 18px paragraph in #d6d2e8. Then a table with three columns: leg name (145px, 18px weight 700, #fff2dc), checkpoint range (130px) and directions (rest, 18px with 30px line height). Head row on #342f4b with #ffcb70 labels; body rows on #211f36 with hairlines; table radius 12px, cell padding 16px. The ranges must match the ring numbers. Below 720px hide the head row and turn every row into a block: name left, a short prefix plus range right in the accent colour, directions below across the full width. Keep table semantics with explicit roles. Scale the map to the column and keep ring numbers readable at 390px. No motion and no hover state are needed.",
+  "checks": [
+   "Every range in the table exists as ring numbers in the map",
+   "At 390px no table cell is cut and there is no sideways scroll",
+   "A screen reader still announces rows and cells at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/time-trial",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-score-bands-with-weighted-factors",
+  "name": "Score meaning table followed by a list of factors with their point weight",
+  "category": "data-table",
+  "styles": [
+   "corporate",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "explaining a credit, risk or health score under a calculator",
+   "making an estimate method open"
+  ],
+  "avoid_when": "Avoid when the weights are not the ones the tool uses; the two must come from the same data.",
+  "purpose": "Tells users what a score means and how it was worked out, which makes the tool believable.",
+  "anatomy": "Heading and a short text with one bold rule. Table: band, risk level, meaning. Next section: heading, text, then a bordered list; each row has a bold factor, a grey description and the maximum points at the right. A plain improvement list follows.",
+  "layout": "Width 1104px. Table rows 41px high, three rows. Factor list: five rows of 65px in one bordered box. Sections 40px apart.",
+  "typography_color": "Headings Inter 24px/32px weight 900 #0f172b, text 16px/26px #314158. Factor 14px weight 700, description 14px #62748e, points 14px weight 700 #0a5468. Table header fill #e3f1f7.",
+  "spacing": "Rows 12px 14px padding, 1px #e2e8f0 lines, 12px radius on the box.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px headings are 20px/28px; the table section is 494px and the factor section 599px high, both without sideways page scroll.",
+  "implementation": "Render both from the same scoring config that the calculator uses. Table with scope attributes; factors as a definition list with the points as the last cell. Highlight the visitor's own band after a result.",
+  "libraries": [],
+  "customize": "Bands, factors and unit. Keep the direction of the scale stated in bold, because low can be good.",
+  "a11y_perf": "Do not show risk by colour only. Keep the points in the same row element as the factor for screen readers.",
+  "prompt": "Build two explainer blocks under a score tool, both 1104px wide, 40px apart.\n\nBlock one, \"{What the score means}\": h2 24px/32px weight 900 #0f172b; one paragraph 16px/26px #314158 that states the range and, in bold, whether a lower or higher value is better. Then a table: 1px #e2e8f0 border, 12px radius, header row #e3f1f7 with 14px weight 700 #0a5468 text, columns {band}, {level}, {what it means}, rows 41px high, 14px text, bands in weight 700.\n\nBlock two, \"{How the score is worked out}\": h2, one paragraph on the method and on events that set a floor. Then one bordered box, 12px radius, with a row for each factor: 12px 14px padding, 1px #e2e8f0 line between rows, flex with space between. Left: factor name 14px weight 700, description 14px #62748e below. Right: \"up to {n}\" in 14px weight 700 #0a5468 with tabular numerals, no wrapping.\n\nBoth blocks read from the scoring data of the tool, so changes appear in one place. When the visitor has a result, tint their band row with #e3f1f7 and add the text \"{Your estimate}\" in the first cell; also list the points they received beside each maximum.\n\nAt 390px: h2 20px/28px; the table keeps three columns with 13px text and wraps; factor rows keep the points at the right. No animation.",
+  "checks": [
+   "The weights shown equal the weights in the calculator code",
+   "The direction of the scale is stated in words",
+   "The visitor band is marked with text and tint",
+   "At 390px points stay on the same row as their factor"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/cibil-msme-rank-calculator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-three-mini-charts-slanted-black-label",
+  "name": "Three compact top-five lists under black labels with a slanted gold tail",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "editorial",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "most read, trending and top rated on a home page",
+   "bestseller preview that leads to a full ranking"
+  ],
+  "avoid_when": "Avoid when the three lists hold almost the same items; repetition makes the block look broken.",
+  "purpose": "Shows what is popular in three senses in a small space and leads to the full ranking.",
+  "anatomy": "Section title, then three columns. Each column head has a black label with white text and a slanted gold block attached to its right side, and a View all link at the far right. Five rows follow: tiny cover, two-digit rank, name, and a line with category and rating.",
+  "layout": "Three columns of 384px with a 24px gap in a 1200px inner width. Column block 392px high, rows about 72px. Cover about 34 by 50px.",
+  "typography_color": "Section title 32px serif weight 500. Label about 16px sans weight 700 #ffffff on #000000, tail #c2a878. Rank 12px weight 700, a different hue for places 1 to 3 (teal, orange, rose) and one grey-blue for the rest. Name 15px weight 600 #0a0a0a. Meta 14px #444748 with a small star.",
+  "spacing": "About 12px between cover, rank and name. Label padding about 4px 12px. No row lines and no card border.",
+  "motion": "Static.",
+  "hover": "No before and after was captured. Links declare a 150ms colour change and covers a 300ms transform.",
+  "responsive": "At 390px the columns stack with 24px between them, each full width at 358px; section 1290px high.",
+  "implementation": "Use an ordered list per column. Draw the tail as a skewed pseudo element. Keep ranks in tabular numbers with a leading zero so names line up. Load all three lists with the page.",
+  "libraries": [],
+  "customize": "Change label names and the tail colour. Keep five rows in every column and the same row height.",
+  "a11y_perf": "The rank must be text, not only colour. The rank hues at 12px need at least 4.5:1 on white; darken the orange. Lazy load the tiny covers at about 80px wide.",
+  "prompt": "Build a three-column popularity block in a 1200px width: section title in serif 32px, then three columns of 384px with a 24px gap. Column head: a black label with white 16px bold text and 4px 12px padding, joined at its right side by a slanted #c2a878 block about 14px wide, made with a skewed pseudo element; at the far right a 12px uppercase View all link with an underline. Under it an ordered list of five rows, each about 72px high and one link: a 34 by 50px cover with radius 2px, a two-digit rank at 12px weight 700 in tabular numbers, then the name at 15px weight 600 and a second line at 14px in #444748 with category and star rating. Colour the ranks 1, 2 and 3 with three separate hues that pass 4.5:1 on white, and all others with one neutral. Use no row lines and no card box. Clamp names to one line. At 390px stack the three lists in one column with 24px between them and keep the same rows. Hover changes the name colour only, in 150ms.",
+  "checks": [
+   "All three columns have five rows and equal height",
+   "Ranks line up in one vertical edge",
+   "At 390px each list is full width with its own View all link"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "data-table-two-column-document-rows-view-pill",
+  "name": "Two-column document table with an outlined view button in every row",
+  "category": "data-table",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "internal-tool",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "document checklists per scheme, service or product",
+   "short lists of downloads"
+  ],
+  "avoid_when": "Avoid with more than about 12 rows without a search field, or when each row needs more than one fact.",
+  "purpose": "Lets a visitor find one name and open its document list in one step.",
+  "anatomy": "Large white card with heading and one line of text. Inside, a framed table: tinted head row with two spaced uppercase labels, then rows with a bold name at the left and a small outlined view button with an eye icon at the right.",
+  "layout": "Section 1440 x 625px with 20px 16px padding. Table about 1284px wide, four rows of 75px. View button 88 x 34px, aligned right.",
+  "typography_color": "Heading neue-grotesque 36px/40px weight 800 #1e2939, line 18px/28px weight 300 #6a7282. Button label 10px/15px weight 700 tracking 1.5px uppercase, teal #009689.",
+  "spacing": "Outer card radius about 32px, table radius about 16px. Button 8px 16px padding, 12px radius, 1px #e5e7eb border, light shadow. Very light lines between rows.",
+  "motion": "Static. Row fill and button change over 150ms.",
+  "hover": "Rows take a light grey fill by rule; the state was not measured.",
+  "responsive": "At 390px the table keeps both columns, the heading is 24px/32px and centred, and the section is 640px high.",
+  "implementation": "A semantic table with the name as row header. The view button opens a dialog or a details row with the list. Put the document name in the accessible label of each button, because twenty links called \"view\" are useless in a list.",
+  "libraries": [],
+  "customize": "Accent, row height from 56 to 75px, button word. Keep two columns and one action.",
+  "a11y_perf": "Raise the 10px label to 12px. Give the button a 44px target on phones. Do not rely on the row hover to show that something opens.",
+  "prompt": "Build a document list block. Outer card: max-width 1400px, white, 32px radius, 1px #f3f4f6 border, 56px padding (20px on phones). Heading in a grotesque, 36px/40px weight 800 #1e2939: \"{Documents you need}\". One line below in 18px/28px #4a5565.\n\n32px lower, a table in a frame with 16px radius, 1px #e5e7eb border and overflow hidden. Head row: #f9fafb fill, 56px high, 32px side padding, two labels in 12px weight 700 uppercase with 1.5px tracking in #6a7282: \"{Name}\" at the left and \"{Documents}\" at the right.\n\nBody rows: 75px high, 32px side padding, 1px #f3f4f6 line between rows. Left cell is a row header in 16px weight 600 #1e2939. Right cell holds one button aligned right: 34px high, 16px side padding, 12px radius, white, 1px #e5e7eb border, light shadow, a 14px eye icon and the word \"{View}\" in 12px weight 700 with 1px tracking in #00786f. Its accessible name is \"View documents for {name}\".\n\nHover: row fill #f9fafb and button border #00786f, 150ms. Focus-visible: 2px #00786f outline on the button.\n\nPressing the button opens a native dialog, 560px wide, with the name as title, a checklist of documents, the date of the last check and a print link. Focus returns to the button on close.\n\nAt 390px: keep two columns, 16px side padding, rows 64px high, button 44px high, heading 24px/32px centred. No other motion.",
+  "checks": [
+   "Every button has a unique accessible name",
+   "Row names are row headers in the markup",
+   "At 390px both columns fit without sideways scroll",
+   "The button target is at least 44px high on phones"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/post",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-unit-availability-tower-grid",
+  "name": "Building as a grid of units with booked, held and free states",
+  "category": "data-table",
+  "styles": [
+   "dark",
+   "technical",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "coworking",
+   "events"
+  ],
+  "project_types": [
+   "real-estate",
+   "crm",
+   "booking-service",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "flat availability by floor in a sales tool",
+   "rooms, desks or seats by row"
+  ],
+  "avoid_when": "Avoid when units differ in size or position in ways buyers must see; use a floor plan.",
+  "purpose": "Shows the sales state of a whole tower at a glance and makes every unit one click away.",
+  "anatomy": "Rows are floors with the floor number at the left, top floor first. Columns are units. Each unit is a small button with a state: available, on hold or booked. A click selects a unit and shows its details beside the grid. A legend explains the states.",
+  "layout": "Grid of 18px plus four 56px columns with 4px gap; units 21px high; eight floors, so 32 buttons in about 260x200px. In the captured state 17 units were booked and 15 were available. On phones the columns are 18px plus 64px.",
+  "typography_color": "Booked: pale fill (about #f5f9fe at 85%) with no visible border, so sold units read as lit windows. Available: accent tint rgba(43,203,220,0.17) with a 1px accent border at 40%. The colour for a held unit could not be confirmed; use an orange tint. Floor numbers about 8px in the capture, raise to 11px.",
+  "spacing": "Unit radius 4px, 1px border, 4px gaps.",
+  "motion": "Background, border and shadow change over 0.5s cubic-bezier(0.4, 0, 0.2, 1) when a state changes.",
+  "hover": "A ring appears around the unit through box-shadow. Its final size was not captured, because the change was still in progress.",
+  "responsive": "At 390px the unit columns grow to 64px and the detail goes under the grid. The unit height should grow to at least 32px for touch.",
+  "implementation": "CSS grid with row headers. Each unit is a button whose label holds number and state. Poll or subscribe for updates and flash a changed unit once. Sizes and colours come from the measured grid and button styles; an intro cover hid the finished demo in the screenshots, so the detail card and legend are a recommendation.",
+  "libraries": [],
+  "customize": "Floors, units per floor, states and colours. Keep the top floor at the top and equal cells.",
+  "a11y_perf": "Use the grid pattern with arrow keys and one tab stop. Show state by fill, border and an icon or letter, not by colour only.",
+  "prompt": "Build a unit availability grid for a residential tower. Use a CSS grid with five columns: 18px for the floor number and four unit columns of 56px, 4px gaps, eight rows with the top floor first. Every unit is a button, 21px high in a marketing demo and at least 32px in a real tool or on touch screens, with 4px radius and a 1px border. States: available has an accent tint rgba(43,203,220,0.17) with a 1px accent border at 40%; on hold has an orange tint and a dashed border; booked has a pale #f5f9fe fill at 85% with dark text, like a lit window. Show the unit number inside when the cell is at least 40px wide. Hover and focus add a 2px ring. A click selects a unit, draws a white ring and fills a detail card beside the grid with unit number, floor, size, price, state and two actions: hold and book. State changes fade over 500ms cubic-bezier(.4,0,.2,1). Add a legend with counts per state. Use the grid pattern: one tab stop, arrow keys to move, Enter to select; each label reads like \"B-803, available\". At 390px unit columns grow to 64px and the card moves below. Do not rely on colour only.",
+  "checks": [
+   "Every unit label contains number and state",
+   "Arrow keys move through floors and units",
+   "States differ without colour",
+   "Touch height is at least 32px on phones"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "endpoint-row-list-method-path-category",
+  "name": "Full-width endpoint rows with method badge, path and category pill",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "framer-motion"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "API with about ten operations",
+   "changelog or job list with a tag at the right"
+  ],
+  "avoid_when": "Avoid above about 15 rows; 80px rows with gaps become too long to scan.",
+  "purpose": "Presents a small API as a readable index where method, path, meaning and group align in the same places.",
+  "anatomy": "Tinted note box explaining the first call, then a stack of row cards. Row: outlined method badge, bold monospace path, description pushed to the right, grey category pill at the end. A text link to the full reference closes the list.",
+  "layout": "One column 1136px wide; rows 80px tall with a 16px gap. Section 1557px tall for ten rows, 96px padding.",
+  "typography_color": "Path monospace about 14px 600 #111827. Description Manrope 14px #6b7280. Badge 12px 700: GET green on #d1fae5, POST blue on #dbeafe. Pill 12px #4b5563 on #f3f4f6.",
+  "spacing": "Row 24px padding, 16px radius, 1px solid #f3f4f6. Badge about 8px radius with a 1px border. Note box about 16px padding, 12px radius, #ecfdf5 fill with a green border.",
+  "motion": "Rows appear one after another from opacity 0 as the list enters. Row transition 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Class rules set a green 200 border and a large shadow; the end values were not measured.",
+  "responsive": "At 390px each row stacks its parts and the ten rows take most of a 2882px section.",
+  "implementation": "Grid columns: 72px, 1fr, auto, auto. On phones switch to two lines: badge plus pill, then path and description. Make rows links to their reference entry.",
+  "libraries": [],
+  "customize": "Safe: accent, pill names. Keep the path as the darkest text and the fixed badge column.",
+  "a11y_perf": "If rows are links, the path and description form the name. Hold the stagger to the first six rows, since the captures show later rows still faint.",
+  "prompt": "Build an endpoint index as a list of row cards, one column, 1136px wide, 16px gap. Start with a note box: accent 50 fill, thin accent border, 12px radius, 16px padding, explaining which call comes first and which header to send, with inline code. Each row is a link: white, 1px #f3f4f6 border, 16px radius, 24px padding, 80px tall, laid out as a grid of 72px, 1fr, auto, auto with a 16px gap and centred items. Column one: a method badge, 12px bold, 8px radius, 1px border, GET #047857 on #d1fae5 or POST #1d4ed8 on #dbeafe. Column two: a 14px semibold monospace path in #111827. Column three: a 14px #6b7280 description, right-aligned. Column four: a small rounded #f3f4f6 pill with the group name. On hover and focus over 300ms the border takes the accent 200 colour and a soft large shadow appears. Reveal the first six rows in sequence, 60ms apart; later rows appear without delay. End with a centred text link and arrow to the full reference. At 390px each row uses two lines: badge and pill, then path, then description left-aligned. Skip the reveal under reduced motion.",
+  "checks": [
+   "Badges, paths and pills align vertically in all rows at 1440px",
+   "At 390px the path wraps inside the card",
+   "Each row is one focus stop",
+   "All ten rows are visible within one second of entering view"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "list-archive-rows-thumb-name-type-origin",
+  "name": "Quiet archive list: small photo, name, type, origin and an arrow on each row",
+  "category": "data-table",
+  "styles": [
+   "editorial",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "pets",
+   "real-estate",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "creative-portfolio",
+   "local-business",
+   "real-estate"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "sold or delivered items as proof",
+   "project index with three facts per entry"
+  ],
+  "avoid_when": "Avoid when rows need sorting by numbers or when the photo is the main reason to click.",
+  "purpose": "Lists many past items with equal weight and makes each one a way back to a similar enquiry.",
+  "anatomy": "Page head with a very large title left and text plus button right, a slow moving line of names, then full-width rows. A row: wide thumbnail, name, type and variant, origin, arrow at the far right. No header row and no visible lines.",
+  "layout": "List 1348px wide, 27 rows of 98px. Thumbnail about 102 x 66px, name after a 26px gap, type at about 45 percent and origin at about 81 percent of the width.",
+  "typography_color": "Page title General Sans 117px/110px 300, tracking -1.76px. Name 25px 500 #2b2420, type 17.95px #7a6758, origin 14px #7a6758. Page #f3f0ea.",
+  "spacing": "Row padding about 16px top and bottom, radius 0. List padding 110px above and 158px below.",
+  "motion": "Row background and padding change over 500ms, picture scale over 1s, both cubic-bezier(0.23, 1, 0.32, 1). The name line above moves by half its width in 70.4s, linear.",
+  "hover": "No measured values. The transitions show that the row shifts through its padding, takes a background tint, zooms its photo and moves its arrow.",
+  "responsive": "At 390px only thumbnail, name and arrow remain, rows about 85px high, list 2296px long. Type and origin are hidden.",
+  "implementation": "Use a list of links with a shared grid template so columns line up without a table. Keep the hidden facts in the accessible name on phones. Lazy-load thumbnails.",
+  "libraries": [],
+  "customize": "Facts and thumbnail ratio are free. Keep at most three text columns, one row height and the arrow column.",
+  "a11y_perf": "Raise the 14px origin text to at least 4.5 to 1 contrast. Pause the moving line on hover and focus and stop it under reduced motion.",
+  "prompt": "Build an archive list on #f3f0ea. Head: title [archive title] at 117px/110px weight 300, tracking -1.8px, colour #2b2420, at the left; at the right an 18px/28px text and a 52px dark button. Below the head let one line of names in 75px weight 300 #7a6758, separated by small brass dots, move slowly to the left, one full loop in about 70s linear. Then a list 1348px wide without lines or header. Each row is one link, 98px high, with a grid: thumbnail 102 x 66px, name in 25px weight 500, type and variant in 18px #7a6758 starting at 45 percent of the width, origin in 14px at 81 percent, and an arrow at the right edge. On hover or focus tint the row with #e6ded2, move its content 12px inwards through padding over 500ms cubic-bezier(0.23, 1, 0.32, 1), zoom the thumbnail to 1.05 over 1s and move the arrow 5px. At 390px show thumbnail, name and arrow only, rows 85px high, and keep type and origin in the accessible name. Pause the moving line on hover and stop it with reduced motion. Load thumbnails lazily.",
+  "checks": [
+   "Columns align across all rows",
+   "The whole row is clickable",
+   "At 390px names do not wrap under the arrow",
+   "The moving line can be paused"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "list-booking-cards-week-rail",
+  "name": "Booking card list with thumbnail, facts line and a next-seven-days rail",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "photo-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "filter",
+   "pagination"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "home-services",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "dashboard",
+   "booking-service",
+   "crm"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "hosts who handle a few bookings per day",
+   "bookings where the picture identifies the room or vehicle"
+  ],
+  "avoid_when": "Avoid above about 30 bookings a day; at about 205px per card a table shows five times more.",
+  "purpose": "Shows the facts a host checks for each booking and keeps the coming week in view beside the list.",
+  "anatomy": "Left list of cards: square thumbnail, name, reference with type, one line with date, time range with length and people, then price. Status chip top right, View details button bottom right. The first card, which is pending, has a blue outline; the others do not. Right rail: \"Next 7 days\" with a date-range badge and either entries or a one-line empty text.",
+  "layout": "List about 928px and rail about 451px with a 25px gap in a 1500px capture. Cards about 189px tall, 17px apart. Thumbnail about 82px, text starts about 123px from the card edge.",
+  "typography_color": "Name about 19px semibold #0b1220; reference about 15px and facts about 16px #64707d with 14px line icons; price about 17px medium #0b5cd6. Pending chip about #b45309 on #fefbea; confirmed about #14714c on #e9fbf2. Rail title about 19px semibold, badge about 13px bold.",
+  "spacing": "Card radius about 20px, padding about 25px, thumbnail radius about 8px. Outline on the pending card 1px blue, close to the action blue, with a faint blue shadow, others 1px #eceff4. Button about 53px tall, full radius.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured. The outline on the first card may be a hover, new or pending state; the still cannot tell.",
+  "responsive": "Phone layout not captured. Suggested: rail moves above the list as a horizontal strip under 1000px; at 390px the thumbnail is 56px and facts wrap to two lines.",
+  "implementation": "Build the facts line as an inline list that may wrap between items, never inside one. Omit empty parts: the capture shows two separators in a row where a customer name is missing. Compute the length from start and end. Group cards by day with sticky date headings when the list is long. The rail uses its own query, independent of the filters.",
+  "libraries": [],
+  "customize": "Facts and rail content can change. Keep status and action on the right edge and one outline style for \"needs your answer\". The cancelled chip tone in the prompt is an addition.",
+  "a11y_perf": "Each button name must include the booking reference. Use time elements. Serve thumbnails at 164px. The outline needs a text equivalent, which the pending chip gives.",
+  "prompt": "Build a bookings list with a week rail. Grid: minmax(0, 2fr) and minmax(300px, 1fr), 25px gap. Left: cards 17px apart, white, radius 20px, 1px border #eceff4, padding 20px. Card grid: 82px thumbnail (radius 8px, cover), fluid text, right column. Text: name 18px semibold; reference, customer and type 14px grey joined by middle dots, skipping empty values so no double dot appears; a facts line 15px grey with 14px icons for date, \"start - end (length)\" and people; price 17px medium #0b5cd6. Right column: status chip at the top (13px semibold, full radius; pending #b45309 on #fefbea, confirmed #14714c on #e9fbf2, cancelled #a3261b on #fdecea) and an outlined \"View details\" pill button, 40px tall, at the bottom. A booking that waits for the host has a 1px #0165ff border. When there are more than ten cards add sticky day headings. Right rail, sticky: title \"Next 7 days\" 18px semibold, a date-range badge, then compact rows with day, time and room; empty text \"No bookings this week\". The rail ignores the list filters. Show 20 cards and a \"Load more\" button. Under 1000px the rail becomes a horizontal strip above the list. At 390px: padding 16px, thumbnail 56px, facts wrap between items, button full width.",
+  "checks": [
+   "Missing customer or type never leaves a double separator",
+   "The facts line wraps between items only",
+   "Button names include the booking reference",
+   "At 390px the week overview comes before the list"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "list-day-agenda-time-column-status-pill",
+  "name": "Day agenda list with leading time column and dot status pill",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "travel-logistics",
+   "home-services",
+   "hospitality",
+   "coworking",
+   "crm-erp"
+  ],
+  "project_types": [
+   "crm",
+   "erp",
+   "dashboard",
+   "booking-service",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "trips, visits or appointments of the day",
+   "dashboard panel that links to a full bookings table"
+  ],
+  "avoid_when": "Avoid when users must compare several columns or sort; use a real table.",
+  "purpose": "Lets staff scan the day by start time and see the state of each job without opening it.",
+  "anatomy": "Panel header: title, count pill, text link to the full list. Rows: start time, then two lines (customer; route, unit and person joined with middle dots), then a status pill with a dot.",
+  "layout": "Panel about 692px wide in a 1500px capture. Three columns: time about 86px, fluid text, status aligned right. Rows about 61px, header about 46px, full-width dividers.",
+  "typography_color": "Time about 15px semibold dark green about #0f4a33. Customer about 15px medium near-black. Meta about 13px #5f6b64. Count pill about 12px on pale yellow #fcf0cc. Status: running text about #7a5208 on #fcf0cc with amber dot; done text about #4d5a53 on #ebeeeb with grey dot. Link about 15px medium green #0b6541.",
+  "spacing": "Side padding about 17px, row padding about 12px, line gap about 5px, pill about 23px tall with radius 6px and 8px side padding, dot 6px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured. Suggested: row fill #f6faf7 over 120ms when the row is a link.",
+  "responsive": "Phone layout not captured. Suggested at 390px: time column 72px, meta wraps to two lines, pill moves under the customer if the name exceeds the width.",
+  "implementation": "Use an ordered list with grid rows: 86px 1fr auto. Set tabular figures for time. Truncate meta from the end only, because the route comes first. Make the whole row one link by stretching the customer link with ::after.",
+  "libraries": [],
+  "customize": "Column order and pill colours can change. Keep time first, two text lines at most, and one pill per row. The late state in the prompt is an addition; the capture shows running and done only.",
+  "a11y_perf": "Use time elements with datetime. The dot is decoration; the word carries the status. Row target is 61px, which is good for touch.",
+  "prompt": "Build a day agenda panel. White card, radius 14px, 1px border #e2eae5. Header 46px with 17px side padding: title 16px bold, a count pill (12px, #fcf0cc, full radius) beside it, and at the right a 15px medium text link to the full list. Body: an ordered list. Each row is a CSS grid of 86px, 1fr and auto, 61px tall, 17px side padding, with a 1px divider across the full card width. Column 1: start time, 15px semibold, dark brand colour, tabular figures. Column 2: customer name 15px medium near-black, then a 13px grey line with route, unit code and person joined by middle dots, cut with an ellipsis at the end. Column 3: status pill, 23px tall, radius 6px, 6px dot, 13px medium text; running uses #7a5208 on #fcf0cc, done uses #4d5a53 on #ebeeeb, late uses #9b2c1a on #fde7e1. The whole row is one link: stretch the customer link with an absolutely positioned pseudo-element. Hover and focus fill the row #f6faf7 in 120ms. Sort by start time. Empty state: one 15px line and a create button. At 390px the first column is 72px, the meta line may wrap to two lines, and rows grow in height instead of clipping. Use time elements with a datetime value.",
+  "checks": [
+   "Times align on a fixed column in every row",
+   "The full row is clickable but contains one link",
+   "Status is readable without colour",
+   "At 390px the meta line wraps and nothing overflows"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "list-job-rows-ruled-track-toggle-plus",
+  "name": "Ruled job table with a contract-track switch in each row and a plus to open it",
+  "category": "data-table",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate"
+  ],
+  "interactions": [
+   "accordion",
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three to fifteen open roles that each exist in two contract types",
+   "course or service list where every row has two variants"
+  ],
+  "avoid_when": "Avoid with more than about 20 roles without a filter, or when the two tracks have nothing in common.",
+  "purpose": "Lists roles like a timetable: department, role, place and track stand in fixed columns, so a candidate can scan down one column.",
+  "anatomy": "Split heading with the number of roles in the sentence at the right. A strong ink line on top, then rows split by hairlines. Columns: department in small grey text, title with one line of description, place in two short lines, two outlined tags for the contract track, a square plus button. Opening a row shows the details for the chosen track; the two tags act as tabs.",
+  "layout": "Table 1320px wide. Column starts at about 0, 150, 900, 1090 and 1290px. Rows 113px tall, up to about 137px with two lines of text. Plus button about 28px square.",
+  "typography_color": "Department 14px #475569. Title Plus Jakarta Sans about 21px 600 #020617. Description 15px #475569. Tags 13px 600: the standard track in ink with an ink line, the second track in #0046e6 with a blue line on a pale blue fill. Top line 1px #020617, row lines 1px #cbd5e1.",
+  "spacing": "Row padding about 28px top and bottom. Tags 6px apart, 5px 10px padding, radius 0.",
+  "motion": "Title colour and row background change over 200ms ease. The open motion was not captured.",
+  "hover": "The title turns #0046e6 when the row is pointed at or open.",
+  "responsive": "At 390px the columns stack: department, title, text, place, then tags and plus in one line. Five roles take 1306px.",
+  "implementation": "Use one grid template for all rows and let each row be a disclosure with aria-expanded. Render the tags as a tablist only when the row is open; in the closed state a click on a tag should open the row on that track. Prefill the application form below with role and track.",
+  "libraries": [],
+  "customize": "Change columns and tags. Keep the strong top line, light row lines and the fixed column starts.",
+  "a11y_perf": "The plus needs a label with the role name. Do not nest buttons inside a clickable row element; make the title the button and stretch its hit area. Blue and black alone must not mark the track; the words do.",
+  "prompt": "Build a ruled list of open roles, 1320px wide. Heading row: \"[Open roles]\" at 40px left, one sentence with the number of roles right. Draw a 1px #020617 line, then one row per role with 1px #cbd5e1 lines between them. Row grid with fixed column starts at 0, 150, 900, 1090 and 1290px: department (14px, #475569); role title (21px, weight 600) with one line of 15px description; place in two short lines; two outlined tags for [track A] and [track B], 13px weight 600, square corners, the first in ink, the second in blue on a pale blue fill; a 28px square plus button. Row padding 28px. Pointing at a row turns its title blue over 200ms. A click opens the row and shows pay, tasks and requirements for the selected track; the two tags switch the track inside the open row. The plus becomes a minus. Each open row has one apply button that jumps to the form and fills in role and track. At 390px stack the cells and keep tags and plus on one line. Use buttons with aria-expanded.",
+  "checks": [
+   "Cells line up in columns across all rows at 1440px",
+   "Choosing a track in an open row changes its details",
+   "The apply button passes role and track to the form",
+   "At 390px no cell is cut off"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "list-updates-feed-content-type-corner-tags",
+  "name": "Mixed updates feed with corner tags per content type and dated items",
+  "category": "data-table",
+  "styles": [
+   "data-dense",
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "bootstrap"
+  ],
+  "industries": [
+   "tax-compliance",
+   "finance-lending",
+   "government"
+  ],
+  "project_types": [
+   "blog",
+   "docs",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "tax or legal portal where new articles, answers and due dates arrive daily",
+   "change log with several kinds of entry"
+  ],
+  "avoid_when": "Do not copy the surroundings of the source: blinking menu pills, a moving notice line, all-capital orange lists and white on orange text are hard to read. Use only the feed.",
+  "purpose": "Lets a professional scan what is new today, see its kind and subject at once, and judge from the date whether it matters.",
+  "anatomy": "A title bar, then one ruled list. Each content type starts with a solid tag in the top left corner of its own row. Items follow: bold subject, dash, full text, topic and a bold date in brackets. A phone variant is a tinted box of date lines above short titles, with a \"view all\" bar.",
+  "layout": "Middle column of three, 690px wide in a 1440px page. Tag row 41px high. Items are full-width paragraphs, justified in the source. The list ends in a fixed-height box that cuts the last item.",
+  "typography_color": "One humanist sans. Item 14px, 400, #333333; subject 14px, 700. Tag 16px, 700, white on #3f51b5. Date 700, #ff0000. Title bar white on #e14535.",
+  "spacing": "1px #dddddd rules between items. Item padding about 8 to 16px. Tag about 88 to 150px wide, flush with the corner. The list has a soft shadow 0 8px 32px at 10% black.",
+  "motion": "Static feed.",
+  "hover": "No hover change measured for feed items.",
+  "responsive": "At 390px the feed is one column about 358px wide, tags stay in the corner, and separate dated lists for due dates and articles follow, each with a full-width \"view all\" bar.",
+  "implementation": "Render a section per content type with an h3 as the tag and a list of articles, each with a time element. Clamp long questions to three lines with a link to the full page, and end the list with \"view all\" instead of cutting it. Align text left, not justified, because narrow justified lines leave wide gaps.",
+  "libraries": [],
+  "customize": "Tag colours can differ by type if all pass contrast. Keep subject first and date last on every item so the eye can run down both edges.",
+  "a11y_perf": "Red #ff0000 on white is about 4:1; use #c62828 for dates. Do not use colour as the only sign of a new item. A box that scrolls needs tabindex 0 and a name.",
+  "prompt": "Build an updates feed for a professional information portal. A card 690px wide on desktop, white, 1px #dddddd border, shadow 0 8px 32px black at 10%, radius 8px. Title \"Latest updates\" 16px bold and a text link \"View all\" at the right. The feed has a section for each content type: [articles], [questions and answers], [due dates]. A section starts with a 41px row whose top left corner holds a solid tag, white 14px bold on #3f51b5, 8px 16px padding, flush with the card edge, no radius. Items follow as rows with 12px 16px padding and a 1px #dddddd rule. An item starts with its subject in bold #333333, for example \"[Subject]:\", then the text in 14px/21px regular, left-aligned and cut after three lines, then a last line with the topic in grey and the date in bold #c62828, inside a time element. The whole item is one link; on hover and focus its ground turns #f7f7f9 over 150ms and the subject is underlined. Show at most five items per section and then a \"View all [type]\" link; never cut an item in the middle. For due dates put the date first, in a fixed 96px column. At 390px the card fills the width minus 32px, tags keep their corner, and the date column of due dates moves above its title. No blinking, no ticker and no automatic scrolling.",
+  "checks": [
+   "Every item shows subject and date",
+   "No item is cut in the middle at the end of a section",
+   "Dates and tags pass 4.5:1",
+   "At 390px the feed is one column with no sideways scroll"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "www.taxlok.com",
+    "url": "https://www.taxlok.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "results-toolbar-count-sort-spaced-pagination",
+  "name": "Result count and compact sort above a list, spaced page buttons below",
+  "category": "data-table",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "sort",
+   "pagination",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "jobs-hr",
+   "general",
+   "crm-erp",
+   "real-estate"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "ecommerce",
+   "real-estate",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "search results with a known total",
+   "any paged list that needs sort and position"
+  ],
+  "avoid_when": "Avoid showing thousands of page numbers when nobody goes past page ten; offer filters or a \"load more\" instead.",
+  "purpose": "Frames the list: how many items match, in which order, and where the reader is.",
+  "anatomy": "Top row: plain sentence with the count at the left and a small outlined sort select with a notched label at the right. Bottom row: page buttons 1, 2, 3, dots, last page, centred.",
+  "layout": "Top row 844px by 40px, select 160px by 40px. Bottom row 53px high; buttons 40px by 37px, last one 65px, 8px gaps, dots 30px wide.",
+  "typography_color": "Count 16px/24px #a1a8b3. Select value 16px white, notched label 12px. Page text 14px/24.5px, 500, white. Active page #8b5cf6.",
+  "spacing": "Select radius 4px, padding 8.5px 32px 8.5px 14px. Page button padding 6px 16px, radius 4px, border 1px solid #374151 for inactive pages. 8px between toolbar and first card.",
+  "motion": "Static. Buttons change background, shadow and border over 0.25s cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the toolbar stays one 40px row and the pagination stays one 53px row with 8px gaps.",
+  "implementation": "Render page items as links with real URLs, current page marked by aria-current=\"page\". Update the count text in a polite live region after filtering. Add previous and next buttons, which the source lacks.",
+  "libraries": [],
+  "customize": "Change page window, select options and accent. Keep the count as a sentence and the select small so the list stays first.",
+  "a11y_perf": "Buttons of 37px height miss the 44px touch target; add padding on phones. Wrap pages in a nav labelled \"Pages\". Format large numbers with separators.",
+  "prompt": "Build the frame around a paged result list on a dark page. Top row: flex, space between, 40px high, 8px to 16px above the first card. Left: [FOUND N ITEMS] as a sentence, 16px/24px #a1a8b3, number with thousands separators, inside a polite live region. Right: a sort select 160px by 40px, 1px #374151 border, 4px radius, 16px white value and a 12px label [SORT BY] set into the top border; options [MOST RELEVANT], [NEWEST]. Bottom row: a nav labelled \"Pages\", centred, 32px below the list, 8px gaps. Items: previous, first page, a window of three pages around the current one, dots, last page, next. Page items are links, 40px by 40px (44px on touch), 4px radius, 14px weight 500 white, 1px #374151 border; the current page has a #7c3aed fill, no border and aria-current. Hover: background #252a31 in 250ms. Dots are plain text and not focusable. Changing the page scrolls to the top of the list and moves focus to the count sentence. At 390px keep both rows on one line: show previous, current page of total, and next instead of the full window. Keep sort and page in the URL.",
+  "checks": [
+   "The current page has aria-current",
+   "Page items are links that open in a new tab",
+   "At 390px each target is at least 44px high",
+   "Sort and page survive a reload"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/jobs/h1b",
+    "access": "public"
+   }
+  ],
+  "recipe": "data-table.html"
+ }
+]

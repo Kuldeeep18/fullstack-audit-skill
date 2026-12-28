@@ -1,0 +1,332 @@
+[
+ {
+  "id": "detail-booking-action-header-activity-rail",
+  "name": "Booking record: action header, two-column facts, totals and activity rail",
+  "category": "detail-view",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "modal"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "home-services",
+   "crm-erp",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "booking-service",
+   "crm",
+   "erp",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "confirming or refunding a booking",
+   "orders, claims or service requests with a money total"
+  ],
+  "avoid_when": "Avoid the captured button row: four different button shapes and test-only payment buttons sit beside real actions. Keep test tools behind a development flag.",
+  "purpose": "Puts the decision at the top and the facts, money and history needed for it directly below.",
+  "anatomy": "Back link. Title with reference, then a type tag and status chip; actions at the right. Main column: summary as label and value pairs in two columns, then financial rows with a divider and a stronger total. Rail: policy line, support button, activity timeline with dot, event, time and note.",
+  "layout": "Main about 928px and rail about 451px with a 25px gap in a 1500px capture. Facts in two equal columns of about 472px, rows about 120px apart. Actions about 52px tall on the title line. No cards: sections sit on the page background.",
+  "typography_color": "Title about 30px bold, reference about 17px #64748b, section titles about 19px semibold, labels about 13px #7c838f, values about 15px #0b1220, second lines about 15px grey. Total about 21px bold #0b5cd6. Pending chip amber on cream. Confirm #0165ff; cancel is red text #d3263a without a box.",
+  "spacing": "About 24px between header and content, about 60px between fact rows, 1px divider in the totals. Primary button full radius with about 29px side padding. Timeline dot 8px, text indented about 41px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: facts in one column, rail under the totals, confirm and cancel in a bar fixed to the bottom.",
+  "implementation": "Derive the visible actions from status and role; hide what is not allowed. Cancel and refund opens a dialog that states the amount and policy. After an action, update chip, totals and activity from one response. Use one status source: the capture shows \"pending\" next to a line called total paid, which contradicts itself; name that line \"Total due\" until money arrives.",
+  "libraries": [],
+  "customize": "Fact fields and events can change. Keep one filled primary action, a quiet destructive action, and the 2 to 1 split.",
+  "a11y_perf": "Use a description list for facts and an ordered list for events. The yellow chip text on pale yellow fails contrast; use dark amber #8a5200. Move focus to the status message after an action.",
+  "prompt": "Build a booking record page. Back link 16px at the top. Header row: title 30px bold with the reference 17px grey beside it; below, a type tag and a status chip; at the right two actions only, 44px tall: a filled blue pill for the main decision and a red text button for cancel or refund. Which actions show depends on status and role. Body grid: 2fr and 1fr, 25px gap. Main column, section 1 \"Summary\": a description list in two equal columns, 32px row gap; label 13px #6b7480, value 15px #0b1220, optional second line 15px grey or a link. Fields: item, date with time and length, customer, people. Section 2 \"Payment\": rows with label left and amount right, a 1px divider, then a total row with label 16px semibold and amount 21px bold #0b5cd6; the label reads \"Total due\" until paid and \"Total paid\" after. Rail: policy sentence with an info icon, outlined support button at full width, and \"Activity\" as an ordered list with an 8px dot, a 1px line between dots, event 15px semibold, time 13px and a note 14px, newest first. Cancel opens a dialog that states the refund amount and asks for a reason. After any action update chip, payment and activity together and announce the new status. At 390px facts are one column, the rail follows, and the two actions sit in a fixed bottom bar with 16px padding.",
+  "checks": [
+   "Test-only actions never appear outside development",
+   "Only one filled button is in the header",
+   "The payment label matches the payment status",
+   "Cancelling asks for confirmation and shows the amount",
+   "At 390px actions stay reachable at the bottom"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "detail-header-owner-name-tag-chips-tabs",
+  "name": "Record header with owner path, count buttons, tag chips and tabs",
+  "category": "detail-view",
+  "styles": [
+   "light",
+   "data-dense",
+   "technical"
+  ],
+  "interactions": [
+   "tabs",
+   "copy",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "docs",
+   "dashboard",
+   "internal-tool",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "public page of a package, model, dataset or template",
+   "record page where classification matters as much as the title"
+  ],
+  "avoid_when": "Avoid when records have fewer than three tags or one view only; the header would be mostly empty.",
+  "purpose": "Answers in one glance who owns the record, what kind it is, how popular it is and under which terms it may be used.",
+  "anatomy": "Row one: owner avatar and name in grey, slash, record name in bold monospace, copy icon, a split button \"like\" with its count, a split \"follow\" button with its count. Row two: wrapped chips; the first ones have an icon and link to filtered lists, plain ones are tags, the last shows a term and value and has a folded corner that signals a popover. Row three: tabs with icon, label and count or tag; at the right an overflow button and one outlined action.",
+  "layout": "Full-width band about 175px high under the header, content in a 1248px column. Tabs stand on the lower edge of the band. License popover 290x142px, left-aligned under its chip, 4px gap.",
+  "typography_color": "Name about 20px, owner #99a1af, record #000000. Chips 14px/20px, #364153. Term #99a1af, value #364153. Active tab #1e2939, 600, with a 2px dark line. Count badge black with white text. Band is white with a very pale tint towards the lower edge.",
+  "spacing": "Chips about 28px high, 8px radius, 1px border #e5e7eb, about 6px apart. The licence chip is a pill with a square lower right corner. Popover radius 12px, 1px border #f3f4f6, large soft shadow.",
+  "motion": "Static. Popover opens with no animation (0s measured).",
+  "hover": "No hover change measured for chips. Suggested: border one step darker.",
+  "responsive": "At 390px chips wrap onto three rows, the outlined action becomes full width with the overflow button under it, and the tab row scrolls sideways, cut at the right edge.",
+  "implementation": "Flex rows with wrap. Split buttons are one group with a button and a link to the list of people. Chips are links to filtered lists; only the term chip is a button with a popover, and only it has the corner mark. Tabs are links to real addresses, so they work without script. Let the tab row scroll with a mask at the cut edge.",
+  "libraries": [],
+  "customize": "Change tag types and tabs. Keep the grey owner and dark name contrast, one chip height, and the corner mark only for chips that open something.",
+  "a11y_perf": "Copy button needs a name and a spoken confirmation. The h1 holds owner and name. Use nav with aria-current for link tabs. Raise the grey owner name to #6a7282 for contrast.",
+  "prompt": "Build the header of a public record page. A full-width white band with a very pale tint at its lower edge and a 1px bottom border, content 1248px wide. Row one: 16px owner avatar, \"[owner]\" in #6a7282, \"/\", \"[record-name]\" in 20px bold monospace black, a copy icon; then two split buttons 24px high, \"Like | [count]\" and \"Follow [owner] | [count]\", radius 8px, 1px border #e5e7eb. Row two, 12px below: wrapping chips 28px high, 14px text in #364153, radius 8px, 1px border #e5e7eb, 6px apart. Order them by meaning: main type with a tinted icon box, file format, languages, free tags, then the licence. The licence chip is a pill with a square lower right corner and a tiny dark triangle there, text \"[term]:\" in grey and the value in dark; it opens a 290px popover, radius 12px, with one sentence, a link to the full text and \"List [records] with this licence\". All other chips are links to filtered lists. Row three: tabs standing on the band edge, icon, label and a small count badge, the active one semibold with a 2px dark underline; at the right an overflow button and an outlined \"[action]\" button. At 390px chips wrap, the action is full width, and tabs scroll sideways with a fade at the cut edge. Copying shows a tick for 2 seconds and announces it. No entrance motion.",
+  "checks": [
+   "Chips that open a popover look different from chips that are links",
+   "Tabs work as links without script",
+   "At 390px only the tab row scrolls sideways, not the page",
+   "The copy action gives visible and spoken feedback"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "detail-profile-cover-stats-overlap-avatar-tabs",
+  "name": "Public profile head: cover with stats, overlapping avatar, follow and underline tabs",
+  "category": "detail-view",
+  "styles": [
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "gaming",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "mobile-app",
+   "blog",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "author, creator or player profile",
+   "member page of a community"
+  ],
+  "avoid_when": "Avoid for company staff pages or records where activity numbers have no meaning.",
+  "purpose": "Shows who the person is, how active they are and how to follow them in one screen, then sorts the rest into tabs.",
+  "anatomy": "Wide cover in the person colour with a back label at the upper left and three figures at the lower right. A round avatar with white ring and level badge overlaps the cover edge. On that line at the right: Follow with a count and a more button. Below: name with tick and role chips, short bio, a line of facts with icons, social links, then five tabs with a blue underline.",
+  "layout": "968px column on a pale grey page. Cover 968 by 376px (ratio 1080:420, max height 380px). Avatar about 140px, pulled up by 80px. Tabs 48px high.",
+  "typography_color": "Name 32px/40px serif weight 700. Bio 14px/22.8px #343029. Facts 12px #444748. Figures about 28px white sans, labels about 13px. Role chips 10px weight 700 uppercase, #1e80ff on pale blue and brown on beige. Follow 12px uppercase white on #ff6b9d. Page about #f3f3f3.",
+  "spacing": "Cover radius 2px. Figure groups padding 0 24px. Follow 125 by 40px, padding 0 16px, round. Tab padding 12px 16px, 3px lower border, 4px between.",
+  "motion": "Static.",
+  "hover": "Follow #ff6b9d to #ff5a90. More button #e5e5e5 to #d4d4d4. Back label darkens.",
+  "responsive": "At 390px the cover is 142px high, the avatar overlap drops to 52px, name 26px/32.5px. The avatar, about 100px wide there, covers the start of the first figure label, a fault to fix with a smaller avatar or figures moved right. Tabs keep one line that scrolls sideways.",
+  "implementation": "Keep the cover ratio with aspect-ratio and a max height. Use a negative margin on the avatar row. Put a dark lower gradient behind the figures. Keep the current tab in the URL. A name watermark in the cover, as in the source, collides with the avatar; leave it out.",
+  "libraries": [],
+  "customize": "Change cover hue per person, figures and tabs. Keep three figures at most and one coloured action.",
+  "a11y_perf": "White on #ff6b9d is about 2.7:1; darken the pink or use dark text. Tabs need roles and arrow keys. The cover is decorative and needs an empty alt text.",
+  "prompt": "Build a public profile head in a 968px column on #f3f3f3. Cover: ratio 1080:420, max 380px high, radius 2px, a gradient in the person colour, with a small white back label at the upper left and three white figures at the lower right (28px number, 13px label, 24px side padding) over a dark lower fade. Next row, pulled up by 80px: a 140px round avatar with a 4px white ring and a small level badge; at the far right a 40px-high round Follow button with icon and count, and a 40px square more button. Then the name in serif 32px weight 700 with a verified tick and two tiny role chips, a 14px bio with 23px line height, one line of 12px facts with icons (joined, place, followers, level), and social links. Then five tabs, 48px high, 14px weight 600, padding 12px 16px, with a 3px blue #1e80ff underline on the current one over a full-width hairline. Follow must pass 4.5:1, for example white on #be185d. At 390px the cover is 142px high, the avatar 90px with a 52px overlap, the name 26px, and the tab row scrolls sideways inside itself. Follow toggles at once and rolls back on error.",
+  "checks": [
+   "The avatar never covers the figures at 390px",
+   "The current tab is visible after load on phones",
+   "Follow text passes 4.5:1 contrast"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "detail-side-rail-sparkline-tree-linked-records",
+  "name": "Record side rail: use sparkline, facts, family tree and linked records",
+  "category": "detail-view",
+  "styles": [
+   "light",
+   "data-dense",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas"
+  ],
+  "project_types": [
+   "docs",
+   "dashboard",
+   "internal-tool",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "live facts beside a long text written by the owner",
+   "show parent and child records on a package or template page"
+  ],
+  "avoid_when": "Avoid when the facts are entered by hand and go out of date, or when fewer than three modules have data.",
+  "purpose": "Keeps facts produced by the platform apart from the text written by the owner, and leads on to related records.",
+  "anatomy": "Modules split by hairlines: use in the last month with an area sparkline; file format with label-value chips; availability with a disabled line and a request action; family tree with elbow lines, dotted leaders and counts; apps that use the record as chips, the last one faded; a collection card with one line of meta.",
+  "layout": "Text column about 600px, a vertical hairline, rail about 480px wide in a 1248px content width on a 12-column grid. The rail starts with a 1px left rule that runs the full page height. Sparkline about 200x45px, at the right of its figure.",
+  "typography_color": "Module titles 16px, 600, #1e2939, with the record name in monospace. Labels 14px, #6a7282. Figure 16px, 600, #000000. Sparkline violet, about #8b5cf6, 2px line over a pale fill. \"New\" tag pale blue with blue text.",
+  "spacing": "Modules about 24px padding above and below, 24px from the rule. Chips 24px high, 8px side padding, radius 8px, 1px border #e5e7eb.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the rail comes first, above the text, at full width; the vertical rule disappears and modules keep their hairlines. The text begins about 1250px from the top of the page, so a jump link to it is needed.",
+  "implementation": "Grid with 7 and 5 columns. Build modules that render nothing when they have no data. Draw the tree with a nested list: border-left and a rounded elbow on each item; the leader is a flex item with a dotted lower border. Sparkline is inline SVG with a path and a closed fill. Consider placing only the first two modules above the text on phones.",
+  "libraries": [],
+  "customize": "Choose modules by your data. Keep the order from use to facts to relations, and one width for all modules.",
+  "a11y_perf": "Give the sparkline a text such as \"[count] in the last month, lowest and highest value\". Tree is a real nested list. The faded last chip must not be a link unless it is readable; use \"show all\" instead.",
+  "prompt": "Build the side rail of a record page. Page content is 1248px wide: text column 7 of 12 tracks, rail 5 of 12, with a 1px #f3f4f6 vertical rule between them for the full height and 24px padding. The rail is a stack of modules divided by hairlines, 24px above and below each. Module 1: label \"[Uses] last month\" in 14px #6a7282, the number in 16px semibold black, and at the right a 200x45px area sparkline with a 2px violet line #8b5cf6 on a pale fill. Module 2: title with icon and two chips made of a grey label cell and a dark value cell, 24px high, radius 8px, 1px #e5e7eb. Module 3, availability: one line in a grey field when nothing is available, with a small \"Ask for support\" action and its count. Module 4, family: a title with the record name in monospace, then a nested list with elbow lines, bold relation name, dotted leader and an underlined count at the right. Module 5: chips of [apps] that use the record, 26px high, and a \"Show all\" link after five. Module 6: a card for the collection with name, tag and one meta line cut by an ellipsis. Modules without data are not shown. No motion. At 390px drop the vertical rule, place module 1 and 2 above the text and the others after it, all at full width. Give the sparkline a text summary.",
+  "checks": [
+   "A module with no data leaves no gap or empty title",
+   "Counts in the family tree line up at the right edge",
+   "At 390px the main text starts within two screens",
+   "The sparkline has a text alternative"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "review-checklist-decision-rail",
+  "name": "Reviewer screen: requirement checklist beside a decision panel",
+  "category": "detail-view",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "finance-lending",
+   "government",
+   "saas"
+  ],
+  "project_types": [
+   "internal-tool",
+   "erp",
+   "crm",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "approving seller pages, documents or loan files",
+   "sending an item back with a clear request"
+  ],
+  "avoid_when": "Avoid for reviews without fixed rules; a checklist of green ticks then gives false comfort.",
+  "purpose": "Lets a reviewer confirm the rules at a glance and send a decision without leaving the record.",
+  "anatomy": "Eyebrow with section name, record title with status chip, one line with owner, owner state and item count. Actions at the right: open preview with a time-limited link, and a quiet link to the owner record. Main card: heading, summary sentence, then a list of requirement cards with tick, name and the rule with the measured value. Rail card: decision heading, text area with a question as placeholder, full-width send button. Only the send-back path is in the capture; no approve button is visible.",
+  "layout": "Inside an app with a 268px sidebar. Main card about 782px, decision card about 346px, 30px gap, content about 1158px in a 1500px capture. Requirement cards about 80px tall, 11px apart.",
+  "typography_color": "Eyebrow about 13px semibold blue #0b5cd6 with wide tracking. Title about 34px bold #0b1220. Meta about 17px #64748b with the owner in bold. Requirement name about 16px semibold, rule about 14px #64748b. Tick green about #0b7a55 on #e6f6ee, card fill #f8fcfb.",
+  "spacing": "Cards radius about 20px, padding about 29px; requirement radius about 14px, 1px border. Tick disc about 28px. Text area about 122px tall with radius 12px. Buttons about 44px tall, full radius.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested: decision card under the checklist below 1000px, with a bar at the bottom that jumps to it.",
+  "implementation": "Use the same rule list as the owner setup screen, so both sides see equal wording and state. Show the measured value next to the rule (\"852 of 120 characters\"). Put failed items first. The send button stays disabled until there is text; log reviewer, time and message. Make the preview link signed and expiring, and say how long it lives in the button. Keep the decision card sticky.",
+  "libraries": [],
+  "customize": "Rules and decisions can change. Keep the measured value in each rule and keep the decision always visible. The approve button, the failed state and the undo toast in the prompt are additions.",
+  "a11y_perf": "Give the text area a real label, as captured. Say pass or fail in text for each rule. Do not use a disabled button as the only sign that a message is needed.",
+  "prompt": "Build a review screen for an internal panel. Header: eyebrow 13px semibold blue, uppercase with 0.08em tracking; record name 34px bold with a status chip; one 17px grey line with owner (bold), owner state and item count joined by middle dots. At the right an outlined pill \"Open preview\" that states how long the link works, and a plain link to the owner record. Body grid: minmax(0, 1fr) and 346px, 30px gap. Main card: white, radius 20px, padding 29px, title 20px semibold, a summary sentence (\"All required items complete\" or \"{n} items failed\"), then requirement cards 11px apart: radius 14px, 1px border, 80px tall, a 28px round icon (green check on #e6f6ee, or red cross on #fdecea), name 16px semibold, and a 14px line with the rule and the measured value. Failed items come first and have a pale red fill. Decision card: white, radius 20px, sticky 24px under the header. It holds a label, a 122px text area with a question as placeholder, an outlined \"Send back\" button that needs text, and a solid \"Approve\" button that is available only when no required item fails. Each decision asks for no extra dialog but shows a toast with undo for 8 seconds and writes a log entry. Below 1000px the decision card follows the checklist and a bottom bar links to it. At 390px card padding is 16px.",
+  "checks": [
+   "Failed requirements are listed before passed ones",
+   "Each rule shows the measured value",
+   "Sending back without a message shows an error next to the field",
+   "The decision card stays visible while the checklist scrolls on desktop"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ }
+]

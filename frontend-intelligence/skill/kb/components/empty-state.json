@@ -1,0 +1,266 @@
+[
+ {
+  "id": "empty-state-dashed-panel-two-routes",
+  "name": "Empty listing page with dashed panel, reason and two other routes",
+  "category": "empty-state",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "saas",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "booking-service",
+   "real-estate",
+   "ecommerce",
+   "dashboard",
+   "crm",
+   "erp"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "a public category without items yet",
+   "first-use lists in an app"
+  ],
+  "avoid_when": "Avoid for zero results after filtering; that case needs \"reset filters\", not other categories.",
+  "purpose": "Explains why nothing is here, when that will change, and where to go instead.",
+  "anatomy": "Page header stays complete (eyebrow, title, sentence). Then one dashed panel, centred: tinted icon tile, short title, two-line reason, one solid and one outlined button to related lists, and a small line for the other audience with a link.",
+  "layout": "Panel about 1265px by 361px in a 1500px capture, starting on the same left edge as the page header text. Text block about 590px wide, buttons side by side with a 10px gap.",
+  "typography_color": "Page title about 40px bold #0b1220. Panel title about 21px semibold; reason about 18px/31px #64748b; buttons about 16px semibold; last line about 15px with blue link #0b5cd6. Icon tile #edf3ff with blue icon. Panel white.",
+  "spacing": "Dashed border 1px about #d5dbe5, radius about 24px, top padding about 49px, tile about 57px with radius 14px, buttons about 45px tall and full radius.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: padding 32px 20px, buttons stacked at full width.",
+  "implementation": "Keep it as one component with slots for icon, title, reason, up to two actions and a side link. Decide the variant from the cause: nothing exists yet, no access, filtered to zero, or load error. Return a normal 200 page but keep it out of the index while empty.",
+  "libraries": [],
+  "customize": "Icon, wording and routes can change. Keep the cause, the time (\"as soon as\") and at least one route.",
+  "a11y_perf": "Use a heading in the panel so it is found by screen readers. The dashed line is decoration. The page background picture behind it should be small or CSS only.",
+  "prompt": "Build an empty state for a listing page. Keep the full page header (eyebrow, 40px title, sentence). Under it place one panel at content width, white, 1px dashed border #d5dbe5, radius 24px, padding 49px 24px, all content centred. Order: a 57px tile, radius 14px, #edf3ff, with a 26px blue line icon; a title 21px semibold that says what is missing; a reason of at most two lines, 18px with 31px line height, #64748b, max width 590px, that says why it is empty and what will change it; two buttons 45px tall, full radius, 10px apart, the first solid #0165ff and the second outlined, each leading to a related list that has items; and a 15px line for the other audience with a text link, for example owners who could add the first item. Provide variants with the same layout: first use (one create button), filtered to zero (states the active filters and has \"Reset filters\"), no permission (names who can give access) and load error (has \"Try again\" and keeps the filters). Never show an empty table header or a blank grid behind it. The title is a real heading. If the state changes without a reload, announce it politely. At 390px padding is 32px 20px, the reason is 16px, and the buttons are stacked at full width. No animation is needed.",
+  "checks": [
+   "The panel states a reason and at least one route",
+   "Filtered-to-zero shows a reset action instead of category links",
+   "The panel title is a heading element",
+   "At 390px both buttons are full width"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "page-hosted-careers-monogram-role-count-empty",
+  "name": "Hosted careers page with a monogram head, role count and empty state",
+  "category": "empty-state",
+  "styles": [
+   "brutalist",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "internal-tool",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "public pages made for customers of a SaaS product",
+   "job boards of small companies"
+  ],
+  "avoid_when": "Avoid leaving the empty state without a next step, as here.",
+  "purpose": "Gives each customer a public page that works with nothing more than a name.",
+  "anatomy": "White head band with a black square that holds the first letter, and the company name in capitals. Below: \"open positions\" with a small black count tag and a thick rule, then either job rows or one bordered box that says there are none. A quiet \"powered by\" line ends the page.",
+  "layout": "Head 1416 by 344px, content 896px wide with 64px 24px padding and 32px between blocks. Page frame 12px black. Fits one screen.",
+  "typography_color": "Name Space Grotesk 60px/60px weight 900 uppercase. Section title 30px/36px weight 900. Box text JetBrains Mono 16px weight 700. Foot 14px weight 700 at 50 percent opacity, wide tracking.",
+  "spacing": "Head padding 64px 24px with a 4px lower line. Monogram about 96px with a hard shadow. Box padding 24px, 4px border, 6px 6px 0 shadow.",
+  "motion": "Only the box reacts, in 200ms ease.",
+  "hover": "The box moves 4px right and down although it is not a link; leave that out.",
+  "responsive": "At 390px the head is 332px high and the name 48px/48px; the content keeps 24px sides.",
+  "implementation": "Make the monogram from the first letter when there is no logo. Take the count from the list. Render on the server so that jobs can be found.",
+  "libraries": [],
+  "customize": "Let the customer set a logo and one colour. Keep the structure.",
+  "a11y_perf": "The foot at 50 percent opacity is weak; use a solid grey. Say \"0 roles\" in text. Title and h1 carry the company name.",
+  "prompt": "Build a hosted careers page template that needs only a company name. The page has a 12px black frame. The head band is white, about 344px high, with a 4px black line below and centred content: a 96px black square with the first letter of the company in white, or its logo, with a small hard shadow, and the name in uppercase at 60px, weight 900. The content column is 896px wide with 64px vertical padding. Its first row has \"Open positions\" at 30px, weight 900, uppercase, at the left and a black tag with the live count, such as \"0 roles\", in 14px white text at the right, over a 4px rule. Below, 32px apart, come the jobs as bordered rows with title, place, type and an arrow; each row is one link and moves 4px right and down on hover in 200ms. With no jobs show one box with a 4px border, 24px padding and a 6px 6px 0 shadow that says there are no open roles and offers one action, for example an email alert or a link to the company site; this box does not move. End with a small centred \"Powered by\" line in solid grey. At 390px the name is 48px and the rows stack their facts. Render the list on the server and use the company name in the page title.",
+  "checks": [
+   "The page works without a logo",
+   "The count equals the number of rows",
+   "The empty state offers an action",
+   "Only links react to hover"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/23",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "placeholder-note-boxed-tag-for-missing-facts",
+  "name": "Editor note for missing facts: small boxed tag plus one italic line",
+  "category": "empty-state",
+  "styles": [
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "show a client which facts are still missing in a preview site",
+   "keep a contact block or team list honest before the data arrives"
+  ],
+  "avoid_when": "Remove every note before the public launch. Do not use it for errors or for content that a visitor needs to finish a task.",
+  "purpose": "Marks a gap openly instead of filling it with an invented phone number, name or address.",
+  "anatomy": "A small rectangular outline tag with two capital letters, the editor mark for text to come, followed by one or two lines of small italic serif that say what is missing and what to do until then. It stands exactly where the real content will go.",
+  "layout": "Flex row, tag at the top left, text beside it limited to about 230px to 260px. Tag about 28px by 18px. Used in the footer contact column, the booking section, team intro, job ads and the location page.",
+  "typography_color": "Tag: Libre Franklin about 11px to 12px bold, 1px border. Text: Source Serif 4 13px/18.85px italic. On paper #eae9e4: tag #b0005b, text #5c5b56. On ink #121212: tag #ff1f8e, text #d3d2cc. On cyan #00f2fd: tag #121212, text #0e3437.",
+  "spacing": "Gap about 10px between tag and text, border 1px, radius 0, tag padding about 2px 6px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "Same size on phones; the text may use the width of its column (measured text blocks of about 250px at 390px).",
+  "implementation": "Make one component with a required reason text and render it only when the data field is empty. Log or list all notes in the build output, and let the production build fail while any note is left. That turns the note into a launch checklist.",
+  "libraries": [],
+  "customize": "Safe: the letters in the tag, accent colour, length of the text. Keep it small and in place; a large banner would take attention from the page.",
+  "a11y_perf": "Write the tag as an abbr with a title or add hidden words such as text to come, since two letters mean nothing when spoken. Keep the magenta for paper at #b0005b; the bright tone #ff1f8e has only about 3:1 there.",
+  "prompt": "Create a small note component that marks missing facts in a preview site. It is a flex row with a 10px gap, aligned to the top. First a tag: two capital letters [TK] in a sans at 11px to 12px bold, 1px border in the same colour, square corners, padding 2px 6px, about 28px by 18px. Then one sentence in a serif italic at 13px/19px, limited to about 260px, that names the missing fact and says what people can do for now, for example [Phone line to come. The form reaches us until then.]. Colour by ground: on paper #eae9e4 the tag is #b0005b and the text #5c5b56; on ink #121212 the tag is #ff1f8e and the text #d3d2cc; on cyan #00f2fd the tag is #121212 and the text #0e3437. Place the note exactly where the real content will stand, for example in the contact column of the footer, under a team intro or at the end of a job ad. Render it only when the matching data field is empty. Never invent a phone number, a name, an address or a quote to fill the gap. The build prints a list of all notes, and the production build stops while one is left. Add hidden text that explains the letters for screen readers. No icon, no background, no animation. The size stays the same at 390px.",
+  "checks": [
+   "The note appears only when its data field is empty",
+   "The production build reports every note that is left",
+   "Tag and text reach 4.5:1 contrast on each ground",
+   "A screen reader hears words, not only two letters"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "table-card-dashed-empty-row-pagination",
+  "name": "Data table card with dashed empty state and square pagination",
+  "category": "empty-state",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "sort",
+   "pagination",
+   "filter"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "bootstrap",
+   "jquery",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "crm-erp"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "erp",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "list of keys, tokens or logs that may be empty",
+   "admin table with search and page size"
+  ],
+  "avoid_when": "Avoid a bare \"no data\" line on first use; add the action that creates the first row.",
+  "purpose": "Keeps the table frame, controls and columns visible when there are no rows, so the user knows what will appear there.",
+  "anatomy": "White card. Top row: page-size select at left, search field with icon at right. Table header with a sort caret. Empty body: one full-width cell with a dashed rounded outline and centred grey text. Bottom row: entry count at left, five square page buttons at right with the current one filled.",
+  "layout": "Card 1344 by 475px, 48px below the 62px bar. Empty area about 1270 by 180px. Page buttons 42px square with a small gap.",
+  "typography_color": "System UI. Column heads 14px 600 #666666. Empty text 18px 400 #888888. Count text 16px 500 #777777. Current page white on #063b5e, others grey on #e9ecef.",
+  "spacing": "Card 30px padding, 18px radius, shadow 0 5px 25px rgba(0,0,0,0.08). Select and search 12px radius, 1px solid #dee2e6. Empty cell 14px radius, 2px dashed #dddddd. Page buttons 10px radius, 6px 12px padding.",
+  "motion": "Card enters once with a fade-up of 700ms ease. Buttons and rows transition over 300ms ease.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px card padding is 20px and the card is 553px tall; controls stack and wide tables scroll inside the card.",
+  "implementation": "Use separate states for loading, empty, no search result and error, each in the same dashed area with its own text and action. Hide pagination when there is one page. The two chevron sets need labels.",
+  "libraries": [
+   {
+    "name": "TanStack Table",
+    "why": "Sorting, filtering and paging logic for a React build with your own markup."
+   }
+  ],
+  "customize": "Safe: radius, brand fill, page sizes. Keep the dashed outline only for the empty state so it stays meaningful.",
+  "a11y_perf": "#888888 on white is 3.54:1; use #6b7280 or darker. Announce result counts in a live region. Sort buttons need aria-sort on the header.",
+  "prompt": "Build a data table card for a console. Card: white, 1344px wide, 18px radius, 30px padding, shadow 0 5px 25px black at 8%. Top row: a page-size select at left (label \"Show\") and at right a 300px search field with a leading icon; both 40px tall, 12px radius, 1px #dee2e6 border. Table: header cells 14px semibold #4b5563 with a sort button and caret, rows 52px with 1px #dee2e6 lines. When there are no rows, keep the header and show one full-width cell, 180px tall, with a 2px dashed #dddddd outline and 14px radius, containing a small icon, an 18px message, one 14px explanation and a primary button that creates the first record. Use the same area for three other states with their own text: loading skeleton rows, no match for the search with a clear button, and error with retry. Bottom row: \"Showing x to y of z\" at left and square 42px page buttons at right, 10px radius, #e9ecef fill, current page navy #063b5e with white text; hide them when there is a single page. Fade the card up 20px over 400ms on first load only. At 390px padding is 20px, controls stack, and the table scrolls inside the card with the first column fixed.",
+  "checks": [
+   "Empty, no-match, loading and error states show different text",
+   "The empty state offers an action",
+   "Pagination is hidden with one page of results",
+   "At 390px the table scrolls inside the card only",
+   "Sorted columns expose aria-sort"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/accounts/gst/gstauthkeys.html",
+    "access": "public"
+   }
+  ],
+  "recipe": "data-table.html"
+ }
+]

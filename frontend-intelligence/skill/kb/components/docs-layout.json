@@ -1,0 +1,619 @@
+[
+ {
+  "id": "api-reference-embedded-explorer-operation-rows",
+  "name": "Embedded API explorer with method-coloured operation rows",
+  "category": "docs-layout",
+  "styles": [
+   "light",
+   "technical",
+   "data-dense"
+  ],
+  "interactions": [
+   "accordion",
+   "click-toggle",
+   "form-input",
+   "copy"
+  ],
+  "animations": [
+   "height-expand"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing",
+   "internal-tool"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "try requests inside a product page",
+   "sandbox reference generated from an OpenAPI file"
+  ],
+  "avoid_when": "Avoid embedding dozens of open groups on a marketing page; 26 operations made this section 3245px tall. Collapse groups by default.",
+  "purpose": "Lets a developer read and test each operation without leaving the page or opening a separate tool.",
+  "anatomy": "White card. Top bar: environment radio at left, base URL chip with copy icon at right. Body: groups, each with a title row and chevron over a hairline. Inside a group, an operation row: solid method block, bold monospace path, short summary, chevron. An open operation shows a tab bar (\"Parameters\" with an underline), a try-it button at right, and a two-column table: name with a red required mark and location in italics, then an input. On a stand-alone reference page the card sits under a short left-aligned dark hero (pill, heading, two-line lead).",
+  "layout": "Card 1136px wide with rows 1086px wide. Group row about 53px, operation row about 45px. Opened operation 1084 by 938px. Closed list of ten groups is 789px tall including 56px section padding. Stand-alone page: hero 504px tall, explorer block 1200px wide.",
+  "typography_color": "Group title 16px/24px 400 #3b4151. Method label 14px 700 #ffffff on #61affe for GET and #49cc90 for POST. Path monospace about 14px 700. Summary about 13px. Parameter name 16px 600, required mark about 10px red. Base URL chip in the page accent.",
+  "spacing": "Card 24px radius, 1px #e5e7eb, large soft shadow. Operation row 4px radius, 1px solid method colour, fill the method colour at alpha 0.1. Method block 80px wide, 3px radius. Inputs 340 by 36px, 4px radius. Base URL chip 12px radius.",
+  "motion": "Transitions of 200ms ease on titles and 400ms ease on chevrons; open and close themselves were instant in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px paths wrap and each operation row grows tall with the method, path and summary on separate lines and large empty gaps, a weak point of the default skin. A list of ten closed groups is 1092px tall.",
+  "implementation": "Generate from the OpenAPI file. If you use a ready-made renderer, load it lazily when the section nears the viewport and restyle it with your tokens. On phones use a grid: method chip and summary on line one, path on line two. Proxy test requests through your server so keys never reach the browser.",
+  "libraries": [
+   {
+    "name": "swagger-ui-react",
+    "why": "The class names and markup match Swagger UI; it renders the explorer from an OpenAPI file."
+   },
+   {
+    "name": "Scalar API Reference",
+    "why": "Lighter alternative with better phone layout and theming."
+   }
+  ],
+  "customize": "Safe: accent of the URL chip, card radius, default open state. Keep one fixed colour per method and the monospace path as the strongest text in the row.",
+  "a11y_perf": "White on #61affe is 2.31:1 and on #49cc90 is 2.03:1; use darker method colours. Chevrons and titles must be one button. The renderer is large, so split it from the page bundle.",
+  "prompt": "Build an embedded API explorer inside a white card, 1136px wide, 24px radius, thin border, wide soft shadow. Top bar, 88px tall with a bottom hairline: environment selector at left, and at right a pale accent chip with the base URL in monospace and a copy button. Body, 24px padding: groups as buttons, 53px tall, 16px text in #3b4151, chevron at right, hairline below; closed by default. An open group lists operations 45px tall with 4px radius, a 1px border in the method colour and a 10% fill of it. Row content: an 80px solid method block with bold white 14px text (GET #1d6fd8, POST #15803d, PUT #b45309, DELETE #b91c1c), a bold monospace 14px path, a 13px summary, and a chevron. Opening an operation expands it in 200ms to show a Parameters tab with an underline, a Try it out button, and rows with the name in 16px semibold, a red required mark, the location in small italic monospace, and a 340 by 36px input. Send requests through a server proxy and show status, time and formatted JSON. At 390px place the chip and summary on line one and the path on line two, and stack parameter name above input. Load the explorer only when it nears the viewport.",
+  "checks": [
+   "All groups are closed on first load",
+   "Method labels reach 4.5:1",
+   "At 390px an operation row is at most three text lines tall",
+   "Group and operation headers open with the keyboard",
+   "No secret key appears in browser requests"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ewaybill",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/apis/einvoice.html",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "docs-http-status-code-card-row",
+  "name": "HTTP status code card row with reference links",
+  "category": "docs-layout",
+  "styles": [
+   "light",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas"
+  ],
+  "project_types": [
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "short list of response codes",
+   "legend of statuses in an admin manual"
+  ],
+  "avoid_when": "Avoid with more than about ten codes; use a table.",
+  "purpose": "Gives the five codes a developer meets first, and points to the full error lists.",
+  "anatomy": "Left-aligned pill, heading with gradient word, lead. Row of five cards: coloured code chip, bold name, one-line meaning. Below, two wide link cards to detailed references.",
+  "layout": "Five columns of 214px with a 16px gap in 1136px; cards 118px tall. Reference cards two across, 560 by 106px. Block 470px tall.",
+  "typography_color": "H2 Space Grotesk 36px/40px 700 with an amber word. Chip monospace about 14px 600 in the status colour on its pale tint (green, amber). Name 16px 600 #111827. Meaning 12 to 14px #6b7280.",
+  "spacing": "Cards 16px padding, 12px radius, 1px solid #f3f4f6. Reference cards 20px padding, 16px radius, same border.",
+  "motion": "Cards fade up 20px in order on first view. Transition 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "A large soft shadow by class rule; end values were not measured.",
+  "responsive": "At 390px one column of 358px, 16px gap, 1152px tall.",
+  "implementation": "Use a description list or an unordered list. Colour by class of code: 2xx green, 4xx amber, 5xx red. On phones place the chip and name on one line to halve the height.",
+  "libraries": [],
+  "customize": "Safe: number of codes, chip colours. Keep one line per meaning.",
+  "a11y_perf": "Do not add a hover shadow to cards that are not links. Colour is backed up by the number, so it is not the only cue.",
+  "prompt": "Build a response-code block for API documentation, 1136px wide, left-aligned header with an amber pill, a 36/40 bold heading with one gradient word and an 18/28 lead. Below, a list in a five-column grid, 16px gap, cards 214 by 118px: white, 1px #f3f4f6 border, 12px radius, 16px padding. Each card has a monospace 14px semibold code in a small rounded chip, a 16px semibold name and a one-line 14px #6b7280 meaning. Chip colours follow the class: 2xx green 700 on green 50, 4xx amber 700 on amber 50, 5xx red 700 on red 50. Under the row, two link cards of 560px with 20px padding and 16px radius point to the full error references; each has a bold title, one line and an arrow. Only the link cards react to hover, with a soft shadow and a tinted border over 150ms. At 390px show one column, chip and name on the same line, meaning below, 12px gap. Reveal cards 20px upward in sequence once and skip it under reduced motion.",
+  "checks": [
+   "Five equal cards fit in one row at 1440px",
+   "Chip colour matches the code class",
+   "Only linked cards have a hover state",
+   "At 390px the list is one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "docs-hub-hero-quick-reference-panel",
+  "name": "Documentation hub hero with quick-reference link panel",
+  "category": "docs-layout",
+  "styles": [
+   "dark",
+   "glassmorphism",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "landing page of a documentation site with several products",
+   "support hub with direct links to the main references"
+  ],
+  "avoid_when": "Avoid when search is the main way in; put a search field in this position instead.",
+  "purpose": "Lets returning developers jump to the right reference in one click while newcomers read what the documentation covers.",
+  "anatomy": "Left: breadcrumb, pill, H1 with a gradient word, lead, a 2 by 2 set of small glass tiles naming what is included, then in-page jump buttons with a search icon. Right: tall glass panel titled with a key icon, containing about ten link rows (coloured icon tile, name, chevron), then a 2 by 2 grid of small fact tiles. White wave at the bottom.",
+  "layout": "Section 1300px tall at 1440px, 128px top and 96px bottom padding. Left column about 545px, right panel about 545px in 1136px. Rows about 74px tall with a 12px gap. Fact tiles 241 by 88px, 12px gap.",
+  "typography_color": "H1 Space Grotesk 60px/60px 700 #ffffff with an indigo to pink word. Lead Manrope 20px/28px #d1d5db. Row label about 16px 500 white. Jump button 14px/20px 500. Background #111827, #111827, #312e81.",
+  "spacing": "Row 16px padding, 12px radius, rgba(255,255,255,0.05) fill, 1px solid rgba(255,255,255,0.1), 40px icon tile with 8px radius, 16px gap. Jump button 155 by 46px, 12px 16px, 12px radius. Fact tile 12px padding, 8px radius.",
+  "motion": "Row transitions run 150ms cubic-bezier(0.4, 0, 0.2, 1). Section pills elsewhere on the page scale in from 0.9.",
+  "hover": "Row fill goes from rgba(255,255,255,0.05) to rgba(255,255,255,0.1), border to rgba(99,102,241,0.5), icon tile scales to 1.1, chevron moves 4px right and turns from #9ca3af to #ffffff. Breadcrumb links go #9ca3af to #ffffff.",
+  "responsive": "At 390px the section is 2002px tall: copy, tiles, jump buttons, then the panel. H1 36px/39.6px. Fact tiles stay two across at 148px.",
+  "implementation": "Render the panel as a nav with a list. Drive icon colour from the same accent tokens as the product pages. The panel pushes the hero to 1300px, so cut to six rows or add a two-column list if the first content section must be visible earlier.",
+  "libraries": [],
+  "customize": "Safe: rows from five to ten, accent tint, tile text. Keep the row structure and the four simultaneous hover changes subtle and at one duration.",
+  "a11y_perf": "Label the panel nav. Repeat the hover state on focus-visible. Do not use a search icon on buttons that only jump to an anchor; use a down arrow.",
+  "prompt": "Build a documentation hub hero. Dark gradient to bottom right #111827, #111827, #312e81 with a faint grid, 128px top and 96px bottom padding, white SVG wave below. Content 1136px in two equal columns, 48px gap. Left: breadcrumb, icon pill, Space Grotesk 60/60 bold white H1 with one word in an indigo to pink gradient, Manrope 20/28 #d1d5db lead, a 2 by 2 set of small glass tiles naming what the docs contain, and a wrapping row of 46px jump buttons to page sections. Right: a glass panel with 24px radius and 24px padding, a small title, then a nav list of six to ten link rows with a 12px gap. Row: 16px padding, 12px radius, white fill at 5%, 1px white border at 10%, a 40px rounded icon tile in the product colour, a 16px label, and a chevron at the far right. On hover and focus over 150ms: fill 10%, border indigo at 50%, icon scale 1.1, chevron 4px right and white. Under the rows place four small fact tiles, two across, 88px tall. At 390px stack the copy above the panel, H1 36/39.6. Disable scale and shift under reduced motion.",
+  "checks": [
+   "Every row is one link with its product name as text",
+   "Hover and focus states match",
+   "At 390px the panel follows the copy and rows fill the width",
+   "The panel is exposed as a labelled navigation region"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "docs-readme-column-collapsed-contents-button",
+  "name": "Readme reading column with a collapsed contents button in the margin",
+  "category": "docs-layout",
+  "styles": [
+   "light",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas"
+  ],
+  "project_types": [
+   "docs",
+   "internal-tool",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "render owner-written markdown on a package or model page",
+   "technical reference that shares the page with a facts rail"
+  ],
+  "avoid_when": "Avoid for documentation with many pages; that needs a visible page tree, not one hidden contents list.",
+  "purpose": "Makes unknown markdown readable with one calm set of rules, and keeps the outline within reach without giving it a column.",
+  "anatomy": "A small lines icon stands in the left margin and stays there while scrolling. Text column: title, a row of links, paragraphs, bullets that open with a bold term, a figure on a grey rounded field, install commands, longer code, two-column tables with centred heads, short closing sections.",
+  "layout": "Column about 600px wide, starting at the left edge of the 1248px content. Contents button sits about 38px left of the text and is sticky 16px from the top. Every figure, code block and table uses the column width.",
+  "typography_color": "Body: humanist sans 16.8px/29.4px, 400, #4a5565. Headings #364153, 600; title 20px/22px. Bold terms #1e2939. Code: monospace about 14.7px, dark text with magenta keywords, green strings and italic grey comments on #f9fafb. Links dark with underline.",
+  "spacing": "Code block padding about 16px, radius 8px, no border. Table cells about 10px padding with 1px #f3f4f6 rules. Bullets indented about 34px with a pale dot. About 40px above a heading.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the column is the page width minus 32px. The margin button is not shown; each heading gets a small link icon at its left. Code keeps its size and scrolls inside its block; tables wrap text in cells.",
+  "implementation": "Sanitise the markdown, then style plain elements under one wrapper class. Build the contents from h2 and h3 with ids; the button was not opened in the capture, so a popover list is a suggestion; mark the current section with an intersection observer. Highlight code on the server. Give each block overflow-x auto and min-width 0 on the grid column, or a long line will widen the page.",
+  "libraries": [
+   {
+    "name": "Shiki",
+    "why": "server-side code colouring with no script in the browser; suggested, not detected"
+   }
+  ],
+  "customize": "Text face and code colours can change. Keep line height near 1.75, one block width and a single heading colour.",
+  "a11y_perf": "Scrollable code needs tabindex 0 and a label. The contents button needs a name. Grey italic comments must reach 4.5:1 on the code ground. Add a copy button to commands. Set width and height on figures from the file to avoid shifts.",
+  "prompt": "Style the reading column for markdown written by record owners. Column about 600px wide. Body 16.8px/29.4px humanist sans in #4a5565; headings semibold #364153, title 20px, 40px above each section and 16px below; bold terms #1e2939; links dark and underlined. Bullets are indented 34px with a pale grey dot and often start with a bold term. Code blocks: monospace 14.7px on #f9fafb, padding 16px, radius 8px, no border, magenta keywords, green strings, grey italic comments that still pass 4.5:1, a copy button at the top right on hover and focus, and sideways scroll inside the block. Inline code has the same ground and 4px radius. Tables take the full column, 1px #f3f4f6 rules, 10px cell padding, centred bold head cells, monospace file names. Figures sit on a grey field with 12px radius. In the left margin, 38px from the text and sticky 16px from the top, place a 20px lines icon named \"Contents\"; it opens a popover, radius 12px, with the h2 and h3 list and the current section marked. No motion. At 390px the column is the width minus 32px, the margin button is replaced by a \"Contents\" disclosure at the top, headings show a small link icon at the left, code scrolls inside its block and table text wraps. The page itself never scrolls sideways.",
+  "checks": [
+   "A 200-character code line scrolls inside its block at 390px",
+   "The contents button stays visible while scrolling at 1440px",
+   "Every h2 has an id and can be linked",
+   "Scrollable code blocks can be reached by keyboard"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "docs-shell-full-height-sidebar-project-list",
+  "name": "Small API docs shell: full-height sidebar with project list and pinned account rows",
+  "category": "docs-layout",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "telecom"
+  ],
+  "project_types": [
+   "docs",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "public API docs with two to six separate APIs",
+   "partner documentation that needs a home page fast"
+  ],
+  "avoid_when": "Avoid as a complete docs home: the captured start page has only text, no quick start, no first request and no cards. Add those. In the capture an inner page returned a bare one-line server error.",
+  "purpose": "Gives a small set of APIs one stable frame: search, project list, account access and readable text.",
+  "anatomy": "Dark platform bar across the top. Sidebar: product name, search row, home link, hairline, list of projects each with a round grey icon, and at the bottom two ruled rows, sign in with a chevron and a platform credit. Content: h1, then an h2 and one paragraph per API that says who may use it and with which key, then a contact line.",
+  "layout": "Bar 48px high, fixed. Sidebar 300px wide and as high as the rest (852px in a 900px view). Content 1140px wide; text starts about 96px inside and runs about 945px.",
+  "typography_color": "h1 36px/43.2px, 700, #262626. h2 28px, 700, #262626. Body 16px/26px, #262626 at 90%. Sidebar in a second sans, 12px, 400, #182026; product name 18px, 500. Active item and links #0081cc. Bar #2d3748 with white 12px text.",
+  "spacing": "Sidebar rows about 40px pitch, icons about 24px round. Bottom rows 40px high, padding 9.75px 19.5px. Rules 1px #182026 at 15%.",
+  "motion": "Static.",
+  "hover": "Text links go from #0081cc to #1891d8. Product name from #293742 to #0e59aa. The home item goes from 70% to 100% opacity. A link icon beside a heading goes from 0 to 100% opacity.",
+  "responsive": "At 390px the sidebar is replaced by a 60px bar with menu button, centred title and search icon under the dark bar. Text has 32px side padding and h1 stays 36px/43.2px. The open phone menu was not captured.",
+  "implementation": "Grid of 300px and 1fr below the bar. The sidebar is sticky with its own scroll, and the account rows are pushed to the bottom with margin-top auto. Cap the text at about 720px; the measured 945px line is too long for reading. Make each API heading a link to its docs and add a small card with base URL and first request beside it.",
+  "libraries": [],
+  "customize": "Accent, icons and the bar can change; the platform bar can go. Keep the sidebar width, pinned account rows and one paragraph per API.",
+  "a11y_perf": "12px sidebar text is small, so use 14px. Add a skip link past the sidebar. The heading link icon must also appear on focus. Give error pages a retry action, a link home and the status in words.",
+  "prompt": "Build the frame for a small API documentation site. Optional dark notice bar on top, 48px high, #2d3748 with 12px white text. Below it a two-column grid: a 300px sidebar and the content. The sidebar is white with a 1px right rule (#182026 at 15%), fills the height and scrolls by itself. From the top: product name in 18px medium, a search row with an icon, a \"Home\" link, a hairline, then the list of APIs as 40px rows with a 24px round grey icon and a 14px label. The current item is #0081cc; others are at 70% opacity and go to 100% on hover. Pinned at the bottom are two 40px ruled rows: \"Sign in\" with a chevron and a version or credit line. Content starts 96px inside: h1 36px/43px bold #262626, then for each API an h2 of 28px bold that is a link, and one paragraph 16px/26px that says who may use it and which key it needs. A link icon fades in beside a heading on hover and focus. Limit text to 720px. Add beside or below each paragraph a small card with base URL, first request and a copy button. Links #0081cc, hover #1891d8. No other motion. At 390px the sidebar turns into a drawer behind a 60px bar with menu button, centred title and search icon; text has 32px side padding. Design an error state inside the frame with a retry button and a home link.",
+  "checks": [
+   "The account rows stay at the bottom when the project list is short",
+   "A long project list scrolls inside the sidebar",
+   "Text lines are no longer than about 80 characters",
+   "At 390px the drawer opens from the menu button and traps focus",
+   "An error keeps the frame and offers a retry"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "aisensy.stoplight.io",
+    "url": "https://aisensy.stoplight.io/",
+    "access": "public"
+   },
+   {
+    "site": "aisensy.stoplight.io",
+    "url": "https://aisensy.stoplight.io/docs/partner-api/67fb491f16f99-getting-started",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "docs-suite-cards-tinted-key-endpoints",
+  "name": "Tinted API suite cards listing key endpoints with method chips",
+  "category": "docs-layout",
+  "styles": [
+   "light",
+   "bold-color",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "scale"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "framer-motion"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "finance-lending"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "overview of several API products inside documentation",
+   "module picker that previews real operations"
+  ],
+  "avoid_when": "Avoid when endpoint paths are very long and cannot be shortened; they break into fragments in a 357px card.",
+  "purpose": "Shows what each API can do through four real operations, before the reader opens the full reference.",
+  "anatomy": "Card filled with a pale accent. Header: gradient icon tile, name, type label. Short description. Small uppercase label. Four white rows, each with a method chip and a monospace path. Lighter footer strip with an accent text link and arrow.",
+  "layout": "Three columns of 357px with a 32px gap in 1136px; cards 525px tall; five cards in two rows. Section 1272px tall.",
+  "typography_color": "Name Space Grotesk about 20px 700 #111827. Label Manrope 12px/16px 600 uppercase, 0.6px tracking, #9ca3af. Path monospace 12px #374151. Chips 12px 700: GET green on #d1fae5, POST blue on #dbeafe. Card fills #ecfdf5, #fff7ed, #ecfeff and two blues.",
+  "spacing": "Card 16px radius, 2px solid border at the 200 level (#a7f3d0, orange, #bae6fd), about 24px inner padding. Rows about 12px padding, 8 to 12px radius, 8px apart. Chip 4px radius.",
+  "motion": "Cards reveal from opacity 0 and translateY(20px) in order. Hover properties run 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "A large shadow and an icon-tile scale are defined at 300ms; end values were not measured in this block.",
+  "responsive": "At 390px one column of 358px cards, 32px gap; section 2891px tall; heading 30px/36px.",
+  "implementation": "Use a flex column so the footer strip sits at the bottom. Break long paths only at slashes with <wbr> after each slash, since the source breaks inside words. Give chips a fixed width so all paths align.",
+  "libraries": [],
+  "customize": "Safe: accents, three to five endpoints per card. Keep white rows on the tinted fill and the same chip colours for the same method everywhere.",
+  "a11y_perf": "#9ca3af on a pale fill is about 2.5:1; use #6b7280 or darker for the label. The method must be text, not only a colour.",
+  "prompt": "Build a grid of API suite cards for documentation: three 357px columns with a 32px gap. Each card has a pale accent fill (for example #ecfdf5), a 2px 200-level border (#a7f3d0), 16px radius and clipped corners. Inside, with 24px padding: a header with a 56px gradient icon tile, a 20px bold Space Grotesk name and a 14px type label; a 14/20 description of up to three lines; a 12px uppercase label in #4b5563 with 0.6px tracking; then four white rows, 12px radius, 12px padding, 8px apart. Each row starts with a fixed-width method chip (12px bold, 4px radius: GET #047857 on #d1fae5, POST #1d4ed8 on #dbeafe, PUT #b45309 on #fef3c7, DELETE red) and a 12px monospace path that may wrap only after a slash. At the bottom, pinned with auto margin, a lighter strip separated by a thin line holds an accent text link with an arrow. On hover over 300ms add a soft large shadow, scale the icon tile to 1.1 and move the arrow 4px. Reveal cards from 20px below, 80ms apart. At 390px one column. Use a different accent per suite and skip movement under reduced motion.",
+  "checks": [
+   "Paths wrap only after slashes",
+   "Footer links align across a row",
+   "GET and POST chips use the same colours in every card",
+   "At 390px cards are one column with no overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "endpoint-category-cards-gradient-header",
+  "name": "Endpoint category cards with gradient headers and method list",
+  "category": "docs-layout",
+  "styles": [
+   "light",
+   "bold-color",
+   "data-dense",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "framer-motion"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "docs",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "show breadth of an API by workflow group",
+   "permission or feature catalogue with short entries"
+  ],
+  "avoid_when": "Avoid for more than about 60 entries without a filter; 153 endpoints in 18 cards produced a 6048px block.",
+  "purpose": "Groups a large set of operations by job so a reader finds the right family first and the exact path second.",
+  "anatomy": "Card with a coloured gradient header (translucent icon tile and white title, or title only) and a white body holding a list. Each entry: method chip, monospace path, one-line description under it. A plain variant drops the coloured header: a dark title and two lines of text on white, then boxed entries.",
+  "layout": "Three columns of 357px with a 32px gap. Rows stretch, so cards in a row share height (734px in one row, 538px in another). Section padding 96px.",
+  "typography_color": "Header title Space Grotesk 18px/28px 700 #ffffff. Path monospace about 12px. Description 12px/16px 400 #6b7280. Chips 12px 700: GET #047857 on #d1fae5, POST blue on #dbeafe, PUT amber on #fef3c7. Header gradients differ per group: orange to amber, green to teal, blue to cyan, pink to red, violet.",
+  "spacing": "Card 16 or 24px radius, 1px solid #f3f4f6, clipped. Header about 60 to 90px tall. Entries either plain with about 16px between them or boxed on #f9fafb with 12px radius and about 12px padding. Plain variant: 28px padding, 24px radius, shadow 0 1px 2px rgba(0,0,0,0.05), three 363px columns with a 24px gap.",
+  "motion": "Cards reveal from opacity 0 and translateY(20 to 30px) in order. Shadow transition 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "A large soft shadow by class rule; end values were not measured.",
+  "responsive": "At 390px one column of 358px cards with a 32px gap; six groups take 3324px.",
+  "implementation": "Use a CSS multi-column or masonry layout when group sizes differ a lot, because stretched cards leave large blanks. Add a text filter above the grid that matches path and description, and sticky group links. Insert <wbr> after slashes.",
+  "libraries": [],
+  "customize": "Safe: header gradients, plain or boxed entries. Keep chip colours constant across groups and keep entries to two lines. The source shows POST in green on one page and in blue on another; do not repeat that.",
+  "a11y_perf": "White titles need darker gradient stops for 4.5:1. Use content-visibility: auto on far-down cards. Each card is a section with a heading.",
+  "prompt": "Build an endpoint catalogue. Above it: a pill, a 36/40 bold heading, a line stating the total number, and a search field that filters by path and description with a live result count. Grid: three 357px columns with a 32px gap, items aligned to the top so short groups do not stretch. Card: white, 16px radius, clipped, 1px #f3f4f6 border. Header: a two-stop gradient unique to the group, 24px padding, 18px bold white Space Grotesk title, optional 40px translucent icon tile. Body: 16px padding and a list of entries, each on #f9fafb with 12px radius and 12px padding: a method chip (12px bold, 4px radius; GET #047857 on #d1fae5, POST #1d4ed8 on #dbeafe, PUT #b45309 on #fef3c7), a 12px monospace path that wraps only after slashes, and a 12/16 #6b7280 description below. On hover the card gains a soft shadow over 300ms. Reveal cards 20px upward in reading order, at most six delayed. Hide groups with no match while filtering and show a no-results line. At 390px use one column. Skip movement under reduced motion.",
+  "checks": [
+   "Filtering hides groups with no match and updates the count",
+   "Short groups do not stretch to the tallest card",
+   "Method colours are the same in every group",
+   "At 390px there is one column with no overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ewaybill",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/ekyc",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "figure-motion-diagram-two-outcomes-annotated",
+  "name": "Annotated motion diagram that compares two outcomes of one action",
+  "category": "docs-layout",
+  "styles": [
+   "dark",
+   "technical",
+   "illustration-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg"
+  ],
+  "industries": [
+   "gaming",
+   "manufacturing",
+   "developer-tools"
+  ],
+  "project_types": [
+   "game",
+   "docs",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "explain timing in a game mechanic",
+   "explain a physical principle",
+   "show early versus late choices"
+  ],
+  "avoid_when": "Avoid when more than three outcomes compete; use small multiples instead.",
+  "purpose": "Explains a timing decision in one still picture that a paragraph would need several sentences for.",
+  "anatomy": "A panel with a faint square grid. Dark blocks stand for buildings. A grey arc is the shared path. Two dots on the arc mark the two release points, each joined to the pivot by a dashed line. From each dot a coloured arrow curves away, with a short label in the same colour. A caption bar under the drawing states the rule.",
+  "layout": "Panel 860px wide, drawing about 320px high plus a caption bar of about 50px.",
+  "typography_color": "Labels about 28px at desktop scale in the system font, one in #ff766c and one in #ffcb70. Shared path about #b9b4c9. Blocks about #37324f. Caption 16px weight 500 #f6f0fa on #211f36.",
+  "spacing": "Panel radius 12px, 1px rgba(255,255,255,0.11). Outcome strokes about 4px, shared path about 4px, dashed lines about 2px, dots about 14px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the drawing scales to about 358 by 133px and the labels stay near the arrow heads at about 14px; the caption wraps to two lines, centred.",
+  "implementation": "One inline SVG with a viewBox. Use a marker for arrow heads and text elements for labels. For phones raise the label size with a media query inside the SVG style, because scaled text gets too small. An optional draw-in can animate stroke-dashoffset, first the shared path and then each outcome.",
+  "libraries": [],
+  "customize": "Any two outcomes. Keep shared parts neutral and use exactly one colour per outcome for dot, line and label.",
+  "a11y_perf": "Put the conclusion in the visible caption and in the SVG title. Pair colour with a word next to each line. Text inside SVG remains sharp and light.",
+  "prompt": "Draw an explanatory figure as inline SVG in an 860px panel on #17152b with a faint square grid, radius 12px and a 1px rgba(255,255,255,0.11) border. Neutral parts: two or three flat blocks in #37324f for obstacles and one grey 4px arc for the path shared by both cases, starting at the left block. Place two 14px dots on the arc at the two decision points. Join both dots to one pivot point with 2px dashed lines. From the first dot draw a 4px arrow in #ffcb70 that travels far and low; from the second a 4px arrow in #ff766c that rises higher and ends sooner. Put a one-word label beside each arrow in its own colour, 28px at full size. Below the drawing add a caption bar on #211f36 with one centred 16px sentence that states the rule. At 390px scale the drawing to the column and set the labels so they render at 14px or more. Keep it still; if you animate it, draw the shared path first and then the two outcomes once, and show the finished drawing under reduced motion.",
+  "checks": [
+   "Each outcome uses one colour for dot, arrow and label",
+   "The rule can be understood from the caption alone",
+   "Labels render at 14px or more at 390px"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/controls",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "reference-table-cards-entry-count-grid",
+  "name": "Two-up reference table cards with entry count and group rows",
+  "category": "docs-layout",
+  "styles": [
+   "light",
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "html-native",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "tax-compliance",
+   "crm-erp"
+  ],
+  "project_types": [
+   "docs",
+   "erp",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "many small enumerations on one page",
+   "field mapping between two systems"
+  ],
+  "avoid_when": "Avoid when readers know the code they want; start with search instead of 30 cards.",
+  "purpose": "Puts many small code lists on one page without one endless table, and shows the size of each list before reading it.",
+  "anatomy": "Section heading with pill and lead. Grid of article cards. Card header: title at left, count pill at right, optional description. Then a plain table with code and description. Long lists and mappings span both columns. In mappings, group rows have a light grey fill and bold text.",
+  "layout": "Two columns of 556px with a 24px gap; wide cards 1136px. Rows 45px. Paired cards stretch to the taller one (682px).",
+  "typography_color": "Card title Space Grotesk 20px/28px 700, -0.6px, #111827. Column heads Manrope 14px 600. Codes monospace 14px 600 #111827. Text 14px #374151. Mapped paths monospace 12px. Count pill 12px 600: #c2410c on #fff7ed or #047857 on #ecfdf5.",
+  "spacing": "Card 24px padding, 24px radius, 1px solid #f3f4f6, shadow 0 1px 2px rgba(0,0,0,0.05). Hairlines 1px solid #f3f4f6. Group row fill rgba(249,250,251,0.8).",
+  "motion": "Static. Nothing on the page enters, loops or moves.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 358px cards; two-column tables keep both columns, wide mappings need inner scroll. Card heading stays 20px/28px.",
+  "implementation": "Give each article an id and build a jump list from the headings; the source page is 97636px tall and offers only a few jump buttons in its hero. Let short cards keep their own height with align-items: start. Use tbody groups with th scope=\"rowgroup\" for the grey rows.",
+  "libraries": [],
+  "customize": "Safe: pill tint per system, one or two columns. Keep the count pill and the 45px row height for comparison across cards.",
+  "a11y_perf": "Caption each table with its title. Wide tables scroll in a labelled, focusable region. Use content-visibility: auto on cards below the fold.",
+  "prompt": "Build a master-data reference page section. Header, left-aligned, 768px wide: an accent pill, a 36/40 bold Space Grotesk heading and an 18/32 Manrope lead. Beside or above the content add a sticky jump list generated from card titles. Content: a two-column grid, 556px columns, 24px gap, items aligned to the top. Each card is an article: white, 24px radius, 24px padding, 1px #f3f4f6 border, 0 1px 2px shadow at 5%. Card header: a 20/28 bold title at left and at right a rounded count pill, 12px semibold, for example #047857 on #ecfdf5, reading the number of entries. Table: 14px semibold column heads, rows 45px, hairlines #f3f4f6, the code in 14px semibold monospace #111827, the description in 14px #374151. Lists above about 20 rows and mappings with three or more columns span both columns. In mappings, group rows use a #f9fafb fill and bold text, and target paths use 12px monospace. No hover, no motion. At 390px one column; wide tables scroll sideways inside their card with a visible edge fade. Every card has an id for deep links.",
+  "checks": [
+   "The count pill equals the number of body rows",
+   "Wide mappings span both columns at 1440px",
+   "The jump list reaches every card",
+   "At 390px only tables with three or more columns scroll inside their card"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/docs/master-codes-list",
+    "access": "public"
+   }
+  ]
+ }
+]
