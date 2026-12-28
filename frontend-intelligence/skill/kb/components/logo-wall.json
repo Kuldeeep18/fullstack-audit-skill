@@ -1,0 +1,659 @@
+[
+ {
+  "id": "client-names-running-billboard-hover-preview",
+  "name": "Client names as running billboard text with a preview on hover",
+  "category": "logo-wall",
+  "styles": [
+   "editorial",
+   "bold-color",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "color-shift",
+   "scale"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "client list when logos have mixed quality",
+   "portfolio teaser on an about page"
+  ],
+  "avoid_when": "Avoid with more than about 15 names or when brand recognition depends on the logo shape.",
+  "purpose": "Turns a client list into a strong typographic block that also previews the work.",
+  "anatomy": "Small heading at the left with a short sentence at the right. Below, ten client names run on as one sentence in very large condensed capitals, separated by accent commas. Each name carries a small sector label. On hover a screenshot of the client work appears above the name. A small text link to all stories closes the block at the right.",
+  "layout": "Section 1440x996px, 1320px shell. Names wrap in a flex row with 6.4px row gap and 32px column gap; each item is 107px high and 381 to 809px wide.",
+  "typography_color": "Names in Mona Sans condensed 106.56px w800 uppercase #0b0f15, commas #0aa2b5. Sector label Inter about 10px uppercase #5f6570. Block heading 27.36px/29.55px w680 -0.6px. Background #f2f0ea.",
+  "spacing": "Item gap 6.4px by 32px. Preview has rounded corners about 12px and a soft dark shadow.",
+  "motion": "Names enter from 28px lower with opacity over 1.05s cubic-bezier(0.16, 1, 0.3, 1), one after another.",
+  "hover": "All names fade to a pale grey line colour (rgba(11,15,21,0.19)) over 0.45s, the active one stays #0b0f15. Its preview goes from slightly scaled down and transparent to scale 1 over 0.35s, centred above the name. The sector label did not change in the measurements.",
+  "responsive": "At 390px gaps drop to 2.2px and 11px, names shrink so about one or two fit per row, and the section is 800px high. There is no hover, so show the sector label at rest.",
+  "implementation": "An unordered list with flex-wrap. Dim with .list:hover .name and restore with .item:hover .name. The preview is an absolute child with pointer-events none; keep it inside the viewport by shifting it for the first and last item in a row. Load preview images on first pointer enter.",
+  "libraries": [],
+  "customize": "Names, previews and accent marks. Keep a single size and weight, and keep equal row height.",
+  "a11y_perf": "Make each name a link to the case page so the preview also opens on focus. Text needs font-size limits so the longest name fits 350px. Drop the scale under reduced motion.",
+  "prompt": "Build a client list as running text on #f2f0ea. Header row in a 1320px shell: a 27px/30px heading weight 680 at the left and a two-line sentence at the right. Below, an unordered list with flex-wrap, row gap 6px and column gap 32px. Each item is one client name in heavy condensed capitals, about 107px high, weight 800, #0b0f15, followed by a comma in accent #0aa2b5; the last ends with a full stop. A 10px uppercase sector label sits at the upper right of each name. Items enter once with opacity 0 to 1 and 28px of rise over 1.05s cubic-bezier(.16,1,.3,1), staggered by about 60ms. On hover or focus of a name, all other names change to rgba(11,15,21,0.19) over 450ms, and a screenshot card about 320px wide with 12px radius appears centred above the name, from scale 0.9 and opacity 0 to rest over 350ms. The card takes no pointer events and stays inside the viewport. Each name links to its case page. Put a small text link to all stories at the lower right. At 390px reduce the type so the longest name fits, use gaps of 2px and 11px, and show sector labels at rest without previews.",
+  "checks": [
+   "The longest name fits 350px at 390px viewport",
+   "Preview opens with keyboard focus too",
+   "Preview never causes sideways scroll",
+   "Other names dim and return without layout change"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "integration-hub-tilted-tiles-on-hatched-lanes",
+  "name": "Integration tiles that dock into a central logo along hatched lanes",
+  "category": "logo-wall",
+  "styles": [
+   "playful",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle",
+   "pointer-tracking",
+   "hover"
+  ],
+  "animations": [
+   "spring",
+   "slide",
+   "crossfade"
+  ],
+  "tech": [
+   "canvas-2d",
+   "css",
+   "js-vanilla",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "four to six main integrations",
+   "showing what each connection does"
+  ],
+  "avoid_when": "Avoid for long integration lists; use a searchable grid.",
+  "purpose": "Shows the main connections and explains each with one plain sentence when it is used.",
+  "anatomy": "Heading and one line at left. Centre: a large white rounded square with the brand mark. Left and right: tilted white tiles with a tool name and a hatched slot in their own hue. Wide hatched lanes in the brand hue join tiles to the centre. Below: one sentence about the last connected tool.",
+  "layout": "Section 1440 by 1097px. Hub 382px square. Tiles about 250 by 190px, two at each side, turned by 5 to 10 degrees. Canvas parts 285 by 180px serve as lanes.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Tile name about 32px weight 600. Sentence 20px/30px centred.",
+  "spacing": "Hub radius 55.5px, 1px rgba(18,20,43,0.05) line and a deep soft shadow. Tile radius about 33px. Lanes: diagonal lines in #fd42ab.",
+  "motion": "Tiles are pulled in and spring back; the hub label changes in 300ms cubic-bezier(0.23, 1, 0.32, 1) with 260ms fades. Under the pointer the hub leans a few pixels and a card slides out by about 107px and 51px.",
+  "hover": "Hub follows the pointer slightly and shows an outgoing card.",
+  "responsive": "At 390px the section is 813px high; the tiles sit above and below or beside a smaller hub.",
+  "implementation": "Tiles are buttons; dragging is an extra. Move with transforms and a spring, and fill the lane in the tool hue when connected.",
+  "libraries": [],
+  "customize": "Change tools and sentences. Keep the count at four to six and one hue per tool.",
+  "a11y_perf": "Every tile needs a click and key path. Announce the sentence. Use official logos only with permission.",
+  "prompt": "Build an integration hub section. Upper left: a 61px heading, weight 600, tracking -0.04em, and a 20px text that invites people to connect a tool. In the centre put a white square, 382px, radius 56px, with the product mark and a deep soft shadow. Place two tiles on the left and two on the right, each about 250 by 190px, white, radius 33px, turned by 5 to 10 degrees, with the tool name at 32px weight 600 and a rounded slot filled with diagonal lines in the hue of the tool. Behind them, wide horizontal lanes of diagonal lines in the brand pink run from every tile to the centre. A user can click a tile or drag it inwards. The tile straightens, slides along its lane, touches the hub and springs back to a connected state; its slot and lane turn solid, and one centred sentence under the hub says what now happens, for example that a marked lead becomes a contact. Text fades in 260ms and moves in 300ms with cubic-bezier(0.23, 1, 0.32, 1). The hub leans at most 6px towards the pointer. At 390px use a hub of about 180px with tiles in a 2 by 2 grid around it. Keys and clicks give the same result as dragging.",
+  "checks": [
+   "Each tool shows its own sentence",
+   "Clicking works without dragging",
+   "Connected tools look different from open ones",
+   "At 390px all tiles are visible without sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "integration-tiles-dark-logo-name-and-role",
+  "name": "Dark integration grid where each tile shows logo, name and the tool's role",
+  "category": "logo-wall",
+  "styles": [
+   "dark",
+   "corporate",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "listing eight to twelve key integrations on a landing page",
+   "audience page where visitors look for the tools they already use"
+  ],
+  "avoid_when": "Avoid for more than about 16 tools; use a searchable directory instead.",
+  "purpose": "Confirms at a glance that known tools connect, and says what each one is for.",
+  "anatomy": "Full-width near-black section. Centred serif heading, one muted sentence, grid of horizontal tiles (app icon left, name over category right), one accent button, small reassurance line with two ticks.",
+  "layout": "Section 1440x674px. Four tiles per row, two rows, each 290x82px with a 24px gap, so the grid is about 1232px wide and centred.",
+  "typography_color": "Heading: serif about 42px in white. Sentence 18px/28.8px in white at 70% (#e1e1e1 at 0.7). Tile name serif 17px/17px weight 400 #ffffff, category about 14px grey. Ground near-black with a violet tone; tiles a lighter translucent grey-violet gradient. Button white on #de6c33.",
+  "spacing": "Tile padding 16px, radius 16px, icon about 48px with its own rounded corners. Button 145x47px, padding 10px 18px, radius 6px.",
+  "motion": "Static.",
+  "hover": "The button has a 500ms transition; no changed values were captured. Tiles are links without a measured hover state.",
+  "responsive": "At 390px the section is 1240px high: one tile per row, narrower than the page and centred, gap 20px.",
+  "implementation": "Grid with repeat(auto-fit, minmax(260px, 290px)) centred. Tile background as a low-opacity white gradient over the section colour. Give missing or broken icons a letter fallback; one icon failed in the source and showed its alt text over the tile name.",
+  "libraries": [],
+  "customize": "Section colour, tile count and category words are free. Keep name and role together and all icons at one size.",
+  "a11y_perf": "Keep category text at 4.5:1 on the tile. Each tile link is named by tool and role; icons get empty alt text. Use SVG or 96px WebP icons.",
+  "prompt": "Build an integrations section on a dark ground. Full-width section, about 674px high at 1440px, background #0d0a1c. Centred heading in a serif, 42px/50px weight 400, white; below, one sentence at 18px/29px in white at 70% opacity. About 40px lower a centred grid of eight tiles, four per row, each 290x82px with a 24px gap. Tile: radius 16px, padding 16px, background a soft diagonal gradient from white at 16% to white at 8%, horizontal flex layout with a 48px app icon with rounded corners at the left and two text lines at the right: the tool name in the serif at 17px in white and its role (for example CRM, helpdesk, e-commerce) in a sans at 14px in #a9a7b5. Every tile is a link to the integration page. Below the grid, centred: one button, 47px high, radius 6px, fill #de6c33, white 16px text, then a small line with two tick icons and two reassurance phrases at 14px. On hover and focus raise the tile background to white at 22% over 200ms and show a 2px focus ring; do not move the tile. If an icon fails to load, show the first letter of the tool in a circle, never the raw alt text. At 390px show one tile per row, up to 290px wide and centred, with a 20px gap, and set the heading to 28px/36px.",
+  "checks": [
+   "Every tile shows a name and a role",
+   "Role text reaches a contrast of 4.5:1",
+   "A failed icon does not cover the name",
+   "At 390px there is one tile per row",
+   "Tiles are equal in size"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "integration-wall-staggered-ghost-tiles",
+  "name": "Full-bleed integration wall with ghost tiles and staggered rows",
+  "category": "logo-wall",
+  "styles": [
+   "light",
+   "corporate",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "telecom",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "twelve or so app integrations on a product page",
+   "partner or payment method overview"
+  ],
+  "avoid_when": "Avoid for more than about 24 integrations; use a searchable directory instead.",
+  "purpose": "Suggests a much larger ecosystem than the twelve logos shown, because empty tiles run off both edges of the screen.",
+  "anatomy": "Centred heading and one line of text, two rows of nine equal tiles, then a centred text link with an arrow. Twelve tiles hold a colour logo and a name; six tiles are blank and pale. Row one has two blanks at the left and one at the right, row two has one at the left and two at the right.",
+  "layout": "Grid of 9 columns across the full 1440px, cells 160x175px with 8px padding, so tiles are 144x159px with 16px between them. Section 580px high.",
+  "typography_color": "Heading 25.6px/30.7px weight 600 #051441. Intro 14px/21px #40475b. Tile names 14px weight 500 #051441. Link 14px weight 500 #0036d9. Blank tiles #f8f9ff.",
+  "spacing": "Live tiles white with 1px #d4d8f3 border and radius 8px; blank tiles have no visible border. Logo area about 45px high, name about 25px below.",
+  "motion": "Static apart from a 300ms ease transition on every tile.",
+  "hover": "A 300ms transition is set on each tile, but the changed values were not measured.",
+  "responsive": "At 390px blanks disappear and tiles sit three per row, about 88px wide in the image; the block becomes 870 to 894px high.",
+  "implementation": "Use a grid with repeat(9, 160px), justify-content: center and overflow hidden on the section so extra columns crop evenly. Place live tiles with grid-column start values and let blanks be empty spans or a repeating background. Hide blanks under 992px and switch to three columns.",
+  "libraries": [],
+  "customize": "Logos, names and tile size are free. Keep the offset between rows and the blank tiles at both ends; a plain centred grid loses the sense of a larger set.",
+  "a11y_perf": "Mark blank tiles aria-hidden. Each live tile should be a link with the partner name as its text. Use SVG logos and lazy loading; fixed tile sizes prevent layout shift.",
+  "prompt": "Build an integrations section that runs edge to edge. Centre a heading 26px/31px weight 600 #051441 and one line of 14px text. Below it lay out two rows of nine tiles across the full viewport: grid of 160px columns, centred, cropped by overflow hidden, each tile 144x159px with 16px gaps and radius 8px. Twelve tiles are live: white, 1px #d4d8f3 border, a colour logo in a 45px high area, and the partner name at 14px weight 500 below. Six tiles are blank fills in #f8f9ff without a border. Offset the rows: row one is two blanks, six live, one blank; row two is one blank, six live, two blanks. Under the grid centre a text link in #0036d9 with a small diagonal arrow. Each live tile is a link; on hover change the border to #0036d9 and lift it 2px over 300ms, with the same style on keyboard focus. Blank tiles are aria-hidden. Below 992px remove blanks; use four columns on tablets and three columns at 390px with 10px gaps and 13px names. The page must not scroll sideways at any width.",
+  "checks": [
+   "Blank tiles touch or cross both screen edges at 1440px",
+   "Row two is offset by one tile from row one",
+   "At 390px there are three tiles per row and no blanks",
+   "Blank tiles are skipped by keyboard and screen readers"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/alternative/retell",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/pricing/ai-voice-bot",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "logo-marquee-ruled-tiles-colour-on-hover",
+  "name": "Logo marquee made of ruled tiles that gain colour on hover",
+  "category": "logo-wall",
+  "styles": [
+   "minimal",
+   "monochrome",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "client strip with name and sector under each logo",
+   "partner row where logos have clashing colours"
+  ],
+  "avoid_when": "Avoid with fewer than six logos; the loop repeats too visibly.",
+  "purpose": "Makes unrelated logos look like one set and still tells who each client is.",
+  "anatomy": "Header row with label, small title and right-aligned sentence. A row of tiles with vertical rules, each holding a logo plate, client name and sector label. Footer row with a hint on the left and a link on the right.",
+  "layout": "Tiles 223x212px side by side without gaps, bleeding past the shell with faded ends. Section 420px high. Logo plate about 180x96px.",
+  "typography_color": "Title Mona Sans 27.36px/29.55px w680 -0.6px #0b0f15. Name about 14px w600 #343b46. Sector Inter 11.2px uppercase #5f6570. Link teal-ink #056f7d.",
+  "spacing": "Tile padding 24px 20px, 1px right rule at 10% ink. Plate radius 14px.",
+  "motion": "Row moves sideways in an endless loop; two copies of 32 tiles are present. Logo effects run 700ms and tile colours 400ms cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Tile fills with #faf9f6; logo goes from grey and faded to full colour, rises 3px and gets 0 14px 28px -18px rgba(11,15,21,0.45); name turns #0b0f15.",
+  "responsive": "At 390px the section is 518px high with a 20.8px title; header lines stack and the row keeps moving.",
+  "implementation": "Flex row with two identical groups and a translateX(-50%) keyframe. Use filter grayscale(1) opacity(.6) on logos and a mask gradient on the container for the soft ends. Pause on hover and focus-within. Normalise logos on equal plates with object-fit contain.",
+  "libraries": [],
+  "customize": "Speed, tile width, sector text. Keep the rules between tiles and the equal plates.",
+  "a11y_perf": "Hide the second group with aria-hidden and keep its links out of the tab order. For touch, show logos in colour from the start since there is no hover. Reduced motion: static wrapped grid.",
+  "prompt": "Build a client logo strip. Header row: an 11px uppercase label, a 27px weight-680 title on the left and a two-line 14px sentence aligned right. Under a 1px rule place an endless horizontal row of tiles, each 223x212px with 24px 20px padding and a 1px vertical rule on its right. A tile holds a 180x96px plate with 14px radius containing the logo (object-fit contain), then the client name at 14px weight 600 and the sector at 11px uppercase in #5f6570. Logos are grey and slightly faded by default. Render two identical groups and move them by -50% in a slow linear loop, with a mask that fades both ends; pause on hover and keyboard focus. On hover the tile background becomes #faf9f6 in 400ms, and the logo returns to full colour, rises 3px and gains a soft shadow in 700ms with cubic-bezier(.16,1,.3,1). A closing row has a small hint left and a text link right. At 390px stack the header, keep the loop and show logos in colour. With reduced motion show a static wrapped grid.",
+  "checks": [
+   "Loop has no visible seam",
+   "Only one copy of each logo is exposed to assistive tech",
+   "Row pauses on hover and focus",
+   "On touch devices logos are in colour"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ],
+  "recipe": "logo-marquee.html"
+ },
+ {
+  "id": "logo-marquee-two-opposing-rows-ruled-cells",
+  "name": "Two rows of white logo cells drifting in opposite directions at slightly different speeds",
+  "category": "logo-wall",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "ai",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "thirty or more client logos in little height",
+   "proof strip under the first product section"
+  ],
+  "avoid_when": "Avoid with fewer than about twelve logos; repeats become obvious. In the capture many cells were still empty because the images had not loaded, so load them early.",
+  "purpose": "Shows the breadth of a client list without a tall grid.",
+  "anatomy": "Split header: title left, one sentence right. Below, two rows of equal white ruled cells with a small gap, one logo per cell, moving against each other and shifted by about half a cell. Both rows fade out at the left and right end. In the festive skin a thin line joins the top edges and a coloured clip holds each cell, so the rows read as cards on a string.",
+  "layout": "Section 1440 x 451px with 56px side padding. Cells 176 x 72px, about 16px apart, rows about 24px apart. 68 cells per track, including the copy for the loop.",
+  "typography_color": "Title Plus Jakarta Sans 40px/43.2px 600, tracking -1.2px, #020617. Sentence Inter 16.1px/26.6px #475569. Cells white with #cbd5e1 lines on a pale ice-blue page.",
+  "spacing": "Cell padding 12px 20px, border 1px, radius 0. Fade at each end about 80px wide.",
+  "motion": "Endless linear loops of 88s for the first row and 86s reversed for the second.",
+  "hover": "No hover change measured. Add a pause on hover and focus.",
+  "responsive": "At 390px the section is 312px tall with 17.55px side padding and a 28px/30.2px title.",
+  "implementation": "Each track holds the set twice and moves by -50%. Put the gap inside every cell as margin-right, not as flex gap, so half of the track is exactly one set. Fade the ends with mask-image. Fix the cell size so late images cause no shift.",
+  "libraries": [],
+  "customize": "Change logos, speed and cell size. Keep equal cells, one gap and opposite directions.",
+  "a11y_perf": "Give a pause control, since the loop never ends. Hide the copies from screen readers. Under reduced motion show a static wrapped grid. Load logos eagerly as small SVG or WebP files.",
+  "prompt": "Build a client logo section, 451px tall at 1440px, 56px side padding, page fill a pale ice blue. Header in two halves: title at 40px/43px weight 600 with -1.2px tracking in #020617 on the left, one 16px/27px sentence in #475569 on the right. Below, two rows, 24px apart, with overflow hidden and a mask that fades the outer 80px at both ends. Each row is a flex track of cells, 176 x 72px, white, 1px #cbd5e1 border, square corners, 12px 20px padding, with 16px margin-right on every cell. Each cell holds one logo with object-fit contain and a maximum height of 40px. Offset the second row by about half a cell. Animate both tracks with a linear endless transform: row one from 0 to -50% in 88s, row two from -50% to 0 in 86s. Each track contains its set of at least 16 logos twice; hide the second copy from screen readers. Pause both rows on hover, on focus and through a small pause button. Under reduced motion stop the loops, drop the copies and wrap the cells into a grid. Give images width and height and load them eagerly. At 390px use 18px side padding and a 28px/30px title above the sentence; the cells may shrink to 132 x 60px.",
+  "checks": [
+   "The loop has no visible jump",
+   "The two rows move in opposite directions",
+   "All gaps between cells are equal, also at the loop point",
+   "Reduced motion shows all logos without movement"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "logo-wall-equal-name-pills-grid-one-action",
+  "name": "Supported services as a grid of equal pills with icon and name",
+  "category": "logo-wall",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "jobs-hr",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "integrations or supported portals",
+   "payment methods or file types"
+  ],
+  "avoid_when": "Avoid as a client list; pills with icons read as integrations.",
+  "purpose": "Answers \"does it work with mine\" by names that can be read and searched.",
+  "anatomy": "Centred title and line, five by three pills with a small square icon and name, one line that gives the total, one wide filled pill action.",
+  "layout": "Five columns of 204px, 20px gap, pills 204x40px. Block 1440x556px. Action 493x64px.",
+  "typography_color": "Title Montserrat 36px/44px weight 600 #141414. Names about 14px weight 500. Action #104ce4 with white text.",
+  "spacing": "Pill padding 10px, radius 50px, 1px #c4cfe5 border. Icon about 20px with a small radius.",
+  "motion": "Static.",
+  "hover": "By the shipped rule the pill gets a #104ce4 border, a #f3f6fe fill and shadow 0 4px 12px at 15 percent blue over 500ms; the action darkens to #0e42cc in 300ms.",
+  "responsive": "At 390px two columns of 150px, gap 15px by 10px, title 22px/27px.",
+  "implementation": "A list in a CSS grid from a data file. Sort by use, not by alphabet, and link pills only when a page exists.",
+  "customize": "Number (10 to 20) and columns. Keep all pills equal in width; that is the calm part.",
+  "a11y_perf": "Names are text, icons are decorative. Use brand icons only as their rules allow. The whole block needs one small sprite.",
+  "prompt": "Create a block that lists supported services. Centre a 36px/44px weight 600 title in #141414 and a 20px line in #5b5b5b. Below, set a grid of fifteen equal pills in five columns of 204px with 20px gaps. Each pill is 40px high, white, 50px radius, 1px #c4cfe5 border, and holds a 20px square icon and [SERVICE NAME] at 14px weight 500, both centred as a pair. Then write one 18px line with the total, for example more than [N] services, and add one wide pill button of 493x64px in #104ce4 with white 20px weight 600 text. If pills link to a page, hovering gives them a blue border and a very pale blue fill within 300ms; if not, they stay still. The button darkens to #0e42cc on hover. At 390px use two columns of 150px with 15px row gap and 10px column gap, a 22px title and a button as wide as the column. Render the names as real text in a list, take all icons from one sprite and hide them from screen readers. Order the services by how often visitors use them. Do not animate or scroll the list.",
+  "checks": [
+   "All pills have the same width and height",
+   "Names can be found by page search",
+   "At 390px there are two columns and no cut names",
+   "Unlinked pills have no hover change"
+  ],
+  "sources": [
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "logo-wall-organisation-cards-with-activity-meta",
+  "name": "Organisation cards with logo, plan tag and activity line",
+  "category": "logo-wall",
+  "styles": [
+   "light",
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "prove adoption with accounts that have a public profile",
+   "link customers to their page on the platform"
+  ],
+  "avoid_when": "Avoid when the organisations have no public page or figures; a plain logo row is then more honest.",
+  "purpose": "Turns a logo row into proof that can be checked: each account shows what it does on the platform and links to it.",
+  "anatomy": "One centred grey sentence with the total and side hairlines, then a grid of eight small cards. Card: square logo at the left, name with a small dark slanted plan tag, second line with account type, number of items and followers, cut with an ellipsis.",
+  "layout": "Row 1024px wide, 211px high, 16px side padding, 32px below. Grid of 4 columns of 239px, gap 12px, cards 56px high.",
+  "typography_color": "Sentence 16px/24px, 400, #6a7282. Name about 15px, 600, #000000. Meta about 13px, #99a1af. Tag #101828 with white bold italic text of about 10px. Card fill runs from #f9fafb at the left to white at half width.",
+  "spacing": "Card radius 8px, 1px border #f3f4f6. Logo about 32px with a small radius.",
+  "motion": "Static.",
+  "hover": "The stylesheet sets the gradient start to #f9fafb on hover, which is the same value measured at rest, so no visible change was found in the light theme. Suggested: a slightly stronger tint and a darker border.",
+  "responsive": "At 390px one column of 326px, gap 12px, block 640px high; all eight cards stay visible.",
+  "implementation": "Grid of links with repeat(4, minmax(0, 1fr)). Inside, a flex row with a fixed logo and a min-width 0 text box, so the meta line can be cut. Figures come from the same source as the profile page and are cached daily.",
+  "libraries": [],
+  "customize": "Change what the meta line counts. Keep one line for name and one for meta, with the most important figure first because the end is cut.",
+  "a11y_perf": "Give the link a full name and include the plan as text. Use #6a7282 for the meta line, as #99a1af on white is about 2.6:1. Logos need width and height; the name beside them means empty alt text.",
+  "prompt": "Build a customer proof block made of organisation cards. First a centred sentence, 16px/24px in #6a7282, \"More than [count] organisations use [product]\", with a 1px hairline at each side that fades outwards. Below it a grid of eight cards in a 1024px row with 16px side padding: four columns of 239px, 12px gap, each card 56px high, radius 8px, 1px border #f3f4f6, background fading from #f9fafb at the left to white at the middle. Each card is one link. Left: a 32px square logo with a 6px radius. Right: line one has the organisation name in 15px semibold black and, if it pays, a small tag with its plan in bold italic 10px white on #101828, slightly slanted. Line two is 13px in #6a7282 and lists account type, number of [items] and followers, separated by a middle dot and cut with an ellipsis. Put the strongest figure first, as the end is often cut. On hover the left tint gets slightly stronger and the border one step darker over 150ms; the card does not move. At 390px use one column with the same 12px gap and card height. No marquee and no greyscale filter on logos.",
+  "checks": [
+   "Every card links to the page of its organisation",
+   "A long meta line is cut and the card stays 56px high",
+   "At 390px cards are one column of equal width",
+   "Plan tag is exposed as text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "logo-wall-three-row-slow-marquee",
+  "name": "Three-row client logo wall moving at slightly different speeds",
+  "category": "logo-wall",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "a client base of 30 or more small brands",
+   "proof below a tool or a long form"
+  ],
+  "avoid_when": "Avoid with fewer than about 20 logos, because repeats become obvious. Avoid full-colour files on white boxes next to transparent ones; the mix looks unfinished.",
+  "purpose": "Shows the breadth of the client list without asking anyone to read it.",
+  "anatomy": "Centred two-line title with the brand line in violet, then three rows of logos that run edge to edge.",
+  "layout": "Section 672px high at 1440px with 48px padding. Each row 112px high; logo boxes are 158 to 392px wide with natural ratios. About 40 logos per track, 240 images in all with copies.",
+  "typography_color": "Title Inter 48px/48px weight 700, black first line, second line #ad46ff. No text in the rows.",
+  "spacing": "Rows about 4px apart plus the padding inside each logo box. No cards, no borders.",
+  "motion": "Three endless linear loops of 90.9s, 85.3s and 104.9s. The different lengths come from a constant speed over tracks of different width. Direction was not captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 436px high, title 30px/36px, rows still move.",
+  "implementation": "One track per row, duplicated once, animated with translateX. Set duration = track width / speed so all rows move at the same pixels per second. Reverse the middle row if you want a woven feel. Reserve the row height before images load.",
+  "libraries": [
+   {
+    "name": "react-fast-marquee",
+    "why": "Its class names are on the tracks and it sets the duration from width. A CSS keyframe does the same for fixed content."
+   }
+  ],
+  "customize": "Row count, speed and logo height. Keep one visual weight: same height, or same optical area.",
+  "a11y_perf": "240 images is a lot: use one sprite or lazy SVG files and never duplicate the download. Add a pause control. Hide copies from assistive tech and provide a text list of clients.",
+  "prompt": "Build a client logo wall. Section padding 48px 0, white. Title centred, Inter 48px/48px weight 700: first line black \"{Trusted by}\", second line in the accent #ad46ff.\n\nBelow it three full-width rows, each 112px high with 4px between rows. A row is a flex track with 14 to 40 logos; every logo sits in a box 112px high with 20px side padding, object-fit contain, natural width between 158 and 392px. Use transparent files only and scale them to the same optical size; optional grayscale with full colour on hover.\n\nMotion: duplicate each track once and move it from translateX(0) to translateX(-50%), linear and endless. Calculate the duration from the track width at a constant 60px per second, so rows of different length keep the same speed; expect 85 to 105 seconds. Run the middle row in the opposite direction. Fade both screen edges with a 64px mask.\n\nPause all rows on hover and focus, and add a small pause button in the title row. Under reduced motion show a static grid of the first 18 logos.\n\nAt 390px rows are 64px high, title 30px/36px, section padding 32px. Give each image width and height attributes, load rows lazily, mark the copies aria-hidden, and add a visually hidden list of client names. No layout shift may occur while files load.",
+  "checks": [
+   "All rows move at the same pixels per second",
+   "No white boxes are visible around logos",
+   "Reduced motion shows a static grid",
+   "Row height is reserved before the logos load"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/tax-calculator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tech-stack-tabs-pills-with-slash-marquee",
+  "name": "Technology list with counted tabs, wrapped pills and a slash marquee",
+  "category": "logo-wall",
+  "styles": [
+   "light",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "marquee",
+   "fade",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "developer-tools",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "tools and skills on a service page",
+   "integration list with a few groups"
+  ],
+  "avoid_when": "Avoid when readers know the tools only by logo, or with fewer than eight items.",
+  "purpose": "Shows technical range in an orderly way without logo licences or image files.",
+  "anatomy": "Heading left, sentence right. A tab row with group names and small counts, the active one underlined. Below, a wrapped set of pills with an accent dot and a tool name. At the end a full-bleed marquee of the same names in large grey type with accent slashes. A simpler variant on detail pages has no tabs: larger linked pills with an outward arrow.",
+  "layout": "Section 1440x761px with tabs and marquee, or 452 to 460px for the simple variant. Pills 66px high and 101 to 203px wide with 12px gap; simple pills 53px high with 8px gap.",
+  "typography_color": "Tabs 15.2px w500, active #0b0f15 with a 2px #0aa2b5 line, others #5f6570, counts about 10px. Pill text 16.8px w680 -0.25px #0b0f15 on #faf9f6. Marquee about 43px w680 in grey #5f6570, slashes #0aa2b5.",
+  "spacing": "Pill padding 16px 20px, radius 12px, 1px rgba(11,15,21,0.1). Simple pill padding 12px 16px, radius 10px. Tab row line 1px rgba(11,15,21,0.1).",
+  "motion": "Tab colour 0.15s. The marquee moves without stop; its speed was not measured. In the simple variant pills enter one by one over 1.05s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Pill dot and border react over 0.5s; in the simple variant border and arrow change over 0.15s. Exact values were not measured.",
+  "responsive": "At 390px the tabs scroll sideways, pills wrap, and the section is 944px high (616 to 807px for the simple variant).",
+  "implementation": "Render all groups and hide inactive ones. Fix a minimum height so a group with four pills does not pull up the page. Build the marquee from one list rendered twice.",
+  "libraries": [],
+  "customize": "Groups, names and marquee type size. Keep one pill style and text only.",
+  "a11y_perf": "Tabs need arrow keys and aria-selected. The marquee repeats the list, so hide it from assistive tech and stop it under reduced motion.",
+  "prompt": "Build a technology section on #f2f0ea with 99px padding in a 1320px shell. Head row: 53px heading weight 700 left, one sentence right. Under it a tab row with five groups; each tab is 15.2px weight 500 with a small raised count. The active tab is #0b0f15 with a 2px #0aa2b5 line on the shared 1px rule; the others are #5f6570. The panel shows the tools of the group as wrapped pills: 66px high, padding 16px 20px, radius 12px, fill #faf9f6, 1px rgba(11,15,21,0.1) border, a 6px accent dot and the name at 16.8px weight 680, 12px gaps. Reserve two rows of height so the page does not move when a group has fewer tools. On hover the pill border darkens and the dot scales to 1.3 over 500ms. At the bottom place a full-bleed marquee of the main tool names at about 43px weight 680 in #5f6570, separated by accent slashes, moving left at a slow constant speed, list rendered twice. Use the tabs pattern with arrow keys. At 390px tabs scroll sideways and pills wrap. Under reduced motion the marquee stands still. No logos are needed.",
+  "checks": [
+   "Tabs work with arrow keys",
+   "Section height is stable between groups",
+   "Marquee is hidden from assistive tech",
+   "Pills wrap without overflow at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

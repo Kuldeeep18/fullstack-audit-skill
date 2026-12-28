@@ -1,0 +1,195 @@
+[
+ {
+  "id": "banner-status-sentence-count-tiles",
+  "name": "Status banner that answers in a sentence, with status-dot count tiles",
+  "category": "kpi-tile",
+  "styles": [
+   "dark",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle",
+   "filter"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react"
+  ],
+  "industries": [
+   "travel-logistics",
+   "crm-erp",
+   "hospitality",
+   "home-services",
+   "coworking"
+  ],
+  "project_types": [
+   "dashboard",
+   "erp",
+   "crm",
+   "internal-tool",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "availability of vehicles, rooms, beds or staff",
+   "top of an operations dashboard"
+  ],
+  "avoid_when": "Avoid when there is no single headline number, or when tiles would show trends; a sentence cannot carry five unrelated KPIs.",
+  "purpose": "States the most useful number as plain language, then shows the parts it is made of.",
+  "anatomy": "Dark rounded panel. Left: bold sentence with the live number, then a sentence with the remaining states. Right: outlined \"check\" button with its own count, then the solid primary action. Below: five equal tiles, each with a coloured dot, a label and a large count; the last has no dot and shows a part of a total.",
+  "layout": "About 1185px wide and 202px tall in a 1500px capture. Tiles about 221px by 80px, five columns with 8px gaps, aligned to the panel padding of about 25px.",
+  "typography_color": "Sentence about 28px bold white, tracking slightly tight. Support line about 15px in white near 75%. Tile label about 14px pale green-white, count about 28px bold white, total \"of N\" about 14px muted. Panel #0a3d2a, tile #124b38. Dots: free about #5bd2a0, out about #e4a425, booked about #6aa2eb, workshop about #eb6a99. Primary button #efbf50 with near-black text.",
+  "spacing": "Panel radius about 16px, tile radius about 12px, tile padding about 15px, dot 8px with 8px gap, buttons about 37px tall with radius 8px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured. If tiles filter the screen, lift the fill one step lighter over 150ms.",
+  "responsive": "Phone layout not captured. Suggested: at 390px stack the sentence, tiles in two columns with the total tile full width, then both buttons full width.",
+  "implementation": "Write the sentence from data with plural rules (Intl.PluralRules) and a zero case, for example \"No vehicles are free. Next one is back at 5:10 PM\". Use the same dot colours in the timeline and the status pills. Make each tile a link that filters the list below, or keep it plain; do not style it as a button if it does nothing.",
+  "libraries": [],
+  "customize": "Change hue, dots and labels. Keep the sentence first, four to six tiles, and tiles only one step lighter than the panel.",
+  "a11y_perf": "Labels already name each state, so the dots are support only. Check pale label text on the tile at 4.5:1. Put the banner text in the document as a heading so screen readers get the answer first.",
+  "prompt": "Build a status banner for the top of an operations dashboard. Panel: full content width, background #0a3d2a, radius 16px, padding 25px. Top row, left: a heading that states the live answer in words, 28px bold white, for example \"{n} units are free right now\", and under it a 15px sentence at 75% white with the other states. Top row, right: an outlined button (1px white at 35%, radius 8px, 37px tall) that says how many items need checking, and a solid accent button #efbf50 with dark text for the main create action. Second row, 24px lower: five equal tiles in a CSS grid with 8px gaps, each 80px tall, background #124b38, radius 12px, padding 15px. Tile content: an 8px status dot, a 14px label, and a 28px bold count with tabular figures. Dots use the same status colours as the rest of the app: green #5bd2a0, amber #e4a425, blue #6aa2eb, pink #eb6a99. The last tile shows a part of a total: large number, then \"of N\" at 14px. Tiles are links that filter the list below; hover and focus make the fill one step lighter over 150ms with a 2px focus ring. Write singular, plural and zero versions of the sentence. At 390px tiles form two columns, the last spans both, and the two buttons are full width under the tiles.",
+  "checks": [
+   "The sentence number equals the count in the first tile",
+   "Singular, plural and zero cases read correctly",
+   "All five tiles have equal width at 1185px",
+   "At 390px tiles are in two columns with no sideways scroll"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "kpi-card-tinted-icon-period-caption",
+  "name": "Horizontal metric card with tinted icon tile and period caption",
+  "category": "kpi-tile",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "erp",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three or four headline numbers on an account home",
+   "numbers that need a time window to be understood"
+  ],
+  "avoid_when": "Avoid for more than four metrics or where a trend is needed; the wide card wastes space without a sparkline.",
+  "purpose": "Shows one number with its meaning and its time window, so a zero is not misread.",
+  "anatomy": "Tinted square icon tile at the left. At the right three lines: value, metric name, period. No trend and no border accent.",
+  "layout": "Three equal cards about 456px by 111px with 17px gaps in a 1500px capture. Icon tile about 45px, about 25px from the left edge; text starts about 86px from the edge.",
+  "typography_color": "Value about 23px semibold #0b1220; name about 15px #64707d; period about 13px #64707d. Tiles: pale cyan-blue with blue icon, pale lavender-blue with blue icon, cream #fdf2e3 with amber icon for money.",
+  "spacing": "Radius about 20px, 1px border #e9edf3, padding about 25px, tile radius about 12px, line gaps about 6px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: one column, cards about 88px tall, or the same three values in one joined strip.",
+  "implementation": "Use a description list per card with the value visually first. Format money with Intl.NumberFormat and the account currency. State the period exactly and use the same range as the page it links to. If the value has never existed, show a short hint (\"Starts with your first booking\") in place of the period.",
+  "libraries": [],
+  "customize": "Icon, tint and period can change. Keep three lines, one tile size, and one tint per meaning.",
+  "a11y_perf": "Icons are decoration, so hide them. Check the period text at 13px for 4.5:1. Reserve the card height to avoid layout shift while loading.",
+  "prompt": "Build a metric card row for an account home. CSS grid, three equal columns, 17px gap. Card: white, 111px tall, radius 20px, 1px border #e9edf3, padding 25px, content in a row with a 16px gap and centred vertically. Left: a 45px square tile, radius 12px, with a 22px line icon. Tile tint tells the kind of metric: #e6f3ff with a blue icon for enquiries, #edf0ff with a blue icon for bookings, #fdf2e3 with an amber icon for money. Right: value 23px semibold #0b1220 with tabular figures, metric name 15px #64707d, period 13px #64707d (\"This week\", \"This month\"), 6px between lines. Money uses the account currency through a number formatter; long values shrink to a compact form (\"1.2M\") and keep the full value in the title attribute. Loading: three grey bars with the same line heights, no shimmer under reduced motion. Never-used metric: value 0 and a hint in place of the period. If the card links to a list, the whole card is the link, the border turns #c9d6ea in 150ms on hover, and focus shows a 2px blue ring. At 390px the grid is one column and each card is 88px tall with 16px padding. Use dl, dt and dd with the value placed first by CSS order.",
+  "checks": [
+   "All cards have equal width and height",
+   "Every value shows its period or a first-use hint",
+   "Long amounts do not wrap or overflow at 390px",
+   "Loading does not change the card height"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ],
+  "recipe": "usage-dashboard.html"
+ },
+ {
+  "id": "kpi-strip-joined-ratio-cells",
+  "name": "Joined metric strip with ratio values and one progress cell",
+  "category": "kpi-tile",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "crm-erp",
+   "saas"
+  ],
+  "project_types": [
+   "dashboard",
+   "crm",
+   "erp",
+   "real-estate"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "summary above a grid of records",
+   "counts that only make sense against a total"
+  ],
+  "avoid_when": "Avoid when each metric needs its own action or colour; separate cards are clearer then.",
+  "purpose": "Sums up a collection in one quiet band without competing with the records below.",
+  "anatomy": "One rounded container split into four cells by thin vertical lines. Each cell: small label, large value, and a smaller grey \"of total\". The last cell adds a progress bar under the percentage.",
+  "layout": "About 1404px by 118px in a 1500px capture; four equal cells of about 351px, no gaps. Text starts about 21px from each cell edge.",
+  "typography_color": "Label about 14px medium #64707d; value about 27px bold #0b1220; suffix about 16px #64707d. Bar track about #eceff4, fill #0165ff.",
+  "spacing": "Container radius about 20px, 1px border and 1px dividers #e9edf3, cell padding about 21px, bar about 5px tall and fully round, label to value about 20px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: two by two grid with a horizontal divider; the bar stays in the last cell.",
+  "implementation": "Create the dividers with a 1px grid gap over a border-coloured container background, which also works when the grid changes to two by two. Render the suffix in the same text node group so it wraps with the value. Use a real progress or meter element for the bar.",
+  "libraries": [],
+  "customize": "Three to five cells work. Keep one baseline for all values and only one bar.",
+  "a11y_perf": "Write a hidden phrase \"19 of 23\" for the slash form. The meter needs a label. Contrast of 14px grey labels must be checked.",
+  "prompt": "Build a joined metric strip that sits above a grid of records. One container: full content width, radius 20px, 1px border #e9edf3, overflow hidden, background #e9edf3, displayed as a grid with four equal columns and a 1px gap so the gap draws the dividers. Each cell: white, 118px tall, padding 18px 21px. Line 1: label 14px medium #64707d. Line 2, 14px lower: value 27px bold #0b1220 with tabular figures, followed on the same baseline by a smaller suffix 16px #64707d, for example \" / 23\" or \" %\". The last cell adds a meter: 5px tall, full radius, track #eceff4, fill #0165ff, width equal to the percentage; it turns green #2aa882 at 100. No icons, no trend arrows, no shadows: the strip is a summary and the records below are the content. Show a ratio only when the total is known, otherwise only the value. For screen readers give the text \"19 of 23\" instead of a slash. While loading keep the 118px height with grey bars. The meter grows from 0 once over 500ms ease-out after load, and appears at full width under reduced motion. At 390px the grid is two by two, cells are 96px tall with 16px padding and a 24px value. With five cells the last one spans both columns on phones.",
+  "checks": [
+   "Dividers are 1px in both four-column and two-column layouts",
+   "Values share one baseline across cells",
+   "The meter has an accessible name and value",
+   "At 390px the strip is two columns wide"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ }
+]

@@ -1,0 +1,660 @@
+[
+ {
+  "industries": [
+   "general",
+   "saas",
+   "telecom",
+   "finance-lending"
+  ],
+  "project_types": [
+   "mobile-app",
+   "saas-landing",
+   "crm",
+   "erp"
+  ],
+  "libraries": [],
+  "id": "account-deletion-sheet-numbered-steps-kept-data",
+  "name": "Account deletion page as one sheet: numbered steps, what is deleted, what is kept, help box",
+  "category": "legal-page",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "public deletion page that app stores ask for",
+   "data request page for software used through an employer"
+  ],
+  "avoid_when": "Avoid when users can delete the account inside the product; link to that screen first and keep this page as a fallback.",
+  "purpose": "Answers four questions in order: how to ask, what goes, what stays, where to get help.",
+  "anatomy": "One white sheet: pill label, title, scope line, numbered steps with accent discs, dashed line, deleted data, dashed line, retained data with the reason, and a tinted help box with two links.",
+  "layout": "Sheet about 792px wide, text column 684px, centred on the page tint, starting 149px from the top. Sections 30px apart.",
+  "typography_color": "Title Poppins 40px/44px 800, tracking -1.6px, #0b132a. Scope 16px/26.4px #66708c. Section titles 20px 700. Text 15px #3a4560. Step numeral 13px 800 on #f38b26. Links 15px 700 underlined.",
+  "spacing": "Sheet radius 20px, 2px ink border, 6px 6px 0 ink shadow, about 54px side padding. Step disc about 30px with 2px ink border. Dashed lines 2px #e1d6c8. Help box 14px radius, #fff1e2.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px page padding is 42px 20px 64px, title 30px/33px, the block is 1822px tall.",
+  "implementation": "Plain HTML with an ordered list. Offer a prefilled mail link for the request, with subject and the fields to complete. Tell people not to send a password.",
+  "customize": "Change steps, periods and contact. Keep separate parts for deleted and retained data, and give a time limit, which the source leaves out.",
+  "a11y_perf": "Must be reachable without signing in. Use real headings. No script is needed.",
+  "prompt": "Build a public account deletion page. On #fff7ef centre one white sheet, 792px wide, 2px #0b132a border, 20px radius, hard shadow 6px 6px 0 #0b132a, 54px side padding, starting about 76px under the header. Content, with 30px between parts: an outlined pill label at 12px caps; the title at 40px/44px weight 800 with -1.6px tracking; a 16px/26px scope line in #66708c that says which app and accounts this covers. Part one, \"[How to request deletion]\" at 20px bold: an ordered list of four steps, each with a 30px accent disc (#f38b26, 2px ink border, 13px bold numeral) and 15px text; include a mail link with a prefilled subject and a warning not to send passwords. Part two, \"[What is deleted]\", and part three, \"[What may be kept]\", each one paragraph with the reason and the retention period, separated by 2px dashed lines in #e1d6c8. Say how many days the request takes. End with a help box: fill #fff1e2, 2px ink border, 14px radius, 20px padding, with links to the privacy policy and to support. No motion and no script. At 390px use 20px page padding, a 30px/33px title and 22px sheet padding. The page must work without sign-in.",
+  "checks": [
+   "Deleted and retained data are separate sections",
+   "The page is reachable without sign-in",
+   "A time limit for the request is stated",
+   "At 390px there is no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/account-deletion",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "ai",
+   "telecom"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs",
+   "mobile-app"
+  ],
+  "libraries": [],
+  "id": "legal-hub-task-cards-then-document-ledger",
+  "name": "Legal centre: three task cards with link rows, a dashed document list, questions and a scope notice",
+  "category": "legal-page",
+  "styles": [
+   "light",
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "html-native",
+   "css-grid",
+   "nextjs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "product with several surfaces such as web, app and browser extension",
+   "one address for store reviewers and buyers who look for policies"
+  ],
+  "avoid_when": "Avoid for a site with one privacy page and one terms page; two footer links are enough.",
+  "purpose": "Lets people find the right policy by task and says openly which documents exist and which do not.",
+  "anatomy": "Pill label, headline, lead. Three outlined cards by task (policies, data rights, support): icon square, title, two lines, then link rows between dashed lines with an arrow. White band with a narrow list: underlined document name and one sentence, dashed lines between, ending in a tinted box that names what is not published. Then six disclosure questions, a \"last reviewed\" date and a dark notice with a contact link.",
+  "layout": "Hero 1280 x 339px. Cards 397 x 337px with 20px gap. Document list 712px wide, rows 88px. Questions 712px wide, closed rows 62px with 12px gap.",
+  "typography_color": "Headline Poppins 54px/57.2px 800, tracking -2.16px, #0b132a. Card title 19px 700. Section titles 32px/35.8px 800. Link rows 14px 700. Document name 15.5px 700 underlined in accent. Text 14 to 14.5px #3a4560. Notice #0b132a with #e7eaf2 text and #f38b26 link.",
+  "spacing": "Cards 22px padding, 20px radius, 2px ink border, 6px 6px 0 ink shadow. Dashed lines 2px #e1d6c8. Questions 16px radius, 18px side padding. Notice shadow 5px 5px 0 #f38b26.",
+  "motion": "The round plus icon turns in 140ms cubic-bezier(0.22, 0.61, 0.36, 1) when a question opens.",
+  "hover": "Card links turn #843f06. The three cards move 1px up and left and keep their 6px shadow.",
+  "responsive": "At 390px cards stack at 350px width with 20px gap, headline 34px/36px, document list 1337px tall, section titles 24px/26.9px.",
+  "implementation": "Static page with native details elements. Push link rows to the foot of each card with margin-top auto so rows align across cards. Mark links to another domain with an arrow and with words.",
+  "customize": "Change groups and documents. Keep the box that says what is not published, and the review date.",
+  "a11y_perf": "Say \"opens the company site\" for outside links. Keep the page crawlable, since app stores check the addresses. All rows need 44px height on phones.",
+  "prompt": "Build a legal and support centre page on #fff7ef. Hero, 1280px wide, 64px 24px 36px padding: outlined pill label, headline 54px/57px weight 800 in #0b132a, 17px/27px lead. Next, three equal cards, 397px wide, 20px gap, white, 2px ink border, 20px radius, 22px padding, hard shadow 6px 6px 0 #0b132a. Each covers one task: [policies], [data rights], [support]. Inside: 44px icon square, 19px bold title, two lines of 14px text, then link rows at the foot, each 14px bold with an arrow at the right and 2px dashed #e1d6c8 lines between. Then a white band with 2px ink lines and a 712px column: 32px title, short text, and a list of documents. Each row is 88px: underlined 15.5px bold name, one 14.5px sentence on what it covers, and its last update. End the list with a tinted outlined box that says which documents are not published and whom to ask. Then six native disclosure rows, 62px closed, 12px apart, 2px ink border, 16px radius, with a round plus that turns in 140ms. Below them print \"Last reviewed: [date]\" and a dark notice with an accent hard shadow and a contact link. At 390px stack the cards, use a 34px/36px headline and 20px side padding.",
+  "checks": [
+   "Each document row says what the document covers",
+   "A review date is visible",
+   "Link rows align at the foot of the three cards",
+   "Questions work without script"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/legal",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "legal-page-icon-headings-notice-boxes",
+  "name": "Policy page as one raised sheet with icon headings and notice boxes",
+  "category": "legal-page",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Refund, privacy or terms page",
+   "Any text-only page that has one rule readers must not miss"
+  ],
+  "avoid_when": "Avoid for documents with more than about twenty sections; add a contents list then. Do not colour more than three notices, or none stands out.",
+  "purpose": "Makes a dry legal text easy to scan, and puts the rule that costs the reader money in a coloured box instead of the fourth paragraph.",
+  "anatomy": "Centred title block with a pill, title and one line. One white sheet holds every section: a line icon beside each heading, paragraphs, and lists with bold lead words. Notice boxes break the flow: red for the main rule, yellow for an exception and blue for advice with a button. A small last-updated line ends the sheet.",
+  "layout": "Sheet about 896px wide at 1440px with an 814px text column. Title block 1216px wide and 140px tall, starting 128px from the top. Sections follow each other with about 40px between them.",
+  "typography_color": "Title: Plus Jakarta Sans 48px/48px bold #111827. Section heading 24px/32px bold, 20px/28px in the box. Text 16px/24px #374151, notes 14px/20px #6b7280. Icons #2563eb. Boxes: red tint near #fef2f2, yellow tint near #fefce8, blue #eff6ff with border #dbeafe.",
+  "spacing": "Sheet padding about 41px, radius about 16px, soft shadow. Boxes: padding 24px, radius 12px, 1px border in the same hue. List items 48px tall with 12px between them.",
+  "motion": "Static.",
+  "hover": "No hover change measured. The button in the blue box transitions over 300ms.",
+  "responsive": "At 390px the title is 30px/36px, headings are 20px/28px, and the text column fills the screen with small padding. The page grows from 5015px to 9695px.",
+  "implementation": "One article element from markdown, with a callout component that takes tone and icon. Put stable ids on headings so support staff can link to a clause.",
+  "libraries": [],
+  "customize": "Change icons and tones. Keep the text column between 680 and 820px and a single sheet, which is what makes the page feel like one document.",
+  "a11y_perf": "Notice boxes need a text label such as Important, not colour alone. Use real list and heading markup. Provide a print style that drops the shadow and tint.",
+  "prompt": "Build a policy page. Title block: 128px from the top, centred, with a small tinted pill, a 48px/48px bold title in #111827 and a 16px/24px line in #4b5563. Below it one white sheet about 896px wide with 40px padding, 16px radius and a soft shadow on a very pale blue-grey page. Each section has a 24px line icon in #2563eb beside a 24px/32px bold heading, then 16px/24px text in #374151 and lists whose items start with a bold lead phrase. Leave 40px between sections and 12px between list items. Provide a notice component with 24px padding, 12px radius, a 1px border, an icon at the top left and a bold first sentence. Tones: red #fef2f2 with border #fecaca for the main rule, yellow #fefce8 with border #fef08a for exceptions, blue #eff6ff with border #dbeafe for advice, which may hold one pill button. Use the red notice once, directly after the introduction. End with a hairline and a 14px/20px last-updated line in #6b7280. At 390px use a 30px/36px title, 20px/28px headings and 16px sheet padding. Give every heading an id and show a link icon on focus or hover. No animation. In print, remove the shadow and background tints and keep notice borders.",
+  "checks": [
+   "Text lines are no longer than about 100 characters at 1440px",
+   "The main rule is visible in a red notice near the top",
+   "Each heading can be linked directly",
+   "At 390px the sheet has no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "legal-page-numbered-sections-scenario-table",
+  "name": "Narrow policy page with numbered sections and a scenario table",
+  "category": "legal-page",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "refund and cancellation terms",
+   "delivery or service conditions with a few fixed cases"
+  ],
+  "avoid_when": "Avoid a plain page like this for policies longer than about ten sections without a contents list.",
+  "purpose": "Lets a customer find the case that applies to them without reading every clause.",
+  "anatomy": "Title, last-updated line, then numbered headings with short paragraphs or bullet lists. The eligibility section uses a two-column table: scenario at the left, outcome at the right.",
+  "layout": "One column 832px wide, centred in a white section with 96px vertical padding, 2044px high. Table 832px wide, five body rows of 45px.",
+  "typography_color": "Title Sora 36px/40px weight 700 #121212. Section heads 20px weight 600. Text DM Sans 16px #2b2b2b, table 14px/20px. Head row and alternate rows #f8fafc.",
+  "spacing": "About 48px between sections, about 12px between list items. Table cells about 12px 16px with 1px #e2e8f0 borders on every side.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section has 64px padding, the title is 30px/36px and the page section grows to 2956px; the table keeps two columns.",
+  "implementation": "Plain article markup from a content file with an updated date. In the source the fixed header covers the page title at load; set the top padding from the header height. Give each heading an id so support staff can link to a clause.",
+  "libraries": [],
+  "customize": "Fonts and section count. Keep the narrow column and the table for cases.",
+  "a11y_perf": "Use a real table with header cells and an ordered heading structure. Text contrast is high. Add print styles.",
+  "prompt": "Build a policy page. White background, one centred column with max-width 832px and 16px side space on phones. Top padding equals the fixed header height plus 64px, so the title is never covered; bottom padding 96px.\n\nTop: h1 \"{Policy name}\" in Sora 36px/40px weight 700 #121212, and 8px below it \"Last updated: {date}\" in a time element, 14px/20px #2b2b2b.\n\nThen numbered sections, 48px apart. Each has an h2 \"1. {Section}\" in 20px/28px weight 600 with an id, 12px below it a paragraph in DM Sans 16px/26px #2b2b2b, or a bullet list with 12px between items and small grey markers. Key time limits in the text are weight 600.\n\nThe section on eligibility holds a table with two columns, about 48% and 52%: \"{Situation}\" and \"{What you get}\". Head row #f8fafc with weight 600 text; body rows 45px high, 12px 16px padding, 14px/20px text, 1px #e2e8f0 borders, every second row #f8fafc. One case per row, in plain words.\n\nEnd with a contact section: who answers, by which channel and within how many days, using {placeholders}.\n\nIf there are more than eight sections add a contents list under the date. Everything is static: no reveals and no hover states except underlined links.\n\nAt 390px: h1 30px/36px, 64px bottom padding, table keeps two columns with 12px side padding and wrapped text. The print version hides the header, footer and floating buttons.",
+  "checks": [
+   "The page title is fully visible below the header at load",
+   "Every section heading has its own link target",
+   "The table fits at 390px without sideways page scroll",
+   "The updated date is a time element"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "legal-page-numbered-sections-sticky-contents",
+  "name": "Legal page with numbered sections, contents rail and varied fact blocks",
+  "category": "legal-page",
+  "styles": [
+   "light",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "agency",
+   "finance-lending"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "ecommerce",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "privacy, terms and refund pages",
+   "policy or handbook pages"
+  ],
+  "avoid_when": "Avoid heavy decoration here; people come to find one fact.",
+  "purpose": "Makes a long policy easy to search by giving each kind of content its own simple form.",
+  "anatomy": "Short header with breadcrumb, large title, one sentence and the date of the last update. Left rail with ten numbered links. Right: ten numbered sections with hairlines. Inside, the form changes with the content: paragraphs, dotted lists with small headings, numbered purpose rows, two-column fact cards with check icons, and definition tables for cookies and rights. At the end a contact block and a card with links to other policies.",
+  "layout": "12-column grid: rail 3 columns (294px), text 8 columns (864px) from column 5. Sections are 209 to 598px high. Fact cards in two 427px columns with 10px gap.",
+  "typography_color": "Title 80.64px/76.61px w760 -3.39px. Section title about 23px w680 with number at 11.2px #056f7d. Text 16.48px/28.84px #343b46. Lists 15.5px. Rail links 14.4px #343b46.",
+  "spacing": "40px padding above and below each section with 1px rgba(11,15,21,0.1) lines. Rail links 31px high. Fact card padding 16px, radius 10px. Related card padding 24px, radius 16px with link buttons 42px high.",
+  "motion": "Header rows fade up 18px over 1.1s cubic-bezier(0.16, 1, 0.3, 1). The text itself is static.",
+  "hover": "Rail links #343b46 to #0b0f15 over 0.15s. Text links have an underline and a 0.5s colour change.",
+  "responsive": "At 390px the rail is hidden, sections are one 350px column, title 41.6px/39.52px, fact cards stack.",
+  "implementation": "Plain semantic HTML from Markdown with a few components: definition table, purpose list, fact cards. Set scroll-margin-top to 112px on sections and keep stable ids. Add a print style that removes nav and rail.",
+  "libraries": [],
+  "customize": "Section count and block types. Keep numbers, hairlines and one text width.",
+  "a11y_perf": "Use h2 for section titles and dl or table for definitions. Give phones a contents list at the top, because the rail is gone there. Lines of 864px at 16.5px are long, so limit paragraphs to about 720px.",
+  "prompt": "Build a legal page template on #f2f0ea in a 1320px shell. Header: breadcrumb, small tag \"Legal\", title at 80px/77px weight 760 with -3.4px tracking, one sentence, and the date of the last update. Under it a 12-column grid. Rail, 3 columns, sticky at 112px: \"Contents\" and ten numbered links at 14.4px, 31px high, #343b46 turning #0b0f15 on hover over 150ms, with the current one marked. Text from column 5: ten sections with 40px padding above and below and a 1px rgba(11,15,21,0.1) line between them. Section title at 23px weight 680 with its number in #056f7d at 11.2px in front. Paragraphs at 16.5px/28.8px in #343b46, 720px wide at most. Offer four block types: dotted list with a small heading; purpose list with number, term and sentence in rows; fact cards in two columns (16px padding, 10px radius, check icon); and a definition table with the term in bold at the left. End with contact data and a card that links to other policies through 42px outlined buttons. Sections have stable ids and a 112px scroll margin. At 390px hide the rail, show a closed contents list at the top, title 41.6px/39.5px, and stack the cards. Add print styles without nav and rail. No scroll effects in the text.",
+  "checks": [
+   "Every section can be linked by a stable id",
+   "Contents are reachable at 390px",
+   "Print view shows only the text",
+   "Paragraph width is at most about 720px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   },
+   {
+    "site": "client-site-08",
+    "access": "public"
+   },
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/legal",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "legal-page-panel-800-column-boxed-summary",
+  "name": "Legal page: wide bordered panel, 800px text column and a boxed opening statement",
+  "category": "legal-page",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "ecommerce",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "privacy, terms, refund and cookie pages on a dark site",
+   "long plain document that must match the product look"
+  ],
+  "avoid_when": "Avoid as it stands for long documents: the source runs to 13442px on desktop with no contents list and no dates. Add both.",
+  "purpose": "Makes a long legal text readable in the same shell as the rest of the site and puts the key statement first.",
+  "anatomy": "Slash breadcrumb, large left-aligned title, wide bordered panel. Inside, one centred text column: a lighter box with the summary sentence, paragraphs, section headings, and definition lists in which the term is bold white and the meaning grey.",
+  "layout": "Container 1152px, title at y 152, panel from y 257. Text column 800px, summary box 800px by 132px. Lists are indented 24px and 776px wide.",
+  "typography_color": "Title 40px/60px, 700, white. Section heading 24px/36px, 600, white. Body 16px/27.2px #a1a8b3. Defined terms bold white. Mail links #8b5cf6. Page #0f1419, panel #1e2328, summary box #252a31.",
+  "spacing": "Panel radius 16px, border 1px solid #374151. Summary box padding 24px, radius 8px, border 1px solid #374151. About 48px between sections.",
+  "motion": "Static. No reveal was measured on the page.",
+  "hover": "Text links go from #8b5cf6 to #7c3aed and gain an underline on the privacy page.",
+  "responsive": "At 390px the title is 32px/48px, the summary box has 16px padding and is 238px high. Panel padding leaves a text column of about 276px, and the page grows to 24631px.",
+  "implementation": "One article element with real h2 headings and ids. Build a contents list from the headings and make it sticky in the free space at the left from 1200px. Use dl for definitions. Set max-width in ch units so the measure stays near 80 characters.",
+  "libraries": [],
+  "customize": "Change colours and heading size. Keep the line height at 1.7, one column and the boxed summary at the top.",
+  "a11y_perf": "Body contrast is 6.6:1 on the panel. Links in #8b5cf6 measure 3.7:1 there and need an underline at all times; use #a78bfa. Offer a print style with dark text on white. On phones reduce side padding so lines hold more than 35 characters.",
+  "prompt": "Build a template for legal pages on #0f1419. Container 1152px, 104px from the top under a 64px fixed bar: breadcrumb [HOME] / [DOCUMENT] in 16px, then h1 [DOCUMENT TITLE] 40px/48px bold white, left aligned, and [LAST UPDATED DATE] in 14px #a1a8b3. 32px below, a panel at full container width: #1e2328, 1px solid #374151, 16px radius, 48px vertical padding. In it a centred text column of 800px. First a summary box: #252a31, 1px #374151 border, 8px radius, 24px padding, two or three plain sentences that say what the document means. Then sections 48px apart: h2 at 24px/36px weight 600 white with an id, paragraphs at 16px/27px #a1a8b3, 16px between them, lists indented 24px. Definitions use a dl with the term in bold white. Links are #a78bfa with a permanent underline and turn #c084fc on hover in 200ms. From 1200px wide show a contents list in the left margin, 14px, sticky 96px from the top, that marks the current section; below that width show it as a closed details element above the text. At 390px remove the panel border and side padding, keep 16px page margins, h1 32px/38px, summary box padding 16px. Add a print style. No animation of any kind.",
+  "checks": [
+   "Each section heading has an id and appears in the contents list",
+   "Lines are at most about 95 characters at 1440px",
+   "Links are underlined without hover",
+   "At 390px text uses the full width minus 16px margins",
+   "The date of the last change is visible at the top"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/privacy",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/terms",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "legal-page-plain-contents-rail-dated-note",
+  "name": "Plain legal page with a dated note, a sticky contents list and unnumbered sections",
+  "category": "legal-page",
+  "styles": [
+   "minimal",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "real-estate",
+   "finance-lending",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "privacy policy with about ten sections",
+   "terms page that people open to find one answer"
+  ],
+  "avoid_when": "Avoid for very short terms, where a contents list is longer than the text.",
+  "purpose": "Makes a long policy easy to enter at the right place while it still looks like the rest of the site.",
+  "anatomy": "Two-tone title: the name of the document, then in grey what it covers. A small tinted note with the date of the last update. Then two columns: at the left a contents list with a small label and plain links, at the right one larger opening paragraph and the sections, each with a heading, optional bold sub-headings, paragraphs and bullet lists. No numbers, rules or cards.",
+  "layout": "Content 1328px. Title up to 800px wide, note 579px wide and 101px high. Under it a 12-column grid with 32px column gap: contents 421px, four columns, sticky at top 100px; text column starts at about x 620 and is about 640px wide.",
+  "typography_color": "Montserrat. Title 60px/62.4px weight 500, #0a0a0a then grey. Label and links 14px/20.3px weight 500, label #0a0a0a, links #6b6b6b. Opening paragraph 20.8px/31.2px weight 500 #0a0a0a. Section heading 24px/27.6px on phones, weight 500, tracking -0.48px; sub-heading and text about 16px. Page #f7f6f2, note #edebe3.",
+  "spacing": "Note padding 20px, radius 4px. Contents links 20px high with a 10px gap. About 80px between the note and the two columns.",
+  "motion": "Static.",
+  "hover": "No hover change measured; contents links declare a 150ms colour change.",
+  "responsive": "At 390px the contents list is not hidden: it sits above the text as a 360px-high block, no longer sticky. Title 32px/33px, note full width and 121px high, text in one 350px column.",
+  "implementation": "A nav with an ordered or plain list of anchors, position sticky with align-self start and top equal to header height plus 32px. Give every heading an id and a scroll margin of the same size. Generate the list from the headings so they never differ. Mark the current section with aria-current from one IntersectionObserver if the page is long. Do not publish drafting remarks in the note, as the source did.",
+  "libraries": [],
+  "customize": "Section names, note text and tint are free. Keep the text column under about 75 characters and keep the contents list plain.",
+  "a11y_perf": "Contents links are only 20px high; add padding on touch screens to reach 44px. Use real h2 and h3 levels. Keep all text in the HTML and open, so it can be searched and printed.",
+  "prompt": "Build a legal page in the style of the main site, with no cards or numbers. Page #f7f6f2, 1328px container, 68px fixed header. Top: an h1 in two tones at 60px/62.4px, weight 500, tracking -0.04em, up to 800px wide: [document name] in #0a0a0a, then [what it covers] in grey. Below it a small note 579px wide, background #edebe3, radius 4px, 20px padding, 14px text with [last updated: date]. After about 80px start a 12-column grid with 32px gap. Left four columns: a nav with the label [On this page] and one plain 14px link per section in #6b6b6b, 10px apart, sticky at 100px from the top. Right, about 640px wide: an opening paragraph at 20.8px/31.2px, then the sections. Each section has an h2 at about 24px, weight 500, optional bold h3 lines, paragraphs and bullet lists at 16px with a line height of about 1.6. No rules between sections, only space. Links in the list turn #0a0a0a on hover in 150ms and the current section is marked. Anchors land 100px below the top edge. At 390px show the contents list as a normal block above the text, title at 32px, everything in one 350px column, and give the links more height for touch. No entrance motion. Add print styles that hide header and contents.",
+  "checks": [
+   "The contents list stays 100px from the top while the text scrolls at 1440px",
+   "Every link lands with its heading clear of the header",
+   "At 390px the contents list is shown above the text and is not sticky",
+   "Text lines stay under about 80 characters"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "legal-page-short-ruled-tinted-sheet",
+  "name": "Short legal page as one tinted sheet with ruled plain-language sections",
+  "category": "legal-page",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "terms or refund rules with four to seven short points",
+   "house rules, delivery terms or care policy"
+  ],
+  "avoid_when": "Avoid for long policies; above about eight sections add a contents list and dates.",
+  "purpose": "Makes the rules that matter to a customer readable in under a minute.",
+  "anatomy": "Centred page title with the small brand mark under it. One tinted rounded sheet. Inside, sections made of a small heading and one or two sentences, separated by hairlines. No numbering and no side list.",
+  "layout": "Title block above; the sheet starts at y 340 and is about 820px wide, centred. Section block 767px high including 128px bottom padding.",
+  "typography_color": "Title 60.8px/63.2px weight 500, tracking -2.128px, #0c2340. Section heading 20.8px/22.5px weight 500, tracking -0.582px. Text 16px/26.4px #46566b. Sheet #f3f6f9 on white. Hairlines #dee6ee.",
+  "spacing": "Sheet radius 26px, inner padding about 52px. About 28px between text and rule and between rule and next heading.",
+  "motion": "The sheet fades and rises once over 0.9s cubic-bezier(0.16,1,0.3,1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title is about 36.8px, the sheet fills the 350px column with smaller padding, the block is 818px high. Order does not change.",
+  "implementation": "An article with h1 and h2 headings; border-top on every section but the first. Give each section an id so support can link to one rule. The source showed no date; add a last-updated line under the title.",
+  "libraries": [],
+  "customize": "Tint, width up to 820px and number of sections. Keep the text size at 16px and one topic per section.",
+  "a11y_perf": "Real headings make the page easy to scan with a screen reader. Do not delay the text behind a reveal. Add print styles that drop the tint.",
+  "prompt": "Build a short terms page. Centred h1 [Terms of service], 60.8px/63px, weight 500, -2.1px tracking, #0c2340, with a small brand mark and a line [Last updated: date] at 14px below. Under it one sheet, 820px wide, centred, background #f3f6f9, radius 26px, padding 52px. In the sheet place four to seven sections. Each section has an h2 at 20.8px/22.5px, weight 500, and one or two plain sentences at 16px/26.4px in #46566b. Separate sections with a 1px line in #dee6ee and 28px of space on both sides of it. Write the points in the order a customer meets them: [booking], [turnaround], [care], [cancellation], [payment]. No numbering, no icons, no accordion, so the text can be searched and printed. Give each h2 an id for direct links. The page may fade in once over 0.9s; with reduced motion it is static. At 390px the h1 is 36.8px, the sheet spans the 350px column and its padding drops to about 24px. In print, remove the tint and the radius.",
+  "checks": [
+   "Line length stays under about 95 characters at 1440px",
+   "Every section has its own heading and id",
+   "All text is visible without opening anything",
+   "At 390px there is no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "legal-side-list-print-button-sheet",
+  "name": "Legal pages with a sticky side list and a print button",
+  "category": "legal-page",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle",
+   "accordion"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "saas-landing",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "set of four to ten legal documents",
+   "policy centre or help section with sibling pages"
+  ],
+  "avoid_when": "Avoid for a single short policy; a plain text page is enough.",
+  "purpose": "Groups all legal documents in one place, shows where the reader is, and offers a paper or file copy.",
+  "anatomy": "White sheet on a light grey page. Left: list of documents in red, the current one in dark text with a short red bar before it. Right: title, paragraphs, a small outlined button with a printer icon, and a bordered box for company details.",
+  "layout": "Sheet 1280px wide with 52px by 24px padding, at least 830px tall. List items 44px tall. Text column about 735px wide, starting about 330px from the sheet edge. The list has a sticky offset of 96px from the top.",
+  "typography_color": "Title neo-grotesque 32px/40px 400 #2d2d32. Text and list 18px/28px; links #e31b3b, current item #2d2d32. Button text 16px #2d2d32. Page fill #f3f3f3, sheet #ffffff.",
+  "spacing": "List items 8px vertical padding. Marker bar about 2px wide in #e31b3b. Button about 40px tall, 4px radius, 2px inset outline #dcdce1. Details box 1px solid #dcdce1 with about 24px padding.",
+  "motion": "Static apart from colour changes; the phone menu has 150ms opacity and transform transitions.",
+  "hover": "List links gain an underline. The print button fills from transparent to #e31b3b, its text goes #2d2d32 to #fafafc and the outline disappears.",
+  "responsive": "At 390px the list collapses into a \"Menu\" row with a chevron directly under the header; it opens as a panel over the text. Title and text follow at full width.",
+  "implementation": "Use one layout route for all documents. Call window.print and write a print stylesheet that hides header, list and footer; the source marks its header and footer as hidden in print. Use a details element for the phone list.",
+  "libraries": [],
+  "customize": "Safe: number of documents, text width up to 75 characters. Keep the current item different in both colour and marker.",
+  "a11y_perf": "Mark the list as a nav with a label and the current item with aria-current. Add a last-updated date and anchors to numbered sections for long documents.",
+  "prompt": "Build a layout for a set of legal documents. Page fill #f3f3f3 with a white sheet, 1280px wide, 52px by 24px padding, at least one viewport tall. Two columns: a 280px list and a text column of up to 735px with a 48px gap. The list is a labelled nav, sticky 96px from the top; each item is a link 44px tall, 18/28, #e31b3b, underlined on hover. The current document is #2d2d32, not underlined, with a 2px #e31b3b bar before it and aria-current. Text column: a 32/40 title, a small line with the last update date, then 18/28 paragraphs in #2d2d32, numbered h2 sections at 24/32 with anchors, and lists. Under the introduction centre a button with a printer icon: 40px tall, 4px radius, 2px #dcdce1 outline, 16px text; on hover over 150ms it fills #e31b3b with white text and loses the outline. It calls print. Company details sit in a box with a 1px #dcdce1 border and 24px padding. Write a print stylesheet that shows only the title, date and text in black at 11pt. At 390px replace the list with a \"Menu\" row, 48px tall with a chevron, that opens the list as a panel above the text; the sheet has 16px side padding.",
+  "checks": [
+   "The current document is marked by colour, bar and aria-current",
+   "Printing shows only the document",
+   "The list stays visible while reading at 1440px",
+   "At 390px the list opens and closes with the keyboard"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/legal-information",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "libraries": [],
+  "id": "legal-text-boxed-subgroups-accent-edge-notes",
+  "name": "Policy text without a side list: open sections whose sub-topics sit in tinted ruled boxes",
+  "category": "legal-page",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "privacy, refund and data policy on one page",
+   "policy with rights that differ by region"
+  ],
+  "avoid_when": "Avoid beyond about eight sections without a contents list; at 4797px this one already needs anchor links.",
+  "purpose": "Makes long policy text easy to scan by giving each data type or region its own box.",
+  "anatomy": "Caps eyebrow, title, summary and a bold line with the laws covered, then a hairline. Each section has a title, one intro line, and either bullets or a stack of boxes with a bold sub-title and bullets. A note with an accent left edge closes a section where one statement matters.",
+  "layout": "Text column 768px, left aligned in a 1208px body. Sections 48px apart. Header block 255px tall.",
+  "typography_color": "Title Plus Jakarta Sans 48px/51.8px 600, tracking -1.44px, #020617. Section title 26px/31.2px 600, tracking -0.52px. Text Inter 15px/25.5px #475569. Eyebrow 12px 700 caps, tracking 0.96px. Boxes slightly darker than the pale blue page.",
+  "spacing": "Boxes square, 1px #cbd5e1 border, about 24px padding, about 20px apart. Note with a 3 to 4px blue left edge. Header has 40px bottom padding.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title is 32px/34.6px and the header block 327px tall with 28px bottom padding.",
+  "implementation": "Render from structured content: section, intro, groups with title and items, note. Give each section an id and add a short contents list at the top or in the empty right third.",
+  "customize": "Change tint and radius to the brand. Keep the 768px measure and one box per sub-topic.",
+  "a11y_perf": "Real headings for section and box titles. Do not place falling snow or other effects over legal text, as the source does.",
+  "prompt": "Build a policy page. Body 1208px wide with one left aligned text column of 768px; use the free right side for a sticky contents list from 1100px upward. Header: 12px bold caps eyebrow, title at 48px/52px weight 600 with -1.4px tracking in #020617, a 15px/25px summary of what the policy covers, a bold line with the laws it follows and the legal entity, the date of the last change, then a 1px #cbd5e1 line with 40px space above. Sections are 48px apart. Each starts with a 26px/31px title weight 600 and one intro sentence at 15px/25.5px in #475569. Sub-topics such as [account data], [usage data] or the rights per region sit in stacked boxes: square corners, 1px #cbd5e1 border, a fill slightly darker than the page, 24px padding, 20px between boxes, a 15px bold sub-title and a bullet list. When one statement in a section must not be missed, set it in bold in a pale blue box with a 4px accent left edge. Every section has an id and a visible link on focus. No motion, no overlays. At 390px the title is 32px/35px, boxes use 16px padding and the contents list becomes a disclosure under the summary.",
+  "checks": [
+   "Text lines stay within 768px",
+   "Each section can be reached by an anchor",
+   "The date of the last change is shown",
+   "No decoration covers the text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ }
+]

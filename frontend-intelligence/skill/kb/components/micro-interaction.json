@@ -1,0 +1,681 @@
+[
+ {
+  "id": "button-hold-to-approve-ai-draft",
+  "name": "AI draft card with a hold-to-approve button and an autopilot switch",
+  "category": "micro-interaction",
+  "styles": [
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "typewriter",
+   "scale",
+   "spring"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "crm",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "approving AI text before it is sent",
+   "other actions that must not happen by accident"
+  ],
+  "avoid_when": "Avoid for frequent low-risk actions; holding each time is tiring.",
+  "purpose": "Shows human control over an AI reply and stops accidental sends without a dialog.",
+  "anatomy": "Card: the question as a grey bubble, then the draft in a pink-tinted box with a small label, a wide dark pill \"Hold to approve and send\". The text column beside it has a heading, copy and a switch for autopilot under a stated condition. After approval a sent mark appears with a way back.",
+  "layout": "Section 1440 by 828px. Card inner column 645px with 16px gaps: bubble 281 by 54px, draft 645 by 229px, button 246 by 52px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Bubble and draft 16px; draft label 15px weight 600 #a3135f on #ffe3f2. Button 16px weight 600 white on #12142b.",
+  "spacing": "Bubble padding 14.4px 18.4px, radius 16px 16px 16px 4px, #f2f3f8. Draft radius about 14px with a 1.5px #fd42ab line. Card radius about 22px, padding about 35px.",
+  "motion": "The draft types itself out. The button scales in 200ms cubic-bezier(0.23, 1, 0.32, 1) while a fill runs across during the hold. Hold time was not measured; use about 800ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 866px high, card column 310px.",
+  "implementation": "Start on pointerdown or key down, fill with one linear transition, cancel on release, leave or blur. Finish only at the end of the fill. Offer Undo for some seconds.",
+  "libraries": [],
+  "customize": "Change the condition of the switch and the texts. Keep AI text in its own tint everywhere.",
+  "a11y_perf": "Holding is hard for some users: let Enter or a normal click open a short confirm step. Say how it works in the label. Typing effect off under reduced motion.",
+  "prompt": "Build an AI reply approval card with a 645px inner column, white, radius 22px, padding 35px, soft shadow. Row one: the customer question as a #f2f3f8 bubble, padding 14px 18px, radius 16px with a 4px lower left corner. Row two: the draft in a box of about 229px, ground #ffe3f2, 1.5px #fd42ab border, radius 14px, with a 15px label \"Draft from assistant\" in #a3135f; the text types itself once and can be edited. Row three: a 52px dark pill, 246px wide, \"Hold to approve and send\". While it is pressed, a lighter fill runs from left to right in about 800ms and the button scales down slightly in 200ms; letting go early runs the fill back. When it is full, the draft changes into a normal sent message with a tick, and an Undo link stays for a few seconds. For keyboard and assistive users, Enter opens an inline \"Send now?\" with Yes and No. Beside the card place a 61px heading, a short text and a switch \"Autopilot when the lead is interested\"; if it is on, the card sends by itself after a visible countdown. At 390px stack text over card with a 310px inner column.",
+  "checks": [
+   "Releasing early sends nothing",
+   "Keyboard users can approve without holding",
+   "AI text has its own tint and label",
+   "Undo is offered after sending"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hud-tape-measure-scroll-distance-section-count",
+  "name": "Corner instrument that measures the scroll like a tape and names the current section",
+  "category": "micro-interaction",
+  "styles": [
+   "dark",
+   "luxury",
+   "skeuomorphic",
+   "playful"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "fade",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "svg",
+   "js-vanilla"
+  ],
+  "industries": [
+   "fashion-retail",
+   "manufacturing",
+   "infrastructure",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "long brand page with eight or more full-screen sections",
+   "trade that works with measures"
+  ],
+  "avoid_when": "Avoid on shop and form pages, or where a chat button or hosting badge already uses the corner; in the source a badge covers half of it.",
+  "purpose": "Turns reading progress into a brand detail and shows where the visitor is.",
+  "anatomy": "Dark rounded panel in the lower right corner: a three-digit gold number with the unit cm, the section name above a \"04 / 08\" count, a small gold triangle button, and a ruler edge with tick marks along the bottom.",
+  "layout": "Panel 236 x 78px, fixed 20px from right and bottom, padding 6px. Inner row: number block 66px, text 82px, button 32 x 42px, 12px gaps. Shown from 768px only.",
+  "typography_color": "Number Mona Sans condensed 34px/34px 860, #b8904f. Section name about 10.5px 500 #f1ebe1, count at lower strength. Panel #2a241f at 94 percent.",
+  "spacing": "Radius 14px. Shadow 0 18px 40px -22px #1c1915 at 55 percent plus an inner hairline of light at 8 percent.",
+  "motion": "The number follows the scroll distance: 0 at the top, about 92 near the end of an 8044px page. Name and count change with a 350ms fade and shift, cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "Hidden below 768px; the 390px captures show no panel, and the page keeps no substitute for it.",
+  "implementation": "Compute the value in a passive scroll handler inside requestAnimationFrame: round(scrollY / pageHeight * maxValue), padded to three digits. Use tabular figures. Get the section name from an IntersectionObserver. The button scrolls to the next section.",
+  "libraries": [],
+  "customize": "Unit and look are free: metres for a builder, minutes for a publisher. Keep three digits, one corner and a small panel.",
+  "a11y_perf": "Hide number and ticks from assistive technology and keep the button with the name \"Next section\". Never update an aria-live region while scrolling. Keep the corner free of other widgets.",
+  "prompt": "Build a small scroll instrument for a long page, visible from 768px. Panel: position fixed, right 20px, bottom 20px, 236 x 78px, radius 14px, padding 6px, background #2a241f at 94 percent, 1px inner light line at 8 percent, shadow 0 18px 40px -22px at 55 percent #1c1915. Row with 12px gaps: a three-digit number in heavy condensed figures, 34px/34px, colour #b8904f, tabular, with a small unit \"[cm]\"; the current section name in 10.5px weight 500 #f1ebe1 above \"[04] / [08]\" at 60 percent; a 32 x 42px button with a small solid gold triangle that points right. Along the bottom edge draw a ruler: 1px ticks every 6px, every fifth one longer. The number grows with the scroll position from 000 to [100] and the ticks shift with it; update both once per animation frame from a passive scroll listener. When a new section passes the middle of the viewport, fade and shift the name and count by 6px over 350ms cubic-bezier(0.16, 1, 0.3, 1). The button scrolls smoothly to the next section and returns to the top from the last one. Hide digits and ruler from screen readers. Below 768px do not render the panel. Under reduced motion scroll instantly and swap names without movement.",
+  "checks": [
+   "The number returns to 000 at the top",
+   "Digits do not change the panel width",
+   "No other fixed element overlaps the corner",
+   "The button has a text name"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "micro-back-to-top-round-button-rises-in",
+  "name": "Round back-to-top button that rises in after scrolling",
+  "category": "micro-interaction",
+  "styles": [
+   "minimal",
+   "light",
+   "monochrome"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "fade",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "intersection-observer"
+  ],
+  "industries": [
+   "general",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "docs",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "long result lists with filters at the top",
+   "long articles and catalogues"
+  ],
+  "avoid_when": "Avoid on short pages, or where a chat button already uses the same corner.",
+  "purpose": "Brings visitors back to search and filters from deep in a long list with one press.",
+  "anatomy": "One solid black disc in the lower right corner with a white upward arrow. It is absent at the top of the page and appears later in the scroll.",
+  "layout": "Fixed, 48 by 48px, 24px from the right and 24px from the bottom, z-index 40, below the header layer at 50.",
+  "typography_color": "Disc about #0a0a0a, arrow #ffffff, about 20px, as a line icon with no visible label text.",
+  "spacing": "Fully round, light soft shadow, 24px from both edges.",
+  "motion": "Opacity 0 to 1 and translateY 16px to 0 over 150ms cubic-bezier(0.4,0,0.2,1). The scroll distance that shows it was not measured.",
+  "hover": "No hover change measured.",
+  "responsive": "Same size and corner at 390px, where it covers part of a result card, such as the last fact in its line. Add bottom space after the list and keep card actions away from that corner.",
+  "implementation": "Place a small marker about one screen down and watch it with an IntersectionObserver, so no scroll handler is needed. Toggle a class for opacity and transform, and set visibility hidden when it is out so it cannot be focused. On press scroll to the top and move focus to the page title or the search field.",
+  "libraries": [],
+  "customize": "Change colours, icon and distance from the edges. Keep at least 44px of size and one floating button per corner.",
+  "a11y_perf": "Use a real button named Back to top. Hidden means not focusable. Respect the safe area at the bottom of phones. Under reduced motion show it without the rise and jump to the top at once.",
+  "prompt": "Add a back-to-top button to a long list page. A real button, fixed 24px from the right and 24px from the bottom plus the safe area inset, 48 by 48px, fully round, #0a0a0a fill, a white 20px upward arrow as inline SVG, a light soft shadow and z-index below the site header. It is hidden at the top of the page with opacity 0, translateY(16px) and visibility hidden, so it cannot be reached with Tab. When the visitor has scrolled more than about one screen, show it by moving to opacity 1 and translateY(0) over 150ms with cubic-bezier(0.4,0,0.2,1); reverse this when they return. Detect the position with an IntersectionObserver on a marker element, not with a scroll handler. On press scroll smoothly to the top and move focus to the search field or the page title. Hover may lighten the fill to #343029; focus shows a 2px ring with a 2px offset. At 390px keep the same size and corner, and give the list 96px of bottom space so the last card is never covered. Under reduced motion show and hide it without movement and jump to the top. The accessible name is Back to top.",
+  "checks": [
+   "The button cannot be focused at the top of the page",
+   "It appears without moving any content",
+   "Pressing it moves both scroll and focus to the top",
+   "At 390px the last card can be scrolled clear of the button"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "micro-drag-cable-to-socket-router",
+  "name": "Drag a cable to one of six sockets to choose a route",
+  "category": "micro-interaction",
+  "styles": [
+   "skeuomorphic",
+   "playful"
+  ],
+  "interactions": [
+   "drag",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "spring",
+   "color-shift"
+  ],
+  "tech": [
+   "svg",
+   "js-vanilla",
+   "css-grid"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "routing, assignment or integration choices",
+   "explaining where an incoming item goes"
+  ],
+  "avoid_when": "Avoid as the only way to save a real setting; it is a teaching demo. Not for more than about eight targets.",
+  "purpose": "Makes an abstract routing rule physical: plug the caller in and read who rings.",
+  "anatomy": "Heading at left and a short hint at right (\"drag, or tap\"). A large pale moulded panel. Inside at left a dark caller pill with an avatar icon, a thick cable that hangs from it, and at right six round sockets in a grid with small label tags. The used socket turns yellow and its label dark. Under the panel: the result as one sentence and a link.",
+  "layout": "Section 1440 by 943px. Sockets in 3 columns of 261px, column gap 8px, row gap 37.44px, each cell 261 by 149px. The caller pill takes the left part of the 1360px panel.",
+  "typography_color": "Heading 58.24px/61.15px weight 500, tracking -1.75px. Copy 19px/28.5px #514b4d. Tags about 15px weight 500 on white, active tag white on #241e20. Cable and active socket #f2d32e; sockets black #161213.",
+  "spacing": "Section padding 123.84px 0. Panel radius 36px with a light top inset, a dark bottom inset and a wide soft drop shadow. Sockets about 100px with an inner dark hole.",
+  "motion": "Socket label colours change over 200ms cubic-bezier(0.22, 1, 0.36, 1); the plug snaps by transform in 200ms with the same curve. The cable sag follows the plug.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px sockets become 2 columns of 161px with 24px by 4px gaps; the section is 1026px high with 80px padding and a 32px/33.6px heading.",
+  "implementation": "Sockets are radio inputs, so tapping and arrow keys always work. Pointer drag moves the plug; on release pick the nearest socket centre and check that radio. Draw the cable as a cubic path whose control points drop by an amount that shrinks as the ends move apart. Three strokes give shadow, body and highlight.",
+  "libraries": [],
+  "customize": "Change the caller card, sockets and result text. Keep the tap option and the result sentence in view.",
+  "a11y_perf": "Set touch-action none only on the plug, so the page still scrolls. Give the radio group a label. Announce the result in a live region. Reduced motion: jump the plug to the socket.",
+  "prompt": "Build an interactive routing panel. Heading at left, 58px weight 500, and at the right a short hint that says drag the cable or tap a socket. Below, a pale moulded panel, 1360px wide, radius 36px, vertical gradient from white to #e9e9e6, white inner highlight on top and a wide soft shadow. At the top left inside put a dark pill with an incoming person and place. From it hangs a 10px accent cable drawn as a cubic curve with a grey shadow. At the right place six round sockets, about 100px, in three columns of 261px with 37px row gap, each with a white label tag below. Each socket is a radio input. The chosen socket turns yellow and its tag becomes dark with white text. Users can drag the cable end with a pointer; on release it snaps in 200ms to the nearest socket with cubic-bezier(0.22, 1, 0.36, 1). The curve recalculates every frame, hanging lower when the ends are close. Under the panel show one sentence that states what happens for the chosen route and a link to details. At 390px use two columns of 161px. Clicking and arrow keys must give the same result as dragging.",
+  "checks": [
+   "Tapping any socket moves the cable end to it",
+   "Dragging and releasing between sockets picks the nearest one",
+   "The result sentence matches the chosen socket",
+   "On a phone the page still scrolls when touching the panel outside the plug"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "micro-press-the-star-light-up-reward",
+  "name": "Hidden reward: press the tree star, the lights come on and a tag answers",
+  "category": "micro-interaction",
+  "styles": [
+   "seasonal",
+   "playful",
+   "illustration-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "pulse"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "events",
+   "saas",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a small surprise inside a seasonal illustration",
+   "one clickable object in a decorative scene",
+   "a gentle way to show that the art is alive"
+  ],
+  "avoid_when": "Avoid when the press only delays people on a task page, or when several objects look clickable and only one is.",
+  "purpose": "Rewards curiosity with one clear cause and effect and makes the seasonal scene more than a picture.",
+  "anatomy": "A decorated tree at the lower right of the hero with a gold star. On one site a small wooden sign beside the tree asks for the press. On a second site a slightly turned white tag beside a glowing star confirms the press in a few words. The two halves come from two products, so the full sequence was not seen on one page.",
+  "layout": "Star about 30 to 38px. Trees about 125 to 150px wide and 220 to 250px tall, about 200px from the right edge, next to the floating chat button. Sign about 98px by 35px on a short post, set 100px left of the trunk. Answer tag about 128px by 34px, left of the star, turned about 5 degrees.",
+  "typography_color": "Sign: brown about #6b4327 with white 14px bold text and a snow cap. Tag: white with #0b1a3c 15px bold text and a small red dot. Star about #f5b932 with a glow of about 100px across at 40% opacity.",
+  "spacing": "Tag radius about 10px. Star hit area should be at least 44px.",
+  "motion": "Not measured. One site shows the hint, the other shows the answer; both stars already have a glow. Suggested: star scales 1 to 1.25 to 1 in 450ms, glow grows in 600ms, tree lights come on from top to bottom with 60ms steps, tag pops from 0.8 to 1 with a small overshoot in 300ms and stays 3s.",
+  "hover": "No hover change measured. Suggested: star scale 1.1 and cursor pointer.",
+  "responsive": "Phone layout not captured. Suggested at 390px: tree about 110px wide, sign above the chat button and not under it, tag kept inside the screen.",
+  "implementation": "Place a real button over the star, positioned in percent of the tree SVG. Toggle one data-lit attribute on the scene and let CSS do the rest with custom property delays. Keep the lit state in session storage. Place the tree so the fixed chat button never covers the star or the sign; in the captures they sit close together.",
+  "libraries": [],
+  "customize": "Object and words are free: a lantern, a bell or a door works the same way. Keep the hint, one object and one short answer.",
+  "a11y_perf": "Name the button, for example \"Light the star\", with aria-pressed. Put the tag in a polite status region. Animate opacity and transform only; draw the glow as a blurred image, not a filter. Under reduced motion switch the state at once.",
+  "prompt": "Add one hidden reward to an illustrated hero. Scene: a decorated tree, 150px wide and 250px tall, about 200px from the right edge on the ground line, with a 36px gold star #f5b932 on top. Hint: a small wooden sign, 98 by 35px, brown #6b4327, white 14px bold text of three words, 100px left of the trunk. Over the star put a transparent button at least 44px square, named \"Light the star\", with aria-pressed. Idle: star without glow, tree lights at 40% opacity. On press: star scales 1 to 1.25 to 1 in 450ms, a soft glow 100px across fades in over 600ms, tree lights rise to full opacity row by row from the top with 60ms steps, and a white tag, 128 by 34px, radius 10px, turned 5 degrees, 15px bold dark text with a red dot, pops in left of the star from scale 0.8 to 1 in 300ms with a small overshoot. The tag is a polite status message and leaves after 3 seconds; the lights stay on for the session. A second press turns them off. Hover: star scale 1.1 in 150ms. Focus: 3px white ring around the star. Keep star, sign and tag at least 16px away from any fixed chat button. At 390px the tree is 110px wide and the tag stays inside the screen. Under reduced motion all changes are instant.",
+  "checks": [
+   "The star can be reached and pressed by keyboard",
+   "The answer is announced once",
+   "No fixed button covers the star, sign or tag at 390px and 1440px",
+   "The lit state stays while moving between pages",
+   "With reduced motion the state changes at once"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "chat-screenshot:digital-agency-seasonal-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "chat-screenshot:ai-product-suite-seasonal-site",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "micro-pull-cord-ornament-as-effect-switch",
+  "name": "Pull cord under the header that switches the festive effects",
+  "category": "micro-interaction",
+  "styles": [
+   "seasonal",
+   "playful",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "fade",
+   "slide",
+   "pulse"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "hospitality",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "on and off switch for snow, lights or other page effects",
+   "day and night switch in the form of a lamp cord"
+  ],
+  "avoid_when": "Avoid as the only way to stop motion; some people will not see a small ornament as a control.",
+  "purpose": "Gives visitors control over the decoration through an object that belongs to the scene, instead of a settings icon.",
+  "anatomy": "A string of bulbs hangs along the lower edge of the fixed header. Near its right end a thin cord with a red striped ornament hangs a little lower than the bulbs. It is a button: a pull switches the bulbs and the snowfall.",
+  "layout": "Cord about 25px long, ornament about 20px, about 55px from the right page edge at 1440px. The wire runs across the full width with a bulb about every 52px.",
+  "typography_color": "Ornament #e5233d with white stripes and a #ffbe2e cap. Wire #0e7c58. Bulbs red, gold, green and blue with a glow of the same colour.",
+  "spacing": "The hit area should be at least 44 x 44px although the ornament is 20px.",
+  "motion": "The snow canvas fades in and out over 900ms ease. Bulbs blink in four groups between 100% and 28% opacity over 3.6s ease-in-out.",
+  "hover": "The cord drops by 4px, which hints at the pull.",
+  "responsive": "At 390px the cord hangs at the right edge under the menu button and the wire keeps its bulb distance, so fewer bulbs show.",
+  "implementation": "A button with aria-pressed and the label \"festive effects\". On press move the cord 10px down and back, then toggle one attribute on the html element; canvas and bulbs read it. Save the choice. The page effect of the press itself was not captured, only the hover and the canvas states; the link between them is deduced from the class names.",
+  "libraries": [],
+  "customize": "Change the ornament and what it switches. Keep the hover hint, the saved state and a second, plainly labelled switch in the footer.",
+  "a11y_perf": "Off by default under reduced motion. Provide a text label on focus. Stop the canvas loop when off, do not only hide it.",
+  "prompt": "Build a pull cord that switches page effects on and off. Under a fixed header hang a full-width wire with small bulbs every 52px in red, gold, green and blue. 55px from the right edge add a cord: a 1px line, 25px long, with a 20px striped ornament at its end. The cord is a button with a 44 x 44px hit area, aria-pressed and the label \"[Festive effects]\". Hover and focus move the ornament 4px down over 200ms. A press pulls it 10px down and lets it spring back in 350ms, then toggles data-effects=\"on\" or \"off\" on the html element. On: bulbs blink in four groups, opacity 1 to 0.28 over 3.6s ease-in-out with different delays, and a fixed snow canvas fades in over 900ms. Off: bulbs go dark, the canvas fades out over 900ms and its drawing loop stops. Save the choice in localStorage. Start in the off state when reduced motion is set. Add a second switch with plain text in the footer. At 390px keep the cord at the right edge below the menu button, and keep the same bulb spacing so fewer bulbs fit.",
+  "checks": [
+   "The cord works by keyboard and exposes its state",
+   "Off stops the canvas loop, not only its visibility",
+   "The choice is kept on the next page",
+   "Reduced motion starts in the off state"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-progress-hairline-top-edge",
+  "name": "Two-pixel reading progress line along the top edge",
+  "category": "micro-interaction",
+  "styles": [
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "scale"
+  ],
+  "tech": [
+   "css",
+   "css-scroll-driven"
+  ],
+  "industries": [
+   "general",
+   "real-estate",
+   "agency",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "docs",
+   "real-estate"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "very long pages such as project pages and guides",
+   "pages where the header hides on scroll and orientation is lost",
+   "guides and articles longer than three screens",
+   "policy explainers with a sticky side card"
+  ],
+  "avoid_when": "Avoid on pages under about three screens or in apps with their own top progress bar; it looks like a loading bar there.",
+  "purpose": "Shows how much of a long page is left without taking any space.",
+  "anatomy": "One fixed element across the top of the window, above the header, scaled horizontally by page progress.",
+  "layout": "Fixed, full width, about 2px high, origin left, above the 68px header.",
+  "typography_color": "Line in the accent #bc6f45. It reads on the #f7f6f2, #0a0a0a and photo sections alike.",
+  "spacing": "No padding, radius or shadow. It overlays the page and takes no layout space.",
+  "motion": "scaleX from 0 to 1 tied to page scroll through one keyframe whose end state is scale 1. No duration; it follows the scroll position.",
+  "hover": "No hover change; it does not take pointer events.",
+  "responsive": "Same line at 390px, visible in the phone captures.",
+  "implementation": "Use animation-timeline: scroll(root) with linear timing and a keyframe to scale 1, starting from scaleX(0). Where scroll timelines are missing, hide the line; it is optional information. Set pointer-events none.",
+  "libraries": [],
+  "customize": "Colour and height from 2 to 4px. Keep it a single flat colour; a gradient or glow makes it read as loading. On sites with a sticky header the line can sit under the header instead of at the top edge.",
+  "a11y_perf": "Mark it aria-hidden. It runs off the main thread with scroll timelines. It may stay under reduced motion, since it moves only with the user, but keep it thin.",
+  "prompt": "Add a reading progress line to long pages. One aria-hidden element, position fixed, top 0, left 0, width 100%, height 2px, z-index above the header, pointer-events none, background [accent colour], transform-origin left. Animate it with a CSS scroll timeline: a linear keyframe from scaleX(0) to scaleX(1) with animation-timeline: scroll(root block). Do not add a scroll listener. Wrap the rule in a supports query for animation-timeline and hide the element where it is not available, because the information is optional. Show it only on pages taller than about three viewports. No gradient, glow, radius or shadow, so nobody mistakes it for a loading bar. It should sit above both light and dark sections and stay visible when the header hides. Keep the same 2px height at 390px. Test that it is empty at the top of the page and exactly full at the last pixel of the footer, including on pages with a pinned scene that changes the document height.",
+  "checks": [
+   "The line is empty at scroll 0 and full at the end of the page",
+   "It never blocks clicks on the header",
+   "No scroll event listener is registered for it",
+   "It is hidden where scroll timelines are not supported"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   },
+   {
+    "site": "client-site-40",
+    "access": "public"
+   },
+   {
+    "site": "client-site-37",
+    "access": "public"
+   },
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "strip-live-call-waveform-controls",
+  "name": "Dark live-call strip with waveform, timer, end and mute",
+  "category": "micro-interaction",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "pulse"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react",
+   "web-audio"
+  ],
+  "industries": [
+   "telecom",
+   "crm-erp",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "crm",
+   "dashboard",
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ongoing call bar in a CRM or dialler",
+   "voice agent status",
+   "small live demo inside a marketing hero"
+  ],
+  "avoid_when": "Avoid a moving waveform when no audio exists in a real product; it tells the user something false.",
+  "purpose": "Shows who is on the call, where they are, how long it has lasted and how to end it, in one row.",
+  "anatomy": "Dark rounded strip: call icon, name with a second line for place and local time, waveform of short green bars, timer, round red end button, round dark mute button.",
+  "layout": "About 726px by 73px. Icon 20px from the left; name block takes the free space; waveform about 126px wide with bars every 6px; the two round buttons are about 49px, 16px apart, 12px from the right edge.",
+  "typography_color": "Name about 19px medium white, second line about 14px #b9b4b5, timer about 16px tabular white. Strip #121212 to #171213, icon yellow #f0d22a, bars about #35a457, end button #d22a20, mute button about #2e2a2b with white icons.",
+  "spacing": "Radius about 24px. Bars about 3px wide, 4 to 26px tall, round ends.",
+  "motion": "Static in the capture; the waveform and the timer imply movement, but none was measured. Suggested: bar height follows the audio level, or a 900ms loop with a per-bar delay in a demo; the timer ticks each second.",
+  "hover": "No hover change measured. Suggested: end button #b8231a, mute button #3b3637, 120ms.",
+  "responsive": "Phone layout not captured. Suggested at 390px: hide the waveform or cut it to 8 bars, keep name, timer and both buttons; buttons stay at least 44px.",
+  "implementation": "Flex row with min-width 0 on the name block so long names shorten with an ellipsis. Scale bars with transform: scaleY from an AnalyserNode sampled about 20 times a second. Work out the local time from the time zone of the contact with Intl.DateTimeFormat. Compute the timer from the start time, not by adding seconds, so a sleeping tab stays correct.",
+  "libraries": [],
+  "customize": "Colours and icon are free. Keep red for ending only, and keep the local time line; it prevents calls at night.",
+  "a11y_perf": "Buttons need names: \"End call\", \"Mute\" with aria-pressed. Do not put the timer in a live region. Freeze the bars under reduced motion. Animate transform only.",
+  "prompt": "Build a live-call strip, up to 726px wide and 73px tall, background #121212, radius 24px, flex row with 16px gaps and 12px right padding. Parts from the left: 30px call icon in #f0d22a with 20px left padding; contact block with name 19px medium white and a second line 14px #b9b4b5 that shows place and local time, both cut with an ellipsis; a waveform of 21 bars, 3px wide, 3px apart, 4 to 26px tall, round ends, #35a457; timer 16px in tabular figures; a round 49px end button #d22a20 with a hang-up icon; a round 49px mute button #2e2a2b with a speaker icon. Drive the bars with the real audio level using scaleY at about 20 updates a second; in a demo use a 900ms loop with a 60ms delay per bar. While ringing, replace the timer with the word \"Ringing\" and pulse the icon. When muted, set aria-pressed, swap the icon and turn the bars grey. When the call ends, show \"Call ended\" with the total time for 3 seconds, then collapse the strip in 200ms. Hover darkens the end button to #b8231a in 120ms; focus shows a 2px white ring with 2px offset. At 390px hide the waveform and keep both buttons at 44px or more. Under reduced motion the bars stay still.",
+  "checks": [
+   "The timer is right after the tab was asleep",
+   "Long names shorten and never push the buttons out",
+   "Mute exposes its pressed state",
+   "At 390px both buttons are at least 44px and fully visible"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "chat-screenshot:international-dialer-site",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "team-avatar-stack-tooltip-with-profile-link",
+  "name": "Overlapping founder avatars that open a name tag with a profile link",
+  "category": "micro-interaction",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "footer line that shows who is behind a company",
+   "author or reviewer group in an article",
+   "participants in a booking or a project record"
+  ],
+  "avoid_when": "Avoid for more than about eight people or when names matter at first sight.",
+  "purpose": "Puts human faces into the footer in the space of one icon row, with names one tap away.",
+  "anatomy": "A tight row of six round photos, each over the edge of the next, with a short caption and social icons below. Pointing at or tapping a face moves it a little and opens a dark tag above it with name, role and a profile icon that is a real link.",
+  "layout": "Row about 180px wide in the lower right of the footer. Avatars about 38px, overlapping by about 10px. Tag 203 x 62px, centred above the face with a small arrow.",
+  "typography_color": "Tag about #1f1f1f with a 14px 700 white name and a 12px grey role. Caption Inter 14px #475569. Avatar edge 2px #e4e6ea.",
+  "spacing": "Tag radius about 8px, padding about 12px. Icon button with an 8px radius that lightens on hover.",
+  "motion": "Avatar slides 8px to the left over 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94). Tag fades and settles over 200ms ease.",
+  "hover": "The pointed avatar rises to the front (z-index) and moves -8px on x. The tag appears. The profile icon gets a white 12% fill.",
+  "responsive": "Same row on phones, centred in the single-column footer. The tag opens on tap.",
+  "implementation": "Use buttons as triggers and render the tag as a sibling that stays open while the pointer is over it, because it contains a link. Toggle on click for touch. Keep it within the viewport edge for the last avatar.",
+  "libraries": [
+   {
+    "name": "Radix Hover Card",
+    "why": "Gives the hover delay and edge handling for a tag that contains a link."
+   }
+  ],
+  "customize": "Change count, avatar size and overlap. Keep the raised z-index on the active face and the link inside the tag.",
+  "a11y_perf": "A tag with a link is not a plain tooltip; use a disclosure or a small dialog role and allow Escape. Label each button with the name and role. Serve faces at 80px. The capture first showed empty circles, so give each a neutral fill.",
+  "prompt": "Build an avatar stack for a footer. Six round 38px photos in one row, each overlapping the previous by 10px, with a 2px light edge. Under it a 14px caption \"[who these people are]\" next to a row of social icons. Every avatar is a button labelled with name and role. On hover, focus or tap the avatar comes to the front and slides 8px to the left over 300ms with cubic-bezier(0.25, 0.46, 0.45, 0.94), and a tag opens above it over 200ms: 203 x 62px, near-black fill, radius 8px, small arrow, white 14px bold [name], grey 12px [role], and at the right a 28px icon link to the profile whose fill turns white at 12% on hover. The tag stays open while the pointer is inside it, closes on Escape and on outside tap, and never leaves the viewport. Only one tag is open at a time. On phones centre the row and open tags by tap. With reduced motion drop the slide and only fade. Show a neutral circle while a photo loads.",
+  "checks": [
+   "The tag stays open while the pointer moves to its link",
+   "Only one tag is open at a time",
+   "The stack is reachable and usable by keyboard",
+   "The last avatar tag stays inside the viewport"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "widget-tear-off-calendar-reminder-pills",
+  "name": "Tear-off calendar that flips to the reminder day",
+  "category": "micro-interaction",
+  "styles": [
+   "skeuomorphic",
+   "playful"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "flip-3d"
+  ],
+  "tech": [
+   "css-3d",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "coworking",
+   "home-services"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "snooze, reminder and booking features",
+   "showing a date change with weight"
+  ],
+  "avoid_when": "Avoid as a real date picker.",
+  "purpose": "Makes \"remind me later\" feel like turning the page to that day.",
+  "anatomy": "Pale section with a faint month grid. Left: a big calendar block with a blue head, two binding pins, the day number and a small label (today or weekday). Right: heading, text and three pills: tomorrow, in 3 days, next week. A choice turns pages until the date is reached.",
+  "layout": "Section 1440 by 817px. Text column 530px with 22.4px gaps. Calendar about 325px wide and 375px high.",
+  "typography_color": "Heading 61.44px/62.67px weight 600 in three lines. Day number about 130px weight 600. Head 18px weight 600 white on #0063fd. Pills 15px weight 600.",
+  "spacing": "Calendar radius about 20px with a soft shadow. Pills 44px high, padding 0 16.8px; active is #12142b with white text. Section padding 172.8px 0 216px.",
+  "motion": "Pages turn over the top edge in 3D, one per day. Pill colours change in 180ms cubic-bezier(0.23, 1, 0.32, 1). Page timing was not measured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 771px high, heading 32px/32.64px.",
+  "implementation": "Use two halves or one sheet with transform-origin at the top and perspective. For many days, speed up the middle pages. Use real dates from the Intl API, including month changes.",
+  "libraries": [],
+  "customize": "Change offsets and head colour. Keep the real date.",
+  "a11y_perf": "Announce the resulting date once. Reduced motion: swap the number with a fade.",
+  "prompt": "Build a reminder widget section in two columns on #eceef4 with a very faint month grid behind it. Left: a tear-off calendar block, 325 by 375px, white, radius 20px, soft shadow, with a 60px head in #0063fd that shows the month in white and two dark binding pins on its top edge. In the body: the day number at 130px, weight 600, and a 16px label, \"Today\" or the weekday. Right, 530px wide: a three-line 61px heading, weight 600, tracking -0.04em, a 20px text and three pills, 44px high: Tomorrow, In 3 days, Next week. When a pill is chosen, it turns dark in 180ms and the calendar turns its pages forward, one page per day: the sheet rotates around its top edge from 0 to about 170 degrees with perspective, showing the next number beneath. Start slowly, speed up for longer jumps and keep the total below one second. Choosing an earlier date turns pages back. Take day, weekday and month from the real current date, so month ends work. At 390px stack the calendar over the text at 240px width. With reduced motion only fade the number. Announce the resulting full date.",
+  "checks": [
+   "The date is right across a month end",
+   "Choosing an earlier option turns pages back",
+   "The full date is announced once",
+   "At 390px pills wrap without overflow"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ }
+]

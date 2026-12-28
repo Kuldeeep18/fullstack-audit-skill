@@ -1,0 +1,679 @@
+[
+ {
+  "id": "layout-campaign-stacked-block-template",
+  "name": "Campaign landing template built from typed blocks in a fixed order",
+  "category": "layout-system",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "bootstrap",
+   "vue",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "saas-landing",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "many market or partner pages made from one content model",
+   "landing pages that editors assemble without a developer"
+  ],
+  "avoid_when": "Avoid for a brand or story page; the same order on every page is efficient but plain.",
+  "purpose": "Lets a small team publish many similar pages: the order and spacing are fixed, only text, photo and offer change.",
+  "anatomy": "Blocks in order: photo hero (with or without an offer card), three benefits, one to three splits of text and photo, numbered how-to with a button, offer card again, three review cards or a questions list, a line with two wide buttons for other needs, slate app strip, one-line footer. A small red logo tag stays at the top centre while scrolling.",
+  "layout": "At 1440px: hero 489px (909px with a card), benefits 437px, splits 434px, reviews 549px, questions 515px, button pair 351px, app strip 338px, footer 100px. Benefits and reviews use three 433px columns; splits use a 620px text column in one half. Pages are 3124 to 4115px tall.",
+  "typography_color": "One geometric sans. Title 70px/84px 800, block titles 40px/48px 500, benefit titles 30px 500, text 20px/30px 400 in #212529 or #343a40, eyebrows 17.5 to 20px uppercase #e3232c. Page fill alternates #ffffff and #f7f7f7. Footer #343a40 with white text.",
+  "spacing": "Bootstrap gutters of 15px. Buttons 1px solid #e3232c, 5 to 6px radius or square, 47 to 60px tall. Cards share the shadow 0 2px 100px rgba(0,0,0,0.07).",
+  "motion": "Static. No block has an entry effect.",
+  "hover": "Red buttons go #e3232c to #c61921 with border #bb181f over 150ms ease-in-out. Header links go from white at 50% to white at 75%.",
+  "responsive": "At 390px every block is one column with centred text in the splits; titles are 34px/41px and 24.7px/29.7px; pages are 2325 to 3374px tall. The logo tag moves to the top left.",
+  "implementation": "Model each block as a typed content entry with a component per type, and validate required fields such as image, alt text and button target. Give image blocks a fallback colour and fixed ratio: in the captures the photos were missing and left large empty halves. Generate title, description and structured data from the same entry.",
+  "libraries": [],
+  "customize": "Safe: which optional blocks appear, photos, accent. Keep hero, benefits and one split fixed, and keep one main action label per page.",
+  "a11y_perf": "The logo tag can cover card text while scrolling, so do not fix it over content. Header links at 50% white are too faint. Lazy-load every photo below the hero.",
+  "prompt": "Create a landing-page template made of typed blocks that editors can switch on, in a fixed order. Shared rules: one geometric sans (for example Jost), 1300px content, 15px gutters, page fill alternating white and #f7f7f7, accent #e3232c, text #212529 at 20/30, block titles 40/48 medium, uppercase 17px eyebrows in the accent, no entry animation. Blocks: 1) hero with photo, dark fallback fill, 70/84 extra-bold white title and one line, optionally with a 620px offer card; 2) three benefits in equal columns with icon, 30px title and two lines; 3) one to three splits, photo in one half and a 620px text column in the other, sides swapping, about 434px tall; 4) a how-to split whose text is a numbered list with a red button; 5) the offer card again; 6) either three review cards or a questions list; 7) a short question with two equal buttons, one filled and one outlined; 8) a #343a40 app strip with store badges; 9) a 100px one-line footer. Buttons are 47 to 60px tall with a 6px radius and darken to #c61921 on hover in 150ms. Every photo needs alt text, a ratio box and a fallback colour. At 390px all blocks are one column, titles 34/41 and 25/30, text centred except lists. Keep the logo static at the top.",
+  "checks": [
+   "A page with only the three required blocks still looks complete",
+   "Blocks with a missing photo show a filled ratio box",
+   "All blocks align to one content width at 1440px",
+   "At 390px no block scrolls sideways",
+   "Every page has one main action label"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/afghanistan-calling",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/afghanistan-recharge",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/bangladesh-bundles",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/dominican-republic-recharge/claro",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/mexico-recharge/at-t",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-chapter-heading-on-pale-dome-hairline",
+  "name": "Chapter heading on a wide pale dome with an inverted dome at the end",
+  "category": "layout-system",
+  "styles": [
+   "light",
+   "minimal",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "developer-tools",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "separate long chapters on an all-white page",
+   "introduce a group of cards without a coloured band"
+  ],
+  "avoid_when": "Avoid on pages that already use solid colour bands, or for more than about four chapters.",
+  "purpose": "Marks the start and end of a chapter with a soft horizon instead of a rule or a background change.",
+  "anatomy": "A dome shape in very pale grey that fades to white. In it, centred: small grey pictogram, bold heading with a faint hairline running out at both sides, one grey line. After the chapter an empty mirrored dome closes the group.",
+  "layout": "Opening block 1248x192px with 96px top padding. Closing block 1248x160px. Two quieter variants have no dome: 1248x264px with 96px above and below and no pictogram, and 1248x224px with 48px above and the pictogram. Everything is centred.",
+  "typography_color": "Heading: sans 30px/36px, 700, #000000. Line below 18px/28px, 400, #6a7282. Pictogram 30x30px in greys and #101828. Dome from #f3f4f6 at 60% to #ffffff at 50% of its height.",
+  "spacing": "Top radius 50% on both corners for the opening; bottom radius 50% for the closing. About 16px between pictogram and heading. 112px below the opening block.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the block keeps its 192px height and 96px top padding, heading stays 30px/36px, and the dome is as wide as the container, so its curve becomes steeper.",
+  "implementation": "One div with border-radius 50% 50% 0 0 and a vertical gradient; for the closing piece flip both. Make the hairline a flex row: line, heading, line, where each line is a 1px gradient that fades to transparent at its outer end. Mark the closing dome aria-hidden.",
+  "libraries": [],
+  "customize": "Tint and heading size can change. Keep the fade to pure page colour and the 50% radii; a visible lower edge would turn the dome into a box.",
+  "a11y_perf": "Heading must be a real h2. The dome is decoration and has no text of its own. No performance cost.",
+  "prompt": "Build a chapter heading for a long all-white landing page. The opening block is as wide as the container (1248px at 1440px), 192px high, 96px top padding, with border-radius 50% 50% 0 0 so its top edge is one wide arc. Fill it with a vertical gradient from #f3f4f6 at 60% opacity to pure white at half height; the lower edge must be invisible. Centre three things: a 30px pictogram in greys, an h2 in sans 30px/36px bold black, and one line 18px/28px in #6a7282. At both sides of the h2 run a 1px hairline in #f3f4f6 that fades to transparent at the outer end. Leave 112px before the first card row. At the end of the chapter place the mirrored shape: 160px high, border-radius 0 0 50% 50%, the same gradient upwards, empty and hidden from assistive technology. Offer a plain variant with the same text, no dome and 96px padding above and below. No animation. At 390px keep the heights and type sizes and let the arc become steeper with the narrower width; long headings may wrap to two lines, and then the side hairlines are hidden.",
+  "checks": [
+   "No horizontal edge is visible where the dome meets the page",
+   "Heading is an h2",
+   "At 390px the heading does not overflow and the dome stays inside the container"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-explainer-card-stack-varied-inner-grids",
+  "name": "Explainer page as a stack of white cards, each with a different inner grid",
+  "category": "layout-system",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "tax-compliance",
+   "government",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "docs",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "long reference text under a free tool",
+   "search-led pages with ten or more sections"
+  ],
+  "avoid_when": "Avoid when every section is a paragraph; identical boxes then add borders without structure. Page heights of 7,000 to 10,000px need a contents card.",
+  "purpose": "Breaks long reference content into parts that can be scanned and linked.",
+  "anatomy": "Cards in one column: contents card with links in three columns; term cards in two columns with a numbered head; comparison table; five numbered steps in a row; benefit tiles with a last wide tile; mistake cards with a red left rule; three example cards; question list with hairlines; conclusion.",
+  "layout": "Container 1120px, cards full width with 32px padding and 48px between them. Contents grid 3 x 343px with a 12px gap. Steps 5 x 192px, 24px gap. Benefits 3 x 335px, 24px gap, the fifth tile 695px wide. Mistakes 2 x 515px, 24px gap. Examples 3 x 352px, 32px gap.",
+  "typography_color": "Card titles neue-grotesque 24px/32px weight 700 #101828 (20px/28px on phones). Body 14px/22.75px #4a5565. Tile text 12px/19.5px, step text 12px/18px #6a7282. Step numbers large and pale. Page accent #2596be or #1e7c8a.",
+  "spacing": "Cards 24px radius, 1px #f3f4f6, light shadow. Tiles 16px radius, 20px padding, #f9fafb at 50%. Mistakes 16px padding, 4px red left border, #fef2f2 at 30%, radius 0 16px 16px 0.",
+  "motion": "Static.",
+  "hover": "Contents links gain an underline by rule; no change was measured.",
+  "responsive": "At 390px all grids become one column of 308px, card padding 24px; steps card 692px high, benefits 1,049px.",
+  "implementation": "One Section component with a variant for the inner grid. Give each card an id and scroll-margin-top, and build the contents card from the same array. Let the last tile span the free columns with grid-column auto / -1.",
+  "libraries": [],
+  "customize": "Card order and accents. Keep one outer card style and change only the inner grid.",
+  "a11y_perf": "12px body text is too small; use 14px in tiles and 16px in cards. Use h2 per card and lists for steps. The red rule must have a text label too.",
+  "prompt": "Build a reference page as a column of cards. Container 1120px, 48px between cards. Card: white, 24px radius, 1px #f3f4f6 border, shadow 0 1px 2px rgba(0,0,0,0.05), 32px padding, h2 24px/32px weight 700 #101828, body 16px/26px #4a5565, an id and scroll-margin-top 112px.\n\nProvide these inner layouts as variants:\n1. contents: links in three columns, 12px gap, 14px weight 500 in the accent #1e7c8a, underline on hover;\n2. terms: two cards side by side, title with a small number tile, definition, short list;\n3. compare: a table with a tinted header and rows 53px high;\n4. steps: five columns, 24px gap, a pale number at 32px weight 700, title 14px weight 700, text 14px/20px;\n5. benefits: three columns, 24px gap, tiles in #f9fafb, 16px radius, 20px padding; the last tile fills the remaining columns;\n6. mistakes: two columns, 24px gap, tiles with a 4px #ef4444 left border, fill #fef2f2 at 30%, right corners rounded 16px, title in weight 700 and the fix in the text;\n7. examples: three separate cards, 32px gap;\n8. questions: a list with 1px #f3f4f6 lines and 24px between items.\n\nNever use the same variant twice in a row. At 390px every grid is one column, card padding 24px, h2 20px/28px, 32px between cards, tables scroll inside the card. No motion.",
+  "checks": [
+   "No two neighbouring cards use the same inner layout",
+   "The contents card links to every section",
+   "No text is below 14px",
+   "At 390px all inner grids are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/hsn-code-finder",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/nic-code-finder",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-free-tool-page-stack",
+  "name": "Page recipe for a free tool: short hero, quota, form, reviews, FAQ, product band",
+  "category": "layout-system",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "accordion"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "set of 5 to 20 small free tools that lead to a paid product",
+   "search landing pages that must work, not only describe"
+  ],
+  "avoid_when": "Avoid mass-producing pages whose reviews, questions and text are the same with one word changed; search engines and readers both treat them as thin.",
+  "purpose": "Lets a visitor from search use something within seconds, then builds trust, then introduces the paid product.",
+  "anatomy": "In order: compact split hero, quota strip, generator card, centred review title and grid, FAQ, closing band for the main product, footer. One data file per tool fills all slots.",
+  "layout": "One 1152px container for all blocks. Measured on one page: hero 338px from y 120, strip 78px at y 458, form 365px at y 567, reviews from y 1012, FAQ 573px at y 1713, band 419px at y 2285. The form begins inside the first 900px screen.",
+  "typography_color": "One h1 at 42px/50.4px, section titles at 32px to 40px, body 14px to 18px. Page #0f1419, surfaces #1e2328 with a 5% white overlay, accent #8b5cf6.",
+  "spacing": "About 30px between hero, strip and form, so they read as one unit; 80px or more before reviews; 48px to 96px padding in lower sections.",
+  "motion": "Static apart from hover states and the accordion. No scroll reveal was measured on tool pages, unlike the home page.",
+  "hover": "Review cards lift 2px, FAQ borders turn violet, the closing button lifts 2px.",
+  "responsive": "At 390px every block is one column. The full page is 6327px high, of which the hero takes 622px and the strip 166px, so the form starts below the first screen. Shorten both on phones.",
+  "implementation": "Create one template with typed slots: headline parts, fields, sample output, reviews, questions. Render everything except the form result on the server. Give every tool its own questions, sample and field set. Link related tools near the form.",
+  "libraries": [],
+  "customize": "Reviews and FAQ may swap places. Keep hero, limit and form in one screen, and the product band after the proof.",
+  "a11y_perf": "Only the form needs client code; keep the rest static to protect load time. Keep one h1 and ordered h2 headings. Mark the FAQ and tool with structured data only if the content is visible.",
+  "prompt": "Create a reusable page template for a free online tool. Container 1152px on #0f1419, one column of blocks in this order. 1: compact split hero, at most 340px high, starting 120px from the top: h1 42px/50px with one gradient phrase, two lines of text, rating row; sample output at right. 2: quota strip, 78px high, 24px below, showing free runs left and a sign-in button. 3: form card, 24px below, with at most two required fields, an optional-settings toggle and a full-width submit; the result appears inside this card. Blocks 1 to 3 must fit in the first 950px at 1440px width. 4: 80px below, title and a two-column grid of four real reviews. 5: FAQ, 800px wide, five to eight questions written for this tool. 6: closing band with one button to the main product, 96px padding. 7: site footer. Fill it from a typed config: slug, headline parts, fields, sample, reviews, questions, related tools. Render all text on the server and hydrate only the form. Colours: page #0f1419, surface #1e2328, border #374151, accent #7c3aed for buttons and #a78bfa for links. At 390px use one column, hide the sample, stack the quota strip and start the form within 520px of the top. No scroll animation.",
+  "checks": [
+   "The first field is visible at 1440 by 900 without scrolling",
+   "Two tool pages share no identical FAQ answers",
+   "Only the form ships client JavaScript",
+   "At 390px the first field starts within the first screen"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/hashtags-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/headline-generator-for-linkedin",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-overlapping-rounded-colour-sheets",
+  "name": "Page built from colour sheets that slide over each other with rounded tops",
+  "category": "layout-system",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "long pages with six to ten colour sections",
+   "joining pinned scenes and normal sections"
+  ],
+  "avoid_when": "Avoid when sections are short; two rounded edges in one screen look busy.",
+  "purpose": "Gives a colourful page order: each section is a sheet with the same edge, padding and inner width.",
+  "anatomy": "Every section after the hero is a sheet with large rounded top corners that overlaps the bottom of the one before. Neutral sheets alternate with coloured ones. Inside: a two-column split, text on one side and one demo on the other, with the sides changing from section to section.",
+  "layout": "Inner width 1319px, side margin 60px at 1440px. Sheets overlap by 43.2px. Text column about 530px, demo 650 to 720px. Sections 740 to 1180px high.",
+  "typography_color": "Heading 61.44px/62.67px weight 600, text 20px/30px #464b67 on neutral, ink on hues. Neutral #eceef4 and #fbfbfd.",
+  "spacing": "Top padding 172.8px, bottom 216px (this includes the overlap), radius 43.2px 43.2px 0 0. Text blocks 22.4px apart.",
+  "motion": "Heading and text rise 22px and fade in 700ms cubic-bezier(0.23, 1, 0.32, 1). The stylesheet also defines a page change that was not seen running: the old page moves up 9vh and gets darker while the new one is uncovered from below by clip-path.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px radius 24px, padding 88px 0 112px, inner width 350px, headings 32px/32.64px, one column.",
+  "implementation": "Use a negative top margin equal to the radius and rising z-index, or give each section a pseudo-element in the colour of the next. The page change can use the View Transitions API with two keyframes.",
+  "libraries": [],
+  "customize": "Change colours and order. Keep one radius, one padding pair and one inner width.",
+  "a11y_perf": "Check contrast per hue: ink for all except blue. Keep the DOM order the same as the visual order when sides swap.",
+  "prompt": "Set up a page layout from stacked sheets. Each section after the hero has a flat colour, 43px rounded top corners and a negative top margin of 43px, so it lies over the end of the section before it. Vertical padding is 173px at the top and 216px at the bottom, which already includes the overlap. The inner width is 1319px with margins of about 4 percent of the viewport. Alternate neutral sheets, #eceef4, with one hue each: yellow, orange, pink, cyan, green or a pale tint of the page hue; never put two strong hues next to each other more than twice on a page. Inside a sheet use two columns: a 530px text column with a 61px heading, weight 600, tracking -0.04em, and a 20px text, 22px apart, and a 650 to 720px demo. Swap the sides from section to section. Text is ink #12142b on every hue except blue, where it is white. Heading and text rise 22px and fade in once over 700ms with cubic-bezier(0.23, 1, 0.32, 1). At 390px use a 24px radius, 88px and 112px padding, 32px headings and one column with text before demo. All sheets share the same radius, padding and inner width.",
+  "checks": [
+   "No gap or line shows between two sheets",
+   "All sheets share one radius and padding",
+   "Text contrast passes on every hue",
+   "At 390px text comes before the demo in each sheet"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-paper-bands-dashed-rules-view-more-pill",
+  "name": "Brochure page of alternating paper bands with dashed rules and one view-more pill per band",
+  "category": "layout-system",
+  "styles": [
+   "editorial",
+   "handcrafted",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "government",
+   "tax-compliance",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "company profile pages with many proof topics",
+   "teams that want a short page which opens on demand"
+  ],
+  "avoid_when": "Avoid hiding the proof itself: several bands show only a title and a button, so the page feels empty until clicked. Show at least a first row of content.",
+  "purpose": "Keeps a long profile short and lets visitors open only the proof they care about.",
+  "anatomy": "Each band: small green uppercase label, heavy title with one phrase in purple or inside an outlined box, one short paragraph, a purple underlined link at the right, then a centred green pill with a chevron. One band has a small framed stat card at the right with a double dashed border, a huge number and an italic serif caption.",
+  "layout": "Bands 1440px wide and 321 to 388px high with 56px vertical padding, container about 1180px. Fills alternate between two warm greys. Pill 182 x 52px, centred.",
+  "typography_color": "Titles neue-grotesque 42 to 50px, line height 1.05 to 1.1, weight 600 to 900, #1f1c24, accent phrase #5a2391. Label 13px weight 800 #1e7a3e. Text 16 to 17px/26.35px #3b3742. Pill #1e7a3e with 16px weight 600 white text.",
+  "spacing": "Rules: 1px dashed #b9b6be between bands. Band fill #f6f5f2. Pill 0 36px padding, full radius, soft shadow. Stat card about 160 x 95px.",
+  "motion": "Static. The pill declares a 150ms colour transition. How the extra content opens was not captured.",
+  "hover": "Pill fill #1e7a3e to #19692f.",
+  "responsive": "At 390px bands are 270 to 351px high with 28px padding and titles are 24px/28.8px.",
+  "implementation": "A Band component with label, title, text, preview and a disclosure region. The button controls the region with aria-expanded and changes its text to a close label. Load heavy content (logos, videos) only when a band opens. Keep the scroll position stable when closing.",
+  "libraries": [],
+  "customize": "Two accents, the outlined phrase and the stat card. Keep dashed rules as the only separator.",
+  "a11y_perf": "Use one h2 per band and a real button. Give each button a unique name, for example \"View more client stories\". White on #1e7a3e is 5.4:1, which passes.",
+  "prompt": "Build a company profile page as a stack of paper-like bands. Background alternates between #efebe6 and #f6f5f2; a 1px dashed #b9b6be rule separates bands. Container 1180px, 56px top and bottom padding.\n\nBand content: label 13px weight 800 uppercase #1e7a3e; h2 in a heavy neue-grotesque, 48px/52px weight 900 #1f1c24, with one phrase in #5a2391 or inside a white box with a 1px #b9b6be border and 8px radius; a paragraph of at most two lines, 17px/26px #3b3742, max-width 520px; a link at the far right, 14px weight 700 #5a2391, underlined, with an arrow; then the first row of real content (logos, cards or people); then a centred pill button 182 x 52px, #1e7a3e, 16px weight 600 white, \"{View more}\" with a chevron. Hover: #19692f in 150ms.\n\nPressing the pill opens the rest of the content below the first row: grid rows from 0fr to 1fr over 350ms, chevron turns 180 degrees, label becomes \"{View less}\". Load its images at that moment.\n\nOne band carries a stat card at the right: white, 160 x 95px, 12px radius, inner dashed line 4px from the edge, 11px label, number 40px weight 900 #5a2391, caption in italic serif 16px.\n\nAt 390px: 28px band padding, h2 24px/29px, link under the paragraph, stat card below the text, pill centred. Under reduced motion open at once.",
+  "checks": [
+   "Each band shows real content before it is opened",
+   "Every pill has a unique accessible name and aria-expanded",
+   "Closing a band does not jump the page",
+   "Only dashed rules separate bands"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/msme-guidance-portal",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "layout-rounded-navy-sheets-open-and-close-page",
+  "name": "Page that opens and closes with navy sheets rounded towards the light content",
+  "category": "layout-system",
+  "styles": [
+   "corporate",
+   "dark",
+   "light"
+  ],
+  "interactions": [
+   "hover",
+   "form-input"
+  ],
+  "animations": [
+   "fade-up",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "bootstrap"
+  ],
+  "industries": [
+   "saas",
+   "jobs-hr",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "business pages next to a light consumer site",
+   "one template for several audiences"
+  ],
+  "avoid_when": "Avoid when dark blocks also appear in the middle; the frame effect is lost.",
+  "purpose": "Marks business pages as a separate, more serious part of the site and brackets the content.",
+  "anatomy": "Navy hero with only its lower corners rounded: title, text, white and blue pills, a drawing of one brand that feeds three client cards and charts. White content: a row of six text benefits, feature rows on a pale gradient, client logos. Navy closing sheet with its upper corners rounded: at the left a two-tone title and three icon rows in a glowing outlined panel, at the right a white enquiry form.",
+  "layout": "Hero 1440x658px, closing sheet 1440x818px, both with 80px sides. Benefits in three columns of 433px. Form card with 528px inner width.",
+  "typography_color": "Navy #0f1053. Hero title Montserrat 40px/49px weight 700 white. Content titles 40px/49px weight 600 #141414 with one #104ce4 part. Form title 25px/30px weight 700.",
+  "spacing": "Sheet radius 50px, only on the inner corners. Closing padding 100px 80px. Button 528x64px, 50px radius. Form fields 1px #8fa3c8 border, 5px radius. Panel glow 0 0 10px #104ce4.",
+  "motion": "Benefits rise 50px, feature halves enter 50px from the sides, all with a fade.",
+  "hover": "The white hero pill gets a white 8px glow at 50 percent; the blue one darkens to #0e42cc in 300ms.",
+  "responsive": "At 390px the hero is 817px high with 36px 24px 50px padding and a 28px/34px title; the closing sheet is 1365px high with 40px 30px padding and stacked parts.",
+  "implementation": "One template with audience data for title, drawing, benefits and form subject; three captured pages share it. Paint the page white behind the hero so its corners show cleanly.",
+  "customize": "Navy hue, radius (32px to 60px) and drawing. Keep only two dark sheets, one at each end.",
+  "a11y_perf": "Keep form labels visible and above the fields. Reduce the glow on small screens. Fade only for reduced motion.",
+  "prompt": "Build a page template that is framed by two navy sheets. Sheet one is the hero: #0f1053, full width, about 658px high, 80px padding, with a 50px radius on its two lower corners only. Left: a white 40px/49px weight 700 title, an 18px text, a white and a blue (#104ce4) pill button, 60px high. Right: a flat drawing that shows [YOUR BRAND] linked by thin blue lines to three client cards and two small charts. The middle of the page is light: a centred 40px title with one blue part, six text benefits in three columns of 433px, alternating feature rows on a gradient from white to #f0f4fd, and one row of grey client logos. Sheet two closes the page: the same navy, about 818px high, 100px 80px padding, 50px radius on its two upper corners only. Left: a white title, a line, and a panel with a 1px blue border, 20px radius and a soft 10px blue glow that holds three icon rows. Right: a white form card with 20px radius: [FULL NAME], [EMAIL], [COMPANY] and [PHONE] optional, a privacy line and a 64px blue pill button. At 390px stack all parts, hero title 28px, closing padding 40px 30px. Content rises 50px and fades in once; only fade for reduced motion. Drive audience texts from data so one template serves several pages.",
+  "checks": [
+   "Only the inner corners of both sheets are rounded",
+   "No dark block appears between the sheets",
+   "The same template renders at least two audiences",
+   "At 390px the form follows the promise panel in one column"
+  ],
+  "sources": [
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en/business/career-coach",
+    "access": "public"
+   },
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en/business/organizations",
+    "access": "public"
+   },
+   {
+    "site": "www.sivium.net",
+    "url": "https://www.sivium.net/en/business/partner-program",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-shell-with-outer-rails-and-offset-intro",
+  "name": "1320px shell with outer hairline rails and offset section intro",
+  "category": "layout-system",
+  "styles": [
+   "swiss-grid",
+   "technical",
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "developer-tools"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "long marketing pages with many section types",
+   "template family for service, product and industry pages"
+  ],
+  "avoid_when": "Avoid on immersive full-bleed pages where every section needs its own width.",
+  "purpose": "Makes sections of very different kinds feel like sheets of one document.",
+  "anatomy": "Page background, two vertical hairlines just outside the shell, section with bottom hairline, intro row (label, heading, side paragraph), content area.",
+  "layout": "Shell 1320px inside 1440px, so 60px side margin; rails sit about 36px from the viewport edge. Intro row uses 12 columns with the paragraph in columns 9 to 12. Content grids fill the full 1320px.",
+  "typography_color": "Label Inter 11.2px w550 uppercase #5f6570 with a small teal dot or a numbered pill in teal tint. Title 53.28px w700 #0b0f15. Side paragraph about 17 to 18px #343b46. Rails and rules rgba(11,15,21,0.1) on #f2f0ea.",
+  "spacing": "Section padding 99px, tight 72px, dark band 140 to 158px. Label to title about 24 to 30px, intro to content about 56px.",
+  "motion": "Side paragraph rises 28px and fades over 1.05s cubic-bezier(0.16,1,0.3,1) when the section enters; content follows.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the gutter is 20px, section padding 56px, tight padding 40px, dark band 88px; the side paragraph drops under the title and rails are hidden behind the content edge.",
+  "implementation": "One .shell class with width min(1320px, 100% - 2*gutter) where gutter is clamp(20px,4vw,48px), one .section class with padding-block clamp(56px,8vw,99px), and rails drawn as pseudo-elements on the section so dark bands can drop them. The hard part is nested grids: use subgrid or repeat the same 12 columns so the side paragraph and the content edges line up.",
+  "libraries": [],
+  "customize": "Shell width and padding scale can change together. Keep the paragraph aligned to the last third and keep all rules one weight.",
+  "a11y_perf": "Rails are decoration; draw them in CSS. Keep the DOM order label, heading, paragraph so the reading order is right on phones and in screen readers.",
+  "prompt": "Build a page layout system for a marketing site. The shell is 1320px wide, centred, with a gutter of clamp(20px, 4vw, 48px). Draw one vertical 1px hairline at 10% ink on each side, about 24px outside the shell, running through every light section. Each section ends with a 1px bottom rule of the same colour. Section padding is 99px top and bottom, with a tight variant at 72px and a dark band variant at about 150px that has no rails. Every section starts with an intro row on a 12-column grid: a small uppercase label (11px, a 6px teal dot or a numbered pill in front), a heading of up to 26 characters per line in columns 1 to 7, and a 17px paragraph of two or three lines in columns 9 to 12, aligned to the bottom of the heading. Content follows 56px below and uses the full shell. At 390px the gutter is 20px, padding becomes 56, 40 and 88px, and the paragraph moves under the heading. Colours: paper #f2f0ea, ink #0b0f15, muted #5f6570.",
+  "checks": [
+   "Content never exceeds 1320px on a 1920px screen",
+   "Side paragraph starts at the ninth column at 1440px",
+   "Rails do not show inside dark bands",
+   "At 390px side padding is 20px and there is no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-system-container-section-rhythm",
+  "name": "Container, section and radius scale for a card-heavy service site",
+  "category": "layout-system",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Marketing site with many repeated card sections",
+   "Template set for dozens of service pages"
+  ],
+  "avoid_when": "Avoid as the only rhythm on a brand site: equal cards in every section make pages feel the same. Add one full-bleed or uneven section per page.",
+  "purpose": "Keeps more than forty pages consistent through one container, three section paddings and a short radius scale.",
+  "anatomy": "One container with fixed side padding. Section padding in steps. Inner grids of two, three or four equal columns. A two thirds to one third split for detail pages. A radius that grows with the size of the element.",
+  "layout": "Content width 1216px, made of a 1280px frame with 32px side padding. Detail split 800px, 32px gap, 384px. Three columns are 389px at a 24px gap or 384px in a 1216px frame at a 32px gap; four columns 286px or 292px at 24px or 16px. Reading column 768 to 896px.",
+  "typography_color": "Colour is outside this record; surfaces alternate between white, #f9fafb and soft vertical gradients between the two, so sections separate without lines.",
+  "spacing": "Section padding at 1440px: 112px for main sections, 96px or 80px for others, 64px and 48px for small ones. Grid gaps 16, 24 and 32px. Card padding 16, 24 and 32px. Radius: 8px small tiles, 12px fields and small cards, 16px cards, 24px large panels, full for buttons and pills. Shadows in three steps: 0 1px 2px at 5%, 0 4px 6px -1px at 10%, 0 10px 15px -3px at 10%.",
+  "motion": "Static.",
+  "hover": "Cards usually step up one shadow level; see the card patterns.",
+  "responsive": "Breakpoints at 380, 640, 768, 1024, 1280 and 1536px. At 390px section padding is 56px, in some cases 64px, content width is 338.5px, gaps are 12 to 16px and card padding 16px. Five long pages scroll sideways on phones, by 4, 8, 28, 45 and 268px, so test wide tables and long labels.",
+  "implementation": "Three section classes and one container class with padding-inline from clamp. Use container queries for inner grids, because the same card grid appears in an 800px column and in a 1216px row.",
+  "libraries": [],
+  "customize": "Change the base step from 8px if needed. Keep the jump of about two to one between desktop and phone section padding, and the link between element size and radius.",
+  "a11y_perf": "Set scroll-padding-top to the header height plus 24px so anchors are not covered. Add a check for horizontal overflow at 360px and 390px to the build.",
+  "prompt": "Set up a layout system with tokens. Container: 1280px maximum with 32px side padding, so content is 1216px; side padding falls to 24px and then to about 26px on a 390px screen with a 338px content width. Section padding tokens: large 112px, medium 80px, small 48px; on phones 56px, 56px and 32px. Grid tokens: gaps of 16, 24 and 32px; column sets of two, three and four equal tracks; a detail split of 800px and 384px with a 32px gap; a reading column of 768px. Radius tokens tied to size: 8px for tiles under 80px tall, 12px for fields and small cards, 16px for cards, 24px for panels wider than 600px, full for buttons and pills. Shadow tokens: rest 0 1px 2px rgba(0,0,0,0.05), raised 0 4px 6px -1px rgba(0,0,0,0.1), panel 0 10px 15px -3px rgba(0,0,0,0.1). Card padding: 16px on phones, 24px default, 32px for panels. Alternate section surfaces between white and #f9fafb. Breakpoints: 640, 768, 1024 and 1280px; inner grids switch by container width, going to two columns at 480px and three at 720px. Set scroll-padding-top to 96px for a 69px fixed header. On every page include at least one section that leaves the equal grid, such as a full-width band or a two to one split. Add an automated test that fails when the document is wider than the viewport at 360px and 390px.",
+  "checks": [
+   "Content is 1216px wide at 1440px on every page",
+   "The document is never wider than the viewport at 360px and 390px",
+   "Radius grows with element size as defined",
+   "Anchored headings are not hidden by the header"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "layout-system-sheet-fields-twelve-columns-print-rules",
+  "name": "Sheet layout: full-width fields, 12-column inner grid and a fixed section head with print rules",
+  "category": "layout-system",
+  "styles": [
+   "swiss-grid",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "long brand site where every section looks different but must feel like one publication",
+   "page kit for home, product and inner pages"
+  ],
+  "avoid_when": "Avoid for dashboards and dense lists; the vertical spacing is far too large for them.",
+  "purpose": "Gives strong and playful sections a calm frame: the same edges, the same head and the same three line weights everywhere.",
+  "anatomy": "Page = a stack of full-width fields. Each field has one inner container and starts with the same head: large title at the left, serif deck at the right, heavy rule under both. The content below uses the 12 columns or a split of about half and half. Lines do the work of cards: 3px opens a block, 1px divides rows, 2px marks things that can be used.",
+  "layout": "Container max 1480px, side padding clamp(18px, 4.2vw, 64px), which gives 1319px of content at 1440px. 12 columns of 87.48px with a gap of clamp(16px, 1.7vw, 28px), 24.48px at 1440px. Common splits: 8 and 4 columns, 647px and 647px, 423px and the rest, three or four equal columns.",
+  "typography_color": "Head title: League Gothic 84px/75.6px. Deck: Source Serif 4 24px/33.12px. Rules in the text colour of the field, #121212 on light grounds and #f2f1ec on ink.",
+  "spacing": "Section padding clamp(88px, 11vw, 168px), 158.4px at 1440px, usually above and below; a section that follows on the same ground drops its top padding. Stack gaps 22px. Radius 0 for all boxes, frames and buttons; full round only for drawn objects and dots.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "Most rules switch at 900px, others at 1180px, 1100px, 760px and 560px. At 390px the padding is 18px, content 354px, section padding 88px, and product grids keep two columns (169px each) while text blocks use one.",
+  "implementation": "Use one sheet class for ground and grain, one container class, and a head component used by each section. Put the values in tokens with clamp, so few media queries are needed for spacing. Use subgrid when a section must share the 12 columns with nested parts.",
+  "libraries": [],
+  "customize": "Safe: container width, section padding, number of columns in a block. Keep the three line weights with their meaning, square corners and one head pattern.",
+  "a11y_perf": "Each section gets a heading and can be a labelled region. Large padding makes pages long, so add a sticky bar with the section name or anchors. Repeating grain should be one small file.",
+  "prompt": "Create a layout kit for a long brand site. The page is a stack of full-width sections, each with a flat ground and a faint grain. Inner container: max-width 1480px, side padding clamp(18px, 4.2vw, 64px), so 1319px of content at 1440px. Grid: 12 columns with a gap of clamp(16px, 1.7vw, 28px). Section padding: clamp(88px, 11vw, 168px) above and below; if the next section has the same ground, it has no top padding. Every section starts with one head component: a condensed title at 84px/76px at the left bottom, a serif deck at 24px/33px in the right part starting near 59% to 68% of the width, both aligned to the bottom, then a 3px rule across the content. Below the head use one of these splits: 8 and 4 columns, two halves of 647px, 423px plus the rest, or three to four equal columns. Use lines, not cards: 3px opens a block, 1px separates rows and columns, 2px solid or dashed frames anything people can use, such as fields, chips and forms. All corners are square; only dots and drawn objects are round. No section shadows. Vertical gaps in text stacks are 22px. Change the layout at 900px. At 390px use 18px side padding, 88px section padding, one column for text and two columns of 169px for product tiles.",
+  "checks": [
+   "All sections share the same left and right content edge at 1440px",
+   "Line weights follow the rule: 3px opens, 1px divides, 2px marks controls",
+   "Two sections with the same ground do not add double padding",
+   "At 390px the content is 354px wide and does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ }
+]

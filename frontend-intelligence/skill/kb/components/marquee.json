@@ -1,0 +1,266 @@
+[
+ {
+  "id": "integration-cards-two-columns-rolling-opposite",
+  "name": "Two columns of integration cards that roll up and down past the copy",
+  "category": "marquee",
+  "styles": [
+   "soft-gradient",
+   "light",
+   "glassmorphism"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "telecom",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "long list of integrations in a short section",
+   "split section that needs quiet motion on one side"
+  ],
+  "avoid_when": "Avoid when visitors must find one tool by name; give them a searchable list instead.",
+  "purpose": "Suggests an endless catalogue in 624px of height without a wall of logos.",
+  "anatomy": "Left: tracked label, serif title with the second line in accent, text, one button. Right: two tracks of cards side by side; the first rolls up, the second rolls down. Card: white logo tile, tool name, category line. Tracks fade out at the top and bottom.",
+  "layout": "Section 1440x624px, padding 92px 0. Cards 307x82px, 12 per track, two tracks with about a 22px gap at the right side of a 1280px container. Copy column about 500px.",
+  "typography_color": "Ground: linear-gradient(#fcf4e9 0%, #fbeedc 62%, #f7e2c6 100%). Title: serif 46px/55.2px, tracking -1.15px, #2a1410 with a phrase in #e06a3e. Text 17px/27.2px #3b3d4a. Card name about 15px semibold, category about 13px.",
+  "spacing": "Card fill white at 50%, border 1px #e06a3e at 14%, radius 20px, padding 14px 18px. Logo tile about 50px, white, radius about 14px. Button 201x49px, padding 15px 30px, radius 999px.",
+  "motion": "Track one moves translateY 0 to -50% and track two from -50% to 0, both 43s, linear, endless.",
+  "hover": "Cards ease transform, background, border and shadow over 240ms, cubic-bezier(0.2, 0.8, 0.2, 1).",
+  "responsive": "At 390px the section is 728px high with 60px padding; copy first (title 30px), the rolling tracks below it.",
+  "implementation": "Print the card list twice inside each track and move by exactly half. Use padding-bottom on cards instead of gap so both halves have equal height. Clip the area with overflow hidden and a vertical mask gradient. The hard part is hover on moving targets: pause both tracks while the pointer is inside.",
+  "libraries": [],
+  "customize": "Speed, ground and card content are free. Keep opposite directions, equal card height and the faded ends.",
+  "a11y_perf": "Hide the duplicate half from screen readers and from tab order. Pause on focus. Under reduced motion show a still grid of eight cards with the button to the full list.",
+  "prompt": "Build a split integrations section, 1440x624px, padding 92px 0, on a vertical gradient from #fcf4e9 to #fbeedc at 62% to #f7e2c6. Left, about 500px wide and vertically centred: a 12px tracked orange label, a serif title 46px/55px, tracking -1.15px, #2a1410 with its second line in #e06a3e, two lines of 17px text and a filled pill button 201x49px. Right: two columns of cards, 307px wide, about 22px apart, clipped to the section height with a soft fade at the top and bottom. Each card is 82px high with radius 20px, a white fill at 50%, a 1px border in #e06a3e at 14%, a 50px white logo tile, the tool name in 15px semibold and its category in 13px. Column one rolls up and column two rolls down, each through 12 cards printed twice, moving by half of its height in 43 seconds, linear, without end. Both columns pause while the pointer or focus is inside; the hovered card gets a solid white fill and rises slightly over 240ms. At 390px put the copy first with a 30px title and 60px section padding, then the columns below. Under reduced motion show eight still cards. Hide the duplicate cards from assistive technology and link the button to the full directory.",
+  "checks": [
+   "Neighbouring columns move in opposite directions",
+   "The loop shows no jump at 43 seconds",
+   "Both columns pause on hover and on keyboard focus",
+   "Duplicate cards are not reachable with Tab",
+   "At 390px the copy is above the cards"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "marquee-category-names-with-pill-thumbs-outline-row",
+  "name": "Two-row marquee with solid category names, pill thumbnails and an outline row",
+  "category": "marquee",
+  "styles": [
+   "bold-color",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "marquee",
+   "parallax"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "creative-portfolio",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "divider between a pinned scene and a work grid",
+   "quick view of categories with counts"
+  ],
+  "avoid_when": "Avoid when the names must be read or clicked; moving text is a poor menu.",
+  "purpose": "Gives a rest between two heavy sections and tells the reader which kinds of work follow.",
+  "anatomy": "Two rows that move in opposite directions. Row one: large solid category names, each with a small count raised at its start and a pill-shaped screenshot between names. Row two: client names as outline text with a small accent star between them.",
+  "layout": "Full-bleed band 1440x334px. Items are 78px high in the outline row and 349 to 730px wide. Rows have a gap of clamp(4px, 1vh, 12px).",
+  "typography_color": "Category names about 76px w700 with tight tracking in #0b0f15; counts Inter about 11px #5f6570. Outline names about 60px w700 with a 1px stroke of about rgba(11,15,21,0.19) and no fill. Star #0aa2b5. Background #f2f0ea.",
+  "spacing": "Band padding 63px top and bottom. Pill thumbnails about 120x64px with full radius.",
+  "motion": "The rows move in opposite directions and their position changes with scroll as well: row one by about -5457px and row two by about +12811px over the captured page scroll. The exact speed was not isolated.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the band is 211px high with 59px padding; the type shrinks and the directions stay.",
+  "implementation": "Render each row twice and move it by -50% of its width for a loop. Add scroll speed by changing the playback rate or adding a scroll offset to the transform. Use -webkit-text-stroke with a transparent fill, and paint-order stroke to avoid inner lines at letter joins.",
+  "libraries": [],
+  "customize": "Names, thumbnails, star and speed. Keep one solid row and one outline row; two solid rows look heavy.",
+  "a11y_perf": "Mark the band aria-hidden when the same categories are listed below as filters. Pause off-screen. Under reduced motion show both rows still. Keep thumbnails under 20KB each.",
+  "prompt": "Build a full-bleed divider band, 334px high at 1440px, on #f2f0ea with 63px vertical padding and overflow hidden. Row one moves left: category names at about 76px, weight 700, tight tracking, #0b0f15. Each name has a small count (11px, #5f6570) raised at its start, and a pill-shaped screenshot of about 120x64px stands between names. Row two sits 4 to 12px lower and moves right: client names at about 60px, weight 700, transparent fill with a 1px stroke in rgba(11,15,21,0.19), separated by a small star in accent #0aa2b5. Render each row's list twice and loop by half of the row width without a jump, 40 to 60 seconds per loop, linear. Let scroll speed add to the movement: scrolling down pushes row one further left and row two further right, and the extra speed fades when scrolling stops. At 390px the band is 211px high with 59px padding and type is about 60% of the desktop size. Pause both rows when the band is off-screen. Under reduced motion both rows stand still. Hide the band from assistive tech, because the categories appear as real filter buttons below it.",
+  "checks": [
+   "No jump at the loop point",
+   "Rows move in opposite directions",
+   "The band never causes sideways page scroll",
+   "Reduced motion stops both rows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "marquee-large-names-lean-with-scroll-speed",
+  "name": "Line of large names that leans into italics while you scroll",
+  "category": "marquee",
+  "styles": [
+   "light",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-scrub"
+  ],
+  "animations": [
+   "marquee",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "fashion-retail",
+   "events",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "list of categories, brands or breeds between two sections",
+   "list of former customers or sold items as a quiet proof line"
+  ],
+  "avoid_when": "Avoid for information that people must read in full, and with fewer than about six names; the loop repeats too soon.",
+  "purpose": "Separates two sections with real names instead of a rule, and rewards scrolling with a small physical reaction.",
+  "anatomy": "One line of names in display size that runs off both sides of the screen, separated by small accent dots. No box and no fade masks. A copy of the list follows for the loop.",
+  "layout": "Full-bleed band, 1440 x 204px including 65px padding above and below; the bare line is 73px tall on the archive page. The track is as wide as its content.",
+  "typography_color": "General Sans 74.6px/73px 300, tracking -1.5px, #7a6758 on #f3f0ea. Dots in #a07e48.",
+  "spacing": "About 20px of space on both sides of each dot. Band padding 65px 0 on desktop, 14px 0 on phones.",
+  "motion": "Scroll version: the track shifts sideways with scroll (from -7px to -390px while the band crosses the screen) and gets a skew that follows scroll speed, about -8.7 degrees in the middle of a fast scroll, back to 0 at rest. Loop version: translate to -50% in 70s, linear, endless.",
+  "hover": "Name colour changes over 300ms, and one element fades and scales over 300ms, probably a small preview picture.",
+  "responsive": "At 390px the band is 67px tall with 14px padding and the names are about 40px high; the behaviour stays.",
+  "implementation": "Read the scroll velocity, map it to a skewX between -12 and 0 degrees, and ease the value back to 0 with a short tween or a spring. Apply skew and translate on the same track element. For the loop version write the list twice and move by half. The skew gives a slanted look without loading an italic font.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "gives getVelocity() for the lean; a small scroll listener with a lerp also works"
+   }
+  ],
+  "customize": "Change names, size and dot colour. Keep the light weight and limit the lean to about 12 degrees, or the letters look broken.",
+  "a11y_perf": "Hide the copy from screen readers. Endless movement needs a pause on hover and a visible stop control if it runs longer than 5 seconds. With reduced motion show one static, wrapped line.",
+  "prompt": "Build a full-bleed text band between two sections. One line of [category names] in a light grotesque, 75px/73px weight 300, tracking -1.5px, colour #7a6758 on #f3f0ea, separated by small #a07e48 dots with about 20px of space on each side. The line runs off both screen edges without a fade. Band padding is 65px above and below. While the band crosses the screen, move the track to the left with scroll by roughly 380px. Add a lean: read the scroll velocity, map it to skewX between 0 and -10deg, and ease back to 0 within about 400ms when scrolling stops, so the names tilt like italics while the page moves and stand upright at rest. As an alternative for pages without scroll linking, repeat the list twice and loop translateX from 0 to -50% in 70 seconds, linear. Names are links; on hover the colour changes to #2b2420 over 300ms. At 390px use about 40px type and 14px band padding. Hide the second copy from assistive tech, pause the loop on hover and focus, and under reduced motion show the names once as a static wrapped line.",
+  "checks": [
+   "The names are upright when the page is still",
+   "The lean never exceeds about 12 degrees",
+   "The loop point is not visible",
+   "Reduced motion shows the list once without movement"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "marquee-slim-black-strip-tracked-claims-brand-star",
+  "name": "Slim black strip with tracked claims moving slowly between brand-star separators",
+  "category": "marquee",
+  "styles": [
+   "dark",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "real-estate",
+   "fashion-retail",
+   "events",
+   "hospitality",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "divider between a light hero and the next light section",
+   "short list of offers, terms or places"
+  ],
+  "avoid_when": "Avoid for facts that people must read, and avoid more than one per page.",
+  "purpose": "Separates two pale sections and repeats four to six short claims without a new block.",
+  "anatomy": "Full-width black band, one line of small uppercase claims, a small eight-point star between them. The line exists twice for a seamless loop.",
+  "layout": "Band 1440x60px, overflow hidden. One flex row with about 40px on both sides of each star.",
+  "typography_color": "Montserrat 11.52px/16.1px weight 600, tracking 2.765px, uppercase, #f7f6f2 on #0a0a0a. Star about 16px in #bc6f45.",
+  "spacing": "Padding 20px 0. No radius, no border.",
+  "motion": "The doubled row moves by translateX from 0 to -50% in 48s, linear, endless.",
+  "hover": "From the shipped rule, not measured on the page: the track pauses while the pointer is over it.",
+  "responsive": "Same 60px height and text size at 390px; only the visible part changes.",
+  "implementation": "Two identical lists in one track of width max-content, animation on the track. Each list ends with a star, so the seam has equal spacing. If one list is narrower than the screen, repeat its items inside the list.",
+  "libraries": [],
+  "customize": "Claims, symbol and speed between 40s and 70s. Keep the type small and tracked and the band under 64px.",
+  "a11y_perf": "Mark the second copy aria-hidden. A loop over five seconds needs a way to pause it. Under reduced motion stop the track and let the line wrap centred. Transform only.",
+  "prompt": "Build a slim moving strip that divides two light sections. Full width, 60px high, background #0a0a0a, padding 20px 0, overflow hidden. Content: four to six short claims in one line, 11.5px/16px, weight 600, uppercase, letter spacing 0.24em, colour #f7f6f2, for example [No fee], [Checked listings], [Visits seven days]. Between the claims place a 16px star or another small mark from the brand in #bc6f45, with 40px of space on both sides. Render the list twice in one track with width max-content and move the track from translateX(0) to translateX(-50%) in 48s, linear, without end. The gap at the seam must equal every other gap, so finish each list with a mark. If the list is shorter than a wide screen, repeat the claims inside it. Pause on hover and on keyboard focus, and offer a small pause button for touch. The second copy is hidden from assistive technology. With reduced motion stop the track and centre one copy, wrapped onto two lines if needed. The strip looks the same at 390px: 60px high, same type size, no sideways page scroll.",
+  "checks": [
+   "No jump is visible at the seam",
+   "The strip is 60px high at 1440px and 390px",
+   "The movement can be paused",
+   "Screen readers read the claims once"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,210 @@
+[
+ {
+  "id": "loader-map-star-line-draw-count-label",
+  "name": "Map loading stage: line star draws itself above a label that says what is being placed",
+  "category": "loading-state",
+  "styles": [
+   "minimal",
+   "light",
+   "luxury"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade",
+   "fade-up",
+   "count-up"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "real-estate",
+   "infrastructure",
+   "travel-logistics",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "creative-portfolio",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "WebGL map or 3D scene that needs one to four seconds to build",
+   "heavy viewer or configurator inside a page whose other content is ready"
+  ],
+  "avoid_when": "Avoid for waits under about half a second or for normal page loads; a brand animation then only adds delay. Do not cover content that is already usable.",
+  "purpose": "Fills the wait for a heavy scene with a calm brand mark and an honest line about the work being done, while the list beside it is already usable.",
+  "anatomy": "Plain stage in the scene background colour. Centred group: brand mark as an SVG with an outline path and a separate fill path, one tracked uppercase scene name, one small status line of the form \"Placing [number] [things]\". Beside it the listing panel and controls are already in place.",
+  "layout": "The group is centred in the free area of a 1440x900px stage, right of the 390px panel, at about 37% of the height. Mark about 88px across; label about 30px under it; status line about 26px under the label.",
+  "typography_color": "Scene name in Montserrat, caps, weight 600, wide tracking, about 12px, dark ink at reduced strength. Status about 12.5px weight 500 #6b6b6b. Mark in #bc6f45 at partial fill. Stage #f4f3ef with a very soft light patch, the same tone as the finished map.",
+  "spacing": "No card, border or shadow around the group. Keep at least 100px of empty stage around it.",
+  "motion": "Outline: stroke-dashoffset runs to 0 over 1.5s cubic-bezier(0.16,1,0.3,1), once. Fill: opacity runs to 1 over 700ms ease, after the line. Side panel: opacity 0 and translateY(12px) to rest over 600ms with the same easing. When the scene is ready the loader leaves and the pin overlay fades from 0 to 1 over 900ms ease.",
+  "hover": "No hover change measured.",
+  "responsive": "The group stays centred in the visible part of the stage. On phones that is the area above the bottom sheet, so centre it there and not on the full viewport.",
+  "implementation": "Set pathLength=\"1\" on the outline and animate stroke-dashoffset from 1 to 0, so any mark works without measuring. Use a second path for the fill. The status number must come from the data: read the feature count from the file header or the build step. Remove the loader on the first idle event of the scene, not on a timer, and keep a minimum of about 600ms so it never flashes. The hand-over works because loader and scene share one background colour.",
+  "libraries": [],
+  "customize": "Swap the mark, label and unit freely. Keep one mark, one label and one status line, and keep the background equal to the scene background.",
+  "a11y_perf": "Give the status line role=\"status\" and update it at most twice. Hide the mark from assistive tech. Under reduced motion show the finished mark at once. If loading fails or takes over 10 seconds, replace the status with a message and a retry button; the list must still work. No script is needed for the drawing itself.",
+  "prompt": "Create a loading state for a heavy [3D map or viewer] stage. Fill the stage with the same background colour the finished scene has, #f4f3ef, with no card or spinner. In the centre of the free area place [brand mark] as an SVG about 88px wide with two paths: an outline with pathLength 1 and a fill. Draw the outline by animating stroke-dashoffset from 1 to 0 over 1.5s with cubic-bezier(0.16, 1, 0.3, 1), then fade the fill to 1 over 700ms. Below it put [SCENE NAME] in 12px uppercase semi-bold with 0.24em tracking, then one 12.5px grey status line, \"Placing [count] [items]\", using the real number from the data. Do not block the rest of the page: the side panel appears at the same time, rising 12px and fading in over 600ms. Remove the loader when the scene reports its first complete frame, but show it for at least 600ms. Then fade in the scene overlay over 900ms. After 10 seconds without success show a short message and a retry button. Under reduced motion show the finished mark without drawing. Announce the status with role status.",
+  "checks": [
+   "The side panel is usable while the loader is visible",
+   "Loader background and finished scene background match with no visible flash",
+   "The number in the status line equals the number of items in the data",
+   "Under reduced motion the mark appears complete and does not draw"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "loading-live-demo-frame-blinking-dot-beside-copy",
+  "name": "Offer copy beside a dark live-demo frame with a quiet blinking loading line",
+  "category": "loading-state",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "pulse"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "intersection-observer"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "section that embeds a heavy third-party demo or voice agent",
+   "page where the embed must not delay the first screen"
+  ],
+  "avoid_when": "Avoid when a static screenshot tells the same story; an embed that never loads leaves a large dark box.",
+  "purpose": "Reserves the exact space of a slow embed and tells the visitor that something live is coming.",
+  "anatomy": "Left: tracked label, two-line serif title with the second line in accent, two lines of text, four small facts with icon tiles in a two-by-two grid, one button. Right: one tall dark rounded frame with a single centred line, a small dot and capitals, that is replaced by the live demo.",
+  "layout": "Section 1440x694px, padding 30px 0. Copy column holds a grid of two 344.5px columns with gaps of 26px and 30px. The frame is about 475px wide and about 495px high at the right edge of the 1280px container.",
+  "typography_color": "Title: serif 52px/56px weight 400, tracking -1.04px, first line #2a1410, second line #e06a3e. Text 16px/25.6px #3b3d4a. Fact titles about 14.5px medium. Frame ground a near-black brown based on #2a1410; loading text tiny tracked capitals, muted.",
+  "spacing": "Frame radius about 24px with a very wide soft shadow below. Icon tiles about 40px with a white fill and soft shadow. Button 208x47px, padding 14px 30px, radius 999px.",
+  "motion": "The status dot blinks: opacity 1 to 0.25 and back in 1.4s, ease-in-out, endless, until the demo is ready.",
+  "hover": "Icon tiles ease transform and shadow over 300ms, cubic-bezier(0.33, 0, 0.2, 1). Button eases transform and shadow over 200ms.",
+  "responsive": "At 390px the section is 1180px high: copy first, facts in one 351px column with 16px gaps, title 34px, the frame last at full width.",
+  "implementation": "Render the frame with a fixed aspect ratio and mount the iframe only when it is within one screen of the viewport. Swap the loading line for the iframe on its load event with a 200ms fade. The hard part is failure: after about 8 seconds replace the line with a still image and a link, so the box is never empty.",
+  "libraries": [],
+  "customize": "Copy, facts and frame colour are free. Keep the reserved size identical to the loaded demo and keep the loader to one short line.",
+  "a11y_perf": "Give the frame role status with polite text and the iframe a title. Reserved size prevents layout shift. Lazy mounting protects the first load. Under reduced motion show the dot without blinking.",
+  "prompt": "Build a two-column section on white, about 694px high, inside a 1280px container. Left column: a 12px tracked orange label; a serif title 52px/56px, tracking -1.04px, first line #2a1410, second line #e06a3e; two lines of 16px text #3b3d4a; a two-by-two grid (columns 344px, gaps 26px by 30px) of facts, each with a 40px white icon tile, a medium 14.5px title and one small line; one filled pill button 208x47px. Right column: a dark brown frame, about 475x495px, radius 24px, with a wide soft shadow. While the live demo loads the frame shows only one centred line in tiny tracked capitals with a small dot before it; the dot blinks between full and 25% opacity every 1.4 seconds. Mount the embedded demo when the frame is within one viewport of the screen, fade it in over 200ms when it is ready, and fall back to a still image with a link after 8 seconds without a load event. The frame never changes size. At 390px stack copy, facts in one column with 16px gaps, then the frame at full width; title 34px. Under reduced motion the dot is steady. Give the embed a title and announce the loading text politely.",
+  "checks": [
+   "The frame has the same size before and after the demo loads",
+   "The embed request starts only when the section is near the viewport",
+   "A failed load shows a fallback image and link",
+   "The dot does not blink under reduced motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "inferred",
+  "id": "loading-photo-blur-up-in-fixed-frame",
+  "name": "Photos that sharpen from a colour blur inside a fixed frame",
+  "category": "loading-state",
+  "styles": [
+   "light",
+   "photo-led",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "blur-in",
+   "fade"
+  ],
+  "tech": [
+   "nextjs",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "manufacturing",
+   "real-estate"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "blog",
+   "real-estate"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "photo-heavy pages on slow networks",
+   "product and gallery grids"
+  ],
+  "avoid_when": "Avoid for logos, line art and screenshots; a blurred version looks broken. Avoid when the final photo often fails to load.",
+  "purpose": "Keeps the layout and colour mood of a page while large photos arrive.",
+  "anatomy": "Frame with fixed ratio, pale fill, tiny blurred copy of the photo stretched over it, then the real photo.",
+  "layout": "Same box as the photo: for example 763x460px, 435x274px or about 423x317px. Nothing around it moves.",
+  "typography_color": "Frame fill #eef2f6 before the preview exists. The preview takes its colours from the photo.",
+  "spacing": "Radius 6px to 8px with clipped overflow.",
+  "motion": "The captures show the blurred state on many photos. The change to the sharp photo was not timed; use a 300ms fade.",
+  "hover": "No hover change measured.",
+  "responsive": "Same method at 390px with smaller sources; the preview is one file for all sizes.",
+  "implementation": "Create a 10px to 16px wide preview at build time, inline it as a data address and enlarge it with a blur of about 20px. Remove it after decode() resolves. An image component of the framework does this by default. Set width and height or aspect-ratio.",
+  "customize": "Blur strength, fade time and fill. Keep the preview under about 300 bytes each.",
+  "a11y_perf": "Do not blur the main photo of the first screen for long: load it with high priority and no lazy flag. Alt text is on the real image only. If loading fails, show the caption on the pale fill.",
+  "prompt": "Create a photo component that never shifts the page while loading. The frame has a fixed aspect ratio, 6px radius, clipped overflow and a #eef2f6 fill. Inside it, first show a tiny preview of the same photo (about 12px wide, inlined as a data address, under 300 bytes), stretched to cover the frame and blurred by 20px, scaled to 1.1 so no soft edge is visible. Load the real photo behind it with correct sizes for each breakpoint, in AVIF with a fallback. When the photo has been decoded, fade it in over 300ms and then remove the preview. Photos below the first screen load lazily, starting about 300px before they enter; the main photo of the first screen loads with high priority and skips the fade. The alt text belongs to the real image and the preview is hidden from screen readers. If loading fails, remove the blur, keep the pale fill and show [CAPTION] centred in grey. Support the usual frames of this site: 763x460px, 435x274px and 423x317px, and full width at 390px. For reduced motion swap the two without a fade. Do not add a spinner or a moving shimmer.",
+  "checks": [
+   "Layout shift is zero while photos load",
+   "No soft light edge is visible around the preview",
+   "A failed photo shows its caption",
+   "The first main photo is not lazy loaded"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/about",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/manufacturing",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/careers",
+    "access": "public"
+   }
+  ]
+ }
+]

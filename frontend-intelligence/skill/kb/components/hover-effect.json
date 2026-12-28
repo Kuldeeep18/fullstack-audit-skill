@@ -1,0 +1,1297 @@
+[
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "button-fill-rises-from-bottom-edge",
+  "name": "Square-cornered button whose fill rises from the bottom edge",
+  "category": "hover-effect",
+  "styles": [
+   "corporate",
+   "swiss-grid",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "general",
+   "infrastructure"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one button system for light, blue and photo surfaces",
+   "outlined and filled buttons with one shared reply"
+  ],
+  "avoid_when": "Avoid for tiny buttons under 36px and for dense app tools, where 500ms feels slow.",
+  "purpose": "Gives four button kinds one shared, solid feeling movement.",
+  "anatomy": "Button with label and optional arrow; a coloured layer waits below the lower edge. Kinds: blue filled, outlined, white on colour, outlined on photo.",
+  "layout": "Three sizes: 42px, 52px and 58px high. Inline grid, content centred, overflow hidden.",
+  "typography_color": "Archivo 14.5px, 15.5px and 16px, weight 560, line height 1. Blue #1352b8, fill #0a2a5a for blue ones, #0a1f3f for outlined and white ones, label then white.",
+  "spacing": "Side padding 18px, 24px and 30px. Radius 6px. 1px border, #b8c4d3 when outlined.",
+  "motion": "Only on state change.",
+  "hover": "The layer goes from scaleY(0) to scaleY(1) with its origin at the bottom, about 500ms, cubic-bezier(0.22,1,0.36,1). Label and border colours follow in the same time and a trailing arrow moves 4px.",
+  "responsive": "Same at all sizes. On touch use a quick darker background while pressed.",
+  "implementation": "Isolate the button, put the layer in ::before with z-index -1, and drive colours by custom properties: --bg, --fg, --fill, --fill-fg. Cover :focus-visible in the same rule.",
+  "customize": "Colours by property only. Keep one direction and one time for all kinds.",
+  "a11y_perf": "The label must be readable half way through the fill; test blue to navy. Transform only, so it is cheap. For reduced motion change the background at once.",
+  "prompt": "Create a button system with one shared hover. Sizes: 42px, 52px and 58px high with 18px, 24px and 30px side padding and 14.5px, 15.5px and 16px text, weight 560, line height 1, radius 6px, 1px border. Kinds: filled blue (#1352b8, white label), outlined (transparent, #0a1f3f label, #b8c4d3 border), white on coloured bands (white, blue label) and outlined on photos (white label, white border at 55 percent). Every button has a ::before layer that covers it, sits behind the label and starts at scaleY(0) with its origin at the bottom edge. On hover and on visible keyboard focus the layer grows to scaleY(1) in 500ms with cubic-bezier(0.22,1,0.36,1); label and border move to their new colours at the same time and an arrow at the end shifts 4px to the right. The layer is #0a2a5a for the blue kind and #0a1f3f for the others, with a white label. Control everything by the custom properties --bg, --fg, --fill and --fill-fg so a new kind needs four values. Keep a 2px focus ring outside the button. On touch darken the background while pressed. For reduced motion swap the colours without the layer.",
+  "checks": [
+   "Focus and hover look the same apart from the ring",
+   "The label stays readable during the fill",
+   "The button size does not change",
+   "New kinds need only four properties"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/careers",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/contact",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "button-game-play-slab-tilted-two-layer-edge",
+  "name": "Tilted game Play slab with a coral and ink edge",
+  "category": "hover-effect",
+  "styles": [
+   "playful",
+   "bold-color",
+   "retro"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "gaming",
+   "events"
+  ],
+  "project_types": [
+   "game",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "single main action on a game or event page",
+   "start button over a busy picture"
+  ],
+  "avoid_when": "Avoid when several buttons share a row, or in calm business interfaces; the slab is meant to be the only one on a screen.",
+  "purpose": "Makes the one action look like a physical key that can be pressed, and keeps it readable over a detailed poster.",
+  "anatomy": "A wide block with a play triangle and one uppercase italic word. Under the face are two solid offset layers, first coral and then ink, with a dark outline around the face. The whole key is slightly rotated on the poster; a flat, unrotated smaller version is used in page headers.",
+  "layout": "Poster version about 212px by 74px, centred horizontally on the stage. Page version 224 by 47px.",
+  "typography_color": "Condensed italic grotesque weight 800 uppercase: about 48px on the poster, 24px/22.8px on pages. Ink #141326 on #ffcb70. Edge layers #fa795b then #141326; page version edge #ff766c.",
+  "spacing": "Page version padding 12px 24px, radius 8px, shadow 0 4px 0 #ff766c. Poster version: 3px #141326 border, inner light 0 3px 0 #ffedaa, outer 0 4.6px 0 #fa795b and 0 7.9px 0 #141326.",
+  "motion": "translate over 150ms ease on hover.",
+  "hover": "Poster version: translate 0 -4px and fill #ffde87. Page version: fill #ffcb70 to #fff2dc, no movement.",
+  "responsive": "At 390px the poster version is about 140px wide and keeps its tilt; the page version stays 47px high.",
+  "implementation": "One button with stacked hard box shadows; no extra elements. Rotate the button by a small angle and use the separate translate property so hover does not overwrite the rotation. Add an active state that moves the face down by the edge height and shortens the shadow by the same amount.",
+  "libraries": [],
+  "customize": "Change the three colours and the word. Keep the shadows free of blur and the edge no more than about a tenth of the height, or it stops reading as a key.",
+  "a11y_perf": "Ink on #ffcb70 has strong contrast. Add a visible focus ring outside the edge, for example 3px in the accent with an offset. Under reduced motion keep the colour change and drop the lift.",
+  "prompt": "Create one large game-style action button. Face: #ffcb70, 3px border in #141326, radius about 8px, a play triangle and one uppercase word in an italic condensed grotesque, weight 800, 48px, ink #141326. Edge: hard shadows without blur, inset 0 3px 0 #ffedaa for the top light, then 0 5px 0 #fa795b, then 0 8px 0 #141326. Rotate the button about -3 degrees and centre it over the picture; size about 212 by 74px. Hover: move it up 4px with the translate property over 150ms ease and lighten the face to #ffde87. Active: move it down 4px and cut the shadows by the same amount so the lower edge stays in place. Also make a flat page version: 47px high, 12px 24px padding, radius 8px, 24px type, one 0 4px 0 #ff766c edge, no rotation, hover fill #fff2dc. Focus shows a 3px accent ring outside the edge. At 390px the large version is about 140px wide. Under prefers-reduced-motion keep the colour change only.",
+  "checks": [
+   "Hover does not remove the rotation",
+   "The lower edge of the button stays still in the pressed state",
+   "Shadows have no blur radius"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/controls",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/time-trial",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "button-hover-liquid-fill-with-running-waterline",
+  "name": "Pill button that fills with dark water from below, with a moving wave edge",
+  "category": "hover-effect",
+  "styles": [
+   "playful",
+   "bold-color",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift",
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "pets",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "main button of a brand linked to water, drinks, cleaning or energy",
+   "one signature hover used on all buttons"
+  ],
+  "avoid_when": "Avoid on dense tool screens and on small icon buttons; the wave needs about 34px of height to read.",
+  "purpose": "Turns the brand idea into the most used control, with no extra markup.",
+  "anatomy": "Pill button with label and arrow icon. A ::before block in the hover colour waits below the lower edge. Its upper edge is cut by a repeating wave mask. Label and icon sit above it.",
+  "layout": "Heights 34, 44, 52 and 58px; padding 0 26px (30px for the large one); overflow hidden; isolation isolate.",
+  "typography_color": "Primary: #04203d on #f6a71c; hover #ffffff on #062f57. Ghost: #062f57 text with 1px #062f57 border; hover the same dark fill. Light outline on navy: white text, 1px white at 60%; hover white fill with #062f57 text. Label Satoshi 16px weight 700, tracking -0.08px; large 18px.",
+  "spacing": "Radius 999px, icon gap about 10px, 1px border kept transparent on the primary button so sizes match.",
+  "motion": "Fill: translateY from just below the button to -14px, so the wave passes the top edge and is hidden. While hovered the wave mask runs sideways: 96px per 1.4s, linear, infinite. Text and border colour change over 400ms cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Dark water rises, text turns white, arrow moves 4px to the right. A count badge inside the button turns amber on navy.",
+  "responsive": "Same sizes at 390px; main buttons become full width in cards. On touch use :active with a shorter fill, since there is no hover.",
+  "implementation": "Set custom properties per variant: --btn-bg, --btn-fg, --btn-fill, --btn-fill-fg. The ::before is inset 0 with extra height, background var(--btn-fill), and a mask made of two layers: a wave SVG tile on top and a solid block 11px lower. Animate mask-position only while hovered. Guard with @media (hover: hover) and exclude :disabled.",
+  "libraries": [],
+  "customize": "Colours, sizes and wave tile are free. Keep the fill higher than the button so the wave leaves at the top, and keep one direction for all buttons.",
+  "a11y_perf": "Check contrast in both states: #04203d on #f6a71c is above 8:1, white on #062f57 above 12:1. The wave is a repaint, so do not run it at rest. Under reduced motion switch the colour without the rise. Focus-visible needs its own ring.",
+  "prompt": "Create a button system with a liquid hover, CSS only. Base: inline-flex pill, radius 999px, heights 44, 52 and 58px, padding 0 26px, 16px bold label, optional arrow icon, overflow hidden, isolation isolate, 1px border. Use variables for rest background, rest text, fill and fill text. Variants: primary amber #f6a71c with navy text #04203d; ghost transparent with navy border; light outline for dark panels. A ::before layer, a little taller than the button, sits just below it in the fill colour #062f57, its upper edge shaped by a repeating wave SVG used as a mask (tile about 96px wide, 11px high) joined to a solid mask layer. On hover it moves up until the wave has passed the top edge, in about 0.6s with cubic-bezier(0.16, 1, 0.3, 1), while the mask position runs 96px sideways every 1.4s; label and icon turn to the fill text colour in 0.4s and the arrow moves 4px. The wave runs only while hovered. On touch show the fill on :active. Disabled buttons do not react. Under reduced motion change colours only. Add a 3px focus ring with 2px offset.",
+  "checks": [
+   "The label stays readable at every moment of the fill",
+   "No animation runs when the button is at rest",
+   "Button size does not change on hover",
+   "Disabled buttons do not fill",
+   "Under reduced motion only colours change"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "button-offset-plate-slides-out-on-hover",
+  "name": "Square button with an offset colour plate that slides out from behind on hover",
+  "category": "hover-effect",
+  "styles": [
+   "editorial",
+   "retro",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "primary and secondary buttons for a print-inspired brand",
+   "one hover language for every button on a site"
+  ],
+  "avoid_when": "Avoid in dense toolbars and tables, where a plate that leaves the button box touches its neighbours.",
+  "purpose": "Turns a printing fault, a colour plate out of register, into the hover signal, so buttons belong to the same idea as the headings.",
+  "anatomy": "Solid button: label plus right arrow; a pseudo-element of the same size sits behind it in a second colour. Ghost button: 2px outline, small icon and label; a second pseudo-element fills the inside on hover.",
+  "layout": "Buttons are inline-flex, square corners. Header button 186px by 42px, form button 206px by 48px, page button row 52px high. The plate has inset 0 and the same size as the button.",
+  "typography_color": "Label: Libre Franklin about 15px to 16px weight 600 to 640. On paper and ink grounds: #00f2fd fill with #121212 text. On cyan, yellow and magenta grounds: #121212 fill with #f2f1ec text. Plate: #ffe600 as the default token. Ghost: transparent, text and border in the current foreground colour.",
+  "spacing": "Radius 0, no shadow. Ghost border 2px. Arrow icon about 16px with a gap of about 12px.",
+  "motion": "Hover drives everything: plate and arrow move in 240ms and the button itself reacts in 160ms, both cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Solid: ::before moves from none to translate(-5px, 5px), arrow moves 3px right. Ghost: text and border change from #121212 to #eae9e4, ::after changes from transparent to #121212, icon moves 3px right.",
+  "responsive": "Same sizes on phones; inside small forms the button takes the full field width (about 314px). There is no hover on touch, so the plate stays hidden and the button reads as a plain solid button.",
+  "implementation": "Give the button position relative and isolation isolate, then put ::before at inset 0 with z-index -1 and the plate colour. Fill the button face with a second layer, not with the button background, or the plate will be painted over it in the wrong order. Set the plate with a custom property per colour field. Wrap the rule in @media (hover: hover).",
+  "libraries": [],
+  "customize": "Safe: plate colour, travel from 3px to 7px, icon. Keep the diagonal direction, down and left, the same for all buttons, and keep corners square; a rounded face shows a gap at the plate corners.",
+  "a11y_perf": "Repeat the plate on :focus-visible together with a real outline, because a colour plate alone is not a clear focus sign. Under reduced motion show the plate at once without travel. Only transform is animated.",
+  "prompt": "Create two button styles with one shared hover idea, a colour plate that slips out of register. Base: inline-flex, square corners, label in a sans at 15px weight 600, a 16px arrow or icon with a 12px gap, height 42px in headers and 48px in forms. Solid version on light or black grounds: face #00f2fd, text #121212. On strong colour grounds: face #121212, text #f2f1ec. Behind the face sits a pseudo-element of exactly the same size in #ffe600, hidden at rest because the face covers it. On hover the plate moves to translate(-5px, 5px) and the arrow moves 3px right, both in 240ms with cubic-bezier(0.16, 1, 0.3, 1). The face does not move, so neighbours keep their place. Ghost version: transparent, 2px border in the current text colour; on hover an inner layer fills with #121212 and the text and border turn #eae9e4, with the same 3px icon move. On press move the face 1px. Repeat the hover result for keyboard focus and add a 2px outline with a 3px offset. On touch devices show no plate. With prefers-reduced-motion the plate appears without travel. Keep a plate-colour custom property so each page section can set its own. Do not add shadows, gradients or rounded corners.",
+  "checks": [
+   "At rest no edge of the plate is visible around the button",
+   "On hover the plate shows 5px at the left and 5px at the bottom",
+   "Text contrast is at least 4.5:1 on every ground colour",
+   "Keyboard focus shows an outline as well as the plate"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "button-pill-end-disc-shaking-handset",
+  "name": "Pill button with an icon disc that shakes like a ringing phone",
+  "category": "hover-effect",
+  "styles": [
+   "playful",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "rotate",
+   "pulse"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "main call or booking button",
+   "any action whose icon can perform its meaning once"
+  ],
+  "avoid_when": "Avoid on several buttons in view together, and never loop the shake.",
+  "purpose": "Gives one main action a small, meaningful reaction without moving the button.",
+  "anatomy": "Pill with label at left and a dark round disc at the right end. The disc holds an accent handset with two signal arcs. On hover only the handset and arcs move.",
+  "layout": "Three sizes: 165 by 46px, 198 by 56px and 266 or 339 by 64px. Disc fills the height minus 6 to 8px padding on each side.",
+  "typography_color": "Switzer weight 500: 16px, 18px and 20px, tracking about -0.01em, #241e20 on #f2d32e; disc #241e20 with #f2d32e icon. Dark variant swaps them.",
+  "spacing": "Padding 6px 6px 6px 20px, 8px 8px 8px 28px and 8px 8px 8px 32px. Radius 999px.",
+  "motion": "Hover: the handset shakes twice for 200ms, pauses, then twice again after 600ms; arcs run a 1s linear pass, the outer two delayed 50 and 100ms. Background changes in 140ms cubic-bezier(0.22, 1, 0.36, 1).",
+  "hover": "Background #f2d32e to #e6c821; handset rotates between about 3 and 7 degrees; an arrow version moves its arrow 3px right.",
+  "responsive": "Same button on phones; it stays in the header at 390px beside the menu button. No hover on touch.",
+  "implementation": "Inline SVG with separate paths. Run named animations on hover and focus-visible with an iteration count of 2, using two comma-separated runs for the double ring.",
+  "libraries": [],
+  "customize": "Swap the icon and its gesture. Keep the short finite run and the fixed button box.",
+  "a11y_perf": "Icon is aria-hidden. Also react to focus-visible. Remove the shake under reduced motion and keep the colour change.",
+  "prompt": "Create a pill button component with an icon disc at its right end. Medium size: 56px high, padding 8px 8px 8px 28px, radius 999px, label 18px weight 500, tracking -0.01em, ink #241e20 on accent #f2d32e. The disc is 40px, #241e20, with the icon in the accent colour. Also provide small, 46px high with 16px text and 6px 6px 6px 20px padding, and large, 64px high with 20px text and 8px 8px 8px 32px padding, plus a dark variant with the colours swapped. Draw the icon as inline SVG: a phone handset and two signal arcs as separate paths. On hover and on keyboard focus change the background to #e6c821 in 140ms. Rotate only the handset between about -7 and 7 degrees in a 200ms linear cycle, twice, rest, then twice more after 600ms, while the arcs fade in from inner to outer with 50ms steps. The animation ends after about one second and never loops. For other actions use an arrow in the disc that moves 3px right. The button size and label never move. On touch screens show no movement. Under reduced motion keep only the colour change.",
+  "checks": [
+   "The motion stops within about one second",
+   "The label does not shift on hover",
+   "Keyboard focus shows a visible ring",
+   "Reduced motion removes the shake"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "button-pill-with-looping-arrow",
+  "name": "Pill button set with an arrow that exits right and returns from the left",
+  "category": "hover-effect",
+  "styles": [
+   "minimal",
+   "light",
+   "dark"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "general",
+   "real-estate",
+   "agency",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "saas-landing",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "primary and secondary actions across a marketing site",
+   "one button family that works on light, dark and photo sections"
+  ],
+  "avoid_when": "Avoid on dense toolbars or destructive actions; the moving arrow implies going somewhere.",
+  "purpose": "Gives every action the same shape and a small, directional reward on hover.",
+  "anatomy": "Pill with a label and an optional small arrow. Four skins: dark fill, light fill, accent fill, outline.",
+  "layout": "Two sizes: 36px high with 16px side padding, 44px high with 20px side padding. Label and arrow in a row; width follows the label. Full width below 640px in forms.",
+  "typography_color": "Montserrat weight 600, 14px in the small size and 15px in the large, line-height equal to the font size. Dark: #f7f6f2 on #0a0a0a. Light: #0a0a0a on #f7f6f2. Outline: transparent with a 1.5px inset ring in the text colour. Accent hover: #bc6f45, accent fill hover #964317.",
+  "spacing": "Radius 100px. Gap between label and arrow about 10px. Ring drawn as an inset shadow so outline and filled buttons have the same size.",
+  "motion": "Background and colour over 300ms ease. Arrow loop 600ms with cubic-bezier(0.16, 1, 0.3, 1), once per hover.",
+  "hover": "Dark and light fills turn #bc6f45 with #f7f6f2 text. Outline fills with #0a0a0a and drops its ring. The arrow runs through: measured mid-flight at -16.9px with opacity 0.03, then it fades back in and settles 3px right of rest.",
+  "responsive": "Sizes stay the same on phones. In forms the main button spans the full 350px width.",
+  "implementation": "Write one base class and set colours with custom properties per skin. Arrow keyframes: move right and fade to 0, jump to about -17px at 0 opacity, then move to 3px and full opacity. Run the keyframe on hover and focus-visible and leave the resting state as a transform, so it does not snap back.",
+  "libraries": [],
+  "customize": "Colours, sizes and icon are free. Keep the inset ring, the single easing and the one-time arrow loop; an infinite loop becomes noise.",
+  "a11y_perf": "Cream text on #bc6f45 is about 3.5:1 and white about 3.8:1: use a darker accent such as #964317 for hover, or larger text. Keep a visible focus outline outside the pill. Remove the arrow loop under reduced motion.",
+  "prompt": "Create a pill button family. Base: inline-flex, centred, radius 100px, weight 600, no wrapping, 300ms ease on background and colour. Small: 36px high, 16px side padding, 14px text. Large: 44px high, 20px side padding, 15px text. Skins: dark (cream #f7f6f2 text on #0a0a0a), light (reverse), accent, and outline with a 1.5px inset box-shadow ring in the text colour, so all skins have equal size. Optional arrow icon about 14px wide, 10px after the label. On hover and focus-visible, filled skins turn [accent] with cream text and the outline skin fills with near-black and loses its ring. At the same time the arrow plays once over 600ms with cubic-bezier(0.16, 1, 0.3, 1): it slides right and fades out, reappears 17px left of its place at zero opacity, and settles 3px right of rest. Choose an accent with at least 4.5:1 contrast to the cream text. Pressed state: slightly smaller scale. Add a 2px focus outline with 4px offset. In forms make the main button full width below 640px. Reduced motion: colours only.",
+  "checks": [
+   "Outline and filled buttons with the same label have the same width and height",
+   "The arrow loop plays once per hover",
+   "Hover text contrast is at least 4.5:1",
+   "Keyboard focus shows the same state plus an outline"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "button-pressed-key-edge-arrow-socket",
+  "name": "Key-style button with coloured bottom edge and arrow socket",
+  "category": "hover-effect",
+  "styles": [
+   "skeuomorphic",
+   "technical",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "slide",
+   "spring"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "developer-tools",
+   "gaming"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "ecommerce",
+   "marketing-site",
+   "dashboard"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "main call to action on calm pages",
+   "button family that must work on paper, dark and teal surfaces"
+  ],
+  "avoid_when": "Avoid in dense toolbars and tables; the edge and socket need about 42px of height.",
+  "purpose": "Makes the primary action look pressable and gives it a small mechanical answer on hover.",
+  "anatomy": "Label, square socket on the right with two stacked arrows, solid bottom edge made from a hard shadow, soft drop shadow, thin top highlight. A ghost partner has only an outline.",
+  "layout": "Large 52px high with padding 0 10px 0 22px, small 42px high with 0 8px 0 16px. Socket about 32px or 26px square.",
+  "typography_color": "Label Mona Sans 15.2px w620 -0.01em, small 14px. Dark key #0b0f15 with text #f2f0ea and edge #06788a. Light key #eceae4 with text #0b0f15 and edge #0aa2b5. Teal key #0aa2b5 with text #04161a and edge #056b78.",
+  "spacing": "Radius 10px large, 9px small. Shadows: inset 0 1px 0 highlight, 0 4px 0 edge (3px small), 0 14px 22px -12px rgba(0,0,0,0.45).",
+  "motion": "Transform, shadow and colours change over 220ms cubic-bezier(0.16,1,0.3,1); arrows slide over 450ms with the same easing.",
+  "hover": "Button moves up 1px and the edge grows from 4px to 5px, so the base stays still. First arrow leaves to the right by 160%, the second arrives from -160%. Ghost button fills with the raised colour and its outline turns to full ink.",
+  "responsive": "Same sizes at 390px; two buttons wrap to separate rows when they do not fit.",
+  "implementation": "Read colours from four variables: key-bg, key-fg, key-edge, key-hi. Build the edge as box-shadow with a variable lift, so hover changes only --lift and translateY. On :active set translateY to the lift minus 1px and the edge to 1px so it looks pressed. Clip the socket and stack two copies of the icon.",
+  "libraries": [],
+  "customize": "Colours, radius and icon. Keep edge growth equal to the lift, otherwise the base appears to jump.",
+  "a11y_perf": "Add a visible focus ring outside the edge. Icons are decoration. Keep hover effects behind (hover: hover). Box-shadow repaint is small at this size.",
+  "prompt": "Create a button family that looks like a physical key. Large size: 52px high, padding 0 10px 0 22px, radius 10px, label 15.2px weight 620. Small size: 42px, padding 0 8px 0 16px, radius 9px, label 14px. At the right end sits a square socket, about 32px or 26px, with 8% contrast fill and an arrow icon. The bottom edge is a hard box-shadow: 0 4px 0 in the edge colour (3px on small), plus an inset 1px top highlight and a soft 0 14px 22px -12px shadow. Variants: dark #0b0f15 with edge #06788a, light #eceae4 with edge #0aa2b5, teal #0aa2b5 with text #04161a and edge #056b78, and a ghost with only a 1px outline. On hover the button rises 1px and the edge grows by 1px over 220ms with cubic-bezier(.16,1,.3,1), while the arrow slides out to the right and a copy slides in from the left over 450ms. On press it moves down 3px and the edge shrinks to 1px. Drive everything with four colour variables and one lift variable. Add a 2px focus ring with offset. Disable the slide under reduced motion.",
+  "checks": [
+   "The lower edge of the button does not move on hover",
+   "Pressed state is visibly lower than rest",
+   "Focus ring is visible on paper and on dark sections",
+   "All variants share one CSS rule set with variables"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "button-square-fill-rises-from-below",
+  "name": "Square button and link set: a colour layer rises from the bottom edge while the arrow steps forward",
+  "category": "hover-effect",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "slide",
+   "underline-grow",
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "pets",
+   "fashion-retail",
+   "hospitality"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one action style for a whole site",
+   "flat design without shadows or radius"
+  ],
+  "avoid_when": "Avoid when buttons sit on photos; the rising layer needs a flat colour behind it.",
+  "purpose": "Gives a flat system one clear, cheap hover signal for all actions.",
+  "anatomy": "Three button kinds share one box: filled dark, tinted, and transparent for less important actions. Each has an optional icon at the left and an arrow at the right. A pseudo-element with the hover colour covers the button from below. Text links have a thin underline and the same arrow.",
+  "layout": "Heights 52px for main actions, 44px in the header, 40px for filters. Width follows the text: 172 to 322px measured.",
+  "typography_color": "General Sans 15px/23.25px 500, tracking 0.075px. Filled: #f3f0ea on #2b2420, layer #7a6758. Tinted: #2b2420 on #e6ded2 or #f3f0ea, layer #2b2420 with text turning #f3f0ea.",
+  "spacing": "Side padding 24px (20px at 44px height, 14.4px at 40px). Icon gap about 10px. Radius 0, no shadow.",
+  "motion": "Layer: transform scaleY(0) to scaleY(1) from the bottom, cubic-bezier(0.23, 1, 0.32, 1). Text colour 220ms. Arrow translate over 260ms with the same curve.",
+  "hover": "The layer fills the box, text and icon invert where needed, the arrow moves 4.8px to the right. Quiet links bring their underline to full strength over 200ms.",
+  "responsive": "The same sizes on phones; at 390px main actions keep 52px height and may take the full width of the column.",
+  "implementation": "Use isolation: isolate on the button and a ::before with z-index -1, inset 0 and transform-origin bottom. Change only transform and color. Apply the same rules to :focus-visible.",
+  "libraries": [],
+  "customize": "Colours and heights are free. Keep one curve, one direction and one arrow distance across the site.",
+  "a11y_perf": "Limit the hover style to devices with hover so it does not stick after a tap. Check contrast in both states: #f3f0ea on #7a6758 is about 4.7 to 1.",
+  "prompt": "Build a flat button set in CSS only. Base: inline-flex, centred, height 52px, side padding 24px, gap 10px, radius 0, no shadow, font 15px/23px weight 500 with 0.075px tracking, position relative, overflow hidden, isolation isolate. Variants: filled (#2b2420 with #f3f0ea text, hover layer #7a6758), tinted (#e6ded2 with #2b2420 text, hover layer #2b2420 and text turning #f3f0ea) and plain (transparent, same hover as tinted). Sizes: 52px, 44px with 20px padding, 40px with 14px padding. The hover layer is a ::before with inset 0 and z-index -1 that goes from scaleY(0) to scaleY(1) with transform-origin bottom over 400ms cubic-bezier(0.23, 1, 0.32, 1); text colour changes over 220ms. A trailing arrow moves 4.8px to the right over 260ms. Text links share the arrow and have a thin underline at 40 percent strength that becomes solid over 200ms. Apply all hover rules also to :focus-visible and add a 2px outline with 3px offset. Wrap hover rules in @media (hover: hover). At 390px keep the heights and let main buttons fill the column. Under reduced motion switch colours without the rising layer.",
+  "checks": [
+   "The layer rises from the bottom edge in all variants",
+   "Focus shows the same state plus an outline",
+   "Text stays readable during the change",
+   "No hover state sticks after a tap"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-hover-floods-with-wave-lines",
+  "name": "Pale info card that floods with navy on hover while white wave lines run through it",
+  "category": "hover-effect",
+  "styles": [
+   "playful",
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "draw-svg",
+   "color-shift",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "promise, fact or contact tiles in groups of two to four",
+   "give plain text cards one shared reaction"
+  ],
+  "avoid_when": "Avoid on cards with photos or inputs, and on non-clickable cards if users would take the strong change for a link.",
+  "purpose": "Gives small text cards a branded reaction and ties cards, sections and buttons to one water idea.",
+  "anatomy": "Card with optional icon, title and one or two lines. Two hidden layers: a navy block under the lower edge and an SVG with a few wave lines. On hover the block rises and the lines appear and run. The same wave lines rest faintly on the section behind and wake when the section is hovered.",
+  "layout": "Seen in three sizes: value card 275x147px in a 2x2 grid with 14px gap; fact tile about 276x80px; contact tile 264x80px with 12px gap.",
+  "typography_color": "Rest: white or #f3f6f9 card, title 16 to 18px weight 500 #0c2340, text 15px #46566b, icon #094e8f. Hover: card #094e8f to #062f57, title #ffffff, text white at 84%, icon white on a white 14% tile, lines white at 40%.",
+  "spacing": "Radius 20px, padding 22px (tiles 16px 18px), overflow hidden, no border, shadow 0 16px 36px -26px rgba(6,47,87,0.32) on white cards.",
+  "motion": "Block: translateY from 100% to 0, about 0.6s cubic-bezier(0.16,1,0.3,1). Colours change over 0.45s with the same curve. Lines: opacity 0 to 0.4 in 0.4s, stroke-dashoffset loop of 3.6s cubic-bezier(0.65,0,0.35,1), paused at rest. Section waves run at 5.2s and reach opacity 0.2.",
+  "hover": "As described: navy flood, white text, running lines. Cards keep their size; contact tiles that are links also have a 2px lift in the shipped rules.",
+  "responsive": "At 390px cards stack in one 350px column. There is no hover on touch, so cards stay in the rest state.",
+  "implementation": "A class such as .wave-card with ::before for the flood and one inline SVG for the lines, shared through symbol and use. Set animation-play-state paused by default and running on hover, so nothing costs time at rest. Set text colours with transitions on the children. Add :focus-within for cards that contain a link.",
+  "libraries": [],
+  "customize": "Flood colour, line count and card size are free. Keep one flood direction, up, the same as the buttons.",
+  "a11y_perf": "Text must pass 4.5:1 during the change as well; start the text colour a little later than the flood. SVG lines are aria-hidden. Under reduced motion only change the colours. If the card is not a link, keep the default cursor.",
+  "prompt": "Create a reusable card hover called wave flood, CSS plus one inline SVG. Card: radius 20px, padding 22px, white or #f3f6f9, overflow hidden, 16 to 18px medium title in navy ink, 15px grey text, optional icon. Behind the text, at rest hidden below the card, a navy block #094e8f; on hover or focus-within it slides up to cover the card in 0.6s with cubic-bezier(0.16, 1, 0.3, 1). At the same time title and icon turn white and text white at 84% in 0.45s. Above the block, two or three thin white wave lines fade in to 40% and run from left to right by stroke-dashoffset, 3.6s per loop, cubic-bezier(0.65, 0, 0.35, 1); the animation is paused when not hovered. Card size and position do not change. Show it on a 2x2 grid of [promise] cards, 275px wide, 14px gap, and on [contact] tiles 264x80px. At 390px use one column and no flood on touch. Under reduced motion swap colours without the slide and without running lines. Keep text contrast at 4.5:1 through the whole change.",
+  "checks": [
+   "Text is readable at each moment of the change",
+   "Neighbouring cards do not move",
+   "No wave animation runs at rest",
+   "Keyboard focus inside the card gives the same state"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "feature-grid-icon-tile-border-tint-hover",
+  "name": "Icon-tile feature grid with accent border and tile-scale hover",
+  "category": "hover-effect",
+  "styles": [
+   "light",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "fade-up",
+   "stagger",
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "tailwind",
+   "framer-motion"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "eight platform features in two rows",
+   "company values or audience list",
+   "three security claims with centred text"
+  ],
+  "avoid_when": "Avoid when cards are not clickable but the hover suggests they are; remove the shadow lift in that case.",
+  "purpose": "Presents many equal features calmly at rest, and gives a small coordinated response so the grid feels alive under the pointer.",
+  "anatomy": "White card with a gradient icon tile, title and short text, left-aligned in the main variant or centred in the security variant. Hover changes three things together: border colour, shadow and tile scale. A quieter variant gives every card its own accent: a 200-level border at rest and a pale tinted tile with a coloured icon.",
+  "layout": "Four columns of 266px with a 24px gap (cards 190 to 338px tall), or three columns of 363px with the same gap (cards 222 to 249px tall), in 1136px. Use-case variant: three columns of 357px with a 32px gap, cards 264 to 314px tall.",
+  "typography_color": "Title Space Grotesk 18px 700 #111827. Text Manrope 14px 400 #4b5563. Tile gradient #0891b2 to #14b8a6, or one colour family per card in the values variant.",
+  "spacing": "Card padding 24px, radius 16px, 1px solid #f3f4f6, no shadow at rest. Use-case variant 32px padding and 24px radius. Tile 48 to 56px square, 12px radius, about 20px above the title.",
+  "motion": "Cards reveal from opacity 0 and translateY(20px) one after another as the grid enters. Hover transitions run 150 to 300ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Border #f3f4f6 to #a5f3fc; shadow none to 0 20px 25px -5px rgba(0,0,0,0.1); icon tile scales from 1 to 1.1. All three change together.",
+  "responsive": "At 390px one column of 358px cards with a 24px gap; eight features make a 2562px tall section. Section heading drops from 48px to 30px/36px.",
+  "implementation": "Pure CSS: a group hover that sets border-color, box-shadow and a transform on the tile. For the shadow, fade a pseudo-element that already has the large shadow instead of animating box-shadow. On phones consider two columns with icon and title only, since the single column is very long.",
+  "libraries": [],
+  "customize": "Safe: columns three or four, tile colours, text length up to six lines. Keep the shadow at zero at rest and the scale at or below 1.1; the contrast between rest and hover is the effect.",
+  "a11y_perf": "If the card is a link, repeat the hover state for focus-visible. Gate the scale with (hover: hover) and reduced motion. Hide decorative icons from assistive technology.",
+  "prompt": "Build a feature grid of eight cards, four columns of 266px with a 24px gap in a 1136px container. Card: white, 1px solid #f3f4f6, 16px radius, 24px padding, no shadow. Content: a 48px rounded-square icon tile (12px radius) with a #0891b2 to #14b8a6 gradient and a white line icon, then an 18px bold Space Grotesk title in #111827 and 14px/22px Manrope text in #4b5563, up to six lines. Hover, only on devices that support hover: over 300ms with cubic-bezier(0.4, 0, 0.2, 1) the border becomes #a5f3fc, a shadow of 0 20px 25px -5px black at 10% fades in through a pseudo-element, and the icon tile scales to 1.1. The card itself does not move and neighbours stay still. Give linked cards the same state on focus-visible. When the grid scrolls into view, cards appear from opacity 0 and 20px lower, 60 to 100ms apart, once. Provide a three-column variant with 363px cards and centred text. At 390px use one column with a 24px gap. Under reduced motion show cards at once and drop the scale.",
+  "checks": [
+   "Hovering one card does not move any neighbour",
+   "Border, shadow and tile scale start and end together",
+   "Focus-visible shows the same state on linked cards",
+   "At 390px the grid is one column with no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/about",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/einvoice",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/services/gstin",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "hover-duotone-icon-tint-layer-tilts",
+  "name": "Duotone line icons whose tint layer grows and tilts on hover",
+  "category": "hover-effect",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "rotate",
+   "draw-svg"
+  ],
+  "tech": [
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one icon set used in buttons, rows and cards",
+   "small life on links without moving the layout"
+  ],
+  "avoid_when": "Avoid with filled icons or emoji, which have no separate tint layer.",
+  "purpose": "Gives every link the same small reply on hover while text and box stay still.",
+  "anatomy": "Each icon has two layers: a soft filled shape behind and a line drawing in front. Only the back layer reacts. In section icons the line itself draws once on entry.",
+  "layout": "Icons sit in 40px to 48px tiles or directly before a label; the svg box never changes size.",
+  "typography_color": "Both layers use currentColor. The tint rests at opacity 0.42 and reaches 0.72 on hover.",
+  "spacing": "Gap between icon and label 8px to 10px. Overflow visible, so the growing tint is not cut.",
+  "motion": "Line drawing: stroke-dashoffset to 0 over 1.1s, cubic-bezier(0.65,0,0.35,1), once when the icon enters.",
+  "hover": "Tint layer: scale 1 to 1.14, rotate 0 to -6deg, opacity 0.42 to 0.72. Transform takes 400ms with cubic-bezier(0.2,0.8,0.2,1), opacity 400ms ease. The button itself rises 2px in 200ms.",
+  "responsive": "Same icons at all sizes. On touch screens there is no hover state; apply the tint change on :active instead.",
+  "implementation": "Mark the shape with a class, set transform-box fill-box and transform-origin center, and trigger from the parent link through a group class or :is(a,button):hover. Put focus-visible in the same rule.",
+  "customize": "Angle up to 10 degrees and scale up to 1.2 stay calm. Keep the line layer still; if both layers move, the icon looks loose.",
+  "a11y_perf": "Two tiny transforms are cheap. Hide icons from assistive technology and keep the label as the name. Drop scale and rotation for reduced motion and keep the opacity change.",
+  "prompt": "Create a duotone icon system for links, buttons and card tiles. Draw each icon as a 24x24px SVG with two groups: a tint group (one simple filled shape, currentColor, opacity 0.42) and a line group (1.75px strokes, no fill). Place icons before labels with an 8px gap or inside 44px rounded tiles. When the parent link or button is hovered or has visible focus, change only the tint group: scale from 1 to 1.14, rotate from 0 to -6 degrees and raise opacity to 0.72, over 400ms with cubic-bezier(0.2,0.8,0.2,1). Use transform-box fill-box and a centred origin so the shape turns around itself, and leave overflow visible. The line group, the label and the box do not move. For the larger section icons, also draw the strokes once when they enter the screen by moving stroke-dashoffset to 0 in 1.1 seconds with cubic-bezier(0.65,0,0.35,1). On touch screens apply the same change while pressed. With reduced motion keep the opacity change and remove scale, rotation and drawing. Provide [ICON LIST] in the same two-group format so the rule works everywhere without extra code.",
+  "checks": [
+   "Hovering a link moves only the tint layer",
+   "Keyboard focus shows the same change as hover",
+   "The svg box size is constant",
+   "With reduced motion only opacity changes"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hover-effect-button-pointer-scale-icon-label-swap",
+  "name": "Gradient buttons with a pointer-aware scale and an icon-to-label emphasis swap",
+  "category": "hover-effect",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "hover",
+   "pointer-tracking"
+  ],
+  "animations": [
+   "scale",
+   "slide",
+   "spring"
+  ],
+  "tech": [
+   "react",
+   "framer-motion",
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "saas-landing",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one or two header actions that need more life than a colour change",
+   "round icon buttons beside a text button"
+  ],
+  "avoid_when": "Avoid on every button of a page or inside dense tools; two animated actions per screen is the limit.",
+  "purpose": "Makes the main header actions feel responsive without moving the elements around them.",
+  "anatomy": "Two controls: a round icon button and a pill with an icon and a word. The round button scales as a whole. In the pill the two inner spans move: at rest one span is smaller and pushed right, on hover it reaches full size and shifts left while the other grows slightly.",
+  "layout": "Both sit in the right group of a header pill, 155px wide and 40px high in total. All changes are transforms, so the group width stays the same.",
+  "typography_color": "Fill is a left-to-right gradient #0bbf6a to #0cabc8 with white icon and text.",
+  "spacing": "Round button has 10px padding and full radius. The pill has a 4px gap between its two spans and full radius.",
+  "motion": "Triggered by hover. Round button: scale 1 to about 1.04. Pill, first span: scale 0.8 with 5px offset to about 1 with a -2.9px offset. Second span: scale 1 with 4px offset to about 1.05 with -0.3px. The values look like a spring caught in progress, so final values and timing are not certain.",
+  "hover": "Measured transforms as listed under motion. The round button also changed with the pointer position.",
+  "responsive": "The pill is hidden on phones and the round button stays. Touch screens get no hover state; use a pressed scale of 0.96.",
+  "implementation": "CSS transitions on transform cover the pill. For the round button, read the pointer offset from the centre and move it by at most 3px with a spring, or skip that and keep the scale. The hard part is a rest state that looks finished: a span at scale 0.8 must still be readable.",
+  "libraries": [
+   {
+    "name": "framer-motion",
+    "why": "Shipped by the source and gives interruptible springs; a CSS transition is enough for the pill alone."
+   }
+  ],
+  "customize": "Scale up to 1.06 and offsets up to 6px are safe. Keep the outer box still.",
+  "a11y_perf": "Repeat the state on focus-visible. White on this gradient is under 3:1, so darken both stops. Remove movement under reduced motion and keep a colour change.",
+  "prompt": "Build two header buttons with a small hover choreography.\n\nButton one: a 40px circle with a phone icon, gradient from #067a43 to #0a7f95 left to right, white 20px icon, 10px padding, and an aria-label. On hover it scales from 1 to 1.04. While the pointer is over it, move it toward the pointer by at most 3px on each axis, and return to zero on leave. Use a spring with stiffness 300 and damping 20, or a 250ms ease-out transition when no motion library is loaded.\n\nButton two: a pill 40px high, 16px side padding, the same gradient, with two spans in a row and a 4px gap: an icon, then the word \"{Log in}\" in 14px weight 600 white. At rest the icon span has transform translateX(5px) scale(0.8) and the word translateX(4px). On hover and on focus-visible the icon goes to translateX(-3px) scale(1) and the word to translateX(0) scale(1.05), both over 250ms with cubic-bezier(0.22, 1, 0.36, 1).\n\nOnly transforms change, so the outer width of both buttons and the position of their neighbours stay fixed. Give the pill enough padding that the scaled word never touches its edge.\n\nWrap hover rules in @media (hover: hover). On touch screens use a pressed scale of 0.96 for 100ms. At 390px hide the pill and keep the circle at 44px. Under prefers-reduced-motion remove all transforms and darken the gradient by one step instead.",
+  "checks": [
+   "Neighbouring header items do not move during hover",
+   "The same state appears on keyboard focus",
+   "Under reduced motion only the colour changes",
+   "The label is never clipped by the pill edge"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/post",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hover-lift-scale-by-object-size-violet-glow",
+  "name": "Hover system: small lift with violet edge or glow, distance set by object type",
+  "category": "hover-effect",
+  "styles": [
+   "dark",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce",
+   "dashboard"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one hover rule for buttons, chips, tiles, cards and list links",
+   "dark interface where normal shadows are hard to see"
+  ],
+  "avoid_when": "Avoid lifts on elements that are not clickable; review cards and option cards in the source move although they lead nowhere.",
+  "purpose": "Makes clickable things answer in the same way, with violet light doing the work that a dark shadow cannot do on a dark page.",
+  "anatomy": "Five members: filled button, chip, tile, card, list link. Each combines a small move with one colour signal (fill, border or background).",
+  "layout": "Only transform, colour and shadow change, so nothing around the element moves.",
+  "typography_color": "Violet #8b5cf6 for edges, #7c3aed for pressed fills, glow rgba(139,92,246,0.2 to 0.3). Neutral shadow rgba(0,0,0,0.4 to 0.6).",
+  "spacing": "Move distance: button 2px, chip 2px, review card 2px, tile 4px, option card 5px, list link 5px to the right. Shadow blur: 12px chip, 20px button, 24px tile, 30px to 40px cards.",
+  "motion": "Trigger: pointer over. Chips and links 0.2s ease; buttons, tiles and cards 0.3s ease; review cards 0.3s ease-in-out. The same time is used on leave.",
+  "hover": "Button: translateY(-2px), #8b5cf6 to #7c3aed, shadow 0 6px 20px rgba(139,92,246,0.25). Chip: -2px, #252a31 to #2d3748, violet border, 0 4px 12px rgba(0,0,0,0.4). Tile: -4px, violet border, 0 8px 24px rgba(139,92,246,0.2). Slim feature card: -2px, violet border, 0 4px 20px rgba(0,0,0,0.4). Option card: -5px, 0 12px 40px rgba(0,0,0,0.6). Link: translateX(5px), #252a31 background.",
+  "responsive": "There is no hover on touch. Phone captures show a violet card border stuck after a tap, so limit these rules to (hover: hover) and give touch an :active state.",
+  "implementation": "Set --lift, --glow and --dur per component and write the rule once inside @media (hover: hover). To avoid flicker at the lower edge, move an inner wrapper or extend the hit area with ::after. List exact transition properties instead of \"all\".",
+  "libraries": [],
+  "customize": "Scale distances between 2px and 6px. Keep one direction per type and the accent glow for primary actions only.",
+  "a11y_perf": "Mirror every hover on :focus-visible and add an outline. Under reduced motion remove the move and keep the colour. Large blurred shadows on many cards cost paint time; animate opacity of a pre-drawn shadow layer.",
+  "prompt": "Create a shared hover system for a dark interface (#0f1419) with an accent #8b5cf6. Define per component the variables --lift, --dur and --glow and one rule inside a hover-capable media query. Values: filled button lift 2px, 300ms ease, fill one step darker, shadow 0 6px 20px rgba(139,92,246,0.25). Chip lift 2px, 200ms ease, background #252a31 to #2d3748, border #374151 to #8b5cf6, shadow 0 4px 12px rgba(0,0,0,0.4). Category tile lift 4px, 300ms ease, border #2d3748 to #8b5cf6, shadow 0 8px 24px rgba(139,92,246,0.2). Linked card lift 5px, 300ms ease, shadow 0 12px 40px rgba(0,0,0,0.6). List link moves right 5px, 200ms ease, background #252a31, 8px radius. Transition only transform, background-color, border-color and box-shadow. The hit area must stay in place: move an inner element or extend the target downwards, so the pointer at the lower edge does not cause flicker. Apply the same look to focus-visible, plus a 2px #c084fc outline with 2px offset. On touch use an active state: background one step lighter for 100ms, no lift. Elements that are not links or buttons get none of this. Under reduced motion set all lifts to 0 and keep the colour changes.",
+  "checks": [
+   "Static cards do not react to the pointer",
+   "No flicker when the pointer rests on the lower edge",
+   "Focus-visible shows the same state plus an outline",
+   "Touch devices show no stuck hover",
+   "Reduced motion removes all movement"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/entry-level-jobs",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/indeed-auto-apply-bot",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/hashtags-generator-for-linkedin",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples",
+    "access": "public"
+   },
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/resume-builder",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hover-light-pill-lifts-gradient-fades-in",
+  "name": "Pale pill that lifts while a gradient fades in under inverted text",
+  "category": "hover-effect",
+  "styles": [
+   "dark",
+   "minimal",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "main action on a dark site with coloured backgrounds",
+   "download or sign-up pill"
+  ],
+  "avoid_when": "Avoid where many buttons are visible together, or on a light page without colour elsewhere.",
+  "purpose": "Keeps the action calm at rest and gives a short burst of the brand light on contact.",
+  "anatomy": "Clipped round pill with text, and a gradient layer in a pseudo element between background and text. A second, quiet version has a translucent fill and no gradient.",
+  "layout": "Three sizes: 40px high with 18px side padding, 52px with 26px, 60px with 32px.",
+  "typography_color": "Rest: #0e0a0c on #f2eeec, 15px or 19px weight 500, tracking 0.01em. Hover: #ffffff on the gradient layer. Theme variables hold three gradient colours, #ffb38c, #f19ad0 and #9fb7ff; the exact stops on the button were not measured. Quiet version: #f2eeec on rgba(242,238,236,0.09).",
+  "spacing": "Radius 999px, no border, overflow hidden.",
+  "motion": "Transform, background and text colour 180ms cubic-bezier(0.2,0.8,0.2,1); gradient layer opacity 250ms ease. The stylesheet also has a press keyframe at scale 0.985.",
+  "hover": "translateY(-2px), gradient layer opacity 0 to 1, text to white. Quiet version: translateY(-2px) and fill to 16 percent.",
+  "responsive": "Same on phones; sizes 52 and 60px keep a good touch target. The gradient shows on press only.",
+  "implementation": "Isolate the pill and put the gradient in ::before at z-index -1, so only opacity is animated and not the gradient. Repeat the state for focus-visible.",
+  "libraries": [],
+  "customize": "Change gradient and size. Keep the lift at 2px and the timing under 250ms.",
+  "a11y_perf": "White on pale pink or peach fails contrast. Use deeper stops (for example #b4315f to #4a3fb0) or keep the text dark. No lift under reduced motion.",
+  "prompt": "Create a pill button for a dark site. Rest: #f2eeec fill, #0e0a0c text, weight 500, tracking 0.01em, radius 999px, no border, overflow hidden, isolation isolate. Sizes: 40px high with 18px side padding and 15px text; 52px with 26px and 19px text; 60px with 32px and 19px text. Put a gradient in ::before with inset 0, z-index -1 and opacity 0; use three stops deep enough for white text at 4.5:1, for example #b4315f, #7a3a9c and #4a3fb0. On hover and focus-visible: translateY(-2px), text to #ffffff and ::before to opacity 1. Timing: 180ms with cubic-bezier(0.2,0.8,0.2,1) for transform and colour, 250ms ease for the gradient layer. On press scale to 0.985. A quiet variant has rgba(242,238,236,0.09) fill and #f2eeec text, no gradient, and goes to 16 percent with the same lift. Focus shows a 2px #f2eeec ring with 3px offset. Limit hover styles to devices that can hover, so a tap at 390px does not leave the pill coloured. Under prefers-reduced-motion remove the lift and the press scale and keep the colour change. Do not animate the gradient position or the box shadow.",
+  "checks": [
+   "White text passes 4.5:1 on every gradient stop",
+   "Neighbouring content does not move on hover",
+   "Keyboard focus shows the same change plus a ring"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hover-pill-button-grow-sheen-arrow-nudge",
+  "name": "Pill action that grows, brightens and nudges its arrow",
+  "category": "hover-effect",
+  "styles": [
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Primary action in a header",
+   "One main button per section"
+  ],
+  "avoid_when": "Avoid on buttons that touch each other or sit in a tight toolbar, because growth makes them overlap. Do not use it on every button on a page.",
+  "purpose": "Confirms that the main action is live with three small changes at once, each too small to distract alone.",
+  "anatomy": "A pill with a gradient, a leading icon, a label and a trailing arrow. A second gradient layer lies over the first at opacity 0. Companion states: text links in the same bar get a white pill and brand colour; the round chat button grows and darkens; the logo grows slightly over a soft glow.",
+  "layout": "Pill with 10px 20px padding, about 44px tall. The overlay fills the pill and is clipped by it. The arrow has its own box so it can move without changing the width.",
+  "typography_color": "Label: Plus Jakarta Sans about 14px bold white. Base gradient: #1e40af to #2563eb. Link: 15px semibold #374151 to #1e40af. Chat button: #10b981 to #059669.",
+  "spacing": "Full radius. Rest shadow tinted blue, rgba(59,130,246,0.2) to 0.25 at 0 10px 15px -3px. Link padding 8px 16px. Chat button 40px round.",
+  "motion": "All changes run 300ms cubic-bezier(0.4, 0, 0.2, 1) and reverse the same way.",
+  "hover": "Main pill: scale 1 to 1.04, arrow 4px to the right, overlay opacity 0 to 1, shadow changes. Links: background transparent to #ffffff, colour #374151 to #1e40af, shadow 0 1px 2px at 5%. Chat button: scale 1 to 1.05 and #10b981 to #059669. Logo: scale 1.03 with a glow from opacity 0 to about 0.84.",
+  "responsive": "Hover does not apply on touch. Wrap the rules in a hover media query and give pressed buttons scale 0.98 for 100ms.",
+  "implementation": "Put the brighter gradient in a pseudo-element and animate its opacity, because gradients do not interpolate. Use overflow hidden with isolation: isolate on the pill. Keep the label above the overlay with a positive z-index.",
+  "libraries": [],
+  "customize": "Change colours and the scale between 1.02 and 1.05. Keep one duration for all parts, so they read as one movement.",
+  "a11y_perf": "Show the same state on focus-visible plus a clear ring. Under reduced motion keep the colour and overlay change and drop scale and arrow movement.",
+  "prompt": "Create a primary pill button and its companions. Pill: 44px tall, 10px 20px padding, full radius, gradient to the right from #1e40af to #2563eb, a leading 16px icon, a 14px bold white label and a trailing 16px arrow, with shadow 0 10px 15px -3px rgba(59,130,246,0.25). Add an overlay with a second gradient from #2563eb to #3b82f6 that covers the pill, clipped to its shape, at opacity 0 and below the label. On hover and on focus-visible, all over 300ms cubic-bezier(0.4, 0, 0.2, 1): scale the pill to 1.04, fade the overlay to 1, move the arrow 4px right, and deepen the shadow. On press scale to 0.98 within 100ms. Companions use the same timing: a header text link, 15px semibold #374151 with 8px 16px padding, gets a white full-radius background, #1e40af text and shadow 0 1px 2px rgba(0,0,0,0.05); a 40px round icon button changes from #10b981 to #059669 and scales to 1.05. Apply hover rules only inside a hover media query so touch devices never keep the state. Focus also shows a 3px ring in #93c5fd with a 2px gap. The button must not change the size of its row. With reduced motion keep the overlay, colour and ring changes and remove scaling and arrow movement. Use this button once per view; other actions use an outlined style without growth.",
+  "checks": [
+   "The row around the button does not shift on hover",
+   "Focus shows the same state plus a ring",
+   "Touch devices do not keep the hover state after a tap",
+   "Reduced motion removes scale and arrow movement"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hover-pill-dot-expands-label-swap-arrow",
+  "name": "Outlined pill whose dot grows into the fill while the label is swapped",
+  "category": "hover-effect",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "creative-portfolio",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "primary action on repeated cards",
+   "sign-in or read action in a header"
+  ],
+  "avoid_when": "Avoid on dense tables or where many pills sit close together; the slow spring becomes noise.",
+  "purpose": "Turns a quiet outline button into a filled one with a clear direction, without changing its size.",
+  "anatomy": "A clipped pill with three layers: the resting label with an arrow at the right, a small dot, and a second label in white with an arrow at the left. Text and arrow colours invert while the dot fills the shape.",
+  "layout": "118 by 36px in story cards, 147 by 40px group in the header. The pill has overflow hidden and never changes width.",
+  "typography_color": "Label 12px/18px sans weight 600, tracking 0.6px, uppercase, #1e1b15 at rest and about #f5f5f4 on hover. Fill #000000. Border rgba(163,163,163,0.7), nearly clear on hover.",
+  "spacing": "Padding 0 24px, radius 100px, border 1px. The dot starts at 6px wide.",
+  "motion": "Fill: all 800ms cubic-bezier(0.34,1.56,0.64,1), 6px to the full pill, scale 1 to about 1.8. Labels: 600ms cubic-bezier(0.23,1,0.32,1), old label moves about 48px right and fades out, new label moves from 48px to 0 and fades in.",
+  "hover": "Dot expands to the full fill, border fades to 3 percent, text goes from #1e1b15 to #f5f5f4, the right arrow leaves and a left arrow enters.",
+  "responsive": "On touch there is no hover; the capture shows the filled state stuck on a tapped card at 390px. Limit the effect to devices that can hover.",
+  "implementation": "Position both labels in one grid cell so no width is hard coded. Animate transform and opacity only: make the fill a round pseudo element of the pill width and scale it from about 0.05, in place of animating width and height as the source does. Wrap the rules in a hover media query and repeat them for focus-visible.",
+  "libraries": [],
+  "customize": "Change colours and dot position. Keep the pill size fixed and the label swap shorter than the fill.",
+  "a11y_perf": "Hide the second label from assistive tech. Under reduced motion change fill and colour only. Twenty cards each hold two labels, so avoid any script per button.",
+  "prompt": "Build an outlined pill button, 118 by 36px, padding 0 24px, radius 100px, 1px rgba(163,163,163,0.7) border, overflow hidden, with an uppercase 12px weight 600 label in #1e1b15 and a small arrow at the right edge. Add a second copy of the label in #f5f5f4 with aria-hidden, stacked in the same grid cell, moved 48px left and with opacity 0. Add a round black layer behind the text that rests as a 6px dot. On hover and focus-visible: the dot scales up until it covers the pill over 800ms with cubic-bezier(0.34,1.56,0.64,1); the first label moves 48px right and fades out over 600ms with cubic-bezier(0.23,1,0.32,1); the second label slides to its place and fades in with the same timing; the right arrow leaves and another enters at the left; the border fades out. Animate transform, opacity and colour only and keep the button size fixed. Put the hover rules inside a media query for devices with real hover so a tap does not leave the button filled. Under prefers-reduced-motion switch the background to black and the text to white with no movement. Active state: scale to 0.97.",
+  "checks": [
+   "Button width is identical before, during and after hover",
+   "A tap on a phone does not leave the pill filled",
+   "The label is announced once"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hover-press-into-hard-shadow",
+  "name": "Press effect: the element moves into its own hard shadow",
+  "category": "hover-effect",
+  "styles": [
+   "brutalist"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "buttons and clickable cards with thick borders",
+   "one shared interaction rule for a whole site"
+  ],
+  "avoid_when": "Avoid on elements that cannot be clicked; the source also uses it on a plain empty-state box.",
+  "purpose": "Gives flat graphics a physical answer with two properties.",
+  "anatomy": "Box with a thick black border and an unblurred black shadow at the lower right. On hover the box moves towards the shadow and the shadow gets shorter by the same amount.",
+  "layout": "Works at any size: buttons 245 to 334px wide and 60 to 88px high, cards 320 to 363px wide.",
+  "typography_color": "Button text JetBrains Mono 16 to 24px weight 700 uppercase. Violet #8b5cf6, yellow #fde047, black or white ground.",
+  "spacing": "4px border, radius 0, shadow 6px 6px 0 #000000, on hover 2px 2px 0.",
+  "motion": "Transform and shadow in 150ms cubic-bezier(0.4, 0, 0.2, 1) for buttons and 200ms ease for cards.",
+  "hover": "translate(4px, 4px) and shadow 6px to 2px, so the lower right outer edge stays in place. Black buttons also turn violet with black text and a black border.",
+  "responsive": "Same sizes at 390px. No hover on touch; use the active state there.",
+  "implementation": "Keep move plus hover shadow equal to the rest shadow (4 + 2 = 6). To stop flicker at the upper left edge, move an inner element and leave the hit area still. Add an active state with 6px and no shadow.",
+  "libraries": [],
+  "customize": "Change the offset pair, but keep the sum rule. One shadow direction per site.",
+  "a11y_perf": "Apply it on focus-visible with an outline. Under reduced motion change only the shadow or colour.",
+  "prompt": "Create one press interaction for all buttons and link cards of a site. At rest the element has a 4px black border, no radius and an unblurred black shadow, 6px right and 6px down. On hover it moves 4px right and 4px down, and the shadow shrinks to 2px 2px 0, so the outer lower right corner of the shape does not move and the element seems pressed into the page. On active it moves the full 6px and the shadow is gone. Buttons take 150ms with cubic-bezier(0.4, 0, 0.2, 1), cards 200ms ease. Move an inner wrapper and keep the outer hit area still, so the hover does not flicker when the pointer is on the upper left edge. Variants: a violet #8b5cf6 main button, a yellow #fde047 one, a white one, and a black one that turns violet with black text and a black border on hover. Large objects may use a 12px shadow at rest, but then they do not react. Keep the direction the same everywhere. Use the same states for focus-visible, plus a 3px outline with a 3px gap. On touch screens only the active state runs. With reduced motion change the colour and leave the position.",
+  "checks": [
+   "The outer corner of the shadow stays in place on hover",
+   "No flicker at the upper left edge",
+   "Focus shows the same state and an outline",
+   "Static boxes do not use the effect"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/",
+    "access": "public"
+   },
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/about",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "link-underline-erase-and-redraw",
+  "name": "Text link whose underline erases to one side and redraws from the other",
+  "category": "hover-effect",
+  "styles": [
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "underline-grow"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "real-estate",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "agency-site",
+   "docs",
+   "real-estate"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "inline links and quiet secondary actions",
+   "sites that want links underlined at rest, for clarity, with a detail on hover"
+  ],
+  "avoid_when": "Avoid on links that wrap over several lines at large sizes unless box-decoration-break is set; the line can jump between rows.",
+  "purpose": "Keeps links visibly underlined at rest and adds a precise, short movement on hover.",
+  "anatomy": "Inline text link with no icon or box. The underline is a 1px line in the text colour, drawn as a background image at the bottom edge, so it can shrink and grow without moving the text.",
+  "layout": "Inline; takes no extra space. Line is 1px high and 100% of the text width.",
+  "typography_color": "Inherits text, 14px weight 500 or 600. Line in the current colour: #0a0a0a on light, #f7f6f2 on dark or accent.",
+  "spacing": "Line sits at the bottom of the text box, about 2px under the baseline. No padding needed.",
+  "motion": "One keyframe over 750ms, cubic-bezier(0.16, 1, 0.3, 1): from size 100% anchored right, to size 0 at 45%, then the anchor flips to left at 46% and the line grows to 100%.",
+  "hover": "Measured: background-size 100% 1px falls to nearly 0% 1px, then returns to 100%. Text colour does not change.",
+  "responsive": "Same on all widths. On touch screens the line is simply always there.",
+  "implementation": "Use linear-gradient(currentColor, currentColor) as background with no-repeat, and animate background-size and background-position in one keyframe. The 45% to 46% step is the trick: it flips the anchor while the line has zero width. Add box-decoration-break: clone for wrapped links.",
+  "libraries": [],
+  "customize": "Line thickness 1 to 2px and duration 500 to 800ms. Keep the flip in the middle of the timeline.",
+  "a11y_perf": "The link is recognisable without hover, which is the main benefit. In forced-colors mode background images may vanish, so add text-decoration underline there. Remove the animation under reduced motion.",
+  "prompt": "Style text links with a permanent 1px underline that redraws on hover. At rest: no text-decoration; draw the line with a background image, linear-gradient(currentColor, currentColor), no-repeat, size 100% 1px, positioned at the bottom right. On hover and focus-visible run one keyframe animation of 750ms with cubic-bezier(0.16, 1, 0.3, 1): 0% size 100% 1px anchored at right; 45% size 0 1px anchored at right; 46% size 0 1px anchored at left; 100% size 100% 1px anchored at left. The line erases toward the right edge and then draws again from the left. Do not change text colour, weight or layout. Leave the line anchored so nothing jumps when the pointer leaves. Add box-decoration-break: clone so links that wrap keep a line per row. In forced-colors mode fall back to a normal underline. With prefers-reduced-motion skip the animation and thicken the line to 2px instead. Use it for inline links and quiet actions at 14px to 21px text; use buttons for main actions.",
+  "checks": [
+   "Links are underlined before any hover",
+   "The line never flashes at full width in the middle of the animation",
+   "Hover does not move surrounding text",
+   "Forced-colors mode still shows an underline"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/careers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "principles-keep-over-drop-line-hover",
+  "name": "Principles set as \"this over that\" lines with a drop-and-strike hover",
+  "category": "hover-effect",
+  "styles": [
+   "editorial",
+   "light",
+   "playful"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift",
+   "rotate",
+   "underline-grow",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "developer-tools"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "company values or working principles",
+   "manifesto lines on an about or careers page"
+  ],
+  "avoid_when": "Avoid when the values are not real trade-offs, or with more than six lines.",
+  "purpose": "Shows what a team chooses and what it gives up, and lets the pointer act out that choice.",
+  "anatomy": "Heading row, then two rows for mission and vision: small ringed number with label, short bold sentence, explanation. Under them four centred billboard lines. Each line has a kept word in ink, a small accent \"over\", and a dropped word in grey, ending with a comma or a full stop.",
+  "layout": "Section 1440x1473px. Mission rows use three areas over 1320px: label in the first 3 columns, sentence in the middle, explanation in the last 3 to 4. Principle lines are 1320px wide and 97px high each, centred.",
+  "typography_color": "Heading 53.28px/53.28px w700 -1.81px. Lines in Mona Sans condensed 106.56px w800 uppercase, about 95px line height: kept word #0b0f15, dropped word #5f6570, \"over\" about 14px w600 uppercase tracked in #0aa2b5.",
+  "spacing": "Mission rows have 1px rgba(11,15,21,0.1) lines and about 32px vertical padding. Lines are stacked with no gap; the 97px row height sets the rhythm.",
+  "motion": "Rows fade and rise 28px over 1.05s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Hovering one line fades the other lines to opacity 0.25 over 0.45s. In the active line the kept word turns #056f7d and a highlight grows behind it to 100% x 42% over 0.6s; \"over\" becomes an accent chip #0aa2b5 with #04161a text over 0.4s; the dropped word goes to opacity 0.4, moves down 0.08em, rotates 2.5deg and an orange line strikes it. On mission rows the title moves 8px right and the number ring takes the accent colour.",
+  "responsive": "At 390px the heading is 30.4px, the mission rows stack, and the principle lines shrink so each line still fits one row; section height 1415px.",
+  "implementation": "Each line is a flex row of three spans. Use .lines:hover > .line:not(:hover) for the dimming. The highlight is a background gradient with animated background-size, the strike is an ::after with scaleX. Wrap all of it in @media (hover: hover). On touch, play the active state once as each line passes the screen centre.",
+  "libraries": [],
+  "customize": "Words, accent and strike colour, tilt (keep it under 4deg). Keep equal line height and the small size of \"over\".",
+  "a11y_perf": "Real text in a list, so the meaning works without hover. Grey #5f6570 on #f2f0ea passes for large text. Remove tilt and movement under reduced motion and keep the colour change.",
+  "prompt": "Create a principles block on paper #f2f0ea. Four centred lines, each 97px high at 1440px, read \"KEPT WORD over DROPPED WORD\". Kept and dropped words use heavy condensed capitals at about 107px, weight 800; the kept word is #0b0f15, the dropped word is #5f6570. The word \"over\" sits between them at 14px, weight 600, uppercase, tracked, in accent #0aa2b5. Lines end with commas, the last with a full stop. On hover of one line: other lines go to opacity 0.25 over 450ms; the kept word turns #056f7d and a soft highlight grows from the left behind its lower 42% over 600ms cubic-bezier(.16,1,.3,1); \"over\" becomes a small chip with #0aa2b5 fill and #04161a text; the dropped word fades to 0.4, sinks 0.08em, rotates 2.5 degrees and gets an orange strike line drawn from left to right. Leave reverses everything without delay. Above the lines place two ruled rows for mission and vision with a ringed number and label, a bold short sentence and a side explanation. On touch, run the active state once when a line passes the screen centre. At 390px scale the words so each line fits one row. Under reduced motion keep colour changes only.",
+  "checks": [
+   "Text meaning is complete without hover",
+   "Hover does not change line height or move other lines",
+   "Every line fits one row at 390px",
+   "Reduced motion removes tilt and sinking"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

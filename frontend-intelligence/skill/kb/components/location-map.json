@@ -1,0 +1,605 @@
+[
+ {
+  "id": "contact-office-cards-city-landmark-art",
+  "name": "Office cards with a tinted city landmark illustration and a map button",
+  "category": "location-map",
+  "styles": [
+   "illustration-led",
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "finance-lending",
+   "coworking",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "two to six offices or branches",
+   "contact pages where embedded maps are too heavy"
+  ],
+  "avoid_when": "Avoid for more than six locations; use a searchable list. Avoid if the art does not show the real city.",
+  "purpose": "Makes each branch recognisable and gives one clear action: open the map.",
+  "anatomy": "Large two-tone heading with a small spaced label. Two-column grid of cards. Card: left half is a flat landmark drawing in the brand gradient with the city name in white italic; right half has the city in capitals, the address and a gradient map button.",
+  "layout": "Section 1440 x 1021px on pale grey, 96px padding. Grid 2 columns of 556px with a 40px gap; cards 556 x 306px, split in half.",
+  "typography_color": "Heading Inter 60px/60px weight 800 tracking -1.5px #101828 with the second word in a cyan-green gradient. Label 14px/20px uppercase tracking 1.4px #6a7282. City 24px weight 700 about #4a5565, address about 18px/28px, button 14px white.",
+  "spacing": "Card 24px radius, white at 80%, large shadow, no inner padding on the art side, about 24px on the text side. Button full radius.",
+  "motion": "Heading rises 30px and cards rise 50px while opacity goes from 0 to 1 as they enter; cards ease with 300ms cubic-bezier(0, 0, 0.2, 1). Exact duration of the rise was not captured.",
+  "hover": "Not captured. Cards and buttons declare 150ms to 300ms transitions.",
+  "responsive": "At 390px one column of 342px with a 40px gap, section 2344px high, heading 36px/40px; art sits above the text.",
+  "implementation": "Store the art as SVG with currentColor layers so all cities share one palette. The card is an article with an address element and a link to the map service. Reveal with an IntersectionObserver or a view timeline, and keep the content visible without it.",
+  "libraries": [],
+  "customize": "City art, gradient and button text. Keep one drawing style and the half and half split.",
+  "a11y_perf": "The art is decorative because the city is written beside it. Name the link with the city. White on a pale gradient button needs a darker tone.",
+  "prompt": "Build an offices section. Background #f3f4f6, padding 96px 0, container 1152px. Heading centred: Inter 60px/60px weight 800 tracking -1.5px #101828, second word in the accent gradient; below it a 14px uppercase label with 1.4px tracking in #6a7282; 64px gap.\n\nGrid: two columns of 556px, 40px gap. Card: 556 x 306px, 24px radius, white at 80%, overflow hidden, shadow 0 10px 15px -3px rgba(0,0,0,0.1), two equal halves.\n\nLeft half: a flat vector drawing of the city's landmark in three tints of one teal-to-green gradient, white skyline along the bottom, and the city name at the top in white bold italic, 40px. Right half: 24px padding, city in capitals 24px weight 700, address in an address element 18px/28px #4a5565, and at the bottom a pill link 40px high with a pin icon and the text \"{View map}\", white on #067a43.\n\nReveal: the heading rises 30px and each card 50px with opacity 0 to 1 over 600ms, cubic-bezier(0, 0, 0.2, 1), 100ms between cards, once, when 20% is in view. With no script or with reduced motion everything is visible at once.\n\nHover and focus on the card: shadow grows and the drawing scales to 1.03 inside its box over 300ms.\n\nAt 390px use one column, 342px cards, art on top at 180px high, text below, 24px gap, heading 36px/40px. Each map link names its city for screen readers.",
+  "checks": [
+   "Each map link includes the city name in its accessible text",
+   "Cards are visible with JavaScript off",
+   "At 390px the art is above the text and nothing is cut",
+   "All drawings share the same palette and horizon line"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/contact-us",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "location-map-numbered-pins-distance-lines",
+  "name": "Flat street plan with numbered pins, distance lines and a synced list",
+  "category": "location-map",
+  "styles": [
+   "light",
+   "technical",
+   "minimal",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "scroll-snap"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade",
+   "pulse",
+   "color-shift"
+  ],
+  "tech": [
+   "svg",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "travel-logistics",
+   "coworking"
+  ],
+  "project_types": [
+   "real-estate",
+   "local-business",
+   "booking-service",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "show how close several properties are to stations and markets",
+   "location block on a detail page without loading a map SDK"
+  ],
+  "avoid_when": "Avoid when users need street-level zoom, routing or live data; use a tile map there. It is also wrong for more than about 15 pins.",
+  "purpose": "Answers \"how far is it from the places that matter\" at a glance, for each location.",
+  "anatomy": "Header with eyebrow, heading and note. Left: a pale street plan with numbered pins, black landmark dots with labels, a scale bar, north mark and credit. Right: a card per location with number, name, area and three distances, then a button for the selected one. Selecting a card draws lines from its pin to the landmarks, each with a distance chip.",
+  "layout": "Two columns inside 1328px: plan about 760px wide, list 535px. The plan stretches to the list height (about 1190px with eight cards). List cards 131px tall with a 12px gap. Pins about 40px.",
+  "typography_color": "Plan background #f4f3ef with grey streets. Active pin #bc6f45, white number; idle pins the same colour at about 60%. Lines #bc6f45. Distance chips and landmark dots #0a0a0a, chip text #f7f6f2. Card title 14px weight 600; label 12.48px #6b6b6b uppercase; distance 14px weight 600. Selected card #0a0a0a with cream text.",
+  "spacing": "Card padding 20px, radius 4px, border 1px #0a0a0a at 12 to 15%. Distances in three equal columns inside the card.",
+  "motion": "On selection each line draws through stroke-dashoffset over 900ms, cubic-bezier(0.16, 1, 0.3, 1); chips fade in over 500ms; a ring under the active pin pulses from scale 1 to 2.4 while fading from 45%, 2.4s ease-out, infinite. Pins change radius and opacity over 400ms. Card colours change over 500ms.",
+  "hover": "Cards change border and background over 500ms. On the contact page version list rows tint to 6% ink over 300ms.",
+  "responsive": "At 390px the plan is 350px wide and the cards become a horizontal snap row, each 78vw wide. Section height 1456px.",
+  "implementation": "Export the street network once from open map data as a simplified SVG or PNG, and project pin coordinates with the same bounds so everything lives in one SVG viewBox. Set pathLength=1 on lines so one keyframe draws any length. Keep the selected id in state and drive both list and SVG from it. Compute straight-line distances with the haversine formula and say that they are straight-line. The contact version adds landmark chips and zooms the SVG group to a selected point.",
+  "libraries": [],
+  "customize": "Swap plan, pins, landmarks and accent. Keep landmarks in a neutral colour and only one active location at a time; two active sets of lines become unreadable.",
+  "a11y_perf": "Make pins and cards buttons with aria-pressed and keep the list complete without the map. Credit the map data. Under reduced motion show lines at once and stop the pulse. One static plan is far lighter than a tile SDK.",
+  "prompt": "Build a location section with a synced map and list. Container 1328px, two columns: a flat street plan about 760px wide (one SVG viewBox with a pale background #f4f3ef and thin grey streets) and a 535px list. On the plan put numbered 40px round pins in the accent colour, small black landmark dots with labels, a scale bar, a north mark and the data credit. The list has one card per location, about 131px tall, 12px apart, 20px padding, radius 4px, 1px border at 15% ink: number badge, name, area, then three label and distance pairs. Selecting a card or pin turns the card near-black with cream text, brings its pin to full colour, dims the others to 60%, and draws accent lines from the pin to the three landmarks using stroke-dashoffset over 900ms, cubic-bezier(0.16, 1, 0.3, 1). A small black chip with the distance fades in on each line over 500ms, and a ring pulses under the pin every 2.4s. First location is selected on load. State that distances are straight-line. At 390px stack the plan above a horizontal snap row of cards 78vw wide. Reduced motion: no drawing, no pulse.",
+  "checks": [
+   "Selecting a pin selects the same card, and the reverse",
+   "Lines end exactly on the landmark dots at every width",
+   "The list alone gives all distances without the map",
+   "At 390px cards scroll sideways inside their row only"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ],
+  "recipe": "map-3d.html"
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "location-map-region-select-gold-fill-scheme-chips",
+  "name": "Country map with a region select that lights the region and lists what applies there",
+  "category": "location-map",
+  "styles": [
+   "dark",
+   "corporate",
+   "illustration-led"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "draw-svg",
+   "pulse",
+   "fade",
+   "scale"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "national coverage for a firm with one office",
+   "showing which programmes or services apply per region"
+  ],
+  "avoid_when": "Avoid when the answer is identical for every region; the select then promises a difference that does not exist. Skip it for fewer than about five regions.",
+  "purpose": "Turns a coverage claim into something the visitor can test: choose a region, see it light up, and read the distance and the options that apply.",
+  "anatomy": "Left column: gold eyebrow, title, one paragraph, labelled region select, then a result block with region name, one fact line, a small label and wrapped chips; contact line and one white button; hairline and three figures. Right column: outline map with the office pin, the selected region filled gold with its label, and a line that runs from the office to the region.",
+  "layout": "Section 1440x1130px with 72px vertical padding. Grid of two columns, 533.6px and 626.4px, gap 32px by 56px. Intro sits in row 1 (534x240px), result in row 2 (534x587px), and the map (600x707px) spans both rows at the right.",
+  "typography_color": "One grotesque family (Mona Sans). Title 48px/51.8px weight 600, tracking -1.44px, #ffffff. Eyebrow 14px/21px weight 600 #e8cc7a. Body #9fb2cf. Background is a vertical gradient from #0d416a to #071d32 at 42%. Selected region uses gold near #d2a238, idle regions a mid navy.",
+  "spacing": "Button 222x56px, radius 14px, padding 0 24px. Chips are small pills with a thin translucent border. A hairline separates the three closing figures.",
+  "motion": "The whole map settles from scale 0.96 and opacity 0 as it enters. City lights appear once in view: opacity 0 to 1 and scale 0.3 to 1 over 700ms, cubic-bezier(0.2,0.8,0.2,1). They then twinkle between opacity 0.35 and 0.95 over 2.6s. A short dash runs along the office line by stroke-dashoffset 0.07 to -1 in 2s. The office pin pings: scale 1 to 3.4 and opacity 0.9 to 0 every 2.2s. Regions change opacity over 300ms.",
+  "hover": "No hover change measured on the map. Button icons scale to about 1.14 and turn -6 degrees.",
+  "responsive": "At 390px the grid is one 350px column with 32px gap and 28px vertical padding, 1508px high in all. A dialog covers the phone capture, so the order of map and result was not seen; put the map after the select. Title falls to 32px/34.6px.",
+  "implementation": "Use an SVG map with one path per region and data keyed by region code. The native select is the source of truth; clicking a path sets the same state. Draw the office line as a quadratic path computed from two centroids and give it pathLength=1, so one dash animation fits every distance. The hard part is label placement: store a label anchor per region instead of using the bounding box centre.",
+  "customize": "Swap the map, regions, chip content and accent. Keep one filled region at a time, a visible select, and the result text beside the map; without the text the map is only decoration.",
+  "a11y_perf": "Keep the native select so keyboard and screen reader users have full access; mark the map as decorative or give paths names. Announce the result in a polite live region. Under reduced motion show lights at full opacity and stop the dash and ping. Simplify path data.",
+  "prompt": "Build a coverage section on a dark band with a vertical gradient from #0d416a to #071d32 at 42% height and 72px vertical padding. Inside a container of about 1216px, use two columns, 534px and 626px, with a 56px gap. Left: a 14px gold (#e8cc7a) eyebrow, a 48px/52px weight 600 white title with -1.44px tracking, one paragraph in #9fb2cf, a labelled native select of regions, and a result block: region name, one fact line, a small label and wrapped pill chips of the options available there. Close with a white 222x56px button, radius 14px, a hairline and three figures. Right: an SVG country map, one path per region, navy fills, spanning the full height of the left column. The chosen region fills gold and shows its name; an office pin sits at [HOME CITY] and a line connects it to the region. Clicking a region and changing the select set the same state. Animate small city lights in at scale 0.3 to 1 over 700ms, let them twinkle over 2.6s, run a dash along the line every 2s, and ping the pin every 2.2s. At 390px use one 350px column, 32px title, 28px section padding. With reduced motion, show the final state only.",
+  "checks": [
+   "Changing the select updates the filled region, the label and the chips together",
+   "Clicking a region changes the value of the select",
+   "At 390px the section is one 350px column with no sideways scroll",
+   "With reduced motion no part of the map loops"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "location-map-video-in-monitor-with-region-cards",
+  "name": "Export reach shown as a video map in a monitor frame beside region cards",
+  "category": "location-map",
+  "styles": [
+   "dark",
+   "luxury",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "hover",
+   "play-media"
+  ],
+  "animations": [
+   "video-loop",
+   "fade-up",
+   "pulse"
+  ],
+  "tech": [
+   "video",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "manufacturing",
+   "travel-logistics",
+   "automotive"
+  ],
+  "project_types": [
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "exporter with buyers on several continents",
+   "control-room look for coverage data"
+  ],
+  "avoid_when": "Avoid a \"live\" label when the picture is a recorded loop; say what it is. Avoid when you serve only one country.",
+  "purpose": "Gives a list of regions a strong picture without building an interactive map.",
+  "anatomy": "Centred head on a near-black violet gradient. Left: monitor frame with stand, dark world map video inside, a small status line, and two floating figure cards over its corners. Right: two by two region cards with a coloured top line, globe icon, region and countries; below them a strip of three figures.",
+  "layout": "Section 1440x831px with 88px padding. Monitor 613x404px; region cards in two columns beside it. Floating figure cards 102x72px and 142x72px.",
+  "typography_color": "Title Cormorant Garamond 54px/62.1px weight 700, white and gold to red gradient. Region name about 14px weight 600 white, countries 12px white at about 55 percent. Figures #c9a84c. Background #060608, #0e0b14, #08060a.",
+  "spacing": "Monitor has a thin gold-tinted border, shadow 0 30px 80px at 70 percent and an inner 20px shadow. Region cards about 12px radius with 1px border at 7 percent white.",
+  "motion": "The video loops. Blocks rise 32px and fade over 700ms.",
+  "hover": "Region cards rise 3px and lighten to 7 percent white in 300ms.",
+  "responsive": "At 390px the monitor is on top, region cards form two 175px columns with 12px gap, and the section is 1081px high.",
+  "implementation": "Muted, inline, looping video with a poster, played only while visible. Build frame and stand with CSS. Put all facts in HTML, so nothing depends on the video.",
+  "customize": "Regions, top-line colours and figures. Keep the monitor as the only heavy object.",
+  "a11y_perf": "The video is decorative: hide it, keep it below about 1.5MB and add a pause. For reduced motion show the poster. Country text at 55 percent opacity needs a contrast check.",
+  "prompt": "Build an export reach section on a dark diagonal gradient (#060608, #0e0b14, #08060a) with 88px vertical padding. Centre a gold 11px uppercase label, a 54px/62px serif title and one line of text. Below, set two columns in a 1216px container. Left: a monitor made in CSS, 613x404px, thin gold-tinted border, 14px radius, deep shadow, a small stand, and inside it a muted looping video or still of a dark world map with light points; at its lower left a small caption [EXPORT MAP]. Two small figure cards (about 102x72px and 142x72px) overlap the left and right edges of the monitor with [COUNTRIES] and [YEARS]. Right: four region cards in two columns with 12px gaps; each has a 2px top line in its own colour, a 28px globe icon, [REGION] at 14px weight 600 and a line of countries at 12px. Under them add one strip with three gold figures. Region cards rise 3px and lighten on hover in 300ms. At 390px put the monitor first at full width, then region cards in two 175px columns. Play the video only when visible, offer a pause and show the poster for reduced motion. All facts are HTML text.",
+  "checks": [
+   "All regions and figures are readable without the video",
+   "The video stops when it leaves the screen",
+   "At 390px region cards are in two columns without cut text",
+   "No label claims live data for a recorded loop"
+  ],
+  "sources": [
+   {
+    "site": "client-site-02",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "location-panel-live-clock-open-status-contact-rows",
+  "name": "Office panel with dark address side, live local clock and contact rows",
+  "category": "location-map",
+  "styles": [
+   "light",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "draw-svg",
+   "fade-up",
+   "stagger",
+   "pulse"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "coworking",
+   "home-services"
+  ],
+  "project_types": [
+   "agency-site",
+   "local-business",
+   "booking-service",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "visit us block on an about or contact page",
+   "service business that must show opening status"
+  ],
+  "avoid_when": "Avoid when visitors must see nearby streets; add a map link or a real map then.",
+  "purpose": "Proves the business is a real place and tells the visitor at once if someone will answer now.",
+  "anatomy": "Heading left, sentence right. Below one large rounded panel in two parts. Left part, dark grey with a faint tiled pattern: label with pin icon, address as big type, three smaller address lines, two buttons, coordinates in the lower corner. Right part, light: label \"right now in the city\", large time with a blinking colon and zone, an open or closed status chip with a dot, a time difference note, then three rows for email, call and chat with icon, label, value and arrow.",
+  "layout": "Panel spans the 1320px shell, about 487px high: left 769px (58%), right about 551px. Compact variant in a ruled strip: text left, address list of 469px and two buttons right, 422px high in total.",
+  "typography_color": "Address about 46px w700 #eceae4. Clock about 58px w680 #0b0f15 with tabular figures. Row labels Inter about 9.5px uppercase #5f6570, values 15px w600 #0b0f15. Status chip text about 12px on a pale orange or green tint.",
+  "spacing": "Panel radius about 18px, padding about 40px left and 32px right, rows about 49px with 1px rgba(11,15,21,0.1) lines. Buttons 42px high.",
+  "motion": "The colon drops to opacity 0.25 with a hard step each second. Icon lines are drawn over 2.2s cubic-bezier(0.65, 0, 0.35, 1). Rows fade and slide in over 0.6s cubic-bezier(0.16, 1, 0.3, 1) with a stagger.",
+  "hover": "Rows change background and shift their arrow over about 0.6s. Exact values were not measured.",
+  "responsive": "At 390px the two parts stack, dark part first, and the section grows to 1378px. Contact rows use the full width.",
+  "implementation": "Compute time with Intl.DateTimeFormat for the office zone and compare it with an opening-hours table to get status and next opening time. Render a neutral placeholder on the server and fill it on the client. Update each minute, not each second; CSS blinks the colon.",
+  "libraries": [],
+  "customize": "Address, zone, hours, channel order. Keep the dark and light split, and keep status next to the clock.",
+  "a11y_perf": "Put the address in an address element and link it to a maps app. Announce no clock changes. State the status in words, not only by dot colour. Stop the colon blink under reduced motion.",
+  "prompt": "Build an office section on paper #f2f0ea. Heading row: 53px/53px title at the left, short sentence in the last four of twelve columns. Below, one panel across the 1320px shell, 487px high, radius 18px, split 58 to 42. Left side: dark grey fill with a faint tiled line pattern, a small pin label, the street address at about 46px weight 700 in #eceae4, three smaller lines, a light \"Get directions\" button and a ghost \"Schedule a visit\" button, both 42px high, and coordinates at 11px in the lower right corner. Right side: fill #faf9f6, the label \"Right now in [city]\", the local time at about 58px in tabular figures with a colon that blinks each second in a hard step, the zone name, and a status chip with a dot that says \"Open now\" or \"Closed, opens tomorrow 9:00\". Below come three contact rows of about 49px with hairlines: icon tile, small label, value, arrow. Compute time and status from the office time zone and an hours table, on the client, once a minute. Rows enter with a 60ms stagger over 600ms cubic-bezier(.16,1,.3,1). At 390px stack the dark part above the light part. Under reduced motion the colon stays still.",
+  "checks": [
+   "Status is right for a visitor in another time zone",
+   "Status has text, not only a colour",
+   "Panel parts stack at 390px without sideways scroll",
+   "No hydration warning from the clock"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "location-region-map-highlight-partner-logo-grid",
+  "name": "Country map with one highlighted region beside a compact partner logo grid",
+  "category": "location-map",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "government",
+   "coworking",
+   "finance-lending",
+   "infrastructure"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "showing national reach through partners, branches or dealers",
+   "programmes that work with one partner per region"
+  ],
+  "avoid_when": "Avoid when there are fewer than about eight places, where a plain address list is clearer, and when the map has no link to the logos.",
+  "purpose": "Proves national coverage in one look and gives a reason to contact the network.",
+  "anatomy": "Left: flat grey region map with white borders and one region in an accent colour. Right: a light three-line statement whose key phrase is a serif italic, one short line, a gradient pill button, then a 5-column grid of round partner logos that ends with a dashed tag for the remaining count.",
+  "layout": "Two equal columns with a 16px gap in a 1440px section, 498px high. Logo grid: 5 columns of 50px, max width 380px, 12px row gap, 40px above. Map about 420px wide.",
+  "typography_color": "Statement 28px/42px weight 300 tracking 1.4px black, key phrase Cormorant Garamond italic bold. Map fill about #e5e5ea with white strokes, highlighted region a soft orange, about #f69c60. Button gradient cyan to green with white text.",
+  "spacing": "12px between logo rows. Button full radius, about 40px high. Tag for the rest: dashed 1px border, mint fill, italic text.",
+  "motion": "Static in the evidence. One region was orange in the capture; whether the highlight cycles was not captured. Logo cells carry a will-change transform hint, so some movement is likely.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 800px high, statement first; the logo grid keeps 5 columns of 50px with a 12px gap.",
+  "implementation": "Inline SVG with one path per region and a data-region id. Keep a list that maps regions to partners, and set the highlight from state so a logo and its region light together. Load a simplified path file (under 40KB) and keep strokes in screen pixels with vector-effect.",
+  "libraries": [],
+  "customize": "Accent, partners and button. Keep the map in one quiet grey and only one region lit at a time.",
+  "a11y_perf": "Give the SVG a title and a text list of covered regions. Do not rely on the accent alone. Lazy-load logos with fixed 50px boxes. Use the official boundary set required in the target country.",
+  "prompt": "Build a network section in two equal columns inside a 1200px container, 16px gap, about 500px high.\n\nLeft: an inline SVG map of {country}, about 420px wide, one path per region, fill #e5e5ea, 1px white borders. Exactly one region at a time has the accent fill #f69c60 with a 300ms colour transition.\n\nRight, stacked: a statement in a light grotesque, 28px/42px weight 300, letter-spacing 1.4px, broken over three to four short lines, with the key phrase in a bold serif italic; one line of 16px supporting text; a pill button 40px high with an arrow; then, 40px lower, a grid of partner logos: five columns of 50px, justify-content space-between, max-width 380px, 12px row gap. The last cell is a pill with a 1px dashed border, mint fill and the text \"and {n}+\" in serif italic.\n\nConnect the two halves: hovering or focusing a logo lights its region and shows the partner name in a small tooltip; hovering a region lifts the matching logo by 2px. When idle, step through regions every 2.5s, pause on hover and focus, and stop completely under reduced motion.\n\nAt 390px use one column: statement, button, logos, then the map at full width. Keep five logo columns. Add a visually hidden list of all regions with partner names.",
+  "checks": [
+   "Only one region is highlighted at any time",
+   "Every logo has a text alternative and a visible name on focus",
+   "At 390px the statement comes before the map",
+   "The automatic highlight stops under reduced motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "map-control-pill-stack-with-key-popover",
+  "name": "Vertical pill of map controls with a map key panel that explains each symbol",
+  "category": "location-map",
+  "styles": [
+   "minimal",
+   "light",
+   "technical"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "real-estate",
+   "travel-logistics",
+   "infrastructure",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "dashboard",
+   "internal-tool",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "custom-styled map whose colours and lines need a legend",
+   "floor plan or site plan viewer with zoom, reset and layers"
+  ],
+  "avoid_when": "Avoid the key when the map uses only one kind of marker; label the marker instead.",
+  "purpose": "Keeps camera controls in one reachable strip and gives the custom map a legend, data sources and gesture help in one place.",
+  "anatomy": "Pill stack of five icon buttons separated by hairlines: north, zoom in, zoom out, home view, key. The key button opens a dialog beside the stack: tracked title and close cross, seven rows of symbol plus label, then two small notes, one for data sources and limits, one for mouse and keyboard gestures.",
+  "layout": "Stack about 44px wide and 220px high, 16px from the right and bottom edges. Key panel 300x431px, bottom-aligned with the stack and placed about 12px to its left. Symbol column about 20px, label column fills the rest, rows about 29px apart.",
+  "typography_color": "Icons #0a0a0a on rgba(252,249,243,0.95); the north needle uses #bc6f45. Key title 11.5px caps weight 600 with wide tracking #6b6b6b. Row label about 13px weight 500 #0a0a0a. Notes about 12.5px/18px #6b6b6b. Symbols copy the map exactly: accent ring with dot, black numbered disc, accent line, grey road bar, dashed rail, a muted blue water swatch and a pale green ground swatch.",
+  "spacing": "Stack radius 100px, dividers 1px rgba(10,10,10,0.09). Panel radius 6px, padding about 18px, shadow 0 1px 2px rgba(10,10,10,0.06), 0 18px 44px -20px rgba(10,10,10,0.32).",
+  "motion": "The panel opens without animation. Buttons change scale, background and colour over 160ms cubic-bezier(0.25,1,0.5,1).",
+  "hover": "Control button: background #0a0a0a, icon #f7f6f2. The key button keeps that look while its panel is open.",
+  "responsive": "At 390px the stack moves to the top right under the header and keeps north, home and key only. Open the key as a sheet above the bottom panel so it does not cover both the map and the list.",
+  "implementation": "Use real buttons in a role=\"group\" with a label. Rotate the needle with the map bearing and let a click set bearing to 0. Use the popover API or a non-modal dialog for the key so the map can still be moved while it is open. Draw key symbols with the same CSS classes or SVG parts as the map markers, so they cannot drift apart.",
+  "libraries": [],
+  "customize": "Change icons, order and rows freely. Keep the active button inverted and the key next to its button. Never list a symbol the map does not show.",
+  "a11y_perf": "Each icon button needs a name such as \"Zoom in\"; the key button needs aria-expanded. Targets are 44px. Close with Escape and return focus to the button. Do not rely on colour alone: every swatch has text.",
+  "prompt": "Build map controls as one vertical pill at the bottom right of a map, 16px from both edges: five 44px icon buttons for north, zoom in, zoom out, reset view and key, split by 1px hairlines, radius 100px, background rgba(252,249,243,0.95), long soft shadow. The needle in the north button turns with the map and uses the accent colour. Hover: black background and cream icon in 160ms; the key button keeps that state while open. Key button opens a 300px wide non-modal panel to the left of the stack, bottom-aligned, radius 6px, about 18px padding: small tracked title [MAP KEY] and a close cross, then one row per symbol with a 20px symbol column and a 13px label. Draw the symbols with the same parts as the real markers: accent ring for [project], black numbered disc for [landmark], accent line for distance, grey bar for road, dashed bar for rail, blue and green swatches. End with two 12.5px grey notes: data sources and limits, then drag, turn, zoom and arrow-key help. Escape closes it and returns focus. On phones move the pill to the top right under the header, remove the zoom buttons and open the key as a sheet.",
+  "checks": [
+   "Every symbol in the key is identical to the one on the map",
+   "The key button reports its open state and stays inverted while open",
+   "The map can still be dragged while the key is open",
+   "At 390px the controls do not overlap the bottom sheet"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "visit-section-two-offset-clips-mini-route",
+  "name": "Visit section with two offset portrait clips and a three-stop route line",
+  "category": "location-map",
+  "styles": [
+   "photo-led",
+   "handcrafted",
+   "light"
+  ],
+  "interactions": [
+   "play-media",
+   "hover"
+  ],
+  "animations": [
+   "video-loop",
+   "float-loop"
+  ],
+  "tech": [
+   "css-grid",
+   "svg",
+   "video",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "home-services",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "local-business",
+   "booking-service",
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "showroom or studio visit by appointment",
+   "location block on a contact page without an embedded map"
+  ],
+  "avoid_when": "Avoid when people walk in without an appointment and need opening hours and an exact map first.",
+  "purpose": "Shows what a visit feels like and explains in three stops how to get one, while a link hands navigation to the map app.",
+  "anatomy": "Tinted band. Left: title, two sentences, address line with a pin, a gently waving dotted line with three outlined icon circles and labels, then a filled \"arrange\" button and a light \"open in maps\" button. Right: two portrait clips side by side, the second one lower, each with a small pause button in its lower right corner.",
+  "layout": "Band 1440 x 828px, padding 72px 0. Text column about 535px. Clips about 313 x 556px (9:16), about 24px apart, the second about 126px lower than the first.",
+  "typography_color": "Title General Sans 74.6px/73px 300, tracking -1.49px, #2b2420. Text 18px/28px 400. Address in #7a6758 with a #a07e48 pin. Buttons 15px 500: #f3f0ea on #2b2420, and #2b2420 on #f3f0ea. Band #e6ded2.",
+  "spacing": "Buttons 52px high, 24px side padding, about 12px apart. Radius 0 on clips and buttons.",
+  "motion": "The pin rests for most of a 3.2s loop, then hops 5px and 2px, cubic-bezier(0.23, 1, 0.32, 1). A round item photo of about 32px sits on the route; how it travels was not measured. Clips loop.",
+  "hover": "The filled button fills from below with a second colour.",
+  "responsive": "At 390px the band is 1035px high with a 40px/39px title and 68px vertical padding; the parts stack.",
+  "implementation": "Two-column grid; give the second clip a top margin instead of a transform so the section grows with it. Use an ordered list for the stops and one SVG path behind it. Link to the map by address instead of embedding it, which saves a third-party script.",
+  "libraries": [],
+  "customize": "Clips, stops and labels are free. Keep the vertical offset, equal clip sizes and one filled button.",
+  "a11y_perf": "Every clip needs its own named pause button, muted, playsinline and a poster. Load clips only near the viewport. Write the address in an address element. Stop pin and clips under reduced motion.",
+  "prompt": "Build a \"visit us\" section, 828px high at 1440px, background #e6ded2, padding 72px 46px, two columns. Left, 535px wide: title [Visit the place] at 75px/73px weight 300, tracking -1.5px, #2b2420; two sentences at 18px/28px that say how to arrange a visit; an address line in #7a6758 with a small #a07e48 pin; then an ordered list of three stops on a dotted SVG line that waves gently: outlined 34px circles with icons and 14px labels ([Message us], [Come to the studio], [Choose]). Below it two 52px buttons, 12px apart, radius 0: \"Arrange a visit\" filled #2b2420 with #f3f0ea text and \"Open in maps\" in #f3f0ea. Right: two portrait clips, each 313 x 556px, 24px apart, no radius, the second 126px lower than the first. Each is muted, loops, has a poster and a 36px square pause button in the lower right corner. The pin hops once per 3.2s loop: still until 72 percent, up 5px at 80, down at 88, up 2px at 93. At 390px stack title, text, route, buttons and clips; keep the clips side by side with a small offset and set the title to 40px/39px. Under reduced motion show posters and a still pin.",
+  "checks": [
+   "Both clips have equal size and the second starts lower",
+   "Each clip can be paused by keyboard",
+   "The map link opens the address without an embedded map",
+   "At 390px route labels do not overlap"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "widget-timezone-ribbon-working-hours-slider",
+  "name": "World time ribbon with a working-hours band and a day slider",
+  "category": "location-map",
+  "styles": [
+   "minimal"
+  ],
+  "interactions": [
+   "range-slider"
+  ],
+  "animations": [
+   "slide",
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "html-native",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "teams that serve several time zones",
+   "about page for a remote or offshore company",
+   "scheduling tools"
+  ],
+  "avoid_when": "Avoid when all customers share one zone.",
+  "purpose": "Shows in one line which customers are awake now, better than a list of clocks.",
+  "anatomy": "Heading and one line that names the home dot. A long pale ribbon with city dots placed by time offset, labels alternately above and below with name and live time. An accent band marks working hours. Under it a slider \"move through the day\" and a \"now\" button, then three contact links.",
+  "layout": "Section 1440 by 720px. Ribbon about 1360 by 64px. Nine dots of 14px.",
+  "typography_color": "Heading 58.24px/61.15px. Labels 15px, time in grey. Ribbon #f4f4f2, band #f2d32e, home dot #241e20, awake dots #1fa855.",
+  "spacing": "Section padding 115.2px 0. Ribbon radius 999px. Dots have a 4px white ring.",
+  "motion": "Dots scale from 0.6 and labels slide 18px into place on entry in 500ms cubic-bezier(0.22, 1, 0.36, 1); dot colour changes in 500ms when a city enters the band.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 637px high. Use fewer cities or let the ribbon scroll, since nine labels do not fit in 350px.",
+  "implementation": "Place each city at its UTC offset over 24 hours. Move the band with the chosen time and wrap it with a second copy at the edge. Use Intl.DateTimeFormat with time zone names so daylight saving is right.",
+  "libraries": [],
+  "customize": "Change cities, hours and home. Keep labels alternating to prevent collisions.",
+  "a11y_perf": "Give the slider a value text with the home time. List the cities and times as text. Do not show open state by colour alone.",
+  "prompt": "Build a time zone ribbon. Under a 58px heading and one 19px sentence that explains the marks, draw a horizontal pill, 1360 by 64px, #f4f4f2. It stands for 24 hours of zones. Place nine cities as 14px dots with 4px white rings at the position of their UTC offset. Labels show city and local time at 15px, alternating above and below the ribbon. The home office dot is ink and has its own label. An accent band, #f2d32e, covers the part of the world where it is now between 9 and 18 local time; it wraps round the edge when needed. Dots inside the band turn green over 500ms. Under the ribbon put a native range slider labelled \"Move through the day\" that shifts the time in 15 minute steps, and a \"Now\" button that returns to the live time. All labels update while dragging. On entry dots scale from 0.6 and labels slide 18px in 500ms with cubic-bezier(0.22, 1, 0.36, 1). Use the Intl API with real zone names. At 390px show five cities or allow the ribbon to scroll inside its own box. Provide the same cities and times as a hidden text list.",
+  "checks": [
+   "Times match the real zones, including daylight saving",
+   "The band wraps at the ribbon edge",
+   "Now returns to live time",
+   "At 390px labels do not overlap"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ }
+]

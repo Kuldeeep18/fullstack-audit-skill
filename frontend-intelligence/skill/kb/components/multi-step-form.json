@@ -1,0 +1,839 @@
+[
+ {
+  "id": "checkout-stepper-cart-sticky-order-summary",
+  "name": "Subscription checkout with circle stepper and sticky order summary",
+  "category": "multi-step-form",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "multi-step",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "bootstrap",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "finance-lending",
+   "developer-tools"
+  ],
+  "project_types": [
+   "dashboard",
+   "ecommerce",
+   "internal-tool",
+   "erp"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "plan purchase inside a console",
+   "three-step order: cart, address, confirm"
+  ],
+  "avoid_when": "Avoid for a single confirmation; one summary card with a pay button is enough.",
+  "purpose": "Breaks a plan purchase into three calm steps while the amount to pay stays in view.",
+  "anatomy": "Page title and one line. Left: a card with three numbered circles and labels; below it a panel with a navy header (step title, instruction), a 2 by 2 grid of read-only value tiles and a continue button at right. Right: sticky summary with a teal header (small label, title, item count pill), price lines, a rule, the total, and a grey box with a shield icon and a security line.",
+  "layout": "Two columns, 912px and 456px including 12px side gutters, in a 1368px row. Tiles 408px wide, 94px tall, two per row with 24px gaps. Summary sticks 80px from the top.",
+  "typography_color": "System UI. Page title 23px 500 #212529. Step label 16px 500. Tile label 14px #6c757d, value 23px 500 #212529, amount in #063b5e. Header fills #063b5e with white text and #75cfcc with navy text. Active circle #063b5e with white, others #75cfcc with navy.",
+  "spacing": "Cards 16px radius; stepper shadow 10px 5px 30px rgba(15,23,42,0.4), panels 0 16px 48px rgba(0,0,0,0.176). Circles about 60px. Tiles 16px radius, 1px solid #dee2e6, about 16px padding. Button 164 by 38px, 6px 48px, fully rounded, 1px solid #063b5e.",
+  "motion": "Element transitions run 300ms ease. A 500ms ease fade plays once on a warning message inside the panel; the change from step to step was not captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px columns stack: steps stay three across with wrapping labels, tiles are one per row, the summary (436px tall) follows below. Total page height 1673px.",
+  "implementation": "Hold the step in the URL so back works. Keep all steps in one form and validate per step. On phones show the total in a slim bar pinned to the bottom. Format money with Intl.NumberFormat; the source prints a broken currency sign from a text-encoding error.",
+  "libraries": [],
+  "customize": "Safe: two brand colours, three or four steps. Keep the summary visible on every step and one primary button per step.",
+  "a11y_perf": "Mark the current step with aria-current=\"step\" and move focus to the step title on change. Lighter, neutral shadows are safer than the 40% slate one. White on #75cfcc is 1.82:1, so the small label there must be navy.",
+  "prompt": "Build a three-step plan checkout, 1344px wide content on a pale canvas, two columns at two thirds and one third with a 24px gap. Left top: a white card, 16px radius, with an ordered stepper: three 60px circles spaced evenly, number inside, 16px medium label below. Current circle navy #063b5e with white, upcoming teal #75cfcc with navy text, done circles show a tick. Left below: a panel with a navy header (23px title, 16px instruction, white text) and a white body with 24px padding. Step one shows a 2 by 2 grid of read-only tiles, 94px tall, 16px radius, 1px #dee2e6 border, a 14px grey label over a 23px medium value. Step two holds the billing address form; step three a review. A pill button at bottom right continues; a text button goes back. Right: a summary card sticky 80px from the top with a teal header (navy text, item count pill), lines for plan and tax, a rule, a 23px total, and a grey box with a shield icon and a security note. Fade steps over 300ms. At 390px stack the columns, tiles one per row, and pin a slim bar with the total and the continue button. Store the step in the URL, validate each step, move focus to the new title, and format currency with the platform formatter.",
+  "checks": [
+   "The summary stays visible while scrolling the left column at 1440px",
+   "Back returns to the previous step with values kept",
+   "Currency symbols render correctly",
+   "The current step is exposed with aria-current",
+   "At 390px tiles are one per row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/accounts/gst/gstbilling.html",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "contact-hero-stepped-brief-form",
+  "name": "Contact hero with a one-question-at-a-time project form",
+  "category": "multi-step-form",
+  "styles": [
+   "minimal",
+   "technical",
+   "corporate"
+  ],
+  "interactions": [
+   "multi-step",
+   "form-input",
+   "keyboard",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade-up",
+   "color-shift",
+   "float-loop"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general",
+   "home-services"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "booking-service",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "project enquiry with three to five answers",
+   "lead form that must feel short"
+  ],
+  "avoid_when": "Avoid for two-field forms, or for users who want to send free text at once; offer email beside it.",
+  "purpose": "Lowers the effort of an enquiry: the first step is one tap, and contact data comes last.",
+  "anatomy": "Left: status line with a dot, headline over four short lines with the last word in accent, paragraph, and the direct contact rows. Right: a rounded form card with a step counter \"01 / 04\" and four progress bars, a large question, six option tiles with icon and name, and a footer with a key hint \"press enter\" and a next button. Two or three soft colour glows drift behind.",
+  "layout": "Form card about 700px wide at the right of the 1320px shell, left column 527px. Options: three columns of 218px, 64px high, 10px gap. Hero 1212px high with 237.6px of bottom space.",
+  "typography_color": "Headline Mona Sans 72px/68.4px w760 -3.24px. Question about 30px w700. Option text 15.2px w560 to w600. Labels Inter 11.2px uppercase. Captured with dark theme colours: option fill #0a1c33, text #f5f9fe, line rgba(205,228,255,0.26), accent #2bcbdc and #74e4f0.",
+  "spacing": "Option padding 12px 14px, radius 14px, inset 1px line. Card radius about 22px, shadow 0 40px 90px -40px rgba(0,0,0,0.9). Main button 52px high.",
+  "motion": "Option colours, ring and transform change over 0.4s cubic-bezier(0.16, 1, 0.3, 1). Glows drift by (-60px, 40px) and scale to 1.12 in 18, 22 and 26s ease-in-out. Headline lines rise in masks over 1.25s. The change between steps was not captured; slide 24px with a fade over 0.3s.",
+  "hover": "An option gets a solid 1px ring in the text colour.",
+  "responsive": "At 390px the text and contact rows come first, then the form. Options are two columns of 148px and the hero is 1541px high. The sticky chat button covered the step counter in the capture; hide it while the form is on screen.",
+  "implementation": "One form element with fieldsets; only the current one is shown. Keep all answers in state and in sessionStorage. Move on after a single choice, by the button or by Enter. Validate per step, send once at the end, and also send a partial lead only with consent. Focus goes to the legend of the new step.",
+  "libraries": [],
+  "customize": "Questions (3 to 5), options and accent. Keep the one-tap first question, the progress bars and the back control.",
+  "a11y_perf": "Options are radio inputs with visible labels. Announce \"step 2 of 4\". Errors in text next to the field. Glows are decoration and stop under reduced motion.",
+  "prompt": "Build a contact hero in a 1320px shell with two parts. Left, 527px: a status line with a small dot, a headline at 72px/68px weight 760 with -3.2px tracking and the last word in accent, one paragraph, and direct contact rows. Right, about 700px: a form card with 22px radius, 1px light line and a large soft shadow. Card head: \"01 / 04\" in accent at 11px and four 3px progress bars that fill step by step. Then one question at about 30px weight 700. Step 1 shows six options in three columns of 218px, 64px high, 10px gaps, 14px radius, icon left, 15.2px weight 560 label; they are radio inputs. Hover shows a full 1px ring; the chosen option gets an accent tint and ring over 400ms cubic-bezier(.16,1,.3,1). Steps 2 and 3 ask for time and budget or scope, step 4 asks for name, email, phone (optional) and message. The footer has a back link, a \"press Enter\" hint and a 52px next button. A new step slides in 24px with a fade over 300ms, and focus moves to its title. Validate per step, keep answers when going back, send once at the end and show a clear success state. At 390px put the form after the text with two option columns. Under reduced motion switch steps at once.",
+  "checks": [
+   "Answers stay when the user goes back",
+   "The form works with the keyboard only",
+   "Focus moves to the new step title",
+   "Options are two columns at 390px",
+   "No floating button covers the form"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-eligibility-icon-stepper-one-question",
+  "name": "One-question-per-screen eligibility check with an icon stepper",
+  "category": "multi-step-form",
+  "styles": [
+   "minimal",
+   "light"
+  ],
+  "interactions": [
+   "multi-step",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "mobile-app",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four to six quick questions before showing matching options",
+   "phone-first qualification flows"
+  ],
+  "avoid_when": "Avoid a stepper with icons only when the steps are not obvious; add labels. Avoid a lead popup over the questionnaire, which happened on the source.",
+  "purpose": "Lowers the effort of a complex eligibility rule set to one tap per screen.",
+  "anatomy": "Row of four round step icons joined by lines, centred question, one-line help, option cards, then back and next buttons on the two sides.",
+  "layout": "Column 704px wide, centred, in a section with 96px padding, 688px high in total. Options in 2 columns of 344px with a 16px gap, 68px high; the fifth option sits alone at the left.",
+  "typography_color": "Question Sora 24px/32px weight 700 #121212. Help DM Sans 16px/24px #2b2b2b. Option text 16px weight 600. Active step: 48px circle with a yellow-to-gold gradient and dark icon; others #f1f5f9 with a slate icon.",
+  "spacing": "Options 20px padding, 12px radius, 2px #e5e7eb border. Buttons 118 x 52px, 12px 24px padding, 12px radius; back has a 2px #d4af37 border, next has the gold gradient. Lines 4px high in #e2e8f0.",
+  "motion": "Static between steps in the evidence. Options transition over 150ms, buttons over 300ms.",
+  "hover": "Option border colour changes over 150ms; colour not captured.",
+  "responsive": "At 390px options are one column of 358px with a 16px gap; section padding 64px 0 and height 824px. Buttons stay side by side.",
+  "implementation": "Radio inputs in a fieldset; the visible card is the label. Move on automatically after a choice only if a back button is always there. Keep the step in the URL so the phone back gesture works. The rule engine is a table of options with allowed answers.",
+  "libraries": [],
+  "customize": "Accent, icons and number of steps up to six. Keep a single question per screen and the same option size on all steps.",
+  "a11y_perf": "Give the stepper text such as step 1 of 4. Focus the question after each change. The gold border on white is a weak edge at rest; use a darker gold for text on the back button.",
+  "prompt": "Build an eligibility questionnaire that shows one question at a time. Centred column, 704px wide, 96px section padding.\n\nTop: a stepper with four 48px circles joined by 4px lines (#e2e8f0). The active circle has a gradient from #ffd700 to #b8860b with a dark icon; finished circles show a check and their line fills with the accent; future ones are #f1f5f9 with a slate icon. Under each circle add a 12px label.\n\nThen the question, centred: h2 24px/32px weight 700 #121212 and one help line 16px/24px #2b2b2b. Options are radio cards in two columns, 16px gap, 68px high, 20px padding, 12px radius, 2px #e5e7eb border, 16px weight 600 text. Selected: 2px accent border, 8% accent fill and a check at the right. With an odd number of options let the last one span both columns.\n\nFooter row: \"{Back}\" outlined at the left (52px high, 24px side padding, 12px radius, hidden on step one) and \"{Next}\" filled at the right, disabled until a choice is made with a clear message if pressed.\n\nSteps: {type}, {stage or turnover}, {purpose}, {applicant category}. The result screen lists matching options as cards with name, limit and reason, and only then offers contact.\n\nTransitions: 200ms fade and 12px slide in the direction of travel; none under reduced motion. At 390px use one column of options at full width, 64px padding, and sticky footer buttons. Keep the step and answers in the URL query so Back works, and move focus to the question on each step.",
+  "checks": [
+   "The browser Back button returns to the previous question with its answer kept",
+   "Each step can be completed with the keyboard only",
+   "No popup opens while the form is in use",
+   "At 390px options are one column with 68px high targets"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ],
+  "recipe": "multi-step-form.html"
+ },
+ {
+  "id": "form-mail-composer-answers-write-the-letter",
+  "name": "Contact form as a mail window where short answers write the letter",
+  "category": "multi-step-form",
+  "styles": [
+   "bold-color",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "form-input",
+   "multi-step"
+  ],
+  "animations": [
+   "slide",
+   "crossfade",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "sales contact with six to eight answers",
+   "replacing an empty message box"
+  ],
+  "avoid_when": "Avoid for support requests, where people need to describe a problem freely.",
+  "purpose": "Saves people from writing a message and shows exactly what will be sent.",
+  "anatomy": "Pink field. Title left, two-line text right. A wide white mail window with a title bar. Left half: four-part progress bar with names (who, what, about, send), the question of the step as a heading, its fields, and a next button at the lower right. Right half: to, from, subject and the letter with hatched gaps that fill in with the answers.",
+  "layout": "Section 1440 by 906px. Window about 1320px wide and 615px high, split at 50 percent. Letter column 585px with 13.6px line gaps.",
+  "typography_color": "Title 80.16px/79.36px weight 600, tracking -3.61px. Step heading about 36px weight 600. Labels 16px weight 600. Letter 17px. Mail rows 15px. Ground #fd42ab.",
+  "spacing": "Section padding 99px 0 80px. Window radius 22px. Fields about 50px high, ground #f2f3f8, 1px #5a5f7f inset line, radius 12px. Button 144 by 52px.",
+  "motion": "Field ground and line change in 160ms. Progress parts change in 200ms.",
+  "hover": "The button shows a thin white strip that rises to about 5px from its lower edge.",
+  "responsive": "At 390px one column of 328px, title 40px/39.6px; section 911px high, letter below the questions.",
+  "implementation": "Write the letter as a template with named gaps and render from the form state. Validate by step. Move focus to the step heading. Send plain fields to the server and rebuild the letter there.",
+  "libraries": [],
+  "customize": "Change questions and letter. Keep at most four steps and the letter in full view.",
+  "a11y_perf": "The letter is a preview: do not read it aloud on each key. Progress needs text \"step 2 of 4\". Back must keep answers.",
+  "prompt": "Build a contact page section on flat #fd42ab. Top row: an 80px title, weight 600, tracking -0.045em, at the left and a 20px two-line text at the right. Below it a white mail window, 1320px wide and 615px high, radius 22px, soft shadow, with a slim grey title bar \"New message\". Split it in half with a 1px line. The left half is the form: a progress row of four bars with names, done ones solid and the rest hatched; a 36px question such as \"Who is it from?\"; two or three fields with 16px labels, 50px high, ground #f2f3f8, 1px grey line, radius 12px; and a 52px dark pill \"Next\" at the lower right, with a \"Back\" link from step two on. The right half is the letter: rows for to, from and subject with thin rules, then six short sentences at 17px. Each unknown part is a hatched pill the size of a word. When a field is filled, its gap in the letter is replaced by the answer in weight 600. Step four shows the consent and a \"Send\" button. Fields change colour in 160ms. After sending, the letter folds away and a short confirmation with the reply time appears. At 390px use one column, the questions first and the letter below.",
+  "checks": [
+   "Each answer appears in the right place in the letter",
+   "Back keeps all answers",
+   "The current step is given as text",
+   "At 390px questions come before the letter"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "form-matching-wizard-live-pool-sidebar",
+  "name": "Matching wizard with a live match counter and a summary card that fills as you answer",
+  "category": "multi-step-form",
+  "styles": [
+   "soft-gradient",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "multi-step",
+   "form-input",
+   "click-toggle"
+  ],
+  "animations": [
+   "pulse"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "government",
+   "coworking",
+   "jobs-hr",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "booking-service",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "matching founders to incubators, patients to clinics or candidates to roles",
+   "long briefs that need motivation to finish"
+  ],
+  "avoid_when": "Avoid when the pool is small or the count does not react to answers; a fixed number looks fake.",
+  "purpose": "Shows progress as a shrinking pool of real matches, so each answer feels useful.",
+  "anatomy": "Left, sticky: gradient tag, headline with a green last word, text, summary card with a live count pill and three rows that show the current answers, privacy line. Right: tall form card with step pills and match count, progress bar, step title, sample chips, two optional fields, three choice cards, text area with a minimum count, select, four stage cards, black next button.",
+  "layout": "Section with radial mint background, 1138px high, padding 128px 0 96px. Left column about 425px, form card about 692px, block centred. Stage cards: 4 columns of 149px, 10px gap, 81px high. Left column sticky at top 112px.",
+  "typography_color": "Headline Inter 44px/49.3px weight 800 tracking -1.1px #0a0a0a with #047857 for the last word. Text 16px/26px #4b5563. Active step pill white on #047857. Selected card #ecfdf5 with a #047857 border and check. Button #0a0a0a, white text, full radius.",
+  "spacing": "Form card 24px radius, 32px padding, light green shadow. Choice cards 12px padding, 12px radius, 1.5px #d1d5db border. Step pills 24px high, 4px 12px padding. Summary card 16px radius.",
+  "motion": "The 8px dot in the count pill pulses: opacity loop of 2s cubic-bezier(0.4, 0, 0.6, 1). Cards transition over 150ms, the bar over 300ms.",
+  "hover": "Choice cards change border colour over 150ms.",
+  "responsive": "The phone layout stacks headline, summary and form (page 4,243px high). Choice and stage cards need one or two columns at 390px.",
+  "implementation": "Keep answers in one store that both the summary and the counter read. Recount on the client if the pool is a few hundred items, or debounce an API call. Validate each step. Sample chips fill the form with example data, which teaches the expected detail. Save a draft in local storage. Only the last step sends data.",
+  "libraries": [],
+  "customize": "Steps, pool wording and sample chips. Keep the counter honest and visible in the form header.",
+  "a11y_perf": "Announce the match count at most once per second. Choice cards are radios in a fieldset. Mark optional fields in the label. Pause the pulse under reduced motion.",
+  "prompt": "Build a three-step matching form. Section background: radial gradient from #dff6ee at the top left through #f2fbf7 to white, padding 128px top and 96px bottom. Two columns centred: left 425px (sticky at top 112px), right 692px, 40px gap.\n\nLeft: gradient tag, h1 Inter 44px/49px weight 800 tracking -1.1px #0a0a0a with the last word #047857, paragraph 16px/26px #4b5563, and a white summary card (16px radius, 1px border, 20px padding). Card header: uppercase 12px weight 700 label and a pill with an 8px green dot and \"{n} matches\". Under it three rows, each with an icon, a label and the current answer in weight 700 (\"Not entered yet\" until filled), then a line saying nothing is shared without consent.\n\nRight: white form card, 24px radius, 32px padding. Header row: three step pills (24px high, active white on #047857) and the live match count; a 5px progress bar. Step one: title 24px weight 700, sample chips that prefill the form, two optional text fields, three radio cards in a row, a text area with \"0 / 40 characters minimum\", a select, four small stage cards (149 x 81px, 10px gap), and a black pill button \"{Continue}\" at the lower right.\n\nSelected card: #ecfdf5 fill, 1.5px #047857 border, check icon, 150ms. The dot pulses over 2s. Recount after each answer and announce it politely.\n\nAt 390px stack everything, put the summary card after the headline in a compact form, use one column for radio cards and two for stage cards, and a full-width button. Keep drafts in local storage. Stop the pulse under reduced motion.",
+  "checks": [
+   "The match count changes when an answer narrows the pool",
+   "The summary card mirrors every answer",
+   "Optional fields are marked and never block the next step",
+   "Reloading restores the draft"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/find-your-incubator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "picker-mobile-radio-cards-sticky-continue",
+  "name": "Mobile single-choice list with icon cards, group labels and a fixed continue button",
+  "category": "multi-step-form",
+  "styles": [
+   "minimal",
+   "monochrome",
+   "light"
+  ],
+  "interactions": [
+   "form-input",
+   "multi-step",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "home-services",
+   "roadside-auto",
+   "jobs-hr",
+   "finance-lending",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "mobile-app",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "choosing a trade, role or service during sign-up",
+   "one-question onboarding steps on a phone",
+   "plan or delivery choice with short explanations"
+  ],
+  "avoid_when": "Avoid for more than about 25 options without a search field, or when several answers are allowed; then use check boxes and show a count on the button.",
+  "purpose": "Makes one choice easy with a thumb: every option explains itself, and the next step is always in reach.",
+  "anatomy": "Fixed top bar with back arrow and the question as title. Scrolling list with small caps group labels and cards. Card: square icon tile, name, one plain sentence, radio ring at the right. Fixed bottom bar with one full-width button. The chosen card has a dark border, an inverted icon tile and a filled ring.",
+  "layout": "The image is 706px wide; values here are scaled to a 390px phone. Side margins about 20px, cards about 350px wide and 95px tall with two lines of help or about 76px with one line, 13px apart. Top bar about 52px, bottom bar about 76px with a button about 51px tall.",
+  "typography_color": "Humanist sans close to Noto Sans. Bar title about 16px semibold, option name about 16px semibold #161616, help about 13.5px/19px #5c5a54, group label about 11.5px caps with wide tracking #6b6860. Page about #f7f6f1, cards #ffffff, border #e4e4de, icon tile about #f0efe8, selected and button #121212, ring #c6c6c0.",
+  "spacing": "Card radius about 16px, inner padding about 17px, icon tile about 40px with radius about 9px, 12px between tile and text. Ring about 22px with a 12px dot. Selected border about 1.5px. Button radius about 12px. About 26px above a group label.",
+  "motion": "Static in the capture. Suggested: border, tile and ring change colour over 120ms; nothing changes size.",
+  "hover": "Touch screen; no hover. Suggested pressed state: card fill #faf9f5.",
+  "responsive": "Built for phones; the capture scales to 390px. Suggested from 768px: two columns inside a 720px container, with the button at the end of the list instead of fixed.",
+  "implementation": "Use a fieldset with the question as legend and real radio inputs; the whole card is the label. Style the checked state with :has(input:checked). Draw the border with an inset box-shadow so 1px to 1.5px does not move text. Fix the bottom bar with env(safe-area-inset-bottom) padding and give the list the same bottom padding, so the last card is not hidden. Keep the chosen value in the URL or store so the back button does not lose it.",
+  "libraries": [],
+  "customize": "Icons, groups and wording are free. Keep the one-sentence help, the ring at the right and one button. Accent can replace black if it passes contrast.",
+  "a11y_perf": "Radio semantics give arrow keys and \"3 of 24\" for free. State is shown by ring, border and tile, so it does not depend on colour. If the button is disabled before a choice, say why when it is pressed. Allow text to grow to 200% by letting card height follow the content.",
+  "prompt": "Build a one-question phone screen for a sign-up flow. Page #f7f6f1. Fixed top bar, 52px tall, 1px bottom rule #e4e4de, back arrow with a 44px target and the question as a 16px semibold title. List with 20px side margins. Group label: 11.5px caps, tracking 0.08em, #6b6860, 26px above and 10px below. Option card: white, radius 16px, 1px border #e4e4de, padding 17px, 13px apart; 40px icon tile with radius 9px in #f0efe8 and a 20px line icon; name 16px semibold #161616; one help sentence 13.5px/19px #5c5a54; 22px ring #c6c6c0 at the right, centred. Selected: 1.5px border #121212 drawn as an inset shadow, icon tile #121212 with a white icon, ring dark with a 12px dot; colours change over 120ms and nothing shifts. The whole card is the label of a real radio input inside a fieldset. Fixed bottom bar: white, 1px top rule, 12px by 20px padding plus the safe area inset, one full-width button 51px tall, #121212, radius 12px, white 16px semibold label. Give the list enough bottom padding to clear the bar. If nothing is chosen, pressing the button shows a short text error above it. Over 25 options add a search field under the title. From 768px show two columns in a 720px container and place the button after the list.",
+  "checks": [
+   "The last option is fully visible above the fixed button",
+   "Selecting an option does not move any text",
+   "Arrow keys move between options",
+   "At 200% text size no text is cut",
+   "Going back and forward keeps the choice"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:field-service-partner-app",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "quiz-three-questions-plan-finder-option-cards",
+  "name": "Three-question plan finder with large option cards and progress",
+  "category": "multi-step-form",
+  "styles": [
+   "light",
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "multi-step",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "help people choose between three plans",
+   "self-assessment that ends in one recommendation",
+   "qualification without asking for contact data"
+  ],
+  "avoid_when": "Avoid when every answer leads to the same plan, or when an email address is required to see the result.",
+  "purpose": "Replaces a feature table with three plain questions about the visitor's day and ends with the smallest plan that fits.",
+  "anatomy": "Two columns. Left: caps eyebrow, headline, short text, and either three ticks (no contact details, real price, you decide) or a progress line with \"question 1 of 3\". Right: a card with step text and progress, the question, a hint line, three full-width option cards, and a footer with back at the left and next at the right. An option has a radio ring, a bold first-person sentence and one line that explains it. Next stays pale until a choice is made.",
+  "layout": "Home version: 1280px container, card about 740px, options 694 x 86px. Page version: 1180px container, card about 650px, options 577 x 75px. Card in the page version starts level with the headline.",
+  "typography_color": "Headline Poppins 44px/48px (home) or 62px/65px (page) 800 #0b132a. Question about 24 to 30px 800. Option title 14 to 15px 700 #0b132a, line 13 to 14px #3a4560. Step text 12px 700 caps #a4520a. Progress fill #f38b26 on #e7eaf2. Next button #f38b26, disabled at about 50% opacity.",
+  "spacing": "Options 10 to 11px apart, padding 17px 18px with radius 14px and a 1px #e1d6c8 line, or padding 15px, radius 13px and a 2px ink line. Card radius about 24px, border 2px #0b132a; page version with the shadow 6px 6px 0.",
+  "motion": "The progress line changes its width over 220ms ease.",
+  "hover": "Options get an orange line #fba957; on the home page they also rise 1px, on the page version they take the fill #fff4ea.",
+  "responsive": "At 390px one column. Card inner width about 298 to 318px, headline 28px or 43px, sections 1062px and 1025px tall.",
+  "implementation": "Keep answers in one object and compute the result with a small table, not with nested conditions. Options are radio inputs in a fieldset; the whole card is the label. Move focus to the new question after each step and keep answers when going back. Store nothing on a server and say so.",
+  "libraries": [],
+  "customize": "Change questions and plans. Keep three questions, three options and first-person wording.",
+  "a11y_perf": "Say \"question 2 of 3\" in text, not by line width only. A disabled next button should explain itself; show \"choose one answer\" when pressed. Reserve the height of the tallest question to avoid a jump.",
+  "prompt": "Build a three-step plan finder. Two columns in 1180px. Left, 430px: caps eyebrow, headline at 62px/65px weight 800, 17.5px/28px text, a 6px progress line with an orange fill on a pale track and the text \"Question 1 of 3\". Right, 650px: a white card, radius 24px, 2px #0b132a border, hard shadow 6px 6px 0 #0b132a, padding 36px. In the card: 12px caps topic in burnt orange, the question at 24px weight 800, one hint line, then three option cards of 577 x 75px, 10px apart, 2px ink border, radius 13px, each with a 20px radio ring, a bold first-person answer and one explaining line. Hover: orange border and #fff4ea fill. Chosen: filled ring and tinted card. Footer: [Back] as a text button at the left, [Next question] as an orange pill at the right, half transparent until an answer is chosen. The progress line grows over 220ms ease. After step three show one recommended plan with price, two reasons taken from the answers and a link; do not ask for an email. At 390px use one column with the headline at 43px/45px. Use radio inputs in a fieldset and move focus to each new question.",
+  "checks": [
+   "Going back keeps earlier answers",
+   "The result names one plan and the reasons",
+   "Options can be chosen with arrow keys",
+   "The card height does not jump between questions"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt/assessment",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "stepped-lead-form-card-segments",
+  "name": "Three-step lead form card with segment bars and icon fields",
+  "category": "multi-step-form",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "multi-step",
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "js-vanilla",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "booking-service",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "demo booking with qualification questions",
+   "lead form in a split hero"
+  ],
+  "avoid_when": "Avoid for fewer than five fields; steps then add clicks without lowering effort.",
+  "purpose": "Asks for more than a short form could, but shows only six fields and a clear end point.",
+  "anatomy": "White card: title left and \"Step 1 of 3\" right, three thin segment bars, a question as sub-heading, fields with an icon and a thin vertical rule, then a text button to go back and a filled button to continue. A privacy note with an icon sits below the card.",
+  "layout": "Card about 460px wide and 470px high. Field grid: two 197px columns with a 16px gap; phone and email span both (410px). Fields 50px high. Back 66x50px, continue about 150x50px.",
+  "typography_color": "Title about 24px weight 600 #051441. Step label 12px/18px weight 600, 0.6px tracking, uppercase #40475b. Sub-heading about 17px weight 600. Field text 14px #40475b, placeholder at 75% opacity. Button white on #0036d9.",
+  "spacing": "Card radius 8px, padding about 25px, shadow 0 5px 30px #e4e7f2. Fields radius 6px, border 1px #d9e0ee, focused border #0036d9. Segments 3px high with small gaps.",
+  "motion": "Field border and shadow change over 150ms ease-in-out; option buttons 120ms ease; navigation buttons 150ms ease.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the grid becomes one column of 326px with a 16px gap; the hero that holds the card grows to about 1317 to 1403px.",
+  "implementation": "One form element with a fieldset per step; hide inactive steps with hidden and validate only the visible one. Save answers in sessionStorage so a refresh does not lose them. Keep card height fixed to the tallest step. The hard part is focus: after each change move it to the new step heading.",
+  "libraries": [],
+  "customize": "Step count (2 to 4), icons and fields are free. Keep easy questions first and the step count visible.",
+  "a11y_perf": "Add visible or floating labels; the source leans on placeholders. Hide or disable Back on step one, where the source still shows it. Announce \"Step 2 of 3\" in a live region.",
+  "prompt": "Build a three-step lead form in a white card, 460px wide, radius 8px, padding 25px, shadow 0 5px 30px #e4e7f2. Top row: title 24px weight 600 #051441 at the left, \"Step 1 of 3\" at the right in 12px weight 600 uppercase with 0.6px tracking. Under it three equal segment bars, 3px high, 4px apart, grey #d9e0ee, filled #0036d9 for finished and current steps with a 300ms colour change. Then the step question at 17px weight 600 and a two-column grid (197px, 16px gap). Fields are 50px high, radius 6px, 1px #d9e0ee border, an 18px line icon, a 1px vertical rule, and a floating label; phone and work email span both columns. Focus: border #0036d9 plus a 3px ring at 15% opacity over 150ms. Step two uses option buttons in a grid, step three date and time slots. Foot: a text Back button left (absent on step one) and a filled Continue button right, 150x50px, radius 6px, with an arrow. Validate the visible step only, show errors under fields, move focus to the next heading, and keep answers in sessionStorage. Card height stays constant. A 12px privacy note with an icon sits below. At 390px use one column of fields.",
+  "checks": [
+   "Continue does not advance while a visible field is invalid",
+   "A refresh keeps the entered values",
+   "Focus lands on the new step heading",
+   "Card height is the same on all steps at 1440px",
+   "At 390px all fields are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/alternative/retell",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/contact-us",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/solutions/cloud-contact-center",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tool-stepped-slider-score-estimator-lead-card",
+  "name": "Three-step score estimator with paired sliders and number boxes beside a lead card",
+  "category": "multi-step-form",
+  "styles": [
+   "corporate",
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "multi-step",
+   "range-slider",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "credit, risk or health score estimates",
+   "quotes that need five to ten numeric answers"
+  ],
+  "avoid_when": "Avoid asking for a phone number at the end if the page promised a free result without saying so first; the source states it up front, which is the minimum.",
+  "purpose": "Breaks a long questionnaire into three short screens and collects a lead beside it.",
+  "anatomy": "Left card: header with three icon steps, labels and progress segments; step title with a step count; rows with label, hint, number box with unit, and a slider below; full-width gradient button. Right card: icon tile, title, short text, three labelled fields, gradient button and a consent line.",
+  "layout": "Container 1104px. Grid: fluid column plus 360px with a 24px gap; the left card is capped at 672px. Step header in 3 columns of 202px with an 8px gap, 74px high. Block 623px high. The left card is sticky at top 112px.",
+  "typography_color": "Page title Inter 36px/40px weight 900 #0f172b. Step title 20px/28px weight 900. Row label 14px weight 700, hint 12px #62748e, number 16px weight 700 #0a5468. Active step and slider #2596be; button gradient #0bbf6a to #0cabc8.",
+  "spacing": "Cards 24px radius, 1px #cde7f0 border, light blue shadow. Fields 12px radius, 2px #e2e8f0 border. Number box about 96 x 48px. Step segments 5px high.",
+  "motion": "Static between steps in the evidence. Button and field colours change over 150ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title is 24px/32px and the lead card follows the estimator. The page is 4,986px high with tables and questions below.",
+  "implementation": "One form with three fieldsets, only one visible. Slider and number box share state; clamp on blur, not while typing. Validate per step and move focus to the step title. Keep scoring in a pure function with documented weights. Native range inputs are enough; style the filled part with a CSS variable gradient.",
+  "libraries": [],
+  "customize": "Steps, ranges and weights. Keep three steps or fewer and three inputs per step.",
+  "a11y_perf": "White on the source button gradient is 2.4:1 to 2.7:1; darken both stops. Mark steps as an ordered list with aria-current step. Label both the slider and the box. Say clearly that the score is an estimate. Do not disable the browser back button between steps.",
+  "prompt": "Build a stepped score estimator. Container 1104px, grid of one fluid column (max 672px) and a 360px side card, 24px gap.\n\nEstimator card: white, 24px radius, 1px #cde7f0 border, soft blue shadow. Header on #e3f1f7 with three equal steps: 40px round icon (active #2596be with white icon, others white with a grey ring), 12px weight 700 label, and a 5px progress segment under each. Body, 28px padding: step title 20px/28px weight 900 #0f172b with \"{Step n of 3}\" at the right, then three rows. Each row has a label 14px weight 700 and a 12px hint at the left, a number box about 96 x 48px with 12px radius and 2px #e2e8f0 border plus a unit at the right, and a full-width range slider below with a 5px track, #2596be fill and an 18px thumb. Slider and box stay in sync. A full-width button, 56px high, 12px radius, white bold text on a gradient from #067a43 to #0a7f95, reads \"{Next}\" and then \"{See my estimate}\".\n\nSide card: icon tile, h2 20px weight 900, one line of text, three labelled fields with a country-code prefix on the phone field, the same button and a consent line of 12px.\n\nSay above the form that the result is an estimate and whether contact details are needed to see it. Steps switch with no animation or a 200ms fade; move focus to the new step title and allow going back without losing data.\n\nAt 390px stack the cards, title 24px/32px, keep the number box beside the label. Under reduced motion switch instantly.",
+  "checks": [
+   "Typing in the box moves the slider and dragging the slider updates the box",
+   "Going back keeps earlier answers",
+   "Focus lands on the step title after each change",
+   "The need for contact details is stated before step one"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/cibil-msme-rank-calculator",
+    "access": "public"
+   }
+  ],
+  "recipe": "calculator.html"
+ },
+ {
+  "id": "wizard-service-booking-tabs-steppers-sticky-total",
+  "name": "Service booking in four steps: service tabs, quantity rows and a live order total",
+  "category": "multi-step-form",
+  "styles": [
+   "light",
+   "minimal",
+   "playful"
+  ],
+  "interactions": [
+   "multi-step",
+   "tabs",
+   "click-toggle",
+   "form-input"
+  ],
+  "animations": [
+   "slide",
+   "spring",
+   "color-shift",
+   "draw-svg"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "automotive",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "ecommerce",
+   "mobile-app"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "pickup services with price per piece or per kilogram",
+   "cleaning, repair or catering orders with quantities, slot, details and payment"
+  ],
+  "avoid_when": "Avoid for one fixed-price service; a date picker and a button are enough. Avoid if prices cannot be stated before the visit.",
+  "purpose": "Takes a mixed order in about a minute and shows the full price, with delivery and tax, from the first tap.",
+  "anatomy": "Centred page head with a drawn wave mark. Stepper with four numbered circles on a line: items, pickup or drop-off, details, pay. Then two cards. Left card: service tabs in a tray with icons, a sentence that explains service, pricing unit and turnaround, item rows with name, unit price and a minus, value, plus control, and a continue button. Right card: order summary with hint, subtotal, delivery, tax, thick rule and total.",
+  "layout": "Container 1200px. Head 333px high. Stepper centred, about 570px wide. Cards about 815px and 360px with 24px gap. Item row 774x77px. Summary sticky at top 104px. Tab tray full card width, about 46px high.",
+  "typography_color": "Title 60.8px/63.2px weight 500, tracking -2.1px, #0c2340. Tabs 15px weight 500, active #062f57 on white. Item 16px weight 500, unit price 14 to 15px #627184, value 15px weight 700. Summary head 20.8px weight 500, rows 15px #46566b, total about 27px weight 700 #04203d. Continue: #04203d on #f6a71c.",
+  "spacing": "Cards white, radius 20px, 1px border #dee6ee, padding about 34px. Tray #f3f6f9 radius 999px; active tab shadow 0 6px 16px -10px rgba(6,47,87,0.4). Quantity control pill about 140x46px with 34px round buttons. Active step circle 44px with a 6px ring rgba(246,167,28,0.22); others 2px border #c8d5e2.",
+  "motion": "Step content enters from 18px at the right with fade over 0.55s cubic-bezier(0.16,1,0.3,1). When the total changes it pops: opacity 0.3 to 1, translateY(6px) scale(0.92) to scale(1.06) to 1 in 0.5s. Row changes take 0.3s. Step circles change over 0.4s.",
+  "hover": "From the shipped rules, not measured on the page: enabled quantity buttons fill #062f57 with a white icon; idle service tabs darken to #062f57. The main button fills with navy water from below.",
+  "responsive": "At 390px tabs become a 2 by 2 grid, steps stay in one row with 12px labels, the summary moves under the items (1287px total). Consider a fixed bottom bar with total and continue on phones, since the total leaves the screen.",
+  "implementation": "Keep one order object: items by id with quantity and unit, method, slot, address, payment. Derive all money from it in one pure function, in integer paise or cents. Tabs only filter the item list, so quantities from other services stay in the order. Per-kilogram items step by 0.5 or 1 and are marked as an estimate. In the capture an empty order already showed delivery and tax as a total of 58; start at zero, or keep the total muted until the first item, and disable Continue. Save the draft in session storage, put the step in the URL, and validate each step on Continue only.",
+  "libraries": [],
+  "customize": "Steps from three to five, services and units are free. Keep the total visible during all steps and keep one primary button per step.",
+  "a11y_perf": "Use role=\"tablist\" for services and an ordered list with aria-current=\"step\" for the steps. Buttons need names such as \"Add one shirt\". Move focus to the step heading after Continue. Announce the total politely, not on every key press. Show errors next to the field and keep what was typed.",
+  "prompt": "Build a four-step service booking page, 1200px container. Centred title at 60.8px medium with one 18px line. Stepper: four numbered 40px circles on a pale line, labels below [Items], [Pickup or drop-off], [Your details], [Pay]; the active circle is amber with a soft 6px ring, done steps show a tick. Below, two white cards, radius 20px, 1px border, 24px gap: left 815px, right 360px and sticky at 104px. Left, step 1: a pill tray with service tabs and icons, active tab white with a soft shadow; one sentence on unit and turnaround; rows of 77px with [item], [price / unit] and a pill control with round minus and plus buttons; then a rule and an amber pill [Continue]. Right: [Your order], line items, subtotal, delivery, tax, a 2px rule and the total at 27px bold. The total pops in 0.5s when it changes. New step content slides in 18px from the right in 0.55s with cubic-bezier(0.16, 1, 0.3, 1). Tabs filter only; quantities stay. Total is zero and Continue is disabled until one item is added. At 390px tabs form a 2x2 grid and a fixed bottom bar shows total and Continue. Keep the draft on reload, move focus to each new step title, and drop slide and pop under reduced motion.",
+  "checks": [
+   "Quantities remain when switching service tabs",
+   "The total equals subtotal, delivery and tax at every step",
+   "Continue is disabled with an empty order and the total is not a delivery fee only",
+   "Going back keeps all entries",
+   "At 390px total and main button can be reached without scrolling to the end"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "wizard-setup-step-rail-task-cards",
+  "name": "Guided setup: step rail with remaining counts and task cards that name what is missing",
+  "category": "multi-step-form",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "multi-step",
+   "click-toggle",
+   "accordion"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "html-native"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "saas",
+   "finance-lending",
+   "crm-erp"
+  ],
+  "project_types": [
+   "dashboard",
+   "booking-service",
+   "crm",
+   "erp",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "seller or partner onboarding over several days",
+   "setup with approvals, uploads and optional items"
+  ],
+  "avoid_when": "Avoid for a short form of under six fields; the rail and cards add more work than they save.",
+  "purpose": "Breaks a long setup into steps that can be done in any order and always shows the next useful task.",
+  "anatomy": "Left rail: five steps, each with a disc (number, or white check on green when done), a name and a second line (\"2 to do\" or \"Done\"), plus a small card to choose which location is being set up. Main panel: step counter, title, one sentence, progress pill. Task cards: state icon, title with \"Next\" or \"Optional\" mark, a line that lists exactly what is missing, and a button named after the task. Finished tasks keep their card without a button. A native disclosure answers one common question. A next-step button sits at the bottom right, at the end of the panel.",
+  "layout": "Rail about 277px, main panel about 1101px, 25px gap in a 1500px capture. Step rows about 60px. Task cards about 81px tall, 11px apart, about 1043px wide.",
+  "typography_color": "Step title about 25px bold #0b1220, sentence about 18px #64748b. Task title about 16px semibold, missing line about 14px #64748b. \"To do\" about 13px semibold about #a15c00. Done disc #0c7a50. Next badge white on #0165ff. Progress pill about #a15c00 on #fef0dc.",
+  "spacing": "Panels radius about 20px, cards radius about 14px with 1px border. Next card: fill #f7f9fe and border about #d3dfec. State icons about 28px round; step discs about 37px. Buttons about 37px tall, full radius, blue for the next task and outlined for the rest.",
+  "motion": "Static in the capture. Suggested: a finished card changes its icon over 200ms and the Next mark moves on.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: the rail becomes a horizontal step bar with \"Step 1 of 5\", cards stack icon and text above a full-width button.",
+  "implementation": "Model steps and tasks as data with a rule for done, missing fields, optional and owner (you or the reviewer). Compute everything on the server, so another user sees the same state. \"Next\" is the first required task that is not done. Task buttons open the real form for that field and return here. Count only required tasks in the pill and explain the number: the capture shows five cards with \"2 of 4 done\" because one is optional.",
+  "libraries": [],
+  "customize": "Steps, wording and the scope selector can change. Keep exactly one blue button per screen and keep the missing-fields line specific.",
+  "a11y_perf": "Render the rail as an ordered list with aria-current=\"step\". The state icon needs text such as \"To do\". Announce progress after returning from a form. The disclosure is a native details element.",
+  "prompt": "Build a guided setup screen. Grid: 277px rail and fluid panel, 25px gap. Rail card: white, radius 20px, ordered list of five steps, rows 60px, radius 12px; the current row is filled #edf3ff. Each row: a 37px disc (outlined number, or white check on #0c7a50 when done), name 16px semibold, second line 13px: \"{n} to do\" in #a15c00 or \"Done\" in grey. Steps are links and can be opened in any order. Under it a small card with a select for the record being set up. Panel: white, radius 20px, padding 30px. Header: \"Step 1 of 5\" 14px, title 25px bold, one sentence 18px grey, and at the right a pill \"2 of 4 done\" that counts required tasks only. Then task cards, 11px apart, radius 14px, 1px border, padding 18px: 28px round state icon (amber \"!\" to do, grey \"!\" optional, green check done), title 16px semibold, a 14px line that lists the missing items by name, and a button named after the task. The first open required task is \"Next\": blue badge, border #d3dfec, fill #f7f9fe, solid blue button. Other open tasks have outlined buttons. Done tasks keep a quiet green-tinted card with no button. End with a details element for one common question and a next-step button at the right. State comes from the server. At 390px the rail becomes a compact step bar and buttons are full width under the text.",
+  "checks": [
+   "Exactly one task is marked Next",
+   "The progress pill counts only required tasks",
+   "Each open task lists the missing items by name",
+   "Steps can be opened in any order",
+   "At 390px task buttons are full width"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "wizard-three-numbered-rings-live-url-preview",
+  "name": "Three-step form with numbered rings on a line, a live result preview and a right-aligned next button",
+  "category": "multi-step-form",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "multi-step",
+   "form-input"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "saas",
+   "jobs-hr",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "internal-tool",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "free tool that needs an account name, a file and a confirmation",
+   "setup flow with two to four short steps"
+  ],
+  "avoid_when": "Avoid for one or two fields in total; one form is faster. Avoid rings without names when the steps are not obvious, which is the weak point of the source.",
+  "purpose": "Splits a small setup into steps so the first one asks for two fields only, and shows the result being built while the person types.",
+  "anatomy": "Card. Top: three rings with numbers joined by thin lines, spread over the full width. Then two outlined fields, each with a helper line that says what the value is used for. Then a plain line that previews the resulting address. Then a next button with an arrow at the right. Last, a bordered note that explains the tool.",
+  "layout": "Card 1152px by about 749px at y 543, inner width 1054px. Rings 32px, at the left edge, the centre and the right edge. Fields 1054px by 56px, about 46px apart because of the helper line. Button 109px by 44px.",
+  "typography_color": "Ring number 15px, 600: current #8b5cf6, later steps #6b7280. Field label 16px #a1a8b3, helper 12px/20px #a1a8b3. Preview line 16px #a1a8b3. Button 16px/28px, 600; disabled state #6b7280 on #374151. Card #292e33, fields and note #252a31.",
+  "spacing": "Card radius 12px, border 1px solid #374151, shadow 0 4px 20px rgba(0,0,0,0.4), padding about 48px. Rings 2px border, #8b5cf6 for the current step and #374151 for the others. Button padding 8px 24px, radius 8px.",
+  "motion": "Rings declare all 0.3s ease and fields all 0.2s ease-in-out. Steps two and three were not captured, so the change between steps is not known.",
+  "hover": "No hover change measured; the button was disabled in the capture.",
+  "responsive": "At 390px the three rings stay in one row with shorter lines, fields take about 260px and the button stays at the right. The block is 868px high without its bottom padding, and the preview line wraps to two lines.",
+  "implementation": "One form element with a fieldset per step, only the current one visible. Validate a step on next and keep the button enabled. Draw the rings as an ordered list with aria-current=\"step\" and the line as a pseudo-element. Update the preview from the field value with a slug function and check that the name is free after a 400ms pause.",
+  "libraries": [],
+  "customize": "Change two to five steps, ring size from 28px to 36px and accent. Keep the helper text under each field and the preview close to the field that changes it.",
+  "a11y_perf": "Numbers alone say nothing: add a step name and \"step 1 of 3\" as text. #6b7280 on #374151 is 2.1:1. Move focus to the first field or heading of the new step. Keep values when going back.",
+  "prompt": "Build a three-step form card for a dark page (#0f1419). Card: 1152px wide, #292e33, 1px solid #374151, 12px radius, 48px padding, shadow 0 4px 20px rgba(0,0,0,0.4). Top row: an ordered list of three rings, 32px, 2px border, spread left, centre, right, joined by 1px #374151 lines; number 15px weight 600 and below each ring a 13px step name [STEP NAME]. Current ring: #a78bfa border and number. Done ring: filled #7c3aed with a white check. Later ring: #4b5563 border, #a1a8b3 number. 48px below, step one: two fields, 56px high, fill #252a31, 1px #374151 border, 4px radius, floating label, and a 12px/20px #a1a8b3 helper line under each that says what the value is used for. Next a preview line, 16px, [RESULT ADDRESS] that updates while typing. Buttons at the right: [BACK] as text from step two on, [NEXT] 44px high, 24px side padding, 8px radius, #7c3aed, arrow icon. Pressing next validates and shows errors under the fields; it is never greyed out without a reason. Step change: old step fades out, new step fades in within 200ms and focus moves to its heading. Below the buttons a note box, #252a31, 8px radius, 16px padding. At 390px use 16px padding, keep the rings in one row, show only the name of the current step and make the button full width. Reduced motion swaps steps at once.",
+  "checks": [
+   "Every ring has a text name for screen readers",
+   "Going back keeps typed values",
+   "Next shows errors instead of being disabled without a reason",
+   "Focus moves to the new step",
+   "At 390px the three rings fit on one row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/resume-tracker",
+    "access": "public"
+   }
+  ]
+ }
+]
