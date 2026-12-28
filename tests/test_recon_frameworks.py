@@ -165,3 +165,54 @@ def test_stack_reference_exists_and_is_linked():
         assert trap.lower() in text.lower()
     skill = (ROOT / "fullstack-audit" / "SKILL.md").read_text(encoding="utf-8")
     assert "references/stacks/sveltekit-nuxt-remix.md" in skill
+
+
+def test_cookie_weak_flags_across_js_python_and_php(tmp_path):
+    bad_dir = tmp_path / "bad"
+    write(bad_dir, "src/express.ts",
+          'import session from "express-session";\n'
+          "app.use(session({ secret: process.env.S, cookie: { httpOnly: false, secure: false } }));\n"
+          'res.cookie("sid", val, { httpOnly: false });\n')
+    write(bad_dir, "src/koa.ts",
+          'ctx.cookies.set("sid", val, { httpOnly: false, signed: false });\n')
+    write(bad_dir, "settings.py",
+          "SESSION_COOKIE_HTTPONLY = False\n"
+          "SESSION_COOKIE_SECURE = False\n")
+    write(bad_dir, "app.py",
+          "def login(resp):\n"
+          '    resp.set_cookie("sid", "abc", httponly=False, secure=False)\n')
+    write(bad_dir, "config/session.php",
+          "<?php\n"
+          "return [\n"
+          "    'http_only' => false,\n"
+          "    'secure' => false,\n"
+          "];\n")
+    write(bad_dir, "auth.php",
+          "<?php\n"
+          'setcookie("sid", $val, 0, "/", "", false, false);\n')
+
+    _, _, bad_hotspots = scan(bad_dir)
+    locs = {h["loc"] for h in bad_hotspots["hits"]["cookie-weak-flags"]}
+    assert "src/express.ts:2" in locs
+    assert "src/express.ts:3" in locs
+    assert "src/koa.ts:1" in locs
+    assert "settings.py:1" in locs
+    assert "settings.py:2" in locs
+    assert "app.py:2" in locs
+    assert "config/session.php:3" in locs
+    assert "config/session.php:4" in locs
+    assert "auth.php:2" in locs
+
+    good_dir = tmp_path / "good"
+    write(good_dir, "src/express.ts",
+          'import session from "express-session";\n'
+          "app.use(session({ secret: process.env.S, cookie: { httpOnly: true, secure: true } }));\n")
+    write(good_dir, "settings.py",
+          "SESSION_COOKIE_HTTPONLY = True\n"
+          "SESSION_COOKIE_SECURE = True\n")
+    write(good_dir, "config/session.php",
+          "<?php\n"
+          "return ['http_only' => true, 'secure' => true];\n")
+
+    _, _, good_hotspots = scan(good_dir)
+    assert good_hotspots["counts"]["cookie-weak-flags"] == 0
