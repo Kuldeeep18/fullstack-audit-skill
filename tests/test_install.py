@@ -251,3 +251,15 @@ def test_install_ps1_keeps_previous_install_when_replace_fails(tmp_path):
         pytest.skip("Windows allowed the replace while a file was open")
     assert marker.exists()
     assert marker.read_text(encoding="utf-8") == "previous install\n"
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="install.ps1 is the Windows installer")
+@pytest.mark.parametrize("bad_project", ["", "   "])
+def test_install_ps1_rejects_empty_project(tmp_path, bad_project):
+    result = run_install_ps1(
+        ["-Project", bad_project],
+        env={"HOME": str(tmp_path), "USERPROFILE": str(tmp_path)},
+    )
+    assert result.returncode == 2
+    assert "-Project needs a path" in result.stderr
+    assert not (tmp_path / ".claude").exists()

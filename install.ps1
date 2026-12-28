@@ -37,6 +37,11 @@ if (-not (Test-Path (Join-Path $src 'SKILL.md'))) {
     exit 1
 }
 
+if ($PSBoundParameters.ContainsKey('Project') -and [string]::IsNullOrWhiteSpace($Project)) {
+    [Console]::Error.WriteLine('error: -Project needs a path')
+    exit 2
+}
+
 if ($Project) {
     $dest = Join-Path $Project '.claude\skills\fullstack-audit'
 } elseif ($env:CLAUDE_CONFIG_DIR) {
