@@ -1,0 +1,1095 @@
+[
+ {
+  "id": "article-body-number-marker-ruled-quote-two-cell-note",
+  "name": "Long guide body with numbered section markers, ruled pull quotes and boxed two-cell notes",
+  "category": "article-layout",
+  "styles": [
+   "editorial",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "html-native"
+  ],
+  "industries": [
+   "pets",
+   "home-services",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "docs",
+   "local-business",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "buying guide with ten or more sections",
+   "category page with advice below the products"
+  ],
+  "avoid_when": "Avoid for short news posts; four kinds of inserts need enough text between them.",
+  "purpose": "Breaks a very long text into pieces that can be scanned, with one accent colour and no pictures needed.",
+  "anatomy": "Each section starts with a short brass bar and a two-digit number above the heading. Between paragraphs stand three inserts: a pull quote between two thin brass rules with a quote mark, a note box split into two cells with a bold title each, and a dark call-out with a postmark. The text ends with ruled question rows and a source list with dates.",
+  "layout": "Text column 744.7px between a 216px and a 272px rail. Note box uses the full column in two equal cells. Question rows about 64px high.",
+  "typography_color": "Body General Sans 19px 400 #2b2420. Section heading about 45px 300. Number about 14px #a07e48. Quote about 36px 300. Box title about 18px 500, box text about 18px. Call-out #f3f0ea on #2b2420.",
+  "spacing": "Box line 1px #cdbea8, cell padding about 20px, radius 0. Rules 1px #a07e48. Marker bar 2px thick.",
+  "motion": "Only the plus sign of a question row turns, over 300ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "Text links change their underline colour over 200ms.",
+  "responsive": "The column takes the full width at 390px. The phone form of the note box was not checked; stack its cells.",
+  "implementation": "Number the headings with a CSS counter. Use blockquote, dl for the note box and details for the questions, so the text stays plain content from a CMS. Place at most one insert per section.",
+  "libraries": [],
+  "customize": "Accent colour and kinds of inserts are free. Keep the text column under 750px and one accent for all markers.",
+  "a11y_perf": "The brass number reaches about 3.3 to 1 on #f3f0ea, so darken it for small text. A pull quote that repeats the text should be hidden from screen readers. Keep heading levels in order.",
+  "prompt": "Style the body of a long guide on #f3f0ea. Text column 745px, body in a grotesque 19px/31px weight 400 #2b2420, paragraphs 24px apart. Every section opens with a marker: a 2px thick, 16px wide bar in #a07e48, below it a two-digit number from a CSS counter in 14px in a darker brass with at least 4.5 to 1 contrast, then the heading at 45px/47px weight 300, tracking -1.5px. Provide four inserts. Pull quote: 1px #a07e48 rules above and below, 28px padding, a brass quote mark, text at 36px/44px weight 300. Note box: 1px #cdbea8 border, two equal cells with a 1px divider, 20px padding, each an 18px weight 500 [term] over 18px/29px text. Call-out: #2b2420 block, 40px padding, one 26px sentence in #f3f0ea, one light 52px button and a round line postmark cut by the upper right corner. Questions: native details rows, 64px high, with 1px rules and a plus that turns 45 degrees over 300ms cubic-bezier(0.23, 1, 0.32, 1). Close with a two-column block in 14px: sources with the date they were read, and a note with [last updated]. Use at most one insert per section and radius 0 everywhere. At 390px the column has 16px margins, headings are 32px/33px and box cells stack with a horizontal divider.",
+  "checks": [
+   "The text column is never wider than 750px",
+   "Section numbers come from CSS and follow the heading order",
+   "Question rows work without JavaScript",
+   "At 390px the two cells stack"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-contents-card-rail-stacked-section-cards",
+  "name": "Long service guide as separate section cards beside a sticky contents card",
+  "category": "article-layout",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "docs",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a long page about one service, scheme or product",
+   "search landing pages with tables, steps and questions",
+   "policy or onboarding guides"
+  ],
+  "avoid_when": "Avoid for stories and opinion pieces, where boxes break the reading flow, and for pages with fewer than five sections.",
+  "purpose": "Breaks a page of more than 8,000px into blocks that can be found, scanned and linked one by one.",
+  "anatomy": "Left rail: a white card with a small uppercase label and 11 links. Main column: intro, then white cards, one per question. Inside the cards the form changes with the content: framed table, tick list in two columns, numbered steps with gold square numbers, tinted benefit tiles, a note box, one gold-tinted card that links to a related tool, and a question list at the end.",
+  "layout": "Rail 240px, main column 936px with 40px between them inside a 1216px container. Rail card sticky at 112px. Section cards 32px apart, 254 to 698px high. Tick list 2 columns of 429px with a 12px gap; benefit tiles 2 columns of 427px, 112px high, 16px gap.",
+  "typography_color": "Card headings Sora 30px/36px weight 700 #121212, text DM Sans 16px/24px #2b2b2b. Rail label Sora 12px/16px weight 600 tracking 0.6px uppercase #b8860b, links 14px. Number squares gold. Tiles #f8fafc. Link card #d4af37 at 10% with a 30% border.",
+  "spacing": "Cards 32px padding, 16px radius, 1px #e2e8f0 border, shadow 0 1px 2px rgba(0, 0, 0, 0.05). Rail card 16px padding and radius. Table rows 65px. Steps 16px between number and text.",
+  "motion": "Static. Only link and fill colours change over 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Rail links and the tinted link card declare 150ms colour changes (card fill 10% to 15%); end states were not measured.",
+  "responsive": "At 390px the rail is hidden, cards have 20px padding, headings 24px/32px, and all inner grids become one column of 316px. The page grows from 8723px to 13781px.",
+  "implementation": "Each card is a section with an id and scroll-margin-top 112px, and the rail is built from the same list. The source hides the contents on phones, which makes a page of 16 screens hard to use: add a contents dropdown at the top there. Mark the current link with an IntersectionObserver. The hard part is choosing the right inner form per section, so define five block types in the content model.",
+  "libraries": [],
+  "customize": "Change the accent and the block types. Keep one heading level inside cards and one question per card.",
+  "a11y_perf": "Label the rail as a navigation landmark. #b8860b on white is 3.3:1, so darken the 12px label to about #8a6508. Tables need header cells and their own sideways scroll on phones.",
+  "prompt": "Build a guide page body on #f8fafc, 1216px container, two columns: 240px rail and 936px main, 40px gap.\n\nRail: a white card, 16px radius, 16px padding, 1px #e2e8f0 border, position sticky at top 112px. A 12px uppercase label \"On this page\" in #8a6508 with 0.6px tracking, then up to 12 links in 14px/20px, 8px apart. The link of the section in view is weight 600 with a 2px gold line at its left.\n\nMain: one white card per section, 32px apart: 32px padding, 16px radius, 1px #e2e8f0 border, shadow 0 1px 2px rgba(0, 0, 0, 0.05), scroll-margin-top 112px. H2 30px/36px weight 700 #121212, written as a question; text 16px/24px #2b2b2b, max-width 720px.\n\nInner blocks, one per section:\n- table: 12px radius frame, #f8fafc head row, 65px rows, 1px lines;\n- tick list: two columns, 12px gap, 20px tick icon;\n- steps: 32px gold square number with 8px radius, bold title, one line, 16px gaps;\n- tiles: two columns, 16px gap, #f8fafc, 12px radius, 16px padding;\n- note: #fffbf0 with a 1px gold border at 30%.\nAfter section six add a link card to {a related tool}: gold at 10%, border at 30%, 24px padding, fill 15% on hover in 150ms. End with eight questions as details elements.\n\nAt 390px: no rail; a sticky \"Contents\" dropdown 48px high under the header instead; cards 20px padding, h2 24px/32px, inner grids one column, table scrolls sideways inside its frame. No motion except colour.",
+  "checks": [
+   "Rail links and section ids come from one list",
+   "A linked section stops below the header with its heading visible",
+   "At 390px the contents can still be opened from any place",
+   "Only the table scrolls sideways on phones, never the page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-data-report-rail-parts-finding-method",
+  "name": "Data report page: sticky contents rail, dark key finding, numbered parts and open method",
+  "category": "article-layout",
+  "styles": [
+   "editorial",
+   "data-dense",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "html-native",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "saas-landing",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "original research that should be quoted by press and assistants",
+   "yearly benchmark or survey result with a downloadable data set"
+  ],
+  "avoid_when": "Avoid for ordinary blog posts; without own data the dark finding and the method block feel empty.",
+  "purpose": "Lets a hurried reader leave with one finding and a careful reader check every number.",
+  "anatomy": "After the hero: left rail with contents list and a download button; right column with a dark key-finding panel (small gold label, two- or three-line serif claim, paragraph beside it), four tinted figure cards, then numbered parts. Each part: small accent \"Part n\", serif heading, grey intro, one chart card, then a \"how to use the data\" note with an accent rule. At the end a dark \"bottom line\" panel with three ruled columns, a question accordion, a method panel in a two-column definition grid, and a link card to the related report.",
+  "layout": "Container 1280px. Rail about 230px wide, sticky at top 110px; content column about 1000 to 1039px with about 50px between them. The page is 8596px high for four parts and 11383px for seven.",
+  "typography_color": "Page: black headings in a light serif, part headings about 38px, card headings about 28px. Body 18px/28.8px #555555 or #777573. Part label and links #d64700 or #de6c33. Dark panels #22201d with white text and a #ffc53d label. Rail fill #efecea. Figure cards: tints of orange #fff1ea, pink, blue and yellow #fff7e0.",
+  "spacing": "Dark panels and rail radius 24 to 28px. Figure cards radius about 24px with about 22px padding. Note: 3px accent rule at the left, about 20px indent. Column rules in the bottom-line panel: 2px #ffc53d above each head.",
+  "motion": "Static page. Chart bars ease transform over 500ms.",
+  "hover": "Primary button #de6c33 to #d64700. Outlined button: text to #d64700 and border #e0ddd9 to #de6c33, icon follows.",
+  "responsive": "At 390px the rail disappears, the finding panel stacks, figure cards go to one column, titles drop to about 26 to 32px and the page grows to 14507px. The method grid becomes one column.",
+  "implementation": "Two-column grid with a sticky nav inside its own full-height cell. Mark the current entry with an IntersectionObserver. Publish the data as CSV and also as real tables in details elements, so charts are never the only source. Add Dataset and FAQPage structured data. The hard part is editorial: one claim per part, and the claim is the chart title.",
+  "libraries": [],
+  "customize": "Tints, part count and rail content are free. Keep the order finding, figures, parts, bottom line, questions, method; it is what makes the page quotable.",
+  "a11y_perf": "On phones offer the contents as a details element at the top instead of dropping it. Grey #777573 body text on white is about 4.6:1; do not go lighter. Anchor targets need scroll-margin-top of about 120px.",
+  "prompt": "Build a data report page in a 1280px container. Left: a 230px rail, fill #efecea, radius 24px, sticky at top 110px, with a list of section links, a hairline and a filled download button. Right, about 1000px: first a dark panel #22201d, radius 28px, with a small gold label, a three-line serif claim about 40px and a paragraph beside it. Next, four figure cards in a row, each in its own pale tint (orange, pink, blue, yellow): a 28px bold serif figure and two to four lines of text. Then numbered parts, about 110px apart. A part has a small accent label, a serif heading about 38px, a grey 18px intro, one white chart card and a short note with a 3px accent rule at the left that says how to use the data in three bold-led lines. Close with a second dark panel: a serif title and three columns, each under a 2px gold rule; then a question list with hairlines and plus signs; then a method panel in warm grey with six short definitions in two columns; then a card that links to a related report. Mark the current section in the rail. At 390px replace the rail with a collapsible contents list at the top, stack everything in one column and set part headings at 28px. Offer every chart as a table in a details element and as a CSV file.",
+  "checks": [
+   "The rail stays at 110px from the top until the end of the report",
+   "Every part has one heading, one chart and one usage note",
+   "Every chart has a table version in the page",
+   "Method and sample size are stated on the page",
+   "At 390px a contents list is still reachable"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-connect-rates-by-country",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/research-report/outbound-call-volume-benchmarks",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-game-guide-slash-headings-diagram-steps-callout",
+  "name": "Game guide page: slashed headings, drawn diagram, steps, callout and control table",
+  "category": "article-layout",
+  "styles": [
+   "dark",
+   "illustration-led",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "gaming",
+   "developer-tools"
+  ],
+  "project_types": [
+   "game",
+   "docs",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "how-to-play guide",
+   "short product manual",
+   "tutorial for an interactive tool"
+  ],
+  "avoid_when": "Avoid for long documentation with many pages; it has no contents list and relies on a single short scroll.",
+  "purpose": "Teaches one skill per section and always leaves a way back to the product at the top and the bottom.",
+  "anatomy": "Breadcrumb at the left and an action button at the right on one line, page title, lead paragraph, then sections split by hairlines. Each section: heading with two slanted strokes, then one of these: a diagram with caption, numbered steps, a callout with an accent edge, a two-column table with keycaps, or a bullet list. The page ends with the same action button.",
+  "layout": "Single column 860px, left edge at 220px at 1440px. It sits left of centre because a 300px sticky side slot (top 16px) shares the row; that slot was empty in the capture, so centre the column when you have nothing for it. Sections about 72px apart with a rule between them.",
+  "typography_color": "Title about 80px italic condensed weight 800 uppercase, #fff2dc. Lead 21px/32.6px #d6d2e8. Section heads 44px/41.8px, tracking -1.1px. Body 18px/29.7px weight 500 #d6d2e8. Step numbers weight 700 #ffcb70. Links #ffcb70 underlined. Page #141326, blocks #211f36.",
+  "spacing": "Diagram and table radius 12px. Callout radius 0 12px 12px 0, about 4px #ff766c left edge, padding about 20px 24px. Rules 1px rgba(255,255,255,0.11).",
+  "motion": "Static.",
+  "hover": "Inline links go from #ffcb70 to #fff2dc. The action button fill goes to #fff2dc.",
+  "responsive": "At 390px the column has about 16px side margins, the breadcrumb and a smaller 40px button still share one line, and tables keep two columns with wrapped text.",
+  "implementation": "Plain HTML in one column. Build the heading strokes from one pseudo element with two skewed gradients so they never enter the text. Draw diagrams as inline SVG with text labels. Use an ordered list with styled markers.",
+  "libraries": [],
+  "customize": "Swap section types in any order. Keep one idea per section, the rule between sections and the repeated action at both ends.",
+  "a11y_perf": "Uppercase should come from CSS, not from the source text. Diagrams need a caption that states the point in words. No script is needed.",
+  "prompt": "Build a guide page on #141326 with one 860px text column. Top row: breadcrumb left, a 47px action button right (#ffcb70 fill, ink text, radius 8px, hard 0 4px 0 #ff766c edge). Then an uppercase italic condensed title of about 80px, weight 800, #fff2dc, and a 21px lead in #d6d2e8 with 33px line height. Below, sections separated by 1px rgba(255,255,255,0.11) rules with about 72px between them. Section heading: 44px, same face, with two slanted coral #ff766c strokes in front made in CSS. Provide five block types: a diagram panel (inline SVG on a faint grid, radius 12px, caption bar below); numbered steps with #ffcb70 numerals; a callout on #211f36 with a 4px coral left edge and radius 0 12px 12px 0; a table with an accent head row on #342f4b, bold first column and inline kbd keycaps; and a bullet list with accent dots. Body text is 18px with 30px line height, links in #ffcb70 with underline that turn #fff2dc on hover. End with the same action button. At 390px use 16px side margins, keep breadcrumb and button on one line, and let table text wrap in two columns.",
+  "checks": [
+   "Body lines stay under about 95 characters at 1440px",
+   "The action button appears at both the top and the end of the page",
+   "At 390px tables wrap and do not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/controls",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/course-maker",
+    "access": "public"
+   },
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/time-trial",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-layout-contents-rail-progress-tables",
+  "name": "Article layout with contents rail, reading progress, tables and author offer",
+  "category": "article-layout",
+  "styles": [
+   "editorial",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "color-shift",
+   "underline-grow"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "intersection-observer",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "blog",
+   "docs",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "long comparison or guide article",
+   "knowledge base entries with tables"
+  ],
+  "avoid_when": "Avoid for short news of under about 600 words; the rail would be empty.",
+  "purpose": "Keeps a long technical article easy to scan, and always shows where the reader is.",
+  "anatomy": "Header with breadcrumb, category tag, large title, summary, author and date line, and a wide image. Below: left rail with \"on this page\" and the count, numbered links with a thin vertical progress line, and a small tag card. Right: article body with lead paragraph, headings, text, tables in rounded frames, a question list and a dark offer card from the authors. A 2px progress bar runs along the top of the window.",
+  "layout": "12-column grid in the 1320px shell: rail 3 columns (294px, sticky at 112px), body 8 columns from column 5 (864px). Text and tables use about 734px of it.",
+  "typography_color": "Title Mona Sans 63.36px/64.63px w740 -2.41px. H2 34.56px/37.32px w720 -1.04px #0b0f15. Lead 20px/32.5px #0b0f15. Body about 17.2px/28px #343b46. Table text 15.82px. Rail links 14.4px w500 #5f6570, active #0b0f15. Progress #0aa2b5.",
+  "spacing": "Rail links 32px high with 4px gap. Tables have 1px rgba(11,15,21,0.1) lines, about 14px radius, 50px rows. Tag card padding about 16px.",
+  "motion": "Top bar scaleX and rail line scaleY follow article progress from 0 to 1. The active link changes with the section in view.",
+  "hover": "Rail link #5f6570 to #343b46 in 0.15s. Body link underline grows from left to right over 0.5s cubic-bezier(0.16, 1, 0.3, 1).",
+  "responsive": "At 390px the rail disappears, the title is 33.6px/34.27px, and tables scroll sideways inside their frame. Offer a closed \"on this page\" list above the text, since the capture had none.",
+  "implementation": "Build the rail from the h2 elements at build time. Use IntersectionObserver with a root margin that marks the heading nearest the top third. Drive both progress lines from one value, or with animation-timeline: scroll(). Set scroll-margin-top to about 112px for headings.",
+  "libraries": [],
+  "customize": "Column split, rail extras and table style. Keep the text at 65 to 75 characters per line.",
+  "a11y_perf": "Rail is a nav with a label and aria-current on the active link. Table frames that scroll need tabindex 0. Give the header image a fixed ratio and high priority. The progress bar is decoration.",
+  "prompt": "Build an article page in a 1320px shell on #f2f0ea. Header: breadcrumb, category tag, title at 63px/65px weight 740 with -2.4px tracking, a summary, an author and date line, and a wide image with 18px radius. Under it use a 12-column grid. Rail, 3 columns, sticky at 112px: the label \"On this page (6)\", numbered links at 14.4px, each 32px high with 4px gaps, a 1px vertical line whose accent part grows with reading progress, and a small card with tags. Active link #0b0f15, others #5f6570, 150ms colour change. Body starts at column 5: a lead paragraph at 20px/32.5px in #0b0f15, body text at 17.2px/28px in #343b46 with a maximum of 734px, h2 at 34.6px/37.3px weight 720. Tables sit in a frame with 14px radius, 1px rgba(11,15,21,0.1) lines, 15.8px text and 50px rows. End with a short question accordion and a dark #0b0f15 offer card with a small accent button. A fixed 2px accent bar at the top of the window grows with progress. Headings have a 112px scroll margin. At 390px hide the rail and show a closed contents list above the text, title 33.6px/34.3px, and let tables scroll inside their frame. Links have an underline in the text at rest.",
+  "checks": [
+   "Active contents link matches the section in view",
+   "Anchor jumps leave the heading visible under the nav",
+   "Tables scroll inside their frame at 390px",
+   "Text lines stay under about 75 characters"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   },
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-narrow-column-inline-tool-card",
+  "name": "Narrow article with an inline tool card before related links",
+  "category": "article-layout",
+  "styles": [
+   "minimal",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "finance-lending",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "advice article that should lead to a lookup or calculator",
+   "evergreen comparison article"
+  ],
+  "avoid_when": "Avoid for news or authored writing without adding an author, date and reading aids; this layout has none.",
+  "purpose": "Keeps long text readable and turns the end of the article into the next step with a small working tool rather than a banner.",
+  "anatomy": "Section header with photo band and category bar. Article: one photo, title, category line, paragraphs, bold subheads, bullet lists, red text links. After the text a framed black card with a centred question, one field and a red button. Then a related list with a \"see more\" link at right.",
+  "layout": "Article column 800px wide with 48px padding, so text runs about 704px. Photo about 513px wide, left-aligned. Tool card 540 by 338px, centred. Related block 800px wide.",
+  "typography_color": "Title neo-grotesque 36px/44px 400 #2d2d32. Body 16px/24px 400 #737378 to #2d2d32. Links #e31b3b. Tool title 32px/40px 400 #ffffff on black. Related title 24px/32px. Tool button 16px/24px #fafafc on #e31b3b.",
+  "spacing": "Tool card: white frame with 16px padding and 1px solid #dcdce1 around the black area. Button 160 by 56px, 16px 32px padding, 4px radius. Field about 48px tall, white, 8px radius. List items indented about 20px.",
+  "motion": "Static. The field has 150ms padding and opacity transitions.",
+  "hover": "No hover change measured inside the article. The stylesheet underlines links in running text on hover.",
+  "responsive": "At 390px the photo fills the width, side padding is 16px, and the tool card is 330px tall with a 28px/36px title.",
+  "implementation": "Set the text column in ch units (about 70ch) and give prose elements one spacing scale. Insert the tool card from the content model so editors can place it. Add a contents list for articles over about 1500 words.",
+  "libraries": [],
+  "customize": "Safe: column width 640 to 760px of text, tool type. Keep a single dark block per article so the tool stands out.",
+  "a11y_perf": "Links in text are marked by colour only until hover; underline them always. Use h2 and h3 in order rather than bold paragraphs. Label the field.",
+  "prompt": "Build an article page for an advice section. One centred column, 800px wide with 48px padding, on white. Order: a photo filling the column at 16:9, a 36/44 regular title in #2d2d32, one 14px line with category, author, date and reading time in #737378, then the text. Text: 17/28 #2d2d32, 24px between paragraphs, h2 at 24/32 semibold with 48px above and 12px below, bullet lists with 12px between items, links in #e31b3b with a permanent underline. For long articles place a contents list after the first paragraph. After the text, with 64px of space, centre a tool card 540px wide: a white frame with 16px padding and a 1px #dcdce1 border around a black panel with 32px padding, holding a centred 32/40 white question, a labelled white field 48px tall with 8px radius and suggestions, and 16px below a centred red button, 56px tall, 32px side padding, 4px radius. It opens the matching result page. Then a related block: a 24/32 title at left, a \"see more\" link at right, and up to three numbered links with category lines. No motion. At 390px use 16px side padding, a full-width photo, a 28/36 title, 17/28 text and a full-width tool card. Keep the text column at 70 characters or fewer.",
+  "checks": [
+   "Text lines are at most about 75 characters at 1440px",
+   "Links in text are underlined at rest",
+   "The tool card submits with Enter and opens a result page",
+   "Headings follow a correct order",
+   "At 390px nothing scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/international-calling-guide/apps-v-sim-cards-which-option-is-the-cheapest-and-simplest-to-use-when-making-international-calls",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-phone-contents-bar-current-section",
+  "name": "Phone contents bar for long guides that shows the current section and replaces the site header",
+  "category": "article-layout",
+  "styles": [
+   "minimal",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "scroll-scrub"
+  ],
+  "animations": [
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "intersection-observer",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "pets",
+   "finance-lending",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "blog",
+   "docs",
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "guides of more than ten phone screens",
+   "policy or documentation pages with six or more sections"
+  ],
+  "avoid_when": "Avoid on short articles or where the site header holds an action that must stay visible.",
+  "purpose": "Keeps orientation in a page of 15,000px or more on a phone without a floating button.",
+  "anatomy": "Desktop: contents list in a sticky left rail with a line and a brass marker on the current item, text in the middle, help card and related items in a sticky right rail. Phone: the left rail turns into one bar with a small page label, the current section title and a chevron. While reading, the bar sits at the top of the screen in place of the header.",
+  "layout": "Desktop grid 216px, 744.7px, 272px with 57.6px gaps, rails sticky at top 104px. Phone bar about 65px high, full width, with hairlines above and below.",
+  "typography_color": "Rail links 14px/20.3px #7a6758, current #2b2420 with a 2px #a07e48 line. Phone bar label 14px #7a6758, current section about 16px 500 #2b2420 on #f3f0ea. Body text 19px.",
+  "spacing": "Rail starts 63px below the top of the text. Phone bar padding about 12px 16px.",
+  "motion": "Link colour and marker change over 200ms ease.",
+  "hover": "Contents links change from #7a6758 to #2b2420.",
+  "responsive": "Below 1024px the grid becomes one column and the rail wrapper gets display contents, so its list becomes the sticky bar; the help card moves into the text flow.",
+  "implementation": "Use one <details> element for the phone bar with the current title in the summary. Update the title from an IntersectionObserver with a top margin equal to the bar height. Hide the header on scroll down so the two bars never stack. Set scroll-margin-top on headings and close the list after a tap.",
+  "libraries": [],
+  "customize": "Labels and marker colour are free. Keep the bar one line high and cut long titles with an ellipsis.",
+  "a11y_perf": "Use nav with a label and aria-current on the active link. Do not announce each section change. The list must scroll by itself when it is longer than the screen.",
+  "prompt": "Build the contents navigation of a long guide in two forms. From 1024px: a three-column grid of 216px, 745px and 272px with 58px gaps; the left rail is sticky at top 104px and lists all sections in 14px/20px #7a6758 with optional two-digit numbers; the current link is #2b2420 with a 2px #a07e48 line at its left; the right rail holds a help card and is sticky too. Below 1024px: replace the rail by one full-width bar, about 65px high, background #f3f0ea with 1px lines above and below, padding 12px 16px. It shows the page label \"[About topic]\" in 14px muted text, below it the title of the current section in 16px weight 500 on one line with an ellipsis, and a chevron at the right. When the bar reaches the top of the screen it sticks there and the site header stays hidden. A tap opens the full list under the bar, at most 60 percent of the screen height with its own scroll; choosing an item closes the list and scrolls to the heading, which lands below the bar. Change the current title with an IntersectionObserver, colours over 200ms. Works with a native details element.",
+  "checks": [
+   "The bar shows the section that is on screen",
+   "Header and contents bar are never stacked",
+   "A jump does not hide the heading under the bar",
+   "The list can be operated with the keyboard"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-ranked-list-cards-reaction-row",
+  "name": "Ranked list article with a reaction and action row per item",
+  "category": "article-layout",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle",
+   "copy",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Top ten articles where each item can be saved or shared alone",
+   "Scheme, grant or tool directories written as an article"
+  ],
+  "avoid_when": "Avoid when like counts are fake or cannot be stored; invented numbers damage trust. Avoid for narrative articles.",
+  "purpose": "Makes every item of a list article a self-contained card, with a way to react, share and ask for help at the moment of interest.",
+  "anatomy": "A sticky contents rail on the left. On the right an intro box, then one card per item: numbered heading, one paragraph, a short bulleted list with bold lead words, a hairline, then a row with a heart and count, a share control and a filled action at the far right. A simpler version drops the row and uses pale blue cards with a problem list and a fix list.",
+  "layout": "Rail 299px wide, 900px tall and sticky; content 1045px wide; item cards about 261px tall with 32px between them. The simpler version is one 896px column with 846px of inner width.",
+  "typography_color": "Item heading: Plus Jakarta Sans 20px/28px semibold #1e40af. Text 16px/24px #374151; intro 16px/26px. Action: 16px semibold white on #03518f. Simple version: heading 20px/28px bold #111827 on #eff6ff at 40%.",
+  "spacing": "Action 119px by 40px, padding 8px 16px, radius 8px. Card padding about 24px, radius about 12px. Simple version: 24px padding, 12px radius, 1px #e5e7eb border.",
+  "motion": "In the simple version cards rise 20px and fade in once as they enter. Controls change colour over 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Contents rows move 8px right over 200ms. Reaction controls transition colours over 150ms; end values were not measured.",
+  "responsive": "At 390px the rail is hidden and cards take the full width; one item grows from 261px to 509px because the text wraps. The row should wrap with the action on its own line.",
+  "implementation": "Render items from structured data so the same list feeds the contents, the cards and item list schema. Store likes per item on the server and update optimistically. Use the Web Share API with a copy-link fallback for share.",
+  "libraries": [],
+  "customize": "Change row controls and action label. Keep number, heading, bullets and row in the same order in every card so people can scan down one column.",
+  "a11y_perf": "The heart is a toggle button with aria-pressed and a readable count. Share buttons need the item name in their label. Give each card an id for deep links.",
+  "prompt": "Build a ranked list article with a 299px sticky contents rail on the left and a 1045px content column on the right, inside a full-width frame at 1440px. Start with an intro box on a pale blue gradient with 24px padding. Then render one white card per item, 24px padding, 12px radius, soft shadow, 32px apart. Card order: a 20px/28px semibold heading in #1e40af that starts with the item number, a 16px/24px paragraph in #374151, a list of two bullets where each starts with a bold lead word such as [Benefit] and [Why people miss it], a 1px #e5e7eb line, and a control row. The row has a heart toggle with a count and a share button on the left, 16px apart, and a filled 40px button on the right with 8px radius, white semibold label and #03518f background. Pressing the heart fills it red #ef4444, adds one to the count and scales the icon to 1.2 and back in 200ms. Share opens the device share sheet or copies the link and shows a short confirmation. Cards rise 20px and fade in over 400ms once. At 390px hide the rail, use 16px card padding, and let the filled button wrap to a full-width line. Highlight the current item in the rail. Under reduced motion skip the rise and the heart scale.",
+  "checks": [
+   "Each card can be opened by its own link",
+   "The heart state is exposed to screen readers as pressed or not pressed",
+   "All cards keep the same order of parts",
+   "At 390px the action button is fully visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-three-column-toc-advice-rail",
+  "name": "Three-column guide with table of contents and advice rail",
+  "category": "article-layout",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs",
+   "intersection-observer"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Long expert guides that must also win enquiries",
+   "Policy or product explainers with ten or more sections"
+  ],
+  "avoid_when": "Avoid for posts under about 1200 words, and avoid the full-height outer columns below 1280px, where the text column becomes too narrow.",
+  "purpose": "Lets a reader jump inside a long guide on the left and ask for help on the right, while the centre column stays calm.",
+  "anatomy": "Left rail: a white card with a coloured title and a bulleted list of section links; the current one is red-orange and bold. Centre: a stack of white section cards with blue headings, numbered steps, notes and tables. Right rail: a blue gradient help card with a white button, then a contact card, then quick links.",
+  "layout": "Full-width flex row at 1440px: 360px, 720px and 360px, a one to two to one split. The left rail is sticky at the top of the window, 900px tall, with 64px left padding. A second template uses a 1272px frame with both rails sticky at 96px.",
+  "typography_color": "Rail title: Plus Jakarta Sans 24px/32px bold #1e40af. Links about 14px #374151; current link red-orange near #ea580c. The second template marks the current row with a #ef4444 fill and white 16px medium text. Section headings 20 to 24px semibold #1e40af. Text 16px/28px #374151. Rails sit on a diagonal gradient from #f9fafb to #eff6ff.",
+  "spacing": "Left rail padding 32px 20px 32px 64px with shadow 0 10px 15px -3px rgba(0,0,0,0.1). Help button 264px by 48px, padding 12px 16px, radius 8px. Section cards about 24px padding and 12px radius. Current row in the second template: 262px by 40px, padding 8px 16px, radius 8px.",
+  "motion": "Link position changes over 200ms and link colour over 200ms, cubic-bezier(0.4, 0, 0.2, 1). The current link changes as sections pass.",
+  "hover": "Each contents row moves 8px to the right over 200ms; this comes from the shipped class on the rows. End colour was not measured.",
+  "responsive": "The contents rail is hidden below 1024px, the centre takes the full width and the right rail moves under it. Text pages reach 21800px on a phone, so add a collapsed contents list at the top; the source has none.",
+  "implementation": "Grid with 1fr, 2fr and 1fr columns; sticky nav with max-height of 100vh minus the header and its own scrolling. Mark the current section with one IntersectionObserver using a top margin equal to the header. In the source the rail starts at top 0 and slides under the fixed header, which cuts its title; use top 96px instead.",
+  "libraries": [],
+  "customize": "Change rail content and colours. Keep the centre column at 680 to 760px and only one highlighted link.",
+  "a11y_perf": "Use nav with an accessible name and aria-current on the active link. Set scroll-margin-top on headings. The red-orange link also needs weight, not colour alone.",
+  "prompt": "Lay out a long guide in three columns of 360px, 720px and 360px at 1440px. Left: a sticky contents rail at 96px from the top, max height the window minus 120px with its own scroll, on a gradient from #f9fafb to #eff6ff. It holds a white 12px radius card with a 24px/32px bold title in #1e40af and one link per section at 14px in #374151. The current section link is bold red-orange #ea580c. On hover a row moves 8px right over 200ms. Centre: a stack of white cards with 24px padding, 12px radius and a light shadow, 32px apart. Each has a 22px semibold heading in #1e40af, text at 16px/28px in #374151, and may hold numbered step tiles in two columns, a yellow note with an icon, or a table with a #2563eb head row. Right: a help card with a gradient from #1e40af to #2563eb, white 18px title, two lines of text and a white 48px button with 8px radius; below it a contact card and a quick links card with arrow icons. Update the current link with an IntersectionObserver as sections pass the header. Below 1024px hide the left rail, show a collapsed contents list above the article and move the right rail to the end. Section headings need scroll-margin-top of 96px. Smooth scrolling is off when reduced motion is requested.",
+  "checks": [
+   "The contents title is never covered by the fixed header",
+   "Exactly one link is marked current at any scroll position",
+   "A long contents list scrolls inside its rail",
+   "At 390px the article is one column and a collapsed contents list is available"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   },
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-toc-left-lead-form-right-sticky-rails",
+  "name": "Article with a sticky contents rail at the left and a sticky lead form at the right",
+  "category": "article-layout",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "react",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "government",
+   "tax-compliance",
+   "finance-lending"
+  ],
+  "project_types": [
+   "blog",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "guides with ten or more headings",
+   "content that should bring enquiries"
+  ],
+  "avoid_when": "Avoid three columns below about 1200px. Avoid tight tracking and justified text as in the source; word gaps become uneven.",
+  "purpose": "Lets readers jump within a long guide and ask for help without leaving it.",
+  "anatomy": "Left: bordered card with a bold title and all headings as links; the current one is in the accent. Centre: title, image slider with dots, headings, short paragraphs, bullet lists, black-ruled tables. Right: small card with name, email, phone with a country code, message and a black pill button. A two-column variant keeps only the contents card, outlined in black, with an arrow at the current item.",
+  "layout": "Centre column 808px. Left rail 260px, right rail about 260px, both sticky at top 100px. Image 808 x 273px block. Variant: container 1152px, 25% and 75% columns with a 48px gap, contents card sticky at top 110px.",
+  "typography_color": "Body 16 to 17px neue-grotesque black, headings 22px weight 700, bold phrases inside text. Contents links about 12 to 14px, current item cyan-blue about #0dabc8 or #155dfc. Table text 16px, 17px weight 700 in headers.",
+  "spacing": "Cards 12 to 16px radius, 1px #d1d5dc or 1px black border, about 20px padding. Tables: 1px black outer border, 12px radius, 12px padding, rows 37px high with outlines. Paragraph gap about 20px.",
+  "motion": "Slider images crossfade over 500ms. Contents links declare all 300ms cubic-bezier(0, 0, 0.2, 1).",
+  "hover": "Not captured; table rows carry a small lift rule of 2px.",
+  "responsive": "At 390px both rails are dropped, one column remains and the first table is 613px high because it stacks or wraps. The page is 9,633px high.",
+  "implementation": "Grid of 260px, minmax(0, 808px), 260px. Build the contents list from the headings at build time and set aria-current with an IntersectionObserver. The left rail is 1,208px high in the source, taller than the screen: give it max-height 100vh minus the offset and its own scroll.",
+  "libraries": [],
+  "customize": "Rail content and accent. Keep the text column under about 75 characters per line and only one form.",
+  "a11y_perf": "Contents is a nav with a label. Keep focus order: contents, article, form. On phones offer the contents as a details element at the top. Reserve the slider height.",
+  "prompt": "Build an article template with three columns: a 260px contents rail, a text column of max 720 to 808px, a 260px form rail, 32px gaps, centred in 1400px. Both rails are sticky at top calc(var(--nav-height) + 40px).\n\nContents rail: card with a 1px #d1d5dc border, 12px radius, 20px padding, title 22px weight 700, then one link per h2 at 14px/20px, 12px apart. The current section has the accent #155dfc, weight 700 and aria-current. Max-height is the viewport minus the offset, with inner scroll that keeps the current link in view.\n\nText: h1 32px/38px weight 700, cover image with a fixed ratio and 12px radius, body 17px/28px #101828, left aligned, h2 24px/32px weight 700 with 40px space above, h3 18px weight 700, lists with 8px gaps. Tables: 1px #101828 border around a 12px radius wrapper, 12px padding, header row 16px weight 700, hairlines between rows, sideways scroll inside the wrapper.\n\nForm rail: white card, same border, title 22px centred, four fields 40px high with labels, a black pill button 44px high.\n\nBelow 1200px drop the form rail and place the form after the article. Below 900px drop the contents rail and show a closed details element \"{On this page}\" under the title. At 390px use 16px margins and body 16px/26px. No scroll animation; smooth jump scrolling only when reduced motion is off, with scroll-margin-top 120px on headings.",
+  "checks": [
+   "The current section is marked in the contents rail while scrolling",
+   "The rail never exceeds the viewport height",
+   "Tables scroll inside their wrapper at 390px",
+   "Contents are still available on phones"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/post/maharashtra-government-schemes-for-startups-and-msme",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/tools/tax-calculator",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "article-two-column-sticky-quick-facts",
+  "name": "Service article with a sticky quick-facts and action card",
+  "category": "article-layout",
+  "styles": [
+   "corporate",
+   "light"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "tax-compliance",
+   "finance-lending",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Long pages that explain one licence, loan or registration",
+   "Any service detail page where the reader needs time, documents and price while reading"
+  ],
+  "avoid_when": "Avoid on pages shorter than about two screens; the sticky card then never moves and only narrows the text.",
+  "purpose": "Keeps the three things a buyer asks for, which are processing time, needed documents and the next step, beside the text for the whole read.",
+  "anatomy": "Left: a stack of separate article cards, one topic per card. Right: a white facts card with a small title, a label and value row, a document list with small file icons, a blue gradient button and a green chat button. A second tinted card below it lists three reasons with coloured round icons; it scrolls away behind the sticky card.",
+  "layout": "1216px container at 1440px: 800px content column, 32px gap, 384px side column. The facts card is sticky at top 96px, just under the 69px header. The side column is as tall as the content, 7484px on the longest page measured, so the card stays all the way down.",
+  "typography_color": "Facts title: Plus Jakarta Sans 18px/28px bold #111827. Label 16px grey #4b5563, value 16px medium #111827 aligned right. Document rows about 14px with linked items in blue. Actions: 16px semibold white on a #1e40af to #2563eb gradient and on #22c55e. Page background is a very light grey-blue.",
+  "spacing": "Facts card padding 24px, radius 16px, shadow 0 10px 15px -3px rgba(0,0,0,0.1). Buttons 336px by 48px, full radius, 12px apart. Article cards 32px padding, radius 16px, 32px apart.",
+  "motion": "Static. Sticky positioning only.",
+  "hover": "Both buttons transition all properties over 300ms cubic-bezier(0.4, 0, 0.2, 1); the end values were not measured.",
+  "responsive": "Below 1024px the columns stack and the facts card moves above the article because its order changes. At 390px it is 620px tall together with the second card, with 16px padding on the article cards.",
+  "implementation": "CSS grid with a 2fr and 1fr column, position: sticky on the facts card and align-self: start on it. The source also sets order on phones so the facts come first. Keep the source order logical: put the aside first in the markup and place it with grid columns on desktop, so visual and tab order match on phones.",
+  "libraries": [],
+  "customize": "Change labels, the list and the two actions. Keep the card shorter than the viewport minus 96px, otherwise its buttons are never visible while it is stuck.",
+  "a11y_perf": "Use an aside with a heading. Check the card at 720px window height; if it is taller, set max-height and scroll inside. Do not let floating contact buttons cover its actions on narrow desktops.",
+  "prompt": "Build a service detail body in a 1216px container with two columns: an 800px article column and a 384px side column, 32px apart, on a pale grey-blue page background. The article column is a stack of cards, each white or tinted, 32px padding, 16px radius, 32px between cards, with a 24px/32px bold heading in #111827 and 16px/24px text in #4b5563. The side column starts with a facts card: white, 24px padding, 16px radius, shadow 0 10px 15px -3px rgba(0,0,0,0.1). It holds an 18px bold title, one row with a grey label left and a 16px medium value right, a hairline, a list of [required documents] with small blue file icons, then two full-width 48px pill buttons 12px apart: the first with a gradient from #1e40af to #2563eb, the second #22c55e with a chat icon. Make this card sticky at 96px from the top until the article ends. Under it place one pale blue card with three reasons, each with a 40px round tinted icon, a 16px title and a 12px note; this card scrolls normally and passes under the sticky card. Below 1024px use one column with the facts card first, then the article, then the reasons; article cards use 16px padding and 20px/28px headings. Buttons change shade over 300ms. No other motion.",
+  "checks": [
+   "At 1440px the facts card stays 96px from the top while the article scrolls",
+   "The full facts card including both buttons fits in a 900px tall window",
+   "At 390px the facts card comes before the first article card",
+   "Tab order matches the visual order on phones"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   },
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "callout-answer-first-box-accent-edge-under-title",
+  "name": "Answer-first box with an accent edge directly under the page title",
+  "category": "article-layout",
+  "styles": [
+   "light",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "blog",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "search landing pages that answer one question",
+   "help articles",
+   "comparison and city pages that AI assistants quote"
+  ],
+  "avoid_when": "Avoid when the text is a slogan; the box promises an answer and must contain one with facts.",
+  "purpose": "Gives the full answer in one place before the details, for readers in a hurry and for machines that quote a page.",
+  "anatomy": "Breadcrumb, title, then a white box on a tinted page with a coloured line only at its left side. Inside are two to four sentences that open with the question or the product name and include price, limits and conditions. One or two buttons follow.",
+  "layout": "Version one: box about 1208px wide on the comparison page, title 50px. Version two: box about 760px wide in a 1080px container, title 46px, hero 344px tall.",
+  "typography_color": "Version one: Inter 17px/27px #020617, line #0046e6. Version two: Poppins 18px/29px 400 #3a4560, line #f38b26, page #fff7ef. Box white.",
+  "spacing": "Padding about 20px 24px. Left line about 3 to 4px. Radius about 14px. About 24px from the box to the buttons.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the box takes the full width; titles are 30px/33px and 32px/35px.",
+  "implementation": "A paragraph with border-left and border-radius curves the line at its ends; if you want a straight line, draw it with a pseudo-element. Keep it as plain text in the first HTML response, not in script.",
+  "libraries": [],
+  "customize": "Change line colour and width of the box. Keep it to 60 words or fewer and keep it right under the title.",
+  "a11y_perf": "It is normal content, so no special role. Limit the line length to about 75 characters even if the container is wider. No cost.",
+  "prompt": "Build the top of an answer page. Container 1080px, tinted page background. Order: breadcrumb at 14px; H1 at 46px/51px weight 800, at most two lines; then an answer box; then a filled and an outlined button. Answer box: white, 760px wide at most, padding 20px 24px, radius 14px, a 4px line in the accent colour only at the left side, no shadow and no icon. Text 18px/29px in a soft dark colour, two to four sentences, at most 60 words. Sentence one repeats the question in plain words or names the thing, sentence two answers it with who it is for and what it does, sentence three gives the price and its unit, the last one states limits such as device, plan or consent. Placeholders: \"[Which X should Y use?] [Product] is built for [audience]: [facts], from [price] per [unit]. [Conditions].\" 24px below, the two buttons. Then a full-width 2px line before the first section. At 390px H1 is 30px/33px and the box fills the width at 16px page padding. No motion. The text must be in the server-rendered HTML.",
+  "checks": [
+   "The box is the first element after the title",
+   "It holds 60 words or fewer and at least one concrete fact",
+   "The line length stays under 80 characters",
+   "The text is present without script"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/cold-calling-software/mumbai",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "guide-definition-first-numbered-split-rows",
+  "name": "Guide page with a definition block first, then numbered split rows",
+  "category": "article-layout",
+  "styles": [
+   "editorial",
+   "light",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "clip-reveal"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "docs",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "landing page that must answer \"what is it\" before it sells",
+   "long service text cut into short titled parts",
+   "lead statement beside two or three paragraphs"
+  ],
+  "avoid_when": "Avoid for text over about 1,000 words, where a contents list is needed, and for parts that need pictures.",
+  "purpose": "Gives readers and answer engines a complete short answer first, then lets people scan the rest by title.",
+  "anatomy": "Definition block: small label \"in short\", the question as heading at the left, and at the right the date of the last update, one definition paragraph, a hairline and four check lines. After it come ruled rows: a large pale number and a short bold title at the left, and two paragraphs or a sentence with a list of arrow lines at the right. Lead version without number: a large heading or statement at the left and two or three paragraphs at the right.",
+  "layout": "1320px shell with two halves; the text column is 640px and starts at about 740px of a 1440px viewport. Definition block 557px high with 99px padding. Rows 249, 346 and 461px high with 72px padding. Lead version 504 to 544px high with a 636px text column.",
+  "typography_color": "Definition heading 53.28px/53.28px w700 -1.81px #0b0f15. Row number Inter 32px/32px w600 -1.12px rgba(11,15,21,0.19). Row title 27.36px/29.55px w680 -0.6px #0b0f15. List text 15.68px #343b46 with accent arrows. Lead heading 53.28px, or 77.76px/73.87px for a statement. Background #f2f0ea.",
+  "spacing": "12px between check or arrow lines, 20 to 24px between paragraphs, 1px rgba(11,15,21,0.1) line under every row.",
+  "motion": "Headings rise line by line from masks as on the rest of the site. The text itself has no measured movement.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 350px: number, title, then text. Row padding drops to 40px, titles to 20.8px/22.46px and the definition heading to 30.4px. The definition block is 865px high, the rows 571 and 658px.",
+  "implementation": "One row component with number, title and a slot for text. Use grid-template-columns 1fr 1fr and align-items start. Give every row a stable id, so each part can be linked. Put the definition sentence directly after its heading in the HTML, without a component between them.",
+  "libraries": [],
+  "customize": "Row count (3 to 8), number style and the list marker. Keep one text column position for all rows.",
+  "a11y_perf": "Hide the pale number from assistive tech, because its contrast is low by design. Use h2 for each row title. Print the update date in a time element. No speed risk.",
+  "prompt": "Build a guide section set on #f2f0ea in a 1320px shell. Part one is a definition block with 99px padding and two halves. Left: an 11.2px uppercase label with a 6px accent dot, and the question as a heading at 53px/53px weight 700 with -1.8px tracking in #0b0f15. Right, a 640px column that starts at the middle of the shell: the date of the last update in 11px capitals, one paragraph of 40 to 60 words that answers the question at 18px/28px, a hairline, and four check lines with 12px between them. Part two is a series of rows, each with 72px vertical padding and a 1px rgba(11,15,21,0.1) line below. Left half: a number such as \"01\" at 32px weight 600 in rgba(11,15,21,0.19), and under it a title of three to six words at 27px/30px weight 680. Right half, same 640px column: two short paragraphs at 16px/26px in #343b46 with 20px between them, or one sentence and a list of up to five lines at 15.7px with a small teal #0aa2b5 arrow in front. Offer a third version without number, with a 78px/74px statement at the left. All right columns start on the same x position. At 390px use one column: number, title at 20.8px, then text, with 40px row padding and a 30px definition heading. Headings may rise from a mask once; text does not move. Each row has a stable id and a real h2. Under reduced motion nothing moves.",
+  "checks": [
+   "The definition paragraph directly follows its heading in the HTML",
+   "All text columns start at the same x position on desktop",
+   "Every row title is an h2 with a stable id",
+   "One column at 390px with no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "telecom",
+   "home-services",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "local-business",
+   "marketing-site"
+  ],
+  "libraries": [],
+  "id": "local-landing-page-sourced-facts-plain-sections",
+  "name": "City landing page with an answer box, sourced local facts, price table, steps and nearby cities",
+  "category": "article-layout",
+  "styles": [
+   "light",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "html-native",
+   "css"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one page per city or region with real local content",
+   "search landing page that must answer before it sells"
+  ],
+  "avoid_when": "Avoid when only the city name would change between pages. Without own facts per city such pages are thin copies.",
+  "purpose": "Gives a visitor from search the answer, the price and the local context on one readable page.",
+  "anatomy": "Breadcrumb, title, answer box with an accent left edge, two buttons, ink line. Then plain sections: who it is for, local facts as cards with a source link in each, how it works, three-row price table with buttons, three numbered steps, rules to follow, open questions, nearby cities as links, related pages.",
+  "layout": "Container 1080px, text limited to about 760px. Fact cards 1080 x 110px and step cards 1080 x 88px, both 12px apart. Nearby links in two columns of 536px with 8px gap.",
+  "typography_color": "Title Poppins 46px/50.6px 800, tracking -1.84px, #0b132a. Section titles 30px/45px 800, tracking -1.05px. Subheads 18px 800. Text 16px/27.2px #3a4560. Links and sources #a4520a, source line 14px. Table head #fff1e2.",
+  "spacing": "Cards 14px 16px padding, 16px radius, 1px #e1d6c8 border, white. Steps have 56px left padding for a round accent number. Sections about 45px apart.",
+  "motion": "Static.",
+  "hover": "Breadcrumb links get an underline.",
+  "responsive": "At 390px one column of 358px: title 30px/33px, section titles 22px/33px, nearby cities in one column. The page is 11695px tall there, so shorten the questions or fold them.",
+  "implementation": "Static generation from a data file per city that must hold facts with a source address and date. Refuse to build a page without a minimum number of facts. Add breadcrumb and question structured data from the same file.",
+  "customize": "Change section order after the answer box. Keep one source link per fact and the price in text.",
+  "a11y_perf": "Table with header cells. Link text must name the source and not say \"here\". The page needs no script.",
+  "prompt": "Build a city landing page template on #fff7ef, container 1080px, text at most 760px wide. Top: breadcrumb at 14px in #a4520a, title at 46px/51px weight 800 with -1.8px tracking (\"[Service] in [city] for [audience]\"), then an answer box: white, 3px accent left edge, 16px radius, 18px/29px text of about 50 words that answers the search question and gives the price. Two pill buttons, then a 2px ink line. Sections follow with 30px/45px titles weight 800 and 16px/27px text in #3a4560: 1) who it is for, with two 18px subheads; 2) local facts: full-width white cards, 1px #e1d6c8 border, 16px radius, 14px 16px padding, 12px apart, each with one fact and \"Source: [name of the source]\" as a link; 3) how it works; 4) a price table with three rows and a tinted head; 5) three step cards with a round accent number at the left; 6) rules to follow; 7) open questions, always visible, divided by 1px lines; 8) nearby cities as links in two columns. Build pages from one data file per city and stop the build if a city has fewer than three sourced facts. No motion. At 390px use one column, title 30px/33px, section titles 22px/33px and fold the questions with native disclosure.",
+  "checks": [
+   "Every local fact has a source link",
+   "The price appears in the answer box and in the table",
+   "Text lines stay under about 760px",
+   "At 390px the price table does not widen the page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/cold-calling-software/mumbai",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "reference-list-black-number-discs-serif-terms",
+  "name": "Reference list with black number discs, serif terms and one-line facts",
+  "category": "article-layout",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal",
+   "monochrome"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "telecom",
+   "tax-compliance",
+   "government",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "explaining formats, codes, prefixes or document types",
+   "answer block on a landing page that should also be quoted by search engines"
+  ],
+  "avoid_when": "Avoid when entries need more than two lines or have several attributes; use a table then.",
+  "purpose": "Answers a factual question in a form that can be scanned, without cards or icons.",
+  "anatomy": "Centred serif heading, one line of context, four rows. Each row: black disc with a two-digit number, then a term with a short label as heading, then one or two lines of fact. A centred accent button and a small reassurance line close the block.",
+  "layout": "Section 1440x772px. List in a narrow centred column about 960px wide. Number column about 80px, text to its right; rows about 125px apart. The discs align with the first line of the term.",
+  "typography_color": "Heading: serif 42px/50px weight 400, tracking -0.4px, #000000. Term: the same serif, about 32px. Fact: sans 18px/28.8px #000000. Disc black with a white number about 16px. Button white on #de6c33.",
+  "spacing": "Section padding 30px 0. Disc about 42px across. Button 193x51px, padding 12px 42px, radius 5px.",
+  "motion": "Static.",
+  "hover": "The button has a 500ms transition; no changed values were captured.",
+  "responsive": "At 390px the section is 876px high, the heading 28px/36px. The disc shrinks and sits beside the term, and the fact runs below at the full column width instead of staying indented.",
+  "implementation": "An ordered list with a CSS counter in decimal-leading-zero for the disc, or a description list if the order has no meaning. Grid with columns auto and 1fr; on phones let the fact span both columns.",
+  "libraries": [],
+  "customize": "Disc colour, term size and row count (three to six) are free. Keep the row free of boxes and rules; the discs carry the rhythm.",
+  "a11y_perf": "Do not number items that have no order, or say so in the heading. Terms should be h3 under the h2. Facts need a source or date where rules can change. No script or image is needed.",
+  "prompt": "Build a short reference block that explains four codes or formats. White section with 30px vertical padding, centred heading in a serif, 42px/50px weight 400, letter-spacing -0.4px, black, and one context sentence at 18px/29px below it. Then a list in a centred column of 960px. Each row is a grid with two columns, 80px and 1fr, and about 40px of space to the next row. Left column: a solid black circle, 42px across, with a two-digit number (01, 02, 03, 04) in white at 16px, its centre aligned with the first line of the term. Right column: the term as h3 in the serif, about 32px/40px weight 400, written as code, colon, short label; below it one fact of one or two lines in a sans at 18px/29px in black. Use no cards, borders, icons or background tints. After the list place one centred button, 193x51px, radius 5px, fill #de6c33 with white 16px text, and a small line with two ticks and two reassurance phrases. Generate the numbers with a CSS counter in an ordered list. At 390px set the heading to 28px/36px, the disc to 28px, the term to 22px/30px beside the disc, and let the fact span the whole width below both. The block has no motion.",
+  "checks": [
+   "Numbers come from an ordered list or counter",
+   "Disc centre lines up with the first line of the term",
+   "At 390px the fact uses the full column width",
+   "The block contains no card borders or images",
+   "Terms are h3 headings"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/uk-toll-free-number",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-detail-summary-chips-sticky-advisor-card",
+  "name": "Long service or guide page with an in-short box, jump chips and a sticky advisor card",
+  "category": "article-layout",
+  "styles": [
+   "corporate",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "tax-compliance",
+   "finance-lending",
+   "general",
+   "government"
+  ],
+  "project_types": [
+   "marketing-site",
+   "docs",
+   "blog",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "service pages of 3,000px or more",
+   "scheme, licence or product explainers",
+   "free tools with explanatory text"
+  ],
+  "avoid_when": "Avoid when the page has fewer than four sections; the summary and chips repeat what is already visible.",
+  "purpose": "Answers the question in two sentences, lets readers jump, and keeps help beside the text.",
+  "anatomy": "Main column: summary box with an info label, two-sentence answer, hairline, jump chips. Then sections split by top rules: fit check in two cards, benefits, numbered steps with a line, document cards, deliverable tags, related guides, accordion, disclaimer. Side column: solid blue contact card and a pale list of sibling pages.",
+  "layout": "Container 1280px, padding 80px 40px, 12-column grid with a 56px gap. Main 781px, side about 363px. Side column sticky at top 100px (header plus 24px). Benefit and document cards: 2 columns of 386px, 10px gap.",
+  "typography_color": "Section h2 Geist 33.6px/42px weight 600 tracking -1px #0a1533. Summary text 17px/27.6px #0a1533 with label 16px weight 600 #0e61fa. Body 15 to 17px #4a5878. Side card #0a56e6 with white 18px heading and #d6e3ff text.",
+  "spacing": "Summary 32px padding, 24px radius, #f7faff, 1px ring #dce4f2. Chips 32px high, 6px 12px padding. Document cards 16px padding, 12px radius. Side card 24px radius, 48px buttons stacked with 8 to 12px gaps. Sections: 40px top padding above a 1px rule.",
+  "motion": "No entry motion measured in the text. Accordion rows use grid-template-rows over 400ms with cubic-bezier(0.25, 1, 0.5, 1).",
+  "hover": "Chips and side links change colour over 150ms; cards deepen their shadow.",
+  "responsive": "At 390px one column, summary 24px padding, h2 24.7px/30.9px, benefit cards 350px wide with a 12px gap, document cards with an 8px gap. The side card drops below the text; the bottom action bar covers contact.",
+  "implementation": "Give the aside align-self start and position sticky. Keep the side card shorter than the viewport minus 100px, or its last button can never be seen. Generate the chips from the section headings. The document list should be a real list so it can be printed.",
+  "libraries": [],
+  "customize": "Section order, step colour and side list. Keep the summary first and one contact card only.",
+  "a11y_perf": "Chips are links in a nav with a label. Set scroll-margin-top to 112px. Use h2 for each section. The disclaimer should be normal text, not 10px grey.",
+  "prompt": "Build a long service explainer page. Container 1280px with 40px sides and 80px top padding; 12-column grid with a 56px gap; main column about 780px, aside about 363px.\n\nMain column starts with a summary box: #f7faff, 24px radius, 1px ring #dce4f2, 32px padding; label \"{Service}, in short\" at 16px weight 600 #0e61fa with an info icon; a two-sentence answer at 17px/28px #0a1533; a hairline; jump chips (white pills, 32px high, 12px side padding, 14px weight 600, 8px gap) that link to each section.\n\nSections follow, each with a 1px #dce4f2 top rule, 40px padding above, and an h2 of 34px/42px weight 600 tracking -1px. Provide these types: two paired cards (white list of who it is for, solid blue list of problems it solves); a 2-column grid of benefit cards; numbered steps with 32px square markers joined by a thin line; a 2-column list of required documents (16px padding, 12px radius, file icon); a tag row of deliverables; an accordion.\n\nAside is sticky at top calc(var(--hdr) + 24px): a #0a56e6 card, 24px radius, 24px padding, white 18px heading, one line in #d6e3ff, a white pill button and two outlined pill buttons (48px high), then open or closed status. Under it a pale card lists sibling services.\n\nAt 390px use one column, h2 25px/31px, 24px box padding, cards in one column, aside after the text. Rows open with a grid-template-rows transition of 400ms, off under reduced motion.",
+  "checks": [
+   "The aside stays fully visible while sticky at a viewport height of 800px",
+   "Every chip jumps to a heading that is not hidden by the header",
+   "The summary answers the page question in two sentences",
+   "At 390px all cards are one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ }
+]

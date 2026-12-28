@@ -1,0 +1,228 @@
+[
+ {
+  "id": "app-shell-floating-panel-workspace-switcher",
+  "name": "App shell with floating sidebar, workspace switcher, command search and create button",
+  "category": "app-shell",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard",
+   "typeahead",
+   "theme-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "cmdk",
+   "radix"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "manufacturing",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "multi-site or multi-tenant business software",
+   "apps with many record types that share one search and one create action"
+  ],
+  "avoid_when": "Avoid for small tools with under five screens or one workspace; the bar then holds controls nobody needs.",
+  "purpose": "Keeps place, search, creation and alerts in the same spot on every screen, so page content can start straight away.",
+  "anatomy": "Coloured sidebar panel floating inside a margin. Top bar, left to right: workspace switcher (code tile, site name with a tag, company line, chevron), wide search field with a shortcut key hint, primary New button, approvals icon with count, bell with count, theme toggle, avatar with name and role. Page title and a freshness line follow under the bar.",
+  "layout": "Sidebar about 270px, gutter 12px, content from x 294 to 1467 in a 1500px capture. Bar controls about 42 to 48px tall. Switcher about 285px wide, search about 455px and flexible, New about 80px. A second product uses the same shell with a 253px sidebar, page title inside the bar, a 285px search and the New button at the far right.",
+  "typography_color": "Page #f1f6fc or #eff5f1. Bar controls white with a pale border. Search text about 15px, key hint about 13px in a pale tile. Title about 34px bold #051628 with tight tracking; meta line about 15px #647079. Primary button #0b6cd6 with white 15px semibold text. Count badges about 11px bold white on blue or red.",
+  "spacing": "Controls radius about 12px, 1px border, gap about 12px. Title about 28px under the bar; first panel about 28px under the meta line. Badges about 18 to 20px, overlapping the icon by half.",
+  "motion": "Static in the capture. Use 120 to 150ms fades for menus.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested: below 1024px hide the sidebar behind a menu button; at 390px keep menu, site name, search icon and bell, and move New to a fixed button at the bottom right.",
+  "implementation": "Use a two-column grid with the sidebar sticky at 100dvh minus the margins. Mount one command dialog at the root and open it from the field, Ctrl+K and Command+K; show the key for the current platform. The switcher must change the URL or a stored workspace id before data loads, so a refresh stays in place. New opens a menu of record types and respects permissions.",
+  "libraries": [
+   {
+    "name": "cmdk",
+    "why": "Accessible command list with filtering and keyboard movement for the global search."
+   },
+   {
+    "name": "Radix UI",
+    "why": "Focus-managed menus for the switcher, New and profile controls."
+   }
+  ],
+  "customize": "Colour, sidebar width and right-hand icons can change. Keep one primary button in the bar, and keep search flexible so it takes the spare width.",
+  "a11y_perf": "Icon buttons need names that include the count. The search field that opens a dialog should be a button, not a fake input. Avoid loading command data until the dialog opens.",
+  "prompt": "Build an app shell for a multi-site business tool. Grid: 270px sidebar plus fluid content, 12px outer margin, page #f1f6fc. The sidebar is a floating panel, radius 24px, sticky, full height. Top bar in the content column, controls 44px tall, radius 12px, 12px gaps: (1) workspace switcher, 285px, white, 1px border, with a 36px tile showing a short site code, site name 15px semibold, company 13px grey and a chevron; (2) search control that fills the spare width, with a magnifier, placeholder text 15px and a key hint tile at the right; (3) one primary New button in the brand blue with a plus icon; (4) icon buttons for approvals and notifications with 18px count badges at the top right; (5) theme toggle; (6) 34px avatar with name and role. Under the bar show the page title 34px bold with -0.02em tracking and one 15px meta line with site, date and last update time. The search control opens a command dialog from click, Ctrl+K or Command+K; results are grouped by record type and arrow keys move the selection. New opens a menu of record types the user may create. Menus fade in 140ms. Below 1024px the sidebar becomes an off-canvas panel. At 390px the bar shows menu, site name, search icon and bell; New becomes a 56px fixed button bottom right. Every icon button has a text name.",
+  "checks": [
+   "Search takes the remaining width when the window grows",
+   "Ctrl+K and Command+K open the same dialog",
+   "Switching workspace survives a page refresh",
+   "Count badges are included in the button names",
+   "At 390px the bar fits one row without overflow"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:plant-monitoring-console",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ],
+  "recipe": "app-shell.html"
+ },
+ {
+  "id": "app-shell-three-column-social-feed-guest-mode",
+  "name": "Three-column social feed shell with sticky side rails, moment rings and a guest sign-in card",
+  "category": "app-shell",
+  "styles": [
+   "light",
+   "organic",
+   "photo-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "filter",
+   "hover",
+   "theme-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "events",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "mobile-app",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "community or social product that can be browsed before sign-up",
+   "photo-led activity feed with topic filters"
+  ],
+  "avoid_when": "Avoid for task tools: the reading column wastes width and the right rail has nothing urgent to hold.",
+  "purpose": "Lets a visitor use the real product as a guest, with sign-in always in reach but never blocking the feed.",
+  "anatomy": "Left rail: logo; five main links with a filled active pill; divider; three tool links; full-width New Post button; at the bottom a dark-mode pill, a bell and an outlined guest card with a sign-in button. Centre: row of round moment avatars with coloured rings and a dashed \"share\" circle; composer bar; topic chips; feed of white post cards with avatar, name, place and time line, text, photo with a save pill in the corner, then like and comment pills at the left and share at the right. Right rail: live world-clock list and a featured room card.",
+  "layout": "Max width 1440px, 24px side padding, centred row with 32px gaps. Left rail 248px, sticky, full height, with a hairline at its right. Feed 540px, items 20px apart. Right rail 280px, sticky, shown from 1280px; left rail from 1024px.",
+  "typography_color": "DM Sans for interface text, Outfit for the product name, Space Mono for clocks, Material Symbols at 24px for icons. Section title and names 16/24px 600 #181c1b; nav 15/22.5px 400 to 600; body 14px; meta and chips 12px #3f4944. Page about #fafafa to #f7faf6, cards white, quiet fill #f1f4f1, active nav #dae5df with #005541, primary #005541, second ring colour #d97706.",
+  "spacing": "Nav rows 44px tall, 14px radius, padding 10px 14px. Cards 20px radius, 16px padding, 12px inner gap, no border and no shadow. Photos 16px radius. Buttons, chips and counters are full pills. Moment avatars about 56px with a 2px ring.",
+  "motion": "No entrance motion. Colours change in 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Nav rows gain #f1f4f1. New Post goes from #005541 to #1f6e58. Dark-mode pill goes from #f1f4f1 to #ecefeb.",
+  "responsive": "At 390px both rails go. A sticky 57px top bar, white at 95% with a background blur and a bottom hairline, holds logo, four round icon buttons and a small Sign in pill; a bottom bar about 68px tall holds five icon and label tabs. Moments and chips scroll sideways inside their own rows. Cards keep 16px margins.",
+  "implementation": "Flex row with two sticky asides and a fixed-width main. Render navigation once as data and feed both the rail and the bottom bar. Set aspect-ratio on photos from stored sizes so the feed does not jump; the capture shows a half-loaded photo inside a full-height box. Keep guest actions optimistic and ask for sign-in only when an action needs an account, then resume that action. Virtualise after about 50 posts.",
+  "libraries": [],
+  "customize": "Primary hue, rail widgets and chips are free. Keep the 540px reading width, borderless white cards on a tinted page, two ring colours at most and one solid button per rail.",
+  "a11y_perf": "Use nav, main and aside landmarks. Ring colour alone must not carry seen or unseen state. Like needs aria-pressed and a spoken count. White text on photos needs the dark pill behind it. Add bottom padding equal to the tab bar plus safe-area inset. Lazy-load photos after the first two.",
+  "prompt": "Build a social feed shell that works without an account. Desktop, max width 1440px with 24px side padding: a centred row with 32px gaps. Left rail 248px, sticky, 100vh, hairline at its right: logo, five nav rows 44px tall with 14px radius (active #dae5df with #005541 text), divider, three tool rows, a full-width #005541 pill \"New post\"; at the foot a dark-mode pill, a bell and a bordered guest card with one line of text and a sign-in button. Centre column 540px, 20px gaps: a row of 56px round avatars with 2px rings in #005541 or #d97706, the first one dashed with a plus; a composer bar; 12px topic chips with a solid active chip; then white post cards, 20px radius, no border or shadow: 44px avatar, 16px semibold name, 12px meta line, 14px text, photo with 16px radius and a dark translucent save pill at its lower right, and pill counters for like and comment with share at the far right. Right rail 280px, sticky: a live clock list in mono figures and one featured room card. Hide the right rail below 1280px and the left rail below 1024px. At 390px use a sticky 57px top bar with icon buttons and a sign-in pill, plus a five-tab bottom bar about 68px tall; avatar and chip rows scroll sideways on their own. Hover fills rows with #f1f4f1 in 150ms. Reserve photo height before load.",
+  "checks": [
+   "Feed column is 540px at 1440px",
+   "Both rails stay in view while the feed scrolls",
+   "At 390px only the avatar and chip rows scroll sideways",
+   "A guest can read and filter posts without signing in",
+   "Photos do not shift the layout when they load"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "console-topbar-product-switcher-icon-nav",
+  "name": "Console top bar with product switcher and icon-led section nav",
+  "category": "app-shell",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "bootstrap",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "finance-lending"
+  ],
+  "project_types": [
+   "dashboard",
+   "internal-tool",
+   "crm",
+   "erp"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "customer console with the same sections for each product",
+   "account area with six to eight pages"
+  ],
+  "avoid_when": "Avoid with nested sections or more than eight items; use a sidebar.",
+  "purpose": "Keeps the active product, its sections and the account in one thin bar, so pages keep the full width for data.",
+  "anatomy": "Logo, outlined switcher button with grid icon and caret, name of the current product. Centre: eight links, each a small icon plus a word, with an underline on the active page. Right: support phone and a user icon with caret. The page below is a pale canvas with white cards and a thin centred footer.",
+  "layout": "Sticky bar 62px tall, z-index 1020, full width. Nav items 58 to 106px wide with a 3px gap. Content 1344px wide with 48px side margins at 1440px. Footer 57px, pinned to the bottom with auto margin.",
+  "typography_color": "System UI. Links 12px 500 #063b5e. Switcher 14px/21px 400. Product name 14px 500. Page canvas a very pale blue-grey, cards #ffffff.",
+  "spacing": "Bar 8px 0 padding, white, shadow 0 2px 4px rgba(0,0,0,0.075). Switcher 87 by 31px, 4px 8px, 4px radius, 1px solid #063b5e. Menus white, 6px radius, about 8px padding; user menu shadow 0 8px 16px rgba(0,0,0,0.15).",
+  "motion": "Menus open instantly. Colour and border transitions run 150ms ease-in-out.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the bar is 60px: the switcher shrinks to a grid icon with a tooltip-style label, logo beside it, user icon and menu icon at right. The switcher menu lists products with icons, 164px wide.",
+  "implementation": "Collapse the links below 1200px. Keep the user in the same section when switching products by mapping the path. Use aria-current=\"page\" and draw the underline from it. The active product should also be the label of the switcher.",
+  "libraries": [
+   {
+    "name": "Radix Dropdown Menu",
+    "why": "Keyboard support for both menus in a React build; the source uses Bootstrap-style dropdown classes."
+   }
+  ],
+  "customize": "Safe: icons, up to eight links, bar colour. Keep the switcher next to the logo and the account at the far right.",
+  "a11y_perf": "12px links are small; use 13 or 14px and a 44px hit area on touch. On phones the open menu overlaps the page title, so add a backdrop or focus trap.",
+  "prompt": "Build a console shell with a sticky white top bar, 62px tall, light shadow, full width with 12px side padding. Left group: logo, an outlined product switcher button (31px tall, 4px radius, 1px navy #063b5e border, grid icon, current product name, caret). Centre: up to eight section links with a 16px icon and a 14px medium label in navy; the current page has a 2px navy underline and aria-current. Right: a support contact and a user button with caret. The switcher opens a white menu, 6px radius, 8px padding, soft shadow, listing products with icons and a tick on the current one; choosing another product keeps the same section when it exists. The user menu holds profile and log out. Page area: pale #f8fafc canvas, 48px side margins, 48px top space, white cards with 16px radius; a 57px footer with a top border sticks to the bottom on short pages. Below 1200px hide the links behind a menu icon at right, reduce the switcher to an icon button with an accessible name, and set the bar to 60px. Menus open on click, close on Escape and outside click, and return focus.",
+  "checks": [
+   "The current section is marked with aria-current and a visible underline",
+   "Switching product keeps the section",
+   "At 390px the switcher, logo, user and menu icons fit in one row",
+   "The footer sits at the bottom on short pages"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/accounts/einvoice/einvoiceapivideo.html",
+    "access": "public"
+   },
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/accounts/gst/gstbilling.html",
+    "access": "public"
+   }
+  ]
+ }
+]

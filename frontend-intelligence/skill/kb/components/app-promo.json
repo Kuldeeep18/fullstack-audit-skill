@@ -1,0 +1,335 @@
+[
+ {
+  "id": "app-download-photo-band-store-badges",
+  "name": "App download band on a close-up photo",
+  "category": "app-promo",
+  "styles": [
+   "photo-led",
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "tailwind",
+   "css",
+   "nextjs"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "finance-lending",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "mobile-app",
+   "marketing-site",
+   "saas-landing",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "mid-page prompt to install an app",
+   "plain slate strip with store badges before a small footer"
+  ],
+  "avoid_when": "Avoid when the app is the only product; show the interface instead of a mood photo.",
+  "purpose": "Breaks a run of white sections with faces and offers one simple step: open the right store.",
+  "anatomy": "Edge-to-edge darkened photo of faces. Centred title, three short lines of text, two store badges side by side. Slate variant: no photo, title and text at left, two larger badges at right.",
+  "layout": "Section 501px tall at 1440px with 112px vertical padding. Text limited to about 360px so it wraps to three lines. Badges about 144 by 46px. Slate variant 338px tall, badges about 278px wide in the right half.",
+  "typography_color": "Title neo-grotesque 36px/44px 400 #ffffff. Text 18px/28px 400 #ffffff. Slate variant: geometric sans, title 40px/48px 500 and text 20px/30px 400 in #f8f9fa on #343a40.",
+  "spacing": "About 24px between badges and about 16px between text and badges. Badges have a thin light outline on black.",
+  "motion": "Static. The photo does not move on scroll.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px padding is 80px by 16px, the title 32px/40px, height 421px, badges stay side by side. The title text changes to a shorter one on phones. Slate variant centres its text above the badges, 260px tall.",
+  "implementation": "Use a picture element with a phone crop and object-fit: cover, plus a scrim of about 40 to 50% black. Detect the platform and show only the matching badge on phones; show a QR code beside the badges on desktop.",
+  "libraries": [],
+  "customize": "Safe: photo, scrim, one or two badges. Keep the official badge artwork unmodified and at equal height, and keep the text under four short lines.",
+  "a11y_perf": "Faces in warm light can pass through the text, so test contrast at several widths. Badge links need names such as \"Download on the App Store\". Lazy-load the photo.",
+  "prompt": "Build an app download band. Full width, about 500px tall at 1440px, 112px vertical padding, a cover-fitted close-up photo of people under a 45% black scrim. Centre a 36/44 regular white title in a neutral grotesque, 8px below it an 18/28 white paragraph limited to 360px (three lines at most), and 16px below that two official store badges, 46px tall, 24px apart. On desktop add a small white QR code tile of the same height as an alternative. Offer a plain variant for landing pages: a #343a40 strip about 340px tall, a two-column row up to 1270px wide, with a 40/48 title and 20/30 text in #f8f9fa at left and two larger badges at right, vertically centred. No animation in either. At 390px use 80px padding and a 32/40 title, keep both badges on one row at 40px height, and if the platform is known show only its badge. In the plain variant centre everything and stack text above badges. Each badge is a link with a full accessible name and opens the store page. White text keeps 4.5:1 across the photo at every width.",
+  "checks": [
+   "Both badges have the same height",
+   "Text stays at 4.5:1 across the photo at 390px, 768px and 1440px",
+   "At 390px badges fit on one row without overflow",
+   "Each badge link names its store"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/calling-cards",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/campaign/cms/afghanistan-calling",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "app-download-platform-panels-size-pills-first-run-steps",
+  "name": "Two platform download panels with file size in the buttons and first-run steps",
+  "category": "app-promo",
+  "styles": [
+   "dark",
+   "minimal",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "shader"
+  ],
+  "tech": [
+   "css-grid",
+   "webgl"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "desktop app download page",
+   "firmware or driver downloads for two systems"
+  ],
+  "avoid_when": "Avoid when there is one platform only, or when stores handle the installation.",
+  "purpose": "Answers the three download questions in one place: does it run here, which file do I need, and what will the system ask me.",
+  "anatomy": "Two equal panels, one per system. Each: large system name, one line of requirements, two pills (common file filled, other file quiet, both with the file size), a small heading and a numbered list for the first start. A version note with a longer explanation follows below.",
+  "layout": "Two panels of 671 by 587px with a 28px gap in 1371px. List up to 535px wide. Version block 276px high with its title in the left part.",
+  "typography_color": "System name 65.6px/64.3px weight 400. Requirements 19px. Pills 19px weight 500, size in the same text at lower opacity. Steps heading 25.9px weight 500. Steps 19px/29.5px #f2eeec, numbers dimmer. Flat colours under the light: #382c60 and #1e6440; the light itself mixes red, plum and blue in the first panel and green, teal and olive in the second.",
+  "spacing": "Panel radius 20px, padding about 56px. Pills 52px high, padding 0 26px, about 12px apart. Steps 8px apart.",
+  "motion": "Panels rise 22px and fade in over 520ms. Pills change over 180ms cubic-bezier(0.2,0.8,0.2,1).",
+  "hover": "Filled pill: up 2px, white text on a gradient. Quiet pill: up 2px, white fill from 9 to 16 percent.",
+  "responsive": "At 390px the panels stack, the pills stack left-aligned under each other, and the section is 1338px high.",
+  "implementation": "Take versions and sizes from the release file at build time so the page never lies. Detect the system to put its panel first and to choose the button in the page header, but always show both. Add checksums for unsigned builds and honest text on system warnings; signing the app is the better fix.",
+  "libraries": [],
+  "customize": "Change systems, files and steps. Keep one filled pill per panel and at most four or five steps.",
+  "a11y_perf": "Name the full file in the link: system, chip type and size. Ordered lists keep their numbers in text. Use still light fields here, since people read long text on them.",
+  "prompt": "Build a download section with two equal panels, 671 by 587px, 28px apart, radius 20px, 56px padding, on #0e0a0c, each with a very dark coloured light field (plum for one, green for the other). Panel order: the system name at 66px weight 400; one 19px line with the lowest supported version; two pills, 52px high, 26px side padding, 12px apart. The first is filled #f2eeec with #0e0a0c text for the common file, the second is rgba(242,238,236,0.09) for the other one; both carry the file size in the same line at 60 percent opacity. Then a 26px weight 500 heading for the first start and an ordered list of up to four steps at 19px with 29px line height, 8px apart, with dimmer numbers. Below the panels add a block with the version as title and a short text on what the system may ask and why. Hover lifts a pill 2px in 180ms with cubic-bezier(0.2,0.8,0.2,1); the quiet one brightens to 16 percent. Put the panel of the visitor system first. At 390px stack panels and pills, 22px padding, name at 34px. Read version and sizes from the release data. Link text includes system, chip and size.",
+  "checks": [
+   "Every download link names system, type and size",
+   "The common file is the only filled pill in a panel",
+   "At 390px pills do not overflow the panel"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "app-promo-three-phones-qr-in-open-ring",
+  "name": "App section with three overlapping phones, a QR code inside an open ring and a direct download",
+  "category": "app-promo",
+  "styles": [
+   "light",
+   "minimal",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react",
+   "gsap"
+  ],
+  "industries": [
+   "footwear",
+   "fashion-retail",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "mobile-app",
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "business app that is not in a store",
+   "desktop visitors who must continue on the phone"
+  ],
+  "avoid_when": "Avoid when the app is in the official stores; then store badges create more trust than a direct file.",
+  "purpose": "Moves a desktop visitor to the phone app and answers the doubts around a direct install.",
+  "anatomy": "Left: three phones with real screens, the middle one larger and in front, the outer two turned outwards. Right: title, paragraph, then a QR code inside two open arcs; beside it a bold instruction, a dark pill button, a small note with version, size and install warning, and a link to share.",
+  "layout": "Section 1440 x 886px, padding 144px 0. Phones 245 x 518px at the sides and 281 x 598px in the middle. QR about 150px inside a ring of about 215px. Copy column about 590px.",
+  "typography_color": "Title Julius Sans One 58px/62.6px 400 #1e1a16. Text Plus Jakarta Sans 17px/27.2px, instruction 17px 600, note 15px at 68 percent. Button white on #1e1a16. Ring #ff7a00, ground #fff8f1, link #7a2200.",
+  "spacing": "Phone frame 9px in #1e1a16, radius 42px (screen about 34px). Shadow 0 30px 50px -18px #7a2200 at 45 percent. Button 232 x 52px, radius 999px.",
+  "motion": "Phones rise 90px into place when the section enters.",
+  "hover": "The dark button turns #7a2200 over 250ms.",
+  "responsive": "At 390px the phones come first, then text, QR and button in a section 1424px high. On a phone the QR code cannot be scanned from the same screen, so show the button first.",
+  "implementation": "Generate the QR as an inline SVG on the server with a quiet zone of four modules and test it at 150px. Build phones from one CSS frame and swap screenshots. Use overlap through negative margins and z-index on the middle phone.",
+  "libraries": [],
+  "customize": "Screens, ring colour and notes are free. Keep the larger centre phone and the honest install note.",
+  "a11y_perf": "Give the QR an alt text with the address and repeat the link as text. Describe each screenshot briefly. Load screens lazily at double density. Never hide the install warning.",
+  "prompt": "Build an app section on #fff8f1, padding 144px 0, about 886px high at 1440px. Left half: three phones built in CSS, frame 9px #1e1a16, radius 42px, shadow 0 30px 50px -18px in #7a2200 at 45 percent. Middle phone 281 x 598px in front; side phones 245 x 518px behind it, overlapping by about 40px and turned -5 and 5 degrees. Screens show [real app screenshots]. Right, 590px wide: title in thin wide capitals, 58px/63px, #1e1a16; a 17px/27px paragraph; then a row with a 150px QR code inside two open arcs (ring 215px, 4px, #ff7a00) and, next to it, \"Scan with your phone camera, or tap to download.\" in 17px weight 600, a 52px pill button in #1e1a16 \"[Download for platform]\", a 15px muted note \"Version [x], [y] MB. [Install warning]\" and an underlined link to share. When the section enters, the phones rise 90px, the middle one first, over about 800ms with an ease-out. The button turns #7a2200 on hover over 250ms. At 390px: title, text, button first, then phones scaled to the width with the outer two partly cut inside the section, and hide the QR code. Provide the target address as text.",
+  "checks": [
+   "The QR code scans at its displayed size",
+   "Version and file size are visible before download",
+   "At 390px the button comes before the phones",
+   "Phones do not cause sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "app-promo-three-phones-raised-centre-with-reasons",
+  "name": "Three dark phone screens with a raised centre one, beside three reason cards",
+  "category": "app-promo",
+  "styles": [
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "ai"
+  ],
+  "project_types": [
+   "mobile-app",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "mobile companion of a web product",
+   "show before, during and after screens at once"
+  ],
+  "avoid_when": "Avoid when you have one good screen only; three similar dark screens add nothing.",
+  "purpose": "Shows a sequence of app screens as one group and puts the reason for each next to it.",
+  "anatomy": "Upper row: text at the left with eyebrow, headline, paragraph and three stacked cards (icon tile, bold phrase, one line); at the right three phone screens side by side, the centre one higher, with a small caption below it. Lower row: three cards that show an enlarged crop of a screen, a line, a title and one sentence.",
+  "layout": "Section 1280 x 1021px. Phones about 194 x 400px, about 12px apart, centre one about 20px higher. Lower cards 397 x 327px, 20px gap, with the crop in the upper two thirds.",
+  "typography_color": "Headline Poppins 42px/45px 800 #0b132a. Text 17px/28px #3a4560. Reason title 15px 700, line 13.5px. Icon tile about 40px #fff1e2 with an orange icon. Card white, line 2px #0b132a.",
+  "spacing": "Reason cards about 594 x 80px, 14px apart, radius about 14px. Phone radius about 24px. Lower cards radius 20px, clipped, no shadow.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the lower cards become a row of 245px wide columns with 20px gaps that scrolls sideways; phones sit between text and cards. Section 1872px tall.",
+  "implementation": "Use real screenshots at 2x in a rounded clip; no device frame is needed. Shift the centre phone with margin-top: -20px. Give the phone row a fixed ratio so nothing moves while images load.",
+  "libraries": [],
+  "customize": "Change screens, reasons and crops. Keep one raised phone and one caption.",
+  "a11y_perf": "Give each screen an alt text that says what the user does there. Use sample data without real names. Lazy-load and serve at about 400px width.",
+  "prompt": "Build an app section, 1280px wide, padding 68px 24px. Row one, two columns of 594px. Left: 12px caps eyebrow in #a4520a, headline 42px/45px weight 800, 17px/28px paragraph, then three cards 80px high, 14px apart, white, 2px #0b132a border, radius 14px, each with a 40px pale orange icon tile, a 15px bold phrase such as \"[Before: what it does]\" and one 13.5px line. Right: three phone screenshots of 194 x 400px with 24px radius and 12px gaps; lift the middle one by 20px and put a 12px caption under it. Row two: three cards, 397 x 327px, 20px gaps, white, 2px border, radius 20px, overflow hidden: the upper two thirds show an enlarged crop of one screen, below a 1px line a 15px bold title and one 13.5px sentence. No shadow and no motion. At 390px order the parts as text, reasons, phones, then turn row two into a scroll-snap row of 245px cards with 20px gaps. Phones may shrink to 31% of the width each, but keep the raised centre. Use sample data in all screens and write alt text for each.",
+  "checks": [
+   "The centre phone stands higher than the outer ones",
+   "Lower cards crop the screen without distortion",
+   "At 390px the lower cards scroll sideways inside their row only"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hero-phone-mock-linked-to-step-cards",
+  "name": "Hero panel with a phone mock that follows a list of three step cards",
+  "category": "app-promo",
+  "styles": [
+   "technical",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "crossfade",
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "mobile-app",
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "mobile app service page",
+   "app feature intro in a hero"
+  ],
+  "avoid_when": "Avoid when real app screens exist and look good; show those at a larger size.",
+  "purpose": "Shows an app and three selling facts at once, with a clear link between the fact and the screen.",
+  "anatomy": "Rounded panel. Left: three cards in a column, each with an icon tile, a bold line and a small line. The active card has an accent fill and border. Right: a phone frame that is cut off by the lower edge of the panel, with a simple welcome screen: accent icon, title, two text bars and a button. Under the panel one line with place left and platforms right.",
+  "layout": "Panel about 640px wide and 370px high in the right half of the hero grid (12 columns, 40px gap). Cards take about 63% of the width, the phone about 30%.",
+  "typography_color": "Card title about 14px w650, sub line about 12px. In the capture the panel uses the seasonal dark theme colours: #0f2b4a cards, #f5f9fe text, #2bcbdc accent with 50% border on the active card.",
+  "spacing": "Cards about 60px high with 12px gap and 10px radius. Phone radius about 28px. Panel radius about 18px with a 1px light border.",
+  "motion": "The active card and the phone screen change together: the screen row slides inside the phone over 0.7s cubic-bezier(0.16, 1, 0.3, 1) by one screen width (158px), and card colours change over 0.5s cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the panel goes below the hero text at 350px width. Stack the cards over the phone or keep the phone at the right with shorter card text; the hero is 1816px high.",
+  "implementation": "Three screens in a flex row inside an overflow hidden phone frame, moved by translateX(-index * 100%). Use percent and not px so the row follows the frame width. Cards can be buttons that set the index; an interval moves on until a click.",
+  "libraries": [],
+  "customize": "Card texts, screens and accent. Keep one screen per card and the same order.",
+  "a11y_perf": "If the cards are clickable, make them buttons with aria-pressed. Screens are decoration, so hide them from assistive tech. No sliding under reduced motion.",
+  "prompt": "Build a hero side panel for a mobile app service, about 640x370px, 18px radius, 1px light border, on the surface token of the page. Left part, 63%: three stacked cards, 60px high with 12px gaps and 10px radius. Each has a 32px icon tile, a title at 14px weight 650 and a 12px sub line. The active card has an accent tint of about 30% and a 1px accent border at 50%; the others use the plain card surface. Right part: a phone frame about 160px wide with 28px radius and a camera pill, cut off by the lower panel edge. Inside it a row of three simple screens (welcome, list, chart), built from an icon, bars and one button. When a card becomes active, the row slides by one screen width over 700ms cubic-bezier(.16,1,.3,1) and the card colours change over 500ms. The index moves on every 3.5s until the user clicks a card; cards are buttons. Under the panel put one 11px uppercase line with the location left and the platforms right. At 390px the panel is 350px wide below the text, and the phone stays at the right at about 130px. Under reduced motion change screens without sliding and without a timer.",
+  "checks": [
+   "Active card and phone screen always match",
+   "Screen slide uses percent and fits every frame width",
+   "A click stops the timer",
+   "Nothing overflows the phone frame"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

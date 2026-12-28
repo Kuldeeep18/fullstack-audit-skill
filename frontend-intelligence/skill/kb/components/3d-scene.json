@@ -1,0 +1,386 @@
+[
+ {
+  "id": "hero-3d-bars-city-sorts-into-three-columns",
+  "name": "Hero with a field of 3D blocks that sorts itself into three bars",
+  "category": "3d-scene",
+  "styles": [
+   "bold-color",
+   "technical",
+   "immersive"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "pinned-scroll",
+   "morph",
+   "camera-move"
+  ],
+  "tech": [
+   "webgl",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "finance-lending",
+   "infrastructure"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "dashboard"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "analytics products",
+   "showing how raw data becomes an answer"
+  ],
+  "avoid_when": "Avoid for exact reading: 3D bars distort values, so repeat the numbers in a flat chart below.",
+  "purpose": "Shows the value of a report as an act of sorting: many blocks become one clear answer.",
+  "anatomy": "Cyan field with a perspective grid. Left: three-line title, text, button. Right: about 28 striped white blocks of different height, one per day. On scroll they slide together into three columns, one per step; a green block, the result, rises from each with its value and name above.",
+  "layout": "Section 1440 by 2100px, sticky WebGL2 canvas 1440 by 900px. Text column 544px with 22.4px gaps.",
+  "typography_color": "Title 88.16px/87.28px weight 600, tracking -3.97px, ink on #04b4da. Values about 50px weight 600, step names 15px.",
+  "spacing": "Blocks have flat sides with diagonal lines; result blocks are solid #4cd527 with a darker side.",
+  "motion": "Scroll moves the blocks, turns the camera from a high angle to a nearly frontal one, then grows the green blocks. Values fade in and rise at the end.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title is 39px/38.6px and the scene is below the text; section 2044px high.",
+  "implementation": "Use instanced boxes with start and end positions and a delay per block. Draw the stripes in the fragment shader from world position. Place labels as HTML from projected points.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "Optional. InstancedMesh and camera helpers save time; a WebGL2 canvas was measured, but no library was detected."
+   }
+  ],
+  "customize": "Change data, groups and hues. Use the real sums for the bars.",
+  "a11y_perf": "Give the three values as text. Still end state for reduced motion.",
+  "prompt": "Build a pinned analytics hero, 2100px high, with a sticky WebGL canvas on a flat #04b4da floor with a thin perspective grid. Left, in a 544px column: a three-line 88px title, weight 600, tracking -0.045em, a 20px text that explains the colours and a 52px dark pill button. Right: a small city of 28 square blocks in a loose 7 by 4 field, seen from above at an angle. Block height is the volume of one day. Sides are white to pale blue with diagonal lines in the field colour. As the user scrolls, blocks of the same group slide together and join into three wide columns, with a small delay per block, while the camera sinks to an almost frontal view. In the last third, a solid green block #4cd527 rises from the top of each column; its height is the success rate of the group. Above each, an HTML label shows the value at 50px, weight 600, and the group name at 15px. Scrolling back spreads the blocks again. At 390px show the text first and a closer camera below. Right after the hero, show the same figures as a flat bar chart. With reduced motion render only the final view.",
+  "checks": [
+   "Column heights equal the sum of their blocks",
+   "Labels stay over their columns after a resize",
+   "The three values exist as DOM text",
+   "Reduced motion shows the final view"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hero-3d-steps-deal-card-climbs-to-goal",
+  "name": "Hero with 3D pipeline steps that a deal card climbs on scroll",
+  "category": "3d-scene",
+  "styles": [
+   "bold-color",
+   "playful",
+   "immersive"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "pinned-scroll",
+   "particles"
+  ],
+  "tech": [
+   "webgl",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "agency",
+   "real-estate"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "pipeline, onboarding or loyalty levels",
+   "any process with three to five rising stages"
+  ],
+  "avoid_when": "Avoid if stages are not ordered. A CSS 3D version is enough when no physics is needed.",
+  "purpose": "Shows a sales pipeline as a climb with a clear goal, without a screenshot.",
+  "anatomy": "Orange field whose perspective lines run to a vanishing point. Left: three-line title, text, button. Right: four blocks as a stair, from pale to strong orange, the last and highest in green. Dark name tags are pinned on the front of the blocks. A white deal card with a striped top edge hops from step to step; confetti falls at the last.",
+  "layout": "Section 1440 by 2100px, sticky screen with a 1440 by 900px WebGL2 canvas. Text column 528px with 22.4px gaps.",
+  "typography_color": "Title 88.16px/87.28px weight 600, tracking -3.97px. Text 20px/30px, all #12142b on #ff7a1a. Tags 15px weight 600 white on #12142b. Card amount about 20px weight 600.",
+  "spacing": "Tags radius about 7px. Card about 170 by 105px, radius about 8px. Button 201 by 52px.",
+  "motion": "Scroll drives the card along arcs between steps; its shadow moves on the step below. Confetti starts on the last landing.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the scene is under the text; title 42.4px/42.0px, section 2044px high.",
+  "implementation": "Four boxes, one light, soft shadow. Position the card with piecewise arcs from scroll progress. Project block points to screen to place HTML tags. Fire confetti once per visit to the top.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "Optional. Boxes, camera and shadows are quick to set up; a WebGL2 canvas was measured, but no library was detected."
+   }
+  ],
+  "customize": "Change stage names, count and hues. Keep the goal block in a different hue.",
+  "a11y_perf": "List the stages in text. Still frame for reduced motion and no WebGL. No confetti under reduced motion.",
+  "prompt": "Build a pinned pipeline hero, 2100px high, with a sticky full-viewport canvas on a flat #ff7a1a floor with perspective lines. Left, in a 528px column: a three-line 88px title, weight 600, tracking -0.045em, a 20px text and a 52px dark pill button. Right: a 3D stair of four boxes seen from a raised angle, each higher than the last. The first three go from pale peach to deep orange, the fourth and tallest is green #4cd527. Each box carries a dark tag, 15px white text, radius 7px, with its stage name; render tags as HTML placed at the projected box position. A white deal card, about 170 by 105px, with a thin multi-colour strip on top, a company name and an amount, stands over the first box. As the user scrolls, it hops from box to box in smooth arcs and tilts slightly in the air, and its shadow follows on the surface below. On the green box it lands once with a short burst of small paper bits. Scrolling back moves it down again. At 390px put the text first and a tighter camera on the stair below. For reduced motion show a still picture with the card on the last step, and list the stages as text.",
+  "checks": [
+   "The card rests exactly on each step",
+   "Tags stay attached to their boxes after a resize",
+   "Scrolling back reverses the climb",
+   "Reduced motion shows a still scene"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-3d-ribbon-road-becomes-logo",
+  "name": "3D paper ribbon that carries an item through five stages and becomes the logo",
+  "category": "3d-scene",
+  "styles": [
+   "bold-color",
+   "playful",
+   "immersive"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle"
+  ],
+  "animations": [
+   "camera-move",
+   "scroll-scrub",
+   "pinned-scroll",
+   "crossfade"
+  ],
+  "tech": [
+   "webgl",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "home page story for a process with four to six stages",
+   "brands whose mark can be read as a path"
+  ],
+  "avoid_when": "Avoid without real 3D skill and a strong mark. A capture shows large empty areas between beats, so keep the ribbon or a card in view at all times.",
+  "purpose": "Tells the whole product journey in one continuous picture and ends on the brand mark.",
+  "anatomy": "Hero: centred title, lead, button and link over faint tilted cards and a folded 3D logo with small message cards on it. On scroll the camera flies along the ribbon while a message card travels on it. A caption card at the lower left holds the stage title, two lines, a small working panel in a tinted lower half, and under it a five-part progress line with stage names. The end shows the full ribbon as the logo with stage labels and one centred sentence.",
+  "layout": "Section 1440 by 3350px with a sticky 1440 by 900px WebGL2 canvas. Caption card about 445px wide, about 350px high, 60px from the left. Progress grid: five 82.4px columns, 5px gap.",
+  "typography_color": "Geist. Title 87.84px/86.08px weight 600, tracking -4.57px, #12142b. Lead 20px/30px #464b67. Caption title about 36px weight 600. Ribbon: #fd42ab, #fc3711, #ff7a1a, #fee203, #4cd527, #0063fd, #04b4da on #eceef4.",
+  "spacing": "Card radius about 18px, white over a pale #e3ecff half. Progress bars about 6px high; stages not reached use diagonal hatching.",
+  "motion": "Scroll drives camera and item. Captions change by transform and opacity in 640ms cubic-bezier(0.23, 1, 0.32, 1), tilting in from below; the panel controls react in 150ms. A round pause button stops ambient motion.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 3294px high, title 49.14px/48.16px. The caption card sits at the bottom, 350px wide, and the ribbon runs above.",
+  "implementation": "Model the ribbon as a strip swept along a spline, with fold and loop sections and vertex colours by length. Move camera and item along the same spline by one eased progress value. Keep captions in the DOM. Cap pixel ratio, render only when progress changes, and ship a still image for the first paint.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "Optional. Helps with the camera, spline and lighting; a WebGL2 canvas was measured, but no library was detected in the source."
+   }
+  ],
+  "customize": "Change stage texts, colours and spline. Keep one path, one travelling item and one caption position.",
+  "a11y_perf": "Put all captions in the DOM as an ordered list. Give the canvas a short label. Reduced motion or no WebGL: show five still frames with captions. Keep the pause button.",
+  "prompt": "Build a scroll story in a 3350px-high section with a sticky full-viewport canvas. The scene is one paper ribbon on a #eceef4 ground, coloured in seven flat hues in order: pink, red, orange, yellow, green, blue, cyan, with soft shadows. Start with the ribbon folded into the brand mark behind a centred hero: an 88px title, weight 600, tracking -0.05em, a 20px lead, a dark pill button and a text link. As the user scrolls, the camera drops to the ribbon and follows a white message card along it through five stages; give each stage its own shape, such as pleats, a fold or a full loop. At the lower left show a 445px caption card: 36px title, two lines, and a tinted lower half with a tiny working piece of that stage. Under the card draw five 82px progress bars with labels; future stages are hatched, finished ones solid. Captions change in 640ms with cubic-bezier(0.23, 1, 0.32, 1). End with the camera pulling back until the ribbon reads as the logo again, with stage labels attached and one centred sentence. At 390px put the caption at the bottom, 350px wide, and shorten the camera moves. Offer pause, and a still version for reduced motion.",
+  "checks": [
+   "Something meaningful is on screen at every scroll position",
+   "All five captions exist as DOM text",
+   "Scrolling back reverses the story",
+   "Reduced motion shows still frames"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "turntable-3d-lineup-pinned-scroll-stages",
+  "name": "Pinned 3D turntable that rotates one product to the front per scroll stage",
+  "category": "3d-scene",
+  "styles": [
+   "immersive",
+   "bold-color",
+   "editorial"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "drag",
+   "click-toggle"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "rotate",
+   "color-shift",
+   "crossfade"
+  ],
+  "tech": [
+   "threejs",
+   "webgl",
+   "scrolltrigger",
+   "gsap",
+   "lenis"
+  ],
+  "industries": [
+   "events",
+   "automotive",
+   "footwear",
+   "fashion-retail",
+   "manufacturing"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "range of three to six physical products with different shapes",
+   "configurator-style home page section",
+   "launch page where each product has its own colour world"
+  ],
+  "avoid_when": "Avoid when products differ only in colour or text, when 3D models are not available, or when visitors need to compare all items at once. Five stages use more than five screens of scrolling.",
+  "purpose": "Gives each product a full-screen moment while the visitor still sees the whole range standing around it. Scroll does the browsing, so nobody has to learn a carousel.",
+  "anatomy": "Sticky stage split by one vertical hairline. Left: section title, a row of five radio-style links, then the active product panel (name, serif line, three-cell spec table, best-for line, solid button plus text link). Right: WebGL canvas with a white round turntable; a ring of large text runs around its rim. All products stand on it in a circle. The front one is in full colour, the others are grey and unlit. A figure caption with a rule sits under the canvas.",
+  "layout": "Wrapper 5040px tall with a sticky child of 1440px by 900px (top 0), so 4140px of scroll drives five stages, about 830px each. Hairline near x 606px; canvas 834px by 848px on the right side to the screen edge. Left column starts at x 60px; panel about 520px by 278px. Links row: flex wrap, 6px by 18px gaps, each 33px high.",
+  "typography_color": "Title: League Gothic 84px/75.6px. Product name: League Gothic about 54.4px. Line: Source Serif 4 24px/33px. Spec labels 12px and values 13px bold in Libre Franklin. Grounds by stage: #121212, #00f2fd, #ff1f8e, #ffe600, #eae9e4. Text #f2f1ec on black and #121212 on the others. Button is cyan on black and paper, black on the colour grounds.",
+  "spacing": "Spec table has 1px rules top and bottom and between cells, about 18px cell padding. Button about 192px by 52px, square. Caption rule 1px, 14px above 13px italic text.",
+  "motion": "Scroll maps to a stage index. The turntable rotates by 72 degrees per stage so the next product arrives in front; its materials go from grey to full colour as the last one fades to grey. Text panels move as one stack: each sits at (its index minus the active index) times 28px and only the active one has opacity 1. The ground colour changes with a full-width layer that slides in from translateX(-100%). Dragging turns only the front product around its own axis.",
+  "hover": "Links change background colour in 200ms. Button offset plate moves -5px, 5px in 240ms.",
+  "responsive": "At 390px the section keeps the sticky one-screen stage (844px): title 33.6px/30.2px, links in one sideways-scrolling row with 14px gaps, canvas in the upper part and the product panel under it. In the capture the spec row was cut off at the right edge; let it wrap or scroll.",
+  "implementation": "One Three.js scene: a disc mesh with a ring of text as a texture, five GLB models as children of a rotating group at equal angles, a fixed camera a little above eye height with a long lens. Drive group.rotation.y from a ScrollTrigger progress value; snap softly to the nearest fifth so products do not stop between places. For the grey state, blend each material towards one flat grey with a uniform instead of swapping materials. Render on demand: only when progress, drag or a tween changes. Bake contact shadows into the disc. The links scroll to the middle of each stage. Load models when the section is two screens away and keep a still picture of each product as fallback.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "loads and lights real product models on one shared stage"
+   },
+   {
+    "name": "gsap ScrollTrigger",
+    "why": "turns the 4140px pinned scroll into one progress value with snapping"
+   },
+   {
+    "name": "lenis",
+    "why": "optional; smooths wheel steps so the rotation is not jerky"
+   }
+  ],
+  "customize": "Safe: number of products (rotation is 360 divided by count), ground colours, rim text, panel content. Keep one light setup, the grey treatment for inactive items and the 28px text step; they keep attention on one product. Do not let the canvas bottom edge cut the disc visibly.",
+  "a11y_perf": "Pinned scroll must not trap keyboard users: links are real anchors and all five panels exist as text in the DOM. Under reduced motion drop the pin and show five stacked blocks with stills. Compress models (meshopt or Draco, KTX2 textures), clamp DPR to 2, dispose on route change, and set touch-action pan-y so drag does not block vertical scrolling.",
+  "prompt": "Build a pinned 3D product stage. Wrapper height 5040px, inner stage sticky at top 0 and 100vh, five equal scroll stages of about 830px. A vertical 1px rule splits the stage at 42% of the width. Right side: a WebGL canvas (about 834px by 848px at 1440px) showing a white round turntable with large black text set around its rim. Five [product models] stand on it at equal angles. Scroll rotates the table 72 degrees per stage and settles on the nearest product. The front product shows full colour and light; the other four are flat grey. The visitor can drag the front product to turn it. Left side: [section title] in condensed 84px/76px, five small radio-style links that jump to a stage, then a panel with name at about 54px, one serif line at 24px, a three-cell spec row with hairlines, a square button and a text link. Panels sit in one stack, each offset by (index minus active) times 28px, only the active one visible. Ground colour changes per stage: #121212, #00f2fd, #ff1f8e, #ffe600, #eae9e4, each wiping in from the left over the full width; text flips between #f2f1ec and #121212. At 390px stack canvas and panel inside the same sticky screen with a 34px title. Render only when something changes, lazy-load models, provide a still per product, and under reduced motion replace the pin with five static blocks.",
+  "checks": [
+   "Each of the five links brings its product to the front and shows its panel",
+   "Only the front product is in colour at each resting stage",
+   "All five product panels are present as text without WebGL",
+   "Vertical swipes that start on the canvas still scroll the page on a phone",
+   "With reduced motion the section is not pinned"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "webgl-exploded-mark-with-leader-line-callouts",
+  "name": "Exploded 3D mark whose parts are labelled services",
+  "category": "3d-scene",
+  "styles": [
+   "technical",
+   "immersive",
+   "dark"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "hover"
+  ],
+  "animations": [
+   "camera-move",
+   "fade",
+   "draw-svg",
+   "morph",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "threejs",
+   "webgl",
+   "gsap",
+   "scrolltrigger",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "developer-tools",
+   "saas",
+   "manufacturing"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "company whose logo has separable parts that can stand for services",
+   "product with components that need naming",
+   "hero object that returns in later sections"
+  ],
+  "avoid_when": "Avoid when the logo has no clear parts, or when the page must be light for slow phones.",
+  "purpose": "Turns the logo into an index of the offer: each block is one service, and the same object leads the reader through the next scenes.",
+  "anatomy": "Fixed-size WebGL canvas. Five extruded blocks in teal and navy drift slightly apart. Each has an anchor dot, a thin leader line with a bend, and an HTML label made of a teal number and a name. A soft disc or glow sits behind.",
+  "layout": "Canvas is sticky, 1440x900px (100svh), behind the text. The object fills about 45% of the width on the right. Labels sit outside the silhouette, left labels right-aligned and right labels left-aligned.",
+  "typography_color": "Label name Mona Sans about 14px bold, number Inter about 12px teal. Blocks run from teal #0aa2b5 to a mid navy blue with lighter edges. Leader line 1px in a pale teal or muted ink.",
+  "spacing": "Leader line leaves the dot at an angle, then runs about 25 to 30px horizontally to the label. Labels keep about 8px from the line end.",
+  "motion": "On load blocks settle and labels appear. As the hero scrolls away, labels, leaders and dots fade 1 to 0.04 to 0 while their positions follow the 3D points. Then the blocks scatter for the next scene and gather again. Label colours change over 350ms, group opacity over 450ms.",
+  "hover": "No measured hover on the blocks; the active service label is emphasised by colour in the later scene.",
+  "responsive": "At 390px the canvas stays 844px high, the object is assembled, sits lower on the screen beside other content, and the callout labels are not shown.",
+  "implementation": "One canvas for the whole sequence, placed sticky inside a tall wrapper. Load blocks as separate meshes and give each an anchor vector. Every frame project anchors to screen space and write transform on absolutely placed labels; draw leaders in one SVG overlay. Drive explode amount, rotation and opacity from scroll progress. The hard part is label collision: assign each label a fixed side and row, and animate only the leader.",
+  "libraries": [
+   {
+    "name": "Three.js",
+    "why": "renders and projects the separate meshes"
+   },
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "maps scroll progress to explode and camera values"
+   }
+  ],
+  "customize": "Mesh shapes, number of parts (four to six), colours. Keep one anchor per part and one persistent canvas.",
+  "a11y_perf": "Put the same service names in real links nearby and mark the canvas aria-hidden. Render only when visible, cap device pixel ratio at 2, and pause under reduced motion with a still exploded view. Provide a static image without WebGL.",
+  "prompt": "Build a hero 3D object made from five separate extruded blocks that together form an abstract hexagonal mark. Render it in one Three.js canvas that is sticky and 100svh high, with the text beside it. The object takes about 45% of the width on the right; blocks are pulled slightly apart along their own directions. Each block has a small dot on its face, a 1px leader line with one bend, and an HTML label: teal number at 12px and a 14px bold service name. Project the anchor points to screen space every frame and place labels with transforms; left-side labels align right, right-side labels align left. As the reader scrolls through the first viewport, fade labels, lines and dots from 1 to 0 and let the blocks drift outward and rotate a little, driven by scroll progress. Use teal and navy materials with one key light and soft shadows. At 390px show the assembled mark without labels and list the services as text. Cap pixel ratio at 2, stop rendering off screen, and show a still frame for reduced motion.",
+  "checks": [
+   "Labels stay attached to their blocks while the object moves",
+   "No two labels overlap at 1440px and 1280px",
+   "Canvas stops rendering when it is off screen",
+   "Service names exist as real text in the page",
+   "A still view appears under reduced motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

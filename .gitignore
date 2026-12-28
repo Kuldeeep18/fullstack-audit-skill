@@ -24,3 +24,11 @@ Thumbs.db
 
 # Built .skill package (scripts/package_skill.py)
 dist/
+
+# WhatsApp export and extracted chats (private source material, never commit)
+*.zip
+WhatsApp Chat*
+_chat.txt
+
+# Full research record: names client systems, for the owner only
+research-private/

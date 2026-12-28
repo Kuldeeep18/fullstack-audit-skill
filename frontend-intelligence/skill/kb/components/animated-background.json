@@ -1,0 +1,321 @@
+[
+ {
+  "id": "background-blueprint-cross-grid-drifting-orbs",
+  "name": "Faint cross grid with two slowly drifting colour orbs",
+  "category": "animated-background",
+  "styles": [
+   "soft-gradient",
+   "light",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "framer-motion",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Quiet hero background for inner pages",
+   "One shared backdrop for about, careers and contact pages"
+  ],
+  "avoid_when": "Avoid behind dense text or tables, and avoid stacking it on a section that already has a photo or illustration with its own texture.",
+  "purpose": "Gives plain inner pages the same brand atmosphere without images: a drafting-paper texture says order, and two warm and cool glows carry the brand colours.",
+  "anatomy": "Three layers behind the content: a diagonal gradient from pale blue through white to pale red; a repeating plus-sign pattern at 5% opacity; two large blurred circles, blue at the top right and red-orange at the bottom left.",
+  "layout": "All layers are absolute and clipped by the section. On the careers hero the orbs are 384px and 320px, placed 80px from the top right and 40px from the bottom left. The section is 720 to 810px tall at 1440px.",
+  "typography_color": "Base gradient: #eff6ff to #ffffff to #fef2f2 at 20%. Orb one: from about #60a5fa to #2563eb. Orb two: from about #f87171 to #fb923c. Pattern strokes: brand blue at 5% layer opacity.",
+  "spacing": "Pattern cell about 40px, read from the image. Orbs have full radius and heavy blur, and each layer opacity is 0.1.",
+  "motion": "Starts on load and loops. The orbs drift in opposite directions; sampled offsets reached 17.6px across and -26.4px down for the first and -21.5px and 14.3px for the second, always in a 1.5 ratio. On the stories page the orbs rotate and breathe in opacity around 0.05 instead. Loop length was not measured; use 20s ease-in-out alternate.",
+  "hover": "No hover change measured.",
+  "responsive": "On several pages the orbs are hidden below 640px, which leaves only the gradient and pattern. Section padding falls from 128px to between 80px and 128px at the top.",
+  "implementation": "Put the pattern in a CSS background as a tiny inline SVG plus sign and the orbs in two pseudo-elements with radial gradients instead of filter blur. Animate transform only. A radial gradient that already fades to transparent looks the same as a blurred disc and costs far less.",
+  "libraries": [],
+  "customize": "Change the two orb colours and pattern shape. Keep layer opacity between 0.05 and 0.1 and the diagonal placement; stronger layers fight with headline contrast.",
+  "a11y_perf": "Large blur filters are expensive on phones; radial gradients avoid that. Mark layers aria-hidden and pointer-events none. Freeze the drift under reduced motion.",
+  "prompt": "Build a reusable section background with three clipped layers behind the content. Layer one: a linear gradient to the bottom right from #eff6ff through #ffffff to #fef2f2 at 20% opacity. Layer two: a repeating 40px tile with one small plus sign in brand blue, layer opacity 0.05. Layer three: two circles made with radial gradients that fade to transparent, so no blur filter is needed. The first is 384px, blue from #60a5fa to #2563eb, 80px from the top and right edges. The second is 320px, from #f87171 to #fb923c, 40px from the bottom and left edges. Both sit at 0.1 opacity. Drift them in opposite directions with transform only: the first towards 20px, -30px and the second towards -24px, 16px, 20s ease-in-out, infinite, alternate. The section is 720px to 810px tall on desktop with 128px top padding for the fixed header. Below 640px hide both circles and keep the gradient and pattern. All layers ignore pointer events and are hidden from assistive technology. Under reduced motion the circles stay at their start position. Headline contrast must stay above 7:1 over every part of the background.",
+  "checks": [
+   "Text over the background keeps at least 7:1 contrast",
+   "The orbs never cause horizontal scrolling",
+   "Below 640px no orb is rendered",
+   "No blur filter is used in the final build"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "background-svg-bird-flocks-in-sky",
+  "name": "Tiny flapping bird flocks drifting across a sky, CSS only",
+  "category": "animated-background",
+  "styles": [
+   "photo-led",
+   "organic"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "real-estate",
+   "travel-logistics",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "still sky or landscape photo that needs a little life",
+   "low-cost replacement for a looping video background"
+  ],
+  "avoid_when": "Avoid on busy photos or behind body text; birds only read against plain sky and turn into dirt specks elsewhere.",
+  "purpose": "Adds life and scale to a still sky with a few hundred bytes of SVG and no script.",
+  "anatomy": "Flock container, then birds placed by em offsets, then a wing path in each bird. Three nested elements carry three separate motions: travel, bob, wing beat.",
+  "layout": "Flock is absolutely placed near the top of the stage (top 13% for the measured one). All sizes are in em, so font-size sets the flock size: 0.8rem for the far flock. Birds sit at uneven offsets, never in a row.",
+  "typography_color": "No text. Wing strokes use dark ink #0a0a0a at 60% opacity on a pale blue sky, fallback colour #d9e1e6.",
+  "spacing": "Seven or so birds per flock in a loose wedge. Start position is -22em, which hides the whole flock off the left edge.",
+  "motion": "Travel: translate(-22em) to translate(100vw, -7vh), 54s linear, infinite. Bob: translateY(-0.3em) to translateY(0.35em), 5.5s ease-in-out, infinite. Wing beat: scaleY(1) to scaleY(-0.62), ease-in-out, infinite, with a different period per bird: 0.31s, 0.34s, 0.37s, 0.39s, 0.41s.",
+  "hover": "No hover change measured.",
+  "responsive": "The flock scales with its font-size and travels 100vw, so it needs no breakpoint. The same flocks are visible on the 390px capture.",
+  "implementation": "Draw one bird as a single open path like a shallow M, and reuse it with symbol and use. Put each motion on its own wrapper so transforms do not overwrite each other. Run bob and wing beat with alternate direction. Give flocks negative delays so some are already mid-sky on load. Different wing periods matter more than different shapes.",
+  "libraries": [],
+  "customize": "Change flock size through font-size, and speed through the 54s value. Keep wing periods unequal and keep the flock under about 2% of the stage area.",
+  "a11y_perf": "Mark the SVG aria-hidden. Pause all three animations when the hero leaves the viewport and stop them under reduced motion, leaving the birds in place. Transform only, so it stays on the compositor.",
+  "prompt": "Add two or three tiny bird flocks to a sky area using SVG and CSS keyframes only. Each flock is an absolutely positioned, aria-hidden container sized in em so its font-size controls scale; use 0.8rem and 60% opacity for a distant flock placed at top 13%. Inside, place five to seven birds at irregular em offsets, each a single open stroke path shaped like a shallow M in dark ink. Use three nested wrappers with one animation each. Flock: translate(-22em) to translate(100vw, -7vh) over 54s, linear, infinite. Bird: translateY(-0.3em) to translateY(0.35em) over 5.5s, ease-in-out, alternate, infinite. Wings: scaleY(1) to scaleY(-0.62), ease-in-out, alternate, infinite, with a different period per bird between 0.31s and 0.41s. Start flocks with negative delays so they are already spread out on load. Never let birds cross body text. Under prefers-reduced-motion stop all animation and leave the birds still. Pause the loops when the section is off screen.",
+  "checks": [
+   "No two neighbouring birds beat their wings in sync",
+   "The flock enters and leaves fully outside the viewport with no jump",
+   "Reduced motion leaves the birds still",
+   "The document does not gain horizontal scroll while the flock exits right"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "background-topic-line-patterns-on-colour-fields",
+  "name": "Faint outline patterns on colour fields, one motif per topic",
+  "category": "animated-background",
+  "styles": [
+   "bold-color",
+   "illustration-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "flat colour sections that need depth without photos",
+   "long pages where sections must differ"
+  ],
+  "avoid_when": "Avoid behind small text without a fade; pick one motif per section.",
+  "purpose": "Gives large flat areas a quiet texture that belongs to the subject of the section.",
+  "anatomy": "One repeated outline motif per section: rings, coins, keycaps, boxes, ticks, letters, calendar cells, sample code lines or curves with tiny cards. Lines are a slightly darker tone of the field. The pattern fades out towards the text side.",
+  "layout": "Pattern covers the section, 1440px wide, and fades over about the half with text. Tile sizes from about 40 to 190px depending on the motif.",
+  "typography_color": "Line tone: the field colour mixed with a small part of ink; on #eceef4 a pale blue-grey like #d9dde8. No text role.",
+  "spacing": "Lines about 1 to 1.5px. Section top radius 43.2px clips the pattern.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "The same patterns are used at 390px with fewer visible tiles.",
+  "implementation": "Use an inline SVG with a pattern element, or a data-URI background, coloured by currentColor or color-mix. Fade it with a mask-image linear gradient. No image files are needed.",
+  "libraries": [],
+  "customize": "Change motif and tile size. Keep the line weight and strength equal in all sections.",
+  "a11y_perf": "Hide it from assistive technology. Keep line contrast to the field under about 1.3:1 so text stays readable.",
+  "prompt": "Create a set of section backgrounds from line patterns. Each large section has one flat colour, for example #fee203, #ff7a1a, #4cd527, #0063fd, #fd42ab, #04b4da or the neutral #eceef4, and one outline motif that fits its topic: rounded slots for capacity, keycaps for shortcuts, coins for money, ticks for tasks, calendar cells for dates, open boxes for storage, rings for reach, monospaced sample lines for technical records. Draw every motif as an SVG pattern with 1 to 1.5px strokes and no fill, tile size between 40 and 190px, some of them turned by up to 15 degrees. Stroke colour is the section colour mixed with about 10 percent of ink #12142b, so the pattern is seen only at second glance. Mask the layer with a linear gradient, so it is fully visible on the side with the illustration and gone behind the text column. Clip it with the 43px rounded top corners of the section. Use one motif per section and do not repeat a motif in neighbouring sections. The layer is decorative: aria-hidden, no pointer events, no animation. At 390px keep the same tile size and fade from bottom to top. Do not use photos, blur or gradients of several colours.",
+  "checks": [
+   "Text areas have no visible pattern behind small text",
+   "Neighbouring sections use different motifs",
+   "The pattern takes its tone from the section colour",
+   "No image request is needed for the patterns"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pleated-light-band-background",
+  "name": "Pleated vertical light bands as a section background",
+  "category": "animated-background",
+  "styles": [
+   "bold-color",
+   "soft-gradient",
+   "dark"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "background of a closing form or call-to-action band",
+   "visual thread between several dark sections"
+  ],
+  "avoid_when": "Avoid behind small text or data tables; the stripes compete with letter shapes.",
+  "purpose": "Gives flat brand blue some depth, like folded fabric or an audio spectrum, without a photo.",
+  "anatomy": "One base gradient, repeated narrow vertical strips that each go from dark to light across their width, and a broad soft glow that makes the middle brighter than the edges. Content sits above in a white framed card or as white text.",
+  "layout": "Full-width band, 283 to 601px high. Strips about 38px wide in the bright version and about 15px in the dark version.",
+  "typography_color": "Bright version from about #0010b8 to #003cff. Dark version from #051441 at the top to about #0030b8 at the bottom. Text white; form card white with a translucent grey-white frame about 8px wide.",
+  "spacing": "Frame radius about 16px around a white card of about 12px radius; card padding about 32px.",
+  "motion": "Still in every capture. The shipped CSS holds an unused-looking keyframe that shifts background-position by 48px sideways, but it was not seen running, so any movement is optional. No canvas was found on the pages that show the pleats.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the band keeps full width and grows with its content, to 392px for a call to action and 1097px for the form version.",
+  "implementation": "Two CSS layers are enough: repeating-linear-gradient(90deg, rgba(0,0,0,0.35) 0 2px, transparent 38px) over a radial or linear base gradient. For motion, animate background-position of the base layer only, over 12s or longer. Choose a shader only if strips must bend or react to the pointer.",
+  "libraries": [],
+  "customize": "Strip width, hue and glow position are free. Keep strips strictly vertical and equal, and the glow broad; uneven strips look like a rendering fault.",
+  "a11y_perf": "Check text contrast on the lightest strip. Animating large backgrounds repaints the band, so prefer a transform on a pseudo-element, and stop it under reduced motion.",
+  "prompt": "Build a reusable section background of vertical pleats. Layer one: a base gradient. Bright variant: #0010b8 at both sides and #003cff in the middle. Dark variant: #051441 at the top to #0030b8 at the bottom. Layer two: equal vertical strips made with repeating-linear-gradient at 90 degrees, 38px wide in the bright variant and 15px in the dark one, each strip going from black at 35% opacity at its left edge to transparent at its right edge, so the surface looks folded. Layer three: one broad radial glow of the light blue at 30% opacity behind the content. Put layers on a pseudo-element so content stays independent. Motion: move the glow sideways by 15% of the width and back over 14s, ease-in-out, infinite, with transform only; no motion for the strips. Demonstrate it with a contact band 600px high: white heading 32px/38px and text on the left, and on the right a white form card, radius 12px, inside an 8px translucent white frame, radius 16px. Text contrast must hold on the lightest strip. At 390px keep strip widths, stack text above the card, and let height follow content. Under reduced motion show the still version.",
+  "checks": [
+   "All strips have the same width across the band",
+   "White text reaches 4.5:1 on the lightest strip",
+   "The band is still under reduced motion"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/post-conversation-analytics",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "seasonal-scenery-strip-page-specific-props",
+  "name": "Isometric snow town strip under heroes with props that match the page",
+  "category": "animated-background",
+  "styles": [
+   "seasonal",
+   "illustration-led",
+   "playful"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "float-loop",
+   "slide",
+   "pulse",
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "html-native"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "fashion-retail",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "festive ground line for heroes and footers",
+   "one illustration kit reused across many templates"
+  ],
+  "avoid_when": "Avoid on short heroes where the strip pushes the main button below the fold, and in serious contexts such as healthcare emergencies or legal pages.",
+  "purpose": "Makes one seasonal illustration kit feel made for every page, because the props change with the page subject.",
+  "anatomy": "A full-width strip at the bottom of the hero: far hills, a row of small pines, a white snow ground with a soft wave edge, large pines at both ends, then four to six isometric houses and small props such as a lamp, presents, a penguin or a snowman. Above it a pale moon with a glow. The snow edge runs directly into the paper colour of the next section. The product page shows five large gift boxes, one per product; the contact page shows a post box; the article page shows a pile of books; the services page shows a vehicle that carries parcels; a page about remote teams shows a small train that carries parcels.",
+  "layout": "Full 1440px width, height clamp(150px, 16.5vw, 250px), 237.6px at 1440px. Props use a height unit of 1% of the strip (--u) so all sizes scale together. Moon about 85px wide near the upper right, partly behind the hero mockup.",
+  "typography_color": "No text. Sky gradient #0a1c33 to #1a4a70. Snow tones #edf4fb and #c6daec, ground meets #f2f0ea. Moon pale yellow with box-shadow 0 0 46px 7px rgba(255,240,200,0.4) and 0 0 138px 37px rgba(255,240,200,0.12).",
+  "spacing": "The strip sits in the hero bottom padding, so it needs no margin. Keep about 60px of clear sky between the last hero row and the first roof.",
+  "motion": "Smoke puffs: opacity 0 to 0.9 to 0, translate(120%, -260%), scale 0.4 to 1.9, 6s linear, infinite. Tree lights: opacity 1 to 0.25, 1.9s ease-in-out, infinite. Sleigh: one pass from -34vw to 108vw with a 1.5deg to -3deg turn in 14.5s linear. On the services pages two riders loop behind and in front of the vehicle in 7s linear.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the strip is 150px high and shows two or three buildings plus the end trees; side props are cropped, not shrunk.",
+  "implementation": "Export each house and prop as its own WebP or SVG and place it with left percentages and heights in calc(var(--u) * n). Keep the ground as one SVG path that ends in the page colour. Pass a list of props per route. Animate smoke and the sleigh with CSS only. The hard part is the seam: the ground colour must equal the next section background exactly.",
+  "libraries": [],
+  "customize": "Swap props per page, building count, moon position and season. Keep the shared height unit, the seam colour and one light direction.",
+  "a11y_perf": "Treat the strip as decoration with empty alt text. The capture loaded 13 to 20 images in one hero, so lazy-load the strip or merge props into one sprite. Stop smoke, lights and sleigh under reduced motion.",
+  "prompt": "Place an illustrated scenery strip along the bottom of a hero. The strip is full width with height clamp(150px, 16.5vw, 250px), inside the hero bottom padding. Set --u to 1% of that height and size every prop with it. Layers from back to front: night sky gradient #0a1c33 to #1a4a70, low hills, a row of small pines, a snow ground in #edf4fb and #c6daec with one soft wave whose lower edge ends in the page colour #f2f0ea, then four to six isometric houses, large pines at both ends, and three to five small props. Put a pale moon about 85px wide at the upper right with glow 0 0 46px 7px rgba(255,240,200,0.4). Accept a list of props per route so a product page can show one gift box per product and a contact page a post box. Motion in CSS only: smoke from two chimneys rises and fades over 6s linear, tree lights blink between opacity 1 and 0.25 over 1.9s, and one flying vehicle crosses the sky once in 14.5s. At 390px use 150px height, keep the end trees and two or three buildings, and crop the rest. Mark the strip as decoration, lazy-load its images, and stop all motion under reduced motion.",
+  "checks": [
+   "No visible seam between strip and next section at 1440px and 390px",
+   "Strip height follows clamp(150px, 16.5vw, 250px)",
+   "Strip images are lazy-loaded and have empty alt text",
+   "Hero button stays above the fold at 1440x900px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ }
+]

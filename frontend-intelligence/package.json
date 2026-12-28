@@ -1,0 +1,12 @@
+{
+  "name": "frontend-intelligence",
+  "version": "1.0.0",
+  "description": "Installable frontend design and build skill for AI coding agents, with a searchable component knowledge base researched from real websites.",
+  "type": "module",
+  "bin": { "frontend-intelligence": "bin/cli.mjs" },
+  "files": ["bin", "src", "skill"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test --test-concurrency=1 test/*.test.mjs", "validate": "node skill/scripts/fi.mjs validate" },
+  "keywords": ["agent-skill", "claude-code", "cursor", "opencode", "antigravity", "codex", "frontend", "ui", "components", "design"],
+  "license": "MIT"
+}

@@ -1,0 +1,73 @@
+[
+ {
+  "id": "hero-letter-folds-into-paper-plane-on-scroll",
+  "name": "Hero where a personalised letter folds into a paper plane and leaves",
+  "category": "3d-object",
+  "styles": [
+   "bold-color",
+   "playful",
+   "immersive"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle"
+  ],
+  "animations": [
+   "morph",
+   "scroll-scrub",
+   "pinned-scroll",
+   "flip-3d"
+  ],
+  "tech": [
+   "webgl",
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "sending, sharing or publishing products",
+   "a strong single-idea hero"
+  ],
+  "avoid_when": "Avoid without time for the fold rig; a poor fold looks broken. Text is mirrored or cut during the fold, so keep it short.",
+  "purpose": "Joins personal writing and sending in one object that changes state.",
+  "anatomy": "Red field with faint dashed arcs. Left: three-line title, text, three recipient pills and a button. Right: a tilted white letter with sender, title, text with highlighted personal parts and a send button. Pills change the highlighted parts. On scroll the letter folds along real crease lines into a plane, more planes appear, and all fly off while a second caption takes over.",
+  "layout": "Section 1440 by 2400px with a sticky 1440 by 900px WebGL2 canvas. Text column 576px with 22.4px gaps. Letter about 430 by 590px.",
+  "typography_color": "Title 88.16px/87.28px weight 600, tracking -3.97px, ink on #fc3711. Letter title about 22px weight 600, text 17px; personal parts #ad2004 on #ffe4dc.",
+  "spacing": "Pills 188 by 44px, padding 0 16.8px. Letter radius about 24px. Sheet of the next section has a 43.2px top radius.",
+  "motion": "Fold angle follows scroll in steps, one crease after another. Pills react in 180ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title is 40.56px/40.15px; the letter sits below the text and the last caption is centred lower down; section 2344px high.",
+  "implementation": "Split a plane mesh along crease lines and rotate each panel around its crease, parents first. Render the letter text to a canvas texture and redraw it when the recipient changes. Add a simple light and a soft contact shadow.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "Optional. Helps with the hierarchy of folding panels and texture updates."
+   }
+  ],
+  "customize": "Change the letter and recipients. Keep three recipients and visible highlights.",
+  "a11y_perf": "Offer the letter as real text for assistive technology. Still image for reduced motion.",
+  "prompt": "Build a pinned hero, 2400px high, on flat #fc3711 with thin dashed arcs and a sticky WebGL canvas. Left, in a 576px column: a three-line 88px title, weight 600, tracking -0.045em, a 20px text, three recipient pills, 44px high, the active one dark, and a 52px dark button. Right: a white letter, 430 by 590px, radius 24px, turned about 8 degrees, drawn on the canvas from a texture. It shows a sender disc, a title, four short paragraphs and a send button. Personal parts, such as name, company and opening line, sit on a pale red ground. Choosing another recipient rewrites only these parts. When the user scrolls, the letter folds like real paper: first the two upper corners to the middle, then the sides again, then along the centre line, each fold with its own part of the scroll, until it is a paper plane. Then smaller planes appear beside it and all of them leave to the upper right one after another, while the left text changes to a second message about sending in small batches. Scrolling back unfolds it. At 390px place the letter below the text, 260px wide. Give the letter as DOM text for assistive technology, and show a still letter with reduced motion.",
+  "checks": [
+   "Recipient pills change only the highlighted parts",
+   "Panels stay joined at the creases",
+   "Scrolling back unfolds the plane",
+   "The letter text is available as DOM text"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ }
+]

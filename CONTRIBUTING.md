@@ -97,7 +97,7 @@ The argument-validation test always runs. The browser test skips only if Playwri
 
 1. Create `fullstack-audit/references/stacks/<stack-name>.md`. Existing examples:
    `nextjs-react.md`, `node-express.md`, `php-laravel-wordpress.md`,
-   `python-web.md`, `supabase-firebase.md`, `sveltekit-nuxt-remix.md`.
+   `python-web.md`, `rails.md`, `supabase-firebase.md`, `sveltekit-nuxt-remix.md`.
 2. Cover framework-specific traps and common false positives.
 3. Register the new reference in `fullstack-audit/SKILL.md` under the stack-reference list so the audit can select it based on the detected stack.
 4. Add the stack to the README if it lists supported stacks.

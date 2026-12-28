@@ -1,0 +1,140 @@
+[
+ {
+  "id": "announcement-ticker-fixed-label-office-status",
+  "name": "Utility ticker with a fixed label, masked marquee and live office status",
+  "category": "announcement-bar",
+  "styles": [
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee",
+   "pulse"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "government",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "saas-landing"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "rule changes, scheme updates or approvals that should be seen on every page",
+   "showing whether the office is open right now"
+  ],
+  "avoid_when": "Avoid naming real clients and amounts in a ticker without written consent, and avoid it when there is only one message; a static line is easier to read.",
+  "purpose": "Signals that the firm follows current rules and tells the visitor if a call will be answered now.",
+  "anatomy": "Full-width strip. Left: fixed label with a blinking dot that covers the moving text. Middle: marquee of short items split by dots. Right: office state dot, opening hours and an email link. A second version ends the label with a slanted edge and has no right group.",
+  "layout": "36px high at 1440px, about 25 to 36px on phones, one line, overflow hidden. Label has z-index above the track. The marquee is masked on both sides so text fades before it meets the label.",
+  "typography_color": "Version A: strip #0a56e6, text white 13px, label weight 600, dot #f5a524. Version B: pale cyan strip #ecfeff, text about 14px black, label white on a #0bbf6a to #0cabc8 gradient, separator dots navy #1e1a4d.",
+  "spacing": "Label padding 0 16px 0 20px with an 8px gap to its dot. Items separated by about 32px on each side of a 6px dot.",
+  "motion": "Track translates from 0 to -50% in a linear infinite loop. The strip speed was not captured; the same marquee class runs at 55s linear for a chip row on the home page, and 40 to 60px per second suits text. The label dot blinks: its keyframe drops opacity to 0.3.",
+  "hover": "The track pauses while the pointer is over the strip or while a link inside it has focus (animation-play-state paused in the shipped rule).",
+  "responsive": "At 390px only the label and the track remain; the office state and email are removed and appear in the footer.",
+  "implementation": "Render the list twice in one flex track, mark the copy aria-hidden, animate transform with a CSS keyframe and set the duration from the measured track width. Compute open or closed from the office time zone, not the visitor time zone, and refresh it every minute. Use mask-image linear-gradient for the fades.",
+  "libraries": [],
+  "customize": "Colours, item count and speed. Keep the label fixed and opaque; it explains the moving text.",
+  "a11y_perf": "Moving text needs a pause control (WCAG 2.2.2). Under reduced motion show the first item only. Do not use aria-live on the track. Reserve 36px so the header does not jump when the strip loads.",
+  "prompt": "Build a 36px utility strip above the site header. Background #0a56e6, text white, 13px, single line, overflow hidden. Three zones in a flex row.\n\nLeft zone: a fixed label such as \"{Updates}\" in weight 600, padding 0 16px 0 20px, same background as the strip, z-index 1, with a 6px dot in #f5a524 that blinks between opacity 1 and 0.3 every 1.6s.\n\nMiddle zone: a marquee that fills the free width. Put four to eight short items (under 70 characters each) in a flex track with 32px on each side of a small separator dot. Duplicate the track once, hide the copy from assistive tech, and translate the track from 0 to -50% linearly without end at about 50px per second. Mask 24px at both ends with a horizontal gradient. Pause on hover and on keyboard focus, and add a small pause button.\n\nRight zone: a status dot, the words Open now or Closed now, the hours in weight 400, then an email link with an icon. Work out the state from the office time zone in a small script that updates each minute; green dot when open, #f5a524 when closed.\n\nAt 390px keep the label and marquee and drop the right zone. Under reduced motion stop both animations and show one item with a link to all updates. The strip scrolls away; the header below it stays sticky.",
+  "checks": [
+   "The label never overlaps readable marquee text",
+   "A visitor in another time zone sees the correct open or closed state",
+   "Reduced motion shows one static item",
+   "The strip is 36px high before and after scripts load"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/about",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/funding-audit/premium-audit",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "bar-owner-preview-visibility-pill",
+  "name": "Owner preview pill that states who can see the page",
+  "category": "announcement-bar",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "saas"
+  ],
+  "project_types": [
+   "booking-service",
+   "real-estate",
+   "ecommerce",
+   "blog",
+   "dashboard"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "draft pages shown to their owner",
+   "preview mode of a CMS or page builder"
+  ],
+  "avoid_when": "Avoid on pages where the public could see it; it must be rendered only for a signed-in owner or a signed preview link.",
+  "purpose": "Stops owners from thinking a draft is live and gives a direct way back to the editor.",
+  "anatomy": "Dark pill centred above the page content: bold mode word, status, visibility sentence, and a white inner button to the editor. Owner-only hints further down the page use a pale blue note that starts with the same words.",
+  "layout": "About 615px by 47px in a 1500px capture, centred, between the site header and the hero, 12px above the hero. The button sits inside the pill with about 6px margin.",
+  "typography_color": "Text about 16px white on #0d1526; mode word bold; button about 16px semibold #0b1220 on white. Notes further down: about 17px #14305c on #edf3ff with blue link.",
+  "spacing": "Full radius, left padding about 18px, button about 35px tall with full radius. Note radius about 14px and padding about 18px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured.",
+  "responsive": "Phone layout not captured. Suggested at 390px: full-width bar with 12px radius, text on two lines, button at the right.",
+  "implementation": "Render on the server from the real publish state, not from a query parameter. Send noindex and no-store with every preview response. When the page is live, switch the text to \"Live\" with a link to the public URL. Keep the pill out of cached public HTML.",
+  "libraries": [],
+  "customize": "Colour and wording can change. Keep mode, status and visibility in this order, and one button.",
+  "a11y_perf": "Use a region with a label. Contrast is high. Place it before the main heading in the DOM so it is read first.",
+  "prompt": "Build a preview pill for owners who view an unpublished page. It is centred between the site header and the hero, 12px of space on both sides. Shape: inline-flex, 47px tall, full radius, background #0d1526, white 16px text, 18px left padding, 6px right padding, 12px gap. Content: a bold mode word (\"Preview\"), a middle dot, the publish status, a middle dot, and a plain sentence that says who can see the page and if search engines can. At the right a white button inside the pill, 35px tall, full radius, 15px semibold dark text, that opens the editor at the matching section. States: draft (\"Not visible to the public\"), in review (\"Visible to you and reviewers\"), published (\"Live\", button becomes \"View public page\"), and changes pending (\"Live version is older\", button \"Publish\"). Owner-only hints in the page body use a matching note: #edf3ff, radius 14px, padding 18px, 16px text #14305c, starting with \"Only you see this\". Render both only on the server for the owner or a signed link that expires; send noindex and no-store. The pill does not float over content and has no close button. Hover on the button: #eef2f8 in 120ms; focus: 2px blue ring. At 390px it becomes a full-width bar with radius 12px and 12px padding, the text wraps to two lines, and the button stays at the right with a shorter label.",
+  "checks": [
+   "Visitors without owner access never receive the pill in the HTML",
+   "The status text matches the stored publish state",
+   "Preview responses carry noindex",
+   "At 390px the text wraps and the button stays visible"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ }
+]

@@ -1,0 +1,675 @@
+[
+ {
+  "id": "blog-index-blurred-lead-banner-four-column-covers",
+  "name": "Article index with a blurred cover banner for the lead story and a four-column cover grid",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "photo-led",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "agency",
+   "tax-compliance"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "large article archives where titles do the selling",
+   "news sections of service firms"
+  ],
+  "avoid_when": "Avoid loading the whole archive at once: the source renders 656 cards in one 53,767px grid. Avoid when most posts share one cover image, because the grid then reads as repetition.",
+  "purpose": "Puts the newest story first and lets readers scan many titles quickly.",
+  "anatomy": "Banner: the lead cover stretched and blurred as background, a grey veil, a wide-tracked title and an outlined pill link. Grid: borderless cards with a cover, then a title of two to four lines. A \"view more\" label is prepared over each cover.",
+  "layout": "Banner 1440 x 432px with 190px top, 86.4px side and 100px bottom padding. Grid with 48px 50px padding, four columns of 311px, 32px gap, cards 308px high.",
+  "typography_color": "Banner title Inter 30px/36px weight 800 tracking 2px white. Card title Inter 20px/25px weight 600 #000000. Cover label 15px/22.5px weight 700 white uppercase.",
+  "spacing": "Card radius 8px, no border. Banner link 142 x 42px, 8px 29px padding, full radius, 1px white border. Title inset about 16px from the card edge.",
+  "motion": "No entrance motion was captured.",
+  "hover": "Not measured. Cards declare 300ms cubic-bezier(0.4, 0, 0.2, 1) for shadow, transform and opacity, which fits a cover zoom with the label fading in.",
+  "responsive": "At 390px the banner is 372px high and the grid keeps two columns of 187px with a 16px gap; card titles shrink to 8px/10px, which is unreadable. Use one column, or two columns with 14px titles.",
+  "implementation": "Render the lead cover twice at most: a tiny blurred version as background and no sharp copy. Use a real grid with 12 to 24 cards per page and numbered pages. The hard part is title length: clamp at three lines so rows stay level.",
+  "libraries": [],
+  "customize": "Column count, page size and banner height. Keep covers at one ratio and titles in one weight.",
+  "a11y_perf": "White on a light blurred photo is weak in the source; use a dark veil of at least 55%. The cover label must not be the only sign that a card is a link. Lazy-load covers and set their size.",
+  "prompt": "Build an article index page.\n\nBanner: full width, 432px high, padding 190px 86px 100px. Background: the lead article's cover, scaled up and blurred by 12px, under a black veil at 55%. At the left the title of the newest article as an h2 in Inter 30px/36px weight 800, letter-spacing 2px, white, max-width 900px, and 40px below it an outlined pill link \"{Read more}\": 42px high, 29px side padding, 1px white border, white 16px text.\n\nGrid: 48px 50px padding, four equal columns, 32px gap. Card: no border, 8px radius, white. Cover on top at a fixed 2:1 ratio with an 8px radius and object-fit cover; under it, 16px inset, the title in 20px/25px weight 600 black, clamped at three lines, then a 13px date in #6a7282. The whole card is one link.\n\nHover and focus-visible: the cover scales to 1.05 inside its box, a black 40% layer with the uppercase label \"{View more}\" (15px weight 700 white) fades in, and the card gains a soft shadow, all in 300ms with cubic-bezier(0.4, 0, 0.2, 1).\n\nShow 24 cards per page with numbered page links that change the URL. Lazy-load covers after the first row.\n\nFrom 640px to 1023px use two columns. At 390px use one column with 16px margins, titles 18px/24px and a banner of 372px with a 26px title. Under reduced motion drop the zoom and keep the fade.",
+  "checks": [
+   "No page renders more than 24 cards",
+   "Card titles are at least 14px at 390px",
+   "White banner text reaches 4.5:1 over any cover",
+   "Cards in one row line up with titles of one and three lines"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/post",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "blog-index-centered-hero-lead-post-media-rows",
+  "name": "Light blog index: tight centred headline, one large lead post, then image-left rows",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "hover",
+   "pagination"
+  ],
+  "animations": [
+   "color-shift",
+   "scale"
+  ],
+  "tech": [
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "company blog with about ten posts per page",
+   "resource centre with one featured item"
+  ],
+  "avoid_when": "Avoid when posts lack real cover images; repeated placeholder covers make the rows impossible to tell apart. Avoid screenshots of text as covers.",
+  "purpose": "Introduces the topic, gives one post most of the attention, then lists the rest in a calm rhythm that is easy to scan.",
+  "anatomy": "Centred headline, serif support text, one outlined button. Lead post: wide image with a large centred title below. Small centred \"all posts\" title. Rows: image at left; at right a small uppercase category, title and read time with a clock icon. Joined page numbers at the end.",
+  "layout": "One centred column of 936px. Hero 306px high from y 144. Lead post 517px high. Rows 360px high with 36px padding, image 468px by 288px (half the column), text column after a 36px gap, aligned to the top.",
+  "typography_color": "Headline Roboto 67.5px/67.5px, 400, tracking -3.4px, #212529. Support IBM Plex Serif 22.5px/31.5px, tracking -0.56px, #212529 at 70%. Lead title 33.75px/40.5px, 400. Row title 22.5px/31.5px, 400. Category 13.5px/18px, 500, tracking 0.34px, uppercase, #422ad5. Read time 15.75px at 60%.",
+  "spacing": "Base unit 18px (root size 18px). Gaps of 18px in the hero. Image radius 9px. Button 118px by 45px, radius 4.5px, 1px #422ad5 border.",
+  "motion": "Static on scroll. Rows declare transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), which suggests a small image zoom; the value was not measured.",
+  "hover": "Lead title turns from #212529 to #422ad5 over 0.15s. The outlined button fills with #3b25c1 and its text turns #e0e7ff over 0.2s.",
+  "responsive": "At 390px the headline is 33.75px/33.75px on two lines, support text three lines. Lead post 480px high with a 27px/36px title. Rows become one column of 465px: image on top at about 354px wide, then text.",
+  "implementation": "Grid with two equal columns per row, one link per article through the title and a stretched ::after. Zoom the image inside an overflow: hidden wrapper by 1.03. Set aspect-ratio: 13/8 so covers of any size keep the rows even.",
+  "libraries": [],
+  "customize": "Change the primary hue, serif and cover ratio. Keep regular weight for headings, tight tracking on the largest one only, and one column width for all parts.",
+  "a11y_perf": "Read time at 60% ink is about 4:1 on white, so use 70%. Give covers empty alt text when the title follows. Tracking of -3.4px is only safe at sizes above 60px. Load only the lead image early.",
+  "prompt": "Build a blog index on white with one centred column of 936px. Hero from 144px below the top, centred, 18px gaps: h1 [BLOG PROMISE] in a neutral grotesque, 67.5px/67.5px, weight 400, tracking -3.4px, #212529, two lines; support text in a slab-like serif, 22.5px/31.5px, 70% ink, max 756px; one outlined button 118px by 45px, 4.5px radius, 1px #422ad5 border and text. Then the lead post, 108px below: cover 936px by about 400px, 9px radius, and below it a centred title 33.75px/40.5px weight 400. Then a centred 27px title [ALL POSTS]. Then rows with 36px padding above and below: two equal columns with a 36px gap; left a 468px by 288px cover with 9px radius; right, aligned to the top, [CATEGORY] 13.5px weight 500 uppercase #422ad5, title 22.5px/31.5px weight 400, and 18px below a clock icon with [N] min read at 15.75px, 70% ink. No borders or shadows between rows. Hover on a post: title turns #422ad5 in 150ms and the cover scales to 1.03 inside its frame in 300ms. At 390px stack each row, cover first at full width, h1 33.75px/33.75px, lead title 27px/36px. End with joined page numbers. Reduced motion removes the zoom.",
+  "checks": [
+   "All covers have the same ratio",
+   "Row text starts at the top edge of its cover",
+   "At 390px each post is one column with the cover first",
+   "Each post is one link target",
+   "The h1 is on two lines at 1440px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/job-application-automation",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "blog-index-feature-sheet-print-rows-two-column",
+  "name": "Guide index with a folded feature sheet and two columns of print-and-text rows",
+  "category": "blog-index",
+  "styles": [
+   "editorial",
+   "handcrafted",
+   "light"
+  ],
+  "interactions": [
+   "filter",
+   "typeahead",
+   "hover"
+  ],
+  "animations": [
+   "rotate",
+   "morph",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "local-business",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "library of 6 to 40 guides with real summaries",
+   "advice section of a shop"
+  ],
+  "avoid_when": "Avoid when posts have no summary or no photo; the rows would look empty.",
+  "purpose": "Leads with the newest guide and lets readers compare topics by summary instead of by picture.",
+  "anatomy": "Head: large title and intro at the lower left; at the right one linked feature panel with a tilted photo print and a paper sheet (category, title, summary, reading time, arrow, folded corner). Then a small list title, category buttons at the left and a search field at the right, a live count, and rows with a small tilted print beside category, title, summary and date.",
+  "layout": "Head 1440 x 689px. Feature panel 767 x 581px, padding 40px, spans 7 of 12 columns. List: two columns of 651px, gap 36px 46px, rows 272px high, prints about 175px wide.",
+  "typography_color": "Title General Sans 108px/101.5px 300, tracking -1.62px. Intro 25px/34.5px. Row title 25px 500 #2b2420, category and date 14px #7a6758, summary 17.95px/27.8px at 80 percent. Panel #e6ded2, sheet #f3f0ea.",
+  "spacing": "Category buttons 40px high with 14.4px side padding. Print border white with shadow 0 18px 36px -18px at 45 percent. Radius 0.",
+  "motion": "Section titles rise 28px and fade in once. The rest is hover only.",
+  "hover": "Row: the print goes from -1.5deg to 1deg and lifts 4px over 500ms cubic-bezier(0.23, 1, 0.32, 1), the title gets an underline. Feature: the folded corner grows from 36px to about 45px over 520ms with overshoot. Category buttons fill from below.",
+  "responsive": "At 390px the head stacks and is 996px high, title 52px/49px. Rows become one column and keep the small print at the left, about 115px wide.",
+  "implementation": "Each row is one link; the heading inside carries the text. Filter in the client but render all rows on the server. Drive the fold with a registered length property and clip-path.",
+  "libraries": [],
+  "customize": "Print angle, tint and category names are free. Keep one featured guide and the real summaries.",
+  "a11y_perf": "Set aria-pressed on category buttons and announce the count. Load prints lazily at 350px width. Keep the tilt as decoration only.",
+  "prompt": "Build a guide index on #f3f0ea with 46px page padding. Head at 1440px: left, aligned to the bottom, title [Guides] at 108px/101px weight 300, tracking -1.6px, colour #2b2420, and a 25px/34px intro. Right: a linked panel 767 x 581px in #e6ded2, padding 40px, with a photo print (white border, shadow 0 18px 36px -18px) turned -2 degrees at the left and, overlapping nothing, a paper sheet in #f3f0ea at the right with a 36px folded top right corner: 14px category line, 34px weight 500 title, 18px/28px summary, and a bottom row with \"[n] minute read, updated [date]\" and an arrow. Below: a 25px list title, 40px category buttons (active #2b2420 with light text) left, a 300px search field right, and \"[n] guides shown\". Then rows in two 651px columns with 36px and 46px gaps: a 175px print turned -1.5 degrees, then category, 25px weight 500 title, summary and date. Hovering a row turns its print to 1 degree and lifts it 4px over 500ms cubic-bezier(0.23, 1, 0.32, 1) and underlines the title. Hovering the panel grows the fold to 45px. At 390px use one column, title 52px/49px, prints 115px wide.",
+  "checks": [
+   "Category and search filter together",
+   "Each row is a single link",
+   "Row text aligns at the top with its print",
+   "At 390px rows keep the print beside the text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "blog-index-search-filter-pills-photo-cards",
+  "name": "Article index with search, category pills and equal photo cards",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "photo-led",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "filter",
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs",
+   "react"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general",
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a resource page with 6 to 60 articles in a few categories",
+   "news or guide lists for a service firm",
+   "a help centre start page"
+  ],
+  "avoid_when": "Avoid without a photo or cover per article, and avoid with more than about eight categories; use a select then.",
+  "purpose": "Lets readers narrow the list by word or topic, then compare articles by picture and title.",
+  "anatomy": "Row: search field left, category pills right. Below, a grid of cards: photo on top, category chip and date in one line, two-line title, two-line excerpt, \"read more\" link with an arrow.",
+  "layout": "Section 1608px high at 1440px, 1216px of content, 96px vertical padding. Three columns of 384px with 32px gaps; cards 418px high. The filter row is 48px above the grid.",
+  "typography_color": "Title Sora 18px/28px weight 600 #121212, excerpt DM Sans 14px/20px #2b2b2b. Active pill #d4af37 with white text, other pills #f1f5f9 with #2b2b2b, 16px/24px weight 500. Chip gold on gold at 10%.",
+  "spacing": "Pills 8px 16px padding, full radius, 8px apart. Cards 16px radius, 1px #f3f4f6 border.",
+  "motion": "No entrance motion was captured. Photo scale runs 300ms, colours and shadow 150ms, both cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Measured: the card gains a large soft shadow, the photo scales to 1.05 inside its frame, the title turns from #121212 to #d4af37, the link gets an underline, an idle pill goes from #f1f5f9 to #e2e8f0.",
+  "responsive": "At 390px one column of cards, still 418px high; the search field sits above the pills, which wrap with 8px gaps (218px for the block).",
+  "implementation": "Render all cards on the server and filter with a query parameter, so a category can be linked. Crop photos with object-fit cover in a fixed ratio box and overflow hidden for the zoom. Filtering was not exercised in the capture. Clamp title and excerpt at two lines and keep the link at the card foot.",
+  "libraries": [],
+  "customize": "Change the accent, the categories and the ratio of the photo. For a small list drop the search field and keep the pills.",
+  "a11y_perf": "White on #d4af37 is only 2.1:1, so use dark text on the active pill, and do not turn the title gold on white. Use aria-pressed on pills, announce the result count, and make the title the only link in the card.",
+  "prompt": "Build an article index in a 1216px container with 96px vertical padding.\n\nFilter row, 48px below it the grid: at the left a search field 384px wide, 50px high, 12px radius, 1px #e2e8f0 border, search icon inside. At the right category pills with 8px gaps: {All}, {Topic A}, {Topic B}, {Topic C}, {Topic D}. Pill: 8px 16px padding, 40 to 50px high, full radius, 16px weight 500; idle #f1f5f9 with #2b2b2b text, hover #e2e8f0, active #d4af37 with #121212 text and aria-pressed.\n\nGrid: three columns, 32px gap. Card: white, 16px radius, 1px #f3f4f6 border, overflow hidden, 418px min-height. Photo at the top, 192px high, object-fit cover. Body 24px padding: a row with a category chip (12px weight 500, tint at 10% of the accent, 4px 12px padding, full radius) and the date in 14px; the title, 18px/28px weight 600, two lines at most; an excerpt, 14px/20px, two lines; \"Read more\" with an arrow at the foot.\n\nHover on the card: shadow 0 20px 25px -5px rgba(0, 0, 0, 0.1), photo scale 1.05 in 300ms with cubic-bezier(0.4, 0, 0.2, 1), title underlined.\n\nTyping filters title and excerpt after 200ms; pills and search work together and set the URL query. Show \"{n} articles\" in a polite live region, and an empty state with a reset button.\n\nAt 390px: search on top at full width, pills in one sideways scrolling row, one column of cards, 24px gap. Lazy-load photos below the first row and set width and height on each.",
+  "checks": [
+   "A filtered view has its own URL and survives reload",
+   "Cards in one row have equal height with one-line and two-line titles",
+   "The active pill text reaches 4.5:1",
+   "An empty result shows a reset action"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-22",
+    "access": "public"
+   },
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "blog-index-uniform-text-cards-icon-flip",
+  "name": "Text-only blog grid whose icon chip fills on hover",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift",
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Resource library without good cover images",
+   "Help centre topic list"
+  ],
+  "avoid_when": "Avoid with more than about 30 posts and no filter: the source shows 33 equal cards with the same label, which is hard to scan. Add categories, search or pages.",
+  "purpose": "Lists many articles in a calm, equal grid that loads fast because it has no pictures, and rewards the pointer with one clear change.",
+  "anatomy": "A blue title band with centred pill, heading and line. Then a grid of cards. Each card: a small square icon chip and a category pill in one row, a two-line title, a three-line summary and a read link with an arrow at the bottom.",
+  "layout": "Frame 1280px with 80px 32px padding; three columns of 384px with a 32px gap. Every card is 278px tall because title and summary are cut at two and three lines. Title band 438px tall.",
+  "typography_color": "Title: Plus Jakarta Sans 18px/28px semibold #111827. Summary 14px/22.75px #6b7280. Pill about 12px medium #1d4ed8 on #eff6ff. Read link 14px medium #1e40af. Band heading 60px/60px bold white on #1e40af, #1d4ed8, #1e40af.",
+  "spacing": "Card padding about 24px, radius 16px, border 1px #e5e7eb, shadow 0 1px 2px rgba(0,0,0,0.05). Icon chip 32px with 8px radius.",
+  "motion": "Static on load. All changes happen on hover over 300ms cubic-bezier(0.4, 0, 0.2, 1); the title colour uses 200ms.",
+  "hover": "The card moves up 2px, its shadow grows to a large soft shadow and its border goes from #e5e7eb to #bfdbfe. The chip fills with a gradient from #1e40af to #2563eb and its icon turns from #1d4ed8 to #ffffff. The title turns #1e40af.",
+  "responsive": "One column on phones, with 33 cards making the page 13687px tall. The band heading is 36px/45px. Load ten at a time on phones.",
+  "implementation": "A list of articles with one link that covers the card through an absolutely placed pseudo-element. Use line-clamp for title and summary and margin-top: auto for the read link. Fade the chip gradient with an overlay, since background images do not interpolate.",
+  "libraries": [],
+  "customize": "Give each category its own chip icon and tint; that fixes the sameness of the source. Keep equal heights and the small 2px lift.",
+  "a11y_perf": "Use h2 for card titles; the source repeats h1. Make the read link part of the same link so keyboard users do not stop twice.",
+  "prompt": "Build a blog index without cover images. Title band: 438px tall, gradient #1e40af to #1d4ed8 to #1e40af, a centred translucent pill, a 60px/60px bold white heading and a 20px/28px line at 90% white. Below, inside a 1280px frame with 80px vertical and 32px side padding, add category filter pills, then a grid of three 384px columns with a 32px gap. Every card is 278px tall, white, 24px padding, 16px radius, 1px #e5e7eb border and shadow 0 1px 2px rgba(0,0,0,0.05). Card content: a row with a 32px square chip (8px radius, #eff6ff, icon #1d4ed8) and a 12px category pill; an 18px/28px semibold title cut at two lines; a 14px/23px summary in #6b7280 cut at three lines; a 14px read link with an arrow at the bottom. On hover, over 300ms cubic-bezier(0.4, 0, 0.2, 1), the card moves up 2px, the border turns #bfdbfe, the shadow becomes 0 10px 15px -3px rgba(0,0,0,0.1), the chip fades to a gradient from #1e40af to #2563eb with a white icon, the title turns #1e40af and the arrow moves 4px right. Show the same state on keyboard focus with a visible outline. At 390px use one column, a 36px/45px heading and a load more button after ten cards. With reduced motion keep colour changes and drop the lift.",
+  "checks": [
+   "All cards in a row have the same height",
+   "The whole card is one link with one tab stop",
+   "Hover changes chip, border, title and position together",
+   "At 390px no more than ten cards load at first"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "guide-index-category-bar-ranked-sidebar",
+  "name": "Guide index with category bar, ranked sidebar and outlined article cards",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "photo-led",
+   "editorial"
+  ],
+  "interactions": [
+   "hover",
+   "pagination",
+   "form-input",
+   "filter"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "travel-logistics",
+   "general"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "advice section of a consumer service",
+   "blog with a few stable categories and long-lived top articles"
+  ],
+  "avoid_when": "Avoid with daily posts; one wide card per article makes the page long (five cards take 3245px).",
+  "purpose": "Combines three routes into the content: categories and search at the top, best articles at the side, newest articles in the main column.",
+  "anatomy": "Cropped photo band with a left-aligned wide title. Below it a bar: home icon, four category links, search field at right, hairline under. Then two columns: at left a short description and a \"top articles\" list with circled numbers, title and category line; at right a stack of cards with photo, title, category line, summary and a red \"read more\" link. Joined square page buttons close the list.",
+  "layout": "Header block 297px tall in total. Content 1280px wide with 48px vertical and 16px side padding. Left column about 480px, right cards about 675px wide with a photo about 290px tall. Search field 320 by 48px. Page buttons 48px squares without gaps.",
+  "typography_color": "Title extra-wide display 60px/72px 400 #ffffff. Card title neo-grotesque 32px/40px 400 #2d2d32. Summary 16px/24px #737378 to #2d2d32, category line about 14px #737378. Links #e31b3b. Current page #ffffff on #505055.",
+  "spacing": "Cards 1px solid #dcdce1, no radius, no shadow, about 24px text padding, about 50px between cards. Category links have a pill-shaped hit area 40px tall with a 16px gap. Number circles about 30px with a thin grey line.",
+  "motion": "Static apart from colour changes of 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Home icon and category links go #2d2d32 to #e31b3b.",
+  "responsive": "At 390px the title is 36px/44px in a 241px header; the category bar and the sidebar do not appear above the list, and cards are one column at 358px. Provide another way to reach categories on phones.",
+  "implementation": "Use a grid with columns 2fr and 3fr and make the sidebar sticky below the header, because the source leaves a long empty column once the short sidebar ends. Mark the current category with aria-current. Use real links for pages and rel attributes.",
+  "libraries": [],
+  "customize": "Safe: number of categories up to six, sidebar content. Keep the outlined card without shadow and only one accent colour for links.",
+  "a11y_perf": "\"Read more\" repeats, so include the title in the link name or make the title the link. Give photos fixed ratio boxes. The search needs a label and a results page.",
+  "prompt": "Build an index page for a guide section. Header: a cropped photo band 240px tall under a dark scrim with a left-aligned title in an extra-wide display face, 60/72, white, on two lines. Directly below, a bar with a 1px #dcdce1 bottom line, content 1280px wide: a home icon button, up to five category links (16px #2d2d32, 40px tall targets, turning #e31b3b on hover in 150ms, current one marked in red), and a labelled search field 320 by 48px at the right. Then two columns, 480px and 675px, with the rest as gap and 48px top padding. Left, sticky 96px from the top: a 24/32 title, a short 16/24 description, and an ordered list of five top articles, each with a 30px outlined number circle, a 16px title link and a 14px category line. Right: article cards, 48px apart, square corners, 1px #dcdce1 border: a 675 by 290px photo, then with 24px padding a 32/40 title link, a 14px category, a 16/24 summary of up to four lines and a red text link. End with joined 48px page buttons with 1px borders; the current page is white on #505055. At 390px the title is 36/44, categories become a horizontally scrolling row, search sits under it, cards fill the width, and the top list follows the cards.",
+  "checks": [
+   "Categories and search are reachable at 390px",
+   "The sidebar stays in view while cards scroll at 1440px",
+   "Every card has one descriptive title link",
+   "The current page and category use aria-current"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/international-calling-guide",
+    "access": "public"
+   },
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/international-calling-guide/apps-v-sim-cards-which-option-is-the-cheapest-and-simplest-to-use-when-making-international-calls",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pagination-joined-segments-outline",
+  "name": "Joined pagination strip with one filled segment",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "pagination",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "tailwind",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "blog",
+   "docs",
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "blog or archive with up to about 50 pages",
+   "compact step control in one accent colour"
+  ],
+  "avoid_when": "Avoid when more than seven segments must show at once on a phone.",
+  "purpose": "Reads as one control, so page numbers take little attention at the end of a list.",
+  "anatomy": "One centred strip: 1 (filled), 2, 3, dots, last page, next arrow. Segments share borders; only the outer corners are round.",
+  "layout": "Strip about 302px by 45px, centred in the 936px column. Segments 47px to 56px wide, gap 0.",
+  "typography_color": "15.75px/24.5px, 600, #422ad5 on white; current page #e0e7ff on #422ad5.",
+  "spacing": "Segment padding 0 18px, 1px solid #422ad5 border (2px on the current page), outer radius 4.5px, inner radius 0.",
+  "motion": "Static. Colours change over 0.2s cubic-bezier(0, 0, 0.2, 1).",
+  "hover": "Not measured here. The same outlined button on this page fills with #3b25c1 and turns its text #e0e7ff.",
+  "responsive": "At 390px the strip keeps its size (45px high, about 302px wide) and stays centred.",
+  "implementation": "Flex row with margin-left: -1px on every segment after the first, and z-index on hover and focus so the border is complete. Use links and aria-current=\"page\". Add a previous arrow, which the source shows only as next on page one.",
+  "libraries": [],
+  "customize": "Change hue, radius and window size. Keep the shared borders and one filled segment.",
+  "a11y_perf": "The dots must not be a focusable button. Give the arrow the name \"Next page\". Contrast of #422ad5 on white is 8.3:1.",
+  "prompt": "Build a pagination strip for a light blog. Wrap it in a nav labelled \"Pagination\", centred, 72px above the footer. Segments sit in one flex row with no gap and overlap by 1px so neighbours share a border. Order: previous arrow (not rendered on page one), first page, up to three pages around the current one, dots, last page, next arrow. Each segment: 45px high, 18px side padding, minimum width 45px, white fill, 1px solid #422ad5, text 15.75px weight 600 #422ad5, tabular numbers. Current page: fill #422ad5, text #e0e7ff, aria-current=\"page\". Outer corners have a 4.5px radius, inner corners none. Hover on other pages: fill #3b25c1 and text #e0e7ff in 200ms ease-out; focus raises the segment above its neighbours and shows a 2px ring with 2px offset. Dots are plain text in the same box size and cannot be focused. All pages are real links so they can be crawled and opened in a new tab. At 390px show at most six segments so the strip stays under 310px wide, and hide the first page number when previous is visible. No other motion.",
+  "checks": [
+   "Segments share single 1px borders",
+   "The dots cannot receive focus",
+   "At 390px the strip fits without scrolling",
+   "The current page has aria-current"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/job-application-automation",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "press-room-centred-news-stack-load-more",
+  "name": "Press room with a lead statement and a centred stack of news cards",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "photo-led",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "pagination",
+   "click-toggle"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "telecom",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "blog",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "press or news page with a few items a year",
+   "feed-like updates page"
+  ],
+  "avoid_when": "Avoid the single narrow column on desktop when there are more than five items; five cards already need 4678px. Use two or three columns.",
+  "purpose": "Tells journalists who the company is in one statement, then lists coverage with the newest first.",
+  "anatomy": "Photo header with title, a large centred statement with one red link, a framed film or drawing, then a grey section with a heading and a stack of white cards. Card: headline, photo, summary, centred red button. An outlined button loads more.",
+  "layout": "Statement about 900px wide in a 320px section. News section with 64px vertical padding on a grey fill; cards about 508px wide, centred, about 24px apart. Photo fills the card width inside its padding.",
+  "typography_color": "Statement neo-grotesque 24px/36px 400 #2d2d32. Section heading 36px/44px 400. Card headline about 18px/28px #2d2d32, summary 18px/28px #737378. Buttons 16px/24px. Section fill #f3f3f3, cards #ffffff.",
+  "spacing": "Cards about 32px padding, tiny radius, very light shadow. Read button 140 by 48px, 12px 32px padding, 4px radius. Load button has a 2px inset #e31b3b outline.",
+  "motion": "Static apart from button colours.",
+  "hover": "Load button fills from transparent to #e31b3b, text #e31b3b to #fafafc, outline removed.",
+  "responsive": "At 390px card photos are not shown and text is centred, which cuts the news section to 1888px. The statement is 208px tall, section heading 32px/40px.",
+  "implementation": "Use a grid that shows two or three columns above 1024px and one below. Put the date and source on every card. Load more through a link to page two that script upgrades, and move focus to the first new item.",
+  "libraries": [],
+  "customize": "Safe: columns, photo ratio, statement length up to four lines. Keep the statement larger than the card text.",
+  "a11y_perf": "Repeated \"read more\" buttons need the headline in their names. Portrait photos make very tall cards; crop to 4:3. Reserve image height.",
+  "prompt": "Build a press page. First a 500px photo header with a 50% scrim and a centred 60/72 bold white title. Then a white section, 320px tall, with a centred statement of three or four lines at 24/36 in #2d2d32, 900px wide at most, with one #e31b3b link. Then a #f3f3f3 section with 64px vertical padding and a centred 36/44 heading. News cards: a grid of three columns at 1280px, two at 768px and one below, 24px gap, cards white with 4px radius, a very light shadow and 32px padding. Card order: a 14px line with source and date, an 18/28 headline limited to three lines, a photo cropped to 4:3, an 18/28 summary in #737378 limited to four lines, and a red button (48px tall, 32px side padding, 4px radius, white text) pinned to the bottom. Show six cards, then a centred outlined button with a 2px #e31b3b inset outline that loads more; on hover over 150ms it fills red with white text. After loading, focus moves to the first new headline. End with a press contact block. At 390px hide the photos except on the first card, keep text left-aligned, and use 24px padding. Each button name includes its headline. No entry animation.",
+  "checks": [
+   "Each card shows a source and date",
+   "At 1440px cards sit in at least two columns",
+   "Loading more moves focus to the first new card",
+   "All photos share one ratio"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.rebtel.com",
+    "url": "https://www.rebtel.com/en/news",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "related-articles-three-image-cards-open",
+  "name": "Related articles as three open image cards without boxes",
+  "category": "blog-index",
+  "styles": [
+   "editorial",
+   "light",
+   "photo-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "saas"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "keep reading block at the end of an article",
+   "latest posts row on a home page"
+  ],
+  "avoid_when": "Avoid without good images; use a text list then.",
+  "purpose": "Offers three relevant next reads without visual weight that competes with the article.",
+  "anatomy": "Head row: label and small heading left, \"all articles\" link right. Three cards: image with a category tag on its upper left corner, a meta line with date and reading time joined by a short rule, a two-line title, a three-line summary. No card box.",
+  "layout": "Three 419px columns with 32px column gap and 48px row gap; card 439px high, image about 419x262px. Section 1440x695px with 72px padding and a top hairline.",
+  "typography_color": "Block heading 27.36px/29.55px w680 -0.6px. Title about 18px w650 #0b0f15. Summary about 15px #343b46. Meta Inter about 10.5px uppercase #5f6570. Tag on #f2f0ea at 90%.",
+  "spacing": "Image radius 14px, tag 26px high with 4px radius, about 16px between image and meta.",
+  "motion": "Static at rest.",
+  "hover": "The image scales slowly over 1.2s cubic-bezier(0.16, 1, 0.3, 1) inside its frame, and the title colour changes over 0.15s. The site rule for media hover is scale 1.04.",
+  "responsive": "At 390px one column of 350px cards with 48px gap; section 1540px high.",
+  "implementation": "One link per card around image and title. Clamp title to two lines and summary to three. Fixed image ratio about 16 / 10 with object-fit cover.",
+  "libraries": [],
+  "customize": "Image ratio, meta fields and number of cards. Keep cards without boxes and the tag on the image.",
+  "a11y_perf": "Image alt can be empty, because the title says it. Lazy-load the images. No scale under reduced motion.",
+  "prompt": "Build a \"keep reading\" block in a 1320px shell with 72px padding and a 1px rgba(11,15,21,0.1) line on top. Head row: an 11.2px uppercase label, a heading at 27px/30px weight 680 at the left, and a text link \"All articles\" at the right with an underline that grows on hover. Under it three columns of about 419px with a 32px column gap. Each card has no box: an image with ratio 16 / 10, 14px radius and overflow hidden; on its upper left corner a category tag, 26px high, 4px radius, page colour at 90%, 10.9px uppercase; 16px below, a meta line with date, a short rule and reading time at 10.5px uppercase in #5f6570; the title at 18px weight 650 in #0b0f15, two lines at most; and a summary at 15px/24px in #343b46, three lines at most. The complete card is one link with the title as its name. On hover or focus the image scales to 1.04 over 1.2s cubic-bezier(.16,1,.3,1) and the title turns #056f7d over 150ms. At 390px show one column with 48px between cards. Lazy-load the images and keep their ratio reserved. Under reduced motion only the colour changes.",
+  "checks": [
+   "Titles and summaries are clamped to equal heights",
+   "No layout shift while images load",
+   "One column at 390px",
+   "The card has one link in the tab order"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "video-library-kpi-feature-card-grid",
+  "name": "Tutorial library with fact tiles, featured panel and video cards",
+  "category": "blog-index",
+  "styles": [
+   "light",
+   "corporate",
+   "photo-led"
+  ],
+  "interactions": [
+   "play-media",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "bootstrap",
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "general"
+  ],
+  "project_types": [
+   "dashboard",
+   "docs",
+   "saas-landing",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "learning centre inside a console",
+   "webinar or course index"
+  ],
+  "avoid_when": "Avoid when there are fewer than four videos; embed them in the guides instead.",
+  "purpose": "Helps signed-in users pick a short tutorial by topic and length, and offers a person when videos are not enough.",
+  "anatomy": "Row of three fact tiles (round icon, value, label). Featured panel: left badge, title, text and two pill buttons; right a navy field with a large teal play symbol. Grid of four video cards: thumbnail with topic badge and centred round play button, title, short text, duration with clock icon and a pill button. Closing navy help card with one outlined button.",
+  "layout": "Content 1344px. Fact tiles three columns of 432px, 118px tall. Featured panel 1344 by 322px, about 58% text and 42% visual. Video cards four columns of 318px with 24px gaps, 457px tall, thumbnail about 220px. Help card 230px tall.",
+  "typography_color": "System UI. Values and titles 23px/27.6px 500 #063b5e or #212529. Text 14px/21px #6c757d; featured text 16px/32px. Badges 12px 700 white on #063b5e or navy on #75cfcc.",
+  "spacing": "Cards 16px radius. Tile shadow 10px 5px 30px rgba(15,23,42,0.4); featured 0 16px 48px rgba(0,0,0,0.176); video cards 0 2px 4px rgba(0,0,0,0.075). Pills 800px radius: 180 by 42px large, 73 by 31px small. Play button about 66px circle.",
+  "motion": "Buttons change colours over 150ms ease-in-out. No other motion was captured.",
+  "hover": "No hover change measured. In the capture some \"watch\" buttons are filled and one is outlined, which suggests a hover or state difference.",
+  "responsive": "At 390px everything stacks: fact tiles 426px in total, featured panel 839px, then one video card per row. Page height 3786px.",
+  "implementation": "Use the thumbnail as the play trigger and load the player only on click. Pin the meta row to the card bottom so buttons align; in the source they sit at different heights. Keep durations in data, not in the image.",
+  "libraries": [],
+  "customize": "Safe: number of cards, badge colours, featured item. Keep duration and topic on every card.",
+  "a11y_perf": "One play action per card with the video title in its name. Lazy-load thumbnails with fixed aspect ratio. Tone the heavy shadows down; four strengths on one page look accidental.",
+  "prompt": "Build a tutorial library page, 1344px content on a pale canvas. Row one: three fact tiles, 24px gap, 118px tall, white, 16px radius, with a 70px round pale-navy icon field, a 23px medium value in #063b5e and a 16px grey label. Row two: a featured panel, white, 16px radius, 322px tall, split 58 to 42: left a navy badge, a 23px title, 16/28 text and two 42px pill buttons (filled navy, outlined); right a navy field with a large play symbol or the featured thumbnail. Row three: a grid of four 318px cards with a 24px gap: a 16:9 thumbnail with a topic badge at top left and a 64px white round play button in the centre, then with 24px padding a 20px title, 14/21 #6c757d text limited to three lines, and a bottom row with a clock icon, duration and a small pill button, aligned across cards. Clicking the thumbnail or button opens the player in a dialog and loads the video only then. Close with a navy card: title, one sentence, one outlined white button. Use one soft shadow for all cards. At 390px use one column. Hover scales the play button to 1.06 over 150ms, off under reduced motion.",
+  "checks": [
+   "No video file loads before a click",
+   "Duration rows align across the four cards at 1440px",
+   "Each play button names its video",
+   "At 390px cards are one per row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/accounts/einvoice/einvoiceapivideo.html",
+    "access": "public"
+   }
+  ]
+ }
+]

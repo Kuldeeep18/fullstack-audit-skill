@@ -1,0 +1,87 @@
+[
+ {
+  "id": "map-3d-town-model-price-pins-listing-panel",
+  "name": "Full-screen 3D town model with stemmed price pins, numbered landmarks and a listing panel",
+  "category": "3d-map",
+  "styles": [
+   "immersive",
+   "minimal",
+   "light",
+   "technical"
+  ],
+  "interactions": [
+   "drag",
+   "click-toggle",
+   "hover",
+   "keyboard",
+   "swipe"
+  ],
+  "animations": [
+   "camera-move",
+   "fade",
+   "fade-up",
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "webgl",
+   "react",
+   "nextjs",
+   "svg",
+   "css"
+  ],
+  "industries": [
+   "real-estate",
+   "travel-logistics",
+   "hospitality",
+   "coworking",
+   "infrastructure",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "ten to thirty listings in one town where distance to landmarks sells the place",
+   "campus, resort or branch map that must look like part of the brand",
+   "property search page where the map leads and the list follows"
+  ],
+  "avoid_when": "Avoid for hundreds of results or a whole country; stemmed labels collide and the model loses its point. Use clusters on a flat map there. Avoid when most visitors have weak phones and no static fallback is planned.",
+  "purpose": "Lets a buyer see every listing in its real surroundings, compare prices in place and fly to one to read how far it is from daily landmarks.",
+  "anatomy": "One full-viewport stage. Layer 1: WebGL canvas with a pale paper-coloured town model of extruded buildings, grey roads, a railway line, blue water and green ground, fading out at the edge into the page colour. Layer 2: HTML anchors projected from map coordinates: listing pins (label chip, thin stem, dot on the ground) and landmark badges (numbered black discs). Layer 3: floating listing panel at the left with eyebrow, title, one help line, listing rows, a tour button and a numbered landmark list. Layer 4: control stack at bottom right and data attribution at bottom left. The site header stays transparent on top.",
+  "layout": "Stage 1440x900px (100svh) under a fixed 68px header; the footer follows directly. Panel about 390px wide, 16px from the left, from about 84px to about 16px above the bottom, with its own scroll. Listing row 90px high with a small photo at the left, about 56x70px, then type and road, name, price. Rows sit in a one-column grid with 6px gap. Control stack about 44px wide, 5 cells, 16px from the right and bottom.",
+  "typography_color": "All Montserrat. Eyebrow 11.52px/16px weight 600, tracking 2.76px, uppercase, #bc6f45. Panel title 26.32px/29.5px weight 500, tracking -0.79px, #0a0a0a. Row meta 12.48px weight 500 #6b6b6b, name 16px weight 600 #0a0a0a, price 14px weight 600 in the deep accent #964317 or #bc6f45. Pin name 13px weight 600, price 12px weight 600. Badge number 12px weight 600 #f7f6f2 on #0a0a0a. Page and model base #f4f3ef to #f2f2ef, panel rgba(252,249,243,0.95).",
+  "spacing": "Panel, chip and key share radius 6px; thumbnails radius 3 to 4px; hairlines 1px rgba(10,10,10,0.09). One shadow for all floating parts: 0 1px 2px rgba(10,10,10,0.06), 0 18px 44px -20px rgba(10,10,10,0.32). Badge 28x28px, radius 50%, 2px ring rgba(252,249,243,0.92) plus 0 8px 18px -8px rgba(10,10,10,0.7).",
+  "motion": "After loading, the overlay with pins fades from 0 to 1 over 900ms ease and the panel rises 12px while fading over 600ms cubic-bezier(0.16,1,0.3,1). Pins and badges are repositioned every frame while the camera moves, so they stay locked to the ground. Choosing a listing flies the camera to it and shows straight distance lines to landmarks. Labels cross-fade over 500ms; chip colours change over 300ms.",
+  "hover": "Pin label and dot button: chip turns #0a0a0a with #f7f6f2 text and a light orange #e9a27b price. Landmark badge turns #bc6f45 and scales to 1.12, and its name label appears. Listing row gets rgba(10,10,10,0.05); landmark row gets rgba(188,111,69,0.10) and its number disc turns accent. The same styles apply through a data-on state, so hovering a row marks its pin.",
+  "responsive": "At 390x844 the map stays full height and the panel becomes a bottom sheet with a grab handle, about 220px visible, holding a sideways row of listing cards and then the landmark list (one 358px column, 2px gap). Title drops to 20px/22.4px. The control stack moves under the header at the right and keeps three cells; plus and minus go because pinch does that job. Fewer pin labels show; the rest reduce to stem and dot.",
+  "implementation": "Use MapLibre GL with your own style: vector tiles or a static GeoJSON of the town, a fill-extrusion layer for buildings, a flat paper-coloured background and no base-map labels. The site ships MapLibre styles; whether the building model is a style layer or a custom layer was not visible. Set pitch around 50 to 60 degrees and limit bounds and zoom so the visitor cannot leave the town. The hard part is the HTML overlay: project each coordinate in the map render event and write translate3d on one absolutely placed wrapper per anchor, never through React state. Give every anchor a priority and hide labels that would overlap, keeping the dot. Share one selected id between panel and pins. Use minmax(0,1fr) for the row grid; in the capture the rows were 907px wide inside a 390px panel, so long names were cut without an ellipsis.",
+  "libraries": [
+   {
+    "name": "MapLibre GL JS",
+    "why": "Open WebGL map engine with pitch, extrusion layers, camera flights and keyboard control; no per-view fee."
+   }
+  ],
+  "customize": "Safe: town, accent colour, panel side, number of landmarks up to about 12. Keep the model nearly one colour, one accent for listings and black for landmarks; that contrast is what makes 20 markers readable. Keep the same shadow and radius on all floating parts.",
+  "a11y_perf": "The panel list must hold every listing as a real link or button, so the map is an addition and not the only way in. Load the map code only on this page and show the list at once. Set touch behaviour so one finger scrolls the page or name the gesture. Offer arrow keys when the map has focus. Under reduced motion jump the camera instead of flying and stop the tour. Cap device pixel ratio at 2 and pause rendering when idle.",
+  "prompt": "Build a full-viewport 3D area map page for [town] with MapLibre GL. Canvas fills 100svh below a transparent 68px header. Style the town as a pale paper model: background #f4f3ef, extruded buildings slightly darker, thin grey roads, muted blue water, muted green ground, no base labels, edges fading into the page colour. Limit bounds, start pitched near 55 degrees. Overlay HTML anchors projected on every render frame: listing pins with a chip (name 13px semi-bold, price 12px in the accent colour), a thin stem and a dot on the ground; landmarks as 28px black discs with a white number and a 2px cream ring. Left floating panel about 390px wide, 16px inset, radius 6px, background rgba(252,249,243,0.95), soft long shadow: eyebrow, 26px title, one help line, listing rows 90px high with photo, type and road, name, price, then a [tour] button and the numbered landmark list. Bottom right: a 44px wide pill stack with north, zoom in, zoom out, home and key. Hover or select a row and its pin turns black with cream text; choosing it flies there and draws straight distance lines to landmarks. Hide colliding labels but keep dots. On phones turn the panel into a bottom sheet with a grab handle and a sideways card row, about 220px visible, and drop the zoom buttons. With reduced motion jump instead of flying. Every listing must also be a normal link.",
+  "checks": [
+   "Pins stay fixed to their ground point while the map is dragged, turned and zoomed",
+   "Hovering a listing row marks the matching pin and the reverse",
+   "No listing name is cut without an ellipsis in the panel at 1440px",
+   "At 390px the panel is a bottom sheet and the page does not scroll sideways",
+   "All listings can be reached with the keyboard without using the canvas"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ }
+]

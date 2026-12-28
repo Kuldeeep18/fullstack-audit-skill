@@ -1,0 +1,455 @@
+[
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "bento-dark-tall-lead-tile-with-five-outcomes",
+  "name": "Dark outcome bento with one double-height lead tile and five smaller tiles",
+  "category": "bento-grid",
+  "styles": [
+   "dark",
+   "corporate",
+   "glassmorphism"
+  ],
+  "interactions": [
+   "hover",
+   "scroll-snap"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one headline benefit with five supporting ones",
+   "value recap before testimonials"
+  ],
+  "avoid_when": "Avoid when no single outcome is clearly the strongest; use equal cards.",
+  "purpose": "Gives the biggest outcome four times the area of the smallest tile, so the ranking is visible.",
+  "anatomy": "Centred gold label, white title, one line. Lead tile with a large gold figure, caption, three or four ticked points and a closing title. Then a wide tile, two square tiles, and two wide tiles in the last row, each with icon, title and one line.",
+  "layout": "Four columns of 292px with 16px gap. Tile sizes: lead 600x485px (2 columns, 2 rows), 600x234px, 292x234px twice, 600x234px twice.",
+  "typography_color": "Mona Sans. Title 44px/48.4px weight 600 #ffffff. Label 13px #e8cc7a. Body #9fb2cf. Section gradient #071d32 to #0b2c49 towards the bottom right.",
+  "spacing": "Section padding 72px. Tiles have a thin translucent white border and a radius of about 18px to 22px.",
+  "motion": "Tiles fade and rise 16px in sequence as they enter.",
+  "hover": "Border turns to translucent gold over 300ms, cubic-bezier(0.4,0,0.2,1).",
+  "responsive": "At 390px the bento becomes one swipe row, one tile per screen width minus 40px, 12px gap, and the section is only 749px high.",
+  "implementation": "Grid with explicit spans on the first and second tile. On phones switch the container to flex with overflow-x auto and scroll snap; give all tiles the same height there.",
+  "customize": "Tile content and accent. Keep only one figure in accent colour and the 2 by 2 lead tile.",
+  "a11y_perf": "Source order must start with the lead tile. Make the phone row focusable and hint at more tiles with a visible edge of the next one. Check #9fb2cf on the lighter corner.",
+  "prompt": "Build an outcomes section on a gradient from #071d32 to #0b2c49 with 72px vertical padding, a centred gold 13px label, a 44px/48px weight 600 white title and one line in #9fb2cf. Under it lay out a four-column grid, columns 292px, gap 16px. The first tile spans two columns and two rows (600x485px): it holds [KEY FIGURE] at about 44px in gold #e8cc7a, a caption, four ticked points and a short closing title. The second tile spans two columns (600x234px). Two single tiles of 292x234px complete the second row. Two more 600x234px tiles form the last row. Every small tile has a line icon, a 17px weight 600 white title and one 14px line. Tiles are a slightly lighter navy with a thin translucent white border and 20px radius. On hover only the border changes, to gold at 40 percent opacity in 300ms. Tiles fade and rise 16px one after another when they enter. At 390px turn the grid into a horizontal snap row with 12px gaps where one tile takes the width minus 40px and all tiles share one height. Skip the entrance for reduced motion.",
+  "checks": [
+   "The lead tile spans two rows and two columns at 1440px",
+   "No empty cell remains in the grid",
+   "At 390px tiles snap in one row and the next tile is partly visible",
+   "Hover changes only the border"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "bento-metric-collage-step-line-hanging-review-card",
+  "name": "Proof collage: metric tiles, a five-step line and a review card that hangs from pins",
+  "category": "bento-grid",
+  "styles": [
+   "soft-gradient",
+   "illustration-led",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "tax-compliance",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "a consultancy or platform with many small proof numbers",
+   "a second screen that must replace a plain stats row"
+  ],
+  "avoid_when": "Avoid when the numbers cannot be proven or when there are fewer than five facts. Every tile has its own shape, so a sixth or seventh extra fact turns the board into clutter.",
+  "purpose": "Puts scale, process and social proof on one playful board instead of three separate sections.",
+  "anatomy": "Centred two-font title above a pale tinted board. Left: a dashed tag with a small total, a gradient tile with a certificate claim. Centre: a small title over a five-step line, then the largest gradient tile with a double outline. Right: a gradient tile, a plain text fact. Four small pills stick out past the board edge. Two pins with thin lines drop from the board and hold a white review card, which lies over faded rows of client logos.",
+  "layout": "Board max width 1165px at 1440px, 36px padding, grid of 249, 586 and 226px columns with a 16px gap in five rows. Tile sizes: 249 x 154, 249 x 239, 586 x 239, 530 x 154, 226 x 239, 226 x 154px. Whole section 661px high. Review card about 575px wide, centred.",
+  "typography_color": "Title 42px/63px weight 300 neue-grotesque with the last word in Cormorant Garamond italic. Labels 16px/24px weight 300 italic uppercase #626262. Numbers are a condensed bold sans, about 40px, black. Tiles run from mint to cyan; pills dark teal #07545d; steps #0b4f4a; board about #e9f8fb.",
+  "spacing": "Board radius 32px, tile radius about 12 to 16px, 16px gap. Pills poke out by about 40 to 65px. Soft shadow on tiles and on the hanging card.",
+  "motion": "Static in the evidence. The step line shows step one done and a solid line to step two, which suggests a timed fill, but no timing was captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the board keeps the collage: a grid of 10 columns of about 25px with an 8px gap, 456px high. Tiles are reordered into pairs, one becomes a dashed circle, the step line is dropped, and the review card still hangs below.",
+  "implementation": "One CSS grid with named areas for wide and narrow screens; do not place tiles with absolute coordinates. Only the pills and pins are absolute, anchored to the board. Draw the lines as 1px pseudo-elements on the review card so they move with it. The hard part is overflow: the pills leave the board, so keep at least 70px of free side space or pull them in below 1280px.",
+  "libraries": [],
+  "customize": "Numbers, pill texts and tints are free. Keep one tile clearly the largest, one tint family and at most four pills outside the board.",
+  "a11y_perf": "Give each tile a single sentence as its text, because split labels read badly. Lines, pins and logos are decorative. Text under 12px in the small pills must grow on phones.",
+  "prompt": "Build a proof collage. Title centred: 42px/63px weight 300 grotesque, last word in Cormorant Garamond italic. Below it a board, max-width 1165px, 36px padding, 32px radius, background #e9f8fb.\n\nInside the board use a grid with columns 249px, 1fr, 226px, five rows and a 16px gap. Place: a dashed tag top left ({served total}); a mint-to-cyan gradient tile under it ({number}, {claim}, {time}); top centre, a 24px title and a five-step line with 20px round nodes in #0b4f4a, the first with a check, joined by dotted lines, labels 12px italic; bottom centre, the largest gradient tile, 40px condensed bold number, with an extra 1px outline 4px outside its edge; top right, a gradient tile; bottom right, plain text with one large percentage. Radius 14px, soft shadow.\n\nAdd up to four pills in #07545d with white 12px text that stick out 40px past the board edges.\n\nFrom the lower edge drop two pins: 12px dark circles with 1px vertical lines, 80px long, that hold a white card 575px wide with a 1px border: review source and stars, a row of overlapping 24px avatars, and \"Trusted by {n}\". Put a grayscale logo strip at 20% opacity behind the card.\n\nAt 390px switch to 10 equal columns with an 8px gap, pair the tiles, remove the step line, pull the pills inside, and keep the hanging card. Optionally fill the step line once over 1.2s when it enters the view; no motion under reduced motion.",
+  "checks": [
+   "No pill causes sideways scroll between 1024px and 1440px",
+   "The largest tile is at least twice the area of any other tile",
+   "At 390px every tile text is 12px or larger",
+   "Pins and lines stay attached to the card at every width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "bento-principles-three-tiles-acting-visuals",
+  "name": "Three principle tiles where a small live visual proves each claim",
+  "category": "bento-grid",
+  "styles": [
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "pulse",
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "company values that map to product behaviour",
+   "a compact three-reason section"
+  ],
+  "avoid_when": "Avoid for values that cannot be shown, such as trust or passion.",
+  "purpose": "Replaces empty value statements with small working evidence.",
+  "anatomy": "One tall accent tile at left with three status rows (starting, failed, active) above its claim. Two stacked tiles at right: a pale one with a mini browser bar, and a dark one with a grid of coloured status squares that can be clicked. Each ends in a claim of a few words and one sentence.",
+  "layout": "Section 1440 by 995px. Columns 786px and 562px, 12px gap. Left tile 664px high; right tiles 312px and 340px.",
+  "typography_color": "Heading 58.24px/61.15px. Claim 26px weight 500, text 19px. Row 540 by 60px white, code badges 999px. Dark tile about #3f3a3b with white text.",
+  "spacing": "Tile padding 34px, radius 36px. Rows radius 16px, padding 18px 20px, gap about 12px. Squares about 24px, radius 7px.",
+  "motion": "Ring dashes pulse from 0.25 to 1 in 1.4s; the active line grows over 5s cubic-bezier(0.76, 0, 0.24, 1); squares change colour in steps with periods between 3.2 and 5.45s, so they never change together. Tiles rise 14px on entry in 420ms cubic-bezier(0.22, 1, 0.36, 1).",
+  "hover": "Square and row controls react in 140ms by transform and shadow.",
+  "responsive": "At 390px tiles stack, section 1220px high, padding 72px; the squares use 5 columns of 40px.",
+  "implementation": "Give each visual its own CSS loop with different, non-multiple periods. Keep the text in the lower left in all tiles.",
+  "libraries": [],
+  "customize": "Change claims and visuals. Keep one large and two small tiles and three different backgrounds.",
+  "a11y_perf": "Visuals are decorative unless clickable; clickable squares need 40px targets and names. Stop loops when off screen.",
+  "prompt": "Build a principles section with a 58px heading and three tiles in a bento grid, 1360px wide, columns 786px and 562px, 12px gaps, radius 36px, padding 34px. The left tile is 664px high with a flat accent background. In its upper half are three white rows, 540 by 60px, radius 16px, each with a code badge, a line and a state with an amount: the first pulses its dashes between 25 and 100 percent opacity every 1.4s, the second is a dotted line that failed at zero cost, the third has a green line that grows over 5s. The right column holds a pale tile, 312px high, with a tiny browser bar and a connected chip, and a dark tile, 340px high, with a 5 by 3 grid of 24px rounded squares in green, yellow and red that change colour in steps with different periods from 3.2 to 5.5s. Every tile ends at its lower left with a 26px claim of at most six words and one 19px sentence that the visual above proves. Tiles rise 14px and fade in over 420ms with cubic-bezier(0.22, 1, 0.36, 1). At 390px stack the tiles and use 40px squares in five columns. Pause every loop off screen and with reduced motion.",
+  "checks": [
+   "Each visual shows what its claim says",
+   "Squares never all change at once",
+   "At 390px tiles are full width",
+   "Loops stop with reduced motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "bento-project-spotlight-oversize-name",
+  "name": "Project spotlight: oversize name, joined stat cells and a photo-plan bento",
+  "category": "bento-grid",
+  "styles": [
+   "editorial",
+   "photo-led",
+   "light",
+   "luxury"
+  ],
+  "interactions": [
+   "hover",
+   "play-media"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "count-up",
+   "clip-reveal",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "tailwind",
+   "intersection-observer"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "infrastructure",
+   "events"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "feature one development, resort or product line in depth on a home page",
+   "stack two or three spotlights with alternating background tints"
+  ],
+  "avoid_when": "Avoid when you have fewer than three good images and no plan or video; the lower row then looks empty.",
+  "purpose": "Gives one project a mini landing page: name, promise, proof numbers, photos, plan and next step.",
+  "anatomy": "Eyebrow and very large name, tagline under it, summary paragraph bottom-right. Row of four stat cells joined by hairlines. Bento row one: one large photo and two stacked small ones, each with title and quote over a gradient. Bento row two: a pale card with the plan drawing, and a black panel with details or three video thumbnails plus buttons. Small print under it.",
+  "layout": "Container 1328px in a 1440px page. Stat row: 4 equal cells, 1px gaps over a tinted parent, about 215px tall. Bento: 12 columns of 96px, gap 16px. Large photo spans 8 columns by 2 rows (880x544px); small photos span 4 columns (432x264px). Plan card spans 5 columns (544px), panel spans 7 (768px).",
+  "typography_color": "Name Montserrat 128px/121.6px weight 500, tracking -6.4px. Eyebrow 11.52px weight 600, tracking 2.76px, #bc6f45. Tagline 27.6px, second part at 55% ink. Card titles 27.6px or 14px weight 600 in #f7f6f2. Backgrounds alternate between #eeece4 and #f7f6f2; panel #0a0a0a.",
+  "spacing": "Section padding 128px 0. Radius 4px on every tile. Card captions inset about 24px. Panel padding about 32px with rules of cream at 15%.",
+  "motion": "Header, cells and tiles rise 36px and fade over 900ms, cubic-bezier(0.16, 1, 0.3, 1), staggered. Photos uncover over 1s while the image settles from scale 1.18 to 1. Stat numbers count up on enter.",
+  "hover": "Tile photos scale to about 1.04 over 1.6s with the same easing. Buttons turn #bc6f45.",
+  "responsive": "At 390px the bento is one column of 350px with a 16px gap, the name is 48px/45.6px, section padding is 96px, and total height is about 2260 to 2550px.",
+  "implementation": "One grid with grid-template-columns: repeat(12, 1fr) and explicit spans; do not nest grids for the photo rows. Make stat hairlines by setting gap 1px on a tinted parent and giving cells the page colour. Reuse the component per project with a slot for the dark panel (room list, video trio, price list).",
+  "libraries": [],
+  "customize": "Change panel content, stat count and tint. Keep the 8/4 then 5/7 split: the change of rhythm between rows is what stops it looking like a plain gallery.",
+  "a11y_perf": "Text over photos needs the bottom gradient at about 45% ink or more. Load the plan as SVG or a sharp PNG with alt text that names what it shows. Do not autoplay the videos; use click-to-load thumbnails.",
+  "prompt": "Build a reusable project spotlight section, 128px vertical padding, 1328px container, background alternating between #f7f6f2 and #eeece4 per project. Header: 11.5px uppercase accent eyebrow, [project name] at 128px/0.95, weight 500, tracking -0.05em, a 27.6px tagline, and a 20.8px summary aligned bottom right. Next, four stat cells joined by 1px hairlines, about 215px tall, number over caption. Then a 12-column grid with 16px gaps: one photo 8 columns by 2 rows (880x544px) and two stacked photos of 4 columns (432x264px), each with a title and one line over a dark bottom gradient. Second row: a pale card spanning 5 columns with [plan drawing] and a caption, and a near-black panel spanning 7 columns with [room list or three video thumbnails] and two pill buttons. Radius 4px everywhere. On enter, blocks rise 36px and fade over 900ms with cubic-bezier(0.16, 1, 0.3, 1); photos settle from scale 1.18 to 1 over 1s; numbers count up once. On hover photos scale to 1.04 over 1.6s. At 390px use one column, a 48px name and 16px gaps.",
+  "checks": [
+   "Large photo height equals the two small photos plus one 16px gap",
+   "Stat cells share single 1px lines with no double borders",
+   "At 390px the grid is one column and the name fits without breaking mid-word",
+   "Captions stay readable over the lightest photo"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "bento-site-photos-captions-and-facts-tile",
+  "name": "Photo bento of a site with captions and one solid facts tile",
+  "category": "bento-grid",
+  "styles": [
+   "light",
+   "corporate",
+   "photo-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "manufacturing",
+   "real-estate",
+   "infrastructure"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "plant, campus or warehouse tour",
+   "property amenities"
+  ],
+  "avoid_when": "Avoid with fewer than five good photos or with mixed light and quality.",
+  "purpose": "Shows the size and order of a site at one look and lists its practical facts in the same grid.",
+  "anatomy": "Section head, then six tiles: one wide, one tall, three small, one wide navy tile with six short facts in two columns. Photos carry a white caption at the lower left on a dark fade.",
+  "layout": "Three columns of 434.7px with 12px gap. Tiles: 881x274px, 435x559px, 435x274px three times, 881x274px. The last row starts with an empty first column in the source; fill it or let the facts tile span all three.",
+  "typography_color": "Caption Archivo about 15px weight 600 white. Facts 14px white on navy #0a2a5a with azure dashes. Title 59px weight 600 #0a1f3f.",
+  "spacing": "Radius 6px. Caption inset about 18px. Fact rows with thin translucent lines.",
+  "motion": "The head rises 26px in 1s. Photos do not move at rest.",
+  "hover": "The photo scales to 1.06 over 1.2s and the caption shifts to its rest place over 600ms, both cubic-bezier(0.22,1,0.36,1).",
+  "responsive": "At 390px one 350px column with 12px gap; section 1725px high.",
+  "implementation": "Named grid areas make the order clear. Use figure and figcaption. Set object-position per photo, because the wide tile cuts height strongly.",
+  "customize": "Photos and captions. Keep one wide, one tall and one solid tile; three sizes are enough.",
+  "a11y_perf": "Captions are the text for the photos; alt can then describe the view. Serve three crops. Drop the zoom for reduced motion.",
+  "prompt": "Create a photo bento for [SITE NAME] in a 1328px container. Head: a 59px weight 600 title at the left, a 17px note at the right, a 1px rule below. Grid: three equal columns of about 435px, 12px gaps, rows of 274px, 6px radius on all tiles. Tile one spans two columns (881x274px) with the main view; tile two at the right spans two rows (435x559px); the next two fill row two; row three has one photo tile and a navy (#0a2a5a) tile that spans two columns. No cell stays empty. Each photo has a dark fade in its lower third and a white 15px weight 600 caption 18px from the lower left corner. The navy tile lists six facts in two columns, 14px white, with thin translucent lines between rows and a short azure dash before each. On hover the photo scales to 1.06 inside its frame over 1.2 seconds with cubic-bezier(0.22,1,0.36,1) and the caption moves a few pixels. At 390px stack all tiles in one 350px column with 12px gaps, photos at about 274px high or lower, facts in one column. Use figure and figcaption elements and a crop per tile. No zoom with reduced motion.",
+  "checks": [
+   "The grid has no empty cell at 1440px",
+   "Captions keep 4.5:1 contrast on every photo",
+   "At 390px there is one column",
+   "Zoomed photos stay inside their frames"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/manufacturing",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "bento-three-plus-two-dark-outline",
+  "name": "Dark three-plus-two bento with outlined cards and wireframe art",
+  "category": "bento-grid",
+  "styles": [
+   "dark",
+   "technical",
+   "illustration-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "travel-logistics",
+   "manufacturing"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "five customer segments or modules",
+   "feature overview in a dark section"
+  ],
+  "avoid_when": "Avoid when the five items have clear priority; equal rows hide which one matters.",
+  "purpose": "Fits an odd number of items into a full rectangle and gives each one a small drawing of its workflow.",
+  "anatomy": "Centred eyebrow and heading. Row one: three tall cards with title, text and a drawing at the bottom. Row two: two wide cards with text left and drawing right.",
+  "layout": "Six-track grid, tracks 148px, gap 24px, total 1010px. Top cards span 2 tracks: 321x474px. Bottom cards span 3 tracks: 493x293px. Section 1077px high.",
+  "typography_color": "Heading 36px/41.4px weight 600 white. Card title about 18px weight 700 white. Text 14px/21px weight 500 white. Section #051441, cards a slightly bluer navy.",
+  "spacing": "Card border 1px rgba(0,63,255,0.5), radius 16px, padding about 32px.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 360px with 24px gap; wide cards put text above the drawing; section 2429px high with a 30px/34.5px heading.",
+  "implementation": "grid-template-columns: repeat(6, 1fr) with spans of 2 and 3. Make cards flex columns and push the drawing down with margin-top: auto. Draw art as SVG in white and grey tints with one green accent so all five share a style.",
+  "libraries": [],
+  "customize": "Drawings and copy are free. Keep the 2 and 3 spans and the thin blue border; a filled lighter card would flatten the dark section.",
+  "a11y_perf": "Hide the drawings from screen readers when the text says the same. Export them as SVG and lazy-load; reserve height because one drawing was still blank in the capture.",
+  "prompt": "Build a five-card bento on a #051441 section. Centre a small eyebrow with icon and a heading 36px/41px weight 600 white. The grid is 1010px wide with six equal tracks and a 24px gap. Row one: three cards spanning two tracks, each 321x474px. Row two: two cards spanning three tracks, each 493x293px. Card style: background #061850, 1px border rgba(0,63,255,0.5), radius 16px, padding 32px. Top cards stack title (18px/23px weight 700 white), 12px space, text (14px/21px white), and a wireframe drawing fixed to the lower edge at about 45% of the height. Bottom cards place title and text in the left 45% and the drawing in the right 50%, centred vertically. Drawings are flat SVG interface sketches in white at 20 to 80% opacity with small green #00ab40 dots as the only accent. Static by default. Optional hover: raise border opacity to 1 over 200ms, no movement. At 992px switch to two columns with the fifth card full width. At 390px use one 360px column, drawings under the text at 200px height, and a 30px/35px heading.",
+  "checks": [
+   "Both rows end on the same left and right edge",
+   "Cards in one row have equal height",
+   "At 390px there is one column and no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "bento-two-one-one-two-cropped-interfaces",
+  "name": "White two-row bento with swapped widths and cropped interface views",
+  "category": "bento-grid",
+  "styles": [
+   "light",
+   "minimal",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "developer-tools",
+   "ai",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four product capabilities, each with its own interface picture",
+   "explain a platform without icons"
+  ],
+  "avoid_when": "Avoid when you have no real interface to show; empty lower halves look broken.",
+  "purpose": "Explains four capabilities with one line each and lets a cropped view of the product carry the detail.",
+  "anatomy": "Four cards. Each has a text head (title and one grey line) and, under a hairline, a picture area that bleeds past the right and bottom edges and fades out. Views: activity feed with sidebar, code samples, grid of category tiles with alternate columns shifted, and a profile page. One card has a small dark pill in its head.",
+  "layout": "Grid 1024px wide, 3 tracks of 320px, gap 32px. Row one: 672px then 320px. Row two: 320px then 672px. All cards 420px high. Text head about 115px high, the rest is the picture.",
+  "typography_color": "Title 20px/28px, 600, #000000. Line 16px/24px, #6a7282. Views use black text, grey meta and pale rules at small size; code in monospace with coloured keywords. Pill #101828 with white 15px label.",
+  "spacing": "Card radius 12px, 1px border #e5e7eb, white fill, faint 1px shadow. Head padding about 32px. Pill 71x29px, 6px 10px padding, full radius.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of cards about 356px wide in source order, gap 16px; the first card is 400px high and the others 390px. Pictures keep their scale and are cropped more; the tile view shows about four cut columns.",
+  "implementation": "CSS grid with repeat(3, 1fr); wide cards span 2. Each card is a column flex box with overflow hidden. Build the views as real HTML at small size or as images at 2x, positioned top left, with a mask that fades the right and bottom 20%. Reserve the area so late images do not leave a blank card.",
+  "libraries": [],
+  "customize": "Change views and copy. Keep the swapped 2:1 and 1:2 rows, equal height and one shared hairline position.",
+  "a11y_perf": "HTML views need aria-hidden and inert so that fake controls are not reachable. Load the second row lazily with fixed sizes; in one capture its large image arrived late and left an empty card.",
+  "prompt": "Build a four-card product overview on white. Grid 1024px wide, three equal tracks, gap 32px. Row one: a card spanning two tracks (672px), then a single (320px). Row two is reversed: single, then double. All cards are 420px high, white, radius 12px, 1px border #e5e7eb, overflow hidden, with a shadow of about 1px. Each card has a head with 32px padding: title 20px/28px semibold black and one line 16px/24px in #6a7282. A hairline in #f3f4f6 closes the head at the same height in both cards of a row. Below it a cropped view of the product fills the card, starts at the top left and runs past the right and bottom edges, fading out over the last 20% with a mask. Use four different kinds of view: [activity feed with sidebar], [three short code samples in monospace], [category tiles in four columns with every second column shifted down by half a tile], [profile page]. One head may carry a small dark pill action, 29px high, #101828 with a white 15px label, aligned right. No animation and no hover lift, because the cards are not links. At 390px use one column, 16px gap, cards about 390px high, views at the same scale and cropped further. Mark every view as decoration, keep its controls out of the tab order and reserve its space.",
+  "checks": [
+   "Rows read 2:1 and then 1:2 at 1440px",
+   "Hairlines under the heads align within a row",
+   "At 390px cards stack in one column with no sideways scroll",
+   "No control inside a view can receive focus"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "access": "public"
+   }
+  ]
+ }
+]

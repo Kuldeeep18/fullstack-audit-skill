@@ -1,0 +1,944 @@
+[
+ {
+  "id": "auth-card-diagonal-duotone-gradient",
+  "name": "Compact sign-in card on a full-screen diagonal duotone gradient",
+  "category": "auth-screen",
+  "styles": [
+   "soft-gradient",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "bootstrap",
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "general",
+   "developer-tools"
+  ],
+  "project_types": [
+   "dashboard",
+   "internal-tool",
+   "crm",
+   "erp"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "login of a customer console",
+   "password reset and registration using the same card"
+  ],
+  "avoid_when": "Avoid when sign-in must also sell the product; use a split screen with proof.",
+  "purpose": "Gets a known user into the console quickly with a branded but quiet frame.",
+  "anatomy": "Fixed gradient background. Centred white card: logo, one-line prompt, email field, password field, full-width gradient button, then two centred lines with bold underlined links to register and reset.",
+  "layout": "Card 420 by 375px, centred in 1440 by 900px. Inner width 372px.",
+  "typography_color": "System UI. Prompt 16px/24px 400 #212529. Button 16px 600 #ffffff. Links 14px 600 #063b5e underlined. Background linear-gradient 167deg: #75cfcc, #063b5e, #75cfcc.",
+  "spacing": "Card 24px padding, 20px radius, no border, shadow 0 16px 48px rgba(0,0,0,0.176). Fields about 37px tall, 6px radius, 1px solid #dee2e6, #f8fafc fill, 16px apart. Button 6px radius, gradient #75cfcc to #063b5e.",
+  "motion": "Static at rest. A small spinner turns once per 0.75s in the button while signing in.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the gradient fills the 844px screen and the card fits the width with side margins.",
+  "implementation": "Use min-height: 100dvh with place-items: center. Put the gradient on a fixed layer or the body. Show errors above the button in the card. Add a show-password control.",
+  "libraries": [],
+  "customize": "Safe: two brand colours, card width 380 to 440px. Keep the dark tone in the middle of the gradient so the white card has contrast behind it.",
+  "a11y_perf": "Fields need labels, not only placeholders. White text on the light left end of the button gradient is 1.82:1; use a solid #063b5e (11.70:1). Add autocomplete values and inputs of 44px.",
+  "prompt": "Build a sign-in screen. Background: a fixed full-screen linear gradient at 167 degrees, light teal #75cfcc, dark navy #063b5e at the centre, light teal again. Centre a white card, 420px wide, 24px padding, 20px radius, no border, shadow 0 16px 48px black at 18%. Stack inside: a logo about 45px tall, a 16/24 prompt line, an email field and a password field with visible 14px labels, 44px height, 6px radius, 1px #dee2e6 border and #f8fafc fill, 16px apart; a show-password button inside the second field; a full-width 44px solid #063b5e button with 16px semibold white text; then two centred 14px lines with bold underlined links for registration and password reset. While submitting, keep the button width, disable it and show a small spinner turning every 0.75s. Put a wrong-credentials message above the button in a live region and keep the email value. Focus rings are 2px navy with a 2px offset. At 390px the card keeps 16px side margins and stays centred, using 100dvh so the keyboard does not hide the button. No entry animation is needed.",
+  "checks": [
+   "Fields have visible labels and correct autocomplete values",
+   "Button text contrast is at least 4.5:1 everywhere",
+   "A failed sign-in keeps the email and announces the error",
+   "At 390px the card fits with side margins and no sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "auth-card-emblem-on-flat-deep-field",
+  "name": "Compact sign-in card with a large emblem on one flat deep colour",
+  "category": "auth-screen",
+  "styles": [
+   "minimal",
+   "corporate",
+   "bold-color"
+  ],
+  "interactions": [
+   "form-input",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "travel-logistics",
+   "crm-erp",
+   "roadside-auto",
+   "general"
+  ],
+  "project_types": [
+   "internal-tool",
+   "dashboard",
+   "erp",
+   "crm"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "staff login for a small operations desk",
+   "a company with a detailed emblem and no photo or illustration"
+  ],
+  "avoid_when": "Avoid when new visitors need to learn what the product does; a split screen has room for that.",
+  "purpose": "Gets known staff into the tool with nothing to read except the company emblem and one instruction.",
+  "anatomy": "Full-screen flat dark green. One centred white card: large round emblem, centred heading, two-line instruction, labelled email and password fields, full-width button, then a centred note that says who resets a password. There is no reset link because an administrator does it.",
+  "layout": "Card 400 by about 584px, centred on both axes in a 900px high screen. Fields and button 336px wide. Emblem about 165px wide.",
+  "typography_color": "Geist only. Heading 20/26px 650, -0.2px, #06301f. Instruction 14/20.3px 400 #586a60, note 13px 400 #586a60. Labels 13px 550 #3a4f45. Button 14px 550 white on #0a6640. Field #0a3d2b, card #ffffff.",
+  "spacing": "Card radius 16px, shadow 0 14px 34px -10px rgba(6,48,31,0.26) plus 0 2px 8px -2px rgba(6,48,31,0.1), side padding about 31px. Inputs about 42px tall, 8px radius, 1px #7a8f83 border. Button 42px tall, 8px radius. Page padding 24px 16px.",
+  "motion": "No entrance motion. Border, shadow and background changes run 120ms ease.",
+  "hover": "Button #0a6640 to #0a5236, border included.",
+  "responsive": "At 390px the card keeps 16px side margins, padding 24px 20px 20px, 14px between rows and is 576px tall, still centred.",
+  "implementation": "One grid container with min-height 100dvh and place-items center. The first field has focus on load with a #0a8852 border and a 3px ring of rgba(10,136,82,0.18). The capture shows a strip of page at the right where a scrollbar gutter is reserved; paint the field colour on the html element so the strip disappears.",
+  "libraries": [],
+  "customize": "Swap the field colour, emblem and button. Keep field, heading and button in one hue, one card, and the reset instruction in plain words.",
+  "a11y_perf": "White on #0a6640 is 7.03:1, help text 5.76:1 and field border 3.45:1. Add a show-password button; the captured card has none. Inputs at 14px make iOS zoom, so use 16px on phones. Give the emblem the company name as alt text.",
+  "prompt": "Build a staff sign-in screen. Paint the whole viewport, including the html element, one flat deep green #0a3d2b with no gradient or pattern. Centre a white card, 400px wide, 16px radius, 32px side padding, shadow 0 14px 34px -10px rgba(6,48,31,.26) and 0 2px 8px -2px rgba(6,48,31,.1). Stack inside: [company emblem] about 165px wide and centred; a centred 20/26px heading, weight 650, #06301f; a centred 14/20px instruction in #586a60; an email field and a password field with visible 13px labels in #3a4f45, 42px tall or more, 8px radius, 1px #7a8f83 border and a show-password button; a full-width 42px button in #0a6640 with 14px white text; and a centred 13px note naming who can reset a password. Focus changes the border to #0a8852 and adds a 3px ring of rgba(10,136,82,.18). Hover darkens the button to #0a5236 in 120ms. While submitting, keep the button width and block a second press. Show a failed sign-in as text above the button in a live region and keep the email. At 390px use 16px side margins, padding 24px 20px 20px, 14px row gaps and 16px input text, still centred with 100dvh. No entrance motion.",
+  "checks": [
+   "The background is one flat colour to every edge of the window",
+   "The card is 400px wide at 1440px and has 16px side margins at 390px",
+   "Field borders reach 3:1 on white",
+   "The note names who resets a password"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "auth-card-framed-screen-password-or-link-switch",
+  "name": "Sign-up card in a framed screen with a password or magic-link switch",
+  "category": "auth-screen",
+  "styles": [
+   "brutalist"
+  ],
+  "interactions": [
+   "tabs",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind",
+   "js-vanilla"
+  ],
+  "industries": [
+   "jobs-hr",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "crm",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "simple account creation",
+   "two sign-in methods on one card"
+  ],
+  "avoid_when": "Avoid asking for the password twice; use one field with a show button.",
+  "purpose": "Keeps account creation on one small card and lets people choose how to sign in.",
+  "anatomy": "The whole screen has a thick black frame. Wordmark at the upper left. Centred white card with a tilted violet tag on its corner: title, one line, a two-part switch, labelled fields, black full-width button, and a line with a log-in link.",
+  "layout": "Screen 1440 by 900px with a 12px border and 24px padding. Card about 450 by 650px. Switch parts 184 by 36px.",
+  "typography_color": "Title Space Grotesk 36px/40px weight 900 uppercase. Labels JetBrains Mono 14px/20px weight 700 uppercase. Button 18px/28px weight 700. Ground #f9fafb.",
+  "spacing": "Card 4px border, 6px 6px 0 shadow, padding about 32px. Fields about 56px high with a 4px border on #f9fafb. Button padding 16px 0.",
+  "motion": "Field shadow changes in 150ms cubic-bezier(0.4, 0, 0.2, 1); the switch in the same time.",
+  "hover": "Button moves 4px right and down, turns from #000000 to #8b5cf6 with black text, shadow 6px to 2px. The link turns violet; it has a thick yellow underline.",
+  "responsive": "At 390px the frame is 8px and the card fills the width.",
+  "implementation": "The switch is a radio group that shows or hides the password part and changes the button text. Keep the email when switching. Use autocomplete email and new-password.",
+  "libraries": [],
+  "customize": "Change the methods and tag. Keep labels above fields.",
+  "a11y_perf": "Connect errors to fields. Do not use the placeholder as the only rule: write the minimum length as help text. Allow paste and password managers.",
+  "prompt": "Build a sign-up screen. The page ground is #f9fafb with a 12px black frame around the whole viewport, and the wordmark at the upper left. In the centre stands a white card, about 450px wide, 4px black border, no radius, 32px padding, hard shadow 6px 6px 0. A small violet tag with white 14px bold text sits on its upper right corner, turned about 3 degrees. Inside: an uppercase title at 36px, weight 900; one 14px line in #6b7280 that names the chosen method; and a two-part switch, 36px high with a 4px black border, \"Password\" and \"Magic link\", the active part black with white text. Then fields with 14px uppercase labels in weight 700 above them, 56px high, 4px black border: work email, and for the password method one password field with a show button and a help line on the minimum length. The submit button is full width, 60px high, black with white 18px uppercase text; its text follows the method. On hover it moves 4px right and down in 150ms, turns violet with black text, and the shadow shrinks to 2px. Focused fields get a 4px hard shadow. Under it a 14px line links to log in. At 390px use an 8px frame and 24px card padding. Keep the typed email when the method changes.",
+  "checks": [
+   "Switching the method keeps the email",
+   "Labels stay visible while typing",
+   "Errors are linked to their field",
+   "At 390px the card fits inside the frame"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "easyapply.com",
+    "url": "https://easyapply.com/signup",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "auth-card-pale-grid-two-colour-top-edge",
+  "name": "Staff sign-in card on a pale grid with a two-colour top edge",
+  "category": "auth-screen",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native",
+   "react"
+  ],
+  "industries": [
+   "crm-erp",
+   "roadside-auto",
+   "general"
+  ],
+  "project_types": [
+   "internal-tool",
+   "crm",
+   "dashboard",
+   "erp"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "admin console sign-in",
+   "partner portal with a brand mark"
+  ],
+  "avoid_when": "Avoid for public sign-up, which needs account creation, reset and social options.",
+  "purpose": "Separates the staff area from the dark public site with a bright, quiet entry screen.",
+  "anatomy": "Pale page with a faint square grid and two corner tints. One white card with a thin top edge that runs from navy to orange, a logo tile, a small spaced label, two fields and one full-width button.",
+  "layout": "Screen 1440x900px with the card centred, about 420px wide and 450px high; inner width 362px.",
+  "typography_color": "Figtree. Label 12px/18px weight 600 uppercase with 1.92px tracking in rgba(20,24,33,0.52). Field labels 12px weight 600. Button 13px weight 700 white. Page #f0f2f6, tints orange at 14 percent and navy at 10 percent.",
+  "spacing": "Card radius 22px, shadow 0 16px 48px rgba(20,24,33,0.08), inner white top line. Logo tile radius 16px. Inputs 10px radius with a 1px border. Button 362x40px, full radius.",
+  "motion": "Static, apart from 150ms state changes.",
+  "hover": "Button rises 1px and its shadow tightens to 0 8px 22px. Input border and ring change on focus in 150ms.",
+  "responsive": "At 390px the page keeps 24px padding and the card fills the width.",
+  "implementation": "One centred grid container. Paint the background with two radial gradients and a repeating linear grid; draw the top edge with a pseudo element inside overflow hidden.",
+  "customize": "Edge colours and tints follow the brand. Keep one action. Add a reset link and an error area, which the source lacks.",
+  "a11y_perf": "The button is 40px high; raise it to 44px or more. Use autocomplete username and current-password, a show-password control and a live error message.",
+  "prompt": "Build a sign-in screen for a staff console. The page fills the viewport with #f0f2f6, a faint square line grid, a radial orange tint at 14 percent in the top left corner and a navy tint at 10 percent in the bottom right. In the centre place one white card, 420px wide, 22px radius, 28px inner padding, shadow 0 16px 48px rgba(20,24,33,0.08). Its top edge is a 4px line that runs from navy to orange. Stack inside: a white logo tile with 16px radius and a soft shadow, the label [ADMIN CONSOLE] at 12px uppercase with 1.9px tracking in grey, an [EMAIL] field, a [PASSWORD] field with a show button, and a full-width pill button at least 44px high with an orange gradient (#ff8f45, #f26a21, #d4530c from top to bottom) and white 14px weight 700 text. Labels are 12px weight 600 above inputs with 10px radius and a 1px border. Focus gives the input an orange border and a 3px soft ring in 150ms; hover lifts the button 1px. Add a small reset link and a line for errors above the button that is announced to screen readers. At 390px keep 24px page padding and let the card fill the width. No entrance animation.",
+  "checks": [
+   "The card is centred in both directions at 1440x900px",
+   "Password managers fill both fields",
+   "An error is announced and does not clear the email",
+   "The button is at least 44px high"
+  ],
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "category": "auth-screen",
+  "interactions": [
+   "form-input",
+   "hover",
+   "keyboard"
+  ],
+  "project_types": [
+   "erp",
+   "internal-tool",
+   "dashboard"
+  ],
+  "libraries": [],
+  "id": "auth-docked-sheet-over-line-icon-parts-grid",
+  "name": "Sign-in sheet docked at the right of a flat colour field with a ruled grid of product line icons",
+  "styles": [
+   "illustration-led",
+   "bold-color",
+   "technical"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "manufacturing",
+   "crm-erp",
+   "automotive",
+   "fashion-retail"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "stock or export software for a maker of many small products",
+   "login that needs identity without a slogan or a photo"
+  ],
+  "avoid_when": "Avoid if you cannot draw a consistent icon set of the real goods; generic interface icons lose the point.",
+  "purpose": "Turns the catalogue into the brand image: sixteen parts drawn in one line weight, no sales copy, and a compact form.",
+  "anatomy": "Full-page flat green field. Logo and product name at the top left, company line at the bottom left, and between them a 4 by 4 grid of thin line drawings separated by hairlines with no outer frame. At the right a tall cream sheet, inset from three edges, with heading, two fields, a lime pill button and one help sentence.",
+  "layout": "At 1440px the field side is 980px and the sheet 448 by 876px, 12px from the top, right and bottom. Icon grid 4 columns of 155px, square cells, gap 0, 620px in total, centred in the field side. Form is 352px wide and centred vertically in the sheet.",
+  "typography_color": "Heading Sofia Sans Condensed 32/35.8px 780 #16221b; product name same family 28px 800 white. Labels Sofia Sans 13px 650 #4b544c, help 13/18.85px 450 #666d65. Button 17px 700 #16221b on #b5e06b. Field #1e4d36, company line #a9c9b4, icons a lighter muted green about 1px stroke, sheet #fffefa.",
+  "spacing": "Field padding 56px, sheet padding 48px, sheet radius 24px. Inputs about 42px tall, 12px radius, 1px border; focus uses a #2f8a4e border and a 4px #d8efd9 ring. Button 52px tall, full pill, with a 2px darker line inside the bottom edge.",
+  "motion": "Static. State changes run 160ms cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Button #b5e06b to #a8d65a. Show-password button gains #e2e0d8 fill and ink icon.",
+  "responsive": "At 390px the field becomes a 180px header with logo, name and one row of the first five icons in 70px cells. The sheet is full width below it with 24px rounded top corners, 32px 20px padding and a 26px heading.",
+  "implementation": "Draw all icons on the same viewBox with stroke currentColor and vector-effect non-scaling-stroke. Make hairlines with borders on cells and remove them on the last column and last row using nth-child. On phones switch to five columns and hide items after the fifth. The sheet is a normal grid item with margin, not a fixed layer, so the keyboard can scroll it.",
+  "customize": "Change field colour, accent and drawings. Keep one stroke weight, square cells, no outer frame and only one bright element, the button.",
+  "a11y_perf": "Ink on lime is 10.82:1 and the company line on green 5.39:1. The unfocused input border #d1d0c7 is 1.53:1 on the sheet; darken to #81857d. Mark the icon grid aria-hidden and inline it as one SVG sprite. Raise inputs to 44px.",
+  "prompt": "Build a sign-in page on a flat #1e4d36 field. Top left: logo and product name, 28px condensed heavy white. Bottom left: company line, 13px #a9c9b4. Centre a 4 by 4 grid of 155px square cells with gap 0; each cell holds a line drawing of one real product, about 70px, 1px stroke in a lighter muted green. Draw thin rules only between cells, never around the outside. At the right dock a cream sheet #fffefa, 448px wide, 12px from the top, right and bottom edges, radius 24px, padding 48px. Centre the form vertically in it: 32/36px condensed heading, two labelled inputs 44px tall, 12px radius, border #81857d, a show-password button, and a 52px pill button in #b5e06b with dark #16221b 17px bold text and an inset 0 -2px 0 rgba(22,34,27,.12) edge. Hover goes to #a8d65a in 160ms with cubic-bezier(.16,1,.3,1); focus uses a #2f8a4e border and a 4px #d8efd9 ring. Close with one 13px sentence that says an administrator issues temporary passwords. At 390px show a 180px green header with logo and a single row of five icons in 70px cells, then the sheet at full width with 24px rounded top corners, 32px 20px padding and a 26px heading. No slogan and no entrance motion.",
+  "checks": [
+   "The icon grid has no outer border",
+   "At 390px exactly five icons are visible in one row",
+   "All icons share one stroke weight at every size",
+   "The sheet keeps 12px distance from three edges at 1440px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "auth-form-first-tinted-panel-staggered-department-pills",
+  "name": "Form-first split sign-in with a pale tinted panel and two staggered columns of department pills",
+  "category": "auth-screen",
+  "styles": [
+   "light",
+   "playful",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "hospitality",
+   "crm-erp",
+   "coworking",
+   "general"
+  ],
+  "project_types": [
+   "erp",
+   "internal-tool",
+   "dashboard"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "staff login for a business with many departments",
+   "a friendly internal tool where the form should be read first"
+  ],
+  "avoid_when": "Avoid with fewer than six departments, since the stagger looks accidental. Avoid if the pills would be mistaken for login choices.",
+  "purpose": "Puts the form where reading starts and uses the second panel as a light map of who works in the system.",
+  "anatomy": "Left white panel: app mark, name and descriptor at the top; form in the middle; security notice at the bottom about recorded attempts and unlocking. Right pale lime panel: three-line headline and text at the top, one large flat circle cropped by the top right corner, and eight white pills at the bottom in two columns, the second column pushed down. Each pill has a coloured disc with a white icon and a department name.",
+  "layout": "Page padding 12px, gap 12px, grid 1fr 1.05fr: about 685 and 719px at 1440px, 876px tall. Form 384px wide, centred. Pill grid 2 columns of 282px, 12px gap, second column offset about 16px. Circle about 390px across.",
+  "typography_color": "Figtree only. Panel headline 36px, line height about 40px, 600, #121212. Panel text 14.5px about 1.6 line height #55554f. Security notice 12px. Form heading 32/48px 600, -0.8px. Labels 13px 500 with a red #c8261a asterisk. Pill text 14px 600. Button 15px 600 white on #121212. Panel #f1fac8, circle about #e1f691. Discs include #3b6ef5, #f28c38, #2fb36b, #ef5a44, #e8508e and #15a7c7.",
+  "spacing": "Panels 28px radius, padding about 48px. Pills 56px tall, full radius, soft shadow, 40px disc with about 8px inset. Fields about 40px tall, 16px radius, 1px #e7e7e2 border. Button 48px pill.",
+  "motion": "Static. Field transitions 150ms; button 150ms ease-out.",
+  "hover": "Button #121212 to #2b2b2b. Show-password icon #64645e to #121212. Pills have no hover because they are not links.",
+  "responsive": "At 390px the tinted panel is hidden. The white panel fills the screen with 12px margins, 24px padding, the mark at the top, the form in the middle and the notice at the bottom.",
+  "implementation": "Flex column in the white panel with margin auto around the form, so the notice stays at the foot. For the stagger, use grid and translate even items by 16px, and add 16px bottom padding to the grid. Crop the circle with overflow hidden on the panel.",
+  "libraries": [],
+  "customize": "Change tint, disc colours and labels. Keep one hue for panel and circle, white pills of equal width, one offset value and a black button so colour stays with the departments.",
+  "a11y_perf": "Text #55554f on the lime tint is 6.88:1. Field border #e7e7e2 on white is 1.24:1 and needs a darker value. Pills are a plain list. Explain the asterisk or drop it when both fields are required. Announce a locked account in text, not by colour.",
+  "prompt": "Build a staff sign-in page with two panels on a light grey page: 12px outer padding, 12px gap, grid 1fr 1.05fr, 28px corners, full viewport height. The first panel is white and holds the form. Top: 36px app mark, 15px bold name, 11.5px descriptor. Middle: centred 384px form with a 32px semibold heading (-0.8px tracking), a 14px instruction, username and password with visible 13px labels, 44px tall, 16px radius, border at least 3:1, a show-password button, and a 48px #121212 pill button that lightens to #2b2b2b in 150ms. Bottom: a 12px notice about recorded attempts and who unlocks accounts. The second panel is pale lime #f1fac8 with a 390px circle in #e1f691 cropped by the top right corner. Top: 36/40px semibold headline in up to three lines and a 14.5px paragraph. Bottom: eight white pills in two 282px columns with a 12px gap, each 56px tall with a soft shadow, a 40px coloured disc with a white icon and a 14px semibold department name. Shift the second column down by 16px. Use a different disc colour per department and nothing else in colour. Pills are not interactive. Below 1024px hide the second panel; the white panel fills the screen with 12px margins and 24px padding and keeps the notice at the bottom. No entrance motion.",
+  "checks": [
+   "Second pill column sits 16px lower than the first",
+   "Pills cannot receive focus",
+   "At 390px only the form panel is shown and the notice is at the bottom",
+   "The form comes first in document order"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "auth-passwordless-phone-code-card-under-page-head",
+  "name": "Passwordless login: name and phone in a small card, code by message, plus a staff variant",
+  "category": "auth-screen",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "form-input",
+   "multi-step",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "draw-svg"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "fashion-retail",
+   "hospitality",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "ecommerce",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "customers who order a few times a year and forget passwords",
+   "markets where the phone number is the main identity"
+  ],
+  "avoid_when": "Avoid for accounts with money, health data or staff rights without a second factor; a short code alone is weak.",
+  "purpose": "Gets a returning customer to orders and saved addresses with two fields.",
+  "anatomy": "Normal site header and footer stay. Centred title, a two-line lead that says what happens and what the account shows, a wave mark. Then one bordered card: name field, phone field with a fixed country code cell, and one pill button. Staff variant: no site header, a card in the centre of a tinted screen with logo, title, email, password, full-width button, second outlined button and a link back.",
+  "layout": "Customer page: head 333px high, card about 560px wide, fields about 440px wide, left aligned in the card. Staff page: 1440x900px tint, card about 420px wide, controls 354px wide.",
+  "typography_color": "Title 60.8px/63.2px weight 500, tracking -2.128px, #0c2340. Lead 18px/29.7px #46566b. Labels 14px weight 500. Input text 16px. Country code 14px on #f3f6f9. Button 16px weight 700 #04203d on #f6a71c. Staff title 24px/25.9px on a white card over #eaf5fc.",
+  "spacing": "Card radius 20px with 1px border #dee6ee, fields radius 14px; the code cell uses 14px 0 0 14px and the input 0 14px 14px 0. Button 131x52px, padding 0 26px, radius 999px. Focus ring 4px rgba(2,172,241,0.22) with border #094e8f.",
+  "motion": "Title and card rise and fade over 0.9s cubic-bezier(0.16,1,0.3,1). The wave mark draws in 1.2s. Field border, ring and fill change over 0.2s.",
+  "hover": "Filled button: navy rises from below and the label turns white. Outlined button on the staff card behaves the same.",
+  "responsive": "At 390px the title is 36.8px/38.3px, the head 273px high, the card fills the 350px width and fields use its full inner width. The button keeps its own width on the customer card and is full width on the staff card.",
+  "implementation": "Two states in one card: details, then code. Use type tel with inputmode numeric, autocomplete tel-national, and for the second step one input with autocomplete one-time-code and maxlength 4 or 6. Only the first state was captured, so the code step is a design proposal: show the number with a change link, a resend timer and the error in place. Rate-limit by number and by address on the server and expire codes in minutes. The source staff page printed sample credentials on the screen; never do that.",
+  "libraries": [],
+  "customize": "Fields, code length and colours. Keep one action per step and the sentence that explains there is no password.",
+  "a11y_perf": "Labels stay above the fields. Announce the move to the code step and set focus on the code field. Allow paste and do not split the code into separate inputs unless that is handled. Placeholders must not look like filled values.",
+  "prompt": "Build a passwordless customer login page. Keep the site header. Centred title [Log in] at 60.8px/63px weight 500 with -2.1px tracking in #0c2340, below it a two-line lead at 18px/29.7px in #46566b that says a code will be sent, that no password is needed and what the account shows. Then a white card, about 560px wide, 1px border #dee6ee, radius 20px, padding about 32px. Step one: label [Your name] and field; label [Mobile number] and a joined field with a fixed country code cell on #f3f6f9 at its left; pill button [Send code], 52px high, #f6a71c with #04203d text, weight 700. Fields: radius 14px, 1px border, about 50px high; on focus the border turns #094e8f with a 4px ring in rgba(2,172,241,0.22) over 0.2s. Step two replaces the fields in the same card: the number with a change link, one code field that accepts paste and autofill, a verify button and a resend link that unlocks after [30] seconds. Errors appear under the field in #b9342a with an icon. Title and card rise 34px and fade in over 0.9s, once. At 390px the title is 36.8px, the card is as wide as the text column and fields use its full width. Announce step changes and move focus to the code field.",
+  "checks": [
+   "The phone keyboard opens on the number and code fields",
+   "The code can be pasted and filled from a message",
+   "Focus shows both a border change and a ring",
+   "No credentials or real customer data are printed on the page",
+   "At 390px fields use the full card width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "auth-register-long-form-beside-held-photo-role-switch",
+  "name": "Registration page: long form at the left, one tall captioned photo held in view at the right",
+  "category": "auth-screen",
+  "styles": [
+   "photo-led",
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "form-input",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "real-estate",
+   "coworking",
+   "hospitality",
+   "jobs-hr",
+   "automotive"
+  ],
+  "project_types": [
+   "real-estate",
+   "ecommerce",
+   "saas-landing",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "listing portal where owners, brokers and builders register",
+   "marketplace sign-up that needs a role and six or more fields"
+  ],
+  "avoid_when": "Avoid when an email alone is enough to start, or when no strong photo exists.",
+  "purpose": "Makes a longer registration calm: every field explains itself and the photo shows what the account is for.",
+  "anatomy": "Site header stays. Left: title in two tones, two-tone lead, then single fields with help text under them, a three-part role switch, a row with two password fields and show buttons, consent checkbox, filled pill button and a login link. Right: one tall photo of a real listing with a small caption.",
+  "layout": "Two equal columns at 1440px, page block 1269px high, minimum height one screen less the 68px header. Form column 544px wide, starting 56px from the edge. Photo about 665px wide and 730px high, 16px below the header; the figure is sticky at top 68px, the header height. Password fields share one row with a gap of about 20px.",
+  "typography_color": "Montserrat. Title 60px/62.4px weight 500, tracking -2.4px, first phrase #0a0a0a, second phrase #6b6b6b. Lead 20.8px/31.2px weight 500. Labels 14px weight 600. Input 16px/25.6px weight 450. Help 12px to 13px #6b6b6b. Button 15px weight 600 #f7f6f2 on #0a0a0a. Page #f7f6f2.",
+  "spacing": "Field about 48px high, radius 4px, inset ring 1px rgba(10,10,10,0.28), fill #fbfaf8. Label to field 6.4px. Role switch is a grey pill tray with a black pill for the chosen role. Button 184x44px, radius 100px. Photo radius 4px.",
+  "motion": "No entrance. Field ring changes over 0.16s, label colour over 0.3s, role switch colours over 0.16s cubic-bezier(0.25,1,0.5,1).",
+  "hover": "Field: ring turns to full #0a0a0a. Button: fill turns to #bc6f45 and the arrow leaves right and returns from the left. Show button: faint grey fill.",
+  "responsive": "At 390px one column of 350px: title about 32px, fields and passwords stacked, switch unchanged, button at full width, login link, then the photo about 263px high with its caption under the form. Nothing is sticky.",
+  "implementation": "Grid with two columns from 1024px; figure with position sticky and top equal to the 68px header height, align-self start. Role switch as a radio group styled as a tray. Password toggles change the input type and keep focus. Put the server errors under each field and a summary at the top. A hidden trap field against spam must be removed from tab order and from assistive technology.",
+  "libraries": [],
+  "customize": "Photo, roles and help texts. Keep one column for the main fields and pair only fields that belong together.",
+  "a11y_perf": "Use autocomplete values name, email, tel-national and new-password. Join help text by aria-describedby. Serve the photo near 1330px wide for sharp screens and lazy-load it on phones, where it comes after the form. The show button needs a state in its name.",
+  "prompt": "Build a registration page for a listing marketplace. Page #f7f6f2, keep the 68px site header. From 1024px use two equal columns. Left column, 544px wide: h1 in two tones, 60px/62.4px, weight 500, -2.4px tracking, first phrase #0a0a0a and the rest #6b6b6b: [Create an account] [and list your item free]. A 20.8px/31.2px lead. Then fields with 14px semibold labels above and 12px help below: [Your name], [Email], [Mobile number]. Field: 48px high, radius 4px, fill #fbfaf8, 1px inset ring rgba(10,10,10,0.28) that turns #0a0a0a on hover and gets a clear focus outline. Next a role switch [Owner / Broker / Builder] as a radio group in a grey pill tray with a black pill for the selected role. Then two password fields side by side with a text button [Show] inside, a consent checkbox with links, a black pill button 44px high with an arrow, and a line with a login link. Button hover: fill #bc6f45 in 0.3s. Right column: one photo of a real listing, about 665x730px, radius 4px, caption 12px under it, sticky at the 68px header height while the form scrolls. At 390px show one column of 350px, h1 at 32px, stacked passwords, full-width button, and the photo below the form. Show errors under the field with text, not colour alone.",
+  "checks": [
+   "The photo stays in view while the form scrolls at 1440px",
+   "The role switch works with arrow keys",
+   "At 390px all fields are in one column and the button is full width",
+   "Every help and error text is linked to its field"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "auth-sample-workspace-role-picker",
+  "name": "Sample-workspace role picker beside or below the sign-in form",
+  "category": "auth-screen",
+  "styles": [
+   "minimal",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "form-input",
+   "keyboard"
+  ],
+  "animations": [
+   "shimmer",
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "infrastructure",
+   "manufacturing"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "internal-tool",
+   "dashboard"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "sales demos where each role sees a different product",
+   "public trial with synthetic data",
+   "staging sites used by testers"
+  ],
+  "avoid_when": "Never use on a system with real data, and never print shared passwords on the page. Remove it from production builds instead of hiding it with CSS.",
+  "purpose": "Lets a prospect enter as an owner, manager or field user in one tap and compare what each role sees.",
+  "anatomy": "Three densities of one idea. A: a \"try a role\" divider under the form, then stacked rows with icon tile, role, one line on what it can see, a small mono sample address and a chevron. B: a tinted box with a small sample-data tag and a two-column grid of compact role buttons. C: a separate panel beside the form that shows skeleton bars while it loads; loaded (phone capture only) it has a title, a dark platform-owner row, workspace chips, and a list of sample people with initials disc, role badge and scope line.",
+  "layout": "A: rows 384px wide, about 87px tall, 8px apart. B: box 420px wide, two columns of 190px, buttons 53px tall, 6px gap. C: container 1080px, form card 400px beside a 624px panel, 24px gap, form card sticky 24px from the top; list rows about 61px tall on the phone.",
+  "typography_color": "A: role 16px 600 #0f1f33, scope 14px #5b6573 on white. B: 12px 600 #0d2a47 over 12px 400 #57718c; tag #8a5000 on #fdf1dd. C: title 16/24px 600 #1f2937, names about 14px 500, scope about 13px #5b6573, small role badges in pale tints. Backgrounds #f4f5f7, white and #f4f6f8.",
+  "spacing": "A: 12px radius, 1px #c9ced5 border, icon tile 40px with 8px radius. B: outer radius 16px, buttons 10px radius, padding 8px 12px, 1px #dbe8f4 border. C: cards 8px radius, 1px #d2dae5 border, 32px card padding, rows split by hairlines.",
+  "motion": "Only the loading state moves: skeleton bars shimmer with background-position to -200% over 1.4s, linear, looping. Border and fill changes take 150ms with cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "A: border #c9ced5 to #f59e0b and the icon tile fills #f59e0b with dark icon. B: border #dbe8f4 to #bfd4e8 with a faint shadow. C rows: not measured.",
+  "responsive": "A and B stay under the form at 390px; B keeps two columns. In C the captured page places the long list above the form, so users with an account must scroll past a 1,239px panel; show the form first on phones, or collapse the list behind one button.",
+  "implementation": "Render each choice as a real button that posts a role id to a server route, which creates a short session in an isolated sample tenant; the browser never receives a password. Gate the feature with a server flag and rate limit. Reset the tenant on a schedule. For C, reserve the panel height with skeleton rows equal to real rows so nothing jumps, and make the form usable before the list arrives.",
+  "libraries": [],
+  "customize": "Pick the density by role count: A up to 4, B 5 to 10, C for people across several workspaces. Keep the scope line and the statement that the data is invented.",
+  "a11y_perf": "Button names need role and scope. Announce loading with aria-busy on the panel, and show a retry message on failure. Stop the shimmer under reduced motion. Do not truncate the scope line without a full accessible name.",
+  "prompt": "Add a sample-data role picker to a sign-in page. The normal form comes first. Under it place a divider with centred 14px text such as \"Or explore with sample data\" and one sentence saying that every person and record is invented. For up to four roles use stacked buttons, 384px wide, at least 72px tall, 8px apart, white, 12px radius, 1px #c9ced5 border: a 40px icon tile (8px radius, #eceef1), role name 16px semibold, one 14px line describing what the role can see, chevron at the right. On hover the border and the icon tile change to the accent #f59e0b in 150ms. For five to ten roles use a tinted box, 16px radius, with a two-column grid of 53px buttons, 6px gap, 10px radius, role in 12px semibold over a 12px scope. For more, use a 624px panel beside a 400px form card, 24px gap, with workspace chips on top and rows of initials disc, name, role badge and scope. While rows load show skeleton bars of the same height with a 1.4s linear shimmer. Each button sends only a role id to the server, which opens a short session in an isolated sample tenant; never show or prefill usernames or passwords. Disable the pressed button and show progress in it. At 390px keep the form above the picker and use full-width controls of at least 44px. Hide the feature from production by a server flag.",
+  "checks": [
+   "No username or password for sample users is present in the HTML or network response",
+   "On a phone the sign-in form appears before the role list",
+   "Skeleton rows and real rows have the same height",
+   "With the server flag off, the picker is absent from the markup"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "category": "auth-screen",
+  "interactions": [
+   "form-input",
+   "hover",
+   "keyboard"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "internal-tool",
+   "dashboard"
+  ],
+  "libraries": [],
+  "id": "auth-split-blueprint-panel-numbered-return-loop",
+  "name": "Split sign-in with a sticky blueprint panel, hazard stripe and a numbered route that loops back",
+  "styles": [
+   "technical",
+   "bold-color",
+   "dark"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "infrastructure",
+   "manufacturing",
+   "crm-erp",
+   "travel-logistics"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "login for construction, plant hire or asset tracking software",
+   "field teams who need large controls",
+   "processes in which items come back to the start"
+  ],
+  "avoid_when": "Avoid outside physical work: hazard stripes read as decoration in finance or health. Avoid if the route has more than six stops.",
+  "purpose": "Shows the life of an asset as a numbered route with a return path, in the visual vocabulary of the trade.",
+  "anatomy": "Left panel: diagonal amber and navy hazard strip along the top edge; mark, name and descriptor; three-line headline with the last line in amber; two lines of text; at the bottom six numbered nodes on one line, each with a stop name and the responsible team, and a dashed return line from stop six back to stop three with an arrow and a caption. Right: heading, instruction, two large fields, amber button with an icon, a sentence explaining who creates accounts.",
+  "layout": "Grid 5fr 6fr: about 654 and 786px at 1440px. The panel is sticky at top 0 and one viewport high while the right side scrolls (page 1025px). Form column 384px, starting near the top of the page, not vertically centred. Route: 6 equal columns of 90px.",
+  "typography_color": "Headline Barlow Semi Condensed 48/50.4px 700, +0.24px, #e8edf3, last line #f8b23c. Body IBM Plex Sans 17/25.5px #bdc5d0. Form heading same family 30/36px 700 #0f1f33, labels 15px 500. Stop names 14px 600, teams 12px #9da7b6. Button 18/28px 600 #1a1206 on #f59e0b. Form help 14px #5b6573. Panel #0f1f33 with a faint line grid, form side #f4f5f7.",
+  "spacing": "Panel padding about 56px at the sides. Fields about 44px tall, 6px radius, 1px #c9ced5 border; button 56px tall with 6px radius. Hazard strip about 8px. Grid cells about 48px. Nodes about 30px.",
+  "motion": "Static. Colour changes run 150ms cubic-bezier(0.4, 0, 0.2, 1).",
+  "hover": "Button #f59e0b to #f0920a. Show-password icon #5b6573 to #0f1f33.",
+  "responsive": "At 390px the panel becomes a 370px header with strip, name, a 36/37.8px headline and text; the route is hidden. The captured phone page overflows by 27px because the form column is wider than the screen; use minmax(0, 1fr) and 24px padding to fix it.",
+  "implementation": "Draw the hazard strip with a repeating-linear-gradient at 135 degrees and the grid with two linear-gradients. Build the route as an ordered list in a six-column grid with the connector drawn by pseudo-elements; the return path is a small SVG spanning columns 3 to 6 with a dashed stroke and an arrow marker, its caption on a panel-coloured background that breaks the line. Set align-items: start and position: sticky on the panel.",
+  "customize": "Swap the safety colour, stops and headline. Keep one accent, square-ish 6px corners, the condensed headline and the return path tied to the exact stop where items re-enter.",
+  "a11y_perf": "Dark text on amber is 8.63:1; white on amber would fail. Give the route a text equivalent that includes the return. Large 56px button suits gloves. Keep the hazard pattern static to avoid shimmer.",
+  "prompt": "Build a sign-in page for an asset-tracking tool. Grid 5fr 6fr, full viewport height, form side #f4f5f7. Left panel #0f1f33, sticky at top 0 and 100dvh high, with a faint 48px line grid and an 8px hazard strip on the top edge made from 135-degree amber #f59e0b and navy stripes. Inside, 56px side padding: square mark, name and descriptor; headline in a semi-condensed sans, 48/50px bold, #e8edf3, three short lines with the last in #f8b23c; 17/25.5px text #bdc5d0. At the bottom place an ordered list of six stops in equal 90px columns: 30px amber circles with dark numbers joined by a 2px line, a 14px semibold stop name and a 12px team name in #9da7b6. Below, draw a dashed path with an arrow from stop six back to stop three, with a caption breaking the line. Right: 384px column near the top: heading, 16px instruction, two labelled fields at least 44px tall with 6px radius, a show-password button, and a 56px amber button, 18px semibold dark text and a sign-in icon, darkening to #f0920a in 150ms. Under it say who creates accounts and resets passwords. At 390px turn the panel into a normal header without the route, use a minmax(0, 1fr) column with 24px padding, and check that nothing scrolls sideways.",
+  "checks": [
+   "The left panel stays fixed while the right side scrolls at 1440px",
+   "The dashed return line ends at the third stop",
+   "At 390px page width equals viewport width",
+   "Button text contrast is above 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "category": "auth-screen",
+  "interactions": [
+   "form-input",
+   "hover",
+   "language-toggle"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "internal-tool",
+   "dashboard"
+  ],
+  "libraries": [],
+  "id": "auth-split-gradient-panel-module-tiles-phone-sheet",
+  "name": "Split sign-in: dark brand panel listing the modules inside, form on paper, overlapping sheet on phones",
+  "styles": [
+   "corporate",
+   "soft-gradient",
+   "illustration-led"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "crm-erp",
+   "manufacturing",
+   "infrastructure"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "login of a multi-department ERP or CRM",
+   "password reset that keeps the same frame",
+   "staff portals used in several languages"
+  ],
+  "avoid_when": "Avoid for consumer products with one feature: the module list has nothing to say. Do not add more than eight modules, or the panel turns into a menu that cannot be clicked.",
+  "purpose": "Tells staff at a glance which departments live behind the login, and gives the company a branded front door while the form side stays quiet.",
+  "anatomy": "Left panel, top to bottom: white logo; a small uppercase pill with a dot; three-line headline; two-line description; six module tiles, each a pastel icon square and a one-word label; large line drawing of the company product cropped by the bottom right corner; an 8px bar in three department colours along the bottom edge. Right side: language pill at the top right, form block in the middle, copyright at the bottom left. Form: heading, one-line instruction, two labelled fields, forgot link, full-width button. Variant with fewer modules: three full-width rows with a letter disc, a title and one line of description.",
+  "layout": "At 1440px the panel is 600px and the form side 840px, both 900px high. In the inset variant the panel sits 12px from the edges, 576 by 876px with 28px corners. Form column 400px (384px in one variant), centred on both axes. Module tiles: 3 columns, about 141 by 46px. Row variant: grid 1.05fr 1fr with 12px page padding and gap; rows about 61px tall.",
+  "typography_color": "One sans throughout (Plus Jakarta Sans, or Geist with Anek Latin headings). Panel headline 40px on about 48px lines, weight 600 to 650, white; description 16px white 80% (row variant 40/43px weight 800, -1px tracking). Pill 13px 600 uppercase, 1.04px tracking, white 90%. Form heading 34/42px 600 #1d1c19. Instruction 16/24px #4a463f. Labels 13 to 14px 500. Tile labels 15px 500 white. Panel: #2639b8 with a radial glow of #4561ff from the top left fading at 55%, or #17171a with #338e8b fading at 52%, or flat #1d1c19 in the row variant; the two glows carry a dot texture of white at 6 to 7%. Paper #fbfaf6 or #f3f3f0. Button #3d5afe or ink #17171a.",
+  "spacing": "Panel padding 48px, 64px at the bottom. Form side padding 32px 56px 24px. Tile radius 12px, fill white 10%, gap about 8px, icon square about 32px with 9px radius. Fields about 48px tall, 12px radius (18px in the inset variant), 1px border. Row variant: rows 25px radius with white 6% fill, fields about 20px radius, 40px pill button. Phone sheet radius 28px on the top corners.",
+  "motion": "No entrance motion. Colour and shadow changes run 150ms cubic-bezier(0.4, 0, 0.2, 1). The first field is focused on load and shows a soft 3px ring.",
+  "hover": "Blue button #3d5afe to #2f47d6. Show-password button gains a paper fill. Links gain an underline. Inactive language: text to ink with a light fill. In the row variant the ink button drops to 88% opacity.",
+  "responsive": "Below 1024px the panel becomes a 237px header, of which 209px stays visible: logo, two-line headline about 20px, drawing at the right; pill, description and tiles are hidden. The form slides over it by 28px with 28px rounded top corners, 24px side padding and a 30/38px heading. In the inset variant the header keeps 12px margins while the sheet runs full width, so the edges do not line up; use one or the other. The row variant hides the panel entirely and keeps only logo and name above the form.",
+  "implementation": "CSS grid with two tracks from 1024px, flex column below. Reuse one layout component for login, reset request and set-password so only the form block changes. Build the panel from two stacked backgrounds (dot radial-gradient at a fixed tile size, then the corner glow). Place the drawing absolutely at -56px right and -48px bottom with width clamp(320px, 30vw, 440px), and lower its opacity on screens under 800px high so it does not fight the tiles. The hard part is the phone overlap: give the form a -28px top margin, its own background and position relative.",
+  "customize": "Safe: hue of the glow, drawing, module names, tile icon tints. Keep the glow in one corner only, white-on-dark tiles that do not look clickable, the 400px form width and the bottom bar limited to real department colours.",
+  "a11y_perf": "White on #3d5afe is 5.13:1. Some captured field borders (#d9d5ca on paper) reach only 1.4:1; use #8f8a7e or darker for a 3:1 edge. Mark the drawing aria-hidden. Tiles are a list, not buttons. Never ship prefilled account values. Label the show-password button and set autocomplete to username and current-password.",
+  "prompt": "Build a sign-in layout in two tracks at 1440px: a 600px dark panel and an 840px paper side (#fbfaf6), full viewport height. Panel: base #2639b8, radial glow #4561ff from the top-left corner fading out at 55%, faint white dot texture at 7%, padding 48px. Contents: white logo; uppercase pill, 13px semibold, 1px tracking; white headline 40px semibold in three lines; two lines of 16px text; a 3-column list of six modules, each tile 12px radius with white 10% fill, a 32px pastel icon square and a 15px label. Crop a large thin-line drawing of [the company product] at the bottom right and finish with an 8px bar split into three department colours. Form side: language pill at the top right; centred 400px column with a 34/42px heading, 16/24px instruction, two fields 48px tall with visible 14px labels, 12px radius and a 3:1 border, a show-password button in the second, a right-aligned forgot link and a full-width 48px #3d5afe button that darkens to #2f47d6 over 150ms. Focus shows a 3px soft ring. Reuse the frame for password reset with one field and a back link. Below 1024px the panel becomes a 237px header with logo, two-line headline and drawing only; the form overlaps it by 28px with 28px rounded top corners and 24px side padding. No entrance animation.",
+  "checks": [
+   "At 1440px the form column is 400px wide and centred in its side",
+   "At 390px the module tiles are hidden and the form sheet overlaps the header by 28px",
+   "Field borders reach 3:1 against the page",
+   "Login and password reset share the same panel without a layout jump",
+   "Module tiles are not focusable"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "category": "auth-screen",
+  "interactions": [
+   "form-input",
+   "hover",
+   "keyboard"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "internal-tool",
+   "dashboard"
+  ],
+  "libraries": [],
+  "id": "auth-split-ink-panel-document-flow-white-card",
+  "name": "Split sign-in and company registration: inset ink panel with a four-step document line, white form card",
+  "styles": [
+   "minimal",
+   "corporate",
+   "dark"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "crm-erp",
+   "automotive",
+   "manufacturing",
+   "saas"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "login and self-service company sign-up sharing one frame",
+   "sales or billing software where the document flow is the promise"
+  ],
+  "avoid_when": "Avoid when the product has no clear sequence, or when the panel would repeat a marketing page the visitor has just read.",
+  "purpose": "Explains the product as one line of documents, so a new company understands the value while filling in the form.",
+  "anatomy": "Inset near-black panel: app icon, name and small descriptor at the top; headline, a horizontal line with four round nodes and labels (last node in a second colour as the finish), then three feature rows with icon squares; a quiet legal line at the bottom; the brand mark enlarged and cropped at 5% opacity behind. Right: white card with heading, one-line help, fields, full-width pill button and a switch link between sign-in and registration.",
+  "layout": "Grid 5fr 6fr. Panel about 625 by 876px, 12px from the edges. Text block 448px wide, starting about one third down the panel. Card about 448px wide, centred in the light side; login card about 410px tall, registration card about 603px. In registration, name and phone share one row; every other field is full width.",
+  "typography_color": "Headline: Anek Latin 40/43.2px 650, -0.48px, #ffffff. Card heading same family 28/35px 650, -0.34px, #17171a. Body Geist: feature rows 14px white 80%, node labels 12px 500 white 75%, field labels 13px 500 #3b3b41, help text 13.5px #616168. Panel #17171a, page #f3f3f0, nodes and icons teal #338e8b, final node amber #e0a21b.",
+  "spacing": "Panel radius 28px, card radius 24px with a 1px #e8e7e2 border and 32px padding, fields about 44px tall with 12px radius and 1px #d6d5cf border, button 44px pill. Icon squares about 36px, 11px radius, white 7% fill. Nodes about 24px, about 112px apart.",
+  "motion": "Static. Button, border and shadow transitions run 150ms ease.",
+  "hover": "Button #17171a to #2b2b31. Show-password icon #76767d to #17171a. Switch link gains an underline.",
+  "responsive": "At 390px the ink panel is removed. App icon and name sit above the card on the paper background; the card keeps about 20px page margins and 24px padding. Registration becomes one column and grows to about 887px, so it scrolls slightly.",
+  "implementation": "One auth layout with the panel as a sibling of the form slot. Draw the flow as an ordered list: a single line behind, nodes on top, labels centred below. Crop the large mark with overflow hidden and place it at the bottom right, 576px wide. In registration use a two-column grid only from 640px. Keep typed email when the user moves between the two screens.",
+  "customize": "Change the four steps, accent hues and mark. Keep the last node in a different colour, one line of help above the fields, and the same panel on both screens.",
+  "a11y_perf": "The field border #d6d5cf on white is 1.47:1; darken it to about #8a8a90. The cropped mark is decorative. Mark the flow as an ordered list. State the password rule before submission and use autocomplete new-password on registration. Reserve the scrollbar gutter so the page width does not change between screens.",
+  "prompt": "Build one auth frame for two screens: sign in and create company account. Page #f3f3f0, grid 5fr 6fr. Left: a #17171a panel inset 12px, radius 28px, 48px padding. Top: 48px app icon, name 20px semibold and a 12px descriptor. Lower half: white headline 40/43px weight 650, max 448px; under it an ordered list drawn as one horizontal 2px teal line with four 24px nodes about 112px apart, 12px labels below, the first three #338e8b and the last #e0a21b; then three rows of a 36px icon square (radius 11px, white 7%) and 14px text. Put the brand mark behind at 576px wide, 5% opacity, cropped bottom right. Right: centred white card 446px wide, radius 24px, padding 32px, 1px border. Sign in: 28/35px heading, help line, email, password with a show button, 44px ink pill button, then a line linking to registration. Registration: company, name and phone side by side, work email, password with the text \"At least 8 characters\", button and a link back. Fields 44px tall, 12px radius, border at least 3:1 on white. Button lightens to #2b2b31 over 150ms. Below 1024px drop the panel, show icon and name above the card, keep 20px margins and stack all fields. No entrance motion.",
+  "checks": [
+   "Switching between sign-in and registration does not move the panel",
+   "At 390px name and phone are stacked",
+   "The last step node has a different colour and a text label",
+   "The password rule is visible before submission"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "category": "auth-screen",
+  "interactions": [
+   "form-input",
+   "hover",
+   "keyboard"
+  ],
+  "project_types": [
+   "crm",
+   "internal-tool",
+   "real-estate"
+  ],
+  "libraries": [],
+  "id": "auth-split-photo-collage-event-cards",
+  "name": "Two inset panels: brand colour with a framed photo and three overlapping event cards, form beside it",
+  "styles": [
+   "photo-led",
+   "bold-color",
+   "corporate"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "real-estate",
+   "crm-erp",
+   "hospitality",
+   "home-services"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "CRM login for a business with strong photography",
+   "showing three real moments of the workday without a screenshot"
+  ],
+  "avoid_when": "Avoid without one good photo of the real business. Do not use real customer names or amounts in the cards.",
+  "purpose": "Makes a staff login feel like the company itself and hints at the workflow: an enquiry arrives, a visit happens, the deal is paid.",
+  "anatomy": "Left panel in solid brand colour: logo with a small product pill, two-line headline, three-line text, then a framed photo aligned to the right with three cards overlapping its top left, right and bottom left edges. Each card has a round icon, a bold event and one grey detail line. Right panel: heading, help line, email, password with a text Show button, black pill button, and a sentence telling who can reset the password.",
+  "layout": "Page padding 12px, gap 12px. Panels about 786 and 617px wide, 876px tall. Photo about 531 by 465px, about 220px from the left edge of the page and about 40px from the panel right edge. Cards about 272, 202 and 241px wide. Form 400px, centred.",
+  "typography_color": "Montserrat only. Headline 42.24/46.5px 600, -1.48px, #ffffff. Panel text 17px 500 near-white. Form heading 32/35.2px 600, -1.12px, #0a0a0a. Labels 14px 600, help 16px 450 and closing note 14px 450 #6b655c. Card title 15px 600 #0a0a0a, detail 13px 450 #6b655c. Page #e8e4db, panel #a95f38, form #f7f6f2, cards #fff6ee, button #0a0a0a.",
+  "spacing": "Panels 28px radius; panel padding about 44px. Photo radius about 24px with a 6px ring of rgba(255,246,238,0.14) and shadow 0 30px 60px -28px rgba(40,14,4,0.7). Cards 17.6px radius, shadow 0 22px 44px -18px rgba(40,14,4,0.6), icon discs about 40px. Fields 11.2px radius with an inset 1px #8c877c line; button 48px pill.",
+  "motion": "Static. Buttons change colour over 150ms cubic-bezier(0.2, 0.8, 0.2, 1).",
+  "hover": "Log in button turns from #0a0a0a to the brand colour #a95f38, text to white. Show button gains a 4% black fill and darker text.",
+  "responsive": "At 390px the colour panel shrinks to 158px: logo, pill and two-line headline of about 26px. Photo, cards and text are hidden. The form panel follows after an 8px gap with 28px corners and fills the remaining height.",
+  "implementation": "Wrap photo and cards in one relative box and place cards by percentages so they keep their overlap as the panel narrows. Use clamp for the headline. Size the photo box by the remaining height with min-height: 0 so a short window crops the photo and never pushes the cards out. Hide the collage below 1024px with a media query on the picture source so phones do not download it.",
+  "customize": "Swap the photo, brand colour and three events. Keep exactly three cards on three different edges, one dark icon disc among accent discs, and the hover that turns the black button into the brand colour.",
+  "a11y_perf": "White on #a95f38 is 4.79:1, enough for text but do not lighten the panel. Treat cards as decoration (aria-hidden) or plain text, never fake notifications in a live region. Serve the photo in AVIF near 1060px for 2x screens. Give Show an aria-pressed state.",
+  "prompt": "Build a CRM login of two inset panels on a #e8e4db page with 12px padding and a 12px gap, each with 28px corners. Left panel, about 56% wide, solid terracotta #a95f38: logo with a small rounded product pill; white headline 42/46px semibold, -1.5px tracking, two lines; 17px text in three lines. In the lower part place a photo of [the real business], about 531 by 465px, aligned right, radius 24px, a 6px translucent cream ring and shadow 0 30px 60px -28px rgba(40,14,4,.7). Overlap three cream cards (#fff6ee, radius 17.6px, shadow 0 22px 44px -18px rgba(40,14,4,.6)) on the top-left, right and bottom-left edges; each has a 40px icon disc, a 15px semibold event and a 13px grey detail, using invented sample content. Right panel #f7f6f2: centred 400px form with a 32/35px heading, 16px help line, email and password fields 44px tall with 11px radius and a 1px #8c877c inset line, a text Show button, and a 48px black pill button that turns #a95f38 on hover in 150ms. End with a sentence that names who resets passwords. Below 1024px keep only logo and headline in a 158px colour panel, drop the photo and cards, and let the form panel fill the rest with an 8px gap. No entrance motion.",
+  "checks": [
+   "All three cards overlap the photo edge and stay inside the panel at 1100px width",
+   "At 390px the photo is not downloaded",
+   "Hover changes the button to the panel colour without moving it",
+   "Text on the colour panel is at least 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "category": "auth-screen",
+  "interactions": [
+   "form-input",
+   "hover",
+   "keyboard"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "internal-tool",
+   "dashboard"
+  ],
+  "libraries": [],
+  "id": "auth-split-serpentine-process-line-draws-in",
+  "name": "Split sign-in with a ten-stop serpentine process line that draws itself once",
+  "styles": [
+   "corporate",
+   "technical",
+   "soft-gradient"
+  ],
+  "animations": [
+   "draw-svg"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "manufacturing",
+   "crm-erp",
+   "travel-logistics"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "login for plant, stock or production software",
+   "a product story with eight to twelve ordered stages"
+  ],
+  "avoid_when": "Avoid when the stages have no fixed order, or when there are fewer than six; a straight line is enough then.",
+  "purpose": "Fits a long process into a narrow panel and makes the turning point, the approval step, the visual centre.",
+  "anatomy": "Inset blue panel: white app tile, name and descriptor; two-line headline; three-line text; two rows of five nodes joined by one line that runs right, bends in a half circle and returns left; each node holds a step code, with the name under the upper row and above the lower row; the two nodes at the bend are filled white, the rest are outlined. Pale wave shapes and one rule sentence close the panel. Right: heading, instruction, two fields with leading icons, button with an arrow.",
+  "layout": "Grid 1.08fr 1fr: about 748 and 692px at 1440px. Panel inset 12px, radius 28px. Nodes about 40px, about 108px apart, rows about 146px apart, bend radius about 73px. Form column 420px centred in its side.",
+  "typography_color": "One family, Instrument Sans. Headline 52/53px 600, -1.14px, #ffffff. Panel text 16/26px #e6f2fd. Codes 10px 650, step names 11.5px 400 white. Form heading 34/42.5px 600, -0.75px, #0d2a47, instruction 13px #57718c, labels 13px 500 #34506e. Button 15px 600 white on #0f6fd6. Panel vertical blue from about #166ac2 to #1464bd, waves about #4281c6.",
+  "spacing": "Panel padding about 56px. Fields about 39px tall, 10px radius, 1px border #dbe8f4; button 44px tall, 12px radius. Line about 2px.",
+  "motion": "On load the line draws once: stroke-dashoffset to 0 over 1.1s, cubic-bezier(0.23, 1, 0.32, 1). It then stays still. Field and button transitions 150ms.",
+  "hover": "No hover change measured on the main button, which looks faded and disabled while the fields are empty.",
+  "responsive": "At 390px the panel is a full-width 184px blue header (165deg #1769c4 to #1158ab) with app tile, name and a two-line headline over the waves; text and process line are hidden. The form sits directly below on white with 20px margins.",
+  "implementation": "Use one SVG path: M start H right, A arc down, H left. Set pathLength=\"1\", stroke-dasharray 1 and animate stroke-dashoffset from 1 to 0. Put nodes and labels as SVG groups or absolutely placed list items on top, with panel-coloured fill in outlined nodes so the line does not cross them. Reverse the visual order of the second row but keep document order correct.",
+  "customize": "Change hue, codes and names; four to six stops per row work. Keep the two highlighted nodes at the bend, the single continuous path and the one-time draw.",
+  "a11y_perf": "White on #0f6fd6 is 4.92:1, but a faded disabled button with white text is hard to read; keep it enabled and validate on submit. Field borders #dbe8f4 on white are 1.25:1, so use a darker line. Under reduced motion show the full line at once. Captured step codes are only 10px; raise them to 12px. Expose the steps as one ordered list.",
+  "prompt": "Build a sign-in page for production software. Grid 1.08fr 1fr on white. Left: a blue panel inset 12px with 28px corners, vertical blend #166ac2 to #1464bd and pale wave shapes at the bottom. At 56px padding place a white app tile with name and descriptor, a white headline 52/53px semibold with -1.1px tracking, and 16/26px text in #e6f2fd. Below, draw a ten-step process as one SVG path: five nodes left to right, a half-circle turn of about 73px radius at the right, five nodes back to the left. Nodes are 40px circles about 108px apart, rows 146px apart, holding 12px step codes; labels sit under the first row and above the second. Outline all nodes in white except the two at the turn, which are solid white with blue text. On load draw the path once by animating stroke-dashoffset to 0 in 1.1s with cubic-bezier(0.23, 1, 0.32, 1); show it complete under reduced motion. Right: centred 420px column with a 34/42px semibold heading, 13px instruction, two fields with leading icons, visible 13px medium labels, at least 44px tall, 10px radius and 3:1 borders, and a 44px #0f6fd6 button with an arrow. Keep the button enabled and explain missing fields after submit. At 390px reduce the panel to a 184px blue header with name and headline, hide the process, and give the form 20px margins.",
+  "checks": [
+   "The line draws once and does not loop",
+   "With reduced motion the line is complete at first paint",
+   "Screen reader order of the steps is one to ten",
+   "At 390px the process drawing is not rendered"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ }
+]

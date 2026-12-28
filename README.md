@@ -2,9 +2,11 @@
 
 ![WOCS 2026](https://img.shields.io/badge/WOCS-2026-0ea5e9?style=for-the-badge)
 
-Finds real, evidence-backed **security vulnerabilities** (frontend and backend) and **frontend bugs** in web apps you own, then writes a report with proof, severity and a concrete fix for each. It works with React/Next.js/Vue, SvelteKit/Nuxt/Remix, Node (Express/Nest/Fastify), Python (Django/Flask/FastAPI), PHP (Laravel/WordPress) and Supabase/Firebase.
+Finds real, evidence-backed **security vulnerabilities** (frontend and backend) and **frontend bugs** in web apps you own, then writes a report with proof, severity and a concrete fix for each. It works with React/Next.js/Vue, SvelteKit/Nuxt/Remix, Node (Express/Nest/Fastify), Python (Django/Flask/FastAPI), PHP (Laravel/WordPress), Ruby on Rails and Supabase/Firebase.
 
 See `SKILL-RESEARCH.md` for the 1,851 installed skill files that were surveyed and what was borrowed from each.
+
+> **Also in this repo:** [`frontend-intelligence`](frontend-intelligence/README.md), a skill that helps AI agents design and build frontends from 975 documented UI components.
 
 ## Layout
 
@@ -18,7 +20,7 @@ fullstack-audit/
 │   ├── report-template.md           report structure and writing rules
 │   ├── fixing.md                    fix-and-verify contract (only when asked to fix)
 │   └── stacks/                      framework traps + common false positives
-│       ├── nextjs-react.md  node-express.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md  sveltekit-nuxt-remix.md
+│       ├── nextjs-react.md  node-express.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md  rails.md  sveltekit-nuxt-remix.md
 ├── scripts/
 │   ├── recon.py                     stack detection, route inventory, risky-pattern hotspots (secrets redacted)
 │   └── browser_check.mjs            Playwright smoke QA at desktop + mobile: errors, overflow, a11y, headers, screenshots
