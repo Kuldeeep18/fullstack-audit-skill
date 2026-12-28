@@ -83,7 +83,36 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://localhost:3000/
 
 **Path traversal**: request a harmless file within the repository (`../package.json`), never system files.
 
-**Race conditions**: fire 10 parallel requests at a local server only (`for i in $(seq 10); do curl ... & done; wait`) and show the limit was exceeded.
+**Race conditions (TOCTOU / non-atomic updates)**: always run a sequential control first (confirming the second request is rejected), then fire a synchronized burst of 5–10 parallel requests against a **local or staging** server only and show the limit was exceeded (e.g., coupon applied twice, balance driven below zero, or quota exceeded):
+```bash
+# Node.js (Promise.all burst against localhost)
+node -e '
+const run = () => fetch("http://localhost:3000/api/coupons/redeem", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.TOKEN_A}`, "Content-Type": "application/json" },
+  body: JSON.stringify({ code: "ONCE50" }),
+}).then(async r => ({ status: r.status, body: await r.text() }));
+Promise.all(Array.from({ length: 8 }, run)).then(console.log);
+'
+
+# Python (asyncio burst against localhost)
+python3 -c '
+import asyncio, os, urllib.request
+def hit():
+    req = urllib.request.Request(
+        "http://localhost:3000/api/wallet/withdraw",
+        data=b"{\"amount\":100}",
+        headers={"Authorization": f"Bearer {os.environ[\"TOKEN_A\"]}", "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req) as r: return r.status, r.read().decode()
+    except urllib.error.HTTPError as e: return e.code, e.read().decode()
+async def main():
+    print(await asyncio.gather(*(asyncio.to_thread(hit) for _ in range(8))))
+asyncio.run(main())
+'
+```
+Distinguishing exploitable races from theoretical risks: before reporting, verify no database-layer control serializes the operation (`SELECT ... FOR UPDATE`, `UNIQUE` index / idempotency key, `CHECK (balance >= 0)`, conditional `UPDATE ... WHERE balance >= ?` checking affected rows, or `SERIALIZABLE` isolation). A non-atomic write with no security or financial gain (e.g., last-write-wins on a profile bio or view counter) is a reliability bug, not a security finding.
 
 **Never**: send destructive payloads, run against production without explicit permission, use real users' data, exfiltrate anything, or load-test.
 

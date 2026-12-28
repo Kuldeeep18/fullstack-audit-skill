@@ -57,6 +57,7 @@ Load the stack reference that matches the recon result. Each one lists traps spe
 - Supabase / Firebase / other BaaS: `references/stacks/supabase-firebase.md`
 - Python (Django, Flask, FastAPI): `references/stacks/python-web.md`
 - PHP (Laravel, WordPress, plain PHP): `references/stacks/php-laravel-wordpress.md`
+- Ruby on Rails: `references/stacks/rails.md`
 
 ## Phase 2: Split the attack surface
 

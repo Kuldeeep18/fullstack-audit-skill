@@ -1,0 +1,177 @@
+"""Ruby on Rails coverage for fullstack-audit/scripts/recon.py.
+
+Each test writes a tiny Rails app in tmp_path. Run: python -m pytest tests/
+"""
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+RECON = ROOT / "fullstack-audit" / "scripts" / "recon.py"
+
+
+def load_recon():
+    spec = importlib.util.spec_from_file_location("recon", RECON)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+recon = load_recon()
+
+
+def load_app(root: Path, rel: str, text: str):
+    """Write one file, then read the app the way recon.py's main() does."""
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    files = list(recon.walk(root))
+    return files, {p: recon.read_text(p) for p in files}
+
+
+def technologies(root: Path, gemfile: str):
+    files, texts = load_app(root, "Gemfile", gemfile)
+    return recon.detect_stack(root, files, texts)["technologies"]
+
+
+def routes(root: Path, body: str, rel: str = "config/routes.rb"):
+    """Return the routes found as a set of "METHOD /path" strings."""
+    files, texts = load_app(root, rel, f"Rails.application.routes.draw do\n{body}\nend\n")
+    found = recon.find_routes(root, files, texts)["backend"]
+    return {f"{method} {r['route']}" for r in found for method in r["methods"]}
+
+
+def hotspot_categories(root: Path, rel: str, line: str):
+    """Return the category of every hotspot hit, one entry per hit."""
+    files, texts = load_app(root, rel, line + "\n")
+    result = recon.scan_hotspots(root, files, texts, max_per_rule=30)
+    return [result["meta"][rid][0] for rid, hits in result["hits"].items() for _ in hits]
+
+
+# --- Stack detection ---
+
+def test_gemfile_with_rails_is_detected(tmp_path):
+    assert "Ruby on Rails" in technologies(tmp_path, 'gem "rails", "~> 8.0"\n')
+
+
+def test_rails_named_gem_or_comment_is_not_rails(tmp_path):
+    gemfile = '# not a rails app\ngem "rubocop-rails"\n'
+    assert "Ruby on Rails" not in technologies(tmp_path, gemfile)
+
+
+# --- Routes ---
+
+@pytest.mark.parametrize("line, expected", [
+    ('get "/health", to: "health#show"', "GET /health"),
+    ('post "login" => "sessions#create"', "POST /login"),
+    ('root "posts#index"', "GET /"),
+])
+def test_simple_route(tmp_path, line, expected):
+    assert routes(tmp_path, line) == {expected}
+
+
+def test_resources_lists_every_default_route(tmp_path):
+    assert routes(tmp_path, "resources :posts") == {
+        "GET /posts", "POST /posts", "GET /posts/new", "GET /posts/:id/edit",
+        "GET /posts/:id", "PATCH /posts/:id", "PUT /posts/:id", "DELETE /posts/:id",
+    }
+
+
+def test_resources_only(tmp_path):
+    body = "resources :posts, only: [:index, :show]"
+    assert routes(tmp_path, body) == {"GET /posts", "GET /posts/:id"}
+
+
+def test_resources_except(tmp_path):
+    body = "resources :posts, except: [:new, :edit, :update, :destroy]"
+    assert routes(tmp_path, body) == {"GET /posts", "POST /posts", "GET /posts/:id"}
+
+
+def test_singular_resource_has_no_id(tmp_path):
+    assert routes(tmp_path, "resource :profile, only: [:show]") == {"GET /profile"}
+
+
+@pytest.mark.parametrize("opening, expected", [
+    ("namespace :admin do", "GET /admin/stats"),
+    ('scope "/api" do', "GET /api/stats"),
+    ("resources :posts, only: [] do\nmember do", "GET /posts/:id/stats"),
+    ("resources :posts, only: [] do\ncollection do", "GET /posts/stats"),
+])
+def test_block_sets_the_prefix(tmp_path, opening, expected):
+    closing = "\nend" * len(opening.splitlines())
+    body = f'{opening}\nget "stats", to: "stats#show"{closing}'
+    assert routes(tmp_path, body) == {expected}
+
+
+def test_nested_resources_include_the_parent_id(tmp_path):
+    body = "resources :posts, only: [] do\n  resources :comments, only: [:index]\nend"
+    assert routes(tmp_path, body) == {"GET /posts/:post_id/comments"}
+
+
+def test_prefix_ends_with_its_block(tmp_path):
+    body = 'namespace :admin do\nend\nget "/after", to: "a#b"'
+    assert routes(tmp_path, body) == {"GET /after"}
+
+
+def test_if_block_does_not_close_the_namespace(tmp_path):
+    body = 'namespace :admin do\nif Rails.env.development?\nend\nget "stats", to: "a#b"\nend'
+    assert routes(tmp_path, body) == {"GET /admin/stats"}
+
+
+def test_route_split_over_two_lines(tmp_path):
+    assert routes(tmp_path, "resources :posts,\n  only: [:index]") == {"GET /posts"}
+
+
+def test_commented_route_is_ignored(tmp_path):
+    body = '# get "/old", to: "a#b"\nget "/new", to: "a#b" # get "/older"'
+    assert routes(tmp_path, body) == {"GET /new"}
+
+
+def test_get_outside_the_routes_file_is_ignored(tmp_path):
+    assert routes(tmp_path, 'get "/posts"', rel="spec/requests/posts_spec.rb") == set()
+
+
+# --- Hotspots ---
+
+CONTROLLER = "app/controllers/posts_controller.rb"
+HELPER = "app/helpers/posts_helper.rb"
+VIEW = "app/views/posts/show.html.erb"
+
+
+@pytest.mark.parametrize("rel, line, category", [
+    (CONTROLLER, "User.create(params[:user].permit!)", "Mass assignment"),
+    (VIEW, "<%= raw @post.body %>", "XSS"),
+    (VIEW, "<%== @post.body %>", "XSS"),
+    (VIEW, "<%= @post.body.html_safe %>", "XSS"),
+    (HELPER, "post.body.html_safe", "XSS"),
+    (CONTROLLER, "Post.find(params[:id])", "Access control (lead)"),
+    (CONTROLLER, "skip_before_action :verify_authenticity_token", "CSRF"),
+    (CONTROLLER, "skip_forgery_protection", "CSRF"),
+    (CONTROLLER, "send_file params[:path]", "Path traversal"),
+    (CONTROLLER, "Post.where(\"title = '#{params[:t]}'\")", "SQL injection"),
+])
+def test_risky_line_is_reported_once(tmp_path, rel, line, category):
+    assert hotspot_categories(tmp_path, rel, line) == [category]
+
+
+@pytest.mark.parametrize("rel, line", [
+    (CONTROLLER, "params.require(:user).permit(:name)"),
+    (VIEW, "<%= @post.body %>"),
+    (VIEW, "<%= sanitize(@post.body) %>"),
+    (CONTROLLER, "current_user.posts.find(params[:id])"),
+    (CONTROLLER, "protect_from_forgery with: :exception"),
+    (CONTROLLER, 'send_file Rails.root.join("public/a.pdf")'),
+    (CONTROLLER, 'Post.where("title = ?", params[:t])'),
+    (CONTROLLER, "Post.where(title: params[:t])"),
+])
+def test_safe_line_is_silent(tmp_path, rel, line):
+    assert hotspot_categories(tmp_path, rel, line) == []
+
+
+# --- Docs ---
+
+def test_rails_reference_exists_and_is_linked():
+    skill_dir = ROOT / "fullstack-audit"
+    assert (skill_dir / "references" / "stacks" / "rails.md").is_file()
+    assert "references/stacks/rails.md" in (skill_dir / "SKILL.md").read_text(encoding="utf-8")

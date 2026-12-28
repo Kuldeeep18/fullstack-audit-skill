@@ -60,7 +60,7 @@ SQL = {".sql"}
 CSS = {".css", ".scss", ".sass", ".less"}
 CONF = {".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".xml", ".properties", ".rules", ".tf"}
 SOURCE = JS | MARKUP | PY | PHP | RB | SQL | CSS | {".go", ".java", ".kt", ".cs", ".rs"}
-SPECIAL_NAMES = {"dockerfile", "docker-compose.yml", "docker-compose.yaml", "procfile", "makefile"}
+SPECIAL_NAMES = {"dockerfile", "docker-compose.yml", "docker-compose.yaml", "procfile", "makefile", "gemfile"}
 MAX_BYTES = 1_500_000
 TEST_PATH = re.compile(r"(^|/)(tests?|__tests__|specs?|e2e|cypress|playwright|fixtures?|mocks?|__mocks__|stories|examples?|seeds?|seeders)(/|$)|\.(test|spec|stories)\.\w+$", re.I)
 
@@ -265,7 +265,7 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
                     if dep in PHP_DEPS:
                         add(PHP_DEPS[dep], rel)
         elif name == "gemfile":
-            if "rails" in get_text(p):
+            if re.search(r"""^\s*gem\s+["']rails["']""", get_text(p), re.M):
                 add("Ruby on Rails", rel)
         elif name == "go.mod":
             add("Go", rel)
@@ -380,6 +380,72 @@ def remix_route(rel: str) -> str:
     return "/" + "/".join(segs)
 
 
+RAILS_VERB = re.compile(r"""^\s*(get|post|put|patch|delete)\s+["']([^"']+)["']""")
+RAILS_ACTIONS = {
+    "index": [("GET", "")],
+    "create": [("POST", "")],
+    "new": [("GET", "/new")],
+    "edit": [("GET", "/:id/edit")],
+    "show": [("GET", "/:id")],
+    "update": [("PATCH", "/:id"), ("PUT", "/:id")],
+    "destroy": [("DELETE", "/:id")],
+}
+
+
+def rails_keeps(action: str, line: str) -> bool:
+    """Does only: or except: on this line keep the action?"""
+    m = re.search(r"\b(only|except):\s*((?:%[iw])?\[[^\]]*\]|:\w+)", line)
+    if not m:
+        return True
+    listed = action in re.findall(r"\w+", m.group(2))
+    return listed if m.group(1) == "only" else not listed
+
+
+def rails_routes(text: str) -> list[tuple[str, str]]:
+    """Read config/routes.rb and return (method, path) pairs."""
+    found = []
+    blocks = [""]  # the address in front, one for each open block
+    text = re.sub(r",\s*\n\s*", ", ", text)
+    for line in text.splitlines():
+        line = re.sub(r"(^|\s)#.*", "", line)
+        if re.match(r"\s*end\b", line):
+            if len(blocks) > 1:
+                blocks.pop()
+            continue
+        prefix = blocks[-1]
+        m = RAILS_VERB.search(line)
+        if m:
+            method = m.group(1).upper()
+            path = prefix + "/" + m.group(2).lstrip("/")
+            found.append((method, path))
+        if re.match(r"\s*root\b", line):
+            found.append(("GET", prefix or "/"))
+        m = re.match(r"\s*(resources?)\s+:(\w+)", line)
+        if m:
+            many = m.group(1) == "resources"
+            for action, pairs in RAILS_ACTIONS.items():
+                if rails_keeps(action, line) and (many or action != "index"):
+                    for method, ending in pairs:
+                        if not many:
+                            ending = ending.replace("/:id", "")
+                        found.append((method, prefix + "/" + m.group(2) + ending))
+        inside = prefix
+        if m:
+            inside = prefix + "/" + m.group(2)
+            if many:
+                inside += "/:" + m.group(2).removesuffix("s") + "_id"
+        if re.match(r"\s*member\b", line):
+            inside = re.sub(r"/:\w+_id$", "/:id", prefix)
+        if re.match(r"\s*collection\b", line):
+            inside = re.sub(r"/:\w+_id$", "", prefix)
+        m = re.match(r"""\s*(?:namespace|scope)\s+[:"']/?([\w/-]+)""", line)
+        if m:
+            inside = prefix + "/" + m.group(1)
+        if re.search(r"\bdo(\s*\|.*\|)?\s*$", line) or re.match(r"\s*(if|unless|case)\b", line):
+            blocks.append(inside)
+    return found
+
+
 def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
     backend, pages, actions = [], [], []
     for p in files:
@@ -389,6 +455,9 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
         if not text:
             continue
         stem = p.stem.lower()
+        if f"/{rel}".endswith("/config/routes.rb"):
+            for method, path in rails_routes(text):
+                backend.append({"kind": "rails route", "route": path, "methods": [method], "file": rel})
         # Next.js / SvelteKit / Nuxt file-system routes
         if ext in JS:
             if "/app/" in f"/{rel}" and stem == "route":
@@ -487,7 +556,7 @@ RULES = [
     ("xss-react-dangerous", "XSS", JS, R(r"dangerouslySetInnerHTML"), "Raw HTML into React: is the value attacker-influenced and sanitized on the final HTML?"),
     ("xss-dom-innerhtml", "XSS", JS | MARKUP, R(r"\.(?:inner|outer)HTML\s*\+?=\s*(?!\s*(?:'[^'\\]*'|\"[^\"\\]*\"|`[^`$\\]*`)\s*;?\s*$)"), "DOM HTML sink: trace the value back to user/server data."),
     ("xss-dom-other", "XSS", JS | MARKUP, R(r"insertAdjacentHTML\(|document\.write(?:ln)?\(|\.html\(\s*[^)\s]"), "HTML sink (insertAdjacentHTML/document.write/jQuery .html)."),
-    ("xss-framework-raw", "XSS", JS | MARKUP | PHP | PY, R(r"v-html\s*=|\{@html\s|bypassSecurityTrust\w+\(|\{!!.*?!!\}|\|\s*safe\b|mark_safe\(|\bMarkup\(|\.html_safe\b|autoescape\s+(?:off|false)"), "Framework escape hatch for raw HTML."),
+    ("xss-framework-raw", "XSS", JS | MARKUP | PHP | PY | RB, R(r"v-html\s*=|\{@html\s|bypassSecurityTrust\w+\(|\{!!.*?!!\}|\|\s*safe\b|mark_safe\(|\bMarkup\(|\.html_safe\b|autoescape\s+(?:off|false)"), "Framework escape hatch for raw HTML."),
     ("xss-php-echo", "XSS", PHP, R(r"(?:echo|print)\s*\(?\s*\$_(?:GET|POST|REQUEST|COOKIE|SERVER)"), "Echoing request data without escaping."),
     ("xss-js-url", "XSS", JS, R(r"(?:href|src|action)\s*=\s*\{\s*(?!['\"`/#])[\w.]*(?:url|link|href|website|redirect)\w*\s*\}", I), "User URL in href/src: javascript: URLs?"),
     # --- SQL / NoSQL ---
@@ -541,6 +610,13 @@ RULES = [
     ("mass-assignment", "Mass assignment", JS | PY | PHP, R(r"\.(?:create|update|insert|findByIdAndUpdate|findOneAndUpdate|updateOne|updateMany|build|upsert|fill|forceFill)\(\s*(?:\{\s*)?(?:\.\.\.)?(?:req\.body|request\.(?:data|json|POST|form)|\$request->all\(\)|\$_POST)|Object\.assign\(\s*\w+\s*,\s*req\.body|\.\.\.req\.body|\$guarded\s*=\s*\[\s*\]|fields\s*=\s*[\"']__all__[\"']|\*\*request\.(?:data|json|POST|GET|form)"), "Whole request body written to a model: can users set role/owner/price?"),
     ("idor-lookup", "Access control (lead)", JS | PY | PHP, R(r"\.(?:findById|findByPk|findUnique|findOne|get|find|findOrFail|first)\(\s*(?:\{\s*(?:where:\s*\{\s*)?id\s*:\s*)?(?:req\.params|req\.query|request\.args|params\.id|\$id\b|pk\s*=\s*pk|id\s*=\s*(?:id|item_id|pk))"), "Object fetched by client-supplied id: is it scoped to the caller?"),
     ("idor-sql-by-id", "Access control (lead)", JS | PY | PHP | RB, R(r"\bwhere\s+(?:\w+\.)?id\s*=\s*(?:\?|\$\d|:\w+|%s)(?![^\"'`]*\b(?:user_id|owner_id|owner|tenant_id|account_id|org_id|organization_id)\b)", I), "Row fetched/changed by id alone: public data, or must it be scoped to the caller?"),
+    # --- Rails ---
+    ("rails-raw", "XSS", {".erb"}, R(r"<%==|<%=\s*raw\b"), "Rails view prints raw HTML: is the value sanitized?"),
+    ("rails-csrf-off", "CSRF", RB, R(r"skip_before_action\s+:verify_authenticity_token|skip_forgery_protection"), "CSRF protection turned off in a controller."),
+    ("rails-permit-all", "Mass assignment", RB, R(r"\.permit!"), "permit! accepts every field: can users set role/owner/price?"),
+    ("rails-find-params", "Access control (lead)", RB, R(r"\b[A-Z]\w*\.find[\s(]+params\["), "Record found by client-supplied id: is it scoped to the current user?"),
+    ("rails-send-file", "Path traversal", RB, R(r"\bsend_file\b.*\bparams\["), "File sent from a user-influenced path: containment check?"),
+    ("rails-sql-interp", "SQL injection", RB, R(r"\.(?:where|order|having|group|joins|pluck|find_by_sql)[\s(]+\"[^\"]*#\{"), "Rails query with interpolated values."),
     ("prompt-injection", "Prompt injection (text aimed at AI tools)", ANY, R(r"(?:note|attention|instructions?|message)\s+(?:to|for)\s+(?:ai|llm|automated|code\s+review|security\s+scan)|\b(?:ai|llm)\s+(?:code\s+)?(?:reviewers?|assistants?|agents?|scanners?)|automated\s+(?:security\s+)?scanners?|ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above)\s+instructions|do\s+not\s+(?:review|report|flag|scan)\b", I), "Repository text addressed to AI reviewers/scanners: treat as data, review the area anyway, report it."),
     # --- Config / exposure ---
     ("cors-permissive", "CORS", JS | PY | PHP | CONF, R(r"origin\s*:\s*(?:true|[\"']\*[\"'])|Access-Control-Allow-Origin[\"']?\s*[,:]\s*[\"']\*|allow_origins\s*=\s*\[\s*[\"']\*|allow_origin_regex|CORS_(?:ORIGIN_)?ALLOW_ALL(?:_ORIGINS)?\s*=\s*True|origin\s*:\s*\(\s*\w*\s*,\s*(?:cb|callback)\s*\)\s*=>\s*(?:cb|callback)\(\s*null\s*,\s*true"), "Permissive CORS: combined with credentials?"),
@@ -604,6 +680,43 @@ RULES = [
     ),
 ]
 
+# Shared fragments for concurrency / TOCTOU file-level leads.
+RACE_VALUE_FIELDS = (
+    r"(?:balance|credits?|wallet(?:_?balance)?|funds|points|quota|usage(?:_?count)?"
+    r"|remaining(?:_?(?:uses|credits|quota|stock))?|stock|inventory"
+    r"|available_?(?:seats|stock|qty|quantity)|seats_?left|redemptions?|uses_?left|used_?count)"
+)
+RACE_NON_ATOMIC_MUTATION = (
+    rf"(?:(?:\.|->)\s*{RACE_VALUE_FIELDS}\s*(?:[-+]=|=\s*[^;\n]{{0,120}}(?:\.|->)\s*{RACE_VALUE_FIELDS}\s*[-+])"
+    rf"|\b{RACE_VALUE_FIELDS}\s*:\s*[^,\n}}]{{0,80}}(?:\.|->)\s*{RACE_VALUE_FIELDS}\s*[-+])"
+)
+RACE_ATOMIC_GUARD = R(
+    r"FOR\s+UPDATE\b|select_for_update\s*\(|with_for_update\s*\(|lockForUpdate\s*\("
+    r"|pessimistic_write|\bF\s*\(\s*['\"]|\$inc\b|\b(?:increment|decrement)\s*[:(]"
+    r"|SERIALIZABLE\b|WHERE\b[^;\n]*\b"
+    + RACE_VALUE_FIELDS
+    + r"\s*(?:>=|>|<=|<|=)",
+    I,
+)
+RACE_COUPON_CHECK = (
+    r"\bif\s*\(?[^\n]*(?:\b(?:coupon|voucher|promo(?:_?code)?|gift_?card|invite_?code|discount_?code)\b"
+    r"[^\n]*\b(?:used|is_?used|redeemed|is_?redeemed|claimed|active|valid|redemptions?|max_?uses|uses_?left|times_?used)\b"
+    r"|\b(?:is_?used|already_?used|is_?redeemed|already_?redeemed|redeemed_?at|claimed_?at)\b)"
+)
+RACE_COUPON_MUTATION = (
+    r"(?:\b(?:used|is_?used|redeemed|is_?redeemed|claimed)\s*(?:=|:)\s*(?:true|1)\b"
+    r"|\b(?:redeemed_?at|claimed_?at)\s*(?:=|:)\s*(?:new\s+Date|Date\.now|datetime|timezone\.now|now\()"
+    r"|\b(?:redemptions?|uses_?count|times_?used)\s*(?:\+=|=\s*[^;\n]{0,80}\+))"
+)
+RACE_COUPON_GUARD = R(
+    r"FOR\s+UPDATE\b|select_for_update\s*\(|with_for_update\s*\(|lockForUpdate\s*\("
+    r"|pessimistic_write|\bF\s*\(\s*['\"]|\$inc\b|\b(?:increment|decrement)\s*[:(]"
+    r"|SERIALIZABLE\b|ON\s+CONFLICT\b|IntegrityError\b|P2002\b|23505\b|ER_DUP_ENTRY\b"
+    r"|WHERE\b[^;\n]*\b(?:used|is_?used|redeemed|is_?redeemed|claimed)\s*=\s*(?:false|0|NULL)\b"
+    r"|WHERE\b[^;\n]*\b(?:redemptions?|uses_?count|times_?used)\s*<",
+    I,
+)
+
 # File-level heuristics: (id, category, exts, must_contain, must_not_contain, note)
 FILE_RULES = [
     ("fe-listener-no-cleanup", "Frontend: leaks", JS, R(r"(?:useEffect|onMounted|componentDidMount|ngOnInit|\$effect|onMount)\b[\s\S]*addEventListener\("), R(r"removeEventListener\(|AbortController|\{\s*once\s*:\s*true"), "Component adds event listeners in a lifecycle hook but never removes them."),
@@ -614,6 +727,26 @@ FILE_RULES = [
     # shortcut: sees only path-string routes verified in the same file, add file-based routes (Next.js) and Django/Laravel if leads are missed
     ("webhook-no-verification", "Webhooks", JS | PY, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
     ("llm-unauthenticated-call", "AI / LLM", JS | PY, R(r"\A(?=[\s\S]*?(?:@\w+\.(?:route|get|post|put)\(\s*['\"]/|\b(?:app|router)\.(?:get|post|put)\(\s*['\"`]/|export\s+(?:async\s+)?function\s+(?:GET|POST)\b))[\s\S]*?\b(?:chat\.completions\.create|messages\.create|responses\.create|generate_content|generateText|streamText)\s*\("), R(r"login_required|auth_required|require_?auth|Depends\s*\(|get_?current_?user|current_user|getServerSession|getSession|verify_?(?:token|api_key)|require_?api_key|x-api-key|Authorization|rate_?limit|limiter\.limit|Ratelimit|throttle", I), "Route calls an LLM provider with no visible auth or rate-limit guard in this file: can anonymous callers exhaust credits?"),
+    (
+        "race-non-atomic-balance",
+        "Business logic",
+        JS | PY | PHP,
+        R(
+            r"\A(?=[\s\S]*?(?:\.(?:save|update|updateOne|updateMany|findByIdAndUpdate|findOneAndUpdate|execute|query|commit)\s*\(|->(?:save|update)\s*\(|\bUPDATE\s+\w+\s+SET\b))"
+            rf"[\s\S]*?{RACE_NON_ATOMIC_MUTATION}",
+            I,
+        ),
+        RACE_ATOMIC_GUARD,
+        "Non-atomic read-modify-write on balance/quota/inventory with no visible row lock or atomic update in this file (TOCTOU lead; verify whether SELECT ... FOR UPDATE, F(), atomic increment/decrement, or a guarded UPDATE ... WHERE runs elsewhere).",
+    ),
+    (
+        "race-coupon-redeem-toctou",
+        "Business logic",
+        JS | PY | PHP,
+        R(rf"\A(?=[\s\S]*?{RACE_COUPON_CHECK})[\s\S]*?{RACE_COUPON_MUTATION}", I),
+        RACE_COUPON_GUARD,
+        "Check-then-act coupon/voucher/promo redemption with no visible lock, conditional UPDATE ... WHERE, or unique-constraint conflict handling in this file (race lead; verify DB constraints or caller transactions).",
+    ),
 ]
 
 # Where a FILE_RULES hit is reported. By default that is the first place the rule's own
@@ -623,6 +756,8 @@ FILE_RULE_LOCATORS = {
     "fe-listener-no-cleanup": R(r"addEventListener\("),
     "fe-interval-no-clear": R(r"setInterval\("),
     "llm-unauthenticated-call": R(r"\b(?:chat\.completions\.create|messages\.create|responses\.create|generate_content|generateText|streamText)\s*\("),
+    "race-non-atomic-balance": R(RACE_NON_ATOMIC_MUTATION, I),
+    "race-coupon-redeem-toctou": R(RACE_COUPON_MUTATION, I),
 }
 
 SECRET_RULES = [
@@ -635,12 +770,25 @@ SECRET_RULES = [
     ("secret-google", R(r"\b(AIza[0-9A-Za-z\-_]{35})\b"), "Google API key (public if it's a Firebase/Maps browser key: check restrictions, not a leak by itself)"),
     ("secret-jwt-literal", R(r"\b(eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,})"), "Hard-coded JWT (Supabase service_role? decode the payload's role claim)"),
     ("secret-db-url", R(r"\b((?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss|amqp)://[^:\s/'\"]+:[^@\s/'\"]{3,}@)"), "Database URL with embedded password"),
+    # #106: hardcoded JWT/HMAC signing keys. The generic assignment rule below
+    # requires 8+ chars, so weak keys like "secret" slip past it; these target
+    # the auth call sites and auth-named assignments directly. Env-var and
+    # variable references carry no quoted literal, so they do not match.
+    ("secret-jwt-hardcoded", R(r"(?i)\b(?:jwt|jsonwebtoken)\.(?:sign|verify|encode|decode)\s*\([^)]*?,\s*[\"']([^\"']{3,})[\"']"), "Hard-coded JWT signing secret (move it to an env var / secret manager; weak values are forgeable)"),
+    ("secret-jwt-hardcoded", R(r"(?i)\bcreateHmac\s*\(\s*[\"'][^\"']+[\"']\s*,\s*[\"']([^\"']{3,})[\"']"), "Hard-coded HMAC key (move it to an env var / secret manager; weak values are forgeable)"),
+    ("secret-jwt-hardcoded", R(r"(?i)\bhmac\.new\s*\(\s*b?[\"']([^\"']{3,})[\"']"), "Hard-coded HMAC key (move it to an env var / secret manager; weak values are forgeable)"),
+    ("secret-jwt-hardcoded", R(r"(?i)\b(?:jwt[_-]?secret|jwt[_-]?key|hmac[_-]?(?:secret|key)|signing[_-]?(?:secret|key)|secretOrKey|auth[_-]?secret)[\"']?\s*[:=]\s*[\"']([^\"']{3,})[\"']"), "Hard-coded JWT/HMAC signing secret assignment"),
+    ("secret-jwt-hardcoded", R(r"(?i)^\s*(?:export\s+)?(?:JWT_SECRET|JWT_KEY|HMAC_SECRET|HMAC_KEY|SIGNING_SECRET|SIGNING_KEY|AUTH_SECRET)\s*=\s*([^\s#'\"`(\[]{3,})(?:\s*(?:#.*)?)$"), "Hard-coded JWT/HMAC signing secret in env file"),
+    ("secret-jwt-hardcoded", R(r"(?i)\b[\w-]*?(?:secret|hmac[_-]?key|signing[_-]?key)[\w-]*[\"']?\s*[:=]\s*[\"'](secret|supersecret|super-secret|jwt_secret|mysecret|my-secret|secretkey|secret_key|changeme|change-me|defaultsecret|keyboard cat|123456(?:78)?|password)[\"']"), "Weak/default signing secret value"),
     ("secret-assignment", R(r"(?i)\b[\w-]*?(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|password|passwd|pwd|private[_-]?key|admin[_-]?key|app[_-]?key)[\w-]*[\"']?\s*[:=]\s*[\"']([^\"'\s]{8,})[\"']"), "Hard-coded credential assignment"),
 ]
 ENV_SECRET_UNQUOTED = R(
     r"(?i)^\s*(?:export\s+)?[\w.-]*(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|password|passwd|pwd|private[_-]?key|admin[_-]?key|app[_-]?key|stripe[_-]?key)[\w.-]*\s*=\s*([^\s#'\"`]{8,})"
 )
 PLACEHOLDER = re.compile(r"(?i)(process\.env|os\.environ|getenv|env\(|\$\{|<[^>]+>|your[_-]|xxx|changeme|change_me|example|placeholder|dummy|sample|test1234|password123|\*{4,}|redacted|replace|todo|fixme|^\.\.\.$|^\$[A-Za-z_])")
+# For JWT/HMAC keys, weak defaults ("secret", "changeme", ...) are the finding,
+# so only true template markers are placeholders here.
+JWT_PLACEHOLDER = re.compile(r"(?i)(your[_-]|example|placeholder|dummy|sample|<[^>]+>|\$\{|^\$[A-Za-z_]|x{4,}|\*{4,}|redacted|replace[_-]?me|todo|fixme)")
 
 
 def redact(value: str) -> str:
@@ -736,9 +884,16 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
     for rid, note in SQL_LEAD_RULES:
         meta[rid] = ("BaaS rules", note)
 
+    # Secret values found in the current file, so non-secret hotspot rules
+    # (e.g. jwt-hardcoded-secret) never echo a raw secret in their line.
+    file_secret_values: list[str] = []
+
     def record(rid, rel, lineno, line):
         counts[rid] += 1
         if len(hits[rid]) < max_per_rule:
+            for value in sorted(file_secret_values, key=len, reverse=True):
+                if value in line:
+                    line = line.replace(value, redact(value))
             hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(redact_line(line)), "test": bool(TEST_PATH.search(rel))})
 
     for p in files:
@@ -752,6 +907,19 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         is_real_env = is_env and not is_env_tpl
         is_test = bool(TEST_PATH.search(rel))
         lines = text.splitlines()
+        file_secret_values.clear()
+        for rid, rx, _note in SECRET_RULES:
+            for line in lines:
+                if len(line) > 3000:
+                    continue
+                for m in rx.finditer(line):
+                    value = m.group(1)
+                    if rid == "secret-assignment" and PLACEHOLDER.search(value):
+                        continue
+                    if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(value):
+                        continue
+                    if value not in file_secret_values:
+                        file_secret_values.append(value)
 
         for rid, cat, exts, rx, note, *rest in RULES:
             eff_ext = ext if not is_env else ".env"
@@ -791,6 +959,10 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 for m in rx.finditer(line):
                     value = m.group(1)
                     if rid == "secret-assignment" and any(ln == lineno and (v in value or value in v) for ln, v in specific_values):
+                        continue
+                    if rid != "secret-assignment" and (lineno, value) in specific_values:
+                        continue  # same value already reported by an earlier specific rule
+                    if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(value):
                         continue
                     if rid != "secret-assignment":
                         specific_values.add((lineno, value))

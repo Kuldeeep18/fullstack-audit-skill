@@ -14,7 +14,7 @@ Use this as a map of where to look, not as a list to tick. For each class: where
 9. Secrets and sensitive data exposure
 10. Misconfiguration (CORS, debug, headers, cookies)
 11. Deserialization, XXE, prototype pollution
-12. Business logic and race conditions
+12. Concurrency, races, and business logic
 13. Webhooks and third-party callbacks
 14. Abuse limits (brute force, SMS/email pumping, expensive endpoints)
 15. Dependencies and supply chain
@@ -132,14 +132,24 @@ Any server-side fetch whose URL or host the user influences: URL previews, image
 - XML parsers with external entities enabled on uploaded or posted XML (`libxmljs` with `noent`, `lxml` with `resolve_entities=True`, older PHP `libxml_disable_entity_loader` absent).
 - Prototype pollution: recursive merge or `set` with user-controlled keys (`__proto__`, `constructor.prototype`) into shared objects, then a gadget (auth check reading `user.isAdmin`, template options). Real only with a gadget you can name.
 
-## 12. Business logic and race conditions
-**CWE-840, 362, 841**
+## 12. Concurrency, races, and business logic
+**CWE-362** (race condition), **CWE-367** (TOCTOU), **CWE-840** (business logic), **CWE-841** (workflow bypass)
 
-- Prices, totals, discounts, quantities or currency taken from the client. Negative or zero quantities, huge quantities, fractional cents.
-- Coupons or gift cards redeemable twice; free trial reset by re-signing up; referral self-credit.
-- Check-then-act without a transaction or row lock: withdrawals, inventory, voting, unique-username claims, "one per user" limits. Prove with parallel requests only on localhost.
-- Workflow skipping: calling step 3 (confirm order) without step 2 (payment).
-- Status transitions the user shouldn't trigger (`status: "paid"` in an update body).
+Where it hides:
+- **Non-atomic balance, credit, wallet, and inventory updates:** reading a row (`SELECT balance`), checking `if (balance >= amount)`, and writing back a computed value (`account.balance -= amount; account.save()` or `UPDATE accounts SET balance = ?`) outside a transaction or without a row lock / conditional `WHERE balance >= amount`. Concurrent requests pass the check with the same stale balance and double-spend.
+- **Single-use coupons, vouchers, gift cards, and promo codes:** checking `if (!coupon.used)` or `redemptions < maxUses` and then marking `used = true` / incrementing `redemptions` in a separate write without a database `UNIQUE` constraint, `SELECT ... FOR UPDATE`, or conditional `UPDATE coupons SET used = true WHERE code = ? AND used = false`.
+- **Usage-limit, quota, and seat-cap bypasses:** checking `COUNT(*) < limit` (free-tier projects, API keys, team seats, referrals, votes, trial claims) before inserting without a lock, serializable transaction, or database-enforced constraint.
+- **Client-trusted financial inputs and workflow skipping:** prices, totals, discounts, quantities or currency taken from the client; negative, zero, huge, or fractional-cent quantities; calling step 3 (confirm order) without step 2 (payment); user-supplied status transitions (`status: "paid"` in an update body).
+
+Real when: two or more concurrent requests pass the same precondition and both mutate state (negative balance, duplicate coupon redemption, quota exceeded), or a caller manipulates prices/workflow steps, and you can cite the read, check, and non-atomic write lines with no serializing control between them.
+
+Kills it (check before reporting):
+- **Pessimistic row locks in a transaction:** `SELECT ... FOR UPDATE`, Django `select_for_update()` inside `transaction.atomic()`, SQLAlchemy `with_for_update()`, Laravel `lockForUpdate()`, TypeORM `pessimistic_write`.
+- **Atomic conditional updates:** `UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance >= $1` (verifying affected row count), Django `F('balance') - amount` combined with `balance__gte=amount` (or DB `CHECK (balance >= 0)`), Prisma `{ decrement: amount }` / MongoDB `$inc` with a conditional filter (`findOneAndUpdate({ _id, balance: { $gte: amount } }, { $inc: { balance: -amount } })`), Redis `DECRBY` / Lua script.
+- **Database constraints and idempotency keys:** `UNIQUE(user_id, coupon_id)` / `ON CONFLICT DO NOTHING` or a unique idempotency key rejecting duplicate writes.
+- **`SERIALIZABLE` isolation** with retry handling on serialization conflicts.
+
+Prove it safely (localhost or staging only): first run two sequential requests to confirm the second is rejected (control), then fire 5–10 parallel requests (`Promise.all` in Node.js or `asyncio.gather` in Python — see `verification-and-severity.md` §4) and show multiple successes or a balance/quota violation. Never race-test production.
 
 ## 13. Webhooks and third-party callbacks
 **CWE-345, 347**
