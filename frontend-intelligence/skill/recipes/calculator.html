@@ -1,0 +1,282 @@
+<!doctype html>
+<!--
+  Repayment calculator: inputs on the left, an answer with its working on the right.
+
+  Hard part
+  - Slider and text box share one state value. The box may hold numbers between slider steps. It is checked while
+    typing but only corrected on blur, so nobody fights the field while they type "1" on the way to "12000".
+  - Money is counted in whole pence through a real month-by-month schedule. The last payment absorbs the rounding,
+    so the ledger lines always add up. A 0% rate has its own branch, because the usual formula divides by zero.
+  - The visible numbers change on every keystroke but are not live. One hidden status line speaks 800ms after the
+    last change, so a drag is announced once. (<output> is live by default, hence aria-live="off" on it.)
+
+  Change when adapting: the limits (min, max, step on each range input), START, the currency and locale, the
+  presets. parse() expects a decimal point; swap it for locales that write a decimal comma.
+  React: keep { amount, months, rate } in state, derive the result with useMemo(repay), debounce only the status text.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment loan calculator</title>
+<style>
+  :root {
+    --page: #e3ebe2; --surface: #fff; --text: #14291f; --muted: #51645a; --border: #7b9084; --track: #b7c6bb;
+    --accent: #1c6a49; --field: #12382a; --field-inset: #0c2b20; --on-field: #f1f7ee; --on-field-muted: #b4cbbd;
+    --interest: #f4b63f; --danger: #a8271b; --radius: 24px;
+    --display: Charter, "Bitstream Charter", Cambria, "Noto Serif", serif;
+    --ui: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--page); color: var(--text); font: 16px/1.5 var(--ui); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--interest); outline-offset: 2px; box-shadow: 0 0 0 2px var(--text); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  main { max-width: 1200px; margin: auto; padding: 56px 24px 72px; }
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 32px; }
+  h1 { font: 600 clamp(34px, 4.6vw, 56px)/1.05 var(--display); letter-spacing: -.02em; max-width: 15ch; }
+  .intro p { max-width: 46ch; margin-top: 14px; color: var(--muted); }
+  .tunnel { width: 300px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; }
+
+  .card { display: grid; grid-template-columns: 52fr 48fr; border-radius: var(--radius); overflow: hidden;
+    background: var(--surface); box-shadow: 0 24px 60px -28px rgb(12 43 32 / .55); }
+  .inputs { padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
+  .row label { font-weight: 600; }
+  .hint { font-size: 14px; color: var(--muted); }
+  .hint.bad { color: var(--danger); font-weight: 600; }
+  .box { grid-row: span 2; display: flex; align-items: center; gap: 6px; width: 168px; height: 52px; padding: 0 14px;
+    border: 1px solid var(--border); border-radius: 12px; }
+  .box:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .box:has([aria-invalid="true"]) { border-color: var(--danger); outline-color: var(--danger); }
+  .box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; box-shadow: none; background: none;
+    font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .box span { color: var(--muted); }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+  .presets button, .reset { min-height: 44px; padding: 0 16px; border-radius: 99px; background: none; cursor: pointer;
+    border: 1px solid var(--border); font-size: 14px; transition: background-color .15s ease-out; }
+  .presets button:hover { background: var(--page); }
+
+  /* The track is the input's own background, so one rule covers every engine. --p is the position from 0 to 1. */
+  input[type="range"] { --thumb: 28px; grid-column: 1 / -1; width: 100%; height: 44px; appearance: none; cursor: pointer;
+    background: linear-gradient(to right, var(--accent) calc(var(--p, 0) * (100% - var(--thumb)) + var(--thumb) / 2),
+      var(--track) 0) center / 100% 6px no-repeat; }
+  input[type="range"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; box-shadow: none; border-radius: 12px; }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: var(--thumb);
+    border-radius: 50%; background: var(--surface); border: 7px solid var(--accent); }
+  input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb);
+    border-radius: 50%; background: var(--surface); border: 7px solid var(--accent); }
+
+  .result { background: var(--field); color: var(--on-field); padding: 32px; display: flex; flex-direction: column; }
+  .result header { display: flex; justify-content: space-between; align-items: center; }
+  h2 { font-size: 16px; font-weight: 600; }
+  .reset { border-color: var(--on-field-muted); }
+  .reset:hover { background: rgb(255 255 255 / .1); }
+  .total { font: 600 clamp(46px, 5.4vw, 68px)/1.1 var(--display); letter-spacing: -.02em; margin: 12px 0 24px;
+    font-variant-numeric: lining-nums tabular-nums; }
+  .total small { display: inline-block; font: 400 17px var(--ui); letter-spacing: 0; color: var(--on-field-muted); }
+  .bar { display: flex; gap: 3px; height: 18px; }
+  .bar i { background: var(--on-field); border-radius: 4px; flex: var(--share) 0 0; }
+  .bar i + i { background: var(--interest); }
+  .share { margin: 10px 0 20px; font-size: 14px; color: var(--on-field-muted); }
+  dl { background: var(--field-inset); border-radius: 16px; padding: 4px 18px; }
+  dl div { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px; }
+  dl div + div { border-top: 1px solid rgb(255 255 255 / .15); }
+  dt::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 3px;
+    background: var(--swatch, transparent); }
+  dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .working { margin-top: 16px; font-size: 14px; color: var(--on-field-muted); }
+  .note { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 75ch; }
+  .pinned { display: none; }
+
+  @media (max-width: 860px) {
+    html { scroll-padding-bottom: 76px; } /* a focused field never ends up behind the pinned bar */
+    main { padding: 32px 16px 48px; }
+    .tunnel { display: none; }
+    .card { grid-template-columns: minmax(0, 1fr); }
+    .inputs, .result { padding: 24px 20px; }
+    .box { width: 152px; }
+    .result { scroll-margin-top: 12px; }
+    .pinned:not([hidden]) { display: flex; justify-content: space-between; align-items: center; position: fixed; z-index: 1;
+      inset: auto 0 0; min-height: 60px; border-top: 2px solid var(--interest); padding: 8px 20px; background: var(--field); color: var(--on-field);
+      text-decoration: none; }
+    .pinned span + span { text-decoration: underline; text-underline-offset: 3px; }
+    .pinned strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <div>
+      <h1>What would the new polytunnel cost a month?</h1>
+      <p>For growers borrowing from a shared equipment fund. Move a slider or type a figure to see the working.</p>
+    </div>
+    <svg class="tunnel" viewBox="0 20 300 90" aria-hidden="true">
+      <path d="M2 108V70a48 48 0 0 1 96 0v38M34 108V66h32v42M90 22a48 48 0 0 1 48 48v38M130 22a48 48 0 0 1 48 48v38M170 22a48 48 0 0 1 48 48v38M210 22a48 48 0 0 1 48 48v38M250 22a48 48 0 0 1 48 48v38M50 22h200M98 70h200M2 108h296"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <form class="inputs" id="loan" aria-label="Loan details">
+      <div class="row">
+        <label for="amount-box">Amount to borrow</label>
+        <div class="box"><span aria-hidden="true">£</span>
+          <input id="amount-box" inputmode="decimal" autocomplete="off" aria-describedby="amount-hint" value="22,000"></div>
+        <p class="hint" id="amount-hint"></p>
+        <input type="range" name="amount" min="1000" max="60000" step="500" value="22000" aria-label="Amount to borrow">
+        <div class="presets" role="group" aria-label="Fill in a typical price">
+          <button type="button" data-amount="8000">Polytunnel £8,000</button>
+          <button type="button" data-amount="22000">Cold store £22,000</button>
+          <button type="button" data-amount="35000">Used tractor £35,000</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="months-box">Time to repay</label>
+        <div class="box"><input id="months-box" inputmode="numeric" autocomplete="off" aria-describedby="months-hint" value="60">
+          <span aria-hidden="true">months</span></div>
+        <p class="hint" id="months-hint"></p>
+        <input type="range" name="months" min="6" max="120" step="6" value="60" aria-label="Time to repay">
+      </div>
+      <div class="row">
+        <label for="rate-box">Yearly interest rate</label>
+        <div class="box"><input id="rate-box" inputmode="decimal" autocomplete="off" aria-describedby="rate-hint" value="6.9">
+          <span aria-hidden="true">%</span></div>
+        <p class="hint" id="rate-hint"></p>
+        <input type="range" name="rate" min="0" max="18" step="0.1" value="6.9" aria-label="Yearly interest rate">
+      </div>
+    </form>
+
+    <section class="result" id="result" aria-labelledby="result-title">
+      <header><h2 id="result-title">You would repay</h2><button class="reset" type="button">Reset</button></header>
+      <p class="total"><output data-out="payment" aria-live="off">£434.59</output> <small>a month</small></p>
+      <div class="bar" aria-hidden="true"><i></i><i></i></div>
+      <p class="share" data-out="share"></p>
+      <dl>
+        <div><dt style="--swatch: var(--on-field)">Amount borrowed</dt><dd data-out="principal"></dd></div>
+        <div><dt style="--swatch: var(--interest)">Interest</dt><dd data-out="interest"></dd></div>
+        <div><dt>Total to repay</dt><dd data-out="total"></dd></div>
+      </dl>
+      <p class="working" data-out="working"></p>
+    </section>
+  </div>
+  <p class="note">An estimate, not an offer. Interest is charged monthly on what is still owed. Rates and prices here are sample figures.</p>
+  <p class="vh" role="status" id="status"></p>
+</main>
+<a class="pinned" href="#result" hidden><span><strong data-out="payment"></strong> a month</span> <span>See the working</span></a>
+
+<script>
+  const START = { amount: 22000, months: 60, rate: 6.9 };
+  const form = document.getElementById('loan');
+  const status = document.getElementById('status');
+  const pounds = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+  const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+  const price = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', trailingZeroDisplay: 'stripIfInteger' });
+  const money = pence => pounds.format(pence / 100);
+  const say = { // how a value reads in hints and to screen readers, and how precise it may be
+    amount: { text: v => price.format(v), round: v => Math.round(v * 100) / 100 },
+    months: { text: v => `${v} months`, round: Math.round },
+    rate: { text: v => `${number.format(v)}%`, round: v => Math.round(v * 100) / 100 },
+  };
+  const parse = text => (/\d/.test(text) ? Number(text.replace(/[£%,\s]/g, '')) : NaN);
+
+  // Pure and in whole pence. Returns the regular payment, the last payment, the interest and the total.
+  function repay(principal, months, yearlyRate) {
+    const points = Math.round(yearlyRate * 100), r = points / 120000; // whole hundredths of a percent keep half pennies exact
+    const exact = r === 0 ? principal / months : (principal * r) / -Math.expm1(-months * Math.log1p(r));
+    const payment = Math.round(exact);
+    let balance = principal, interest = 0;
+    for (let month = 1; month <= months; month++) {
+      const charge = Math.round((balance * points) / 120000);
+      interest += charge;
+      balance += charge;
+      if (month < months) balance -= payment;
+    }
+    return { payment, last: balance, interest, total: principal + interest };
+  }
+
+  const state = { ...START };
+  const fields = {};
+  let timer, note = '', spoken = '';
+
+  function render(typingIn) {
+    for (const [key, f] of Object.entries(fields)) {
+      f.slider.value = state[key];
+      f.slider.style.setProperty('--p', (state[key] - f.min) / (f.max - f.min));
+      f.slider.setAttribute('aria-valuetext', say[key].text(state[key]));
+      if (key !== typingIn) { f.box.value = number.format(state[key]); f.hint(); } // never rewrite the box being typed in
+    }
+    const principal = Math.round(state.amount * 100);
+    const r = repay(principal, state.months, state.rate);
+    const cost = Math.round((r.interest / r.total) * 100);
+    const out = {
+      payment: money(r.payment), principal: money(principal), interest: money(r.interest), total: money(r.total),
+      share: r.interest ? `Interest is ${cost || 'under 1'}% of everything you pay.` : 'Interest free: every payment goes to the loan.',
+      working: `${state.months - 1} payments of ${money(r.payment)}, then a last one of ${money(r.last)}.`,
+    };
+    document.querySelectorAll('[data-out]').forEach(el => { el.textContent = out[el.dataset.out]; });
+    const [loanBar, interestBar] = document.querySelectorAll('.bar i');
+    loanBar.style.setProperty('--share', principal);
+    interestBar.style.setProperty('--share', r.interest);
+    interestBar.hidden = !r.interest;
+
+    const message = `${note} ${out.payment} a month. Interest ${out.interest}, total ${out.total}.`.trim();
+    spoken ||= message; // the first run counts as spoken, so loading the page announces nothing
+    clearTimeout(timer);
+    timer = setTimeout(() => { // once things settle: speak if the answer is new, and make the address shareable
+      if (message !== spoken) {
+        status.textContent = message;
+        history.replaceState(null, '', `?${new URLSearchParams(state)}`);
+      }
+      spoken = message;
+      note = '';
+    }, 800);
+  }
+
+  for (const slider of form.querySelectorAll('input[type="range"]')) {
+    const key = slider.name, box = document.getElementById(`${key}-box`), hintEl = document.getElementById(`${key}-hint`);
+    const min = +slider.min, max = +slider.max, range = `${say[key].text(min).replace(' months', '')} to ${say[key].text(max)}`;
+    const hint = (text = range, bad = false) => {
+      hintEl.textContent = text;
+      hintEl.classList.toggle('bad', bad);
+      box.setAttribute('aria-invalid', bad);
+    };
+    fields[key] = { slider, box, hint, min, max };
+    const linked = new URLSearchParams(location.search).get(key);
+    if (linked && +linked >= min && +linked <= max) state[key] = say[key].round(+linked);
+
+    slider.addEventListener('input', () => { state[key] = +slider.value; render(); });
+    box.addEventListener('input', () => {
+      note = '';
+      const value = parse(box.value), ok = value >= min && value <= max; // false for NaN too
+      hint(ok ? range : `Enter ${range}`, !ok);
+      if (ok) { state[key] = say[key].round(value); render(key); }
+    });
+    box.addEventListener('blur', () => {
+      const value = parse(box.value);
+      if (value >= min && value <= max) return render();
+      const unread = Number.isNaN(value); // empty or not a number: the last good value comes back
+      if (!unread) state[key] = Math.min(max, Math.max(min, value));
+      note = `${unread ? 'Back' : 'Changed'} to ${say[key].text(state[key])}.`;
+      render();
+      hint(`${note} The range is ${range}.`);
+    });
+  }
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('click', e => {
+    if (e.target.dataset.amount) { state.amount = +e.target.dataset.amount; render(); }
+  });
+  document.querySelector('.reset').addEventListener('click', () => { Object.assign(state, START); render(); });
+
+  // Phones: keep the answer in sight until the result panel itself is on screen.
+  const pinned = document.querySelector('.pinned');
+  new IntersectionObserver(
+    ([entry]) => { pinned.hidden = entry.intersectionRatio === 1; },
+    { threshold: 1, rootMargin: '9999px 0px -60px' }, // 9999px: scrolled past counts as seen. 60px: the bar itself
+  ).observe(document.querySelector('.total'));
+  render();
+</script>
+</body>
+</html>

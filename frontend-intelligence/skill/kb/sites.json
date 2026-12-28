@@ -1,0 +1,281 @@
+[
+ {
+  "site": "client-site-36",
+  "status": "investigated",
+  "pages_read": 67,
+  "pages_rendered": 23,
+  "pages_planned": 23,
+  "not_fetched": 0,
+  "components": 78
+ },
+ {
+  "site": "client-site-38",
+  "status": "investigated",
+  "pages_read": 93,
+  "pages_rendered": 40,
+  "pages_planned": 40,
+  "not_fetched": 0,
+  "components": 58
+ },
+ {
+  "site": "client-site-31",
+  "status": "investigated",
+  "pages_read": 28,
+  "pages_rendered": 12,
+  "pages_planned": 12,
+  "not_fetched": 0,
+  "components": 55
+ },
+ {
+  "site": "lazyapply.com",
+  "status": "investigated",
+  "pages_read": 60,
+  "pages_rendered": 20,
+  "pages_planned": 20,
+  "not_fetched": 0,
+  "components": 50
+ },
+ {
+  "site": "www.acefone.com",
+  "status": "investigated",
+  "pages_read": 61,
+  "pages_rendered": 20,
+  "pages_planned": 20,
+  "not_fetched": 105,
+  "components": 47
+ },
+ {
+  "site": "startupflora.com",
+  "status": "investigated",
+  "pages_read": 60,
+  "pages_rendered": 15,
+  "pages_planned": 15,
+  "not_fetched": 677,
+  "components": 47
+ },
+ {
+  "site": "callhippo.com",
+  "status": "investigated",
+  "pages_read": 49,
+  "pages_rendered": 16,
+  "pages_planned": 16,
+  "not_fetched": 157,
+  "components": 46
+ },
+ {
+  "site": "client-site-12",
+  "status": "investigated",
+  "pages_read": 11,
+  "pages_rendered": 10,
+  "pages_planned": 10,
+  "not_fetched": 0,
+  "components": 46
+ },
+ {
+  "site": "client-site-15",
+  "status": "investigated",
+  "pages_read": 10,
+  "pages_rendered": 9,
+  "pages_planned": 9,
+  "not_fetched": 0,
+  "components": 45
+ },
+ {
+  "site": "client-site-35",
+  "status": "investigated",
+  "pages_read": 51,
+  "pages_rendered": 9,
+  "pages_planned": 9,
+  "not_fetched": 0,
+  "components": 42
+ },
+ {
+  "site": "perione.in",
+  "status": "investigated",
+  "pages_read": 60,
+  "pages_rendered": 20,
+  "pages_planned": 20,
+  "not_fetched": 0,
+  "components": 40
+ },
+ {
+  "site": "coldcall.in",
+  "status": "investigated",
+  "pages_read": 60,
+  "pages_rendered": 10,
+  "pages_planned": 10,
+  "not_fetched": 3,
+  "components": 39
+ },
+ {
+  "site": "client-site-40",
+  "status": "investigated",
+  "pages_read": 64,
+  "pages_rendered": 10,
+  "pages_planned": 10,
+  "not_fetched": 0,
+  "components": 39
+ },
+ {
+  "site": "client-site-39",
+  "status": "investigated",
+  "pages_read": 50,
+  "pages_rendered": 14,
+  "pages_planned": 14,
+  "not_fetched": 0,
+  "components": 33
+ },
+ {
+  "site": "client-site-11",
+  "status": "investigated",
+  "pages_read": 15,
+  "pages_rendered": 8,
+  "pages_planned": 8,
+  "not_fetched": 0,
+  "components": 30
+ },
+ {
+  "site": "www.rebtel.com",
+  "status": "investigated",
+  "pages_read": 60,
+  "pages_rendered": 16,
+  "pages_planned": 16,
+  "not_fetched": 534,
+  "components": 24
+ },
+ {
+  "site": "client-site-33",
+  "status": "investigated",
+  "pages_read": 2,
+  "pages_rendered": 10,
+  "pages_planned": 10,
+  "not_fetched": 0,
+  "components": 24
+ },
+ {
+  "site": "client-site-17",
+  "status": "investigated",
+  "pages_read": 87,
+  "pages_rendered": 8,
+  "pages_planned": 8,
+  "not_fetched": 0,
+  "components": 22
+ },
+ {
+  "site": "www.gallopswire.com",
+  "status": "investigated",
+  "pages_read": 19,
+  "pages_rendered": 7,
+  "pages_planned": 7,
+  "not_fetched": 0,
+  "components": 22
+ },
+ {
+  "site": "client-site-34",
+  "status": "investigated",
+  "pages_read": 34,
+  "pages_rendered": 4,
+  "pages_planned": 4,
+  "not_fetched": 0,
+  "components": 20
+ },
+ {
+  "site": "client-site-41",
+  "status": "investigated",
+  "pages_read": 37,
+  "pages_rendered": 8,
+  "pages_planned": 8,
+  "not_fetched": 0,
+  "components": 19
+ },
+ {
+  "site": "easyapply.com",
+  "status": "investigated",
+  "pages_read": 37,
+  "pages_rendered": 7,
+  "pages_planned": 7,
+  "not_fetched": 91,
+  "components": 16
+ },
+ {
+  "site": "client-site-08",
+  "status": "investigated",
+  "pages_read": 14,
+  "pages_rendered": 6,
+  "pages_planned": 6,
+  "not_fetched": 0,
+  "components": 16
+ },
+ {
+  "site": "client-site-37",
+  "status": "investigated",
+  "pages_read": 15,
+  "pages_rendered": 6,
+  "pages_planned": 6,
+  "not_fetched": 0,
+  "components": 15
+ },
+ {
+  "site": "huggingface.co",
+  "status": "investigated",
+  "pages_read": 2,
+  "pages_rendered": 2,
+  "pages_planned": 2,
+  "not_fetched": 34540,
+  "components": 15
+ },
+ {
+  "site": "client-site-22",
+  "status": "partly rendered",
+  "pages_read": 46,
+  "pages_rendered": 9,
+  "pages_planned": 10,
+  "not_fetched": 0,
+  "components": 12
+ },
+ {
+  "site": "client-site-02",
+  "status": "investigated",
+  "pages_read": 8,
+  "pages_rendered": 5,
+  "pages_planned": 5,
+  "not_fetched": 0,
+  "components": 11
+ },
+ {
+  "site": "swingverse.io",
+  "status": "investigated",
+  "pages_read": 4,
+  "pages_rendered": 4,
+  "pages_planned": 4,
+  "not_fetched": 0,
+  "components": 11
+ },
+ {
+  "site": "www.sivium.net",
+  "status": "investigated",
+  "pages_read": 13,
+  "pages_rendered": 7,
+  "pages_planned": 7,
+  "not_fetched": 23,
+  "components": 9
+ },
+ {
+  "site": "www.taxlok.com",
+  "status": "investigated",
+  "pages_read": 1,
+  "pages_rendered": 1,
+  "pages_planned": 1,
+  "not_fetched": 12674,
+  "components": 2
+ },
+ {
+  "site": "aisensy.stoplight.io",
+  "status": "investigated",
+  "pages_read": 3,
+  "pages_rendered": 2,
+  "pages_planned": 2,
+  "not_fetched": 0,
+  "components": 1
+ }
+]

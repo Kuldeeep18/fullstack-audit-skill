@@ -1,0 +1,253 @@
+<!doctype html>
+<!--
+  Pricing: three tiers, a monthly or yearly switch, a slashed price, an email field per plan, a comparison table.
+
+  Hard part
+  - The rows of the three cards line up (price with price, button with button) through CSS subgrid, whatever the text.
+  - The switch changes prices without moving anything: the new price comes first, the old one sits after it, and
+    the billing text is two short lines in both states. The slashed price is the real monthly price, so the saving is true.
+  - "Was" and "now" are in the text for screen readers; a line through a number is not announced.
+  - The table turns into stacked rows on phones: the feature name on its own line, three values under it, plan names
+    stuck to the top. No sideways scrolling, and all three plans stay comparable.
+  - The highlighted plan is a change of material (light card on a dark page), not a glow.
+
+  Change when adapting: PRICES (keep it the only source of the numbers), the features, and send().
+  Yearly is chosen at first load here; choose monthly if your visitors mostly pay monthly.
+  React: keep the billing period in state, map over the plans, and keep subgrid in CSS.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide table plans</title>
+<style>
+  :root {
+    --page: #0b2a3a; --surface: #123a4d; --field: #0b2a3a; --text: #eef5f5; --muted: #a9c6cf; --border: #64899a; --hairline: #2a566a;
+    --accent: #f3dc93; --accent-text: #13262e; --slash: #ff8dbb; --danger: #ffb3a7; --radius: 6px;
+    --display: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Trebuchet MS", sans-serif;
+    --ui: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  }
+  /* The highlighted card swaps the roles, so nothing inside it needs its own rules. */
+  .best { --surface: #f3dc93; --field: #fffaf0; --text: #13262e; --muted: #4a5247; --border: #7d6f3c; --hairline: #cdb566;
+    --accent: #13262e; --accent-text: #f7e9bb; --slash: #b3125f; --danger: #9a1a1a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--text); font: 16px/1.5 var(--ui); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible, .switch label:has(:focus-visible) { outline: 3px solid var(--slash); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  main { max-width: 1240px; margin: auto; padding: 64px 24px 96px; }
+
+  .intro { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; }
+  h1 { font-size: clamp(36px, 4.4vw, 56px); max-width: 18ch; text-wrap: balance; }
+  .intro p { color: var(--muted); max-width: 50ch; margin-top: 14px; }
+  .tide { display: block; width: 100%; height: 90px; margin: 20px 0 44px; fill: none; stroke: var(--border); stroke-width: 2; }
+  .switch { display: flex; border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
+  .switch label { position: relative; padding: 10px 18px; min-height: 44px; border-radius: 4px; font-weight: 600;
+    transition: background-color .15s ease-out; }
+  .switch label:has(:checked) { background: var(--text); color: var(--page); }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .switch small { font-weight: 400; font-size: 14px; }
+
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
+  .plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; padding: 28px 28px 12px; background: var(--surface);
+    color: var(--text); border-radius: var(--radius); position: relative; }
+  .best { margin: -18px -10px; padding: 46px 38px 30px; } /* larger by real size, because transform: scale blurs text */
+  .best .flag { position: absolute; left: 38px; top: 0; padding: 4px 12px 6px; font-size: 14px; font-weight: 600;
+    background: var(--accent); color: var(--accent-text); border-radius: 0 0 4px 4px; }
+  h2 { font-size: 30px; }
+  .who { color: var(--muted); padding: 4px 0 20px; }
+  .price { display: flex; align-items: baseline; gap: 12px; height: 56px; white-space: nowrap; }
+  .now { font-size: 56px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+  .was { position: relative; font-size: 26px; color: var(--muted); }
+  .was::after { content: ""; position: absolute; inset: 50% -5px auto; height: 2px; background: var(--slash); rotate: -18deg; }
+  .bill { white-space: pre-line; font-size: 15px; color: var(--muted); padding: 10px 0 20px; border-bottom: 1px solid var(--hairline); }
+  .plan ul { list-style: none; padding: 18px 0 24px; }
+  .plan li { padding: 7px 0 7px 30px; position: relative; }
+  .plan li svg { position: absolute; left: 0; top: 10px; }
+  .plan li:first-child:not(:has(svg)) { padding-left: 0; font-weight: 600; }
+  svg.tick { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; vertical-align: -3px; }
+  .plan label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .plan input { width: 100%; height: 50px; padding: 0 14px; background: var(--field); border: 1px solid var(--border);
+    border-radius: var(--radius); }
+  .plan input[aria-invalid="true"] { border: 2px solid var(--danger); }
+  .plan button { width: 100%; min-height: 50px; margin-top: 10px; border: 0; border-radius: var(--radius); cursor: pointer;
+    background: var(--accent); color: var(--accent-text); font-weight: 600; transition: opacity .15s ease-out; }
+  .plan button:hover { opacity: .86; }
+  .message { overflow-wrap: anywhere; font-size: 15px; font-weight: 600; min-height: 32px; padding-top: 6px; }
+  [aria-invalid="true"] ~ .message { color: var(--danger); }
+
+  .compare { margin-top: 72px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  caption { text-align: left; font: 600 32px/1.1 var(--display); margin-bottom: 12px; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--hairline); }
+  tbody th { font-weight: 400; color: var(--muted); padding-left: 0; width: 34%; }
+  thead { position: sticky; top: 0; background: var(--page); }
+  thead th { font: 600 20px/1.2 var(--display); }
+  thead small { display: block; font: 400 14px/1.4 var(--ui); color: var(--muted); }
+  tr > :nth-child(3) { background: var(--surface); }
+  .no { color: var(--muted); }
+
+  @media (max-width: 1140px) { .plans { column-gap: 20px; } .plan { padding-inline: 18px; } .best { margin-inline: -4px; padding-inline: 22px; } .best .flag { left: 22px; } }
+  @media (max-width: 900px) {
+    main { padding: 40px 16px 64px; }
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .switch label { flex: 1; text-align: center; padding: 10px 6px; }
+    .tide { height: 56px; margin: 20px 0 24px; }
+    .plans { grid-template-columns: minmax(0, 1fr); row-gap: 20px; max-width: 480px; margin: auto; }
+    .plan { padding: 24px 20px 8px; grid-template-rows: none; grid-row: auto; }
+    .best { margin: 0; padding-top: 44px; }
+    .best .flag { left: 20px; }
+  }
+  @media (max-width: 640px) {
+    table, caption, thead, tbody { display: block; }
+    caption { font-size: 27px; }
+    tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    tr > :first-child { grid-column: 1 / -1; border: 0; width: auto; padding: 14px 0 2px; }
+    thead tr > :first-child { display: none; }
+    tr > :not(:first-child) { padding: 8px 8px 12px 0; }
+    tr > :nth-child(3) { background: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg hidden><symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol></svg>
+<main>
+  <div class="intro">
+    <div>
+      <h1>Tide tables for the water you actually sail</h1>
+      <p>Predictions for small harbours and drying creeks, worked out for your draught. Every plan works without a signal.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Billing period">
+      <label><input type="radio" name="billing" value="monthly">Monthly</label>
+      <label><input type="radio" name="billing" value="yearly" checked>Yearly <small>two months free</small></label>
+    </div>
+  </div>
+  <svg class="tide" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path vector-effect="non-scaling-stroke" d="M0 45C50 0 100 0 150 45S250 82 300 45 400 6 450 45 550 78 600 45 700 10 750 45 850 74 900 45 1000 14 1050 45 1150 70 1200 45"/>
+    <path vector-effect="non-scaling-stroke" stroke-dasharray="2 8" d="M0 45H1200"/>
+  </svg>
+
+  <div class="plans">
+    <section class="plan" data-plan="slipway" aria-labelledby="slipway">
+      <h2 id="slipway">Slipway</h2>
+      <p class="who">One boat, one home harbour</p>
+      <p class="price">£5 a month</p>
+      <p class="bill">£60 charged once a year.
+        Saves £12.</p>
+      <ul>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>One harbour of your choice</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>High and low water, 7 days ahead</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>A day sheet to print</li>
+      </ul>
+    </section>
+    <section class="plan best" data-plan="harbour" aria-labelledby="harbour">
+      <h2 id="harbour">Harbour</h2>
+      <p class="who">Clubs and cruising skippers<span class="flag">Best fit for clubs</span></p>
+      <p class="price">£10 a month</p>
+      <p class="bill">£120 charged once a year.
+        Saves £24.</p>
+      <ul>
+        <li>Everything in Slipway, and</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>12 harbours, 12 months ahead</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Height of tide for every hour</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Alarm when the bar has enough water</li>
+      </ul>
+    </section>
+    <section class="plan" data-plan="fleet" aria-labelledby="fleet">
+      <h2 id="fleet">Fleet</h2>
+      <p class="who">Pilots, ferries and workboats</p>
+      <p class="price">£25 a month</p>
+      <p class="bill">£300 charged once a year.
+        Saves £60.</p>
+      <ul>
+        <li>Everything in Harbour, and</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Every harbour, 3 years ahead</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>40 crew logins</li>
+        <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Data feed for your own planner</li>
+      </ul>
+    </section>
+  </div>
+
+  <table class="compare">
+    <caption>What changes between plans</caption>
+    <thead><tr><td></td><th scope="col">Slipway <small data-table="slipway"></small></th>
+      <th scope="col">Harbour <small data-table="harbour"></small></th><th scope="col">Fleet <small data-table="fleet"></small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Harbours</th><td>1</td><td>12</td><td>All</td></tr>
+      <tr><th scope="row">Predictions ahead</th><td>7 days</td><td>12 months</td><td>3 years</td></tr>
+      <tr><th scope="row">High and low water</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Height for every hour</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Clearance alarm</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Crew logins</th><td>1</td><td>5</td><td>40</td></tr>
+      <tr><th scope="row">Data feed</th><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">Reply to questions</th><td>3 days</td><td>1 day</td><td>4 hours</td></tr>
+    </tbody>
+  </table>
+</main>
+
+<script>
+  // Whole pounds. "yearly" is the amount charged once a year. Print the first state on the server from the same data.
+  const PRICES = { slipway: { monthly: 6, yearly: 60 }, harbour: { monthly: 12, yearly: 120 }, fleet: { monthly: 30, yearly: 300 } };
+  const send = data => new Promise(resolve => setTimeout(resolve, 500)); // replace with your checkout request; reject on failure
+  const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', trailingZeroDisplay: 'stripIfInteger' });
+  const billing = () => document.querySelector('[name="billing"]:checked').value;
+
+  function render() {
+    const yearly = billing() === 'yearly';
+    for (const [id, price] of Object.entries(PRICES)) {
+      const plan = document.querySelector(`[data-plan="${id}"]`), perMonth = yearly ? price.yearly / 12 : price.monthly;
+      plan.querySelector('.price').innerHTML = `<span class="now"><span class="vh">Now </span>${money.format(perMonth)}</span> a month
+        <span class="was" ${yearly ? '' : 'hidden'}><span class="vh">, was </span>${money.format(price.monthly)}</span>`;
+      plan.querySelector('.bill').textContent = yearly
+        ? `${money.format(price.yearly)} charged once a year.\nSaves ${money.format(price.monthly * 12 - price.yearly)}.`
+        : `${money.format(price.monthly)} charged each month.\nStop any time.`;
+      document.querySelector(`[data-table="${id}"]`).textContent = `${money.format(perMonth)} a month`;
+    }
+  }
+
+  function addForm(plan) {
+    const id = plan.dataset.plan, name = plan.querySelector('h2').textContent;
+    plan.insertAdjacentHTML('beforeend', `<form novalidate>
+      <label for="${id}-email">Email for the ${name} licence</label>
+      <input id="${id}-email" type="email" autocomplete="email" required pattern=".+@.+\\..+" aria-describedby="${id}-message">
+      <button>Start with ${name}</button>
+      <p class="message" id="${id}-message" role="status"></p></form>`);
+    const form = plan.querySelector('form'), input = form.querySelector('input'), message = form.querySelector('.message');
+    const tell = (text, bad) => { message.textContent = text; input.setAttribute('aria-invalid', bad); };
+    let sending = false;
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (sending) return; // a double click asks for one payment link, not two
+      if (!input.checkValidity()) {
+        tell(input.value ? 'Check the address, like sam@example.com.' : 'Enter an email so we can send the licence.', true);
+        return input.focus();
+      }
+      const email = input.value; // the field may change while the request is on its way
+      sending = true;
+      tell('Sending…', false);
+      await send({ plan: id, billing: billing(), email }).then(
+        () => tell(`Check ${email} for the payment link.`, false),
+        () => tell('That did not go through. Please try again.', false),
+      );
+      sending = false;
+    });
+    input.addEventListener('input', () => { if (!sending && input.checkValidity()) tell('', false); });
+  }
+
+  document.querySelectorAll('.plan').forEach(addForm);
+  document.querySelector('.switch').addEventListener('change', render);
+  render();
+
+  // display: grid on table parts drops their roles in some browsers, so state them. Ticks replace the plain words.
+  const roles = { table: 'table', 'thead, tbody': 'rowgroup', tr: 'row', td: 'cell', 'thead th': 'columnheader', 'tbody th': 'rowheader' };
+  for (const [selector, role] of Object.entries(roles)) document.querySelectorAll(selector).forEach(el => el.setAttribute('role', role));
+  document.querySelectorAll('tbody td').forEach(cell => {
+    if (cell.textContent === 'Yes') cell.innerHTML = '<svg class="tick" aria-hidden="true"><use href="#tick"/></svg> Yes';
+    cell.classList.toggle('no', cell.textContent === 'No');
+  });
+</script>
+</body>
+</html>

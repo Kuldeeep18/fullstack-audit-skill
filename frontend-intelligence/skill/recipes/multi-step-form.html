@@ -1,0 +1,320 @@
+<!doctype html>
+<!--
+  Multi-step form: one question per screen, an icon stepper, a review step and a success state.
+
+  Hard part
+  - One <form> with one <fieldset> per question. Steps are only hidden, never removed, so answers survive Back.
+    Without script every question shows at once and the form still posts.
+  - Each step pushes a history entry, so the browser or phone Back button returns to the previous question.
+  - After every change focus moves to the question heading; after a failed check it moves to the field at fault.
+  - Choices do not advance by themselves: arrow keys select radios one by one and would skip questions.
+  - The button is never disabled. It carries the progress count and explains what is missing when pressed.
+
+  Change when adapting: the fieldsets (order in the HTML is the order on screen), one stepper item per fieldset,
+  data-error texts, and send(), which stands in for your request.
+  React: keep { step, answers } in a reducer, render one step, and focus the heading in an effect keyed on step.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a place at the repair bench</title>
+<style>
+  :root {
+    --page: #e9e9e6; --surface: #fff; --text: #1e1f1d; --muted: #5b5d58; --border: #868981; --hairline: #d6d7d1;
+    --accent: #b83f0a; --accent-soft: #fdeee4; --accent-deep: #9a3206; --accent-text: #fff; --danger: #a3123a;
+    --radius: 10px;
+    --display: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Arial Narrow", sans-serif;
+    --ui: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; } [hidden] { display: none !important; }
+  body { background: var(--page); color: var(--text); font: 16px/1.5 var(--ui); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible, .options label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  main { max-width: 1128px; margin: auto; padding: 72px 24px; display: grid; grid-template-columns: 300px minmax(0, 704px);
+    gap: 40px 100px; align-items: start; }
+  h1, h2 { font: 600 46px/1.1 var(--display); } h2 { font-size: 28px; }
+  .intro p { margin: 16px 0 28px; }
+  .intro ul { list-style: none; border-top: 1px solid var(--border); }
+  .intro li { padding: 12px 0; border-bottom: 1px solid var(--hairline); color: var(--muted); font-size: 15px; }
+  .panel { background: var(--surface); border-radius: var(--radius); padding: 32px 40px 40px; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin-bottom: 40px; }
+  .steps li { position: relative; display: grid; justify-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+  .steps li + li::before { content: ""; position: absolute; top: 22px; right: calc(50% + 24px); left: calc(-50% + 24px);
+    height: 4px; background: var(--hairline); }
+  .steps i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--page);
+    transition: background-color .2s ease-out, color .2s ease-out; }
+  .steps .done i, .steps .done + li::before { background: var(--text); color: var(--surface); }
+  .steps [aria-current="step"] { color: var(--text); font-weight: 600; } .steps [aria-current="step"] i { background: var(--accent); color: var(--accent-text); }
+
+  fieldset { border: 0; min-width: 0; min-height: 316px; }
+  fieldset:not([hidden]) { animation: arrive .2s ease-out; }
+  .going-back fieldset:not([hidden]) { --from: -12px; }
+  @keyframes arrive { from { opacity: 0; transform: translateX(var(--from, 12px)); } }
+  .help { color: var(--muted); margin: 6px 0 24px; }
+  .options { display: flex; flex-wrap: wrap; gap: 12px; }
+  .options.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cards label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* The real radio covers its label invisibly, so clicks, focus and arrow keys stay native. */
+  .options label { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px;
+    border: 2px solid var(--border); border-radius: var(--radius); font-weight: 600; transition: background-color .15s ease-out; }
+  .cards label { min-height: 68px; gap: 14px; }
+  .options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .options label:hover { background: var(--page); } .options label:has(:checked) { background: var(--accent-soft); border-color: var(--accent); }
+  .tick { margin-left: auto; color: var(--accent); }
+  .options label:not(:has(:checked)) .tick { display: none; }
+  .field label { display: block; font-weight: 600; margin: 20px 0 6px; } .field input { width: 100%; height: 52px; padding: 0 14px; border: 2px solid var(--border); border-radius: var(--radius); }
+  [aria-invalid="true"] { border-color: var(--danger) !important; }
+  .error { margin-top: 8px; color: var(--danger); font-weight: 600; } .help + .error { margin: -14px 0 16px; }
+
+  .review div { display: grid; grid-template-columns: 120px 1fr auto; gap: 12px; align-items: center; min-height: 60px; padding: 8px 0;
+    border-top: 1px solid var(--hairline); }
+  .review dd { font-weight: 600; overflow-wrap: anywhere; }
+  .link { min-height: 44px; padding: 0 0 0 12px; font-weight: 400; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+  .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; background: var(--surface); }
+  .btn { min-height: 52px; padding: 0 24px; border-radius: var(--radius); border: 2px solid var(--text); background: none;
+    font-weight: 600; cursor: pointer; transition: background-color .15s ease-out; }
+  .btn:hover { background: var(--page); } .btn.main:hover { background: var(--accent-deep); }
+  .btn.main { margin-left: auto; background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .btn small { font-size: 14px; font-weight: 400; margin-left: 10px; padding-left: 12px; border-left: 1px solid; }
+  #done { overflow-wrap: anywhere; }
+  .ticket { display: grid; grid-template-columns: 1fr auto; margin: 24px 0; border: 2px solid; border-radius: var(--radius); }
+  .ticket p { padding: 20px 24px; } .ticket p:last-child { border-left: 2px dashed var(--border); }
+  .ticket strong { display: block; font: 600 24px/1.2 var(--display); }
+
+  @media (max-width: 960px) { main { grid-template-columns: minmax(0, 704px); justify-content: center; } }
+  @media (max-width: 560px) {
+    main { padding: 32px 16px; gap: 24px; min-height: 100svh; grid-template-rows: auto 1fr; align-items: stretch; }
+    h1 { font-size: 34px; }
+    .intro p { margin: 10px 0 0; } .intro ul { display: none; }
+    .panel { display: grid; padding: 24px 16px 0; margin: 0 -16px -32px; border-radius: var(--radius) var(--radius) 0 0; }
+    .options.cards { grid-template-columns: 1fr; gap: 12px; }
+    form { display: flex; flex-direction: column; min-width: 0; } fieldset { margin-bottom: 20px; }
+    .actions { position: sticky; bottom: 0; margin: auto -16px 0; padding: 12px 16px; border-top: 1px solid var(--hairline); }
+    .review div { grid-template-columns: 1fr auto; gap: 0 12px; padding: 10px 0; } .review dd:last-child { grid-area: 1 / 2 / 3; }
+    #done { padding-bottom: 32px; } html { scroll-padding-bottom: 92px; } /* a focused answer never ends up behind the sticky buttons */
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+  <symbol id="lamp" viewBox="0 0 24 24"><path d="M8 3h8l4 10H4zM12 13v7M8 21h8"/></symbol>
+  <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></symbol>
+  <symbol id="chair" viewBox="0 0 24 24"><path d="M7 3v18M7 13h10v8M7 5h2v8"/></symbol>
+  <symbol id="bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="m6 16 4-8h5l3 8M10 8l3 8H6M14 5h2"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m12 3 8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></symbol>
+  <symbol id="spanner" viewBox="0 0 24 24"><path d="M20 7a5 5 0 0 1-7 6l-7 7-3-3 7-7a5 5 0 0 1 6-7l-3 3 1 3 3 1z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+</svg>
+<main>
+  <div class="intro">
+    <h1>Book a place at the repair bench</h1>
+    <p>Four short questions, then you check your answers. It takes about a minute.</p>
+    <ul><li>Repairs are free. You pay only for parts.</li><li>Bring one item per visit, clean and dry.</li><li>You sit with the repairer and learn the fix.</li></ul>
+  </div>
+
+  <div class="panel">
+    <form id="booking" novalidate>
+      <ol class="steps" aria-label="Progress">
+        <li><i><svg aria-hidden="true"><use href="#box"/></svg></i>Item</li>
+        <li><i><svg aria-hidden="true"><use href="#spanner"/></svg></i>Fault</li>
+        <li><i><svg aria-hidden="true"><use href="#clock"/></svg></i>Session</li>
+        <li><i><svg aria-hidden="true"><use href="#mail"/></svg></i>Contact</li>
+        <li><i><svg aria-hidden="true"><use href="#list"/></svg></i>Review</li>
+      </ol>
+
+      <fieldset role="radiogroup" aria-required="true" aria-describedby="item-help item-error">
+        <legend><h2 tabindex="-1"><span class="vh">Question 1 of 4.</span> What needs fixing?</h2></legend>
+        <p class="help" id="item-help">Pick the closest match.</p>
+        <p class="error" id="item-error" data-error="Choose the kind of item you are bringing." hidden></p>
+        <div class="options cards" data-options="item">
+          <label><input type="radio" name="item" value="Small appliance"><svg aria-hidden="true"><use href="#lamp"/></svg>Small appliance</label>
+          <label><input type="radio" name="item" value="Clothing"><svg aria-hidden="true"><use href="#shirt"/></svg>Clothing</label>
+          <label><input type="radio" name="item" value="Furniture"><svg aria-hidden="true"><use href="#chair"/></svg>Furniture</label>
+          <label><input type="radio" name="item" value="Bicycle"><svg aria-hidden="true"><use href="#bike"/></svg>Bicycle</label>
+          <label><input type="radio" name="item" value="Something else"><svg aria-hidden="true"><use href="#box"/></svg>Something else</label>
+        </div>
+      </fieldset>
+
+      <fieldset role="radiogroup" aria-required="true" aria-describedby="fault-help fault-error">
+        <legend><h2 tabindex="-1"><span class="vh">Question 2 of 4.</span> What is wrong with it?</h2></legend>
+        <p class="help" id="fault-help">A guess is fine. The repairer will look properly.</p>
+        <p class="error" id="fault-error" data-error="Choose a fault, or “Not sure”." hidden></p>
+        <div class="options">
+          <label><input type="radio" name="fault" value="Does not start">Does not start</label>
+          <label><input type="radio" name="fault" value="Broken part">Broken part</label>
+          <label><input type="radio" name="fault" value="Loose or wobbly">Loose or wobbly</label>
+          <label><input type="radio" name="fault" value="Torn or worn through">Torn or worn through</label>
+          <label><input type="radio" name="fault" value="Not sure">Not sure</label>
+        </div>
+      </fieldset>
+
+      <fieldset role="radiogroup" aria-required="true" aria-describedby="session-help session-error">
+        <legend><h2 tabindex="-1"><span class="vh">Question 3 of 4.</span> Which session suits you?</h2></legend>
+        <p class="help" id="session-help">Sessions last two hours. Most repairs take one.</p>
+        <p class="error" id="session-error" data-error="Choose a session." hidden></p>
+        <div class="options">
+          <label><input type="radio" name="session" value="Tuesday, 18:00">Tuesday, 18:00</label>
+          <label><input type="radio" name="session" value="Thursday, 18:00">Thursday, 18:00</label>
+          <label><input type="radio" name="session" value="Saturday, 10:00">Saturday, 10:00</label>
+          <label><input type="radio" name="session" value="Saturday, 14:00">Saturday, 14:00</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><h2 tabindex="-1"><span class="vh">Question 4 of 4.</span> Who is coming?</h2></legend>
+        <p class="help">We send one confirmation and one reminder, nothing else.</p>
+        <div class="field"><label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error" data-error="Enter a name for the booking." hidden></p></div>
+        <div class="field"><label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" pattern=".+@.+\..+">
+          <p class="error" id="email-error" data-error="Enter an email address, like sam@example.com." hidden></p></div>
+      </fieldset>
+
+      <fieldset hidden>
+        <legend><h2 tabindex="-1">Check your answers</h2></legend>
+        <p class="help">Nothing is booked until you send this.</p>
+        <dl class="review"></dl>
+        <p class="error" id="send-error" role="alert"></p>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn back" type="button" hidden>Back</button>
+        <button class="btn main"><span>Send booking</span> <small hidden></small></button>
+      </div>
+    </form>
+
+    <section id="done" hidden>
+      <h2 tabindex="-1">Your place is booked</h2>
+      <div class="ticket"><p><strong data-slot="session"></strong><span data-slot="item"></span></p><p><strong>RB-0412</strong>sample number</p></div>
+      <p>The confirmation is on its way to <span data-slot="email"></span>.</p>
+      <button class="btn" type="button" style="margin-top: 24px">Book another repair</button>
+    </section>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('booking'), done = document.getElementById('done');
+  const steps = [...form.querySelectorAll('fieldset')], marks = [...form.querySelectorAll('.steps li')];
+  const back = form.querySelector('.back'), next = form.querySelector('.main'), sendError = document.getElementById('send-error');
+  const last = steps.length - 1; // the review step
+  const send = data => new Promise(resolve => setTimeout(resolve, 700)); // replace with fetch(); reject on failure
+  let current = 0, editing = false; // editing: opened from the review, so the next press returns there
+  let movedAt = -Infinity, sending = false;
+  // The second half of a double click must not answer, skip or send the next screen, and nothing moves while sending.
+  const blocked = () => sending || performance.now() - movedAt < 400;
+  const goBack = () => { movedAt = performance.now(); history.back(); };
+
+  const inputs = step => [...step.querySelectorAll('input')];
+  const firstBad = step => inputs(step).find(input => !valid(input));
+  const answer = name => form.elements.namedItem(name).value.trim(); // elements.item is a method, so ask by name
+  const valid = input => answer(input.name) !== '' && input.checkValidity();
+  const answered = () => steps.slice(0, last).filter(step => !firstBad(step)).length;
+
+  function mark(input, bad) {
+    const error = document.getElementById(`${input.name}-error`);
+    error.textContent = bad ? error.dataset.error : '';
+    error.hidden = !bad;
+    (input.type === 'radio' ? input.closest('fieldset') : input).setAttribute('aria-invalid', bad);
+  }
+
+  function updateButton() {
+    next.firstElementChild.textContent = current === last ? 'Send booking' : editing ? 'Save and review' : 'Continue';
+    next.lastElementChild.hidden = current === last;
+    next.lastElementChild.textContent = `${answered()} of ${last} answered`;
+  }
+
+  function show(index, { push = true, focus = true } = {}) {
+    form.classList.toggle('going-back', index < current);
+    current = index;
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+    marks.forEach((item, i) => {
+      const isDone = item.classList.toggle('done', i < last && i !== index && !firstBad(steps[i]));
+      item.setAttribute('aria-current', i === index ? 'step' : 'false');
+      item.querySelector('use').setAttribute('href', isDone ? '#tick' : item.dataset.icon);
+    });
+    back.hidden = index === 0 && !editing;
+    if (index === last) renderReview();
+    updateButton();
+    history[push ? 'pushState' : 'replaceState']({ step: index }, '', `?step=${index + 1}`);
+    if (focus) {
+      movedAt = performance.now();
+      steps[index].querySelector('h2').focus({ preventScroll: true });
+      if (form.getBoundingClientRect().top < 0) form.scrollIntoView();
+    }
+  }
+
+  function renderReview() {
+    const rows = Object.entries({ Item: 0, Fault: 1, Session: 2, Name: 3, Email: 3 }); // label and its step
+    form.querySelector('.review').replaceChildren(...rows.map(([label, step]) => {
+      const row = document.createElement('div');
+      row.innerHTML = `<dt>${label}</dt><dd></dd><dd><button class="link" type="button" data-step="${step}">Change<span class="vh"> ${label}</span></button></dd>`;
+      row.querySelector('dd').textContent = answer(label.toLowerCase()); // textContent, so typed text is never read as HTML
+      return row;
+    }));
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (blocked()) return;
+    if (current < last) {
+      inputs(steps[current]).forEach(input => mark(input, !valid(input)));
+      const bad = firstBad(steps[current]);
+      if (bad) return bad.focus();
+      return editing ? goBack() : show(current + 1); // an edit returns to the review entry, so history stays short
+    }
+    sending = true;
+    next.firstElementChild.textContent = 'Sending…';
+    sendError.textContent = '';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      await send(data);
+      done.querySelectorAll('[data-slot]').forEach(slot => { slot.textContent = data[slot.dataset.slot]; });
+      [form.hidden, done.hidden] = [true, false];
+      done.querySelector('h2').focus();
+    } catch {
+      sendError.textContent = 'The booking did not go through. Your answers are still here, so try again.';
+    } finally {
+      sending = false;
+      updateButton();
+    }
+  });
+  form.addEventListener('input', event => { if (valid(event.target)) mark(event.target, false); updateButton(); });
+  form.addEventListener('click', event => {
+    const change = event.target.closest('[data-step]');
+    if (change && !blocked()) { editing = true; show(Number(change.dataset.step)); }
+  });
+  form.addEventListener('mousedown', event => { if (blocked()) event.preventDefault(); }); // nor take focus off the new heading
+  back.addEventListener('click', () => blocked() || goBack());
+  function reopen(index, focus) { // never past the first unanswered question
+    editing = false;
+    show(Math.min(index, steps.findIndex((step, i) => i === last || firstBad(step))), { push: false, focus });
+  }
+  addEventListener('popstate', event => {
+    if (form.hidden) return history.back(); // booked: skip the old questions, so one press leaves the page
+    if (!sending) reopen(event.state?.step ?? 0, true);
+  });
+  done.querySelector('button').addEventListener('click', () => {
+    form.reset();
+    form.hidden = !(done.hidden = true);
+    show(0);
+  });
+
+  marks.forEach(item => { item.dataset.icon = item.querySelector('use').getAttribute('href'); }); // the tick replaces it
+  const tick = '<svg class="tick" aria-hidden="true"><use href="#tick"/></svg>';
+  form.querySelectorAll('.options label').forEach(label => label.insertAdjacentHTML('beforeend', tick));
+  const start = history.state?.step ?? 0;
+  reopen(0, false);
+  // Coming back from another page, some browsers refill the answers only after this script has run.
+  addEventListener('pageshow', event => { if (!current && !event.persisted) reopen(start, false); });
+</script>
+</body>
+</html>

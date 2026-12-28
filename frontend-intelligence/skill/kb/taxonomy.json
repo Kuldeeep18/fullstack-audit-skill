@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "categories": {
+    "hero": {
+      "dimension": "2d",
+      "label": "Hero section"
+    },
+    "navigation": {
+      "dimension": "2d",
+      "label": "Top navigation, mega menu, mobile menu"
+    },
+    "footer": {
+      "dimension": "2d",
+      "label": "Footer"
+    },
+    "feature-section": {
+      "dimension": "2d",
+      "label": "Feature showcase section"
+    },
+    "bento-grid": {
+      "dimension": "2d",
+      "label": "Bento / uneven card grid"
+    },
+    "card": {
+      "dimension": "2d",
+      "label": "Card pattern"
+    },
+    "pricing": {
+      "dimension": "2d",
+      "label": "Pricing section"
+    },
+    "testimonial": {
+      "dimension": "2d",
+      "label": "Testimonials and reviews"
+    },
+    "logo-wall": {
+      "dimension": "2d",
+      "label": "Client or partner logos"
+    },
+    "stats": {
+      "dimension": "2d",
+      "label": "Statistics strip"
+    },
+    "process-steps": {
+      "dimension": "2d",
+      "label": "How it works, steps, timeline"
+    },
+    "comparison": {
+      "dimension": "2d",
+      "label": "Comparison table or before/after"
+    },
+    "faq": {
+      "dimension": "2d",
+      "label": "FAQ accordion"
+    },
+    "cta-band": {
+      "dimension": "2d",
+      "label": "Closing call-to-action band"
+    },
+    "blog-index": {
+      "dimension": "2d",
+      "label": "Blog or resource index"
+    },
+    "article-layout": {
+      "dimension": "2d",
+      "label": "Article and long-form layout"
+    },
+    "gallery-carousel": {
+      "dimension": "2d",
+      "label": "Gallery, carousel, slider"
+    },
+    "product-listing": {
+      "dimension": "2d",
+      "label": "Product or listing grid"
+    },
+    "product-detail": {
+      "dimension": "2d",
+      "label": "Product or listing detail page"
+    },
+    "location-map": {
+      "dimension": "2d",
+      "label": "2D map and location block"
+    },
+    "contact-section": {
+      "dimension": "2d",
+      "label": "Contact section"
+    },
+    "announcement-bar": {
+      "dimension": "2d",
+      "label": "Announcement or utility bar"
+    },
+    "popup": {
+      "dimension": "2d",
+      "label": "Modal, popup, lead capture dialog"
+    },
+    "trust-proof": {
+      "dimension": "2d",
+      "label": "Badges, guarantees, certifications"
+    },
+    "team-about": {
+      "dimension": "2d",
+      "label": "Team and about content"
+    },
+    "case-study": {
+      "dimension": "2d",
+      "label": "Case study and portfolio item"
+    },
+    "app-promo": {
+      "dimension": "2d",
+      "label": "App download and device mockup"
+    },
+    "legal-page": {
+      "dimension": "2d",
+      "label": "Legal and policy page"
+    },
+    "showcase-demo": {
+      "dimension": "2d",
+      "label": "Product demo inside a marketing page"
+    },
+    "service-list": {
+      "dimension": "2d",
+      "label": "Service or category list"
+    },
+    "error-page": {
+      "dimension": "2d",
+      "label": "Error and not-found page"
+    },
+    "app-shell": {
+      "dimension": "app",
+      "label": "App shell: sidebar plus top bar"
+    },
+    "sidebar": {
+      "dimension": "app",
+      "label": "Sidebar navigation"
+    },
+    "dashboard": {
+      "dimension": "app",
+      "label": "Dashboard screen composition"
+    },
+    "kpi-tile": {
+      "dimension": "app",
+      "label": "KPI or metric tile"
+    },
+    "chart": {
+      "dimension": "app",
+      "label": "Chart and data visualization"
+    },
+    "data-table": {
+      "dimension": "app",
+      "label": "Data table and list rows"
+    },
+    "filter-search": {
+      "dimension": "app",
+      "label": "Filters, search, command input"
+    },
+    "form": {
+      "dimension": "app",
+      "label": "Form and field pattern"
+    },
+    "multi-step-form": {
+      "dimension": "app",
+      "label": "Wizard or stepped form"
+    },
+    "auth-screen": {
+      "dimension": "app",
+      "label": "Sign-in, sign-up, reset"
+    },
+    "schedule-timeline": {
+      "dimension": "app",
+      "label": "Gantt, calendar, booking timeline"
+    },
+    "detail-view": {
+      "dimension": "app",
+      "label": "Record detail and review screen"
+    },
+    "empty-state": {
+      "dimension": "app",
+      "label": "Empty state"
+    },
+    "loading-state": {
+      "dimension": "app",
+      "label": "Skeleton, spinner, progress"
+    },
+    "notification": {
+      "dimension": "app",
+      "label": "Toast, alert, inline message"
+    },
+    "docs-layout": {
+      "dimension": "app",
+      "label": "Documentation and API reference"
+    },
+    "code-block": {
+      "dimension": "app",
+      "label": "Code block and terminal"
+    },
+    "chat-widget": {
+      "dimension": "app",
+      "label": "Chat, messaging, floating contact"
+    },
+    "calculator-tool": {
+      "dimension": "app",
+      "label": "Calculator or estimator"
+    },
+    "tracking-status": {
+      "dimension": "app",
+      "label": "Order or request tracking"
+    },
+    "3d-scene": {
+      "dimension": "3d",
+      "label": "Interactive WebGL scene"
+    },
+    "3d-object": {
+      "dimension": "3d",
+      "label": "Single 3D object or product"
+    },
+    "3d-map": {
+      "dimension": "3d",
+      "label": "3D map or spatial interface"
+    },
+    "shader-background": {
+      "dimension": "3d",
+      "label": "Shader or WebGL background"
+    },
+    "particle-field": {
+      "dimension": "3d",
+      "label": "Particle system"
+    },
+    "css-3d": {
+      "dimension": "3d",
+      "label": "CSS perspective and 3D cards"
+    },
+    "game-canvas": {
+      "dimension": "3d",
+      "label": "Playable canvas or game UI"
+    },
+    "scroll-reveal": {
+      "dimension": "motion",
+      "label": "Reveal on scroll"
+    },
+    "scroll-story": {
+      "dimension": "motion",
+      "label": "Pinned or scrubbed scroll scene"
+    },
+    "parallax": {
+      "dimension": "motion",
+      "label": "Parallax and depth"
+    },
+    "marquee": {
+      "dimension": "motion",
+      "label": "Infinite marquee or ticker"
+    },
+    "text-animation": {
+      "dimension": "motion",
+      "label": "Animated type"
+    },
+    "page-transition": {
+      "dimension": "motion",
+      "label": "Page transition and preloader"
+    },
+    "animated-background": {
+      "dimension": "motion",
+      "label": "Animated 2D background"
+    },
+    "cursor-effect": {
+      "dimension": "motion",
+      "label": "Cursor-following or magnetic effect"
+    },
+    "hover-effect": {
+      "dimension": "motion",
+      "label": "Hover state choreography"
+    },
+    "micro-interaction": {
+      "dimension": "motion",
+      "label": "Small feedback animation"
+    },
+    "svg-animation": {
+      "dimension": "motion",
+      "label": "Animated SVG illustration"
+    },
+    "number-counter": {
+      "dimension": "motion",
+      "label": "Counting numbers"
+    },
+    "seasonal-theme": {
+      "dimension": "motion",
+      "label": "Seasonal or event skin"
+    },
+    "color-system": {
+      "dimension": "system",
+      "label": "Colour system"
+    },
+    "type-system": {
+      "dimension": "system",
+      "label": "Typography system"
+    },
+    "theme-language-switch": {
+      "dimension": "system",
+      "label": "Theme or language switcher"
+    },
+    "layout-system": {
+      "dimension": "system",
+      "label": "Grid, spacing, container system"
+    },
+    "design-language": {
+      "dimension": "system",
+      "label": "Whole-site design language"
+    }
+  },
+  "styles": [
+    "minimal",
+    "editorial",
+    "brutalist",
+    "glassmorphism",
+    "neumorphism",
+    "bold-color",
+    "dark",
+    "light",
+    "corporate",
+    "playful",
+    "luxury",
+    "illustration-led",
+    "photo-led",
+    "retro",
+    "technical",
+    "seasonal",
+    "swiss-grid",
+    "organic",
+    "data-dense",
+    "soft-gradient",
+    "immersive",
+    "monochrome",
+    "skeuomorphic",
+    "handcrafted"
+  ],
+  "interactions": [
+    "none",
+    "hover",
+    "click-toggle",
+    "tabs",
+    "accordion",
+    "drag",
+    "scroll-scrub",
+    "scroll-snap",
+    "pointer-tracking",
+    "keyboard",
+    "swipe",
+    "form-input",
+    "range-slider",
+    "typeahead",
+    "modal",
+    "hover-play",
+    "filter",
+    "sort",
+    "copy",
+    "play-media",
+    "theme-toggle",
+    "language-toggle",
+    "multi-step",
+    "pagination"
+  ],
+  "animations": [
+    "none",
+    "fade",
+    "fade-up",
+    "stagger",
+    "clip-reveal",
+    "split-text",
+    "typewriter",
+    "marquee",
+    "parallax",
+    "pinned-scroll",
+    "scroll-scrub",
+    "morph",
+    "draw-svg",
+    "count-up",
+    "float-loop",
+    "shimmer",
+    "gradient-shift",
+    "particles",
+    "spring",
+    "scale",
+    "slide",
+    "flip-3d",
+    "tilt-3d",
+    "camera-move",
+    "shader",
+    "crossfade",
+    "blur-in",
+    "rotate",
+    "height-expand",
+    "color-shift",
+    "pulse",
+    "canvas-2d",
+    "underline-grow",
+    "video-loop"
+  ],
+  "tech": [
+    "css",
+    "css-grid",
+    "css-scroll-driven",
+    "css-3d",
+    "html-native",
+    "js-vanilla",
+    "react",
+    "nextjs",
+    "vue",
+    "tailwind",
+    "gsap",
+    "scrolltrigger",
+    "framer-motion",
+    "lenis",
+    "threejs",
+    "webgl",
+    "canvas-2d",
+    "svg",
+    "lottie",
+    "swiper",
+    "embla",
+    "splide",
+    "slick",
+    "radix",
+    "headless-ui",
+    "recharts",
+    "chartjs",
+    "apexcharts",
+    "echarts",
+    "d3",
+    "leaflet",
+    "mapbox",
+    "video",
+    "wordpress",
+    "elementor",
+    "bootstrap",
+    "jquery",
+    "intersection-observer",
+    "web-audio",
+    "aos",
+    "spline",
+    "sonner",
+    "cmdk",
+    "dnd-kit"
+  ],
+  "industries": [
+    "general",
+    "saas",
+    "crm-erp",
+    "finance-lending",
+    "tax-compliance",
+    "real-estate",
+    "fashion-retail",
+    "pets",
+    "laundry",
+    "events",
+    "hospitality",
+    "roadside-auto",
+    "automotive",
+    "manufacturing",
+    "travel-logistics",
+    "telecom",
+    "jobs-hr",
+    "agency",
+    "developer-tools",
+    "ai",
+    "gaming",
+    "coworking",
+    "home-services",
+    "government",
+    "footwear",
+    "infrastructure"
+  ],
+  "project_types": [
+    "crm",
+    "erp",
+    "dashboard",
+    "internal-tool",
+    "saas-landing",
+    "marketing-site",
+    "agency-site",
+    "creative-portfolio",
+    "ecommerce",
+    "real-estate",
+    "booking-service",
+    "local-business",
+    "docs",
+    "blog",
+    "mobile-app",
+    "game"
+  ],
+  "access": [
+    "public",
+    "login-screen",
+    "chat-screenshot"
+  ],
+  "confidence": [
+    "measured",
+    "observed",
+    "inferred"
+  ],
+  "synonyms": {
+    "navbar": "navigation",
+    "nav": "navigation",
+    "menu": "navigation",
+    "header": "navigation",
+    "megamenu": "navigation",
+    "topbar": "navigation",
+    "banner": "hero",
+    "landing": "hero",
+    "masthead": "hero",
+    "graph": "chart",
+    "visualization": "chart",
+    "analytics": "chart dashboard",
+    "plot": "chart",
+    "grid": "bento-grid card",
+    "bento": "bento-grid",
+    "table": "data-table",
+    "list": "data-table",
+    "datagrid": "data-table",
+    "login": "auth-screen",
+    "signin": "auth-screen",
+    "signup": "auth-screen",
+    "authentication": "auth-screen",
+    "register": "auth-screen",
+    "modal": "popup",
+    "dialog": "popup",
+    "drawer": "popup sidebar",
+    "slider": "gallery-carousel range-slider",
+    "carousel": "gallery-carousel",
+    "gallery": "gallery-carousel",
+    "reviews": "testimonial",
+    "review": "testimonial",
+    "quote": "testimonial",
+    "logos": "logo-wall",
+    "clients": "logo-wall",
+    "partners": "logo-wall",
+    "metrics": "stats kpi-tile",
+    "kpi": "kpi-tile",
+    "numbers": "stats number-counter",
+    "counter": "number-counter",
+    "steps": "process-steps",
+    "timeline": "process-steps schedule-timeline",
+    "gantt": "schedule-timeline",
+    "calendar": "schedule-timeline",
+    "booking": "schedule-timeline form",
+    "wizard": "multi-step-form",
+    "stepper": "multi-step-form",
+    "onboarding": "multi-step-form",
+    "accordion": "faq accordion",
+    "questions": "faq",
+    "search": "filter-search typeahead",
+    "filter": "filter-search",
+    "filters": "filter-search",
+    "command": "filter-search",
+    "skeleton": "loading-state",
+    "spinner": "loading-state",
+    "preloader": "page-transition loading-state",
+    "loader": "loading-state page-transition",
+    "splash": "page-transition",
+    "toast": "notification",
+    "alert": "notification",
+    "ticker": "marquee",
+    "scroller": "marquee",
+    "particles": "particle-field",
+    "shader": "shader-background",
+    "webgl": "3d-scene shader-background",
+    "3d": "3d-scene 3d-object 3d-map css-3d",
+    "three": "threejs 3d-scene",
+    "spatial": "3d-map 3d-scene",
+    "tilt": "css-3d",
+    "flip": "css-3d",
+    "perspective": "css-3d",
+    "sticky": "scroll-story",
+    "pinned": "scroll-story",
+    "storytelling": "scroll-story",
+    "scrollytelling": "scroll-story",
+    "scrub": "scroll-story",
+    "reveal": "scroll-reveal",
+    "typography": "type-system text-animation",
+    "font": "type-system",
+    "palette": "color-system",
+    "colors": "color-system",
+    "colours": "color-system",
+    "theme": "color-system theme-language-switch",
+    "darkmode": "theme-language-switch",
+    "cursor": "cursor-effect",
+    "magnetic": "cursor-effect",
+    "hover": "hover-effect",
+    "christmas": "seasonal-theme",
+    "holiday": "seasonal-theme",
+    "festive": "seasonal-theme",
+    "blog": "blog-index article-layout",
+    "article": "article-layout",
+    "shop": "product-listing",
+    "store": "product-listing",
+    "product": "product-listing product-detail",
+    "calculator": "calculator-tool",
+    "estimator": "calculator-tool",
+    "tracking": "tracking-status",
+    "whatsapp": "chat-widget",
+    "chatbot": "chat-widget",
+    "map": "location-map 3d-map",
+    "workflow": "process-steps detail-view",
+    "docs": "docs-layout",
+    "code": "code-block",
+    "cta": "cta-band",
+    "cookie": "popup",
+    "consent": "popup",
+    "emi": "calculator-tool",
+    "loan": "calculator-tool",
+    "bulk": "data-table",
+    "kanban": "dashboard",
+    "pipeline": "dashboard",
+    "otp": "auth-screen",
+    "tabs": "showcase-demo",
+    "threejs": "3d-scene",
+    "breadcrumb": "navigation",
+    "pagination": "data-table",
+    "avatar": "team-about",
+    "invoice": "data-table detail-view",
+    "report": "chart dashboard"
+  }
+}

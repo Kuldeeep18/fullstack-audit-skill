@@ -1,0 +1,211 @@
+<!--
+  Two endless logo rows: ruled tiles whose marks go from grey to colour on hover, and a film strip that runs the other way. Only
+  CSS moves them. The script copies the list, runs the pause button and brings a focused logo into view.
+
+  Hard part 1, no jump at the loop point: every row holds two identical groups side by side with no gap, and each group moves by
+  exactly -100% of its own width. min-width: 100% makes one group at least as wide as the row, so two are enough on any screen.
+  Rules and sprocket holes belong to the tiles and divide them evenly, so they also meet at the seam.
+  Hard part 2, keyboard focus on a moving row: overflow: clip stops the browser from scrolling the row sideways and leaving it
+  crooked. Instead, focus sets the time of the running animation so that the focused logo stands in view, and the row holds still.
+  Hard part 3, one list for everybody: the second group is added by script with aria-hidden and tabindex -1. It is not inert,
+  because a visitor may well click a logo in the copy. Reduced motion or no script: the copy is absent, the list is a plain grid.
+
+  Change when adapting: the tiles, --tile, --loop per row. Use six logos or more. Give real logos equal plates and object-fit: contain.
+  React: render the group twice with a `copy` prop that sets aria-hidden and tabIndex, keep `paused` in state, the rest is CSS.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logo marquee: ruled tiles and film strip</title>
+    <style>
+      :root {
+        --screen: #dbe0e6;
+        --lit: #f7f9fb;
+        --ink: #15181d;
+        --ink-soft: #4a525d;
+        --rule: #15181d38;
+        --film: #1b1410;
+        --negative: #d9793a; /* the orange base of colour negative film */
+        --tile: 224px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --font: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--screen); color: var(--ink); font: 17px/1.5 var(--font); }
+      h1, h2 { font-weight: 600; font-stretch: 75%; letter-spacing: -0.015em; text-wrap: balance; }
+      :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      .wrap { width: min(1296px, 100% - 48px); margin-inline: auto; }
+
+      header { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding-block: 72px 48px; }
+      h1 { font-size: clamp(48px, 7.4vw, 108px); line-height: 0.92; }
+      header p { max-width: 38ch; font-size: 19px; }
+      .toggle { display: none; align-items: center; gap: 10px; min-height: 46px; margin-top: 20px; padding: 0 18px 0 14px; border: 2px solid var(--ink); background: none; color: inherit; font: inherit; cursor: pointer; transition: 150ms ease-out; transition-property: background, color; }
+      .toggle:hover { background: var(--ink); color: var(--lit); }
+      .toggle svg { width: 18px; fill: currentColor; }
+      .toggle .go, [data-paused] .toggle .hold { display: none; }
+      [data-paused] .toggle .go { display: block; }
+
+      /* ---------- Static grid: the default ---------- */
+      .group { position: relative; display: grid; width: min(1296px, 100% - 48px); margin-inline: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; }
+      .copy { display: none; }
+      .mark { display: block; width: 132px; height: 72px; color: var(--colour); }
+
+      /* ---------- Row 1: ruled tiles ---------- */
+      .rooms { border-top: 1px solid var(--rule); }
+      .rooms li { border: solid var(--rule); border-width: 0 1px 1px 0; }
+      .rooms a { display: grid; align-content: space-between; gap: 16px; height: 100%; min-height: 208px; padding: 24px 20px 18px; color: var(--ink-soft); text-decoration: none; transition: 400ms var(--ease); transition-property: background, color; }
+      .rooms b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; }
+      .rooms small { font-size: 15px; }
+      .rooms a:focus-visible { outline-offset: -4px; }
+      @media (hover: hover) {
+        .rooms .mark { filter: grayscale(1) opacity(0.62); transition: 700ms var(--ease); transition-property: filter, translate; }
+        .rooms a:hover, .rooms a:focus-visible { background: var(--lit); color: var(--ink); }
+        .rooms a:is(:hover, :focus-visible) .mark { filter: none; translate: 0 -3px; }
+      }
+
+      /* ---------- Row 2: film strip ---------- */
+      .lenders { background: var(--film); }
+      .lenders li { position: relative; padding: 34px 6px; color: var(--negative); font-size: 14px; }
+      .lenders li::before, .lenders li::after { content: ''; position: absolute; inset: 9px 0 auto; height: 16px; background: linear-gradient(90deg, transparent 25%, var(--screen) 25% 75%, transparent 75%) 0 / 12.5% 100%; } /* 8 holes per tile */
+      .lenders li::after { inset: auto 0 9px; }
+      .frame { display: grid; place-content: center; justify-items: center; gap: 6px; height: 156px; background: var(--negative); color: var(--film); text-align: center; font-size: 17px; font-weight: 600; line-height: 1.2; }
+      .lenders .mark { color: var(--film); }
+
+      /* ---------- Moving version: needs the copy, so the script adds data-moving ---------- */
+      @media (prefers-reduced-motion: no-preference) {
+        [data-moving] .toggle { display: inline-flex; }
+        [data-moving] .row { display: flex; overflow: clip; }
+        [data-moving] .rooms { mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent); }
+        [data-moving] .rooms:has(:focus-visible) { mask-image: none; }
+        [data-moving] .group { display: flex; flex: none; width: auto; margin: 0; min-width: 100%; animation: run var(--loop) linear infinite; }
+        [data-moving] .group li { flex: 1 0 var(--tile); }
+        [data-moving] .lenders .group { animation-direction: reverse; }
+        [data-moving] .row:has(:focus-visible) .group, [data-paused] .group { animation-play-state: paused; }
+      }
+      @media (hover: hover) { .row:hover .group { animation-play-state: paused !important; } }
+      @keyframes run { to { transform: translateX(-100%); } }
+
+      .strip-head { display: flex; flex-wrap: wrap; gap: 12px 64px; justify-content: space-between; align-items: end; padding-block: 88px 28px; }
+      h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1; }
+      .strip-head p { max-width: 44ch; color: var(--ink-soft); }
+      .nights { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; padding-block: 96px 120px; }
+      .nights ol { columns: 2; column-gap: 48px; list-style: none; padding: 0; }
+      .nights li { display: grid; grid-template-columns: 64px 1fr; break-inside: avoid; padding: 12px 0; border-top: 1px solid var(--rule); scroll-margin-top: 40px; }
+      .nights li:target { box-shadow: inset 0 3px var(--ink); }
+      .nights span { color: var(--ink-soft); }
+
+      @media (max-width: 760px) {
+        :root { --tile: 176px; }
+        header, .nights { grid-template-columns: minmax(0, 1fr); }
+        header { padding-block: 40px 32px; }
+        .group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .rooms a { min-height: 184px; padding-inline: 16px; }
+        .mark { width: 110px; height: 60px; }
+        .strip-head { padding-top: 64px; }
+        .nights { padding-block: 64px 80px; }
+        .nights ol { columns: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <!-- Placeholder marks on a 132 by 72 plate -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="m1" viewBox="0 0 132 72"><path d="M4 64 40 8l36 56zM56 8h72L92 64z" /></symbol>
+      <symbol id="m2" viewBox="0 0 132 72"><path d="M20 4h32l12 16v44H8V20zM22 26v26h28V26z" fill-rule="evenodd" /><path d="M76 30 128 8v56L76 42z" /></symbol>
+      <symbol id="m3" viewBox="0 0 132 72"><path d="M4 64V44h28V26h32V8h64v56z" /></symbol>
+      <symbol id="m4" viewBox="0 0 132 72"><path d="M4 40h124l-16 24H20zM30 34V12h20v22zM56 34V20h46v14z" /></symbol>
+      <symbol id="m5" viewBox="0 0 132 72"><path d="M62 36C52 2 8 0 4 16s20 28 58 20zM70 36c10-34 54-36 58-20s-20 28-58 20zM62 40C34 42 26 64 40 68s22-10 22-28zM70 40c28 2 36 24 22 28S70 58 70 40z" /></symbol>
+      <symbol id="m6" viewBox="0 0 132 72"><path d="M20 40a46 34 0 0 1 92 0zM4 46h124v7H4zM20 59h92v7H20z" /></symbol>
+      <symbol id="m7" viewBox="0 0 132 72"><circle cx="36" cy="38" r="30" /><circle cx="98" cy="38" r="28" fill="none" stroke="currentColor" stroke-width="9" /><circle cx="98" cy="38" r="9" /></symbol>
+      <symbol id="m8" viewBox="0 0 132 72"><path d="M4 8h16v56H4zM30 22h16v42H30zM56 36h16v28H56zM82 22h16v42H82zM108 8h16v56h-16z" /></symbol>
+      <symbol id="m9" viewBox="0 0 132 72"><path d="M66 4a32 32 0 1 0 0 64 32 32 0 0 0 0-64zm0 12a20 20 0 0 1 0 40z" fill-rule="evenodd" /></symbol>
+      <symbol id="m10" viewBox="0 0 132 72"><path d="M34 6h64v14H34zM34 28h64v14H34zM34 50h40v14H34z" /></symbol>
+      <symbol id="m11" viewBox="0 0 132 72"><path d="M66 4 98 36 66 68 34 36zM66 22 52 36l14 14 14-14z" fill-rule="evenodd" /></symbol>
+      <symbol id="m12" viewBox="0 0 132 72"><path d="M30 66V6h34a18 18 0 0 1 0 36H48v24zM80 42l24 24H82L62 46z" /></symbol>
+    </svg>
+
+    <main>
+      <header class="wrap">
+        <h1>Eight rooms, one week of small film</h1>
+        <div>
+          <p>Sprocket Week is a made-up festival for 8 and 16 mm prints. Pick a room to find its night.</p>
+          <button type="button" class="toggle"><svg class="hold" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z" /></svg><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" /></svg><span>Pause the rows</span></button>
+        </div>
+      </header>
+
+      <section class="row rooms" style="--loop: 46s" aria-label="Rooms">
+        <ul class="group">
+          <li><a href="#halyard" style="--colour: #0b6b8f"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m1" /></svg><span><b>Halyard Rooms</b><small>Sail loft</small></span></a></li>
+          <li><a href="#lantern" style="--colour: #c2371e"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m2" /></svg><span><b>Tin Lantern</b><small>Corner cinema</small></span></a></li>
+          <li><a href="#quarry" style="--colour: #7a5a12"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m3" /></svg><span><b>Quarry Steps</b><small>Open air</small></span></a></li>
+          <li><a href="#ferry" style="--colour: #1c4fa8"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m4" /></svg><span><b>Ferry Shed</b><small>Waiting hall</small></span></a></li>
+          <li><a href="#moth" style="--colour: #8a2f63"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m5" /></svg><span><b>Moth House</b><small>Glasshouse</small></span></a></li>
+          <li><a href="#lowtide" style="--colour: #d0601a"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m6" /></svg><span><b>Low Tide Kino</b><small>Beach pavilion</small></span></a></li>
+          <li><a href="#tworeel" style="--colour: #2c6e3f"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m7" /></svg><span><b>Two Reel Club</b><small>Members&rsquo; bar</small></span></a></li>
+          <li><a href="#organ" style="--colour: #5b3fa0"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m8" /></svg><span><b>Organ Loft</b><small>Former chapel</small></span></a></li>
+        </ul>
+      </section>
+
+      <div class="strip-head wrap"><h2>The prints come from eight shelves</h2><p>Labs and private collections lend them. Every reel goes back by post on Monday.</p></div>
+      <section class="row lenders" style="--loop: 58s" aria-label="Lenders">
+        <ul class="group">
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m9" /></svg>Half Moon Lab</div></li>
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m10" /></svg>Shelf Three</div></li>
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m11" /></svg>Kite Archive</div></li>
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m12" /></svg>Reversal Works</div></li>
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m7" /></svg>Spare Spool</div></li>
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m3" /></svg>Attic Stairs</div></li>
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m1" /></svg>Splice &amp; Sons</div></li>
+          <li><div class="frame"><svg class="mark" fill="currentColor" aria-hidden="true"><use href="#m6" /></svg>Dusk Library</div></li>
+        </ul>
+      </section>
+
+      <section class="nights wrap">
+        <h2>Which room, which night</h2>
+        <ol>
+          <li id="halyard"><span>Mon</span>Halyard Rooms, harbour newsreels</li><li id="lantern"><span>Tue</span>Tin Lantern, hand-coloured shorts</li>
+          <li id="quarry"><span>Wed</span>Quarry Steps, silent comedies</li><li id="ferry"><span>Thu</span>Ferry Shed, travel reels</li>
+          <li id="moth"><span>Fri</span>Moth House, insects up close</li><li id="lowtide"><span>Sat</span>Low Tide Kino, holiday footage</li>
+          <li id="tworeel"><span>Sat</span>Two Reel Club, bring your own</li><li id="organ"><span>Sun</span>Organ Loft, one long feature</li>
+        </ol>
+      </section>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.querySelector('.toggle');
+
+      for (const row of document.querySelectorAll('.row')) {
+        const group = row.querySelector('.group');
+        const copy = group.cloneNode(true);
+        copy.classList.add('copy');
+        copy.setAttribute('aria-hidden', 'true');
+        for (const link of copy.querySelectorAll('a')) link.tabIndex = -1;
+        row.append(copy);
+
+        // Tab can reach a logo that is outside the row at this moment: wind both groups to a time at which it is in view.
+        row.addEventListener('focusin', event => {
+          const animations = [group, copy].flatMap(list => list.getAnimations()); // empty under reduced motion
+          const tile = event.target.closest('li');
+          if (!animations.length || !group.contains(tile) || !event.target.matches(':focus-visible')) return;
+          const box = tile.getBoundingClientRect(), view = row.getBoundingClientRect();
+          if (box.left >= view.left && box.right <= view.right) return;
+          const wanted = Math.max(0, tile.offsetLeft - (row.clientWidth - box.width) / 2) / group.offsetWidth; // centred if possible
+          for (const animation of animations) {
+            const { duration, direction } = animation.effect.getTiming();
+            animation.currentTime = duration * (direction === 'reverse' ? 1 - wanted : wanted);
+          }
+        });
+      }
+      root.toggleAttribute('data-moving', true);
+
+      toggle.addEventListener('click', () => {
+        const paused = root.toggleAttribute('data-paused');
+        toggle.querySelector('span').textContent = paused ? 'Run the rows' : 'Pause the rows';
+      });
+    </script>
+  </body>
+</html>

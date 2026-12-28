@@ -1,0 +1,320 @@
+<!doctype html>
+<!--
+  DATA TABLE: scope pills, status select, search, sortable columns, row selection with bulk actions, pagination,
+  a no-match state, and rows that turn into labelled cards on phones.
+
+  Hard part: five controls change one list and must never disagree. Solution: the URL is the only state. Every control
+  writes a new URL, render() reads it and redraws everything, so reload, Back and "open page 3 in a new tab" all work.
+  Selection lives outside the URL as a Set of ids. It survives paging and sorting, and rows that stop matching the filter
+  are dropped from it, so a bulk action can never touch a row the user cannot find.
+
+  Adapting: replace `bookings`, COLUMNS, STATUS and SCOPES, then the row template. The state is kept in the #hash so the
+  file works from disk; use location.search in an app. With a server, send the same parameters, abort the previous
+  request on each change (AbortController), and add skeleton rows and an error row with a retry button in <tbody>.
+
+  React: state = useSearchParams(), selection = useState(new Set()), filtered rows = useMemo. Keep the CSS and the roles.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight bookings table</title>
+<style>
+  :root {
+    --page: #e8edee; --surface: #fff; --raised: #f5f7f7; --text: #13233a; --muted: #55636f; --border: #ccd5d9; --control: #84939d;
+    --accent: #14375e; --tag: #ffd24a; --picked: #fff7dc;
+    --good: #1c6b45; --wait: #8a5a00; --bad: #b02a1c;
+    --radius: 6px; --control-h: 44px;
+    --font: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.45 var(--font); }
+  main { max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.01em; }
+  .intro { margin: 6px 0 28px; color: var(--muted); } .toolbar p { margin: 0; }
+  button, select, input { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Filter bar: every control has the same height, search takes the spare width */
+  .filters, .scroll-row { display: flex; gap: 12px; }
+  .pills { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+  .pills label { position: relative; }
+  .pills input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .pills span { display: flex; align-items: center; gap: 8px; height: var(--control-h); padding: 0 18px; border: 1px solid var(--control); border-radius: 99px; background: var(--surface); white-space: nowrap; transition: background-color .15s ease-out; }
+  .pills b { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pills input:hover + span { background: var(--raised); }
+  .pills input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pills input:checked + span b { color: #c9d9ea; }
+  .pills input:focus-visible + span { outline: 3px solid #2f7de1; outline-offset: 2px; }
+  select, .search input { height: var(--control-h); border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); padding: 0 12px; }
+  .search { position: relative; flex: 1; min-width: 220px; }
+  .search svg { position: absolute; left: 14px; top: 13px; color: var(--muted); pointer-events: none; }
+  .search input { width: 100%; padding-left: 42px; }
+  .search input::placeholder { color: var(--muted); opacity: 1; }
+
+  .card { margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 20px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { position: sticky; top: 0; z-index: 1; height: 44px; padding-block: 0; background: var(--raised); box-shadow: inset 0 1px var(--border), inset 0 -1px var(--border); font-weight: 400; text-align: left; }
+  th, td { padding: 4px 12px; height: 56px; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background-color .15s ease-out; }
+  tbody tr:hover { background: var(--raised); }
+  tbody tr.picked { background: var(--picked); box-shadow: inset 4px 0 var(--tag); }
+  tbody th { font-weight: 600; text-align: left; white-space: nowrap; }
+  tbody small { display: block; font-size: 14px; color: var(--muted); }
+  .cargo { min-width: 170px; overflow-wrap: anywhere; } time { white-space: nowrap; } /* a long word wraps, a date does not */
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .check { width: 56px; padding: 0 0 0 8px; }
+  .check label { display: grid; grid-auto-flow: column; justify-content: start; align-items: center; gap: 4px; min-height: 44px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; margin: 13px; accent-color: var(--accent); }
+  .sort { display: inline-flex; align-items: center; gap: 6px; height: 44px; margin: 0 -8px; padding: 0 8px; border: 0; background: none; color: var(--muted); }
+  .sort:hover, [aria-sort] .sort { color: var(--text); }
+  .sort::after { content: ""; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); opacity: .3; }
+  [aria-sort] .sort::after { opacity: 1; } [aria-sort="ascending"] .sort::after { transform: rotate(180deg); }
+  .status { display: inline-flex; vertical-align: middle; align-items: center; gap: 8px; white-space: nowrap; }
+  .status::before { content: ""; width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 50%; }
+  .paid { color: var(--good); } .invoiced { color: var(--wait); } .unpaid { color: var(--bad); }
+  .paid::before, .unpaid::before { background: currentColor; }
+
+  .empty { margin: 0 20px 20px; padding: 48px 20px; border: 2px dashed var(--border); border-radius: var(--radius); text-align: center; }
+  .empty h2 { margin: 0 0 4px; font-size: 20px; overflow-wrap: anywhere; } .empty p { margin: 0 0 20px; color: var(--muted); }
+  .solid { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius); background: var(--accent); color: #fff; }
+
+  .pages { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 16px 20px; }
+  .pages a { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius); color: inherit; text-decoration: none; }
+  .pages a:hover { background: var(--raised); } .pages a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pages .short, .phone-sort { display: none; }
+
+  /* Last in the flow and sticky: it floats over the list but never moves a row or hides the end of the page */
+  .bulk { position: sticky; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 10px; width: fit-content; margin: 16px auto 0; padding: 8px 8px 8px 20px; border-radius: 10px; background: var(--text); color: #fff; box-shadow: 0 10px 28px rgb(19 35 58 / .28); }
+  .bulk p { margin: 0 12px 0 0; } tbody input, .pages a { scroll-margin: 64px 0 96px; } /* focus never lands under the header or the bar */
+  .bulk button { min-height: 44px; padding: 0 16px; border: 1px solid #62728a; border-radius: var(--radius); background: none; white-space: nowrap; }
+  .bulk button:hover:enabled { text-decoration: underline; text-underline-offset: 4px; } .bulk button:disabled { opacity: .5; cursor: default; }
+  .bulk .main { background: var(--tag); border-color: var(--tag); color: var(--text); }
+
+  @media (max-width: 1000px) { .filters { flex-direction: column-reverse; } .search { flex: none; } }
+  @media (max-width: 780px) {
+    main { padding: 24px 16px 40px; }
+    .scroll-row { overflow-x: auto; margin: 0 -16px; padding: 4px 16px; scrollbar-width: none; }
+    .phone-sort { display: flex; align-items: center; gap: 8px; }
+    .toolbar { padding: 6px 12px 6px 16px; }
+    .pages .full { display: none; } .pages .short { display: block; padding: 0 12px; }
+
+    /* Cards: cells keep their table roles and take their label from data-label */
+    table, thead, tbody, thead tr { display: block; }
+    thead th:not(.check) { display: none; } thead th.check { display: block; position: static; width: auto; }
+    thead .check span { position: static; width: auto; height: auto; clip-path: none; }
+    tbody tr { display: grid; grid-template: "check ref ref status" 44px ". cargo cargo cargo" auto ". sails weight charge" auto / 48px 1.4fr 1fr 1fr; gap: 0 8px; padding: 4px 16px 14px 0; }
+    tbody th, tbody td { height: auto; padding: 0; text-align: left; }
+    tbody td.cargo { padding-bottom: 10px; }
+    tbody [data-label]::before { content: attr(data-label); display: block; font-size: 14px; color: var(--muted); }
+    tbody th, td.status-cell { align-self: center; } td.status-cell { justify-self: end; }
+    tbody input, .pages a { scroll-margin-bottom: 200px; } .bulk { width: auto; flex-wrap: wrap; bottom: 8px; padding: 12px; }
+    .bulk p { flex: 1; margin: 0; } .bulk [data-do=paid], .bulk [data-do=cancel] { flex: 1 1 40%; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Freight bookings</h1>
+  <p class="intro">Cargo deck of the Karrow Sound ferry. Sample data, today is 12 May.</p>
+
+  <form class="filters" role="search">
+    <div class="scroll-row">
+      <fieldset class="pills"><legend class="sr">Sailings to show</legend></fieldset>
+      <select id="status" aria-label="Payment status"></select>
+    </div>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 4.5 4.5"/></svg>
+      <input id="q" type="search" aria-label="Search bookings" aria-keyshortcuts="/" placeholder="Search cargo, sender or number" autocomplete="off">
+    </div>
+  </form>
+
+  <section class="card" aria-label="Bookings">
+    <div class="toolbar">
+      <p id="count" role="status" tabindex="-1"></p>
+      <label class="phone-sort">Sort <select id="sort"></select></label>
+    </div>
+    <table role="table" aria-labelledby="count">
+      <thead role="rowgroup"><tr role="row">
+        <th class="check" role="columnheader" scope="col"><label><input type="checkbox" id="all"><span class="sr">Select this page</span></label></th>
+      </tr></thead>
+      <tbody role="rowgroup"></tbody>
+    </table>
+    <div class="empty" hidden>
+      <h2></h2>
+      <p>Try fewer letters, another payment status or all sailings.</p>
+      <button class="solid" type="button">Clear filters</button>
+    </div>
+    <nav class="pages" aria-label="Pages"></nav>
+  </section>
+
+  <div class="bulk" role="region" aria-label="Actions for selected bookings" hidden></div>
+  <p class="sr" id="live" role="status"></p>
+</main>
+
+<script>
+{
+  const TODAY = '2027-05-12', PAGE_SIZE = 8;
+  const STATUS = { unpaid: 'Unpaid', invoiced: 'Invoiced', paid: 'Paid' };
+  const COLUMNS = { id: 'Booking', cargo: 'Cargo', sails: 'Sailing', weight: 'Weight, kg', charge: 'Charge, €', status: 'Payment' };
+  const SCOPES = {
+    upcoming: ['Upcoming', b => !b.cancelled && b.sails >= TODAY],
+    sailed: ['Sailed', b => !b.cancelled && b.sails < TODAY],
+    cancelled: ['Cancelled', b => b.cancelled],
+    any: ['All', () => true],
+  };
+  const DEFAULTS = { scope: 'upcoming', status: 'all', q: '', sort: 'sails', dir: 'asc', page: 1 };
+
+  const goods = [['Cattle feed, 24 sacks', 'Outer Farm', 600], ['Roof slates, 2 pallets', 'Chapel repair group', 1840], ['Honey, 40 jars', 'North Shore hives', 32], ['Outboard engine', 'Quay workshop', 71], ['Library book crates', 'Island school', 118], ['Fence posts, 60', 'Outer Farm', 540], ['Oysters on ice', 'Low Tide shellfish', 210], ['Piano, upright', 'Village hall', 235], ['Seed potatoes, 30 bags', 'Croft growers', 750], ['Gas bottles, 12', 'Harbour store', 312], ['Wool bales, 9', 'Croft growers', 405], ['Bicycle parts', 'Quay workshop', 26]];
+  let bookings = Array.from({ length: 46 }, (_, i) => {
+    const [cargo, sender, base] = goods[(i * 5) % goods.length], weight = base + (i * 7) % 23;
+    return {
+      id: `KS-${1204 + i}`, cargo, sender, weight, charge: 14 + Math.round(weight * .11),
+      sails: new Date(Date.UTC(2027, 4, 1 + (i * 11) % 29)).toISOString().slice(0, 10),
+      status: ['paid', 'invoiced', 'paid', 'unpaid', 'paid'][(i * 3) % 5], cancelled: i % 9 === 4,
+    };
+  });
+
+  const $ = s => document.querySelector(s), selected = new Set();
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const day = iso => new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso));
+  const money = n => n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const plural = n => `${n.toLocaleString('en-GB')} booking${n === 1 ? '' : 's'}`;
+  let state, matching = [], visible = [], timer;
+
+  // URL <-> state. Unknown values fall back to the default, so a broken link still shows a list.
+  const readUrl = () => {
+    const s = { ...DEFAULTS, ...Object.fromEntries(new URLSearchParams(location.hash.slice(1))) };
+    if (!Object.hasOwn(SCOPES, s.scope)) s.scope = DEFAULTS.scope;
+    if (!Object.hasOwn(STATUS, s.status)) s.status = 'all';
+    if (!Object.hasOwn(COLUMNS, s.sort)) s.sort = DEFAULTS.sort;
+    return { ...s, dir: s.dir === 'desc' ? 'desc' : 'asc', page: Math.max(1, parseInt(s.page) || 1) };
+  };
+  const urlFor = patch => '#' + new URLSearchParams(Object.entries({ ...state, ...patch }).filter(([k, v]) => v !== DEFAULTS[k]));
+  // Any change except paging goes back to page 1, and takes along letters still waiting for the typing delay.
+  // Typing replaces the history entry instead of adding one per letter.
+  function go(patch, method = 'pushState') {
+    clearTimeout(timer);
+    history[method](null, '', urlFor({ page: 1, q: $('#q').value.trim(), ...patch }));
+    render();
+  }
+
+  function render() {
+    state = readUrl();
+    const words = state.q.toLowerCase().split(' ');
+    const found = bookings.filter(b => (state.status === 'all' || b.status === state.status)
+      && words.every(w => `${b.id} ${b.cargo} ${b.sender}`.toLowerCase().includes(w)));
+    const rank = b => state.sort === 'status' ? Object.keys(STATUS).indexOf(b.status) : b[state.sort];
+    const order = (a, b) => typeof rank(a) === 'number' ? rank(a) - rank(b) : rank(a).localeCompare(rank(b));
+    matching = found.filter(SCOPES[state.scope][1]).sort((a, b) => (state.dir === 'desc' ? -1 : 1) * order(a, b) || a.id.localeCompare(b.id));
+    for (const id of selected) if (!matching.some(b => b.id === id)) selected.delete(id);
+    const pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE)), page = Math.min(state.page, pages), from = (page - 1) * PAGE_SIZE;
+    visible = matching.slice(from, from + PAGE_SIZE);
+    // Controls follow the state too, because Back can change it without a click on them.
+    for (const [key, [, test]] of Object.entries(SCOPES)) {
+      const input = $(`[name=scope][value=${key}]`);
+      input.checked = key === state.scope;
+      input.nextElementSibling.querySelector('b').textContent = found.filter(test).length;
+    }
+    $('#status').value = state.status;
+    $('#sort').value = `${state.sort} ${state.dir}`;
+    if ($('#q').value.trim() !== state.q) $('#q').value = state.q; // leaves the caret alone while typing
+    for (const th of document.querySelectorAll('thead [data-key]')) {
+      if (th.dataset.key === state.sort) th.setAttribute('aria-sort', state.dir === 'asc' ? 'ascending' : 'descending');
+      else th.removeAttribute('aria-sort');
+    }
+
+    $('#count').textContent = matching.length ? `${plural(matching.length)}, showing ${from + 1} to ${from + visible.length}` : 'No bookings found';
+    $('table').hidden = !matching.length;
+    $('.empty').hidden = matching.length > 0;
+    $('.empty h2').textContent = state.q ? `Nothing here matches “${state.q}”` : 'No bookings with these filters';
+    $('tbody').innerHTML = visible.map(b => `
+      <tr role="row" data-id="${b.id}">
+        <td role="cell" class="check"><label><input type="checkbox" aria-label="Select ${b.id}, ${esc(b.cargo)}"></label></td>
+        <th role="rowheader" scope="row" style="grid-area: ref">${b.id}</th>
+        <td role="cell" class="cargo" style="grid-area: cargo">${esc(b.cargo)}<small>${esc(b.sender)}</small></td>
+        <td role="cell" data-label="Sailing" style="grid-area: sails"><time datetime="${b.sails}">${day(b.sails)}</time></td>
+        <td role="cell" class="num" data-label="Weight, kg" style="grid-area: weight">${b.weight.toLocaleString('en-GB')}</td>
+        <td role="cell" class="num" data-label="Charge, €" style="grid-area: charge">${money(b.charge)}</td>
+        <td role="cell" class="status-cell" style="grid-area: status"><span class="status ${b.status}">${STATUS[b.status]}</span></td>
+      </tr>`).join('');
+
+    const link = (n, text, extra = '') => `<a href="${esc(urlFor({ page: n }))}" ${extra}>${text}</a>`;
+    const numbers = [...new Set([1, page - 1, page, page + 1, pages])].filter(n => n >= 1 && n <= pages);
+    $('.pages').hidden = pages === 1;
+    $('.pages').innerHTML = (page > 1 ? link(page - 1, 'Previous') : '')
+      + numbers.map((n, i) => (n - numbers[i - 1] > 1 ? '<span class="full">…</span>' : '')
+        + link(n, n, `class="full" aria-label="Page ${n}"${n === page ? ' aria-current="page"' : ''}`)).join('')
+      + `<span class="short">${page} of ${pages}</span>` + (page < pages ? link(page + 1, 'Next') : '');
+    renderSelection();
+  }
+
+  // Selection only touches classes and the bar. Redrawing the rows here would lose keyboard focus.
+  function renderSelection() {
+    for (const tr of $('tbody').rows) {
+      const on = selected.has(tr.dataset.id);
+      tr.classList.toggle('picked', on);
+      tr.querySelector('input').checked = on;
+    }
+    const here = visible.filter(b => selected.has(b.id)).length, n = selected.size, chosen = matching.filter(b => selected.has(b.id));
+    Object.assign($('#all'), { checked: here > 0 && here === visible.length, indeterminate: here > 0 && here < visible.length });
+    $('.bulk').hidden = !n; $('#live').textContent = n ? `${n} selected` : ''; // the bar is far from the checkbox, so say it
+    // An action that would change nothing is disabled
+    $('.bulk').innerHTML = `<p>${n} selected</p>
+      ${n < matching.length ? `<button type="button" data-do="every">Select all ${matching.length}</button>` : ''}
+      <button type="button" data-do="clear">Clear</button>
+      <button type="button" class="main" data-do="paid"${chosen.some(b => b.status !== 'paid') ? '' : ' disabled'}>Mark paid</button>
+      <button type="button" data-do="cancel"${chosen.some(b => !b.cancelled) ? '' : ' disabled'}>Cancel ${n === 1 ? 'booking' : 'bookings'}</button>`;
+  }
+
+  let before;
+  const actions = {
+    every: () => { matching.forEach(b => selected.add(b.id)); renderSelection(); $('.bulk [data-do=clear]').focus(); },
+    clear: () => { selected.clear(); renderSelection(); $('#count').focus(); },
+    paid: () => apply({ status: 'paid' }, 'marked as paid'),
+    cancel: () => apply({ cancelled: true }, 'cancelled'),
+    undo: () => { bookings = before; render(); $('#live').textContent = 'Change undone'; $('#count').focus(); },
+  };
+  function apply(change, words) { // reversible, so it offers Undo in place of a confirmation dialog
+    const changed = bookings.filter(b => selected.has(b.id) && Object.keys(change).some(k => b[k] !== change[k]));
+    const text = `${plural(changed.length)} ${words}`;
+    before = bookings;
+    bookings = bookings.map(b => selected.has(b.id) ? { ...b, ...change } : b);
+    selected.clear();
+    render();
+    $('.bulk').hidden = false;
+    $('.bulk').innerHTML = `<p>${text}</p><button type="button" class="main" data-do="undo">Undo</button>`;
+    $('.bulk button').focus();
+    $('#live').textContent = text;
+  }
+
+  // Static parts built once from the config
+  $('.pills').insertAdjacentHTML('beforeend', Object.entries(SCOPES).map(([k, [label]]) => `<label><input type="radio" name="scope" value="${k}"><span>${label} <b></b></span></label>`).join(''));
+  $('#status').innerHTML = '<option value="all">All payments</option>' + Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('#sort').innerHTML = Object.entries(COLUMNS).flatMap(([k, label]) => [`<option value="${k} asc">${label} ↑</option>`, `<option value="${k} desc">${label} ↓</option>`]).join('');
+  $('thead tr').insertAdjacentHTML('beforeend', Object.entries(COLUMNS).map(([k, label]) => `<th role="columnheader" scope="col" data-key="${k}"${/weight|charge/.test(k) ? ' class="num"' : ''}><button type="button" class="sort">${label}</button></th>`).join(''));
+
+  $('.pills').addEventListener('change', e => go({ scope: e.target.value }));
+  $('#status').addEventListener('change', e => go({ status: e.target.value }));
+  $('#sort').addEventListener('change', e => { const [sort, dir] = e.target.value.split(' '); go({ sort, dir }); });
+  $('#q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => go({}, 'replaceState'), 250); });
+  $('.filters').addEventListener('submit', e => e.preventDefault());
+  $('thead').addEventListener('click', e => {
+    const key = e.target.closest('.sort')?.parentElement.dataset.key;
+    if (key) go({ sort: key, dir: key === state.sort && state.dir === 'asc' ? 'desc' : 'asc' });
+  });
+  $('#all').addEventListener('change', e => { visible.forEach(b => selected[e.target.checked ? 'add' : 'delete'](b.id)); renderSelection(); });
+  $('tbody').addEventListener('change', e => { selected[e.target.checked ? 'add' : 'delete'](e.target.closest('tr').dataset.id); renderSelection(); });
+  $('.bulk').addEventListener('click', e => actions[e.target.dataset.do]?.());
+  $('.empty button').addEventListener('click', () => { go({ ...DEFAULTS, scope: 'any' }); $('#q').focus(); });
+  addEventListener('keydown', e => { if (e.key === '/' && !e.target.closest('select, input:not([type=checkbox], [type=radio])')) { e.preventDefault(); $('#q').focus(); } });
+  // Page links and Back change the hash themselves. After paging, focus goes to the count so reading starts at the top.
+  addEventListener('hashchange', () => { clearTimeout(timer); const old = state.page; render(); if (state.page !== old) { $('#count').focus({ preventScroll: true }); $('.card').scrollIntoView(); } });
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!--
+  Fixed header over a dark hero with a mega menu, and a phone drawer with the same links below 1024px.
+  The bar is transparent with a white logo over the hero, and frosted white with a colour logo after scroll.
+
+  Hard part 1, hover against click: hover opens after 140ms, so a click just after would close the menu again.
+  The first click on a hover-opened menu pins it instead. A pinned menu ignores the pointer leaving.
+  Focus moving into a panel pins it too, so a nudged mouse cannot hide the link that has focus.
+  Hard part 2, crossing other items on the way to a link: switching also waits 140ms and closing waits 240ms.
+  Hard part 3, colours: each state only changes tokens on the header, so bar, logo, links and panel change together.
+
+  Change when adapting: the tokens, the links, and data-hero (remove it on pages with a light hero).
+  React: keep `current` and `pinned` in state, the timer in a ref, and render bar and drawer from one array of groups.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Header with mega menu</title>
+    <style>
+      :root {
+        --night: #0b0e13;
+        --night-raised: #151a22;
+        --day: #f3f5f7;
+        --ink: #161b22;
+        --ink-muted: #4c5663;
+        --lamp: #ff7a66; /* red light keeps eyes adapted to the dark */
+        --lamp-deep: #b3261e;
+        --bar: 80px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --display: Optima, Candara, 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+        --body: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html { scroll-padding-top: calc(var(--bar) + 16px); }
+      html:has(dialog[open]) { overflow: hidden; }
+      body { background: var(--day); color: var(--ink); font: 16px/1.6 var(--body); }
+      a { color: inherit; text-decoration: none; } ul { padding: 0; list-style: none; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--accent, var(--lamp-deep)); outline-offset: 3px; border-radius: 4px; }
+      .wrap { width: min(1136px, 100% - 48px); margin-inline: auto; }
+      .skip { position: fixed; z-index: 60; top: 8px; left: 8px; padding: 10px 16px; background: #fff; translate: 0 -80px; } .skip:focus { translate: 0 0; }
+      .sentinel { position: absolute; top: 0; height: 1px; width: 1px; }
+
+      /* Header: three states, all expressed as tokens */
+      .site-header {
+        --bg: transparent; --panel: #fff; --text: var(--ink); --muted: var(--ink-muted); --line: #d5dbe1;
+        --accent: var(--lamp-deep); --button-text: #fff; --shadow: 0 0 0 transparent; --white-logo: 0;
+        position: fixed; z-index: 50; inset: 0 0 auto; height: var(--bar);
+        color: var(--text); background: var(--bg); box-shadow: var(--shadow);
+        transition: background-color 300ms, box-shadow 300ms;
+      }
+      .site-header[data-hero='dark']:not([data-scrolled]) {
+        --panel: var(--night-raised); --text: #f1f4f7; --muted: #aeb7c3; --line: #39424f; --accent: var(--lamp); --button-text: #1d0905; --white-logo: 1;
+      }
+      .site-header[data-scrolled] { --bg: #fffffff2; --shadow: 0 1px 2px #0b0e131f; backdrop-filter: blur(12px); }
+      .site-header[data-open] { --bg: var(--panel); }
+      .bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+      /* Two logo files stacked in one cell, so the swap is a cross-fade without layout shift */
+      .logo { display: grid; min-height: 44px; align-items: center; }
+      .logo svg { grid-area: 1 / 1; width: 186px; height: 32px; transition: opacity 300ms; }
+      .on-dark { opacity: var(--white-logo); } .on-light { opacity: calc(1 - var(--white-logo)); }
+
+      .nav, .nav > ul, .item { height: 100%; display: flex; align-items: center; } /* full height: no gap between trigger and panel */
+      .top { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; font-size: 15px; font-weight: 500; text-align: left; transition: color 150ms; }
+      .top:hover, .top[aria-expanded='true'] { color: var(--accent); }
+      .chevron { flex: none; width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: rotate 200ms var(--ease); }
+      [aria-expanded='true'] .chevron, details[open] .chevron { rotate: 180deg; }
+      .actions { display: flex; align-items: center; gap: 8px; }
+      .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: border-color 150ms, filter 150ms; }
+      .button:hover { border-color: var(--accent); } .button.main:hover { filter: brightness(1.1); }
+      .button.main { background: var(--accent); border-color: var(--accent); color: var(--button-text); }
+
+      .panel {
+        position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--bar)); overflow-y: auto; overflow-wrap: anywhere;
+        background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 24px 40px #0b0e1333;
+        visibility: hidden; opacity: 0; translate: 0 -6px; /* closing is instant, only opening is animated */
+      }
+      .item[data-open] .panel { visibility: visible; opacity: 1; translate: 0 0; transition: opacity 180ms ease-out, translate 180ms var(--ease); }
+      [data-switching] .item[data-open] .panel { transition: none; }
+      .panel .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 272px; gap: 40px; padding-block: 32px 40px; }
+      .group h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 600 15px/1.4 var(--body); color: var(--accent); }
+      .group a { display: flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--muted); transition: color 150ms, translate 150ms; }
+      .group a:hover, .group a:focus-visible { color: var(--text); translate: 4px 0; }
+      .aside { display: grid; align-content: start; gap: 6px; padding-left: 32px; border-left: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+      .aside svg { width: 72px; margin-bottom: 8px; }
+      .aside strong { color: var(--text); font: 600 20px/1.3 var(--display); }
+      .aside a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+      /* Phone drawer. Always in the night palette. */
+      .drawer {
+        --accent: var(--lamp); --line: #39424f; --text: #f1f4f7; --muted: #c0c8d2; --button-text: #1d0905;
+        width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--night); color: var(--text);
+      }
+      .drawer[open] { display: grid; grid-template-rows: 64px 1fr auto; animation: drawer 260ms var(--ease); }
+      @keyframes drawer { from { opacity: 0; translate: 32px 0; } }
+      .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 0 24px; font: 600 20px var(--display); }
+      .drawer-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 24px; }
+      .drawer-body > a, summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--line); font: 22px/1.3 var(--display); cursor: pointer; }
+      summary::-webkit-details-marker { display: none; } details[open] summary { color: var(--accent); }
+      .drawer .group { padding: 20px 0 4px 16px; }
+      .drawer-foot { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
+      .drawer-foot .button { justify-content: center; }
+      .icon-button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; }
+      .icon-button svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; } .menu-button { display: none; }
+
+      /* Page */
+      .hero { position: relative; min-height: min(820px, 100svh); display: grid; align-items: end; overflow: clip; padding: 160px 0 112px; background: linear-gradient(#0b0e13 40%, #1d2027 82%, #3a2320); color: #f1f4f7; }
+      .hero > svg { position: absolute; right: min(0px, 100vw - 960px); bottom: 0; height: 100%; overflow: visible; } /* the hill runs past the viewBox */
+      .trails { mask: linear-gradient(transparent 230px, #000 370px); }
+      .hero .wrap { --accent: var(--lamp); --button-text: #1d0905; position: relative; }
+      h1 { max-width: 11ch; font: 400 clamp(46px, 7vw, 92px) / 1 var(--display); letter-spacing: -0.02em; }
+      .hero p { max-width: 40ch; margin: 24px 0 32px; font-size: 19px; color: #c6cdd6; }
+      .tonight { padding-block: 104px 128px; }
+      h2 { font: 400 clamp(32px, 4vw, 48px) / 1.1 var(--display); letter-spacing: -0.01em; }
+      .tonight > p { margin: 12px 0 40px; max-width: 56ch; color: var(--ink-muted); }
+      table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+      th, td { padding: 18px 12px 18px 0; border-bottom: 1px solid #cfd6dd; text-align: left; vertical-align: top; }
+      thead th { font-size: 14px; color: var(--ink-muted); font-weight: 500; } tbody th { font: 22px/1.3 var(--display); }
+
+      @media (max-width: 1023px) {
+        :root { --bar: 64px; }
+        .nav, .actions .button { display: none; }
+        .menu-button { display: grid; margin-right: -10px; }
+      }
+      @media (max-width: 720px) {
+        .hero { padding-bottom: 72px; }
+        .hero > svg { height: 70%; right: -150px; top: 0; bottom: auto; }
+        .tonight { padding-block: 72px; }
+        th, td { padding-block: 14px; font-size: 15px; } tbody th { font-size: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        .group a:hover, .group a:focus-visible { translate: none; }
+      }
+    </style>
+    <!-- Without script nothing can switch colours, so the bar stays with the hero and menus open on hover or focus. -->
+    <noscript><style>.site-header { position: absolute; } .item:is(:hover, :focus-within) .panel { visibility: visible; opacity: 1; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <span class="sentinel"></span>
+    <header class="site-header" data-hero="dark">
+      <div class="bar wrap">
+        <a class="logo" href="#main" aria-label="Fell Observatory, home">
+          <svg class="on-dark" viewBox="0 0 186 32" aria-hidden="true">
+            <path d="M3 25a12 12 0 0 1 24 0zM1 28h28" fill="#fff" stroke="#fff" stroke-width="2" /><path d="m15 25 5-14" stroke="#0b0e13" stroke-width="3" />
+            <text x="40" y="23" fill="#fff" font-size="20" font-family="Optima, Candara, sans-serif">Fell Observatory</text></svg>
+          <svg class="on-light" viewBox="0 0 186 32" aria-hidden="true">
+            <path d="M3 25a12 12 0 0 1 24 0zM1 28h28" fill="#161b22" stroke="#161b22" stroke-width="2" /><path d="m15 25 5-14" stroke="#ff7a66" stroke-width="3" />
+            <text x="40" y="23" fill="#161b22" font-size="20" font-family="Optima, Candara, sans-serif">Fell Observatory</text></svg>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li class="item"><a class="top" href="#tonight">Tonight</a></li>
+            <li class="item">
+              <button class="top" aria-expanded="false" aria-controls="panel-visit">Visit <svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="m1 3 4 4 4-4" /></svg></button>
+              <div class="panel" id="panel-visit"><div class="wrap">
+                  <div class="group"><h2>Evenings</h2><ul><li><a href="#main">Public viewing</a></li><li><a href="#main">Meteor watch</a></li><li><a href="#main">Family first hour</a></li><li><a href="#main">Photography by red light</a></li></ul></div>
+                  <div class="group"><h2>Plan the trip</h2><ul><li><a href="#main">Getting here after dark</a></li><li><a href="#main">Cloud and refunds</a></li><li><a href="#main">Step-free access</a></li><li><a href="#main">Rooms at the lodge</a></li></ul></div>
+                  <div class="group"><h2>Groups</h2><ul><li><a href="#main">School nights</a></li><li><a href="#main">Clubs and societies</a></li><li><a href="#main">Private hire</a></li></ul></div>
+                  <div class="aside">
+                    <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#2b323d" /><path d="M36 2a34 34 0 0 1 0 68 46 46 0 0 0 0-68" fill="#e9dfc9" /></svg>
+                    <strong>Next clear night: Thursday</strong><span>Dome open 21:40 to 23:30. Sample date, 14 places left.</span><a href="#tonight">See what is up</a>
+                  </div>
+              </div></div>
+            </li>
+            <li class="item">
+              <button class="top" aria-expanded="false" aria-controls="panel-observe">Observe <svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="m1 3 4 4 4-4" /></svg></button>
+              <div class="panel" id="panel-observe"><div class="wrap">
+                  <div class="group"><h2>Instruments</h2><ul><li><a href="#main">60 cm reflector</a></li><li><a href="#main">Solar telescope</a></li><li><a href="#main">Radio dish</a></li><li><a href="#main">Telescopes on loan</a></li></ul></div>
+                  <div class="group"><h2>What to look for</h2><ul><li><a href="#main">Planets this month</a></li><li><a href="#main">Moon calendar</a></li><li><a href="#main">Satellite passes</a></li><li><a href="#main">Variable stars</a></li></ul></div>
+                  <div class="group"><h2>Use our data</h2><ul><li><a href="#main">Image archive</a></li><li><a href="#main">Sky brightness log</a></li><li><a href="#main">Request telescope time</a></li></ul></div>
+                  <div class="aside">
+                    <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 34 42-20 6 13-42 20zM36 38l-14 30M38 38l12 30" /><circle cx="37" cy="37" r="4" fill="currentColor" /></svg>
+                    <strong>The reflector is free on Sunday</strong><span>Members can reserve it in half-hour slots.</span><a href="#main">Request a slot</a>
+                  </div>
+              </div></div>
+            </li>
+            <li class="item"><a class="top" href="#main">Learn</a></li><li class="item"><a class="top" href="#main">Journal</a></li>
+          </ul>
+        </nav>
+        <div class="actions">
+          <a class="button" href="#main">Members</a><a class="button main" href="#tonight">Book a night</a>
+          <button class="icon-button menu-button" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <dialog class="drawer" aria-label="Menu">
+      <div class="drawer-head">Menu <button class="icon-button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg></button></div>
+      <nav class="drawer-body" aria-label="Phone menu"></nav>
+      <div class="drawer-foot"><a class="button" href="#main">Members</a><a class="button main" href="#tonight">Book a night</a></div>
+    </dialog>
+
+    <main id="main">
+      <section class="hero">
+        <svg viewBox="0 0 900 820" aria-hidden="true">
+          <g class="trails" fill="none" stroke="#dfe7f2" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="560" cy="300" r="46" pathLength="100" stroke-dasharray="16 40" /><circle cx="560" cy="300" r="92" pathLength="100" stroke-dasharray="14 22 14 50" opacity=".7" />
+            <circle cx="560" cy="300" r="131" pathLength="100" stroke-dasharray="15 33 15 9" stroke="#ffc9a8" /><circle cx="560" cy="300" r="176" pathLength="100" stroke-dasharray="14 11 14 47" opacity=".5" />
+            <circle cx="560" cy="300" r="214" pathLength="100" stroke-dasharray="15 26" stroke-dashoffset="9" /><circle cx="560" cy="300" r="263" pathLength="100" stroke-dasharray="14 8 14 30" opacity=".6" stroke="#b9d0ff" />
+            <circle cx="560" cy="300" r="318" pathLength="100" stroke-dasharray="15 19" stroke-dashoffset="30" opacity=".5" /><circle cx="560" cy="300" r="371" pathLength="100" stroke-dasharray="14 37 14 6" opacity=".7" />
+            <circle cx="560" cy="300" r="436" pathLength="100" stroke-dasharray="15 12" stroke-dashoffset="4" opacity=".35" /><circle cx="560" cy="300" r="3" fill="#fff" />
+          </g>
+          <path d="M-1400 840c600 0 1200-40 1460-72 160-20 270-44 410-38s300-20 430-64l400-90v1400h-2700z" fill="#07090c" />
+          <path d="M420 736V620a140 140 0 0 1 280 0v116z" fill="#07090c" /><path d="M548 612c0-52 6-92 22-130 26 4 40 10 52 20-20 36-26 70-26 110z" fill="#ff7a66" /><path d="M404 612h312v14H404z" fill="#1c222b" />
+        </svg>
+        <div class="wrap">
+          <h1>The dome opens at dusk</h1>
+          <p>Public nights on a dark hill, with a 60 cm reflector and someone beside you who knows where to point it.</p>
+          <a class="button main" href="#tonight">See tonight’s sky</a>
+        </div>
+      </section>
+      <section class="tonight wrap" id="tonight">
+        <h2>Up tonight, in order</h2>
+        <p>Sample list for a clear evening. Times are when each object stands highest above the hill.</p>
+        <table>
+          <thead><tr><th scope="col">Object</th><th scope="col">Highest</th><th scope="col">Seen through</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Saturn</th><td>20:55</td><td>Reflector, rings tilted open</td></tr>
+            <tr><th scope="row">Double Cluster</th><td>21:30</td><td>Binoculars from the terrace</td></tr>
+            <tr><th scope="row">Pleiades</th><td>23:25</td><td>Naked eye</td></tr>
+            <tr><th scope="row">Orion Nebula</th><td>01:15</td><td>Reflector, late session only</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      const OPEN_DELAY = 140;
+      const CLOSE_DELAY = 240;
+      const header = document.querySelector('.site-header');
+      const nav = header.querySelector('.nav');
+      const drawer = document.querySelector('.drawer');
+      let current = null; // the open .item
+      let pinned = false; // opened or confirmed by click or key: the pointer leaving no longer closes it
+      let timer;
+
+      // Colour state: a 1px sentinel at the top of the page, no scroll listener
+      const atTop = new IntersectionObserver(([entry]) => header.toggleAttribute('data-scrolled', !entry.isIntersecting));
+      atTop.observe(document.querySelector('.sentinel'));
+
+      function setOpen(item, pin = false) {
+        clearTimeout(timer);
+        header.toggleAttribute('data-switching', Boolean(current && item && current !== item)); // no fade between panels
+        for (const el of nav.querySelectorAll('.item:has(.panel)')) {
+          el.toggleAttribute('data-open', el === item);
+          el.querySelector('.top').setAttribute('aria-expanded', el === item);
+        }
+        header.toggleAttribute('data-open', Boolean(item));
+        current = item;
+        pinned = Boolean(item) && pin;
+      }
+
+      function hover(e, next, delay) {
+        if (e.pointerType !== 'mouse') return; // touch also sends pointerenter, just before its click
+        clearTimeout(timer);
+        if (current?.querySelector('.panel').contains(document.activeElement)) return; // never hide the focused link
+        if (next ? next !== current : current && !pinned) timer = setTimeout(setOpen, delay, next);
+      }
+
+      for (const item of nav.querySelectorAll('.item:has(.panel)')) {
+        item.querySelector('.top').addEventListener('click', () => setOpen(current === item && pinned ? null : item, true));
+        item.addEventListener('pointerenter', e => hover(e, item, OPEN_DELAY));
+        item.addEventListener('pointerleave', e => hover(e, null, CLOSE_DELAY));
+        item.querySelector('.panel').addEventListener('focusin', () => setOpen(item, true));
+        item.addEventListener('focusout', e => {
+          if (current === item && e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(null);
+        });
+      }
+
+      nav.addEventListener('click', e => e.target.closest('.panel a') && setOpen(null));
+      document.addEventListener('pointerdown', e => current && !current.contains(e.target) && setOpen(null));
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !current) return;
+        if (current.contains(document.activeElement)) current.querySelector('.top').focus();
+        setOpen(null);
+      });
+
+      // Left and right move along the bar; down enters a panel; up and down move inside it
+      nav.addEventListener('keydown', e => {
+        const tops = [...nav.querySelectorAll('.top')];
+        const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+        const item = e.target.closest('.item');
+        const panel = item?.querySelector('.panel');
+        if (!step) return;
+        if (e.target.matches('.top') && /Left|Right/.test(e.key)) {
+          tops[(tops.indexOf(e.target) + step + tops.length) % tops.length].focus();
+        } else if (panel && /Up|Down/.test(e.key)) {
+          const stops = [item.querySelector('.top'), ...panel.querySelectorAll('a')];
+          if (current !== item) setOpen(item, true);
+          stops[Math.min(Math.max(stops.indexOf(e.target) + step, 0), stops.length - 1)].focus();
+        } else return;
+        e.preventDefault();
+      });
+
+      // Phone drawer: same links as the bar. <dialog> gives the focus trap, Escape and focus return.
+      const body = drawer.querySelector('.drawer-body');
+      for (const item of nav.querySelectorAll('.item')) {
+        const top = item.querySelector('.top');
+        if (top.matches('a')) {
+          body.append(Object.assign(document.createElement('a'), { href: top.href, textContent: top.textContent }));
+          continue;
+        }
+        const section = document.createElement('details');
+        section.name = 'drawer'; // one open section at a time
+        section.append(document.createElement('summary'), ...[...item.querySelectorAll('.group')].map(g => g.cloneNode(true)));
+        section.firstChild.append(...[...top.childNodes].map(n => n.cloneNode(true)));
+        body.append(section);
+      }
+      document.querySelector('.menu-button').addEventListener('click', () => drawer.showModal());
+      drawer.addEventListener('click', e => e.target.closest('a, [data-close]') && drawer.close());
+      // Crossing the breakpoint closes both, or the hidden one would leave its state on the header
+      matchMedia('(min-width: 1024px)').addEventListener('change', () => (drawer.close(), setOpen(null)));
+    </script>
+  </body>
+</html>

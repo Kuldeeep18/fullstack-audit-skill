@@ -1,0 +1,277 @@
+<!doctype html>
+<!--
+  DAY SCHEDULE: machines down, hours across, bookings placed from data, a now line, and a details panel.
+
+  Hard parts
+  1. One scroll area with a frozen column and a frozen header. Everything sits in one CSS grid inside one overflow box.
+     The header is sticky to the top, names are sticky to the left, the corner to both. No scroll listeners, nothing to sync.
+  2. Overlaps. pack() gives each booking the first lane that is free at its start, per machine. The row grows by lane.
+  3. Text. The now line runs under the bars; a running bar continues it as the edge between its two tones, so it never
+     crosses a label. Labels are sticky inside the bar, so a job that began off screen still shows its name. This needs
+     `overflow: clip` on the bar, because `hidden` would make the bar a scroll box of its own and kill sticky.
+  4. Status is worked out from the clock and the operator. It is never stored, so it cannot be out of date.
+
+  Adapting: change OPEN, CLOSE, MACHINES and `jobs` (times are hours, 9.5 is 9:30, 25 is 1:00 the next day) and --hour for
+  the scale. now() must return hours too, in the business time zone and not the browser's:
+    const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', timeStyle: 'short' }).format().split(':');
+    return +h + m / 60;
+  For more than a week or about 100 rows, draw only the visible rows.
+
+  React: keep pack() as a pure function in useMemo, pass --from, --hours and --lane as style, keep `minute` in state with an
+  interval in useEffect, and move focus with refs keyed by job id.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press room day schedule</title>
+<style>
+  :root {
+    --page: #f3efe4; --surface: #fffdf8; --text: #24211c; --muted: #655f53; --border: #dcd5c4; --control: #8d8574;
+    --past: #f4efe0; --now: #24211c; --focus: #1a56c4;
+    --run: #8fd9cb; --run-left: #d3f1ea; --run-text: #0d3a33;
+    --booked: #fffdf8; --booked-line: #35558f; --alert: #ffdfe0; --alert-text: #921527; --done: #e4dece; --done-line: #b3a98f; --done-text: #5a5447;
+    --col: 184px; --hour: 100px; --lane: 40px; --head: 48px;
+    --display: Rockwell, "Rockwell Nova", "Roboto Slab", "Bookman Old Style", serif;
+    --body: "Gill Sans Nova", "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.4 var(--body); }
+  main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1, h2 { margin: 0; font-family: var(--display); line-height: 1.15; }
+  h1 { font-size: 32px; }
+  button, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); transition: background-color .15s ease-out; }
+  .btn:hover { background: var(--past); }
+  .btn.dark { background: var(--text); border-color: var(--text); color: #fff; }
+
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 20px; }
+  .top p { margin: 4px 0 0; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 22px; height: 14px; border-radius: 3px; border-style: solid; border-width: 1px; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 20px; align-items: start; }
+  /* scroll-padding keeps a focused bar clear of the frozen column and header */
+  .scroller { overflow: auto; max-height: min(660px, 78svh); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); scroll-padding: calc(var(--head) + 8px) 24px 24px calc(var(--col) + 8px); }
+  .board { display: grid; grid-template-columns: var(--col) calc(var(--span) * var(--hour)); width: max-content; }
+  .corner, .hours { position: sticky; top: 0; z-index: 4; height: var(--head); background: var(--surface); border-bottom: 1px solid var(--control); }
+  .corner { left: 0; z-index: 5; display: flex; align-items: center; padding-left: 16px; border-right: 1px solid var(--control); color: var(--muted); }
+  .hours span { position: absolute; left: calc(var(--at) * var(--hour)); padding: 12px 0 0 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hours .near { visibility: hidden; }
+  .hours b { position: absolute; bottom: 0; left: calc(var(--now-at) * var(--hour)); translate: -50%; padding: 4px 10px; border-radius: 4px 4px 0 0; background: var(--now); color: #fff; font-weight: 400; white-space: nowrap; }
+  /* One element is both the tinted past and the now line. It is a grid item that spans every row. */
+  .past { grid-column: 2; grid-row: 2 / span var(--rows); z-index: 0; width: calc(var(--now-at) * var(--hour) + 1px); border-right: 2px solid var(--now); background: var(--past); }
+  .closed .past { border-color: transparent; } .closed .hours b { display: none; } /* outside opening hours */
+  .name { grid-column: 1; position: sticky; left: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: 0 12px 0 16px; line-height: 1.2; background: var(--surface); border: solid var(--border); border-width: 0 1px 1px 0; border-right-color: var(--control); }
+  .name small { font-size: 14px; color: var(--muted); }
+  .name .clash { color: var(--alert-text); }
+  .track { grid-column: 2; position: relative; z-index: 1; height: calc(var(--lanes) * var(--lane) + 12px); margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--border); background: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px var(--hour)); }
+
+  .bar { position: absolute; top: calc(6px + var(--row) * var(--lane) + 2px); left: calc(var(--from) * var(--hour) + 1px); width: calc(var(--hours) * var(--hour) - 2px); height: calc(var(--lane) - 4px); scroll-margin-top: calc(var(--head) + 8px); container-type: inline-size; overflow: clip; padding: 0; border: 1px solid transparent; border-radius: 5px; text-align: left; }
+  .bar:hover { filter: brightness(.95); }
+  .bar[aria-current] { outline: 3px solid var(--text); outline-offset: 1px; }
+  .bar:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .label { position: sticky; left: calc(var(--col) + 8px); display: inline-block; max-width: 100%; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+  @container (max-width: 130px) { .label b { display: none; } }
+  @container (max-width: 60px) { .label { visibility: hidden; } }
+  .running { background: linear-gradient(90deg, var(--run) calc((var(--now-at) - var(--from)) * var(--hour)), var(--run-left) 0); color: var(--run-text); border-color: #3f9c8c; }
+  .booked { background: var(--booked); border-color: var(--booked-line); }
+  .unstaffed { background: repeating-linear-gradient(135deg, var(--alert) 0 8px, #ffeceb 8px 16px); color: var(--alert-text); border-color: var(--alert-text); }
+  .done { background: var(--done); color: var(--done-text); border-color: var(--done-line); }
+  .runs-on { border-right-style: dashed; border-radius: 5px 0 0 5px; }
+
+  .panel { padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .panel h2 { font-size: 22px; overflow-wrap: anywhere; }
+  .panel header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+  .chip { display: inline-block; margin-top: 8px; padding: 3px 10px; border-style: solid; border-width: 1px; border-radius: 4px; }
+  .chip.running { background: var(--run-left); }
+  .panel dl { display: grid; grid-template-columns: 84px 1fr; gap: 6px 12px; margin: 12px 0 16px; }
+  .panel dt { color: var(--muted); }
+  .panel dd { margin: 0; }
+  .panel p { margin: 0 0 16px; }
+  .panel form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .panel label { flex-basis: 100%; }
+  .panel select { flex: 1; min-height: 44px; padding: 0 10px; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); }
+
+  @media (max-width: 960px) {
+    :root { --col: 108px; --hour: 88px; --lane: 48px; }
+    main { padding: 24px 16px 40px; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .scroller { max-height: 72svh; margin: 0 -8px; }
+    .corner, .name { padding-left: 10px; }
+    .name { font-size: 16px; padding-right: 6px; }
+    .panel.idle { display: none; }
+    /* The panel becomes a sheet. The extra page length lets every row scroll clear of it. */
+    main:has(.panel:not(.idle)) { padding-bottom: 60svh; }
+    .panel { position: fixed; inset: auto 0 0; z-index: 10; max-height: 60svh; overflow: auto; border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgb(36 33 28 / .25); }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><h1>Press room, Thursday</h1><p>Community print shop. Sample bookings, sample clock.</p></div>
+    <ul class="legend" aria-label="Colours"></ul>
+    <button class="btn" id="to-now" type="button">Go to now</button>
+  </header>
+  <div class="layout">
+    <div class="scroller" tabindex="0" role="region" aria-label="Schedule. Arrow keys move between bookings, Enter opens one.">
+      <div class="board"></div>
+    </div>
+    <aside class="panel" aria-label="Booking details" aria-live="polite"></aside>
+  </div>
+</main>
+
+<script>
+{
+  const OPEN = 7, CLOSE = 21;
+  const STATUS = { running: 'Running', booked: 'Booked', unstaffed: 'No operator', done: 'Done' };
+  const OPERATORS = ['Bea', 'Ines', 'Ravi', 'Tomas'];
+  const MACHINES = [['riso', 'Risograph', 1], ['cylinder', 'Cylinder press', 1], ['platen', 'Platen press', 1], ['guillotine', 'Guillotine', 1], ['folder', 'Folder, stitcher', 1], ['bench', 'Bindery bench', 3], ['screen', 'Screen bed', 1], ['plotter', 'Wide plotter', 1]]
+    .map(([id, name, places]) => ({ id, name, places }));
+  const jobs = [
+    ['riso', 'Allotment newsletter', 8, 9.5, 'Ines'], ['riso', 'Zine fair posters', 10, 12.5, 'Ines'], ['riso', 'Poetry booklet covers', 12, 14, 'Tomas'], ['riso', 'School play tickets', 15.5, 16, 'Ines'],
+    ['cylinder', 'Marsh map, black plate', 7.5, 10.75, 'Bea'], ['cylinder', 'Marsh map, blue plate', 11.5, 15.5, 'Bea'], ['cylinder', 'Wash-up', 15.5, 16.5, 'Bea'],
+    ['platen', 'Seed packet labels', 8.5, 10, 'Ravi'], ['platen', 'Beer mat die-cut', 11, 13, null], ['platen', 'Museum tickets', 14, 15.25, 'Ravi'],
+    ['guillotine', 'Trim newsletter', 9.5, 10, 'Tomas'], ['guillotine', 'Trim posters', 12.5, 13.25, 'Ines'], ['guillotine', 'Trim map sheets', 16.5, 17.75, null],
+    ['folder', 'Fold newsletter', 10, 12, 'Tomas'], ['folder', 'Stitch poetry booklets', 15, 18, 'Tomas'],
+    ['bench', 'Library atlas repair', 8.5, 13, 'Guest binder'], ['bench', 'Case binding class', 10, 12, 'Guest tutor'], ['bench', 'Sketchbook orders', 11, 16, 'Volunteers'], ['bench', 'Open bench evening', 17.5, 20.5, 'Volunteers'],
+    ['screen', 'Tote bags, two colours', 9, 11, 'Ravi'], ['screen', 'Tea towels', 13.5, 17, null],
+    ['plotter', 'Banner proofs', 8, 8.75, 'Bea'], ['plotter', 'Exhibition banners', 17, 23, 'Bea'],
+  ].map(([machine, name, start, end, operator], id) => ({ id, machine, name, start, end, operator }));
+
+  const $ = s => document.querySelector(s), board = $('.board'), scroller = $('.scroller'), panel = $('.panel');
+  const loaded = Date.now(), now = () => 11 + 20 / 60 + Math.floor((Date.now() - loaded) / 60000) / 60; // sample clock: starts at 11:20
+  const time = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`; };
+  const length = h => { const m = Math.round(h * 60); return [m >= 60 && `${Math.floor(m / 60)} h`, m % 60 && `${m % 60} min`].filter(Boolean).join(' '); };
+  const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const overlaps = (a, b) => a !== b && a.start < b.end && b.start < a.end;
+  // The first moment inside a booking when its machine holds more bookings than it has places
+  const clashAt = j => {
+    const same = jobs.filter(o => o === j || (o.machine === j.machine && overlaps(o, j)));
+    return same.map(o => o.start).sort((a, b) => a - b).find(t => t >= j.start && same.filter(o => o.start <= t && t < o.end).length > placesOf(j));
+  };
+  const placesOf = j => MACHINES.find(m => m.id === j.machine).places;
+  const statusOf = j => (j.end <= now() ? 'done' : !j.operator ? 'unstaffed' : j.start <= now() ? 'running' : 'booked');
+  const barOf = id => board.querySelector(`[data-id="${id}"]`), jobOf = id => jobs.find(j => j.id === id);
+  const phone = matchMedia('(max-width: 960px)'); // the width where the panel becomes a sheet
+  let open = null; // id of the booking in the panel
+
+  // Greedy packing: earliest first, into the first lane whose last booking has ended.
+  function pack(list) {
+    const ends = [], lane = new Map();
+    for (const j of [...list].sort((a, b) => a.start - b.start || b.end - a.end)) {
+      let i = ends.findIndex(end => end <= j.start);
+      if (i < 0) i = ends.length;
+      ends[i] = j.end;
+      lane.set(j, i);
+    }
+    return { lane, lanes: Math.max(1, ends.length) };
+  }
+
+  function draw() {
+    board.style = `--span: ${CLOSE - OPEN}; --rows: ${MACHINES.length}`;
+    board.innerHTML = `<div class="corner">Machine</div>
+      <div class="hours" aria-hidden="true">${Array.from({ length: CLOSE - OPEN }, (_, i) => `<span style="--at: ${i}">${OPEN + i}:00</span>`).join('')}<b></b></div>
+      <div class="past"></div>` + MACHINES.map((m, i) => {
+      const list = jobs.filter(j => j.machine === m.id && j.end > OPEN && j.start < CLOSE), { lane, lanes } = pack(list);
+      const clash = list.map(clashAt).sort((a, b) => a - b)[0]; // earliest one, sort() puts undefined last
+      return `<div class="name" id="m-${m.id}" style="grid-row: ${i + 2}">${m.name}
+          ${clash !== undefined ? `<small class="clash">Double-booked ${time(clash)}</small>` : m.places > 1 ? `<small>${m.places} places</small>` : ''}</div>
+        <ol class="track" aria-labelledby="m-${m.id}" style="grid-row: ${i + 2}; --lanes: ${lanes}">${[...lane].map(([j, row]) => {
+          const from = Math.max(j.start, OPEN), to = Math.min(j.end, CLOSE); // clip to the day, the panel keeps the real times
+          return `<li><button type="button" data-id="${j.id}" tabindex="-1" style="--from: ${from - OPEN}; --hours: ${to - from}; --row: ${row}">
+            <span class="label"><b>${time(j.start)}</b> ${esc(j.name)}</span></button></li>`;
+        }).join('')}</ol>`;
+    }).join('');
+    tick();
+    const stop = barOf(open) ?? board.querySelector('.running') ?? board.querySelector('.bar');
+    if (stop) stop.tabIndex = 0; // one Tab stop for the whole board
+  }
+
+  // Runs every 15 seconds, so the line steps within the right minute. It changes classes and one variable, so focus and scroll position survive.
+  function tick() {
+    const at = now() - OPEN, span = CLOSE - OPEN;
+    board.style.setProperty('--now-at', Math.max(0, Math.min(at, span)));
+    board.classList.toggle('closed', at < 0 || at > span);
+    $('.hours b').textContent = `Now ${time(now())}`;
+    document.querySelectorAll('.hours span').forEach((s, h) => s.classList.toggle('near', at > h - .5 && at < h + 1));
+    for (const j of jobs) {
+      const bar = barOf(j.id), status = statusOf(j);
+      if (!bar) continue; // outside opening hours
+      bar.className = `bar ${status}${j.end > CLOSE ? ' runs-on' : ''}`;
+      bar.title = `${j.name}, ${time(j.start)} to ${time(j.end)}, ${STATUS[status].toLowerCase()}${clashAt(j) === undefined ? '' : ', double-booked'}`;
+      bar.setAttribute('aria-label', bar.title);
+      if (j.id === open) bar.setAttribute('aria-current', 'true'); else bar.removeAttribute('aria-current');
+      const chip = j.id === open && panel.querySelector('.chip');
+      // The panel is a live region, so touch it only when the status has changed
+      if (chip && chip.textContent !== STATUS[status]) Object.assign(chip, { className: `chip ${status}`, textContent: STATUS[status] });
+    }
+  }
+
+  function show(id) {
+    open = id;
+    const j = jobOf(id);
+    tick();
+    panel.classList.toggle('idle', !j);
+    if (!j) { panel.innerHTML = '<h2>No booking selected</h2><p>Select a bar to see its times, operator and clashes.</p>'; return; }
+    const machine = MACHINES.find(m => m.id === j.machine), status = statusOf(j);
+    const others = jobs.filter(o => o.machine === j.machine && overlaps(o, j));
+    const free = OPERATORS.filter(o => !jobs.some(k => k.operator === o && overlaps(k, j)));
+    panel.innerHTML = `<header><h2 tabindex="-1">${esc(j.name)}</h2><button class="btn" type="button" data-close>Close</button></header>
+      <span class="chip ${status}">${STATUS[status]}</span>
+      <dl><dt>Time</dt><dd>${time(j.start)} to ${time(j.end)} (${length(j.end - j.start)})</dd>
+        <dt>Machine</dt><dd>${machine.name}</dd><dt>Operator</dt><dd>${j.operator ?? 'Nobody yet'}</dd></dl>
+      ${others.length ? `<p>${clashAt(j) === undefined ? 'Runs alongside' : 'Double-booked with'} ${others.map(o => `${esc(o.name)} (${time(Math.max(o.start, j.start))} to ${time(Math.min(o.end, j.end))})`).join(', ')}.</p>` : ''}
+      ${status !== 'unstaffed' ? '' : free.length ? `<form><label for="who">Free at this time</label><select id="who">${free.map(o => `<option>${o}</option>`).join('')}</select><button class="btn dark">Assign</button></form>` : '<p>Every operator is busy at this time. Move the booking.</p>'}`;
+    reveal();
+  }
+  const reveal = () => phone.matches && barOf(open)?.scrollIntoView({ inline: 'nearest' }); // keep the bar above the sheet
+  function close() { const bar = barOf(open); show(null); bar?.focus(); }
+
+  function focusBar(bar) {
+    board.querySelector('.bar[tabindex="0"]').tabIndex = -1;
+    bar.tabIndex = 0;
+    bar.focus({ preventScroll: true });
+    // focus() alone leaves bars under the frozen column. While the sheet covers the bottom, the bar goes to the top.
+    bar.scrollIntoView({ block: phone.matches && open !== null ? 'start' : 'nearest', inline: 'nearest' });
+  }
+  board.addEventListener('click', e => { const bar = e.target.closest('.bar'); if (bar) { focusBar(bar); show(+bar.dataset.id); } });
+  board.addEventListener('keydown', e => {
+    const bar = e.target.closest('.bar'), row = [...bar.closest('ol').querySelectorAll('.bar')], i = row.indexOf(bar), job = jobOf(+bar.dataset.id);
+    const rows = [...board.querySelectorAll('ol:has(.bar)')], step = { ArrowUp: -1, ArrowDown: 1 }[e.key], away = el => Math.abs(jobOf(+el.dataset.id).start - job.start);
+    const next = { ArrowLeft: row[i - 1], ArrowRight: row[i + 1], Home: row[0], End: row.at(-1) }[e.key]
+      // Up and down go to the booking closest in time, not to the same position in the list
+      ?? [...(step && rows[rows.indexOf(bar.closest('ol')) + step]?.querySelectorAll('.bar') || [])]
+        .sort((a, b) => away(a) - away(b))[0];
+    if (/^(Arrow|Home|End)/.test(e.key)) e.preventDefault();
+    if (next) focusBar(next);
+  });
+  panel.addEventListener('click', e => e.target.closest('[data-close]') && close());
+  panel.addEventListener('submit', e => {
+    e.preventDefault();
+    jobOf(open).operator = $('#who').value;
+    draw();
+    show(open);
+    panel.querySelector('h2').focus();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && open !== null) close(); });
+
+  phone.addEventListener('change', reveal);
+
+  const toNow = behavior => scroller.scrollTo({ left: (now() - OPEN) / (CLOSE - OPEN) * $('.hours').offsetWidth - (scroller.clientWidth - $('.corner').offsetWidth) / 3, behavior });
+  $('#to-now').addEventListener('click', () => toNow(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'));
+  $('.legend').innerHTML = Object.entries(STATUS).map(([k, v]) => `<li><i class="${k}" style="--from: 0; --now-at: .11"></i>${v}</li>`).join('');
+  draw();
+  show(null);
+  toNow('auto');
+  setInterval(tick, 15000);
+}
+</script>
+</body>
+</html>

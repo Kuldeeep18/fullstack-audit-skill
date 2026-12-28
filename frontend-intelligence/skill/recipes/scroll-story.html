@@ -1,0 +1,314 @@
+<!--
+  Pinned scroll story: five stages on one sticky screen, one object that travels through all of them, a hard colour wipe between
+  stages, and a chapter bar whose rules fill while you scroll.
+
+  Hard part 1, one progress value: scroll sets a goal, a render loop eases `shown` towards it, and paint(shown) draws everything
+  from that number. Skein, colour, chapter bar and stage index cannot drift apart. The loop stops when it arrives.
+  Hard part 2, contrast during the wipe: every stage is a full layer with its own ground, text and picture, opened with clip-path.
+  Text is only ever seen on its own ground, so no colour has to flip half way. All layers read the same --live-* values, so the
+  skein looks like one object while the edge passes over it.
+  Hard part 3, no half-covered rest: the wipe is a CSS transition that starts when the index changes. It is not tied to scroll.
+  Hard part 4, two layouts from one set of HTML: stacked blocks are the default. The script adds data-pinned only on roomy screens
+  with motion allowed, so phones, reduced motion and no script all get the stacked version. clip-path keeps every stage readable
+  for screen readers, unlike display: none.
+
+  Change when adapting: the four custom properties on each .step, the figure, and what paint() does with `local` (0 to 1 in a stage).
+  React: keep `shown` in a ref, not in state. Put only the index in state, and start and stop the loop in one effect.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pinned scroll story: one skein, five stages</title>
+    <style>
+      :root {
+        --paper: #ece3cf;
+        --ink: #241f18;
+        --bar: #241f18; /* chapter bar: same ground in every stage */
+        --bar-text: #f3ead8;
+        --bar-muted: #b8ab96;
+        --bar-line: #6b604f;
+        --raw: #f7f1e2; /* wool before the first stage */
+        --stages: 5;
+        --screens: 0.95; /* scroll per stage, in screen heights */
+        --wipe: 650ms cubic-bezier(0.7, 0, 0.2, 1);
+        --display: 'Sitka Banner', Charter, 'Bitstream Charter', 'Iowan Old Style', Cambria, serif;
+        --body: Candara, Optima, 'Noto Sans', 'Segoe UI', sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--paper); color: var(--ink); font: 18px/1.5 var(--body); }
+      h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+      .wrap { width: min(1296px, 100% - 48px); margin-inline: auto; }
+
+      .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 64px; align-items: end; min-height: 74svh; padding-bottom: 72px; overflow: clip; }
+      .intro h1 { font-size: clamp(56px, 10vw, 148px); line-height: 0.88; }
+      .intro p { max-width: 36ch; font-size: 20px; }
+      .line { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; padding-inline: 6%; }
+      .line svg { width: 9%; overflow: visible; }
+
+      /* ---------- Stacked version: the default ---------- */
+      .steps { list-style: none; padding: 0; }
+      .step { --wool: var(--live-wool, var(--after)); --dip: var(--live-dip, 0.35); background: var(--ground); color: var(--on); scroll-margin-top: 56px; overflow: clip; }
+      .step-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; align-items: center; padding-block: 64px; }
+      .step h2 { font-size: clamp(40px, 6vw, 88px); line-height: 0.95; }
+      .step p { max-width: 40ch; margin-block: 24px 32px; text-wrap: pretty; font-size: clamp(18px, 1.5vw, 21px); }
+      dl { display: grid; grid-template-columns: repeat(3, auto); max-width: 480px; border-block: 1px solid; font-variant-numeric: lining-nums; }
+      dl div { padding: 12px 16px 14px; border-left: 1px solid; }
+      dl div:first-child { padding-left: 0; border-left: 0; }
+      dt { font-size: 15px; }
+      dd { margin: 0; font: 600 22px/1.2 var(--display); font-variant-numeric: inherit; }
+      .scene { display: block; width: 100%; max-height: 78svh; overflow: visible; font-size: 24px; }
+      .skein { color: var(--wool); transform: translateY(calc(var(--dip) * 318px)); }
+      .bath { fill: var(--bath); opacity: 0.58; }
+
+      nav { position: sticky; top: 0; z-index: 1; background: var(--bar); color: var(--bar-muted); }
+      nav ol { display: grid; grid-template-columns: repeat(var(--stages), 1fr); gap: 8px 24px; list-style: none; padding: 0; }
+      nav a { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 52px; color: inherit; text-decoration: none; }
+      nav a:hover, nav [aria-current] { color: var(--bar-text); }
+      nav a:focus-visible { outline: 2px solid var(--bar-text); outline-offset: 4px; }
+      nav svg { width: 18px; fill: none; stroke: var(--bar-text); stroke-width: 2.5; opacity: 0; scale: 0.6; transition: 200ms cubic-bezier(0.16, 1, 0.3, 1); transition-property: opacity, scale; }
+
+      /* ---------- Pinned version: the script adds data-pinned ---------- */
+      [data-pinned] { height: calc(100svh + var(--stages) * var(--screens) * 100svh); }
+      [data-pinned] .stage { position: sticky; top: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; overflow: clip; }
+      [data-pinned] .steps { position: relative; }
+      [data-pinned] .step { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path var(--wipe); }
+      [data-pinned] .step[data-in] { clip-path: inset(0); }
+      [data-pinned] .step-in { height: 100%; padding-block: 0; }
+      [data-pinned] .scene { height: 100%; max-height: none; }
+      [data-pinned] nav { position: static; order: 1; }
+      [data-pinned] nav a { min-height: 76px; }
+      [data-pinned] nav a::before, [data-pinned] nav a::after { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--bar-line); }
+      [data-pinned] nav a::after { background: var(--bar-text); transform: scaleX(var(--fill, 0)); transform-origin: left; }
+      [data-pinned] nav [data-done] svg { opacity: 1; scale: 1; }
+
+      .outro { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 64px; padding-block: 96px 120px; }
+      .outro h2 { max-width: 14ch; font-size: clamp(34px, 4vw, 56px); line-height: 1; }
+
+      @media (max-width: 899px) {
+        .intro { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 24px; padding-bottom: 48px; }
+        .line svg { width: 14%; }
+        .line { padding-inline: 0; margin-bottom: 24px; }
+        .step-in { grid-template-columns: minmax(0, 1fr); padding-block: 40px 0; }
+        .step p { margin-block: 16px 24px; }
+        .scene { width: 86%; margin-inline: auto; overflow: hidden; font-size: 34px; }
+        nav ol { gap: 4px; }
+        nav a { justify-content: center; font-size: 15px; }
+        nav svg { display: none; }
+        .outro { grid-template-columns: minmax(0, 1fr); padding-block: 64px 80px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <!-- Drawn around x = 0, top at y = 0, about 250 tall. currentColor is the wool. -->
+      <symbol id="skein" overflow="visible">
+        <path d="M0-900V4" stroke="var(--on, #241f18)" stroke-width="3" />
+        <path d="M-30 2C-62 46-70 186-46 232c14 24 78 24 92 0 24-46 16-186-16-230-14-14-46-14-60 0z" fill="currentColor" />
+        <g id="strands" fill="none" stroke="#00000030" stroke-width="2.5" stroke-linecap="round"><path d="M-30 14C-52 60-58 180-40 226" /><path d="M-21 4C-40 60-46 186-29 236" /><path d="M-13 0C-26 60-30 190-18 242" stroke="#ffffff50" /><path d="M-6 0C-12 60-15 190-8 244" /></g>
+        <use href="#strands" transform="scale(-1 1)" />
+        <path d="M-55 78c30 12 80 12 110 0M-59 164c34 12 84 12 118 0" fill="none" stroke="#f7f1e2" stroke-width="5" />
+      </symbol>
+      <!-- Cut-away vat. It is drawn over the skein, so the bath tints whatever hangs in it. -->
+      <symbol id="vat" overflow="visible">
+        <path d="M112 336h24v292a18 18 0 0 0 18 18h332a18 18 0 0 0 18-18V336h24" fill="none" stroke="var(--on)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M176 654v18M464 654v18" stroke="var(--on)" stroke-width="16" />
+      </symbol>
+      <path id="water" d="M142 364q22-9 45 0t45 0 44 0 44 0 44 0 44 0 45 0 45 0v264a12 12 0 0 1-12 12H154a12 12 0 0 1-12-12z" />
+    </svg>
+
+    <main>
+      <header class="intro wrap">
+        <div class="line" aria-hidden="true">
+          <svg viewBox="-70 0 140 300" style="color: #f7f1e2"><use href="#skein" y="20" /></svg><svg viewBox="-70 0 140 300" style="color: #efe6cd"><use href="#skein" y="70" /></svg><svg viewBox="-70 0 140 300" style="color: #e8b911"><use href="#skein" y="36" /></svg><svg viewBox="-70 0 140 300" style="color: #a9b92f"><use href="#skein" y="84" /></svg><svg viewBox="-70 0 140 300" style="color: #2f7a4b"><use href="#skein" y="48" /></svg>
+        </div>
+        <h1>Green takes two vats</h1>
+        <p>Plants give plenty of yellow and one good blue, but hardly any green that lasts. Follow one skein of wool through a morning at a sample dye works.</p>
+      </header>
+
+      <section class="story" aria-label="One skein through five stages">
+        <div class="stage">
+          <nav aria-label="Stages">
+            <ol class="wrap">
+              <li><a href="#scour">Scour <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 10 4 4 8-10" /></svg></a></li>
+              <li><a href="#mordant">Mordant <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 10 4 4 8-10" /></svg></a></li>
+              <li><a href="#weld">Weld <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 10 4 4 8-10" /></svg></a></li>
+              <li><a href="#indigo">Indigo <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 10 4 4 8-10" /></svg></a></li>
+              <li><a href="#air">Air <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 10 4 4 8-10" /></svg></a></li>
+            </ol>
+          </nav>
+
+          <!-- --ground and --on colour the layer, --bath the liquid, --after is the wool when the stage is done -->
+          <ol class="steps">
+            <li class="step" id="scour" style="--ground: #ece3cf; --on: #241f18; --bath: #b9c4b4; --after: #efe6cd">
+              <div class="step-in wrap">
+                <div>
+                  <h2>Wash until the water stays clear</h2>
+                  <p>Raw wool carries grease, and grease turns dye away. Warm water and soda lift it off without felting the fibre.</p>
+                  <dl><div><dt>Heat</dt><dd>60 °C</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>For 100 g wool</dt><dd>4 g soda</dd></div></dl>
+                </div>
+                <svg class="scene" viewBox="0 0 640 680" aria-hidden="true">
+                  <g class="skein"><use href="#skein" x="320" y="56" /></g><use class="bath" href="#water" /><use href="#vat" />
+                  <g fill="#fffdf6" stroke="#241f18" stroke-width="2"><circle cx="196" cy="356" r="15" /><circle cx="222" cy="348" r="21" /><circle cx="440" cy="354" r="18" /><circle cx="414" cy="360" r="11" /><circle cx="466" cy="450" r="8" /><circle cx="180" cy="500" r="6" /></g>
+                </svg>
+              </div>
+            </li>
+            <li class="step" id="mordant" style="--ground: #b9cdd2; --on: #14262c; --bath: #7f9ea8; --after: #f1e7c4">
+              <div class="step-in wrap">
+                <div>
+                  <h2>Alum gives colour a grip</h2>
+                  <p>Dye alone rinses straight out. This mineral salt settles in the fibre and holds on to whatever comes next.</p>
+                  <dl><div><dt>Heat</dt><dd>85 °C</dd></div><div><dt>Time</dt><dd>60 min</dd></div><div><dt>For 100 g wool</dt><dd>12 g alum</dd></div></dl>
+                </div>
+                <svg class="scene" viewBox="0 0 640 680" aria-hidden="true">
+                  <g class="skein"><use href="#skein" x="320" y="56" /></g><use class="bath" href="#water" /><use href="#vat" />
+                  <path d="m168 638 14-26 20 8 6 18zM216 638l10-16 18 4 4 12zM398 638l8-20 24-6 12 26zM450 638l12-32 22 14v18z" fill="#fff" stroke="#14262c" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </li>
+            <li class="step" id="weld" style="--ground: #efc21d; --on: #2c2104; --bath: #b98a08; --after: #e8b911">
+              <div class="step-in wrap">
+                <div>
+                  <h2>Yellow goes in first</h2>
+                  <p>Weld is a roadside plant with a loud yellow in its leaves. The bath stays well below a boil, or the colour dulls to brown.</p>
+                  <dl><div><dt>Heat</dt><dd>70 °C</dd></div><div><dt>Time</dt><dd>50 min</dd></div><div><dt>For 100 g wool</dt><dd>100 g weld</dd></div></dl>
+                </div>
+                <svg class="scene" viewBox="0 0 640 680" aria-hidden="true">
+                  <g class="skein"><use href="#skein" x="320" y="56" /></g><use class="bath" href="#water" /><use href="#vat" />
+                  <g fill="#5d6b1c" stroke="#2c2104" stroke-width="2"><path id="sprig" d="M156 362c22-34 52-34 78-6-26 16-54 18-78 6zM170 346c0-26 14-42 34-50 6 24-6 44-34 50z" /><use href="#sprig" transform="translate(640 6) scale(-1 1)" /></g>
+                </svg>
+              </div>
+            </li>
+            <li class="step" id="indigo" style="--ground: #22406f; --on: #f4ecd9; --bath: #2f5d86; --after: #a9b92f">
+              <div class="step-in wrap">
+                <div>
+                  <h2>Then one minute of blue</h2>
+                  <p>Indigo in a working vat is not blue yet. The yellow skein goes in without a splash and comes out looking like lime.</p>
+                  <dl><div><dt>Heat</dt><dd>50 °C</dd></div><div><dt>Time</dt><dd>1 min</dd></div><div><dt>For 100 g wool</dt><dd>5 g indigo</dd></div></dl>
+                </div>
+                <svg class="scene" viewBox="0 0 640 680" aria-hidden="true">
+                  <g class="skein"><use href="#skein" x="320" y="56" /></g><use class="bath" href="#water" /><use href="#vat" />
+                  <path d="M160 358c10-16 34-14 42-4 14-14 40-8 44 6-20 10-66 10-86-2zM412 360c8-18 34-16 44-4 10-6 22-2 26 6-20 8-52 8-70-2z" fill="#b0694a" stroke="#241f18" stroke-width="2" />
+                </svg>
+              </div>
+            </li>
+            <li class="step" id="air" style="--ground: #9ec7a4; --on: #10291b; --after: #2f7a4b">
+              <div class="step-in wrap">
+                <div>
+                  <h2>Green arrives in open air</h2>
+                  <p>Oxygen turns the indigo blue on top of the yellow. Ten minutes on the line, and the two plants add up to a third colour.</p>
+                  <dl><div><dt>Heat</dt><dd>18 °C</dd></div><div><dt>Time</dt><dd>10 min</dd></div><div><dt>For 100 g wool</dt><dd>Only air</dd></div></dl>
+                </div>
+                <svg class="scene" viewBox="0 0 640 680" role="img" aria-label="Three skeins on a line: weld alone is yellow, indigo alone is blue, both together are green">
+                  <use href="#skein" x="130" y="167" color="#e8b911" /><use href="#skein" x="510" y="167" color="#2d5b9a" /><g class="skein"><use href="#skein" x="320" y="56" /></g>
+                  <g text-anchor="middle" fill="#10291b"><text x="130" y="468">Weld only</text><text x="320" y="468">Both</text><text x="510" y="468">Indigo only</text></g>
+                </svg>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="outro wrap">
+        <h2>Write it on the label</h2>
+        <p>The next skein only matches if the weights do. Sample figures for a made-up workshop: test on ten grams before you trust them with a jumper.</p>
+      </section>
+    </main>
+
+    <script>
+      const story = document.querySelector('.story');
+      const stage = story.querySelector('.stage');
+      const steps = [...story.querySelectorAll('.step')];
+      const links = [...story.querySelectorAll('nav a')];
+      const roomy = matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+      const wool = [getComputedStyle(story).getPropertyValue('--raw'), ...steps.map(step => step.style.getPropertyValue('--after'))];
+
+      const clamp = x => Math.min(Math.max(x, 0), 1);
+      const ramp = (from, to, x) => { const t = clamp((x - from) / (to - from)); return t * t * (3 - 2 * t); }; // smoothstep
+
+      let shown = 0; // eased position: 0 to 5, whole part = stage, rest = progress inside it
+      let frame = 0;
+      let last = 0;
+
+      const distance = () => story.offsetHeight - innerHeight;
+      const goal = () => clamp(-story.getBoundingClientRect().top / distance()) * steps.length;
+
+      function paint(position) {
+        const index = Math.min(Math.floor(position), steps.length - 1);
+        const local = position - index;
+        const final = index === steps.length - 1;
+        // Down, stay, up. The skein is always up when the wipe runs, so it never cuts through the side of a vat.
+        const dip = final ? ramp(0.1, 0.4, local) * 0.35 : ramp(0.12, 0.34, local) - ramp(0.7, 0.9, local);
+        const taken = ramp(0.3, 0.7, local) * 100;
+        stage.style.setProperty('--live-dip', dip.toFixed(4));
+        stage.style.setProperty('--live-wool', `color-mix(in oklab, ${wool[index]}, ${wool[index + 1]} ${taken.toFixed(1)}%)`);
+        steps.forEach((step, i) => step.toggleAttribute('data-in', i <= index));
+        links.forEach((link, i) => {
+          const fill = clamp(position - i);
+          link.style.setProperty('--fill', fill.toFixed(4));
+          link.toggleAttribute('data-done', fill > 0.995);
+          if (i === index) link.setAttribute('aria-current', 'step');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      function tick(now) {
+        const target = goal();
+        shown += (target - shown) * (1 - Math.exp(-Math.min(now - last, 60) / 110)); // same feel at 60 and 120 Hz
+        if (Math.abs(target - shown) < 0.002) shown = target;
+        last = now;
+        paint(shown);
+        frame = shown === target ? 0 : requestAnimationFrame(tick);
+      }
+      function wake() {
+        if (frame || !roomy.matches) return;
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+
+      function jump(index, behavior) {
+        const top = story.getBoundingClientRect().top + scrollY;
+        scrollTo({ top: top + ((index + 0.5) / steps.length) * distance(), behavior }); // the middle of a stage is its resting picture
+      }
+      story.querySelector('nav').addEventListener('click', event => {
+        const index = links.indexOf(event.target.closest('a'));
+        if (index < 0 || !roomy.matches) return; // stacked version: a normal anchor jump
+        event.preventDefault();
+        history.replaceState(null, '', links[index].hash);
+        jump(index, 'smooth');
+      });
+
+      // The two layouts have different heights, so a resize or a turned tablet has to land on the same stage again.
+      // Noted while scrolling: once the resize fires, the old positions are gone.
+      let stay = -1;
+      function note() {
+        const middle = innerHeight / 2;
+        if (story.hasAttribute('data-pinned')) stay = goal() > 0 && goal() < steps.length ? Math.floor(goal()) : -1;
+        else stay = story.getBoundingClientRect().bottom < middle ? -1 : steps.findLastIndex(step => step.getBoundingClientRect().top < middle);
+      }
+      function layout() {
+        story.toggleAttribute('data-pinned', roomy.matches);
+        cancelAnimationFrame(frame);
+        frame = 0;
+        if (!roomy.matches) {
+          for (const name of ['--live-dip', '--live-wool']) stage.style.removeProperty(name);
+          for (const link of links) link.removeAttribute('aria-current');
+          if (stay >= 0) steps[stay].scrollIntoView({ behavior: 'instant' });
+          return;
+        }
+        if (stay >= 0) jump(stay, 'instant');
+        shown = goal();
+        paint(shown);
+      }
+
+      roomy.addEventListener('change', layout);
+      addEventListener('scroll', () => { note(); wake(); }, { passive: true });
+      addEventListener('resize', wake);
+      layout();
+      const linked = links.findIndex(link => link.hash === location.hash);
+      if (linked >= 0 && roomy.matches) jump(linked, 'instant');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+<!--
+  Small 3D district map in raw WebGL: blocks extruded from an array, sun and shadows, numbered HTML pins, a walking line from one
+  start point, and a list that does the same job without the canvas.
+
+  Hard part 1, HTML pins on a 3D scene: camera() builds one matrix. The GPU gets it as a uniform and project() runs the same
+  matrix in JavaScript, so pins sit exactly over their roofs. Pins move by transform only, and depth sets their z-index.
+  Hard part 2, dragging without trapping the page: touch-action: pan-y leaves vertical swipes to the browser. Only sideways
+  movement arrives as pointer events and turns the map. A mouse can also tilt it. The wheel is never captured. Buttons do the rest.
+  Hard part 3, flat shadows without depth fighting: the ground is drawn first and marks the stencil. Every block is then squashed
+  on to the ground along the sun, and each marked pixel may be darkened once. No shadow map, no double shadows, none off the edge.
+  Hard part 4, no wasted frames: view eases towards goal inside the loop, and the loop ends when they meet. Nothing runs at rest.
+
+  Without WebGL, or after a lost context, the same arrays draw a flat SVG plan and the pins use its projection.
+  Change when adapting: QUARTERS, BLOCKS and PLACES are in metres, x to the east and z to the south. Colours are read from CSS.
+  React: keep `chosen` in state for list and pins. Keep view, goal and the GL objects in refs, and call wake() in an effect.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D district map with synced list</title>
+    <style>
+      :root {
+        --table: #e3e8dc;
+        --ink: #17312f;
+        --ink-soft: #4b615c;
+        --rule: #b3c0b2;
+        --accent: #c8391f;
+        /* The model: six digit hex, also used by the shader */
+        --land: #a9b9a8;
+        --plot: #c3cfbf;
+        --park: #7fa277;
+        --water: #2c6b74;
+        --wall: #f7f2e6;
+        --host: #f2c4a2; /* blocks that belong to a place */
+        --side: #7d8f80;
+        --font: 'Century Gothic', 'Avenir Next', Futura, 'URW Gothic', 'Trebuchet MS', sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--table); color: var(--ink); font: 16px/1.5 var(--font); }
+      button { font: inherit; color: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      main { display: grid; grid-template: 'head map' auto 'list map' 1fr / minmax(360px, 430px) minmax(0, 1fr); min-height: 100svh; padding-left: max(32px, 50% - 780px); }
+      header { grid-area: head; padding: 48px 0 28px; }
+      h1 { font-size: clamp(34px, 3.3vw, 50px); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+      header p { max-width: 40ch; margin-top: 16px; color: var(--ink-soft); }
+      .places { grid-area: list; list-style: none; padding: 0 0 40px; }
+      .places button { display: grid; grid-template-columns: 36px 1fr auto; gap: 0 12px; align-items: center; width: 100%; min-height: 66px; padding: 8px 12px 8px 0; border: 0; border-top: 1px solid var(--rule); background: none; text-align: left; }
+      .places li:last-child button { border-bottom: 1px solid var(--rule); }
+      .places b { font-size: 17px; }
+      .places small { display: block; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+      .places .far { text-align: right; font-variant-numeric: tabular-nums; }
+      .number { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; transition: background 160ms ease-out; }
+      .places button:hover { background: #ffffff66; }
+      [aria-pressed='true'] .number { background: var(--accent); }
+      .places button[aria-pressed='true'] { background: #fff; box-shadow: inset 4px 0 var(--accent); padding-left: 14px; }
+      .map { grid-area: map; position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: clip; }
+      canvas, .plan { position: absolute; inset: 0; width: 100%; height: 100%; }
+      canvas { touch-action: pan-y; cursor: grab; mask-image: linear-gradient(90deg, transparent, #000 64px); } /* no hard cut next to the list when zoomed in */
+      .map[data-flat] :is(canvas, .controls) { display: none; }
+      .map:not([data-flat]) .plan { display: none; }
+      .pins { position: absolute; inset: 0; isolation: isolate; pointer-events: none; } /* keeps the depth order of pins below caption and buttons */
+      .pin { position: absolute; top: 0; left: 0; display: grid; place-items: end center; width: 44px; height: 58px; padding: 0 0 14px; border: 0; background: none; pointer-events: auto; will-change: transform; }
+      .pin::after { content: ''; position: absolute; bottom: 0; width: 2px; height: 16px; background: var(--ink); }
+      .pin .number { border: 2px solid #fff; box-sizing: content-box; }
+      .pin:hover .number { background: var(--accent); }
+      .start { width: auto; height: auto; padding-bottom: 36px; translate: calc(1px - 50%); white-space: nowrap; pointer-events: none; } /* flag to the left of its pole */
+      .pin.start::after { right: 0; height: 38px; }
+      .start span { padding: 3px 10px; background: var(--ink); color: #fff; font-size: 14px; }
+      .controls { position: absolute; right: 24px; bottom: 24px; display: flex; gap: 6px; }
+      .controls button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ink); background: var(--table); }
+      .controls button:hover { background: var(--ink); color: var(--table); }
+      .controls svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .caption { position: absolute; left: 32px; bottom: 24px; max-width: 34ch; min-height: 46px; padding: 11px 16px; background: var(--ink); color: #fff; font-size: 15px; }
+      @media (max-width: 860px) {
+        main { display: block; padding: 0 20px; }
+        header { padding: 28px 0 8px; }
+        .map { z-index: 1; height: 52svh; min-height: 340px; margin-inline: -20px; background: var(--table); border-bottom: 1px solid var(--ink); }
+        canvas { mask-image: none; }
+        .controls { right: 20px; top: 12px; bottom: auto; }
+        .caption { inset: auto 0 0; max-width: none; padding: 8px 20px; min-height: 0; font-size: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Seven open doors round Cooper&rsquo;s Basin</h1>
+        <p>Workshops open from 11 to 5 on a sample Saturday. Distances start at the tram stop and follow the streets.</p>
+      </header>
+      <section class="map" aria-label="Map" data-flat>
+        <canvas role="img" aria-label="3D model of the district with seven numbered workshops. The list holds the same places."></canvas>
+        <svg class="plan" viewBox="-160 -120 320 240" aria-hidden="true"></svg>
+        <div class="pins"></div>
+        <p class="caption" role="status">Pick a number to see the way there.</p>
+        <div class="controls" role="group" aria-label="Map view">
+          <button type="button" data-view="left" aria-label="Turn left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6.5 6.5 0 1 1 1 5M4 3v6h6" /></svg></button>
+          <button type="button" data-view="right" aria-label="Turn right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 9a6.5 6.5 0 1 0-1 5M16 3v6h-6" /></svg></button>
+          <button type="button" data-view="in" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" /></svg></button>
+          <button type="button" data-view="out" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /></svg></button>
+          <button type="button" data-view="home" aria-label="Show the whole map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg></button>
+        </div>
+      </section>
+      <ol class="places"></ol>
+    </main>
+
+    <script>
+      // ---------- Data, in metres. Rectangles are [x, z, width, depth] from the north-west corner. ----------
+      const LAND = [-150, -110, 300, 220], PARK = [90, -108, 58, 53], WATER = [[-150, 20, 300, 26], [40, 46, 76, 38]];
+      const BRIDGES = [[-85, 18, 14, 30], [0, 18, 12, 30], [118, 18, 8, 30]];
+      const QUARTERS = [[-148, -108, 63, 53], [-71, -108, 71, 53], [12, -108, 64, 53], [-148, -41, 63, 49], [-71, -41, 71, 49], [12, -41, 64, 49], [88, -41, 60, 49], [-148, 54, 63, 54], [-71, 54, 98, 54], [40, 90, 72, 18], [124, 54, 24, 54]];
+      // The fifth number is the height
+      const BLOCKS = [
+        [-144, -104, 26, 46, 18], [-114, -104, 26, 20, 12], [-114, -80, 26, 22, 24], [-69, -104, 30, 18, 14], [-35, -104, 32, 18, 20], [-69, -82, 18, 24, 10], [-47, -82, 44, 24, 16],
+        [14, -104, 24, 46, 32], [42, -104, 32, 20, 12], [42, -80, 14, 22, 9], [60, -80, 14, 22, 18], [-144, -39, 56, 16, 11], [-144, -19, 24, 25, 16], [-116, -19, 28, 25, 22],
+        [-69, -39, 20, 45, 26], [-45, -39, 43, 14, 12], [-45, -21, 20, 27, 9], [-21, -21, 19, 27, 17], [14, -39, 60, 12, 14], [14, -23, 26, 29, 21], [44, -23, 30, 29, 11],
+        [90, -39, 54, 18, 12], [90, -17, 22, 23, 36], [116, -17, 28, 23, 15], [-144, 56, 26, 48, 12], [-114, 56, 26, 22, 20], [-114, 82, 26, 22, 10], [-69, 56, 40, 20, 15],
+        [-69, 80, 40, 24, 9], [-25, 56, 22, 48, 23], [1, 56, 24, 20, 12], [1, 80, 24, 24, 17], [42, 92, 30, 14, 10], [78, 92, 30, 14, 14], [126, 56, 20, 22, 16], [126, 82, 20, 24, 25],
+      ];
+      const BOATS = [[50, 56, 7, 20, 2.5], [64, 60, 6, 16, 2.5], [92, 54, 18, 6, 2.5], [-52, 30, 22, 6, 2.5]];
+      const TREES = [[98, -98], [112, -92], [128, -100], [140, -90], [102, -78], [118, -72], [134, -74], [144, -62], [96, -62], [114, -58]];
+      const START = [6, -48];
+      // block is an index in BLOCKS, way lists the corners from START to the door
+      const PLACES = [
+        { name: 'Kiln Yard', what: 'Raku firing at 12 and 3', block: 9, way: [[49, -48]] },
+        { name: 'Rope and Reed', what: 'Baskets, try a first row', block: 17, way: [[6, 14], [-12, 14]] },
+        { name: 'Press Room Nine', what: 'Relief print, bring paper', block: 11, way: [[-110, -48]] },
+        { name: 'The Glass Loft', what: 'Lamp work, fourth floor, lift', block: 22, way: [[82, -48], [82, -6]] },
+        { name: 'Slipway Joinery', what: 'Oars and small boats', block: 33, way: [[6, 50], [33, 50], [33, 87], [93, 87]] },
+        { name: 'Overcast Darkroom', what: 'Print one of your negatives', block: 28, way: [[-78, -48], [-78, 92]] },
+        { name: 'Small Bells Weaving', what: 'Six looms, all threaded', block: 34, way: [[82, -48], [82, 14], [122, 14], [122, 66]] },
+      ];
+      for (const place of PLACES) {
+        const [x, z, w, d, h] = BLOCKS[place.block];
+        Object.assign(place, { pin: [x + w / 2, h, z + d / 2], way: [START, ...place.way] });
+        place.metres = place.way.reduce((sum, [px, pz], i, way) => sum + (i && Math.hypot(px - way[i - 1][0], pz - way[i - 1][1])), 0);
+        place.far = `${Math.round(place.metres / 10) * 10} m`;
+      }
+
+      // ---------- Page: list, pins and flat plan all come from the same arrays ----------
+      const map = document.querySelector('.map'), canvas = map.querySelector('canvas'), pins = map.querySelector('.pins'), list = document.querySelector('.places');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const token = name => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+      const HOME = { yaw: -0.5, pitch: 0.78, zoom: 1, x: 0, z: 0 };
+      const goal = { ...HOME }, view = { ...HOME, yaw: still.matches ? HOME.yaw : -1.05 }; // one slow turn into place
+      let chosen = -1, frame = 0, last = 0, gl = null, matrix, parts;
+
+      list.innerHTML = PLACES.map((p, i) => `<li><button type="button" aria-pressed="false" data-place="${i}"><span class="number">${i + 1}</span><span><b>${p.name}</b><small>${p.what}</small></span><span class="far">${p.far}<small>${Math.ceil(p.metres / 75)} min</small></span></button></li>`).join('');
+      // Pins repeat the list for pointer users, so they stay out of the tab order and the accessibility tree
+      pins.innerHTML = `<div class="pin start" aria-hidden="true"><span>Tram stop</span></div>${PLACES.map((p, i) => `<button type="button" class="pin" tabindex="-1" aria-hidden="true" aria-pressed="false" data-place="${i}"><span class="number">${i + 1}</span></button>`).join('')}`;
+      const rect = ([x, z, w, d], fill) => `<rect x="${x}" y="${z}" width="${w}" height="${d}" fill="var(--${fill})" />`;
+      const rects = (all, fill) => all.map(r => rect(r, fill)).join('');
+      map.querySelector('.plan').innerHTML = `${rect(LAND, 'land')}${rects(QUARTERS, 'plot')}${rect(PARK, 'park')}${rects(WATER, 'water')}${rects(BRIDGES, 'plot')}${rects(BLOCKS, 'wall')}<polyline fill="none" stroke="var(--accent)" stroke-width="3" />`;
+
+      function choose(index) {
+        chosen = index === chosen ? -1 : index; // a second click clears it
+        const place = PLACES[chosen];
+        for (const button of document.querySelectorAll('[data-place]')) button.setAttribute('aria-pressed', +button.dataset.place === chosen);
+        map.querySelector('.caption').textContent = place ? `${place.name} is ${place.far} from the tram stop. ${place.what}.` : 'Pick a number to see the way there.';
+        map.querySelector('polyline').setAttribute('points', place ? place.way.join(' ') : '');
+        Object.assign(goal, place ? { x: place.pin[0] * 0.55, z: place.pin[2] * 0.55, zoom: Math.max(goal.zoom, 1.25) } : { x: 0, z: 0, zoom: 1 });
+        wake();
+      }
+      pins.addEventListener('mousedown', event => event.preventDefault()); // focus never lands on a hidden pin
+      document.addEventListener('click', event => { const button = event.target.closest('[data-place]'); if (button) choose(+button.dataset.place); });
+
+      // ---------- Geometry: position, normal, colour, block number for each corner ----------
+      function build() {
+        const rgb = name => [1, 3, 5].map(i => parseInt(token(name).slice(i, i + 2), 16) / 255);
+        const data = [];
+        const face = (corners, normal, colour, id = -1) => { for (const i of [0, 1, 2, 0, 2, 3]) data.push(...corners[i], ...normal, ...rgb(colour), id); };
+        const flat = ([x, z, w, d], colour, y = 0, id) => face([[x, y, z], [x, y, z + d], [x + w, y, z + d], [x + w, y, z]], [0, 1, 0], colour, id);
+        const walls = ([x, z, w, d], low, high, colour, id) => {
+          const c = [[x, z], [x + w, z], [x + w, z + d], [x, z + d]];
+          [[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0]].forEach((normal, i) => { const [a, b] = [c[i], c[(i + 1) % 4]]; face([[a[0], low, a[1]], [b[0], low, b[1]], [b[0], high, b[1]], [a[0], high, a[1]]], normal, colour, id); });
+        };
+        const box = (block, colour, id) => { walls(block, 0, block[4], colour, id); flat(block, colour, block[4], id); };
+        const part = draw => { const first = data.length / 10; draw(); return [first, data.length / 10 - first]; };
+
+        parts = {
+          ground: part(() => { flat(LAND, 'land'); QUARTERS.forEach(q => flat(q, 'plot')); flat(PARK, 'park'); WATER.forEach(w => flat(w, 'water')); BRIDGES.forEach(b => flat(b, 'plot')); }),
+          ways: PLACES.map(({ way }) => part(() => way.slice(1).forEach(([x, z], i) => { const [a, b] = way[i]; flat([Math.min(a, x) - 1.5, Math.min(b, z) - 1.5, Math.abs(a - x) + 3, Math.abs(b - z) + 3], 'accent'); }))),
+          solid: part(() => {
+            BLOCKS.forEach((block, i) => box(block, PLACES.some(p => p.block === i) ? 'host' : 'wall', i));
+            BOATS.forEach(boat => box(boat, 'wall'));
+            for (const [x, z] of TREES) for (let i = 0; i < 6; i++) { const at = k => [x + 5 * Math.cos(k * Math.PI / 3), 1, z + 5 * Math.sin(k * Math.PI / 3)], out = (i + 0.5) * Math.PI / 3; face([at(i), at(i + 1), [x, 15, z], [x, 15, z]], [Math.cos(out) * 0.9, 0.44, Math.sin(out) * 0.9], 'park'); }
+          }),
+          edge: part(() => walls(LAND, -9, 0, 'side')),
+        };
+        return new Float32Array(data);
+      }
+
+      function setup() {
+        gl = canvas.getContext('webgl', { antialias: true, stencil: true });
+        if (!gl) return;
+        const program = gl.createProgram();
+        const sources = [
+          [gl.VERTEX_SHADER, `attribute vec3 at, normal, colour; attribute float block;
+            uniform mat4 view; uniform vec3 accent, ink; uniform float chosen, squash, alpha; varying vec4 shade;
+            void main() {
+              vec3 sun = normalize(vec3(-0.55, 1.0, 0.5)), p = at;
+              if (squash > 0.5) p = vec3(at.xz - sun.xz * at.y / sun.y, 0.0).xzy; // the shadow of this corner
+              float light = 0.6 + 0.42 * max(dot(normal, sun), 0.0);
+              light *= normal.y > 0.9 ? 1.0 : mix(0.84, 1.0, clamp(at.y / 16.0, 0.0, 1.0)); // walls darken near the street
+              vec3 base = block >= 0.0 && abs(block - chosen) < 0.5 ? accent * 1.12 : colour;
+              shade = squash > 0.5 ? vec4(ink, alpha) : vec4(base * light, alpha);
+              gl_Position = view * vec4(p, 1.0);
+            }`],
+          [gl.FRAGMENT_SHADER, `precision mediump float; varying vec4 shade; void main() { gl_FragColor = vec4(shade.rgb * shade.a, shade.a); }`],
+        ];
+        for (const [type, source] of sources) { const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader); }
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return void (gl = null);
+        gl.useProgram(program);
+        gl.uniforms = Object.fromEntries(['view', 'accent', 'ink', 'chosen', 'squash', 'alpha'].map(name => [name, gl.getUniformLocation(program, name)]));
+        for (const name of ['accent', 'ink']) gl.uniform3f(gl.uniforms[name], ...[1, 3, 5].map(i => parseInt(token(name).slice(i, i + 2), 16) / 255));
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, build(), gl.STATIC_DRAW);
+        [['at', 3, 0], ['normal', 3, 12], ['colour', 3, 24], ['block', 1, 36]].forEach(([name, size, offset]) => {
+          const slot = gl.getAttribLocation(program, name);
+          gl.enableVertexAttribArray(slot);
+          gl.vertexAttribPointer(slot, size, gl.FLOAT, false, 40, offset);
+        });
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); // premultiplied, so the canvas stays clean over the page
+      }
+
+      // ---------- Camera: orbit round (x, z), returned as one column-major matrix ----------
+      function camera({ yaw, pitch, zoom, x, z }, aspect) {
+        const lens = 1 / Math.tan(0.23), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        const away = Math.max(620, 860 / aspect) / zoom, near = 50, far = 2500;
+        const back = [Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw)];
+        const eye = [x + back[0] * away, 4 + back[1] * away, z + back[2] * away];
+        const right = [Math.cos(yaw), 0, -Math.sin(yaw)];
+        const up = [back[1] * right[2], back[2] * right[0] - back[0] * right[2], -back[1] * right[0]];
+        const a = (far + near) / (far - near), b = (-2 * far * near) / (far - near);
+        const column = i => [(right[i] * lens) / aspect, up[i] * lens, -back[i] * a, -back[i]];
+        return [...column(0), ...column(1), ...column(2), (-dot(right, eye) * lens) / aspect, -dot(up, eye) * lens, dot(back, eye) * a + b, dot(back, eye)];
+      }
+      function draw() {
+        const width = map.clientWidth, height = map.clientHeight, ratio = Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2);
+        map.toggleAttribute('data-flat', !gl);
+        if (gl) {
+          const w = Math.round(width * ratio), h = Math.round(height * ratio);
+          if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
+          matrix = camera(view, width / height);
+          gl.viewport(0, 0, w, h);
+          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+          gl.uniformMatrix4fv(gl.uniforms.view, false, matrix);
+          gl.uniform1f(gl.uniforms.chosen, chosen < 0 ? -9 : PLACES[chosen].block);
+          const paint = ([first, count], alpha = 1, squash = 0) => { gl.uniform1f(gl.uniforms.alpha, alpha); gl.uniform1f(gl.uniforms.squash, squash); gl.drawArrays(gl.TRIANGLES, first, count); };
+          gl.disable(gl.DEPTH_TEST); // everything flat goes down in order, like paint
+          paint(parts.edge);
+          gl.enable(gl.STENCIL_TEST);
+          gl.stencilFunc(gl.ALWAYS, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
+          paint(parts.ground);
+          gl.stencilFunc(gl.EQUAL, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); // a second shadow on the same pixel no longer matches
+          paint(parts.solid, 0.3, 1);
+          gl.disable(gl.STENCIL_TEST);
+          if (chosen >= 0) paint(parts.ways[chosen]);
+          gl.enable(gl.DEPTH_TEST);
+          paint(parts.solid);
+          gl.disable(gl.DEPTH_TEST);
+          if (chosen >= 0) paint(parts.ways[chosen], 0.3); // the way stays faintly visible behind blocks
+        }
+        [[START[0], 0, START[1]], ...PLACES.map(p => p.pin)].forEach((point, i) => {
+          const pin = pins.children[i], [x, y, depth] = project(point, width, height);
+          pin.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+          pin.style.zIndex = !i ? 0 : i - 1 === chosen ? 9999 : Math.round(5000 - depth); // nearer pins on top, the flag below all of them
+        });
+      }
+      function project([x, y, z], width, height) {
+        if (!gl) { const scale = Math.min(width / 320, height / 240); return [width / 2 + x * scale, height / 2 + z * scale, -z]; } // same fit as the SVG viewBox
+        const [px, py, , w] = [0, 1, 2, 3].map(row => matrix[row] * x + matrix[4 + row] * y + matrix[8 + row] * z + matrix[12 + row]);
+        return [((px / w + 1) / 2) * width, ((1 - py / w) / 2) * height, w];
+      }
+
+      function tick(now) {
+        const ease = still.matches ? 1 : 1 - Math.exp(-Math.min(now - last, 50) / 160);
+        let left = 0; // how far there is still to go
+        last = now;
+        for (const key in goal) {
+          view[key] += (goal[key] - view[key]) * ease;
+          left += Math.abs(goal[key] - view[key]) / (key === 'x' || key === 'z' ? 100 : 1); // metres count less than radians
+        }
+        if (left < 0.0005) Object.assign(view, goal);
+        draw();
+        frame = left < 0.0005 ? 0 : requestAnimationFrame(tick);
+      }
+      function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
+
+      // ---------- Turning and zooming ----------
+      let grip = null;
+      const between = (low, high, x) => Math.min(Math.max(x, low), high);
+      canvas.addEventListener('pointerdown', event => { if (!event.isPrimary) return; grip = { x: event.clientX, y: event.clientY }; canvas.setPointerCapture(event.pointerId); });
+      canvas.addEventListener('pointermove', event => {
+        if (!grip || !event.isPrimary) return; // a second finger must not make the map jump
+        goal.yaw -= (event.clientX - grip.x) * 0.006;
+        if (event.pointerType === 'mouse') goal.pitch = between(0.4, 1.3, goal.pitch + (event.clientY - grip.y) * 0.004);
+        grip = { x: event.clientX, y: event.clientY }; wake();
+      });
+      for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, event => { if (event.isPrimary) grip = null; }); // cancel: the browser took the swipe to scroll
+
+      const moves = {
+        left: () => { goal.yaw -= Math.PI / 6; }, right: () => { goal.yaw += Math.PI / 6; },
+        in: () => { goal.zoom = between(0.8, 2.4, goal.zoom * 1.25); }, out: () => { goal.zoom = between(0.8, 2.4, goal.zoom / 1.25); },
+        home: () => { view.yaw -= Math.round((goal.yaw - HOME.yaw) / (2 * Math.PI)) * 2 * Math.PI; Object.assign(goal, HOME); }, // the short way round
+      };
+      map.querySelector('.controls').addEventListener('click', event => { const button = event.target.closest('[data-view]'); if (button) { moves[button.dataset.view](); wake(); } });
+
+      canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); gl = null; draw(); }); // flat plan until the GPU is back
+      canvas.addEventListener('webglcontextrestored', () => { setup(); draw(); });
+      setup();
+      new ResizeObserver(draw).observe(map);
+      wake();
+    </script>
+  </body>
+</html>

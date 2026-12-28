@@ -1,0 +1,250 @@
+<!doctype html>
+<!--
+  FAQ accordion on native details and summary, with search, links to single answers and a help strip.
+
+  Hard part
+  - Height animates without script or measuring: ::details-content becomes a grid whose row goes from 0fr to 1fr.
+    Browsers without that pseudo-element open and close at once. Nothing else changes.
+  - The shared name attribute keeps one row open at a time. The browser does this, not the script.
+  - Each id sits on the answer, not on the row. A browser that follows #answer-id opens the closed row by itself;
+    the script adds focus, clears a search that hides the row, and covers older browsers.
+  - Search reads questions and answers, marks matches with the CSS Custom Highlight API (no extra markup, no
+    lost state) and speaks the count once typing pauses.
+
+  Change when adapting: the rows, the tint tokens, the mail address. Keep ids short and stable, people share them.
+  React: keep details uncontrolled; hold only the search text in state and pass hidden to each row.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale bread: questions and answers</title>
+<style>
+  :root {
+    --page: #fff; --row: #f4f3f4; --text: #2c121b; --muted: #6a4f58; --border: #94777f;
+    --accent: #9b1b41; --tint: #fde7eb; --tint-border: #e59aab; --butter: #ffd769; --radius: 12px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --display: Rockwell, "Rockwell Nova", "Roboto Slab", "Sitka Heading", Georgia, serif;
+    --ui: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--text); font: 16px/1.6 var(--ui); }
+  button, input { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  main { max-width: 1184px; margin: auto; padding: 80px 24px 96px; display: grid; gap: 40px 72px; align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 736px); }
+  .side { position: sticky; top: 48px; }
+  .bread { width: 240px; margin-bottom: 24px; fill: var(--butter); stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+  h1 { font: 700 clamp(32px, 3.4vw, 44px)/1.12 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+  .lead { margin: 14px 0 28px; color: var(--muted); }
+  .side label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .side input { width: 100%; height: 52px; padding: 0 16px; border: 2px solid var(--border); border-radius: var(--radius);
+    background: var(--page); }
+  .count { min-height: 26px; margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+  .rows { display: grid; gap: 12px; }
+  details { background: var(--row); border: 1px solid transparent; border-radius: var(--radius); scroll-margin-top: 24px;
+    transition: background-color .3s var(--ease), border-color .3s var(--ease); }
+  details[open] { background: var(--tint); border-color: var(--tint-border); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; min-height: 64px;
+    border-radius: var(--radius); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h2 { font: 600 17px/1.45 var(--ui); }
+  summary:hover h2, details[open] h2 { color: var(--accent); }
+  [data-match="answer"]:not([open]) h2::after { content: "Found in the answer"; display: block; font-weight: 400;
+    font-size: 14px; color: var(--muted); }
+  summary:focus-visible { outline-offset: -3px; } /* inside the row, so the ring never covers the answer */
+  summary::after { content: ""; flex: none; width: 11px; height: 11px; margin: -6px 4px 0 0; border: solid; border-width: 0 2.5px 2.5px 0;
+    rotate: 45deg; transition: rotate .3s var(--ease), translate .3s var(--ease); }
+  details[open] summary::after { rotate: 225deg; translate: 0 6px; }
+  .answer { scroll-margin-top: 110px; } /* a plain jump to the id still shows the question above it */
+  .answer p { padding: 4px 56px 12px 20px; }
+  .answer a { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 4px 20px; font-size: 15px; }
+  ::highlight(search) { background: var(--butter); color: var(--text); }
+
+  @supports selector(::details-content) {
+    details::details-content { display: grid; grid-template-rows: 0fr; opacity: 0;
+      transition: grid-template-rows .3s var(--ease), opacity .3s var(--ease), content-visibility .3s allow-discrete; }
+    details[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+    .answer { min-height: 0; overflow: hidden; }
+    .still details, .still details::details-content { transition: none; }
+  }
+
+  .empty { padding: 28px 20px; border: 2px dashed var(--border); border-radius: var(--radius); }
+  .empty button { min-height: 44px; margin-top: 12px; padding: 0 18px; border: 2px solid var(--accent); border-radius: var(--radius);
+    background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
+  .help { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--tint-border); }
+  .help svg { flex: none; width: 52px; height: 52px; padding: 12px; border-radius: var(--radius); background: var(--butter);
+    fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .help p { flex: 1; color: var(--muted); font-size: 15px; }
+  .help strong { display: block; font-size: 17px; color: var(--text); }
+  .help a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius);
+    background: var(--accent); color: var(--page); font-weight: 600; text-decoration: none; transition: background-color .15s ease-out; }
+  .help a:hover { background: var(--text); }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: minmax(0, 1fr); padding: 32px 16px 56px; gap: 20px; }
+    .side { position: static; }
+    .bread { width: 170px; margin-bottom: 16px; }
+    .lead { margin: 10px 0 20px; }
+    .answer p { padding-right: 20px; }
+  }
+  @media (max-width: 560px) {
+    .help { flex-wrap: wrap; }
+    .help a { flex: 1 0 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, details::details-content { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="side">
+    <svg class="bread" viewBox="0 0 240 76" aria-hidden="true">
+      <path d="M6 72c-4-34 16-48 40-48s44 14 40 48zM98 72V40c-8-20 6-24 28-24s36 4 28 24v32zM168 72c-8-22 12-44 34-60 14-10 30 0 22 16-10 20-20 34-28 44z"/>
+      <path fill="none" d="M28 40c6 4 8 10 8 18M46 36c5 5 7 12 6 20M64 38c3 6 3 12 1 18M112 30h28M186 52l14 6M198 38l14 6M210 24l12 6M2 73h236"/>
+    </svg>
+    <h1>Before you order bread by the crate</h1>
+    <p class="lead">What cafés and shops ask our wholesale desk most often.</p>
+    <label for="search">Search the answers</label>
+    <input id="search" type="search" autocomplete="off" placeholder="Try “crate” or “Sunday”">
+    <p class="count" role="status"></p>
+  </div>
+
+  <div>
+    <div class="rows">
+      <details name="faq" open>
+        <summary><h2>What is the latest time I can order for tomorrow?</h2></summary>
+        <div class="answer" id="cut-off"><p>Two in the afternoon, Monday to Saturday. The dough is mixed at three and proves overnight, so later orders move to the day after. For Monday bread, order by two on Saturday.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>Is there a minimum order?</h2></summary>
+        <div class="answer" id="minimum"><p>£35 for a delivery. There is no minimum if you collect from the bakery door between six and nine in the morning.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>When does the van arrive?</h2></summary>
+        <div class="answer" id="delivery"><p>Between five and half past seven. You get a fixed half-hour slot after the first week. If nobody is in, tell us where the crates can stand out of the rain.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>Can I pause or change a standing order?</h2></summary>
+        <div class="answer" id="standing-order"><p>Yes, any day before the cut-off, for one delivery or for a longer break. A pause keeps your slot for up to four weeks.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>Which loaves can you slice?</h2></summary>
+        <div class="answer" id="slicing"><p>All tin loaves, at 12 or 15 millimetres. We do not slice sourdough on the day it is baked, because the crumb is still setting and tears.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>How do I get allergen details for my own labels?</h2></summary>
+        <div class="answer" id="allergens"><p>Every product has a one-page sheet with ingredients and allergens. We send a new sheet at least five days before a recipe changes. Everything is baked in one room that handles wheat, rye, milk, egg, sesame and walnuts.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>What happens if something is missing or damaged?</h2></summary>
+        <div class="answer" id="missing"><p>Send a photo before noon and we credit the full price on the same invoice. If the van is still close by, we bring a replacement.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>Do I pay a deposit?</h2></summary>
+        <div class="answer" id="deposit"><p>Only for crates, at £4 each. The driver takes empty crates back at every drop and the deposit returns to your account.</p></div>
+      </details>
+      <details name="faq">
+        <summary><h2>Do you bake on Sundays and public holidays?</h2></summary>
+        <div class="answer" id="holidays"><p>The ovens rest on Sundays. We bake on public holidays except two in midwinter, and send the dates a month ahead.</p></div>
+      </details>
+    </div>
+    <div class="empty" hidden>
+      <p><strong>No answer mentions that yet.</strong> Try one shorter word, or write to the desk below.</p>
+      <button type="button">Clear the search</button>
+    </div>
+    <div class="help">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H11l-5 4v-4H3zM8 10h8M8 13h5"/></svg>
+      <p><strong>Your question is not here?</strong>A baker replies between nine and three.</p>
+      <a href="mailto:wholesale@example.com">Write to the desk</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  const list = document.querySelector('.rows'), rows = [...list.querySelectorAll('details')];
+  const search = document.getElementById('search'), count = document.querySelector('.count'), empty = document.querySelector('.empty');
+  const answerOf = row => row.querySelector('.answer');
+  const lower = node => node.textContent.toLowerCase();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+
+  async function keepInView(row) { // a long answer closing above can pull the opened row off the screen
+    await Promise.allSettled(list.getAnimations({ subtree: true }).map(animation => animation.finished));
+    if (row.open && row.getBoundingClientRect().top < 0) row.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
+  }
+
+  for (const row of rows) {
+    const id = answerOf(row).id;
+    // Keep the address in step with the open row. A click on summary also covers Enter and Space.
+    row.querySelector('summary').addEventListener('click', () => {
+      history.replaceState(null, '', row.open ? location.pathname + location.search : `#${id}`); // row.open is still the old state
+      if (!row.open) row.addEventListener('toggle', () => keepInView(row), { once: true });
+    });
+    const link = Object.assign(document.createElement('a'), { href: `#${id}`, textContent: 'Copy a link to this answer', ariaLive: 'polite' });
+    link.addEventListener('click', async event => {
+      if (!navigator.clipboard) return; // then the plain link puts the address in the address bar
+      event.preventDefault();
+      await navigator.clipboard.writeText(link.href).then(() => {
+        link.textContent = 'Link copied';
+        setTimeout(() => { link.textContent = 'Copy a link to this answer'; }, 3000);
+      }, () => { location.hash = id; });
+    });
+    answerOf(row).append(link);
+  }
+
+  function filter() {
+    const words = search.value.toLowerCase().split(/[\s?!.,]+/).filter(Boolean), ranges = [];
+    const hits = rows.filter(row => {
+      const question = lower(row.querySelector('h2')), all = `${question} ${lower(row.querySelector('.answer p'))}`;
+      const hit = words.every(word => all.includes(word));
+      row.hidden = !hit;
+      row.dataset.match = words.length && !words.some(word => question.includes(word)) ? 'answer' : '';
+      if (hit) for (const el of row.querySelectorAll('h2, .answer p')) ranges.push(...find(el.firstChild, words));
+      return hit;
+    });
+    if (words.length && hits.length === 1) hits[0].open = true;
+    empty.hidden = hits.length > 0;
+    if (window.Highlight) CSS.highlights.set('search', new Highlight(...ranges));
+    clearTimeout(timer);
+    timer = setTimeout(() => { count.textContent = words.length ? `${hits.length} of ${rows.length} questions match` : ''; }, 500);
+  }
+
+  function find(textNode, words) { // every place a word occurs, as ranges to paint
+    const text = lower(textNode), found = [];
+    for (const word of words) {
+      for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + word.length)) {
+        const range = new Range();
+        range.setStart(textNode, at);
+        range.setEnd(textNode, at + word.length);
+        found.push(range);
+      }
+    }
+    return found;
+  }
+
+  function clear() { search.value = ''; filter(); }
+
+  function openFromAddress() {
+    // Plain ids need no decoding, and decoding a broken address would throw.
+    const row = document.getElementById(location.hash.slice(1))?.closest('details');
+    if (!row) return;
+    clear();
+    list.classList.add('still'); // no height animation, or the row would drift while the page scrolls to it
+    row.open = true;
+    row.scrollIntoView();
+    row.querySelector('summary').focus({ preventScroll: true });
+    list.classList.remove('still');
+  }
+
+  search.addEventListener('input', filter);
+  search.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  empty.querySelector('button').addEventListener('click', () => { clear(); search.focus(); });
+  addEventListener('hashchange', openFromAddress);
+  addEventListener('load', () => setTimeout(openFromAddress)); // after the browser's own jump, which would take focus away
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!--
+  API demo: one request in three languages, a copy button, and a response panel that can be run, stopped and can fail.
+
+  Hard part 1, no jump between languages: all snippets sit in the same grid cell and inactive ones are visibility: hidden.
+  The box is always as tall as the longest snippet, every snippet is in the HTML, and hidden ones cannot be focused.
+  Hard part 2, long lines on a phone: each grid level uses minmax(0, 1fr), so only the <pre> scrolls sideways, not the page.
+  Hard part 3, run state: one data-state on the response (ready, running, ok, failed) drives chip, progress line and button.
+  An AbortController stops the old request when the visitor presses Stop or picks another station.
+
+  Change when adapting: the snippets, and send(), which answers from sample data here. Point it at a real sandbox endpoint.
+  In production colour the code at build time (Shiki, for example) and drop paint().
+  React: keep `language` and `result` in state, abort in the effect cleanup, and keep all three <pre> elements mounted.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code tabs with response panel</title>
+    <style>
+      :root {
+        --pollen: #f3cd38;
+        --ink: #1c2213;
+        --ink-soft: #45471d;
+        --panel: #161c13;
+        --panel-raised: #20281b;
+        --line: #3b4633;
+        --text: #e8ebdd;
+        --text-muted: #aab29a;
+        --code-string: #f1d673;
+        --code-word: #a5d592;
+        --code-number: #f5ad78;
+        --ok: #b9e6a3;
+        --bad: #ffbfa8;
+        --display: 'Franklin Gothic Medium', 'Franklin Gothic', 'Helvetica Neue', Arial, sans-serif;
+        --body: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --mono: 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--pollen); color: var(--ink); font: 16px/1.6 var(--body); }
+      button, select { font: 600 14px var(--body); color: inherit; }
+      button { cursor: pointer; border: 0; background: none; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+      .demo { position: relative; overflow: clip; min-height: 100svh; display: grid; align-items: center; padding-block: 96px; }
+      .grains { position: absolute; left: -150px; bottom: -190px; width: 620px; fill: none; stroke: #e2b41c; }
+      .layout { position: relative; width: min(1136px, 100% - 48px); margin-inline: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 40px 64px; }
+      h1 { max-width: 11ch; font: 500 clamp(44px, 5.2vw, 72px) / 0.98 var(--display); letter-spacing: -0.025em; }
+      .intro p { max-width: 42ch; margin-top: 24px; font-size: 19px; color: var(--ink-soft); }
+      .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; align-content: start; }
+      .benefits div { padding-top: 12px; border-top: 2px solid var(--ink); }
+      .benefits dt { font-weight: 700; }
+      .benefits dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+
+      .panel { grid-column: 2; grid-row: 1 / 3; align-self: start; border-radius: 12px; background: var(--panel); color: var(--text); box-shadow: 0 24px 48px -20px #1c221380; }
+      .panel :focus-visible { outline: 2px solid var(--pollen); outline-offset: 2px; border-radius: 6px; }
+      .panel pre:focus-visible { outline-offset: -2px; } /* code runs to the panel edge, an outer ring would be cut off */
+      .toolbar { display: flex; justify-content: space-between; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+      [role='tablist'] { display: flex; gap: 4px; }
+      [role='tab'], .copy { min-height: 40px; padding: 0 14px; border-radius: 6px; color: var(--text-muted); transition: color 150ms, background-color 150ms; }
+      [role='tab']:hover, .copy:hover { color: var(--text); background: var(--panel-raised); }
+      [role='tab'][aria-selected='true'] { background: var(--pollen); color: var(--ink); }
+      .copy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 96px; } /* fits both labels */
+      .copy svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+      .copy .tick, .copy[data-done] .sheets { display: none; }
+      .copy[data-done] { color: var(--ok); }
+      .copy[data-done] .tick { display: block; }
+
+      .snippets { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .snippets > div { grid-area: 1 / 1; min-width: 0; transition: opacity 150ms; }
+      .snippets > div:not([data-active]) { visibility: hidden; opacity: 0; }
+      pre { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #5c6a50 transparent; font: 13.5px/1.65 var(--mono); tab-size: 2; }
+      .snippets pre { padding: 20px 24px; }
+      .comment { color: #98a187; }
+      .string { color: var(--code-string); }
+      .word { color: var(--code-word); }
+      .number { color: var(--code-number); }
+
+      .request { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); }
+      .request label { font-size: 14px; color: var(--text-muted); }
+      select { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #6b7960; border-radius: 6px; background: var(--panel-raised); }
+      .run { min-width: 88px; min-height: 44px; border-radius: 6px; background: var(--pollen); color: var(--ink); }
+      .run:hover { background: #ffe06a; }
+
+      .response { position: relative; margin: 0 12px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-raised); overflow: clip; }
+      .response-head { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 13px; color: var(--text-muted); }
+      .chip { flex: none; padding: 2px 10px; border-radius: 4px; background: #323d2b; color: var(--text); font: 600 13px/1.7 var(--mono); }
+      .time { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line, so the panel keeps its height */
+      [data-state='ok'] .chip { background: #294420; color: var(--ok); }
+      [data-state='failed'] .chip { background: #54271a; color: var(--bad); }
+      .response pre { min-height: 212px; padding: 4px 12px 16px; transition: opacity 150ms; } /* room for the longest answer */
+      [data-state='running'] pre { opacity: 0.45; }
+      .response::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--pollen); scale: 0 1; transform-origin: left; }
+      [data-state='running']::before { scale: 0.9 1; transition: scale 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+      @media (max-width: 860px) {
+        .demo { padding-block: 48px 144px; }
+        .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+        .intro p { margin-top: 16px; font-size: 17px; }
+        .panel { grid-area: auto; margin-inline: -12px; }
+        [role='tab'], .copy { min-height: 44px; padding: 0 12px; }
+        .copy { min-width: 44px; padding: 0; }
+        .copy span { display: none; } /* icon only, the name stays in aria-label */
+        .snippets pre { padding-inline: 16px; }
+        .request { padding-inline: 12px; }
+        .benefits { gap: 20px; }
+        .grains { left: -120px; bottom: -410px; }
+      }
+      @media (max-width: 480px) { .benefits { grid-template-columns: 1fr; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <main class="demo">
+      <svg class="grains" viewBox="0 0 620 620" aria-hidden="true">
+        <circle cx="300" cy="330" r="190" stroke-width="34" stroke-dasharray="9 21" /><circle cx="300" cy="330" r="172" stroke-width="10" />
+        <circle cx="300" cy="330" r="96" stroke-width="12" stroke-dasharray="2 24" stroke-linecap="round" /><circle cx="566" cy="262" r="44" stroke-width="14" stroke-dasharray="5 9" /><circle cx="566" cy="262" r="37" stroke-width="5" />
+      </svg>
+      <div class="layout">
+        <div class="intro">
+          <h1>Pollen counts in one request</h1>
+          <p>Ask Catkin for a station and a day. Get birch and grass counts back as plain JSON, ready for a forecast, a watch face or a pharmacy window.</p>
+        </div>
+
+        <section class="panel" aria-label="Try the counts endpoint">
+          <div class="toolbar">
+            <div role="tablist" aria-label="Language">
+              <button role="tab" id="tab-curl" aria-controls="code-curl" aria-selected="true">curl</button>
+              <button role="tab" id="tab-js" aria-controls="code-js" aria-selected="false" tabindex="-1">JavaScript</button>
+              <button role="tab" id="tab-py" aria-controls="code-py" aria-selected="false" tabindex="-1">Python</button>
+            </div>
+            <button class="copy" type="button" aria-label="Copy code">
+              <svg class="sheets" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3" /></svg><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8" /></svg><span>Copy</span>
+            </button>
+          </div>
+
+          <div class="snippets">
+            <div role="tabpanel" id="code-curl" aria-labelledby="tab-curl" data-active><pre tabindex="0"><code># Counts for one station on one day
+curl --get "https://api.example.com/v1/counts" \
+  --data-urlencode "station=mill-field" \
+  --data-urlencode "date=2026-05-14" \
+  --header "Authorization: Bearer $CATKIN_KEY" \
+  --max-time 10 \
+  --fail-with-body</code></pre></div>
+            <div role="tabpanel" id="code-js" aria-labelledby="tab-js"><pre tabindex="0"><code>const query = new URLSearchParams({ station: "mill-field", date: "2026-05-14" });
+
+const response = await fetch(`https://api.example.com/v1/counts?${query}`, {
+  headers: { Authorization: `Bearer ${process.env.CATKIN_KEY}` },
+});
+if (!response.ok) throw new Error(`Catkin answered ${response.status}`);
+
+const counts = await response.json();
+console.log(counts.birch, counts.level);</code></pre></div>
+            <div role="tabpanel" id="code-py" aria-labelledby="tab-py"><pre tabindex="0"><code>import os, requests
+
+response = requests.get(
+    "https://api.example.com/v1/counts",
+    params={"station": "mill-field", "date": "2026-05-14"},
+    headers={"Authorization": f"Bearer {os.environ['CATKIN_KEY']}"},
+    timeout=10,
+)
+response.raise_for_status()
+counts = response.json()
+print(counts["birch"], counts["level"])</code></pre></div>
+          </div>
+
+          <form class="request">
+            <label for="station">Station</label>
+            <select id="station">
+              <option value="mill-field">Mill Field</option><option value="north-quay">North Quay</option><option value="old-orchard">Old Orchard</option><option value="nowhere">One that does not exist</option>
+            </select>
+            <button class="run">Run</button>
+          </form>
+          <div class="response" data-state="ok">
+            <div class="response-head"><span class="chip">200 OK</span><span class="time">Sample data</span></div>
+            <pre tabindex="0" role="region" aria-label="Response body"><code>{
+  "station": "mill-field",
+  "date": "2026-05-14",
+  "unit": "grains per cubic metre",
+  "birch": 148,
+  "grass": 12,
+  "level": "high"
+}</code></pre>
+          </div>
+          <p class="sr-only" role="status"></p>
+        </section>
+
+        <dl class="benefits">
+          <div><dt>No client library</dt><dd>Any tool that speaks HTTP will do.</dd></div>
+          <div><dt>Hourly in season</dt><dd>March to September, then daily.</dd></div>
+          <div><dt>Errors you can act on</dt><dd>Each one names the field to fix.</dd></div>
+          <div><dt>Free while you build</dt><dd>A test key answers with sample data.</dd></div>
+        </dl>
+      </div>
+    </main>
+
+    <script>
+      const panel = document.querySelector('.panel');
+      const $ = selector => panel.querySelector(selector);
+      const tabs = [...panel.querySelectorAll('[role=tab]')];
+      const station = $('#station');
+      const response = $('.response');
+      const live = $('[role=status]');
+      const snippets = new Map(tabs.map(tab => [tab, document.getElementById(tab.getAttribute('aria-controls'))]));
+      const source = new Map([...snippets].map(([tab, box]) => [tab, box.textContent])); // plain text, before colouring
+
+      // Small highlighter for the demo. Builds text nodes and spans, never HTML strings.
+      const TOKEN = /(?<comment>^#.*)|(?<word>"[^"\n]*"(?=:)|\b(?:const|new|await|if|throw|import|curl|print)\b|--[a-z-]+)|(?<string>(["'`]).*?\4)|(?<number>\b\d+\b)/gm;
+      function paint(code, text) {
+        code.textContent = '';
+        let end = 0;
+        for (const match of text.matchAll(TOKEN)) {
+          const className = Object.keys(match.groups).find(name => match.groups[name]);
+          code.append(text.slice(end, match.index), Object.assign(document.createElement('span'), { className, textContent: match[0] }));
+          end = match.index + match[0].length;
+        }
+        code.append(text.slice(end));
+      }
+      const codeFor = tab => source.get(tab).replaceAll('mill-field', station.value);
+      const paintSnippets = () => snippets.forEach((box, tab) => paint(box.querySelector('code'), codeFor(tab)));
+
+      // Tabs: one tab stop, arrows move and select
+      function select(tab) {
+        for (const each of tabs) {
+          each.setAttribute('aria-selected', each === tab);
+          each.tabIndex = each === tab ? 0 : -1;
+          snippets.get(each).toggleAttribute('data-active', each === tab);
+        }
+      }
+      $('[role=tablist]').addEventListener('click', e => e.target.closest('[role=tab]') && select(e.target.closest('[role=tab]')));
+      $('[role=tablist]').addEventListener('keydown', e => {
+        const at = tabs.indexOf(document.activeElement);
+        const next = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        const tab = tabs[(next + tabs.length) % tabs.length];
+        select(tab);
+        tab.focus();
+      });
+
+      // Copy: the visible snippet with the chosen station. Feedback on the button and in the live region.
+      const copy = $('.copy');
+      let reset;
+      copy.addEventListener('click', async () => {
+        const tab = $('[aria-selected=true]');
+        const done = await navigator.clipboard?.writeText(codeFor(tab)).then(() => true, () => false);
+        if (!done) getSelection().selectAllChildren(snippets.get(tab)); // blocked clipboard: leave the code selected
+        live.textContent = done ? `${tab.textContent} code copied` : 'Copy is blocked here. The code is selected, press Ctrl or Command and C.';
+        copy.toggleAttribute('data-done', Boolean(done));
+        copy.querySelector('span').textContent = done ? 'Copied' : 'Selected';
+        clearTimeout(reset);
+        reset = setTimeout(() => {
+          copy.removeAttribute('data-done');
+          copy.querySelector('span').textContent = 'Copy';
+        }, 2000);
+      });
+
+      // Run. send() stands in for fetch(url, { signal }) and rejects the same way when aborted.
+      const COUNTS = { 'mill-field': [148, 12, 'high'], 'north-quay': [31, 9, 'moderate'], 'old-orchard': [6, 88, 'high'] };
+      function send(id, signal) {
+        const [birch, grass, level] = COUNTS[id] ?? [];
+        const answer = level
+          ? { status: '200 OK', body: { station: id, date: '2026-05-14', unit: 'grains per cubic metre', birch, grass, level } }
+          : { status: '404 Not Found', body: { error: 'unknown_station', field: 'station', hint: 'List valid ids with GET /v1/stations' } };
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(resolve, 700, answer);
+          signal.addEventListener('abort', () => (clearTimeout(timer), reject(signal.reason)));
+        });
+      }
+
+      let running; // the AbortController of the current request
+      function show(state, chip, note, body) {
+        response.dataset.state = state;
+        $('.chip').textContent = chip;
+        $('.time').textContent = note;
+        $('.run').textContent = state === 'running' ? 'Stop' : 'Run';
+        if (body !== undefined) paint(response.querySelector('code'), body);
+      }
+      async function run() {
+        const { signal } = (running = new AbortController());
+        const start = performance.now();
+        show('running', 'Sending', `GET /v1/counts?station=${station.value}`);
+        try {
+          const { status, body } = await send(station.value, signal);
+          const time = `${Math.round(performance.now() - start)} ms`;
+          show(status.startsWith('2') ? 'ok' : 'failed', status, `${time}, sample data`, JSON.stringify(body, null, 2));
+          live.textContent = `Response ${status} in ${time}`;
+        } catch {
+          if (running?.signal === signal) {
+            show('ready', 'Stopped', 'No response was read', '');
+            live.textContent = 'Request stopped';
+          }
+        }
+        if (running?.signal === signal) running = null;
+      }
+      $('.request').addEventListener('submit', e => {
+        e.preventDefault();
+        if (running) running.abort();
+        else run();
+      });
+      $('.run').addEventListener('click', e => e.detail > 1 && e.preventDefault()); // a double-click must not run and stop
+      station.addEventListener('change', () => {
+        running?.abort();
+        running = null; // the old run may no longer write to the panel
+        paintSnippets();
+        show('ready', 'Ready', 'Press Run to see the answer', '');
+      });
+
+      paintSnippets();
+      paint(response.querySelector('code'), response.querySelector('code').textContent);
+    </script>
+  </body>
+</html>
