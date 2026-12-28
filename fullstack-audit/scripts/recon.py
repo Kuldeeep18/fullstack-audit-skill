@@ -694,12 +694,25 @@ SECRET_RULES = [
     ("secret-google", R(r"\b(AIza[0-9A-Za-z\-_]{35})\b"), "Google API key (public if it's a Firebase/Maps browser key: check restrictions, not a leak by itself)"),
     ("secret-jwt-literal", R(r"\b(eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,})"), "Hard-coded JWT (Supabase service_role? decode the payload's role claim)"),
     ("secret-db-url", R(r"\b((?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss|amqp)://[^:\s/'\"]+:[^@\s/'\"]{3,}@)"), "Database URL with embedded password"),
+    # #106: hardcoded JWT/HMAC signing keys. The generic assignment rule below
+    # requires 8+ chars, so weak keys like "secret" slip past it; these target
+    # the auth call sites and auth-named assignments directly. Env-var and
+    # variable references carry no quoted literal, so they do not match.
+    ("secret-jwt-hardcoded", R(r"(?i)\b(?:jwt|jsonwebtoken)\.(?:sign|verify|encode|decode)\s*\([^)]*?,\s*[\"']([^\"']{3,})[\"']"), "Hard-coded JWT signing secret (move it to an env var / secret manager; weak values are forgeable)"),
+    ("secret-jwt-hardcoded", R(r"(?i)\bcreateHmac\s*\(\s*[\"'][^\"']+[\"']\s*,\s*[\"']([^\"']{3,})[\"']"), "Hard-coded HMAC key (move it to an env var / secret manager; weak values are forgeable)"),
+    ("secret-jwt-hardcoded", R(r"(?i)\bhmac\.new\s*\(\s*b?[\"']([^\"']{3,})[\"']"), "Hard-coded HMAC key (move it to an env var / secret manager; weak values are forgeable)"),
+    ("secret-jwt-hardcoded", R(r"(?i)\b(?:jwt[_-]?secret|jwt[_-]?key|hmac[_-]?(?:secret|key)|signing[_-]?(?:secret|key)|secretOrKey|auth[_-]?secret)[\"']?\s*[:=]\s*[\"']([^\"']{3,})[\"']"), "Hard-coded JWT/HMAC signing secret assignment"),
+    ("secret-jwt-hardcoded", R(r"(?i)^\s*(?:export\s+)?(?:JWT_SECRET|JWT_KEY|HMAC_SECRET|HMAC_KEY|SIGNING_SECRET|SIGNING_KEY|AUTH_SECRET)\s*=\s*([^\s#'\"`(\[]{3,})(?:\s*(?:#.*)?)$"), "Hard-coded JWT/HMAC signing secret in env file"),
+    ("secret-jwt-hardcoded", R(r"(?i)\b[\w-]*?(?:secret|hmac[_-]?key|signing[_-]?key)[\w-]*[\"']?\s*[:=]\s*[\"'](secret|supersecret|super-secret|jwt_secret|mysecret|my-secret|secretkey|secret_key|changeme|change-me|defaultsecret|keyboard cat|123456(?:78)?|password)[\"']"), "Weak/default signing secret value"),
     ("secret-assignment", R(r"(?i)\b[\w-]*?(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|password|passwd|pwd|private[_-]?key|admin[_-]?key|app[_-]?key)[\w-]*[\"']?\s*[:=]\s*[\"']([^\"'\s]{8,})[\"']"), "Hard-coded credential assignment"),
 ]
 ENV_SECRET_UNQUOTED = R(
     r"(?i)^\s*(?:export\s+)?[\w.-]*(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|password|passwd|pwd|private[_-]?key|admin[_-]?key|app[_-]?key|stripe[_-]?key)[\w.-]*\s*=\s*([^\s#'\"`]{8,})"
 )
 PLACEHOLDER = re.compile(r"(?i)(process\.env|os\.environ|getenv|env\(|\$\{|<[^>]+>|your[_-]|xxx|changeme|change_me|example|placeholder|dummy|sample|test1234|password123|\*{4,}|redacted|replace|todo|fixme|^\.\.\.$|^\$[A-Za-z_])")
+# For JWT/HMAC keys, weak defaults ("secret", "changeme", ...) are the finding,
+# so only true template markers are placeholders here.
+JWT_PLACEHOLDER = re.compile(r"(?i)(your[_-]|example|placeholder|dummy|sample|<[^>]+>|\$\{|^\$[A-Za-z_]|x{4,}|\*{4,}|redacted|replace[_-]?me|todo|fixme)")
 
 
 def redact(value: str) -> str:
@@ -750,9 +763,16 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
     for rid, note in SQL_LEAD_RULES:
         meta[rid] = ("BaaS rules", note)
 
+    # Secret values found in the current file, so non-secret hotspot rules
+    # (e.g. jwt-hardcoded-secret) never echo a raw secret in their line.
+    file_secret_values: list[str] = []
+
     def record(rid, rel, lineno, line):
         counts[rid] += 1
         if len(hits[rid]) < max_per_rule:
+            for value in sorted(file_secret_values, key=len, reverse=True):
+                if value in line:
+                    line = line.replace(value, redact(value))
             hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(line), "test": bool(TEST_PATH.search(rel))})
 
     for p in files:
@@ -766,6 +786,19 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         is_real_env = is_env and not is_env_tpl
         is_test = bool(TEST_PATH.search(rel))
         lines = text.splitlines()
+        file_secret_values.clear()
+        for rid, rx, _note in SECRET_RULES:
+            for line in lines:
+                if len(line) > 3000:
+                    continue
+                for m in rx.finditer(line):
+                    value = m.group(1)
+                    if rid == "secret-assignment" and PLACEHOLDER.search(value):
+                        continue
+                    if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(value):
+                        continue
+                    if value not in file_secret_values:
+                        file_secret_values.append(value)
 
         for rid, cat, exts, rx, note, *rest in RULES:
             eff_ext = ext if not is_env else ".env"
@@ -805,6 +838,10 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 for m in rx.finditer(line):
                     value = m.group(1)
                     if rid == "secret-assignment" and any(ln == lineno and (v in value or value in v) for ln, v in specific_values):
+                        continue
+                    if rid != "secret-assignment" and (lineno, value) in specific_values:
+                        continue  # same value already reported by an earlier specific rule
+                    if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(value):
                         continue
                     if rid != "secret-assignment":
                         specific_values.add((lineno, value))
