@@ -273,6 +273,66 @@ def test_detect_stack_python_and_js_ai_sdks(tmp_path):
         assert expected in tech
 
 
+def test_manifest_files_are_walked_and_detected(tmp_path):
+    (tmp_path / "requirements.txt").write_text(
+        "# django==4.2\n"
+        "flask_login==0.6.3  # python_jose is only mentioned in this comment\n"
+        "firebase_admin==6.5.0\n",
+        encoding="utf-8",
+    )
+    req_dir = tmp_path / "requirements"
+    req_dir.mkdir()
+    (req_dir / "prod.txt").write_text("fastapi>=0.115.0\n", encoding="utf-8")
+    (tmp_path / "requirements-dev.txt").write_text("celery>=5.4.0\n", encoding="utf-8")
+    (tmp_path / "requirements.in").write_text("httpx>=0.27.0\n", encoding="utf-8")
+    (tmp_path / "Pipfile").write_text(
+        '[[source]]\nurl = "https://pypi.org/simple"\n\n[packages]\nrequests = "*"\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "Gemfile").write_text(
+        "source 'https://rubygems.org'\ngem 'rails', '~> 7.1'\n", encoding="utf-8"
+    )
+    (tmp_path / "go.mod").write_text(
+        "module example.com/app\n\ngo 1.22\n", encoding="utf-8"
+    )
+    # Lockfiles stay skipped even though their manifests are collected.
+    (tmp_path / "Pipfile.lock").write_text("django==4.2\n", encoding="utf-8")
+    (tmp_path / "Gemfile.lock").write_text("rails (7.1.0)\n", encoding="utf-8")
+    (tmp_path / "go.sum").write_text("example.com/dep v1.0.0 h1:abc=\n", encoding="utf-8")
+    (tmp_path / "notes.txt").write_text("django\n", encoding="utf-8")
+
+    files = list(recon.walk(tmp_path))
+    walked = {p.relative_to(tmp_path).as_posix() for p in files}
+    assert {
+        "requirements.txt",
+        "requirements/prod.txt",
+        "requirements-dev.txt",
+        "requirements.in",
+        "Pipfile",
+        "Gemfile",
+        "go.mod",
+    } <= walked
+    assert not ({"Pipfile.lock", "Gemfile.lock", "go.sum", "notes.txt"} & walked)
+
+    texts = {p: p.read_text(encoding="utf-8") for p in files}
+    tech = recon.detect_stack(tmp_path, files, texts)["technologies"]
+    # PEP 503: flask_login / firebase_admin match hyphenated package names.
+    for expected in (
+        "Flask-Login",
+        "Firebase Admin (py)",
+        "FastAPI",
+        "Celery",
+        "httpx",
+        "requests",
+        "Ruby on Rails",
+        "Go",
+    ):
+        assert expected in tech
+    # Commented-out and comment-mentioned packages are not dependencies.
+    assert "Django" not in tech
+    assert "python-jose" not in tech
+
+
 def test_llm_output_sink_positive_and_negative(tmp_path):
     bad_py = tmp_path / "assistant.py"
     bad_py.write_text(
