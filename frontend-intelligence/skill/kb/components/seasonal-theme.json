@@ -1,0 +1,479 @@
+[
+ {
+  "industries": [
+   "general",
+   "saas",
+   "fashion-retail",
+   "events"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce",
+   "blog"
+  ],
+  "libraries": [],
+  "id": "scroll-progress-candy-stripe-top-edge",
+  "name": "Red and white candy stripe on the top edge that grows with scroll",
+  "category": "seasonal-theme",
+  "styles": [
+   "seasonal",
+   "playful"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css",
+   "css-scroll-driven"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "reading progress in a holiday skin",
+   "long campaign page with many sections"
+  ],
+  "avoid_when": "Avoid on pages of one or two screens, and next to another moving element at the top edge.",
+  "purpose": "Turns a useful progress line into the smallest possible seasonal sign.",
+  "anatomy": "One thin band on the very top of the window, above the sticky header, filled with diagonal red and white stripes. Its width shows how far the page is scrolled.",
+  "layout": "About 6px tall, fixed at the top, over the header. In captures from near the top to the end of an 18004px page its end sits at 235, 404, 654, 884, 1138 and 1392px of 1440px.",
+  "typography_color": "Stripes about #d9362d and white, hard edges without a gradient between them. The band holds no text.",
+  "spacing": "One red and one white stripe repeat about every 20px at 45 degrees. No radius.",
+  "motion": "Width follows scroll position in a linear way without a duration. The stripes keep their size; only more of them show.",
+  "hover": "No hover change measured.",
+  "responsive": "Not confirmed on phones. Use 4px height at 390px and keep it above the header.",
+  "implementation": "Do not scale a striped element, because that stretches the pattern. Reveal it with clip-path: inset(0 100% 0 0) to inset(0) on animation-timeline: scroll(root). As a fallback set the inset from a passive scroll listener. Draw the stripes with repeating-linear-gradient.",
+  "customize": "Swap the two colours for another occasion. Keep the stripes fixed in size and the band under 6px.",
+  "a11y_perf": "Decoration only: aria-hidden and pointer-events none. It moves only with the user, so it may stay under reduced motion. clip-path avoids layout work on each scroll.",
+  "prompt": "Build a seasonal reading progress band. A fixed element at the top of the window, full width, 6px tall (4px under 600px), z-index above the sticky header, aria-hidden, pointer-events none. Background: repeating-linear-gradient at 45 degrees with #d9362d and white, each stripe 7px, so the pattern repeats about every 20px along the edge. Progress: hide the band with clip-path inset(0 100% 0 0) at scroll position zero and open it to inset(0 0 0 0) at the end of the page, linear, driven by animation-timeline: scroll(root block). Do not animate width or scaleX: the stripes must keep their size and must not slide. Where scroll timelines are missing, use one passive scroll listener with requestAnimationFrame that sets a custom property from 0 to 1, and calculate the inset from it; update the maximum when the page height changes. Give the header enough top padding so that logo and links do not touch the band. Put the band behind one theme switch with a start and end date, so it disappears after the season. For other occasions change only the two colours. It adds no text and no layout shift.",
+  "checks": [
+   "Stripes keep the same size at 10% and at 90% scroll",
+   "The band is full width at the end of the page",
+   "It adds no layout shift and blocks no clicks"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "fashion-retail",
+   "events",
+   "hospitality"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce",
+   "local-business"
+  ],
+  "libraries": [],
+  "id": "seasonal-bulb-string-and-swinging-baubles-on-section-edges",
+  "name": "Bulb string along section edges and pairs of baubles that swing from section corners",
+  "category": "seasonal-theme",
+  "styles": [
+   "seasonal",
+   "playful",
+   "illustration-led"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "pulse",
+   "rotate",
+   "canvas-2d"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "canvas-2d"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "holiday look for an existing page without a redesign",
+   "marking section changes on a long page"
+  ],
+  "avoid_when": "Avoid on every section; alternate bulbs and baubles and leave some edges plain. The source snow is orange and crosses text and tables, so keep snow behind or outside content.",
+  "purpose": "Dresses the empty upper edge of sections and leaves the content untouched.",
+  "anatomy": "Some sections carry a green wire with coloured bulbs along the top edge. Others have two baubles on threads at the left and right corners. A green greeting bar sits above the header, small trees and presents stand on the footer edge, and the hero ends in a wavy edge.",
+  "layout": "Bulbs every 42px over the full width, wire about 20 to 30px deep. Baubles 31 x 68px, 27 x 48px, 31 x 54px and 35 x 77px including thread. Greeting bar 46px tall. Wave edge 1440 x 54px.",
+  "typography_color": "Greeting bar #14503c with white text about 14px 700. Bulbs in red, yellow, green and orange. Bauble tones include #c63c35. Night sections #1b1f38, green section #14503c, peach section #ffe9d2, cream #fff6ee.",
+  "spacing": "Greeting bar 11px 14px padding. Baubles hang about 30px from the page edge at 1440px. Sections keep their own 76px padding.",
+  "motion": "Bulbs fade between 100% and 28% opacity in groups. Baubles swing from 7deg to -7deg around the top of the thread, 2.8s or 3.2s ease-in-out, endless and back and forth. A fixed 2D canvas of 1440 x 900px draws falling dots.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the greeting bar wraps to 94px, wave edges stay 54px and the canvas is 844px tall. Hide one bauble of each pair on phones if it meets a heading.",
+  "implementation": "Bulb string as one inline SVG tile of 168px (four bulbs) repeated with a pattern; animate four groups with different delays. Baubles are pseudo-elements or small SVGs with transform-origin top centre. Add all of it through one theme class so that removal is one line.",
+  "customize": "Change colours and shapes per occasion (lamps, lanterns, leaves). Keep swing angles under 10 degrees and one ornament type per edge.",
+  "a11y_perf": "All ornaments aria-hidden with pointer-events none. Stop blinking, swinging and snow under reduced motion, and offer an off switch since the loops run longer than 5 seconds. Pause loops outside the view.",
+  "prompt": "Build a removable holiday layer for an existing page, switched by one theme class. 1) Bulb string: along the top edge of every second section draw a green wire in shallow arcs with a bulb every 42px in red, yellow, green and orange, about 24px deep, as an inline SVG pattern. Split the bulbs into four groups that fade between 100% and 28% opacity over about 2.8s ease-in-out with different delays. 2) Baubles: on the other sections hang two at each upper corner, 30px from the page edge, sizes 31 x 68px and 27 x 48px including the thread. They swing between 7deg and -7deg around the top end of the thread, 2.8s and 3.2s, ease-in-out, alternate. 3) A greeting bar above the header, 46px tall, fill #14503c, centred white 14px bold text. 4) A row of six small trees and presents, about 24px tall, standing on the footer edge. Ornaments never overlap text: they stay in the first 76px of section padding. If you add snow, draw it on a canvas behind the content with at most 60 dots. Everything is aria-hidden and ignores the pointer. Under reduced motion all parts stand still. Add a visible off button. Pause loops when a section is out of view. At 390px keep one bauble per corner and let the greeting wrap to two lines.",
+  "checks": [
+   "No ornament covers text or controls",
+   "All loops stop under reduced motion",
+   "Removing one class removes every ornament",
+   "No section shows bulbs and baubles together"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "seasonal-closing-band-flat-tree-beside-greeting",
+  "name": "Seasonal closing band: greeting and button left, flat three-tier tree with coloured lights right",
+  "category": "seasonal-theme",
+  "styles": [
+   "seasonal",
+   "dark",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "events",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "last section above the footer during a holiday period",
+   "greeting that still carries one useful action"
+  ],
+  "avoid_when": "Avoid outside the season, and when the page already ends in a full illustrated footer scene.",
+  "purpose": "Ends a campaign page with a greeting instead of another sales claim, while one action stays available.",
+  "anatomy": "Night-coloured band in two halves. Left: a small red tag, a short greeting, two lines of text and one accent pill. Right: a flat tree made of three stacked triangles, a star, a trunk and about sixteen round lights.",
+  "layout": "Band 1440px wide and about 560px tall. Text starts about 140px from the left; the tree is centred at about 72% of the width, about 276px wide and about 355px tall with star and trunk. Both halves are centred vertically.",
+  "typography_color": "Band about #2e3048 in the capture, during a colour fade; the site's night tone is #1b1f38. Greeting Poppins 44px/50px 800 white. Text 17.5px/26px white. Tag about 12px 800 caps white on #c63c35. Button #f59332 with 15.5px 700 #1f2339. Tree about #318562, star about #f8cc4c, trunk about #8a6040.",
+  "spacing": "Button 51px high, radius 99px, 2px #1f2339 border, hard shadow 4px 4px 0 white at 20%. Tag about 24px high with full radius.",
+  "motion": "Not measured for the tree. The lights differ in strength in the capture, so they probably blink.",
+  "hover": "The button moves -2px on both axes over 150ms ease.",
+  "responsive": "Phone layout not captured. Put the text first and the tree below it at about 200px wide.",
+  "implementation": "One inline SVG: three overlapping polygons, a star polygon, a rectangle and circles in four colours. If the lights blink, animate opacity on four groups only.",
+  "libraries": [],
+  "customize": "Swap the tree for another flat symbol of the occasion. Keep one symbol, one button and flat fills without outlines.",
+  "a11y_perf": "Hide the drawing from screen readers. Stop blinking under reduced motion. The SVG should stay under 3 KB.",
+  "prompt": "Build a seasonal closing band that sits directly above the footer. Band: full width, about 560px tall, fill #1b1f38, two equal halves in a 1160px container, both centred vertically. Left half: a small tag, 24px high, full radius, fill #c63c35, white 12px caps bold text \"[Season extra]\"; a greeting at 44px/50px weight 800 in white, \"[Greeting]\"; two lines at 17.5px/26px in white with one practical tip for the period; and one pill button, 51px high, padding 12px 24px, fill #f59332, 2px #1f2339 border, 15.5px bold dark label, hard shadow 4px 4px 0 in white at 20%. On hover the button moves 2px up and left over 150ms ease. Right half: one inline SVG of a flat tree, 276 x 355px: three stacked green triangles that get wider downwards, a yellow five-point star on top, a short brown trunk, and about sixteen round lights, 16px each, in red, yellow, mint and orange. Split the lights into four groups and let them fade between 100% and 40% opacity over 3s with different delays; keep them still under reduced motion. No outlines, gradients or shadows in the drawing. At 390px use one column: text first, then the tree at 200px wide, 54px 18px padding and a 28px/32px greeting. Show the band only between two set dates.",
+  "checks": [
+   "The band has one button",
+   "The drawing is flat and scales as SVG",
+   "Lights stand still under reduced motion",
+   "The band disappears outside its date range"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "general",
+   "saas",
+   "fashion-retail",
+   "events"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "libraries": [],
+  "id": "seasonal-gift-dock-opens-section-jump-menu",
+  "name": "Hopping gift button in the corner that opens a jump menu to the seasonal sections",
+  "category": "seasonal-theme",
+  "styles": [
+   "seasonal",
+   "playful"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "fade-up",
+   "rotate",
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "long page with several holiday extras spread between normal sections",
+   "campaign shortcuts without touching the main menu"
+  ],
+  "avoid_when": "Avoid beside a chat bubble in the same corner. The source starts it near the page end, where it helps least; show it after the hero.",
+  "purpose": "Makes seasonal extras findable while the main navigation stays unchanged.",
+  "anatomy": "Round accent button with a gift icon at the lower right. A click opens a small white card above it with six bold text links to sections of the page.",
+  "layout": "Button about 60px, about 40px from the right edge. Menu 162 x 234px, right aligned above the button. The dock zone is 1440 x 110px above the footer with 8px 24px 40px padding.",
+  "typography_color": "Button #f59332 with a red gift icon and #1f2339 border. Menu white, links about 14px 700 #1f2339.",
+  "spacing": "Menu radius 18px, 2px border #1f2339, shadow 5px 5px 0 #1f2339. Rows about 35px.",
+  "motion": "The gift hops every 2.4s: still until 70%, then 10px up with -10deg at 76%, +9deg at 84%, 4px up at 90%, back at 100%. The menu fades in and rises 14px over 0.3s.",
+  "hover": "No hover change measured.",
+  "responsive": "The phone view of the open menu was not captured. Keep the button at 52px and the menu at 162px or wider with 44px rows.",
+  "implementation": "Button with aria-expanded and a nav with anchor links. Close on choice, Escape and outside click. Set scroll-margin-top on the target sections to the header height.",
+  "customize": "Change icon, links and colour per occasion. Keep the long rest between hops; it is what makes the motion bearable.",
+  "a11y_perf": "Stop the hop under reduced motion and after the first opening. Give the button a name such as \"Holiday sections\". Leave room for cookie bars.",
+  "prompt": "Build a seasonal shortcut dock. A round button, 60px, fixed 24px from the right and bottom edges, fill #f59332, 2px solid #1f2339 border, hard shadow 3px 3px 0 #1f2339, with a small gift icon in SVG and the accessible name \"[Holiday sections]\". The icon hops in an endless 2.4s ease loop: no movement from 0 to 70%, translateY(-10px) rotate(-10deg) at 76%, rotate(9deg) at 84%, translateY(-4px) at 90%, rest at 100%. Stop the loop once the visitor has opened the menu, and never start it under reduced motion. A click opens a nav card above the button, right aligned: 162px wide, white, 2px #1f2339 border, 18px radius, shadow 5px 5px 0 #1f2339, 12px padding, with up to six links at 14px bold, one per row. The card fades in and rises 14px over 0.3s. A link scrolls to its section; give sections a scroll-margin-top equal to the sticky header. Close the card on choice, on Escape and on outside click, and return focus to the button. Show the dock after the hero has left the view. At 390px use a 52px button, 16px from the edges, and 44px rows. Remove the whole dock with the seasonal theme switch.",
+  "checks": [
+   "The icon rests for at least 1.5s between hops",
+   "The menu works by keyboard and closes on Escape",
+   "Reduced motion shows a still button",
+   "Target headings are not hidden under the header"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "seasonal-gift-ribbon-cards-bows-and-hats",
+  "name": "Festive card layer: vertical ribbon with a bow on some cards, a small hat on others",
+  "category": "seasonal-theme",
+  "styles": [
+   "seasonal",
+   "playful",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "rotate",
+   "scale"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "agency",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "saas-landing",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "holiday skin for a site whose cards are plain boxes",
+   "gift or offer cards in a sale"
+  ],
+  "avoid_when": "Avoid on dense data cards and on forms with fields near the right edge; the ribbon takes about 30px there.",
+  "purpose": "Turns existing cards into wrapped presents without a change to their markup or content, so the skin can be switched off in one place.",
+  "anatomy": "On a plain ruled card, a flat coloured band runs from top to bottom close to the right edge. A bow sits on the top edge over the band and stands above the card. Colours rotate through red, gold, green and blue by position in the grid. Wide panels get only a bow in the upper right corner or a red hat that hangs over the upper left corner.",
+  "layout": "Band about 6px wide, about 10px from the right edge. Bow about 44 x 30px, half above the card. Hat about 48px, turned slightly and moved out of the corner by about 12px.",
+  "typography_color": "Ribbon colours #e5233d, #ffbe2e, #0e7c58, #2f7bff. Text colours of the card do not change. Card line stays 1px #020617.",
+  "spacing": "Card padding stays 28 to 32px, which leaves room for the band.",
+  "motion": "Static until hover. The bow wiggle runs 0.6s ease-out: -13 degrees at scale 1.1, +10 degrees at 1.08, -4 degrees, then rest.",
+  "hover": "Hovering the card plays the wiggle on the bow once. The card itself does not move.",
+  "responsive": "Bands and bows stay on phones at the same size; hats sit at the page edge.",
+  "implementation": "Put the skin behind one attribute on the html element, such as data-season. Draw the band with ::before and the bow with ::after and a background image, choose colours with nth-child(4n + x) through custom properties. The card needs overflow: visible. Set pointer-events: none on both.",
+  "libraries": [],
+  "customize": "Change colours, bow art and the season (ribbon only for a sale). Keep the ornaments outside the content box and use one ornament per card.",
+  "a11y_perf": "Decoration only, so no alt text. Remove the wiggle under reduced motion. One small SVG sprite for all bows. Turn the skin off by date.",
+  "prompt": "Add a removable holiday layer to an existing card grid. Activate it only when the html element has data-season=\"winter\". For every card draw two pseudo-elements. ::before is a flat ribbon, 6px wide, from the top to the bottom edge, 10px from the right side. ::after is a bow image, 44 x 30px, centred on the ribbon, half above the top edge of the card. Colours repeat by position with nth-child(4n): red #e5233d, gold #ffbe2e, green #0e7c58, blue #2f7bff, passed as one custom property. Do not change card size, padding, text or border. Wide panels get no ribbon: place a bow at the upper right corner or a 48px red hat hanging over the upper left corner, turned about -15 degrees, 12px outside the box. When a card is hovered the bow wiggles once in 0.6s ease-out: rotate -13 degrees at scale 1.1, then +10 degrees at 1.08, then -4 degrees, then rest. Ornaments ignore pointer events and are hidden from assistive tech. With reduced motion there is no wiggle. On phones keep the same sizes and make sure nothing causes sideways scroll. Remove the attribute and the page is the normal design again.",
+  "checks": [
+   "Removing the attribute restores the plain cards with no layout change",
+   "Ornaments never cover text or buttons",
+   "The bow wiggles once per hover",
+   "No sideways scroll at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "seasonal-skin-token-swap-snow-caps-night-hero",
+  "name": "Seasonal winter skin laid over a base design by tokens and add-on layers",
+  "category": "seasonal-theme",
+  "styles": [
+   "seasonal",
+   "illustration-led",
+   "playful",
+   "dark"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "fade",
+   "scale",
+   "particles",
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "canvas-2d",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "fashion-retail",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "ecommerce",
+   "saas-landing"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "holiday or festival dress for a live site without a redesign",
+   "short campaign that must be removed in one step"
+  ],
+  "avoid_when": "Avoid on checkout, legal or support flows, for audiences where the holiday is not shared, or when the base sections already carry heavy motion.",
+  "purpose": "Gives the whole site a festive look for a few weeks while layout, type and components stay exactly as they are.",
+  "anatomy": "Five separate layers over the base design. 1: scoped colour tokens turn only the hero and footer into a night scene. 2: snow caps sit on the top edge of the nav bar, cards, mockups and main buttons. 3: dark sections get an icicle strip on their top edge and a wavy snow line at the bottom. 4: a very faint tiled ornament pattern sits behind paper and dark sections. 5: small props such as presents, a tree, a snowman or a penguin stand on section borders. A full-screen snow canvas and a decorated preloader complete it. The footer has a text switch that turns snow off.",
+  "layout": "No base box changes. The hero gains 237.6px bottom padding at 1440px to hold the scenery strip (--town-h: clamp(150px, 16.5vw, 250px)). Props are about 40 to 90px wide and sit left or right on a section border, never behind text.",
+  "typography_color": "Hero and footer night: linear-gradient #0a1c33 0%, #0f2d4e 46%, #1a4a70 100%. Text #f5f9fe, secondary #d2deeb, muted #adbfd3. Accent lifts from #0aa2b5 to #2bcbdc and #74e4f0 for contrast on blue. Card fill #0f2b4a, lines rgba(205,228,255,0.14) and 0.26. Main button turns white with #0a1c33 text and a #17a3b4 lower edge. Paper sections stay #f2f0ea, dark sections stay #0b0f15.",
+  "spacing": "Base spacing is unchanged. Extra hero and footer bottom padding: 237.6px desktop, 150px phone.",
+  "motion": "Props on section borders pop in once from opacity 0, scale 0.86 and about 16 to 26px lower over 0.3s cubic-bezier(0.16, 1, 0.3, 1). A penguin slides across a section border once in 5.6s cubic-bezier(0.2, 0.55, 0.6, 1). Tree lights blink from opacity 1 to 0.25 over 1.9s ease-in-out, infinite. The preloader drops a hat on the mark: translateY(-120%) rotate(-34deg) to rotate(-9deg). The moving parts of the hero scenery belong to the scenery strip pattern.",
+  "hover": "A tree star rotates 8deg and scales to 1.12. Other hover states stay those of the base design.",
+  "responsive": "At 390px the same layers stay. Hero and footer padding drops to 150px, the scenery strip shows fewer houses, and snow caps keep their height on cards and buttons.",
+  "implementation": "Put the skin behind one attribute on the root element, for example data-season=\"winter\", set on the server from a date range. Override CSS variables only inside the hero and footer scope. Draw caps, icicles and the snow line as repeating SVG backgrounds on ::before or ::after, so markup does not change. Lazy-load props and the canvas after the page is idle. The hard part is restraint: decorations must not touch hit areas or text, and removal must be one flag.",
+  "libraries": [],
+  "customize": "Change the event by swapping the edge SVGs, the pattern tile, the props and the token set. Keep the rule that layout and type do not change, and keep decoration to edges.",
+  "a11y_perf": "Mark every decoration aria-hidden with pointer-events none. Check hero contrast again after the token swap. Offer an off switch and store it. Under reduced motion remove the canvas and all prop movement, and keep the still caps. In the capture some flakes and the pattern sat over small grey text, so keep the pattern under 6% contrast.",
+  "prompt": "Add a removable winter skin to an existing site without changing its layout or type. Control it with data-season=\"winter\" on the root. Inside the hero and footer only, override tokens: background gradient #0a1c33 to #0f2d4e at 46% to #1a4a70, text #f5f9fe, secondary #d2deeb, accent #2bcbdc, card #0f2b4a, line rgba(205,228,255,0.14). Main buttons there become white with #0a1c33 text and a hard 4px #17a3b4 lower edge. Give both areas 237.6px extra bottom padding at 1440px and 150px at 390px for a scenery strip of height clamp(150px, 16.5vw, 250px). Using pseudo-elements, place a white snow cap of about 8px on the top edge of the nav bar, cards, mockups and main buttons, an icicle strip under the top edge of dark sections, and a wavy snow line at their bottom. Add a tiled ornament pattern at very low contrast behind sections and one small prop, 40 to 90px wide, on some section borders. Motion: props pop in once from scale .86, opacity 0 and 20px lower over 300ms with cubic-bezier(.16,1,.3,1), and lights blink over 1.9s. Add a visible \"falling snow on/off\" switch in the footer and remember it. All decoration is aria-hidden, takes no pointer events, loads after idle, and stops under reduced motion. Removing the attribute must restore the base design fully.",
+  "checks": [
+   "Removing the season attribute returns the base design with no layout shift",
+   "No decoration receives pointer events or focus",
+   "Hero body text reaches 4.5:1 on the night gradient",
+   "The snow switch works and is remembered on the next page",
+   "Reduced motion leaves only still decoration"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "seasonal-string-lights-striped-controls",
+  "name": "Festive control skin: bulb string under the header, candy-striped button and ornament chat button",
+  "category": "seasonal-theme",
+  "styles": [
+   "seasonal",
+   "playful",
+   "dark"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "pulse",
+   "particles"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "canvas-2d"
+  ],
+  "industries": [
+   "general",
+   "ai",
+   "saas",
+   "agency",
+   "fashion-retail",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "ecommerce",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "a light holiday touch on an existing dark site",
+   "dressing only header, main button and chat button for a few weeks"
+  ],
+  "avoid_when": "Avoid on light pages, where the glow does not show, and on forms or checkout. Keep flakes away from text; in the captures they cover letters in the headline, the body text and the links.",
+  "purpose": "Gives a site a holiday look by changing three or four fixed controls, with no change to layout or content.",
+  "anatomy": "A green wire with coloured bulbs hangs from the lower edge of the header over the full width. The main button gets a red and white diagonal stripe as its border. The round chat button becomes a glass bauble with a gold cap. The logo wears a small hat. A thin layer of flakes in three sizes falls behind and in front of the content. In a related site, snow caps sit on the top edge of the nav bar and the main button.",
+  "layout": "Bulbs about 13px by 26px, one about every 54px, so about 28 across 1500px; the wire dips about 8px between hooks. Striped border about 3 to 4px. Bauble about 60px with a cap of about 16px. Snow cap about 10px above and 8px below the edge, with a slightly wider span than the control.",
+  "typography_color": "Bulbs in turn: red about #d8283f, amber about #e8b95c, pale blue about #63aee0, green about #1f9468, each with a glow of the same colour. Wire about #0f5a43. Stripe #d81f3c and white. Bauble gradient #0a5cf0 to #18b6fb, cap about #f0b429. Snow #ffffff with a pale blue lower edge #cfe0f2.",
+  "spacing": "Bulb glow about 12 to 16px blur. Stripe angle about 60 degrees with bands of about 6 to 8px.",
+  "motion": "The two captures show different bulbs bright, so the lights blink in turn; timing was not measured. Suggested: opacity 0.55 to 1 over 1.6s, offset by colour.",
+  "hover": "No hover change measured. Suggested: the stripes slide one period in 600ms and the bauble swings 6 degrees from its cap.",
+  "responsive": "Phone layout not captured. Suggested at 390px: bulbs every 48px at 80% size, half as many flakes, bauble 52px.",
+  "implementation": "Make the light string one SVG tile with four bulbs and repeat it in x, with one animated group per colour, so only four animations run. Draw the stripe border with two backgrounds: the button fill on padding-box and a repeating-linear-gradient on border-box, with a transparent border. Build the bauble with a pseudo-element cap so the button markup does not change. Load everything from one stylesheet under a data-season attribute with a start and end date set on the server.",
+  "libraries": [],
+  "customize": "Colours and season are free; the same slots work for lanterns, flags or leaves. Keep control sizes and labels unchanged.",
+  "a11y_perf": "Keep flashing far below three times a second. The string must have pointer-events none, so it does not block the page under the header. Flakes: one canvas, at most about 60 on desktop and 25 on phones, with a visible switch to turn them off. No blinking and no flakes under reduced motion.",
+  "prompt": "Add a removable holiday skin to a dark site under [data-season=\"winter\"]. 1. Light string: a full-width layer that hangs from the lower edge of the header, 36px tall, pointer-events none. One repeating SVG tile, 216px wide, with a dark green wire #0f5a43 that dips 8px and four bulbs 13 by 26px, 54px apart: #d8283f, #e8b95c, #63aee0, #1f9468, each with a 14px glow of its own colour. Animate opacity from 0.55 to 1 over 1.6s, with a 0.4s offset per colour. 2. Main button: keep size, label and blue gradient; add a 4px border made of red #d81f3c and white bands, 7px wide at 60 degrees, using a repeating gradient on the border box. On hover the bands move one period in 600ms. 3. Chat button: keep the 60px circle and icon; fill with gradient #0a5cf0 to #18b6fb, add a soft white highlight at the upper left and a 16px gold cap #f0b429 on top; on hover it swings 6 degrees from the cap. 4. Flakes: one canvas, 60 flakes in three sizes, white at 40 to 90% opacity, falling 20 to 50px a second, drawn behind text blocks. Add a \"Snow on or off\" switch in the footer and remember it. Under reduced motion: lights steady, no flakes, no swing. At 390px: bulbs at 80% size, 25 flakes, bauble 52px. The skin must load as one file and switch off by date.",
+  "checks": [
+   "Buttons keep the same size and label with the skin on and off",
+   "Links under the light string can be clicked",
+   "No flake covers text",
+   "The snow switch works and is remembered",
+   "With reduced motion lights are steady and no flakes fall"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:ai-product-suite-seasonal-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "chat-screenshot:digital-agency-seasonal-site",
+    "access": "chat-screenshot"
+   },
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ }
+]

@@ -1,0 +1,197 @@
+[
+ {
+  "id": "sidebar-dark-grouped-two-tone-badges",
+  "name": "Dark floating sidebar with divider groups and two-level count badges",
+  "category": "sidebar",
+  "styles": [
+   "dark",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "travel-logistics",
+   "crm-erp",
+   "automotive",
+   "general"
+  ],
+  "project_types": [
+   "erp",
+   "crm",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ten to fifteen modules used all day by the same people",
+   "menus where some counts are urgent and others are only information"
+  ],
+  "avoid_when": "Avoid when every module would carry a red badge; the two-level system only works if red stays rare.",
+  "purpose": "Groups modules by dividers alone and tells the user from the menu which counts need action.",
+  "anatomy": "Brand block with illustration mark, name and an accent-coloured descriptor, closed by a divider. Active item as a solid accent pill. Groups of one to six items separated by thin lines, no group titles. Each item: line icon, label, optional count at the right. Red disc means urgent, muted disc means information. Account block fixed at the bottom with initials, name, role and a chevron.",
+  "layout": "Panel about 253px wide, about 12px from the window edges, full height. Items about 37px apart, active pill about 229px by 35px. Account block about 62px tall. Badges centred about 33px from the right edge.",
+  "typography_color": "Panel #0a3d2a. Labels about 15px medium, white near 88%. Active pill #efbf50 with near-black text and icon. Descriptor about 13px in yellow. Badge text about 12px bold white; urgent disc #c23b25, neutral disc #2d5745.",
+  "spacing": "Panel radius about 18px, active radius about 9px, icon 16px with about 12px gap, dividers 1px white at about 12%, about 10px of space on each side of a divider, badge discs about 20px.",
+  "motion": "Static in the capture. Use a 120 to 150ms background change for hover and focus.",
+  "hover": "No hover change measured. Suggested: white at 7% behind the row.",
+  "responsive": "Phone layout not captured; a panel toggle sits in the top bar. Suggested: icon-only 68px rail between 768 and 1100px, off-canvas below that, also at 390px.",
+  "implementation": "Three flex zones: fixed brand, scrolling list, fixed account. Define badge tone in data (urgent or info), not per page. Cap counts at 99+. In the icon rail the badge becomes an 8px dot at the icon corner. Keep the toggle outside the panel so it does not move when the panel hides.",
+  "libraries": [],
+  "customize": "Change the two brand colours and the grouping. Keep one accent fill for the active item and only two badge tones.",
+  "a11y_perf": "Say the tone in words for screen readers, for example \"2 urgent\". Neutral badge text on #2d5745 passes, but check the 88% label text in the final hue. Respect 200% zoom: the list must scroll.",
+  "prompt": "Build a dark floating sidebar, 253px wide, 12px from the window edges, radius 18px, background #0a3d2a. Three zones in a column: brand, scrolling menu, account. Brand zone 68px: 60px mark, product name 15px bold white, descriptor 13px in the accent #efbf50, closed by a 1px line in white at 12%. Menu rows: 35px tall, 37px apart, 12px side inset, 16px line icon, 12px gap, label 15px medium in white at 88%. Separate groups only with a 1px divider and 10px space on each side; no group titles. Active row: solid #efbf50, radius 9px, near-black text and icon. A row can end in a 20px round count with 12px bold white text. Two tones only: urgent #c23b25 and information #2d5745; the tone comes from data. Counts above 99 show \"99+\". Account zone 62px: 33px round accent avatar with initials, name 14px semibold, role 12px, chevron that opens an account menu upward. Hover: white 7% fill in 140ms. Focus: 2px accent ring inside the row. Between 768 and 1100px collapse to a 68px icon rail; badges become 8px dots and labels move to tooltips. Below 768px the sidebar is an off-canvas panel with backdrop, Escape to close and focus return. The toggle button lives in the top bar.",
+  "checks": [
+   "Only the active row has the accent fill",
+   "Urgent and information counts use different colours and different accessible text",
+   "Brand and account zones stay fixed while the list scrolls",
+   "At 700px height every item can be reached"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:fleet-desk",
+    "access": "chat-screenshot"
+   }
+  ],
+  "recipe": "app-shell.html"
+ },
+ {
+  "id": "sidebar-light-accent-edge-admin",
+  "name": "Light admin sidebar with environment tag, collapse button and accent edge",
+  "category": "sidebar",
+  "styles": [
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "accordion",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "react"
+  ],
+  "industries": [
+   "general",
+   "saas",
+   "coworking",
+   "real-estate",
+   "hospitality"
+  ],
+  "project_types": [
+   "internal-tool",
+   "dashboard",
+   "crm",
+   "erp"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "internal panels beside a customer-facing product",
+   "long flat menus of fifteen or more items"
+  ],
+  "avoid_when": "Avoid when the panel must stand out as a separate brand; this sidebar is meant to be quiet.",
+  "purpose": "Gives staff a long, calm menu and reminds them that they are in the internal tool.",
+  "anatomy": "Top row with a small uppercase tag naming the panel and a square collapse button. Flat list of icon and label rows, one divider between content types and administration, and an expandable group with a caret. The active row has a pale fill, blue text and a curved two-tone blue edge at the left.",
+  "layout": "About 268px wide under a 66px full-width header in a 1500px capture. Rows about 47px apart; active row about 244px by 41px. Icons at x 36, labels at x 58.",
+  "typography_color": "Labels about 16px #3f4a5a; active about #0b4fd0 on #ebf2ff; edge in two bands, about #339aff outside and #0262f4 inside. Tag about 12px bold blue about #1a7fe0 on #e2f0fe with wide tracking. White background, 1px right border.",
+  "spacing": "Active radius about 10px, edge about 6px wide (two bands of about 3px) that follows the corner, icons 17px, icon gap about 13px, collapse button about 34px with radius 8px, divider inset about 37px.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured. Suggested: #f5f7fb fill in 120ms.",
+  "responsive": "Phone layout not captured. Suggested: collapse to 64px under 1200px, off-canvas under 900px, also at 390px.",
+  "implementation": "Make the curved edge with a 3px left border on the rounded row plus an inset box-shadow of 3px in the second blue. The panel scrolls alone and restores its scroll position so the active row stays in view. Remember the collapsed state per user. Use a button with aria-expanded for the group.",
+  "libraries": [],
+  "customize": "Blue can be any accent. Keep one active style and one icon size. Group with headings once the list passes about twelve items.",
+  "a11y_perf": "The edge and fill together show the active row without depending on hue. Collapsed items need names. Scroll the active row into view on load.",
+  "prompt": "Build a light admin sidebar, 268px wide, white, 1px right border #e9edf3, under a 66px header, height 100dvh minus the header, scrolling on its own. Top row 56px: a tag that names the environment (12px bold uppercase, 0.1em tracking, #1a7fe0 on #e2f0fe, radius 6px, 4px 8px padding) and a 34px square collapse button with radius 8px and a 1px border. Menu rows: 41px tall, 47px apart, 12px side margin, 17px line icon, 13px gap, label 16px #3f4a5a. Active row: background #ebf2ff, text and icon #0b4fd0, radius 10px, and a two-tone left edge that follows the rounded corner: 3px #339aff border, then a 3px #0262f4 inset shadow. Separate content sections from administration with a 1px divider and 12px space. When there are more than twelve items add 12px grey group headings. An expandable row is a button with a caret that rotates 180 degrees in 150ms; children are indented 30px without icons. Hover: #f5f7fb in 120ms; focus: 2px ring. Collapsed: 64px wide, icons centred, names in tooltips, the tag shortened to one letter. Store the collapsed state for the user and scroll the active row into view on load. Under 900px the panel opens over the page from a menu button with a backdrop; Escape closes it and focus returns to the button. Use nav with an aria-label and aria-current.",
+  "checks": [
+   "The active row is visible after a page load even when it is far down",
+   "Collapsed state is remembered after refresh",
+   "The expandable group is a button with aria-expanded",
+   "At 390px the panel opens as an overlay and traps focus"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "sidebar-process-rail-step-codes",
+  "name": "Sidebar whose menu is the business process, joined by a rail and step codes",
+  "category": "sidebar",
+  "styles": [
+   "bold-color",
+   "technical"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "manufacturing",
+   "crm-erp",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "erp",
+   "internal-tool",
+   "crm"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ERP modules that follow a fixed order from purchase to dispatch",
+   "training new staff on the flow while they navigate"
+  ],
+  "avoid_when": "Avoid when modules have no real order; the connecting rail would claim a sequence that does not exist.",
+  "purpose": "Turns the navigation into a map of the operation, so a user knows which step comes before and after the open screen.",
+  "anatomy": "Brand block with white icon tile, product name, one-line descriptor and a collapse button. Two free items: the command centre (active) and personal tasks with a count. Group label, then ten process items: a circled icon joined to the next by a short vertical line, the module name, and a right-aligned step code. An item with open work shows a white count disc in place of its code. A second group holds tools without circles or rail.",
+  "layout": "Floating panel about 270px wide in a 1500px capture, 12px from the window edges, full height. Rows about 43px apart in the process group. Icon circles about 30px, centred on one vertical axis 39px from the panel edge. Codes align right 20px from the edge.",
+  "typography_color": "Panel #1467c3. Item text about 15px regular white; group labels about 13px white; codes about 12px medium white. Active item is a white pill with text and icon in the panel blue. Count disc white with blue 12px bold text. Rail and circles are white at about 45% opacity.",
+  "spacing": "Panel radius about 24px, active pill about 38px tall with radius 12px and 10px side inset, icon to text gap about 12px, group gap about 50px, circle stroke about 1.5px.",
+  "motion": "Static in the capture. A 150ms background change on hover and focus is enough.",
+  "hover": "No hover change measured. Suggested: white at 10% behind the row.",
+  "responsive": "Collapsed and phone states were not captured, but a collapse button is present. Suggested: 72px icon rail that keeps circles and connectors; below 1024px, and so at 390px, an off-canvas panel 280px wide.",
+  "implementation": "Render the process group as an ordered list. Draw the connector with a ::before on every item except the first: 1.5px wide, positioned from the bottom of the previous circle to the top of this one. Keep code and count in one slot so the row never shifts. Mark the current page with aria-current. In the collapsed state show the code in the tooltip.",
+  "libraries": [],
+  "customize": "Change hue, icons, codes and group count. Keep the shared icon axis, one filled active pill, and codes in one column.",
+  "a11y_perf": "White text on #1467c3 is about 5.6:1, so it passes at 15px, but text at reduced opacity may not. Give the count an accessible phrase such as \"7 waiting\". Contain scroll inside the panel on short screens.",
+  "prompt": "Build a floating ERP sidebar: 270px wide, 12px from the window edges, radius 24px, background #1467c3, white text. Top: 38px white rounded icon tile, product name 18px semibold, descriptor 13px, and a 28px collapse button at the right. Then two plain rows, 38px tall, 15px text with a 20px icon; the active row is a white pill, radius 12px, with blue text. Next a 13px group label and an ordered list of up to ten process modules. Each row is 43px: a 30px circle with a 1.5px white stroke at 45% opacity holding a 16px icon, the module name, and at the right a 12px step code such as \"S01\". Join the circles with a 1.5px vertical line at the same opacity, so the list reads as one flow; the line starts under the first circle and stops at the last. When a module has open work, replace its code with a 22px white disc and blue 12px bold number in the same slot. Below, a second group of tool links without circles. Hover: white 10% background, 150ms. Focus: 2px white ring. Collapsed state: 72px wide, circles and connectors stay, names move to tooltips. Below 1024px the panel slides in over the page, 280px wide, with a backdrop and focus trap; Escape closes it. Use nav, ol and aria-current.",
+  "checks": [
+   "All process circles share one vertical axis",
+   "The rail does not extend above the first or below the last process item",
+   "Counts and step codes use the same right-hand slot",
+   "The active row has aria-current=\"page\"",
+   "The panel scrolls inside itself at 700px window height"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:plant-monitoring-console",
+    "access": "chat-screenshot"
+   }
+  ]
+ }
+]

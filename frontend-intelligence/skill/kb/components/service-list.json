@@ -1,0 +1,1396 @@
+[
+ {
+  "id": "category-chip-panel-icon-pills-lift",
+  "name": "Bordered panel of icon pill chips that wrap on desktop and scroll on phones",
+  "category": "service-list",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "swipe"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "general",
+   "jobs-hr",
+   "saas",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "blog",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "10 to 25 quick links to categories, brands or topics",
+   "browse shortcut between a hero and a long list"
+  ],
+  "avoid_when": "Avoid when all chips carry the same icon and unrelated names, as here; the icon then adds only noise. Avoid beyond about 25 chips.",
+  "purpose": "Offers many short entry points in a small area directly under the hero.",
+  "anatomy": "Card with a bold title and a wrapping row of pills. Each pill: small violet icon and a white name. Each pill is a link.",
+  "layout": "Panel inside the 1152px container, 250px high in total for 18 chips on three rows. Pills are 40px high and 101px to 260px wide with about 8px gaps.",
+  "typography_color": "Title 24px/32px, 600, white. Chip 14.4px, 500, white. Icon #8b5cf6. Panel #1e2328, chip #252a31.",
+  "spacing": "Panel radius 16px, border 1px solid #374151, padding about 24px. Chip radius 16px or more, border 1px solid #374151.",
+  "motion": "No entrance animation. Chips use all 0.2s ease.",
+  "hover": "Chip moves up 2px, background #252a31 to #2d3748, border #374151 to #8b5cf6, shadow 0 4px 12px rgba(0,0,0,0.4).",
+  "responsive": "At 390px the row stops wrapping (flex row, panel 202px high) while the page itself does not overflow, so the chips must scroll sideways inside the panel; the scroll itself was not recorded.",
+  "implementation": "Use a list with display: flex and flex-wrap: wrap; under 600px set flex-wrap: nowrap, overflow-x: auto, scroll-snap-type: x proximity and a fade mask at the right edge. Nest one link per item: the source puts a button inside a link, which is invalid.",
+  "libraries": [],
+  "customize": "Change icons per category and count. Keep one chip height, the panel border and the lift small.",
+  "a11y_perf": "Pills of 40px should be 44px on touch. The scroll row must be reachable by keyboard; focusing a chip scrolls it into view. Remove the movement under reduced motion.",
+  "prompt": "Build a browse panel for a dark page (#0f1419). Panel: container width 1152px, background #1e2328, 1px solid #374151, 16px radius, 24px padding. Title [BROWSE TOPIC] 24px/32px weight 600 white, 20px above the chips. Chips: an unordered list, flex, wrapping, 8px gaps, up to 18 items sorted by popularity. Each chip is one link: 40px high, 16px side padding, 20px radius, background #252a31, 1px solid #374151, a 18px icon in #a78bfa that matches the category, 8px gap, name in 14.4px weight 500 white, single line, cut with an ellipsis after 28 characters. Hover and focus: up 2px, background #2d3748, border #8b5cf6, shadow 0 4px 12px rgba(0,0,0,0.4), 200ms ease; focus also gets a 2px outline. End with a chip [SEE ALL] without an icon. At 390px keep the chips on one line in a horizontal scroll area with proximity snap, 44px high, hidden scrollbar and a 32px fade at the right edge that disappears at the end; the panel stays near 200px high. Under reduced motion change only colours.",
+  "checks": [
+   "Each chip is a single link with no nested button",
+   "At 390px chips scroll inside the panel and the page does not",
+   "The fade mask disappears at the end of the row",
+   "Hover does not reflow other chips"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "category-grid-emoji-tiles-violet-glow",
+  "name": "Dense grid of category tiles with a large emoji and a violet glow on hover",
+  "category": "service-list",
+  "styles": [
+   "dark",
+   "playful",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "jobs-hr",
+   "general",
+   "home-services"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "40 to 60 categories on one index page",
+   "directory entry page without custom icons"
+  ],
+  "avoid_when": "Avoid when the emoji do not match the label. In the source several are automatic guesses that look odd. Avoid in formal brands, since emoji look different on each system.",
+  "purpose": "Makes a long list of similar names easier to scan by giving each tile a small colour cue at no design cost.",
+  "anatomy": "Large centred page title, then tiles. Each tile is one link: emoji at top left, two or three lines of bold label below it.",
+  "layout": "Content 1136px, four columns of 266px with 24px gaps, tiles about 146px high, rows stretch to the tallest label. 49 tiles take 2258px.",
+  "typography_color": "Title 56px/65px bold white. Emoji 32px/48px. Label 16px/24px, 600, white. Tile #1a1f2e with a 5% white overlay, which gives #252a38.",
+  "spacing": "Tile radius 12px, border 1px solid #2d3748, padding about 20px.",
+  "motion": "No entrance animation. Hover transition: all 0.3s ease.",
+  "hover": "Tile moves up 4px, border turns #8b5cf6, shadow becomes 0 8px 24px rgba(139,92,246,0.2).",
+  "responsive": "Three columns at the small breakpoint and two at 390px: tiles about 167px wide with 24px gaps, labels on three lines, 5042px total height.",
+  "implementation": "Use grid with repeat(auto-fill, minmax(160px, 1fr)) inside a list. Wrap the tile in one link. Choose emoji by hand or use one icon set. Add a small filter box above when there are more than 30 tiles, and group by first letter or field.",
+  "libraries": [],
+  "customize": "Change columns, accent and emoji set. Keep left alignment, the repeated two-line label size and the glow in the accent colour.",
+  "a11y_perf": "Hide the emoji with aria-hidden, otherwise its name is read before each label. Links are underlined by default in the source; remove it only with a clear focus ring. No image cost.",
+  "prompt": "Build a category index page on #0f1419. Page title centred, 56px/65px bold white, 24px above the grid. If there are more than 30 categories add a filter input, 48px high, that narrows the tiles as the user types. Grid: content width 1136px, four equal columns, 24px gaps, rows stretch. Each tile is one link in a list item: background #252a38, 1px solid #2d3748, 12px radius, 20px padding, minimum height 146px, content aligned top left. Inside: one 32px emoji or icon chosen by hand for [CATEGORY], hidden from screen readers, and 8px below a label at 16px/24px weight 600 white, up to three lines, with the number of items [COUNT] in 13px #a1a8b3. Hover and keyboard focus: tile moves up 4px, border becomes #8b5cf6, shadow becomes 0 8px 24px rgba(139,92,246,0.2), all in 300ms ease; focus also gets a 2px outline. Do not repeat the same words in every label; put the shared words in the page title. At 900px show three columns, at 390px two columns with 12px gaps, tiles about 173px wide, title 32px/37px. Under reduced motion only the border and shadow change.",
+  "checks": [
+   "The whole tile is one link",
+   "Screen readers do not read the emoji name",
+   "At 390px there are two columns and no sideways scroll",
+   "Hover does not shift neighbouring tiles"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/entry-level-jobs",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "directory-rows-title-summary-tags-arrow",
+  "name": "Directory of solutions as wide rows with summary, integration tags and arrow",
+  "category": "service-list",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "index of 6 to 20 industry or service pages",
+   "integration or partner directory"
+  ],
+  "avoid_when": "Avoid for fewer than four items or when each item needs a picture.",
+  "purpose": "Lets visitors scan many offers by name, and confirms the fit with a short summary and known tools.",
+  "anatomy": "Section head with number in a ring, item count, heading and side sentence. Rows with hairlines: small number, large name, then summary with integration tags below it, and a square arrow button at the right end. The full row is a link.",
+  "layout": "Rows 1320px wide and 121px high; name at about 110px from the left, summary from about 45% of the width, arrow at the far right. Section with eight rows 1378px high.",
+  "typography_color": "Name about 34.56px w720 #0b0f15. Summary about 15px #343b46. Tags Inter 10.88px w560 uppercase with 1px rgba(11,15,21,0.19). Number 11px #056f7d.",
+  "spacing": "Row padding about 28px, tags 26px high with 4px radius and about 8px gap, arrow box 36px with 10px radius.",
+  "motion": "Rows rise 28px and fade in over 1.05s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "The name moves right over 0.5s cubic-bezier(0.16, 1, 0.3, 1) and the arrow box changes background, border and colour over 0.3s. Exact values were not measured.",
+  "responsive": "At 390px name, summary and an accent \"view solution\" link stack at the left, the arrow box stays at the right, and tags are hidden. Eight rows are 2106px high in total.",
+  "implementation": "List of links with one grid template. Use a single anchor per row and put number, name and summary inside. Hide tags on phones with CSS only if they repeat facts from the target page.",
+  "libraries": [],
+  "customize": "Row count, tags and grouping. Keep one name size and one arrow style.",
+  "a11y_perf": "Give the link the item name as its label so screen readers do not read the full row. No movement under reduced motion.",
+  "prompt": "Build a directory section on #f2f0ea in a 1320px shell with 99px padding. Head: a small ringed number, an item count at 11px uppercase, a 53px heading weight 700, and a sentence in the last four of twelve columns. Below, a list of rows divided by 1px rgba(11,15,21,0.1). Each row is one link, 121px high, with this grid: number 90px, name 1fr, summary about 1.2fr, arrow 48px. The number is 11px in #056f7d. The name is 34.6px weight 720 in #0b0f15. The summary is 15px in #343b46 with up to three outlined tags under it (26px high, 4px radius, 10.9px uppercase). The arrow sits in a 36px box with 10px radius and a 1px rgba(11,15,21,0.19) border. On hover or focus the name moves 8px right over 500ms cubic-bezier(.16,1,.3,1), and the arrow box fills #0b0f15 with a light arrow over 300ms. Rows rise 28px and fade in over 1.05s, 50ms apart, once. Group the rows under two headings if there are more than ten. At 390px stack name (about 22px), summary and a small accent link text at the left, keep the arrow box at the right, and hide the tags. Under reduced motion rows appear at once and only colours change.",
+  "checks": [
+   "Each row is one link with a short name",
+   "Columns align over all rows at 1440px",
+   "Row fits at 390px without sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "download-tile-grid-round-icon-pill-button",
+  "name": "Download tiles with round icon field and pill button",
+  "category": "service-list",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "bootstrap",
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "dashboard",
+   "docs",
+   "internal-tool"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "SDK and sample downloads by language",
+   "brochure or template download page"
+  ],
+  "avoid_when": "Avoid when files need version, size or date; use rows with those columns.",
+  "purpose": "Lets a user find the package for their language by its symbol and get it in one click.",
+  "anatomy": "Centred page title. Grid of eight tiles: large round pale field with a language or tool icon, name, and a pill button with a download icon and label.",
+  "layout": "Four columns of 318px with 24px gaps in 1344px, tiles about 249px tall, two rows. The grid block is 573px tall.",
+  "typography_color": "System UI. Page title 23px/27.6px 500 #063b5e. Tile names 23px 500 #212529. Button 16px/24px 500 #ffffff on #063b5e.",
+  "spacing": "Tiles white, 16px radius, 24px padding, shadow 0 16px 48px rgba(0,0,0,0.176). Icon field about 90px circle, #063b5e at alpha 0.18. Button 152 by 42px, 8px 24px, 800px radius, 1px solid #0d6efd (a leftover framework blue).",
+  "motion": "Transitions of 300ms and 400ms ease exist on tiles and buttons; no change was captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one tile per row; eight tiles make the page 2358px tall.",
+  "implementation": "Make the button a link with the download attribute and a full name such as \"Download the PHP sample\". On phones use two columns or list rows. Match the button border to its fill.",
+  "libraries": [],
+  "customize": "Safe: icons, four to twelve tiles. Keep icons at one size and mostly one colour so the grid stays even.",
+  "a11y_perf": "Eight links all named \"Download\" are ambiguous; add the package name. Icons should be SVG. Show file type and size in 12px under the name.",
+  "prompt": "Build a download page for developer packages. Centred 24px medium title in navy #063b5e. Below, a grid of four equal columns with a 24px gap in a 1344px container, eight tiles, each about 249px tall: white, 16px radius, 24px padding, one soft shadow of 0 8px 24px black at 8%, content centred. Tile content: a 90px circle filled with navy at 18% holding a 44px SVG icon, a 20px medium name in #212529, a 12px grey line with file type, version and size, and a 42px pill button, navy fill and matching border, white 16px medium label with a download icon at left. The button is a link with the download attribute and its accessible name includes the package name. On hover the button lightens and the tile shadow grows slightly over 200ms; the tile does not move. At widths under 1200px use three columns, under 992px two, and at 390px show compact rows: icon at left, name and file line in the middle, an icon button at right, so all eight fit within about two screens. No entry animation.",
+  "checks": [
+   "Four equal columns at 1440px",
+   "Each download link has a unique accessible name",
+   "File type and size are visible before download",
+   "At 390px rows do not overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/accounts/einvoice/einvoiceresources.html",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "link-group-card-gradient-heading-chevron-nudge",
+  "name": "Category card with a gradient word in the heading and links that slide 5px",
+  "category": "service-list",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid"
+  ],
+  "industries": [
+   "general",
+   "jobs-hr",
+   "saas"
+  ],
+  "project_types": [
+   "docs",
+   "blog",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "index of articles or templates grouped by category",
+   "help centre topic groups"
+  ],
+  "avoid_when": "Avoid when groups hold one link each, which is most of the source page; it produced 248 cards and a 58182px page. Merge small groups. Never print unreviewed generated text as a heading.",
+  "purpose": "Groups links by subject and gives each row a clear response under the pointer.",
+  "anatomy": "Bordered card. Heading made of a plain word, a gradient category name and a plain noun. Under it a three-column list of links, each with a small grey chevron before a violet label. These very long pages also show a round violet back-to-top button at the right edge, near the top of the screen.",
+  "layout": "Card 1152px, about 164px high with one row of links, about 48px between cards. Inner grid of three columns, each link 357px by 45px.",
+  "typography_color": "Heading 17.6px/26.4px, 600, white; gradient about #a855f7 to #c084fc. Links 16px, 500, #8b5cf6. Chevron grey, about 16px.",
+  "spacing": "Card #1e2328, radius 12px, border 1px solid #374151, shadow 0 2px 10px rgba(0,0,0,0.4), padding about 24px. Link radius 8px, 16px between links.",
+  "motion": "Static. Link: all 0.2s ease. Card: all 0.3s ease.",
+  "hover": "Link moves right by 5px and gets a #252a31 background with 8px radius.",
+  "responsive": "At 390px links form one column and cards grow with their count. Long labels are cut with an ellipsis.",
+  "implementation": "Use section, h2 and ul. Shift only the label and chevron with transform, so the hit area stays put. Limit a card to nine links with a \"see all\" link. Validate category names from a fixed list before publishing; model reasoning leaked into the headings of the captured page.",
+  "libraries": [],
+  "customize": "Change columns (two to four) and shift from 3px to 6px. Keep one hover direction and the small chevron.",
+  "a11y_perf": "Violet #8b5cf6 at 16px on #1e2328 is 3.7:1; use #a78bfa. Do not cut labels that differ only at the end. Reduced motion keeps the background change without the shift.",
+  "prompt": "Build a grouped link index on #0f1419. Page column 1152px, 24px between groups. Each group is a section card: background #1e2328, 1px solid #374151, 12px radius, 24px padding, shadow 0 2px 10px rgba(0,0,0,0.4). Heading h2 at 17.6px/26px weight 600: [CATEGORY] filled with a gradient #a855f7 to #c084fc followed by a white noun [ITEMS]. 16px below, a list in three equal columns with a 16px gap. Each link: 45px high, 12px side padding, 8px radius, a 16px grey chevron, 8px gap, label in 16px weight 500 #a78bfa, one line, ellipsis with the full text in the title attribute. Hover and focus: background #252a31, and chevron and label move right by 5px in 200ms ease; the clickable area does not move. Show at most nine links and then [SEE ALL N]. Merge any category with fewer than three items into [OTHER]. Category names come from a reviewed fixed list of at most 40 characters. At the top add a sticky jump row of category names. At 390px use one column, 16px padding, 44px rows. Reduced motion keeps the colour change only.",
+  "checks": [
+   "No card has fewer than three links",
+   "Headings are at most 40 characters",
+   "The link hit area stays still on hover",
+   "At 390px links are in one column with 44px rows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/cover-letter-examples",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "link-list-ruled-rows-two-column-numbered",
+  "name": "Ruled link and topic lists, alone or beside a dark promo card",
+  "category": "service-list",
+  "styles": [
+   "light",
+   "minimal",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "underline-grow",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "local-business",
+   "agency-site",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "internal links at the end of a landing page",
+   "list of served industries or areas",
+   "push one key service and list the related ones"
+  ],
+  "avoid_when": "Avoid as the main navigation of a page, or with links that need an explanation.",
+  "purpose": "Adds useful internal links and topic coverage without the weight of cards.",
+  "anatomy": "Three related forms. Link list: label and small heading, then text links in rows with hairlines and an arrow after the text. Topic list: large heading at the left, and at the right twelve numbered names in two columns with hairlines, then a closing sentence with one link. Promo pair: a dark card with accent label, title, two or three lines and an arrow link, and next to it a light card with four links in two columns, each with an arrow at the right.",
+  "layout": "Link rows 636px wide and 57px high (section 527px, 72px padding). Topic list in two 302px columns with 32px gap, rows 55px high (section 673px, 99px padding). Promo pair: two 652x274px cards with 16px between them in a 371px section; links in two 281px columns with 12px by 24px gap, 63px high each.",
+  "typography_color": "Link text about 15px w600 #0b0f15. Topic text 16px #343b46 with numbers at about 10px #5f6570. Link list heading 27.36px/29.55px w680, topic heading 53.28px/53.28px w700. Dark card #0b0f15 with title about 27px w680 #eceae4, text about 16px #9aa1ab, label #0aa2b5; light card #faf9f6.",
+  "spacing": "14px vertical row padding, 1px rgba(11,15,21,0.1) lines, 16px between number and name. Promo cards: 32px padding, 18px radius.",
+  "motion": "Static.",
+  "hover": "Underline grows from 0% to 100% width over 0.5s cubic-bezier(0.16, 1, 0.3, 1) and the arrow moves over 0.5s. In the promo pair only the arrow moves, over 0.15s cubic-bezier(0.4, 0, 0.2, 1).",
+  "responsive": "At 390px both lists are one 350px column; rows keep their height. The promo cards stack, dark card first, and the section is 843px high.",
+  "implementation": "Unordered lists. Underline as a background gradient with animated background-size, so it also works on wrapped lines. Use CSS columns or a grid with column flow so numbers run down the first column.",
+  "libraries": [],
+  "customize": "Row count, headings and which offer leads. Keep only one dark card. Keep link rows and plain topic rows visibly different, so people know what can be clicked.",
+  "a11y_perf": "Rows are over 44px high, so the full row should be the link area. No other risk.",
+  "prompt": "Build three light list blocks for the lower part of a landing page, in a 1320px shell on #f2f0ea. Block one, topics: a 53px/53px heading weight 700 at the left (5 of 12 columns). At the right twelve items in two columns of about 302px with 32px between them; each row is 55px high with 14px vertical padding, a number at 10px in #5f6570, 16px gap, the name at 16px in #343b46 and a 1px rgba(11,15,21,0.1) line below. Numbers run down the first column and then the second. Rows are plain text. Close with one sentence that holds one link. Block two, related pages: 72px padding, an 11.2px uppercase label, a 27px/30px heading weight 680, and five link rows 636px wide and 57px high with the same lines. Each link is 15px weight 600 in #0b0f15 with an arrow directly after the text, and the whole row is the click area. On hover or focus an underline grows from left to right over 500ms cubic-bezier(.16,1,.3,1) and the arrow moves 4px right. Use descriptive page names as link text. Block three, promo pair: two equal cards, 652x274px, 32px padding, 18px radius, 16px apart. The left one is a single link on #0b0f15 with a #0aa2b5 label, a 27px title in #eceae4 and an arrow link; the right one is #faf9f6 with four links in two columns. At 390px everything is one column, dark card first. No entry animation is needed.",
+  "checks": [
+   "Link rows are clickable over the full row",
+   "Numbers run down the first column first",
+   "One column at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "link-strip-top-countries-above-footer",
+  "name": "One-row strip of top country links above the footer",
+  "category": "service-list",
+  "styles": [
+   "light",
+   "minimal",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "telecom",
+   "travel-logistics",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "site-wide links to the most wanted country or city pages",
+   "last useful offer before the footer on every page"
+  ],
+  "avoid_when": "Avoid when there are only two targets, or when the footer already lists the same links.",
+  "purpose": "Gives visitors a last direct route to their market page and links those pages from everywhere.",
+  "anatomy": "Centred heading with its last words in the accent colour, one short line, then one white outlined bar with four flag-and-label links and a closing accent link with a chevron to the full list. A dark variant appears on inner pages: a dark rounded card with a white heading and the same links.",
+  "layout": "Section 1440x317px. Bar about 1280px wide and about 60px high. Links in a wrapping flex row with a 45px column gap and 28px row gap, each 27px high.",
+  "typography_color": "Heading: serif 48px/51.84px weight 400, tracking -0.96px, #2a1410 with the accent words in #e06a3e. Text 16px/25.6px #3b3d4a. Links about 14px semibold dark; the closing link in the accent. Ground: gradient #fbf8f2 to #fcf4e9. Dark variant: heading 42px/50px #ffffff.",
+  "spacing": "Section padding 60px 0. Bar radius about 8px with a 1px pale border. In the dark variant links have a 24px gap.",
+  "motion": "Static.",
+  "hover": "Links change colour over 180ms ease.",
+  "responsive": "At 390px the section is 532px high, the heading 32px/34.6px, gaps 16px and 22px, and the links wrap. In the dark variant they stack one per row at the left with a 16px gap.",
+  "implementation": "A nav element with a label and a list inside. Use flex with wrap and space-between. Choose the four links by demand, or by the country of the visitor when it is known on the server.",
+  "libraries": [],
+  "customize": "Targets, ground tint and accent are free. Keep it to one row on desktop with one link to the full list.",
+  "a11y_perf": "Flags are decorative: empty alt text, country name in the link. Name the nav region. Small orange text needs a darker tone for 4.5:1 on cream. Make each link at least 44px high on phones.",
+  "prompt": "Build a link strip that sits directly above the footer on every page. Section: full width, 60px vertical padding, about 317px high at 1440px, background a vertical gradient from #fbf8f2 to #fcf4e9. Centred heading in a serif, 48px/52px weight 400, letter-spacing -0.96px, #2a1410, with the last two words in #e06a3e; one sentence below at 16px/26px in #3b3d4a. About 28px lower a white bar, 1280px wide, 60px high, radius 8px, 1px solid #efe6da. In the bar, one flex row with space between: four links, each with a small flag (20x14px) and a country label at 14px semibold in #2a1410, and at the end one link to the full country list in a darker orange (#b84a1e) with a small chevron. On hover and focus the label changes to #b84a1e over 180ms ease; nothing moves. Wrap the links in a labelled nav with a list. Allow wrapping with a 28px row gap and a 45px column gap when the labels are long, and let the bar grow with them. At 390px set the heading to 32px/35px, show the links one per row with a 44px touch height, and let the bar take the page width less 16px margins. Provide a dark version for pages with a light last section: a rounded #15140f card with a white heading and white links.",
+  "checks": [
+   "At 1440px all links fit on one row",
+   "The last link leads to the full list",
+   "Each link has a 44px touch height at 390px",
+   "Flags have empty alt text",
+   "Accent text on cream reaches 4.5:1"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/ai-voice-agent/emotion-recognition",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/uk-toll-free-number",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "list-job-ads-classified-columns-stamp-pen-circle",
+  "name": "Job openings as three classified ads with a stamp that lands and a pen circle on hover",
+  "category": "service-list",
+  "styles": [
+   "editorial",
+   "retro",
+   "handcrafted"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "draw-svg",
+   "rotate"
+  ],
+  "tech": [
+   "css-grid",
+   "svg",
+   "css",
+   "intersection-observer"
+  ],
+  "industries": [
+   "jobs-hr",
+   "events",
+   "agency",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "careers page with two to six open roles",
+   "small list of offers where one state, such as open or new, must stand out"
+  ],
+  "avoid_when": "Avoid for long job boards that need filters, and for texts of very different length, because the columns share one height.",
+  "purpose": "Makes a short job list feel like the ads page of a paper and marks each role as open without a coloured badge.",
+  "anatomy": "A heavy rule on top, then three columns divided by hairlines. Each ad: large condensed role title with a tilted square stamp at its right, a small line with icon and work type, serif text, a bold label, a list with square bullets and an application line. Below, a full-width cyan box for open applications with title, text and a stamp of its own.",
+  "layout": "Section 910px high at 1440px with 158.4px below. Grid of three 439.7px columns without gap, ads 518px high, then one cell across all three, 1319px by 231px with the cyan box inside. Stamp about 115px square including its tilt.",
+  "typography_color": "Role: League Gothic 54.4px/51.1px #121212. Work type: Libre Franklin 15px/21px weight 600. Text and list: Source Serif 4 17px/26.35px #34332f. Label 13px bold. Stamp: League Gothic capitals, small lines 15px with 0.45px tracking. Paper #eae9e4, box #00f2fd.",
+  "spacing": "Ad padding 46.1px 31.7px 46.1px 0 for the first column, left padding on the others; vertical rules 1px #121212, top rule 3px. Stamp has a 3px outer and a 1px inner border with worn edges. Radius 0.",
+  "motion": "When the list enters the view each stamp lands once in 500ms, cubic-bezier(0.3, 0, 0.2, 1): opacity 0 and scale 2.2 with 9deg extra turn, scale 1.2 at 56%, 0.92 at 68%, 1.03 at 84%, then 1 at its final tilt.",
+  "hover": "Hand-drawn pen lines around the ad draw themselves through stroke-dashoffset in 760ms, cubic-bezier(0.55, 0.05, 0.3, 1), and leave in 260ms ease-in. The linked title gets a 2px underline.",
+  "responsive": "At 390px one 354px column, role title 33.6px/31.6px, rules between ads, section height 1824px. In the capture the second and third ads keep their left hairline and the text touches it; remove that border and use only top rules on phones.",
+  "implementation": "Set pathLength to 1 on the pen paths so dash values are 0 and 1 for all shapes. Keep the final tilt in a custom property used by the keyframes. Put the stamp texture in as an SVG mask. Trigger the stamps once through an observer and leave them visible when scripts fail.",
+  "libraries": [],
+  "customize": "Safe: stamp words, tilt between -10deg and 10deg, pen colour, number of columns from two to four. Keep three to five requirement lines and the plain layout; two effects are enough.",
+  "a11y_perf": "The stamp says something important, so repeat it as normal text such as the work type line. Show the pen circle on keyboard focus also. Under reduced motion place stamps without the landing.",
+  "prompt": "Build a careers list that looks like newspaper classifieds on paper #eae9e4, content 1319px. A 3px #121212 rule on top, then a grid of three equal columns of 440px with no gap and 1px vertical rules. Each ad has 46px padding above and below and 32px at the inner sides: a role title in a condensed grotesque at 54px/51px, and at its right a square stamp of about 105px, tilted between -8 and 8 degrees, with a 3px outer and a 1px inner line, worn ink texture and three centred caps lines [NOW / HIRING / TYPE]. Then a 15px bold line with a small icon for [work type], a serif text at 17px/26px in #34332f, a 13px bold label and a list of three needs with small square bullets, and an application link. Under the ads place one cyan #00f2fd box over the full width with a title, one sentence and its own stamp for open applications. When the list comes into view, each stamp lands once in 500ms: from scale 2.2 and no opacity, down to 0.92, up to 1.03, then 1. On hover or focus an ad gets a loose pen circle that draws in 760ms and leaves in 260ms. At 390px use one column with only horizontal rules between ads, titles at 34px and no left borders.",
+  "checks": [
+   "Work type is readable as text without the stamp",
+   "The stamp animation runs once per ad",
+   "At 390px text never touches a vertical rule",
+   "Pen lines appear on keyboard focus as well as hover"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "list-job-openings-expandable-rows",
+  "name": "Job opening rows with tags, meta line and apply button",
+  "category": "service-list",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "accordion",
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "height-expand",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "framer-motion",
+   "tailwind"
+  ],
+  "industries": [
+   "jobs-hr",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Careers page with three to fifteen roles",
+   "List of open tenders, grants or courses with an apply action"
+  ],
+  "avoid_when": "Avoid for large job boards; those need filters, search and one page per role.",
+  "purpose": "Lets candidates compare roles from one line each and apply without leaving the page, with the full description one click away.",
+  "anatomy": "Centred intro: a small tinted pill with the number of roles, a heading with one gradient word and a paragraph. Then a stack of bordered cards. Each card has a department tag and a contract tag, a large role title, a meta row with place and experience, and at the right a filled apply pill and a chevron that opens details.",
+  "layout": "Section 1148px tall at 1440px for four roles. Cards are about 895px wide, centred, about 157px tall and about 20px apart. Actions are centred vertically at the right.",
+  "typography_color": "Heading: Plus Jakarta Sans 48px/48px bold #111827. Role title about 24px bold #111827. Tags about 12px medium: blue #1d4ed8 on #dbeafe and green #15803d on #dcfce7. Meta about 14px #6b7280 with small blue icons. Apply pill: white on a #1e40af to #2563eb gradient.",
+  "spacing": "Section padding 112px. Cards: padding about 32px, radius 16px, border 1px #e5e7eb. Apply pill about 122px by 40px.",
+  "motion": "Cards rise 20px and fade in once, one after another as they enter. State changes run 300ms cubic-bezier(0.4, 0, 0.2, 1). Opening a row was not captured.",
+  "hover": "The shipped class turns the card border to #bfdbfe over 300ms. Other end values were not measured.",
+  "responsive": "At 390px section padding is 56px, the heading 24px/32px, card radius 12px and the section is 1012px tall. Tags, title and meta stack, then the actions share one row.",
+  "implementation": "Use one details-like component per role: the chevron button controls a region with the description, and the apply pill is a separate link. Animate grid-template-rows from 0fr to 1fr. The hard part is two actions in one row: do not make the whole card a link as well.",
+  "libraries": [],
+  "customize": "Change tag colours, meta items and the action label. Keep title as the largest text and only one filled button per row.",
+  "a11y_perf": "The chevron needs aria-expanded and a label with the role name. Name the apply link with the role. Add job posting structured data. Under reduced motion open rows at once.",
+  "prompt": "Build an open roles section with 112px vertical padding on a gradient from #f9fafb to white. Centre a tinted pill with [number] open roles, a 48px/48px bold heading in #111827 with one word in a blue to red gradient, and an 18px/28px paragraph in #4b5563. Below, stack role cards 895px wide and 20px apart. Each card is white with 32px padding, 16px radius and a 1px #e5e7eb border. Left side: two 12px medium tags with 4px 12px padding and full radius, [department] in #1d4ed8 on #dbeafe and [contract type] in #15803d on #dcfce7; a 24px bold role title; a 14px meta row in #6b7280 with place and experience, each with a 16px icon. Right side, centred vertically: a 40px tall apply pill with a gradient from #1e40af to #2563eb and white semibold text, then a 40px chevron button. The chevron turns 180 degrees and opens the description below over 300ms cubic-bezier(0.4, 0, 0.2, 1) by animating grid rows from 0fr to 1fr. On hover the border becomes #bfdbfe. Cards rise 20px and fade in once, 100ms apart. At 390px use 56px section padding, 20px card padding, and place the two actions in a row under the meta line. When there are no roles, show one card with a line of text and a link to send a CV. Reduced motion removes the rise and the height animation.",
+  "checks": [
+   "Apply and expand are two separate tab stops",
+   "The chevron reports its open state",
+   "At 390px the apply button is at least 40px tall and fully visible",
+   "An empty list shows a message"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "picker-honeycomb-cells-with-detail-panel",
+  "name": "Honeycomb of industries that updates a detail panel",
+  "category": "service-list",
+  "styles": [
+   "technical",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "keyboard"
+  ],
+  "animations": [
+   "color-shift",
+   "crossfade",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "crm-erp",
+   "saas",
+   "manufacturing"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "eight to twelve industries, modules or categories with short details",
+   "service overview that should not look like a card grid"
+  ],
+  "avoid_when": "Avoid with fewer than seven items or with long names; text must fit a narrow hexagon.",
+  "purpose": "Shows breadth at one glance and gives details for one item at a time without leaving the section.",
+  "anatomy": "Intro row, three offset rows of hexagon buttons (number, two-line name), two-item legend, and a detail card with label, title, sentence, integration tags, rule, facts and link; an outline button below.",
+  "layout": "Honeycomb left, about 720px wide with four cells per row; middle row shifted by half a cell. Cell height clamp(116px,20vh,170px), width 0.8647 of the height. Detail card right, about 520px wide with 456px of content.",
+  "typography_color": "Title 53.28px w700. Cell name about 14px w600 #0b0f15, number Inter about 10px. Active cell fill #0b0f15 with light text and a teal outline. Card title about 27px w680, label teal-ink #056f7d uppercase 11.2px.",
+  "spacing": "Cells overlap vertically by a quarter of their height with about 8px gaps. Card padding about 32px, radius 18px, 1px line. Tags 26px high, radius 4px.",
+  "motion": "Cell colours change over 300ms. Card content swaps in one grid cell; arrows move over 500ms cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Cells darken their outline and text; link arrow moves right. Exact values for the cells were not captured.",
+  "responsive": "At 390px the section is 871px high; choices become a horizontal row with 8px gap that scrolls sideways, with the detail card under it. Heading is 30.4px.",
+  "implementation": "Draw the outline with an SVG polygon inside each button, because clip-path removes borders. Offset the middle row with margin-left of half a cell and pull rows up with negative margin. Use a radiogroup or tabs pattern for selection. The hard part is hit areas: neighbouring boxes overlap, so apply clip-path to the button itself for correct clicks.",
+  "libraries": [],
+  "customize": "Item count 7 to 19, colours, legend groups. Keep the 0.8647 ratio and the half-cell offset.",
+  "a11y_perf": "Use tablist or radio semantics with arrow keys. Links inside the card must work without the picker. Keep names in real text, 12px or larger.",
+  "prompt": "Build an industry picker. On the left, arrange eight to twelve pointy-top hexagon buttons in rows of four; every second row is shifted right by half a cell and rows overlap by a quarter of the cell height, with 8px gaps. Cell height is clamp(116px, 20vh, 170px) and width is .8647 of it. Each cell has a 10px number and a name of up to three lines at 14px weight 600, on #faf9f6 with a 1px line drawn as an SVG polygon. The selected cell is #0b0f15 with light text and a teal #0aa2b5 outline. A small legend explains two groups by dot colour. On the right a detail card, about 520px wide, radius 18px, padding 32px, shows for the selected cell: an 11px teal label, a 27px title, one sentence, a row of 26px tags, a rule, two short facts and a link with an arrow. Selection changes colours in 300ms and crossfades the card content without changing its height. Use tab semantics with arrow keys. At 390px turn the cells into one horizontally scrolling row above the card.",
+  "checks": [
+   "Clicking near a hexagon corner selects the correct cell",
+   "Card height does not change between items",
+   "Arrow keys move the selection",
+   "At 390px the page does not scroll sideways while the row does"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-catalogue-pillars-live-filter-count",
+  "name": "Service catalogue in four colour-coded pillars with sticky jump pills and live search",
+  "category": "service-list",
+  "styles": [
+   "corporate",
+   "light",
+   "data-dense"
+  ],
+  "interactions": [
+   "hover",
+   "filter",
+   "typeahead",
+   "form-input"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "react",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "tax-compliance",
+   "finance-lending",
+   "general",
+   "government",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "docs",
+   "internal-tool"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "catalogues of 15 to 60 services with uneven group sizes",
+   "help centres and app directories"
+  ],
+  "avoid_when": "Avoid under ten services, where a simple card grid is faster, and avoid if the descriptions do not tell services apart, because they are cut to one line.",
+  "purpose": "Lets a visitor find one service among many by scanning, jumping or typing.",
+  "anatomy": "Sticky bar of jump pills with a colour dot per group; centred search field with a result count inside; then one section per group: small group label, heading, one-line intro, count badge at the right, hairline, card grid. Card: icon tile, name, one-line description, corner arrow.",
+  "layout": "Container 1200px. Jump bar 62px high, sticky at top 76px, z-index 20. Search 672 x 56px. Cards in 3 columns of 392px with a 12px gap, 72px high. Groups of 16, 5, 5 and 3 items measure 683, 300, 300 and 216px high. Sections use a scroll margin of 160px.",
+  "typography_color": "Group heading Geist 36px/45px weight 600 tracking -1.08px #0a1533. Card name about 15px weight 600, description 13 to 14px #4a5878. Group label 14px weight 600 in its colour: #0e61fa, #3346a8, #0f7a52, #a35f00. Icon tile tinted from the same colour.",
+  "spacing": "Card 14px padding, 16px radius, 1px ring #dce4f2, light shadow. Pills 36px high, 0 14px padding, 6px gap, full radius. Count badge: tinted pill in the group colour.",
+  "motion": "No scroll motion. Cards transition transform and shadow over 200ms; arrows shift over 150ms.",
+  "hover": "Not measured on this page. The cards declare 200ms transitions for transform and shadow and 150ms for the arrow. A sibling card in the same system moved up 2px, with its arrow 2px right and 2px up.",
+  "responsive": "At 390px the grid is 2 columns of 169px with a 12px gap; cards lose their box and become plain rows with bottom hairlines, group headings are 24.27px and descriptions are dropped. The jump bar scrolls sideways.",
+  "implementation": "Filtering was not exercised in the capture; the \"29 of 29\" readout beside the field implies it. Render all items on the server and filter in the client on name, description and synonyms. Hide empty groups, update the count text (for example 29 of 29) and keep the group headings that still have results. The hard part is typed intent: add aliases so common words and abbreviations match. Highlight the active pill with an IntersectionObserver.",
+  "libraries": [],
+  "customize": "Group count, colours and icons. Keep one-line descriptions and equal card height; they make 29 items scannable.",
+  "a11y_perf": "Give the search a label and announce the count with a polite live region. Pills are links to section ids. Do not show meaning by colour only: each group has a text label.",
+  "prompt": "Build a service catalogue page body, container 1200px. First a sticky bar at top var(--hdr) (76px), 62px high, white with 1px #dce4f2 lines above and below, holding one pill link per group: 36px high, 14px side padding, 6px gap, 14px weight 600, a 6px dot in the group colour.\n\nNext a centred search field, 672 x 56px, fully rounded, search icon left, placeholder with three example words, and a live count at the right in the form \"{n} of {total}\".\n\nThen one section per group with scroll-margin-top 160px: label 14px weight 600 in the group colour, h2 36px/45px weight 600 tracking -1px #0a1533, one-line intro 15px #4a5878, a tinted count badge aligned right, a hairline, then a grid of three equal columns with a 12px gap. Each card is one link, 72px high, 14px padding, 16px radius, white, 1px ring #dce4f2: 40px tinted icon tile, name 15px weight 600, description 13px on one line with an ellipsis, small diagonal arrow in the corner.\n\nGroup colours: #0e61fa, #3346a8, #0f7a52, #a35f00, each with a tint near 10%. Hover: card up 2px, stronger shadow, arrow 2px up and right, 200ms.\n\nTyping filters on name, description and a synonyms list, hides empty groups and updates the count in a polite live region; with no match show a short message and a contact link. At 390px use two columns of plain text rows with bottom hairlines, h2 24px, no descriptions, and a jump bar that scrolls sideways.",
+  "checks": [
+   "Typing a synonym that is not in the card name still finds the service",
+   "The count updates and empty groups disappear while filtering",
+   "Jump links stop with the group heading visible under both sticky bars",
+   "At 390px the list has two columns and no sideways page scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "service-list-glowing-icon-tiles-in-one-panel",
+  "name": "Twelve services as glowing icon tiles inside one glass panel",
+  "category": "service-list",
+  "styles": [
+   "dark",
+   "glassmorphism",
+   "minimal"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "roadside-auto",
+   "home-services",
+   "automotive"
+  ],
+  "project_types": [
+   "marketing-site",
+   "mobile-app",
+   "booking-service"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "showing the breadth of a marketplace",
+   "category entry on an app landing page"
+  ],
+  "avoid_when": "Avoid when services need a description or price; labels alone say too little.",
+  "purpose": "Shows many services at one glance with the look of an app launcher.",
+  "anatomy": "Centred label and two-tone title above. One large rounded panel holds a grid of cells; each cell has a square icon tile with an orange line icon and a short label below. No cell borders.",
+  "layout": "Four columns of 269.5px, gap 16px by 24px, cells 270x166px, three rows, in a panel about 1216px wide.",
+  "typography_color": "Label Figtree about 15px weight 600 in white at 92 percent. Icon #f26a21. Tile rgba(242,106,33,0.12). Page #12151b.",
+  "spacing": "Tiles about 80px with a radius near 19px, a 1px orange border at 28 percent, a 24px orange glow at 22 percent and an inner white top line.",
+  "motion": "Cells fade in with the panel.",
+  "hover": "Tile scales to 1.05, its border goes to 45 percent and its glow to 32px at 38 percent; the label turns pure white.",
+  "responsive": "The phone capture shows two columns with tiles of about 64px and centred labels; the exact gaps were not measured, use 12px.",
+  "implementation": "A plain list in a CSS grid. Draw the glow with box-shadow and keep it static; animate only transform and border colour on hover. If the cells are not links, remove the hover change so they do not look clickable.",
+  "customize": "Icons, hue and number (8, 12 or 16). Keep one hue for all tiles and one icon stroke weight.",
+  "a11y_perf": "Use a list with visible text labels. Twelve blurred shadows are fine when static. Check that labels of two words fit in two columns on phones.",
+  "prompt": "Create a service overview on a #12151b page. Centre a 14px uppercase orange label and a 48px weight 700 title, white with its second line in #f26a21. Below, draw one large panel, about 1216px wide, 20px radius, 4 percent white fill and a 1px translucent border. Inside set a grid with four columns, 16px row gap and 24px column gap, for twelve services. Each cell is about 270x166px, centred, without its own border: an 80px square tile with a 19px radius, 12 percent orange fill, a 1px orange border at 28 percent, an outer glow of 24px at 22 percent and a faint white inner top line; in it a 32px line icon in orange with a 1.75px stroke; under it the [SERVICE NAME] in 15px weight 600 white. If a cell links to a service page, hovering scales the tile to 1.05, strengthens the border to 45 percent and the glow to 32px, within 300ms, and turns the label pure white. If it does not link, leave it still. At 390px use two columns, 12px gaps and 64px tiles. Keep all icons in one style and one colour. Use a list element with real text labels.",
+  "checks": [
+   "Twelve cells fill a 4 by 3 grid at 1440px",
+   "At 390px there are two columns and no label is cut",
+   "Cells without a link have no hover change",
+   "All icons share stroke weight and colour"
+  ],
+  "sources": [
+   {
+    "site": "client-site-37",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-list-grouped-icon-heading-short-rule",
+  "name": "Service index in groups with icon headings and a short gradient rule",
+  "category": "service-list",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "Firm with 20 or more services in five or six families",
+   "Partner or integration directory"
+  ],
+  "avoid_when": "Avoid when a group has one or two services: the source ends with a two-card group that leaves a hole. Merge small groups.",
+  "purpose": "Shows the full range on one page in families that match how clients ask, with cards small enough to scan quickly.",
+  "anatomy": "Repeating groups. Group head: a square gradient icon, a large title, and a short two-colour rule below. Under it a grid of cards; each card has a tinted icon square at the left, a service name and one short line. A learn more link sits at the foot of each card and is hidden until hover.",
+  "layout": "1216px container, three columns of 389px with a 24px gap, cards 134px tall. Groups are about 80px apart; a group of seven cards is 558px tall.",
+  "typography_color": "Group title: Plus Jakarta Sans 30px/36px bold #111827. Service name about 16px semibold #111827, line 14px/20px #6b7280. Group icon: white on #1e40af to #2563eb. Rule: gradient from #1e40af to #ef4444. Card icon #1d4ed8 on #eff6ff.",
+  "spacing": "Card padding 24px, radius 16px, border 1px #e5e7eb, shadow 0 1px 2px rgba(0,0,0,0.05). Group icon 40px with 10px radius. Rule about 64px by 4px, 20px below the title.",
+  "motion": "Hover changes run 300ms cubic-bezier(0.4, 0, 0.2, 1). No reveal was measured.",
+  "hover": "From the shipped classes: the card moves up 2px, the border turns #bfdbfe and the shadow grows. The learn more line fades in over 300ms; the end values were not measured on this page.",
+  "responsive": "One column on phones, two from 640px, three from 1024px. The page reaches 11557px on a phone; use a compact row of 72px per service there.",
+  "implementation": "Render groups from one data file with title, icon and items. Keep the link text in the layout at all times and only change its opacity, so the card does not grow. The empty strip at the foot of each card at rest is the price of that; show the link always on touch.",
+  "libraries": [],
+  "customize": "Change icons, group order and rule colours. Keep the same card height in all groups and one icon style.",
+  "a11y_perf": "Hidden link text must appear on keyboard focus and on touch. Give groups h2 titles and cards h3 titles. Add anchor links to the groups at the top.",
+  "prompt": "Build a service index with [5] groups in a 1216px container, 80px between groups. Group head: a 40px square icon tile with 10px radius and a gradient from #1e40af to #2563eb, white icon, 16px gap, then a 30px/36px bold title in #111827. Below it, 20px down, draw a rule 64px by 4px with full radius and a gradient from #1e40af to #ef4444. Then a grid of three 389px columns with a 24px gap. Each card is 134px tall, white, 24px padding, 16px radius, 1px #e5e7eb border and shadow 0 1px 2px rgba(0,0,0,0.05). Inside: a 44px tinted square with 12px radius (#eff6ff, icon #1d4ed8) at the left, and at the right a 16px semibold [service name], a 14px/20px line in #6b7280 and a 14px medium link in #1e40af with an arrow. The link is at opacity 0 at rest on pointer devices and always visible on touch. On hover or focus, over 300ms cubic-bezier(0.4, 0, 0.2, 1), the card moves up 2px, the border turns #bfdbfe, the shadow becomes 0 10px 15px -3px rgba(0,0,0,0.1) and the link fades in with a 4px move to the right. The whole card is one link. At 390px show one column with compact 72px rows and no hidden parts. Add a row of anchor pills at the top, one per group. Reduced motion keeps the colour changes only.",
+  "checks": [
+   "Card height does not change on hover",
+   "The learn more text is visible on touch devices",
+   "Every group has a heading and an anchor",
+   "At 390px services form one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-list-index-rows-tilted-print",
+  "name": "Large index rows with vertical rule and a tilted sample print",
+  "category": "service-list",
+  "styles": [
+   "editorial",
+   "swiss-grid",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "rotate",
+   "scale"
+  ],
+  "tech": [
+   "css-grid",
+   "canvas-2d"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "hospitality",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "four to seven event types, services or sectors",
+   "work index of a studio",
+   "table of contents for case studies"
+  ],
+  "avoid_when": "Avoid for more than about seven rows (260px each) and for services that need prices or comparison in the list.",
+  "purpose": "Gives each category a headline-sized name and one physical sample, so the list reads like a newspaper index and not like another card grid.",
+  "anatomy": "Section header with title left and serif intro right, closed by a 3px rule. Then rows, each with three parts: a very large condensed name, a vertical hairline followed by one sentence and a line of small keywords, and at the right edge a small sample print, tilted, with a caption under it.",
+  "layout": "Rows 1319px by 260px inside a 1440px section. Name starts at the left edge, the vertical rule sits near 42% (about x 614px), text block about 400px wide, print right aligned. Prints differ in size: 67px by 176px strip, 139px by 179px page, 124px by 179px portrait, 220px by 184px landscape.",
+  "typography_color": "Name: League Gothic about 84px #121212. Sentence: Source Serif 4 17px/26.35px #34332f. Keywords: Libre Franklin 13px #34332f separated by middle dots. Caption: Source Serif 4 italic about 12px #5c5b56. Ground #eae9e4.",
+  "spacing": "Section padding 158.4px 0 0. Row padding 30px 0, 1px #121212 rule between rows. Print shadow 0 10px 14px #121212 at 18%, radius 0.",
+  "motion": "Rows are static except on hover. A narrow dark ticker band closes the section and loops in 60s, linear, by translateX(-50%); its content was not captured, so it is left out of the prompt.",
+  "hover": "Name moves 10px to the right in 300ms; the print straightens to rotate(0) and scales to 1.08 in 360ms; both cubic-bezier(0.16, 1, 0.3, 1).",
+  "responsive": "At 390px section padding is 88px and the five rows fit in a 1560px section: the vertical rule goes, name, sentence and print stack or sit in two columns, title 44.8px/40.3px.",
+  "implementation": "Grid row with columns such as 5fr 4fr 3fr and align-items center; use border-left on the middle cell for the vertical rule. Give each print its own small angle through a custom property (between -4 and 4 degrees). Draw the prints on canvas from one template function or ship them as images; images are the simpler choice. If rows link somewhere, make the name the link and stretch it over the row.",
+  "libraries": [],
+  "customize": "Safe: names, keywords, angle, print artwork, number of rows. Keep the large name and fixed row height; the calm rhythm lets the prints be playful.",
+  "a11y_perf": "In the source the rows react to hover but are not links, which suggests an action that does not exist; link them or remove the hover. Mark up as a list with headings. Give prints alt text or hide them if decorative.",
+  "prompt": "Build an index list of [five categories]. Header: [title] in a condensed grotesque 84px/76px #121212 at the left and a serif sentence 24px/33px #34332f at the right, closed by a 3px #121212 rule. Then one row per category, 1319px by 260px at a 1440px viewport, padding 30px 0, 1px #121212 rule below. Row grid: left, the [category name] at about 84px condensed; middle, starting near 42% of the width, a full-height 1px vertical rule, then a 400px text block with one serif sentence 17px/26px and a 13px sans line of keywords separated by middle dots; right, a [sample image] between 67px and 220px wide and about 180px high, rotated by a small individual angle of up to 4 degrees, with a white print border, shadow 0 10px 14px rgba(18,18,18,.18) and an italic 12px caption. Each row is a link. On hover and focus the name moves 10px right in 300ms and the print turns to 0 degrees and scales to 1.08 in 360ms, both with cubic-bezier(0.16, 1, 0.3, 1). No background change. At 390px use 45px/40px for the title, drop the vertical rule, stack name, sentence and keywords, and keep the print at the right of the text at a smaller size. With reduced motion keep the print straight on hover without a transition.",
+  "checks": [
+   "Rows have equal height although the prints differ in size",
+   "Hovering one row does not shift the text of any other row",
+   "At 390px no print is cut off at the right edge",
+   "Rows that react to hover are links"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-list-large-mode-pills-one-lit",
+  "name": "Wall of large mode pills with one lit",
+  "category": "service-list",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "modes, use cases or audiences without own pages",
+   "list of eight to twelve short names"
+  ],
+  "avoid_when": "Avoid when each item needs an explanation or a link; large pills look pressable, so visitors will try them.",
+  "purpose": "Shows the range of a product in a few seconds with nothing but names.",
+  "anatomy": "Large section title, ten pills that wrap in two rows with the first one filled light, and a short note below.",
+  "layout": "1371px wide; pills 64px high and 127 to 279px wide, gap 10px 12px. Section 518px high. Note about 640px wide.",
+  "typography_color": "Title 65.6px/64.3px weight 400. Pill text 25.9px weight 400 #f2eeec on rgba(242,238,236,0.09); lit pill #0e0a0c on #f2eeec. Note 19px/29.5px #b5abaa.",
+  "spacing": "Pill padding 12px 20px, fully round.",
+  "motion": "Title, pills and note rise 22px and fade in over 520ms cubic-bezier(0.2,0.8,0.2,1).",
+  "hover": "No hover change measured; the pills are not links in the source.",
+  "responsive": "At 390px one or two pills fit per row; the section is 782px high. Title 34px/33px.",
+  "implementation": "A list with flex wrap. To make the lit state useful, turn the pills into tabs that change the note or a small example; otherwise lower the size so they read as tags.",
+  "libraries": [],
+  "customize": "Change names and which pill is lit. Keep names to one to three words and one lit pill.",
+  "a11y_perf": "Use a real list. If the pills stay passive, do not give them a pointer or a focus stop, and do not let colour alone say that one is the default.",
+  "prompt": "Build a section that lists product modes on #0e0a0c with 173px top padding and 35px sides. Title: 66px, weight 400, -0.035em tracking, #f2eeec. Below, a wrapping list of about ten pills, 64px high, padding 12px 20px, fully round, gap 10px 12px, text 26px weight 400. The pills act as tabs: the selected one is filled #f2eeec with #0e0a0c text, the others are rgba(242,238,236,0.09) with #f2eeec text and brighten to 16 percent on hover. Under the list a text block, at most 640px wide, 19px with 29px line height in #b5abaa, explains the selected mode in two lines; stack all texts in one grid cell so the height stays fixed, and fade between them in 200ms. Select the first pill at load. On first view title, pills and text rise 22px and fade in over 520ms with cubic-bezier(0.2,0.8,0.2,1). At 390px the title is 34px and pills wrap one or two per row with no sideways scroll; reduce pill text to 20px and height to 48px. Use tab roles, arrow keys and a visible focus ring.",
+  "checks": [
+   "Exactly one pill is lit",
+   "Choosing a pill does not change the section height",
+   "No pill is wider than the column at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "service-list-lead-panel-beside-stacked-rows",
+  "name": "Dark lead service panel beside a stack of service rows, with a licence pill tray",
+  "category": "service-list",
+  "styles": [
+   "corporate",
+   "light",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "float-loop",
+   "fade-up"
+  ],
+  "tech": [
+   "css-grid",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "home-services"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one main service and six or seven related ones",
+   "services with a long tail of small jobs"
+  ],
+  "avoid_when": "Avoid when all services matter equally, or when the main service changes by audience.",
+  "purpose": "Sets a clear order: one lead service sells itself, the next six are one click away, and the small jobs are present without competing.",
+  "anatomy": "Centred label, title and intro. Left: dark panel with icon tile, service name, one line, two ticks and two buttons at its foot. Right: six rows, each with icon tile, name, one line and arrow. Below, a wide outlined tray with a small label and six pills for registrations and licences.",
+  "layout": "Section 1440x1122px. Two halves in a 1216px container; right column 581px with six rows of 75px and 10px gaps, so the panel height equals the stack. The tray spans both.",
+  "typography_color": "Mona Sans. Title 44px/46.2px weight 600 #0a2236. Row name 15px weight 600 #0b2c49, line 13px #566b78. Panel gradient #071d32 to #0b2c49 with white text. Page #fafbfc, rows #ffffff.",
+  "spacing": "Rows have a 1px #dce6ec border and about 14px radius. Panel radius about 22px. Panel buttons 56px high, radius 14px. Tray radius about 18px.",
+  "motion": "Two blurred glows drift inside the panel: blue moves 28px and 20px and scales to 1.15 in 14s; gold moves -24px and -18px and scales to 1.1 in 18s, both ease-in-out.",
+  "hover": "Row border, icon tile and arrow change over 300ms; by the shipped classes the arrow moves 4px and the tile fills with the dark blue; the end state was not captured.",
+  "responsive": "At 390px everything is one 350px column; rows keep the 10px gap, title 30.4px/31.9px and section padding 28px.",
+  "implementation": "Grid with align-items stretch and the panel as a flex column whose buttons use margin-top auto. Glows are absolute circles with a blur filter inside overflow hidden. Keep rows as links with the whole row clickable.",
+  "customize": "Change the lead service, icons and glow colours. Keep the panel as tall as the stack and only one dark block.",
+  "a11y_perf": "Animate only transform on the glows and stop them under reduced motion; large blur filters are costly on old phones, so use a radial gradient there. Check white text on the lightest glow point.",
+  "prompt": "Create a services section on #fafbfc with 72px vertical padding, a centred label, a 44px/46px weight 600 title and one intro line. In a 1216px container set two halves. Left: one dark panel with a gradient from #071d32 to #0b2c49, about 22px radius, holding an icon tile, [LEAD SERVICE] at about 24px, one line, two ticked promises and, at the foot, a white 56px button and an outlined second button. Two blurred circles, one blue and one gold, drift slowly inside it over 14 and 18 seconds, moving less than 30px. Right: six link rows, 581x75px with 10px gaps, white with a 1px #dce6ec border and 14px radius; each has an icon tile, a 15px weight 600 name, a 13px line and an arrow. The panel is exactly as tall as the six rows. Below, across both columns, add an outlined tray with a small label and six pills for minor services. On hover the row tile turns #0d416a and the arrow moves 4px in 300ms. At 390px stack panel, rows and tray in one 350px column with 28px section padding. Stop the drifting circles for reduced motion.",
+  "checks": [
+   "Panel and row stack end on the same line at 1440px",
+   "Each row is one link",
+   "At 390px there is one column with 10px between rows",
+   "White panel text keeps 4.5:1 contrast over both glows"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-list-oversize-word-rows-photo-hover",
+  "name": "Black service index with one oversize word per row and a photo on hover",
+  "category": "service-list",
+  "styles": [
+   "dark",
+   "editorial",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade",
+   "scale",
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "real-estate",
+   "agency",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "agency-site",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three to five services that can each be named in one word",
+   "main entry points under a home page story"
+  ],
+  "avoid_when": "Avoid when service names need more than two words, or with more than six rows; the scale stops working and the list gets very tall.",
+  "purpose": "Presents the core offers as a headline you can click, with the explanation kept small beside it.",
+  "anatomy": "Section heading, then full-width rows divided by hairlines. Each row is one link: a short description at left, a huge word in the middle, an arrow at right, and a photo that appears behind or beside the word on hover.",
+  "layout": "Rows span the full 1440px with content in the 56px gutter. Row height 198px. Columns: up to 352px for the description, flexible word column, auto arrow. Heading sits about 80px above the first rule.",
+  "typography_color": "Background #0a0a0a. Heading 60px/62.4px weight 500 #f7f6f2. Word about 120px, weight 500, #f7f6f2, tight tracking. Description 14px/20.3px weight 600, cream. Rules are cream at 15%.",
+  "spacing": "Row padding 40px 56px. Borders 1px top on each row and one at the bottom of the last. Section padding-top 128px, no bottom padding so the next dark section continues.",
+  "motion": "Heading rises 36px and fades over 900ms on enter. Rows are static until hover.",
+  "hover": "From the shipped rules: the row photo fades in over 500ms and settles in scale over 1.2s, the word or arrow shifts over 500ms, and the other text drops to 60% cream, all with cubic-bezier(0.16, 1, 0.3, 1). The hover state itself was not captured in an image.",
+  "responsive": "At 390px each row stacks description above the word (word about 60px), rows are about 194px tall, and the photo is not shown. Section height 759px.",
+  "implementation": "Make each row an anchor with a three-column grid. Position the photo absolutely in the row with overflow hidden, opacity 0 and scale 1.1, then reveal it on hover and focus-visible. Wrap the hover rules in @media (hover: hover) so touch devices never get a stuck state.",
+  "libraries": [],
+  "customize": "Change words, photos and row count. Keep one word per row and keep the description small; the size gap between them is the design.",
+  "a11y_perf": "Use the word plus description as the link text and hide the photo from assistive tech. Repeat hover styles on focus-visible. Load row photos lazily at about 600px wide.",
+  "prompt": "Build a full-bleed near-black section (#0a0a0a) that lists [3 to 5 services] as giant words. Heading: 60px/1.04, weight 500, cream (#f7f6f2). Below it, full-width rows divided by 1px rules of cream at 15%, each 198px tall with 40px vertical and 56px horizontal padding. Every row is one link on a three-column grid: a 14px description up to 352px wide, one word at about 120px, weight 500, tracking -0.05em, then a right arrow. Put a photo in each row, absolutely positioned toward the right, hidden at opacity 0 and scale 1.1. On hover or keyboard focus fade the photo in over 500ms, settle it to scale 1 over 1.2s with cubic-bezier(0.16, 1, 0.3, 1), nudge the arrow and dim the description to 60% cream. Limit those rules to devices that support hover. At 390px stack the description above a word of about 60px, remove the photo and keep the rules. The heading rises 36px and fades in over 900ms once. Under reduced motion switch to a plain colour change.",
+  "checks": [
+   "The whole row is one focusable link",
+   "Focus shows the same photo reveal as hover",
+   "Rows keep the same height when the photo appears",
+   "At 390px the description sits above the word and no photo loads"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-list-ruled-rows-with-arrows",
+  "name": "Split intro with a ruled index of links and arrows",
+  "category": "service-list",
+  "styles": [
+   "editorial",
+   "minimal",
+   "light",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "fade-up",
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "real-estate",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "real-estate",
+   "agency-site",
+   "saas-landing"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "three or four sub-services that each have a page",
+   "in-page contents list in a hero, with down arrows"
+  ],
+  "avoid_when": "Avoid when items need images or prices to be understood; the rows only carry a name and one line.",
+  "purpose": "Lists a few services as large readable lines instead of boxes, next to the argument for them.",
+  "anatomy": "Left column: heading, lead, one button. Right column: rows divided by hairlines, each with a large name, a one-line note and an arrow at the far right. On a landing hero the same rows use down arrows and jump to sections.",
+  "layout": "Container 1328px on 12 columns, items aligned to the bottom. Right column 640px on the home page, 411px in the hero version. Row height 130px at home, 96px in the hero version.",
+  "typography_color": "Heading 60px/62.4px weight 500; hero version 92.48px weight 600, tracking -3.7px. Row name about 40px at home and 27.6px in the hero, weight 500, #0a0a0a. Note 12.48px #6b6b6b. Rules #0a0a0a at 15%. Page #f7f6f2.",
+  "spacing": "Row padding 28px 0 at home. Column gap 48px. Section padding 128px 56px. No card backgrounds or radius.",
+  "motion": "Intro column rises 36px and fades over 900ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "The arrow moves over 500ms in its own direction: right on page links, down on jump links. Text colour changes over 300ms.",
+  "responsive": "At 390px the rows go under the intro in one column; section height 881px at home and 797px in the hero version, heading 32px or 40px.",
+  "implementation": "A list of anchors, each a two-column grid of minmax(0, 1fr) and auto. Rotate one arrow icon with a prop for direction. Put the border on the list item so the last row closes with a bottom rule. For jump links set scroll-margin-top to header height plus 24px on the targets.",
+  "libraries": [],
+  "customize": "Row count, note text and arrow direction are free. Keep the names at least twice the size of the note and keep single hairlines.",
+  "a11y_perf": "Use a real list and make the full row the hit area (well over 44px). Hide the arrow icon from assistive tech. No images, so it costs almost nothing to load.",
+  "prompt": "Build a two-column section on #f7f6f2 with a 1328px container and 128px vertical padding, columns aligned to the bottom. Left: a 60px heading, weight 500, tracking -0.04em, a 20.8px lead with its second sentence at 55% ink, and a black pill button 44px high. Right, 640px wide: a list of [3 or 4 services] as full-width link rows separated by 1px rules at 15% ink, with a rule above the first and below the last. Each row is about 130px tall: a name at about 40px, weight 500, a 12.5px grey note under it, and an arrow at the far right, vertically centred. On hover move the arrow a few pixels in the direction it points over 500ms with cubic-bezier(0.16, 1, 0.3, 1) and shift the text colour over 300ms. For an in-page index use the same rows at 96px tall with 27.6px names and down arrows, and give the target sections a scroll margin of 96px. The left column rises 36px and fades in over 900ms. At 390px stack the list under the intro and keep the rules full width.",
+  "checks": [
+   "Every row is clickable across its full width",
+   "There is exactly one rule between two rows",
+   "Jump links stop with the section title clear of the fixed header",
+   "At 390px the list is below the intro"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-shelf-book-cover-carousel-sticky-rail",
+  "name": "Services shown as book covers on shelves beside a sticky brand rail",
+  "category": "service-list",
+  "styles": [
+   "illustration-led",
+   "skeuomorphic",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "swipe",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade",
+   "flip-3d"
+  ],
+  "tech": [
+   "swiper",
+   "css",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "tax-compliance",
+   "general",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "small sets of guides, courses or packages that can carry cover art",
+   "a playful entry to otherwise dry services"
+  ],
+  "avoid_when": "Avoid when price or differences must be compared; covers show only a title. In the capture the lower half of the white panel stayed empty and the next section began inside the grey area; size the panel to its shelves.",
+  "purpose": "Turns abstract registrations into objects that can be browsed like a bookshelf.",
+  "anatomy": "Left rail: brand book artwork and four category buttons in a 2 x 2 grid. Right: large white panel with rows. Each row has a serif category title and a carousel of covers with a round next arrow. Cover: gradient abstract art, spine line, small mark, white title at the bottom.",
+  "layout": "Pale grey page area. Rail about 275px wide, sticky at top 0, full viewport height, content centred. Panel about 1100px wide with its own padding of about 48px. Cover 198 x 344px slide including space, seven slides, about four and a half visible.",
+  "typography_color": "Page title and row titles: Cormorant Garamond italic with a bold first word, 36px/40px on desktop and 30px/36px on phones, #101828. Cover title Inter about 18px bold white. Covers use one hue each: green, violet, teal, indigo.",
+  "spacing": "Covers have almost square corners (4px) with a soft drop shadow and about 30px between them. Panel radius 12 to 16px. Rail buttons 114 x 36px, 16px gap, grey fill.",
+  "motion": "Covers declare a transform of 800ms cubic-bezier(0.68, -0.55, 0.265, 1.55), an overshoot curve, and an opacity change of 300ms. The final transform was not captured; a cover opening on its spine by 20 to 30 degrees fits the art.",
+  "hover": "Not captured for the covers. They declare an 800ms transform and a 300ms opacity transition, which points to an opening cover, but the trigger was not measured.",
+  "responsive": "At 390px the rail stacks above the shelves, the section has no side padding and the carousel stays a horizontal flex row.",
+  "implementation": "Use a scroll-snap row or Swiper with free slide width. Build the cover from three layers: page block, inner page, cover with transform-origin left and perspective about 1200px on the parent. Draw art as CSS or one shared SVG set. The hard part is clipping: the carousel hides overflow, so leave vertical and right padding for the opened cover.",
+  "libraries": [
+   {
+    "name": "swiper",
+    "why": "Slides carry its classes; it gives touch dragging, keyboard and arrows. A CSS scroll-snap row is enough for a single shelf."
+   }
+  ],
+  "customize": "Hues, titles and shelf names. Keep one cover ratio, one title position and one light direction.",
+  "a11y_perf": "Each cover must be a link whose text is the real title, not baked into the image. Provide previous and next buttons. Avoid 6 large raster covers per row; vector art is sharper and lighter. No 3D under reduced motion.",
+  "prompt": "Build a service browser that looks like bookshelves. Two columns on a pale grey area (#f3f4f6): a sticky rail 275px wide (top 0, height 100vh, content centred) with a brand illustration and a 2 x 2 grid of category buttons (114 x 36px, 16px gap), and a white panel that fills the rest with 48px padding and 12px radius.\n\nThe panel holds one shelf per category. Shelf title: Cormorant Garamond 28 to 36px, first word bold, second italic, #101828. Under it a horizontal row of covers with scroll snap, 200px per slide, a partial cover at the right edge, and a 40px round dark arrow over that edge.\n\nCover: ratio about 5:8 (180 x 320px), 4px radius, one hue per service with two or three soft abstract shapes, a thin lighter spine line 10px from the left, small mark at the top left, title in Inter 18px weight 700 white near the bottom with 14px side padding. Behind it sits a white page block shifted 4px so the edge reads as paper.\n\nOn hover or focus the cover rotates on its left edge to about -28 degrees (perspective 1200px) over 800ms with cubic-bezier(0.68, -0.55, 0.265, 1.55), and a short line of text on the inner page fades in over 300ms. Rail buttons scroll to a shelf and mark it active.\n\nAt 390px place the rail content above, use covers 150px wide, no 3D, and let the row scroll by touch. Under reduced motion fade the inner text only. Titles are real text in links.",
+  "checks": [
+   "Every cover title is selectable text inside a link",
+   "An opened cover is not clipped by the carousel",
+   "The panel height matches its shelves with no blank half",
+   "Arrows and keyboard can reach every cover"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/instant-services",
+    "access": "public"
+   },
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/partnership-firm-registration",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "service-tile-line-icon-opens-to-circle-video",
+  "name": "Service tiles where the line icon gives way to a video that opens as a circle",
+  "category": "service-list",
+  "styles": [
+   "playful",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover",
+   "hover-play"
+  ],
+  "animations": [
+   "clip-reveal",
+   "scale",
+   "video-loop",
+   "fade"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "video",
+   "react"
+  ],
+  "industries": [
+   "laundry",
+   "home-services",
+   "hospitality",
+   "pets",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "booking-service",
+   "local-business",
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "three to six services with short clips",
+   "category entry on a home page"
+  ],
+  "avoid_when": "Avoid without real clips for every tile, and do not hide needed information in the hover state.",
+  "purpose": "Keeps the service overview calm and lets interest open a look at the real work.",
+  "anatomy": "Head row with title and filled button. Four tiles: rounded art area with a drawn icon in the centre, a hidden video on top, a small go button in the corner, and name with price line below.",
+  "layout": "Grid of 4 columns of 282px, gap 24px, in 1200px. Tile 279px high in the measured state. Section padding-bottom 128px.",
+  "typography_color": "Title 49.6px/53.6px weight 500 #0c2340. Tile name about 18px weight 500 #0c2340, price 15px #46566b. Art area #f3f6f9 or #eaf5fc, icon lines #094e8f with aqua accents.",
+  "spacing": "Art radius 20px. Hover shadow 0 30px 50px -32px rgba(6,47,87,0.55). Button 194x52px, radius 999px.",
+  "motion": "Art area lifts and gains a shadow over 0.6s cubic-bezier(0.16,1,0.3,1). Icon parts have small loops while hovered: bubbles 1.8s, steam 1.6s, sway 2.2s, twinkle 1.4s, folding 2s. Tiles enter with a 34px rise.",
+  "hover": "Video opens with clip-path from a small circle to circle(75%) and scales to 1; the icon fades to 0 and shrinks to 0.7; art area moves up 6px; the go button fades in to its place.",
+  "responsive": "At 390px one column of 350px, 1839px high in total. On touch show the icon with its loop and no video, or play the clip when the tile is centred.",
+  "implementation": "Video has preload=\"none\" and a poster; call play on pointerenter or focus and pause with a short delay on leave. Animate clip-path on the media wrapper, not on the video. Icons are inline SVG with classes on the moving parts, so CSS can run them. In the capture the tiles had no content because their data came from an API that did not answer; render names and prices on the server.",
+  "libraries": [],
+  "customize": "Icons, clips and tile count are free. Keep the reveal origin equal to the icon position.",
+  "a11y_perf": "The tile is one link with name and price in text. Clips are muted, under 1 MB, decorative. Do not load all clips at start. Under reduced motion show only the lift or a border change.",
+  "prompt": "Build a service overview. Head row: 49.6px medium title [services title] and an amber pill [See every price]. Below, a grid of four link tiles, 282px wide, 24px gap. Tile: an art area with radius 20px on pale tint, a two-colour line icon in the centre; on top of it a muted clip of [the service] hidden by clip-path circle(0 at 50% 50%); a small round arrow button in the corner, invisible at rest; below, the [service name] at 18px and [from price] at 15px grey. On hover or focus: the art area lifts 6px with a long soft shadow, the clip opens to circle(75%) in 0.6s with cubic-bezier(0.16, 1, 0.3, 1) while scaling to 1, the icon fades and shrinks to 0.7, the arrow fades in. Moving parts of the icon loop only while hovered. Load the clip on first hover, play on enter, pause on leave. Render names and prices on the server. At 390px one column, icon only, no clip on touch. Under reduced motion no clip and no loops, only a border change.",
+  "checks": [
+   "Name and price are visible without hover",
+   "No video is requested before the first hover or focus",
+   "Keyboard focus triggers the same reveal",
+   "Tiles still show names if the price data is late"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "text-audience-sentence-with-underlined-links",
+  "name": "Audience list written as one large sentence with thick underlined links",
+  "category": "service-list",
+  "styles": [
+   "minimal",
+   "editorial"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "underline-grow"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "naming six to ten industries or audiences",
+   "replacing a grid of industry cards"
+  ],
+  "avoid_when": "Avoid when each audience needs its own explanation or picture.",
+  "purpose": "Says who the product is for in one readable sentence, and each name leads to its page.",
+  "anatomy": "A pale rounded panel with one large sentence. Eight audience names inside it are links with a thick accent underline; the words between them are plain ink. A hidden or small heading names the section.",
+  "layout": "Section 1440 by 467px. Panel 1360px wide and about 410px high; the sentence runs over four lines.",
+  "typography_color": "Switzer 57.76px/69.31px weight 500, tracking -2.31px, #241e20 on #f4f4f2. Underline #f2d32e, about 5px thick.",
+  "spacing": "Panel radius about 36px, padding about 66px. Section padding 0 0 57.6px.",
+  "motion": "The underline is a background whose size changes in 220ms cubic-bezier(0.22, 1, 0.36, 1).",
+  "hover": "The transition on background-size was measured, but no after-hover value was captured. A good result is an underline that grows to a full highlight behind the word.",
+  "responsive": "At 390px the section is 382px high; the sentence shrinks to about 26px so that it stays under ten lines.",
+  "implementation": "Draw the underline as a linear-gradient background with box-decoration-break: clone, so it follows wrapped links. On hover raise background-size from about 8 to 100 percent.",
+  "libraries": [],
+  "customize": "Change the names and accent. Keep one sentence and at most ten links.",
+  "a11y_perf": "The links have real underlines, so they do not depend on colour. Give enough line height for touch, and put the audience name alone in the link.",
+  "prompt": "Build a \"who it is for\" section as one sentence. Use a panel, 1360px wide, #f4f4f2, radius 36px, about 66px padding. Inside set a single sentence at 58px with a line height of 1.2, weight 500, tracking -0.04em, colour #241e20, that begins with \"Built for\" and lists six to ten audiences, separated by commas, and ends with what they have in common. Every audience name is a link to its page. Links keep the ink colour and carry an accent underline, #f2d32e, about 5px thick, drawn as a linear-gradient background at the bottom of the text with box-decoration-break set to clone, so that it is right when a name wraps over two lines. On hover and on focus the background grows from the bottom to the full height of the word in 220ms with cubic-bezier(0.22, 1, 0.36, 1), like a marker; the text stays ink. Focus also shows a 2px outline. Add a small heading for the section that is visible or available to screen readers. At 390px use 24px padding, a text size of about 26px with a line height of 1.45, so that links are easy to tap. There are no icons, cards or motion on load. Under reduced motion the highlight appears at once.",
+  "checks": [
+   "Every audience name is a link",
+   "The underline is right when a link wraps",
+   "Ink on the highlight stays readable",
+   "At 390px the sentence fits without overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ }
+]

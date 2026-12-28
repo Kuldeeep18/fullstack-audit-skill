@@ -1,0 +1,1594 @@
+[
+ {
+  "id": "ink-wipe-stage-background-change",
+  "name": "Full-width ink layers that wipe in to recolour a pinned stage",
+  "category": "scroll-story",
+  "styles": [
+   "bold-color",
+   "editorial"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "slide",
+   "color-shift",
+   "pinned-scroll"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "general",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "saas-landing"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "pinned scenes where each step has its own brand colour",
+   "product range or chapter intros",
+   "annual report chapters"
+  ],
+  "avoid_when": "Avoid for more than five colours, for quick successive steps, or behind long body text that must stay readable while the wipe passes.",
+  "purpose": "Changes the whole mood of a pinned scene with a printing metaphor: a new ink is rolled over the sheet. It is clearer than a slow colour fade, because the edge shows that a new step has begun.",
+  "anatomy": "A sticky stage with a base ground, then one absolutely placed layer per colour, stacked in order, then content on top. Each layer is a plain rectangle with the paper grain on it. Text colours are set per step by a class on the content panel.",
+  "layout": "Layers cover the full stage, 1440px by 900px at desktop. Four layers over a black base give five grounds.",
+  "typography_color": "Grounds in order: base #121212, then #00f2fd, #ff1f8e, #ffe600, #eae9e4. Text #f2f1ec on the base and #121212 on every ink. Secondary text is a dark tint of each ink: #0e3437 on cyan, #2a0718 on magenta, #2f2a00 on yellow, #34332f on paper.",
+  "spacing": "No gaps, radius 0, no shadow. The grain image sits on each layer so flat colour never looks digital.",
+  "motion": "Each layer moves from translateX(-1440px), that is -100% of the stage, with opacity 0 to translateX(0) with opacity 1 when its step begins, and returns when scrolling back. Values are written inline by script; a duration near 600ms with cubic-bezier(0.7, 0, 0.2, 1), the easing used for other ink fills in the set, fits.",
+  "hover": "No hover change measured.",
+  "responsive": "Same behaviour at 390px with layers sized in percent; the sticky stage is 844px high there.",
+  "implementation": "Trigger, do not scrub: a tween on stage change avoids a half-coloured scene when the visitor stops between steps. Translate with xPercent -100 to 0. Because layers stack, only the new one needs to move when going forward, and only the top one when going back. Change the text colour at about the middle of the wipe. If the canvas in front is transparent, the colour shows behind the 3D scene without touching the WebGL clear colour.",
+  "libraries": [
+   {
+    "name": "gsap ScrollTrigger",
+    "why": "fires the step changes and reverses them on scroll back; an IntersectionObserver with step sentinels also works"
+   }
+  ],
+  "customize": "Safe: colours, order, direction (all layers must use the same one). Keep hard edges and flat colour. Keep dark secondary text as a tint of the ground, not a neutral grey.",
+  "a11y_perf": "Test contrast on every ground, including the moment when text crosses the wipe edge. Large flashes of saturated colour can be unpleasant, so keep one change per 800px of scroll. Under reduced motion swap the colour without movement. Animate transform only.",
+  "prompt": "Build a colour-change system for a pinned full-screen stage with five steps. The stage is sticky, 100vw by 100vh, with overflow hidden. The base ground is #121212. Above it stack four absolutely placed full-size layers in this order: cyan #00f2fd, magenta #ff1f8e, yellow #ffe600, paper #eae9e4; each carries the same faint grain tile. All layers start at translateX(-100%) with opacity 0. When scroll enters step two, move the cyan layer to translateX(0) and opacity 1 in about 600ms with cubic-bezier(0.7, 0, 0.2, 1); steps three to five do the same with the next layers; scrolling back reverses only the top layer. Run each wipe as a triggered tween, not tied to scroll position, so the scene never rests half coloured. Content sits above the layers and takes its colours from the step: headings #f2f1ec on black and #121212 on the four inks; secondary text #d3d2cc on black, #0e3437 on cyan, #2a0718 on magenta, #2f2a00 on yellow and #34332f on paper. Change the text colour halfway through the wipe. Leave at least 800px of scroll per step. The same rules apply at 390px. With reduced motion, replace the slide with an instant colour change. Edges stay hard: no gradients, no blur and no rounded corners.",
+  "checks": [
+   "Stopping between two steps never leaves a half-covered stage",
+   "Scrolling back restores the previous colour in reverse order",
+   "Heading and secondary text pass 4.5:1 contrast on all five grounds",
+   "With reduced motion colours change without a slide"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ],
+  "recipe": "scroll-story.html"
+ },
+ {
+  "id": "line-end-circle-expands-to-next-section-year-roll",
+  "name": "Line tip that grows into a light circle and becomes the next section",
+  "category": "scroll-story",
+  "styles": [
+   "minimal",
+   "immersive",
+   "dark",
+   "light"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "clip-reveal",
+   "count-up",
+   "scale"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "agency",
+   "general",
+   "saas"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "switch from a dark history part to a light present part",
+   "chapter change in a long story page"
+  ],
+  "avoid_when": "Avoid more than once per page, or where the next section must be reached fast.",
+  "purpose": "Joins two sections in one continuous move, so the change from past to present is felt and not only read.",
+  "anatomy": "Dark pinned stage with the end of a vertical line in the centre and a small light circle with a half-filled icon at its tip. The circle grows until it fills the screen. On the light ground a very large year rolls up from the first to the current year, with a small label under it. The next section starts on the same light colour.",
+  "layout": "Sticky 1440x900px frame in a track of about 1710px (6798 to 8508px), so about 810px of pinned scroll. The circle starts at about 26px in the centre, 50% across and about half way down.",
+  "typography_color": "Year in Mona Sans about 180px w700 #0b0f15. Label Inter 11.2px/15.68px w550 0.672px uppercase #5f6570. Stage #0b0f15, circle #f2f0ea.",
+  "spacing": "The label sits about 40px under the year. Nothing else is on the stage.",
+  "motion": "Circle radius follows scroll from about 13px to more than the screen diagonal. The digits roll upward from the start year to the current year after the circle covers the text area; digit columns use 1.7s cubic-bezier(0.2, 0.9, 0.1, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the frame is 844px high. In the capture the circle grew from the left side because the line sits there on phones; both origins work because the radius uses the farthest corner.",
+  "implementation": "Place the next colour as a full layer with clip-path: circle(var(--r) at x y) and drive --r from progress. A clip-path keeps edges sharp, while a scaled small circle gets blurred. Compute the end radius from the farthest corner. Set the next section background to the same colour. Start the year roll from a progress threshold and not from time.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "pin and scrub in one timeline; plain sticky with one handler also works"
+   }
+  ],
+  "customize": "Shape, colours, year range and track length (600 to 1000px of scroll). Keep one shape and equal colours at the join.",
+  "a11y_perf": "Give the year real text with the final value only. Under reduced motion drop the pin and use a plain colour change. Animate one clip-path layer and nothing else at the same time.",
+  "prompt": "Create a pinned transition between a dark and a light section. Use a track of about 1700px with a sticky stage of 100svh. The stage is #0b0f15. A 1px vertical accent line comes from the section above and ends in the centre at a small light circle of about 26px with a simple icon. As the user scrolls, reveal a full-screen layer in #f2f0ea with clip-path: circle(var(--r) at 50% 50%). Drive --r from 13px to the distance of the farthest corner, linear with scroll progress, finished at 60% of the track. Once the light layer covers the centre, show a very large year, about 180px, weight 700, #0b0f15, tabular figures. Its digits roll from the first year to the current year over 1.7s cubic-bezier(.2,.9,.1,1). Under it put one 11px uppercase label in #5f6570. The section that follows has exactly the same background, so no edge is visible. At 390px keep the same scene at full height; the origin may move to the line position at the left. Scrolling back reverses the circle. Under reduced motion remove the pin, show the final year on the light ground and use a plain edge between sections.",
+  "checks": [
+   "No colour edge is visible where the pinned stage ends",
+   "The circle covers all four corners at 390px and 1440px",
+   "Screen readers get only the final year",
+   "Reduced motion has no pinned scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "pinned-print-output-scene-progress-checklist",
+  "name": "Pinned WebGL output scene with a self-ticking format checklist",
+  "category": "scroll-story",
+  "styles": [
+   "immersive",
+   "editorial",
+   "light"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "slide",
+   "shader",
+   "scale"
+  ],
+  "tech": [
+   "threejs",
+   "webgl",
+   "scrolltrigger",
+   "css"
+  ],
+  "industries": [
+   "events",
+   "manufacturing",
+   "fashion-retail",
+   "saas"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "saas-landing"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "show what a device or service produces, one format at a time",
+   "explain three plan levels or file formats with one continuous scene",
+   "replace three feature sections with one pinned scene"
+  ],
+  "avoid_when": "Avoid when the outputs look alike, or when the page already has another pinned scene right before it without a normal section between them.",
+  "purpose": "Shows the result of the product being made while a short checklist counts the formats, so the visitor knows how much is left and never feels stuck in the pin.",
+  "anatomy": "Sticky stage. Left column: condensed title, serif paragraph, then three checklist rows and a small italic note. Each row: outline icon of the format, bold label, one line of text, a check mark at the right end, and a bottom rule that doubles as a progress bar. Right: one canvas with a small printer at the bottom centre and the finished prints collecting around it. Figure caption with a rule at bottom right.",
+  "layout": "Section 2520px tall with a 900px sticky stage, so 1620px of scroll for three formats, about 540px each. Left block is one 470px column with 22px gaps (title 76px, paragraph 132px, list 202px, note 38px high), vertically centred. Canvas 864px by 900px on the right. Caption about 560px wide.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Paragraph: Source Serif 4 24px/33.12px weight 420 #34332f. Row label: Libre Franklin 15px bold #121212, text 15px #5c5b56. Note: Source Serif 4 italic 13px/18.85px #5c5b56. Ground #eae9e4, active fill #00f2fd.",
+  "spacing": "Rows about 67px high with 1px #121212 rules; a finished row keeps a rule of about 3px. Icon 24px wide at the left edge, text starts about 48px in. No card, no shadow on the list.",
+  "motion": "Scroll drives everything. The active row rule fills by scaleX from 0 to 1 in cyan (#00f2fd), its icon turns solid cyan (background 220ms), and at the end a check mark goes from opacity 0 and scale 0.6 to 1 in 200ms, cubic-bezier(0.16, 1, 0.3, 1). In the canvas each print leaves the slot, turns and lands beside the others. At each exposure the whole stage is washed with near-white like a camera flash, and prints appear first as coarse cyan, magenta and yellow dots, then sharpen.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the pin stays, title 44.8px/40.3px, a single 354px column with 14px gaps: text and list on top, canvas in the lower half of the same screen. Section height is 2363px.",
+  "implementation": "Use one ScrollTrigger progress value for the list and the scene, so they never drift. Split it into thirds and compute per-row progress with clamp; write it to a CSS custom property for the scaleX fill. In WebGL animate prints along short curves with keyed position and rotation, textures drawn once on 2D canvases. The flash is a full-stage element with opacity keyed to about 80% at the start of each third; keep it short. Render only when progress changes.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "places flat prints and a small printer in one lit scene with a halftone material"
+   },
+   {
+    "name": "gsap ScrollTrigger",
+    "why": "pins the stage and gives one progress value for list and canvas"
+   }
+  ],
+  "customize": "Safe: number of rows from two to four, icons, print artwork, printer model. Keep the rule as the progress bar and one source of progress; a separate progress widget would add noise.",
+  "a11y_perf": "A full-screen white flash is a risk for photosensitive visitors: keep it below three per second, lower its strength, and remove it under reduced motion. The capture shows text fading to low contrast during the flash; keep the text column out of it. The list must read correctly without the canvas.",
+  "prompt": "Build a pinned scene that shows a product making three outputs. Section height 2520px, inner stage sticky, 100vh, ground #eae9e4 with faint grain. Left column 470px wide, vertically centred, 22px gaps: [title] condensed 84px/76px #121212, a serif paragraph 24px/33px #34332f, then three rows and a 13px italic note. Each row is about 67px high: a 24px outline icon of the format, a bold 15px label, a 15px grey #5c5b56 line, a check mark at the far right, and a 1px #121212 bottom rule. Right side: a WebGL canvas about 864px by 900px with a small white printer low in the centre. One scroll progress value drives both sides and is split into three equal parts of about 540px of scroll. During a part, the row rule fills with cyan #00f2fd by scaleX 0 to 1 and the icon becomes solid cyan; in the scene the matching [print] leaves the slot, turns a few degrees and lands beside the earlier ones, appearing first as coarse cyan, magenta and yellow dots and then sharp. When the part ends, the check mark appears from scale 0.6 and opacity 0 in 200ms with cubic-bezier(0.16, 1, 0.3, 1), and the rule stays 3px black. Scrolling back reverses all of it. At 390px keep the pin, use a 45px title, and place the canvas under the list. With reduced motion, remove the pin and flash and show all three outputs finished.",
+  "checks": [
+   "Row fill and print position match at every scroll position, forward and back",
+   "A finished row keeps its check mark until the visitor scrolls back into it",
+   "Text column keeps readable contrast through the whole scene",
+   "With reduced motion the three outputs are visible without a pin"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ],
+  "recipe": "scroll-story.html"
+ },
+ {
+  "id": "process-horizontal-cards-pinned-step-rail",
+  "name": "Pinned sideways process cards with live mini demos and a step rail",
+  "category": "scroll-story",
+  "styles": [
+   "dark",
+   "technical",
+   "immersive"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "slide",
+   "stagger",
+   "typewriter"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css",
+   "react",
+   "svg"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "service process with five to eight steps",
+   "onboarding story where each step has a visible result"
+  ],
+  "avoid_when": "Avoid when users must compare steps side by side, or on pages that already have two pinned scenes.",
+  "purpose": "Shows each step as a small working scene with a named result, and always shows how far the reader is.",
+  "anatomy": "Dark pinned stage. Top: label and heading at the left, sentence at the right. Middle: a row of tall cards. Each card has a demo window at the top, then a big step number with \"step n of 7\", title, two or three lines of text, a hairline, a small \"you get\" label and one bold result. The last card is a call to action. Bottom: a rail with seven diamond nodes, names and a progress line; nodes are buttons.",
+  "layout": "Track 3291px with a sticky 900px stage. Cards 446x548px with 20px gap; about three and a half are visible at 1440px. The active card sits left of centre. The demo area is about 45% of the card height.",
+  "typography_color": "Heading 53.28px/53.28px w700 -1.81px #eceae4. Step number about 43px w680 in #0aa2b5 when active, #343b46 when not. Title about 27px w680 #eceae4. Text about 14.5px #9aa1ab. Labels Inter 11.2px w550 uppercase. Card #121822 on stage #0b0f15.",
+  "spacing": "Card radius 22px, inset 0 0 0 1px rgba(236,234,228,0.1), top highlight gradient of white 3% to transparent at 40%. Card text padding about 24px.",
+  "motion": "Vertical scroll moves the row to the left with no fixed duration. The active card goes from opacity 0.55 to 1 over 0.6s cubic-bezier(0.16, 1, 0.3, 1) and its demo plays once: chat bubbles rise 8px (0.6s), a pointer glides in from 150px right (1.6s, cubic-bezier(0.65, 0, 0.35, 1)) and clicks, wireframes fill with colour (0.7s), switches turn on, code lines are drawn with scaleX. Rail nodes fill and turn 45deg over 0.4s.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is still pinned (3192px high). One card of about 210 to 300px plus an edge of the next is visible and the rail stays at the bottom. The rail sits under the floating chat button there, so move one of them.",
+  "implementation": "Sticky stage in a tall track; translateX from 0 to -(rowWidth - viewport) by progress. Derive the active index from progress and set a class that starts the CSS demo; remove it when the card leaves so it can replay. Rail buttons scroll to the matching progress. The hard part is keyboard use: when a link in a hidden card gets focus, scroll the track to that card.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "handles pin, resize and progress for the sideways row"
+   }
+  ],
+  "customize": "Step count, demo content and accent. Keep one demo per card, the \"you get\" result line and the rail.",
+  "a11y_perf": "Use an ordered list and buttons with step names. Give a static horizontal scroll with snap points under reduced motion and show demos in their final state. Run only the active demo.",
+  "prompt": "Build a pinned process section on #0b0f15 with seven steps. Track height about 3300px, sticky stage 100svh. Top row in a 1320px shell: label and a 53px heading weight 700 in #eceae4 at the left, a grey sentence at the right. Middle: a row of cards 446x548px with 20px gap, moved left by vertical scroll progress. Card: fill #121822, radius 22px, inset 1px rgba(236,234,228,0.1) ring. The top 45% is a demo window; below come a 43px step number, \"step n of 7\" in small capitals, a 27px title, 14.5px text in #9aa1ab, a hairline, the label \"you get\" and one bold result. The active card has opacity 1 and an accent #0aa2b5 number, others 0.55, changed over 600ms cubic-bezier(.16,1,.3,1). When a card becomes active its demo plays once: chat bubbles rising 8px, a pointer that glides in and clicks, a wireframe that fills, switches that turn on. End with a card that holds a short offer and a button. Bottom: a rail with seven named diamond nodes and a progress line; nodes are buttons that scroll to their step. At 390px show one card and part of the next. Under reduced motion replace the pin with a native horizontal scroll with snap and final demo states.",
+  "checks": [
+   "The last card is fully visible before the pin ends",
+   "Rail buttons move to the right step",
+   "Only one demo runs at a time",
+   "Reduced motion gives a normal horizontal scroller",
+   "No floating button covers the rail at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-steps-sticky-visual-dot-rail",
+  "name": "Sticky step list and visual with a vertical dot rail",
+  "category": "scroll-story",
+  "styles": [
+   "light",
+   "corporate",
+   "technical"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle",
+   "swipe"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "crossfade",
+   "blur-in",
+   "height-expand"
+  ],
+  "tech": [
+   "css",
+   "intersection-observer",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "travel-logistics"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "three to five steps that each need a product picture",
+   "use cases that share one stage"
+  ],
+  "avoid_when": "Avoid with more than five steps or when readers need to compare steps side by side; the pinned distance becomes tiring.",
+  "purpose": "Explains a process one step at a time while the picture stays in view, so text and image never drift apart.",
+  "anatomy": "Centred heading block. Below it a left list where every step title is always visible, only the active one opens its text and bullets, and hairlines separate them. Right: one framed visual that changes with the step. Far right: a rail of dots, the active one stretched into a bar.",
+  "layout": "Both the step list and the visual are sticky at top 131px. List about 327 to 375px wide, visual about 418 to 478px wide, rail about 50px to its right. Section height 2712px for four steps and 1910px for five shorter ones, so each step gets roughly 380 to 680px of scroll.",
+  "typography_color": "Step label 14px/14px weight 600 uppercase #0036d9. Active title 24px weight 600 #051441. Inactive titles about 18px in washed blue-grey near #aab4ca. Text 14px weight 500 #40475b.",
+  "spacing": "Dots 10px, gap 12px, border 2px #0036d9; active dot 10x30px filled, radius 99px. Visual frame radius about 16px on #f1f1ff with a 1px #d4d8f3 border.",
+  "motion": "Scroll sets the active index. Visuals cross-fade with opacity, transform and filter over 620ms ease. Text colour changes over 240ms ease. The active dot changes height, radius and background over 240ms ease.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px pinning is dropped. Steps become a horizontal slider: text, then visual, then a centred row of dots with the active one wide. Section height falls to about 969 to 1026px.",
+  "implementation": "Give the section a height of steps x 60vh and pin an inner wrapper with position: sticky. Derive the index from scroll progress, or observe one invisible marker per step. Animate the open text with grid-template-rows 0fr to 1fr. The hard part is height: reserve space for the tallest open step so the list does not jump. Use scroll-snap for the phone slider.",
+  "libraries": [],
+  "customize": "Step count from 3 to 5, frame colour and rail side are free. Keep all titles visible; seeing what comes next is what keeps people scrolling.",
+  "a11y_perf": "Make dots and titles buttons that scroll to their step. Raise inactive titles to at least #6b7690, since #aab4ca on white is only 2.1:1. Under reduced motion switch visuals instantly. Lazy-load later images.",
+  "prompt": "Build a pinned step section. Centred heading 32px/38px weight 600 #051441 and a line of 14px text. Below, a wrapper with one 60vh scroll segment per step and an inner row pinned with position: sticky, top 131px. Left column 340px: every step shows a label (14px weight 600 uppercase #0036d9) and title; the active title is 24px weight 600 #051441 with its text open below at 14px/25px, inactive titles are 18px in #6b7690, hairlines between steps. Right column 440px: one framed visual, radius 16px, background #f1f1ff, 1px #d4d8f3 border, which cross-fades between images with opacity, an 8px rise and a slight blur over 620ms ease. At the far right a vertical rail of 10px outlined dots, 12px gap; the active dot becomes a filled 10x30px bar over 240ms. Scroll position sets the active step; clicking a title or dot scrolls to that step. Open text by animating grid-template-rows, and reserve the height of the tallest step so nothing jumps. At 390px remove pinning and show a swipeable slider with scroll-snap: text, visual, then a centred dot row with the active dot wide. Under reduced motion switch without fades.",
+  "checks": [
+   "Exactly one step is open at any scroll position",
+   "List and visual stay 131px from the top while pinned",
+   "Clicking the last dot lands on the last step",
+   "At 390px steps swipe sideways and the page itself does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/ai-voice-bot",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-chapters-with-progress-tabs-and-object",
+  "name": "Pinned five-chapter service tour with progress tabs and a 3D object",
+  "category": "scroll-story",
+  "styles": [
+   "light",
+   "technical",
+   "immersive"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle",
+   "tabs"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "crossfade",
+   "blur-in",
+   "camera-move",
+   "stagger"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "threejs",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp",
+   "ai"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "explaining four to six services in one screen",
+   "product tour that needs text, visual and proof together"
+  ],
+  "avoid_when": "Avoid when each chapter needs more than about 60 words or its own page of detail; link out instead.",
+  "purpose": "Presents every service at the same level, shows how far along the reader is, and pairs each one with a matching highlighted part and a small product picture.",
+  "anatomy": "Left column: section label, fixed title, five progress tabs, then one chapter (pill number and label, title, paragraph, three bullets, tag row, rule, big metric, link). Right: exploded object with tag labels; bottom right: a small mock window for the current chapter.",
+  "layout": "Sticky 1440x900px. Text column 531px wide in five of twelve columns; tabs row 30px high; chapter area 457px high. Mock window about 320px wide at the bottom right. The track is 3780px tall (y 5220 to 9000), so about 2880px are pinned scroll: 576px, or 0.64 of a 900px viewport, per chapter.",
+  "typography_color": "Section title 50.4px/50.4px w700 -1.71px #0b0f15. Chapter title about 40px w700. Tabs and labels Inter 11.2px uppercase #5f6570, active #0b0f15 with teal bar. Metric about 46px bold. Links about 15px w600.",
+  "spacing": "Tabs are separated by about 12px and carry a 2px bar on top. Tags 26px high, radius 4px, 1px outline. Mock window radius about 12px with the float shadow.",
+  "motion": "The bar above each tab fills with scroll. Chapters crossfade over 700ms cubic-bezier(0.16,1,0.3,1) with blur 6px to 0; old and new share one grid cell. The matching block turns solid while the others fade to a paler tint; the outline draws as the scene starts. The mock window loops its own 7s animation.",
+  "hover": "Chapter link draws a 1px underline over 500ms and its arrow moves a few px right.",
+  "responsive": "Under 1024px the desktop scene is hidden. At 390px a card about 350px wide sits over the lower half of a sticky stage with the title, a five-part bar, a 05 / 05 counter and the chapter; the object is assembled above it. Track is 3038px.",
+  "implementation": "Map progress to index = floor(p*5) and local progress. Keep all chapters in the DOM in one grid cell and toggle an is-on class; tabs scroll to the start of their range. Send index to the 3D scene to tint blocks. The hard part is text height: use the tallest chapter as the cell size so the metric row does not jump.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "pin and progress"
+   },
+   {
+    "name": "Three.js",
+    "why": "tints and moves the parts of the object; an SVG version also works"
+   }
+  ],
+  "customize": "Four to six chapters, colours, mock windows. Keep the fixed title and the shared chapter cell.",
+  "a11y_perf": "Inactive chapters need inert or visibility hidden. Tabs must be buttons that move the scroll position. Provide the plain stacked list for reduced motion; the source page hides the pinned version in that case.",
+  "prompt": "Build a pinned service tour. The wrapper is 100svh plus about 64svh per chapter, with a sticky 100svh scene on paper #f2f0ea. The left column is 531px wide: numbered label, a fixed 50px/50px title, then five tabs, each an 11px uppercase label under a 2px bar that fills with teal #0aa2b5 as its chapter scrolls. Under them one grid cell holds all chapters on top of each other: pill number, 40px title, 16px paragraph, three bullets with teal dots, a row of 26px high tags, a rule, a 46px metric with a small label, and a text link on the right. Changing chapter crossfades over 700ms with blur 6px to 0. On the right show an object made of five parts with small tag labels; the current part is solid, the rest pale. In the bottom right corner place a 320px wide mock window for the current chapter. Clicking a tab scrolls to its range. Below 1024px show the object above a white card with a segmented bar and counter. With reduced motion, list the chapters normally without pinning.",
+  "checks": [
+   "The metric row stays at the same height for all chapters",
+   "Tabs reflect scroll position in both directions",
+   "Clicking a tab lands on that chapter",
+   "Hidden chapters cannot receive keyboard focus",
+   "Phone version shows the counter and one chapter at a time"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-checklist-places-stickers-on-3d-sheet",
+  "name": "Checklist that adds coloured labels to a tilted 3D sheet",
+  "category": "scroll-story",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "click-toggle"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "tilt-3d",
+   "scale",
+   "color-shift"
+  ],
+  "tech": [
+   "css-3d",
+   "js-vanilla",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "five to seven safeguards, defaults or rules",
+   "features that belong to places on one document"
+  ],
+  "avoid_when": "Avoid if the rules cannot be shown as marks on one object.",
+  "purpose": "Links each rule to the place where it acts, so a dull list becomes concrete.",
+  "anatomy": "White field with faint contour lines. Left: heading, short text with a link, and six rows, each with a small vertical colour bar; the active row opens one explanatory line. Right: a thick tilted white document with sender, time, title and text lines. Each rule flies in as a big coloured label with a pointer, then shrinks to its slot. Empty slots are hatched outlines.",
+  "layout": "Section 1440 by 2400px with a sticky screen. List column 536px, rows 47px. Sheet about 560 by 450px at the right.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Row about 21px weight 600, note 16px. Labels in the six hues with ink or white text. Page #fbfbfd.",
+  "spacing": "Row padding-left 24.8px, bar about 6px wide. Labels radius 999px with a darker lower edge like a thick chip. Sheet radius about 22px with a visible side edge.",
+  "motion": "Scroll steps the active row. Row colour changes in 140ms, bars and notes in 160ms, labels move in 260ms cubic-bezier(0.6, 0, 0.2, 1). At the end the sheet turns to face the viewer and a stripe of all hues runs along its foot.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the list becomes a row of six bars, 54px each with 5px gaps, that acts as a progress line; section 2344px high.",
+  "implementation": "Map scroll progress to an index. Give each label two states with transforms, large at centre and small in its slot, both inside one preserve-3d parent. Rows are buttons that scroll to their step.",
+  "libraries": [],
+  "customize": "Change the document and rules. Keep one hue per rule in list, slot and label.",
+  "a11y_perf": "Notes must be readable without scrolling through: open them all for reduced motion. Rows as buttons need aria-current. Do not rely on the hue only.",
+  "prompt": "Build a pinned safeguards section, 2400px high, with a sticky viewport on #fbfbfd and faint contour lines. Left column, 536px: a 61px heading, a 20px text and a list of six rules. Each row is 47px high, 21px weight 600, with a 6px vertical bar at the left in its own hue; bars of rules not reached are hatched. The active row is ink, the others grey, and it shows one 16px explanation. Right: a white document about 560 by 450px, radius 22px, tilted in 3D with a visible side edge and a soft shadow. It shows a sender, a title and grey text lines, plus six hatched empty slots. When a rule becomes active, its label appears large over the sheet, with a cursor if the rule is about a click, then shrinks into its slot in 260ms with cubic-bezier(0.6, 0, 0.2, 1). Labels are pills in the hue of the rule with a darker lower edge. Divide the scroll into six equal steps; clicking a row scrolls to its step. At the end the sheet turns to the front and a seven-colour stripe closes its foot. At 390px show the sheet on top, a six-part colour progress line under it and only the active rule as text.",
+  "checks": [
+   "Each row and its label share a hue",
+   "All six labels are in place at the end",
+   "Rows can be clicked to jump",
+   "Reduced motion shows all notes and labels"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-colour-sheets-stack-as-file-tabs",
+  "name": "Full-width colour sheets that stack and leave labelled tabs",
+  "category": "scroll-story",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "flip-3d",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "css-3d"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "five to seven products or services of equal weight",
+   "replacing alternating feature rows"
+  ],
+  "avoid_when": "Avoid with more than seven sheets: the tabs would cover the screen. Check short laptop screens.",
+  "purpose": "Keeps every finished topic visible as a tab, so the reader sees the set grow.",
+  "anatomy": "Heading, then one full-width sheet per product in its own hue. Each sheet has a tab strip with name left and short description right, then title, two lines and a white pill button at left, and one oversized paper-like illustration at right. Later sheets cover earlier ones up to the tab strip. Each sheet has a faint line pattern that fits its topic.",
+  "layout": "Sheets 1440px wide, sticky at top 86.7, 138.7, 189.7, 240.7px and so on, one tab of about 51px each. Heights fall from 814px to 660px. Text column 441.5px starting 60px from the left.",
+  "typography_color": "Tab name about 26px weight 600, description 15px. Title 47.84px/48.80px weight 600, tracking -1.91px. Text 20px/31px. Ink #12142b on red, green, orange, pink and cyan; white on blue only.",
+  "spacing": "Radius 22px 22px 0 0. Tab padding 0 60px. Button 52px high, padding 0 25.6px. Text rows 16px apart.",
+  "motion": "Stacking is position sticky. Illustrations move: a card fan 620ms cubic-bezier(0.5, 0, 0.3, 1.25), envelopes 460ms cubic-bezier(0.34, 1.35, 0.5, 1), tickets flip on their X axis in 460ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it still stacks with narrower tabs (about 38px); sheets are 764 to 654px high, title 28px/28.56px, illustration below the text.",
+  "implementation": "Set each top value from an index: header offset plus index times tab height. Reduce sheet height by the same amount, so the last one fits. Give the wrapper enough end space so the whole stack leaves together. A sticky list of links behind the tabs makes them clickable.",
+  "libraries": [],
+  "customize": "Change hues, order and art. Keep text and button in the same place on each sheet and the tab height equal.",
+  "a11y_perf": "Sticky covers can hide focused links; scroll the sheet into view on focus. On viewports under about 700px high, turn stacking off.",
+  "prompt": "Build a stack of six full-width sheets, one per product, that pile up on scroll. Every sheet uses its own flat hue: red #fc3711, green #4cd527, blue #0063fd, orange #ff7a1a, pink #fd42ab, cyan #04b4da, with top corners of 22px. The top 51px is a tab: name at 26px weight 600 on the left, a 15px description on the right, 60px side padding. Under it, a 442px text column holds a two-line 48px title with -0.04em tracking, a 20px sentence and a 52px white pill button; at the right sits one large paper-style illustration that shows the product at work. Use position sticky: the first sheet stops 87px from the top and each next one 51px lower, so finished sheets stay visible as tabs. Shorten each sheet by the same step, from about 814px down to 660px. Add a faint line pattern to every sheet in a darker tone of its hue. Text is ink #12142b on all hues except blue, where it is white. The tabs are links that scroll to their sheet. At 390px keep the stack with 38px tabs, 28px titles and the art below the text. On screens lower than 700px, disable sticky.",
+  "checks": [
+   "After the last sheet all six tabs are visible",
+   "Tabs scroll to their sheet",
+   "Focused buttons are never hidden behind a sheet",
+   "On short screens the sheets scroll normally"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-diagonal-page-turn-to-next-section",
+  "name": "Hero that turns over like a page along a 45 degree fold as you scroll",
+  "category": "scroll-story",
+  "styles": [
+   "light",
+   "editorial",
+   "handcrafted"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "rotate"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "brand with a photo album, catalogue or printed matter idea",
+   "one strong handover from the hero to the stock list"
+  ],
+  "avoid_when": "Avoid when the first section holds a form or text that people still read while they scroll; the fold cuts it diagonally.",
+  "purpose": "Turns the first scroll into the gesture of turning a page, so the item list feels like the next page of an album.",
+  "anatomy": "Two full-screen layers are pinned at the same place. The hero is on top, the next section lies under it. A fold line at 45 degrees travels across the hero. Behind the line the hero is cut away and the next section shows; along the line lies the back of the page as a plain beige flap. Two empty blocks after the layers give the scroll distance for the turn and for a short hold.",
+  "layout": "Both layers 1440 x 828px, sticky at top 72px; hero z-index 2, next section auto. The turn takes 704px of scroll (85% of the layer), then 538px (65%) holds the finished section before the page moves on.",
+  "typography_color": "The effect carries no text of its own. Page back #e6ded2, page under it #f3f0ea with #2b2420 text, so the flap is only one step darker than the paper.",
+  "spacing": "No padding, radius or border on the layers. Keep a header strip of 72px (64px on phones) above the pinned area.",
+  "motion": "Scrubbed by scroll, no fixed duration. A wrapper rotated 45 degrees with overflow hidden moves along its own axis by about 1567px in total; the page inside is rotated back by -45 degrees and moved by the opposite amount, so the hero content does not move. The flap is a mirrored panel whose horizontal scale goes from -1 to about -0.57. The text of the next section rises 24px and fades in during the last part of the turn, and its tiles pop from scale 0.86.",
+  "hover": "No hover change measured.",
+  "responsive": "The turn also exists at 390px: layers of 780px, 663px of scroll for the turn and 507px for the hold.",
+  "implementation": "Rotate a clipping parent by 45deg, rotate its child by -45deg, and drive one progress value: parent translate(+p) and child translate(-p) cancel out, so only the cut line moves. Draw the flap as a separate element that is mirrored on the fold line. Set all three transforms from one ScrollTrigger with scrub, or from a CSS scroll timeline. The hard part is to make the clipping box large enough: its side must be at least the diagonal of the screen.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "one scrubbed progress value for three linked transforms; detected on the source and matches the inline styles"
+   }
+  ],
+  "customize": "Change flap colour, fold angle and scroll distance. Keep the counter-movement exact and the flap in a tint of the page colour, otherwise the paper illusion breaks.",
+  "a11y_perf": "Animate transforms only and add will-change just for the turn. Hidden links in the covered layer must not take focus before they are visible. Under reduced motion remove the pinning and stack both sections normally.",
+  "prompt": "Build a scroll transition in which the hero turns over like a paper page and reveals the next section. Pin two full-screen layers in the same place under a 72px header: the hero with z-index 2 and the next section below it. Put the hero inside a clipping wrapper that is rotated 45deg and larger than the screen diagonal; rotate the hero inside it by -45deg so it looks normal. Drive one progress value from scroll over 85% of the layer height: move the wrapper along its rotated axis and move the inner hero by the exact opposite amount, so the picture stays still while a diagonal cut line crosses it from the bottom right corner to the top left. On the cut line place a mirrored flap in #e6ded2, one step darker than the #f3f0ea page, whose horizontal scale goes from -1 to about -0.57. In the last third of the turn let the text of the next section rise 24px and fade in. Then hold the finished section for another 65% of the layer height before normal scrolling continues. Use transforms only. At 390px keep the effect with a 64px header and layers of the remaining height. With reduced motion remove the pinning and show both sections one after the other. Links in the covered layer stay out of the tab order until the turn is finished.",
+  "checks": [
+   "Hero content does not shift while the cut line moves",
+   "The effect runs backwards when scrolling up",
+   "Covered links cannot be focused before the turn ends",
+   "Reduced motion shows two normal stacked sections"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-item-passes-named-gates-into-box",
+  "name": "Sideways walk where a letter passes four named gates and drops into a box",
+  "category": "scroll-story",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "rotate",
+   "scale"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp",
+   "infrastructure",
+   "government"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "checks, approvals or security steps in a fixed order",
+   "explaining technical records to lay people"
+  ],
+  "avoid_when": "Avoid if the checks run in parallel or their order does not matter.",
+  "purpose": "Gives abstract checks a place, a question and a stamp of success.",
+  "anatomy": "Green field with a hatched floor. The title at left and text with button at right stay on top. A letter card walks in the middle while four large gates move past; each lintel carries the short name and the question it asks. The gate front is in front of the letter and its back leg behind. After each gate a small tick label sticks to the letter. The end is a blue open box where the letter drops in.",
+  "layout": "Section 1440 by 2600px with a sticky screen. The scenery track moves 3315px to the left in two layers, front and back. Letter about 240 by 155px. Gates about 415px wide and 420px high.",
+  "typography_color": "Title 88.16px/87.28px weight 600, one line. Gate name about 48px weight 600 white, question 18px white, on #268313. Tick labels 14px weight 600 on #1a5e0c. Ground #4cd527, box #0063fd.",
+  "spacing": "Letter radius 19.2px. Labels radius 999px, stuck at angles of 4 to 8 degrees. Floor about 90px high with diagonal lines.",
+  "motion": "Layers move with scroll. Tick labels land from scale 2.4 to 1 with a turn. The letter tilts about 6 to 8 degrees and falls into the box at the end.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the title and text are stacked at the top, the letter is smaller and the walk is the same; section 2544px high.",
+  "implementation": "Two tracks with one transform each, the letter between them by z-index. Compute the pass point of each gate and toggle its label there. Clip the letter with the box front at the end.",
+  "libraries": [],
+  "customize": "Change gates, questions and goal. Keep each question in plain words.",
+  "a11y_perf": "Give the checks as a list in the DOM. White on #4cd527 fails; keep text on the dark green. Reduced motion: show gates as four cards.",
+  "prompt": "Build a pinned walk-through section, 2600px high, with a sticky viewport on a flat #4cd527 field with faint rings and a 90px hatched floor. Fixed at the top: an 88px one-line title, weight 600, at the left and a 20px text with a dark pill button at the right. In the middle of the floor stands a white letter card, 240 by 155px, radius 19px, with a dot, dark bars and grey lines. Four gates come from the right as the user scrolls. A gate is 415px wide and 420px high in dark green: a lintel with a 48px short name and an 18px question in white, a front leg drawn above the letter and a back leg drawn behind it, so that the letter really passes through. Move both layers together by about 3300px over the scroll. At the moment the letter leaves a gate, stick a small dark tick label with the gate name on its lower edge; it lands from 2.4 times its size with a small turn. After the fourth gate an open blue box arrives; the letter tilts 7 degrees and drops into it behind the front face, which carries the word for the goal. At 390px use a 42px title, a smaller letter and gates about 300px wide. Provide the four checks as a real list and use static cards for reduced motion.",
+  "checks": [
+   "The letter is behind the front leg and in front of the back leg",
+   "One tick label is added per gate",
+   "The letter ends inside the box",
+   "Reduced motion shows the four checks as cards"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-neon-line-drawing-becomes-real-product",
+  "name": "Neon line drawing of a product that becomes the real product as the dark room turns to daylight",
+  "category": "scroll-story",
+  "styles": [
+   "dark",
+   "immersive",
+   "illustration-led",
+   "bold-color"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "clip-reveal",
+   "rotate",
+   "fade"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "svg",
+   "nextjs",
+   "react",
+   "lenis"
+  ],
+  "industries": [
+   "footwear",
+   "fashion-retail",
+   "manufacturing",
+   "automotive"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "one hero product with a clear outline",
+   "brand whose logo or idea is a single line"
+  ],
+  "avoid_when": "Avoid when the drawing and the photo cannot be matched in angle and size; the swap then reads as two pictures.",
+  "purpose": "Moves the visitor from a mood picture to the real goods in one scroll, and introduces the line that runs through the rest of the page.",
+  "anatomy": "Stage one: near-black brown ground, glowing orange line that crosses the full width, two broken arcs that form a ring, and the outline of the product inside; headline at the lower left, short text and two pill buttons at the lower middle. Stage two: a light disc grows inside the ring and shows the photo cut-out in the same tilted position; the copy leaves. Stage three: the light fills the screen, the product turns to rest at the right in front of the arcs, and a new heading with two paragraphs stands at the left.",
+  "layout": "Section 2700px high at 1440 x 900px with a sticky stage of one viewport at top 0. Ring about 580px wide, centred at about 64 percent of the width and 40 percent of the height. Headline column about 660px, copy column about 430px starting at 64 percent.",
+  "typography_color": "Headline Julius Sans One 63.9px/67.8px 400, tracking 0.77px, #ffe9d3. Text Plus Jakarta Sans 17px/27.2px #ffd9b5. Second heading 58px/62.6px #1e1a16. Ground #260a02 with a #4d1704 glow, lines #ff7a00, day ground #fff8f1.",
+  "spacing": "Page margin 63px. Buttons 149 x 52px, padding 12px 26px, radius 999px, gap about 12px.",
+  "motion": "On load the glow flickers like a tube: opacity 0, 0.38, 0.08, 0.42 in 900ms. The headline is written from left to right with clip-path inset(-10% 100% -10% 0) to open in 1.1s cubic-bezier(0.6, 0, 0.2, 1); text fades in over 800ms. With scroll: the photo fades in at a turn of about 34deg and rotates back to rest, the second text rises 36px and fades in.",
+  "hover": "The yellow button goes from #ffc21e to #ffd866 and gains a 0 0 34px #ff7a00 glow at 55 percent. The outline button turns its line and text to #ffc21e. Both take 250ms.",
+  "responsive": "At 390px ring and product sit in the upper half and the copy below; headline 32px/34px; the whole section is 2532px high.",
+  "implementation": "Export the outline from the same photo so both match. Put photo, outline and disc in one coordinate system. Drive one timeline with scrub: disc clip-path circle from 0 to beyond the corners, outline opacity to 0, photo rotation 34deg to 0, copy swap. Build the glow from two or three stacked strokes with blur instead of a large filter.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "one scrubbed timeline must keep disc, product and copy in step; the source ships it"
+   }
+  ],
+  "customize": "Product, two line colours and texts are free. Keep the shared ring position, the same angle at the swap and one line that leaves the frame on both sides.",
+  "a11y_perf": "Keep the flicker to one short burst well below three flashes per second. Animate transform, opacity and clip-path only. Under reduced motion show the daylight stage as a normal section below a static neon hero.",
+  "prompt": "Build a pinned opening with three stages: section 300vh, stage sticky at top 0, 100vh. Stage 1: background #260a02 with a soft #4d1704 radial glow; an SVG line in #ff7a00, about 5px thick with a blurred copy as glow, crosses the full width as a loose wave and passes through a ring of two open arcs, about 580px wide, centred at 64 percent and 40 percent. Inside the ring stands the line drawing of [product], tilted 34 degrees. Lower left: headline in a thin wide capital face, 64px/68px, #ffe9d3; lower middle: 17px/27px text in #ffd9b5, a #ffc21e pill button (52px) and an outlined pill. On load flicker the glow once in 900ms, then write the headline from left to right by clip-path over 1.1s. Scroll 0 to 45 percent: a #fff8f1 disc grows inside the ring and reveals the photo cut-out of the same product at the same angle, while drawing and copy fade. 45 to 80 percent: the disc grows over the whole screen and the product turns to 0 degrees, resting right of centre before the arcs. 80 to 100 percent: a 58px/63px heading and two paragraphs in #1e1a16 rise 36px at the left. Scrub everything, reversible. At 390px put the ring in the upper half, copy below, headline 32px/34px. With reduced motion render two static sections.",
+  "checks": [
+   "Drawing and photo overlap exactly at the swap",
+   "Scrolling back restores the night stage",
+   "The flicker runs once",
+   "Reduced motion shows all texts without pinning"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-one-conversation-morphs-through-views",
+  "name": "Pinned tour where one conversation card morphs through four product views",
+  "category": "scroll-story",
+  "styles": [
+   "minimal",
+   "playful"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "morph",
+   "scale"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "walking through one record from arrival to follow-up",
+   "replacing four alternating screenshots"
+  ],
+  "avoid_when": "Avoid if the views do not share one object; without it the scenes feel random.",
+  "purpose": "Keeps one object on screen so the reader never loses the thread between features.",
+  "anatomy": "Pale blue stage with faint arcs. A small blue caption card stays at the lower left with a title and one line. On the stage: coloured mailbox pills send rows into a hatched list; one row grows into a large message card; a stage track with a round handle moves it from the first to the last status; a drafted answer slides out behind the card; at last a week strip marks the reminder day.",
+  "layout": "Section 1440 by 2600px, sticky 1440 by 900px stage. Grid of 381px and 895px columns with a 43px gap: caption 381 by 176px, stage 895 by 737px.",
+  "typography_color": "Caption title 33.6px/34.27px weight 600 white on #0063fd, text 16px/24.8px. Mailbox pill 24.4px weight 600. Message about 48px weight 600. Stage #e3ecff.",
+  "spacing": "Caption radius about 10px. Message card radius 24px. Pills 130 by 62px, radius 99px. Section top radius 43.2px, padding 43.2px 0 0.",
+  "motion": "Everything on the stage is moved by scroll: rows scale from 0.24 to 0.86, the message from 0.21 to 1 and then 0.85, the draft from 0.94 to 0.8. Captions change by transform and opacity in 560ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "A mailbox pill grows to about 1.05 and its counter disc appears.",
+  "responsive": "At 390px one column of 350px; the caption is at the bottom, 24px/24.48px title, pills in one row; section 2544px high.",
+  "implementation": "Write one timeline with four labelled parts and drive it by scroll progress. Position all parts absolutely in one stage unit, so the whole scene scales with the stage. Keep text real DOM text.",
+  "libraries": [
+   {
+    "name": "gsap",
+    "why": "Optional. One scrubbed timeline is easier to keep in step than hand-written ranges."
+   }
+  ],
+  "customize": "Change the record and views. Keep the caption in one fixed place.",
+  "a11y_perf": "Repeat the four captions as a list in the DOM. Reduced motion: four still panels. Test on low screens, because the caption can cover the stage.",
+  "prompt": "Build a pinned product tour, 2600px high with a sticky full-height stage on #e3ecff with thin arcs. A caption card stays at the lower left, 381px wide, blue #0063fd, radius 10px, with a two-line 34px white title and one 16px line; it changes four times, 560ms, cubic-bezier(0.23, 1, 0.32, 1). The stage, 895 by 737px, shows one conversation from start to end, driven by scroll. Part one: four coloured pills, 130 by 62px, stand at the sides; message rows fly out of them, growing from a quarter of their size, and fill five hatched slots of a list in time order. Part two: the row of one person grows into a large card with the question at 48px, and other rows leave. A hatched track with four named stages appears; a round handle slides from first to last and fills the track. Part three: a blue answer card slides out from behind, marked as drafted, then as sent. Part four: a strip of seven days appears; the handle lands on one day, which turns blue, and the card shows the reminder. Scrolling back reverses all of it. At 390px place the caption at the bottom, use a 350px stage and shorter moves. With reduced motion show four still panels, each with its caption.",
+  "checks": [
+   "The same person stays visible from part one to four",
+   "Captions match the part on screen",
+   "Scrolling back reverses the scene",
+   "Reduced motion gives four still panels"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-photo-masked-into-wordmark",
+  "name": "Pinned hero where a building photo rises through clouds and ends inside a wordmark",
+  "category": "scroll-story",
+  "styles": [
+   "photo-led",
+   "immersive",
+   "luxury"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "parallax",
+   "scale",
+   "clip-reveal"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react",
+   "nextjs",
+   "lenis",
+   "js-vanilla"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "brand-first property or hotel home page with one strong facade photo",
+   "launch page that must land the brand name without a separate logo splash"
+  ],
+  "avoid_when": "Avoid without a clean cut-out of the building and separate cloud layers, or when visitors come to search quickly; the scene takes about four screens of scrolling.",
+  "purpose": "Turns the first scroll into one shot: a greeting, then the building, then the brand name cut out of that same building.",
+  "anatomy": "Tall track with a sticky stage inside. Back to front: sky photo, small bird flocks, building cut-out, two side cloud banks, wordmark outline, wordmark-shaped window onto the building, front cloud bank, gradient into the page colour. Copy layer on top: headline, one lead line, one pill button, all centred.",
+  "layout": "Track 500svh, pulled up under the 68px header, with a -100svh bottom margin so the next section slides over the end. Stage is sticky at top 0, 100svh, min-height 34rem. Building: top 55svh, height 89vw, origin bottom. Left cloud 58.7vw by 24.9vw at top 27%; right cloud 48.8vw by 20.7vw at top 23%; both start 17.6vw outside the edge. Wordmark 72vw wide, centred.",
+  "typography_color": "Headline Montserrat 106.56px/104.43px, weight 700, tracking -4.8px, #0a0a0a. Lead 20.8px/31.2px weight 500, second sentence at 55% ink. Button 14px weight 600, #f7f6f2 on #0a0a0a. Stage fallback colour #d9e1e6; end gradient to #f7f6f2.",
+  "spacing": "Copy block: headline 104px, lead 31px and a 36px-high button stacked in the upper third. Button padding 0 16px, radius 100px. Front cloud 32.4vw high; closing gradient 16.1vw high.",
+  "motion": "All scrubbed by scroll position, no clock. Copy: scale 1 to 0.90, y 0 to 179px, opacity 1 to 0. Building: scale 1 to 1.30, y 0 to -510px, then its full view fades out and only the part inside the letters stays. Side clouds slide out by -126px and +105px. Front cloud rises from 327px to 2px. Wordmark outline and fill fade in between.",
+  "hover": "Only the button reacts: background #0a0a0a to #bc6f45 over 300ms and its arrow loops through. The scene has no hover change.",
+  "responsive": "Below 768px the track shortens to 350svh (2954px at 390x844), the building starts at 58svh, the front cloud grows to 120vw high, the side clouds move to 89.9vw and 99vw from the top, and the wordmark widens to 84vw. Headline becomes 44px/43.12px in two lines.",
+  "implementation": "Use one 0 to 1 progress value from the track and drive transforms from it with CSS scroll-driven animations (view-timeline on the track) and a small requestAnimationFrame fallback. The hard part is the hand-over: draw the building twice with identical transforms, one plain and one inside a container masked by the wordmark SVG, then fade the plain copy out so the masked copy appears to be what is left. Keep the mask fixed to the stage, not to the moving photo. Export sky, clouds and building as separate transparent AVIF or WebP files.",
+  "libraries": [
+   {
+    "name": "Lenis",
+    "why": "Optional; smooths wheel steps so the scrub does not jump. The site ships it."
+   }
+  ],
+  "customize": "Safe: sky, building, wordmark, copy, track length from 350 to 500svh. Keep the order copy out, building up, letters in, and keep the building identical in both layers; any offset breaks the illusion.",
+  "a11y_perf": "Put the headline and button in normal document order and make the scene images decorative. Preload only sky and building. Under reduced motion show a 100svh static hero with copy and building and drop the tall track. Animate transform and opacity only.",
+  "prompt": "Build a scroll-driven hero. Outer track 500svh with a sticky 100svh stage (min-height 34rem) and a -100svh bottom margin so the next section overlaps its end. Layers from back: sky photo, building cut-out anchored at top 55svh and 89vw tall with transform-origin bottom, a left cloud bank (58.7vw wide, top 27%) and a right one (48.8vw wide, top 23%) hanging 17.6vw off the edges, a front cloud bank 32.4vw tall, and a 16vw gradient into the page colour. On top, centred in the upper third: [headline] at 106px/0.98 weight 700, tracking -0.045em, one 20.8px lead, one black pill button. Scrub with scroll: copy scales to 0.9, drops 179px and fades; the building scales to 1.3 and rises 510px; side clouds slide out about 126px and 105px; the front cloud rises 327px into view. Midway a thin white outline of [wordmark], 72vw wide, fades in. Then hide the full building and keep an identically transformed copy masked by the wordmark, so the building stays only inside the letters. Finish by fading to the page colour. Below 768px use a 350svh track, 84vw wordmark and a 44px headline. With reduced motion show a static 100svh hero.",
+  "checks": [
+   "The building inside the letters lines up with the full building at the moment of the hand-over",
+   "The headline and button are readable and clickable before any scroll",
+   "At 390px the track is 350svh and the page does not scroll sideways",
+   "With reduced motion there is no pinned track"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-pinned-stage-wheel-synced-checklist",
+  "name": "Pinned stage wheel that turns with scroll and swaps a checklist card",
+  "category": "scroll-story",
+  "styles": [
+   "light",
+   "corporate",
+   "technical"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "tabs",
+   "click-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "rotate",
+   "pulse",
+   "scale",
+   "draw-svg"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "react",
+   "nextjs",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "general",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "dashboard"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "a business or customer life cycle with four to six stages",
+   "onboarding paths where the next task depends on the stage",
+   "a maturity model with advice per level"
+  ],
+  "avoid_when": "Avoid if the content per stage does not fit one screen, or if visitors arrive to compare all stages at once; a table is better then.",
+  "purpose": "Lets visitors place themselves on a path and see what to do first at that point.",
+  "anatomy": "Top row: heading left, one instruction line right. Under it a row of five pill tabs. Left: a wheel with a grey ring, a coloured progress stroke, five round icon nodes with labels, a tick badge on finished nodes, a slow outer dashed ring, and the stage number and name in the centre. Right: a white card with a coloured progress line on its top edge, stage title, one sentence, four checklist rows with a small order tag, then service chips.",
+  "layout": "Section is 290svh (2610px at 900px of height); inside it a sticky block of 100svh. Two columns: wheel about 480px, card about 700px. Checklist rows 616 x 48px. Chips 33px high in a wrapping row.",
+  "typography_color": "Heading Geist 45.92px/48.68px weight 600 tracking -1.61px #0a1533 on white. Rows #f7faff with 1px ring #dce4f2. Chips #f3f6fc, 13px weight 600. Active node and stroke #0e61fa; order tags amber on a pale amber tint.",
+  "spacing": "Rows 12px 16px padding, 12px radius, about 8px apart. Chips 6px 12px padding, full radius.",
+  "motion": "Scroll position selects the stage. Card content pops from 8px down and scale 0.96 in 700ms cubic-bezier(0.16, 1, 0.3, 1). The wheel stroke changes over 400ms ease. Tabs change over 500ms cubic-bezier(0.4, 0, 0.2, 1). The outer ring turns once in 90s, linear. The active node sends a ripple every 2.6s: scale 0.35 to 2.6 while opacity goes 0.7 to 0.",
+  "hover": "Tabs and nodes declare 300ms colour transitions; end states were not measured.",
+  "responsive": "At 390px the section is 2448px high with the same pinned behaviour, heading 28px/29.68px, wheel above the card and rows with 12px side padding.",
+  "implementation": "One state value (stage index) drives wheel, tabs and card. Derive it from the scroll progress of the tall section, split into equal parts; a click on a tab or node scrolls to the middle of that part, so scroll and state never disagree. The hard part is fast scrolling: change the content at once and let the animation restart, otherwise the card is empty between stages. All stage panels should exist in the HTML.",
+  "libraries": [],
+  "customize": "Change the number of stages (four to six), icons and rows. About 38svh of scroll per stage plus one screen feels calm; less makes stages flash by.",
+  "a11y_perf": "Use the tabs pattern with arrow keys. Announce the stage name politely. Under reduced motion remove pinning and show all stages as a plain list. Only one ripple runs at a time.",
+  "prompt": "Build a pinned section about {customer journey} with five stages. Outer section: height 290svh, white. Inner block: position sticky, top 0, height 100svh, flex column, centred, 1200px container.\n\nRow 1: h2 left (46px/49px, weight 600, #0a1533), one instruction sentence right in #4a5878. Row 2: five pill tabs, the active one #0e61fa with white text, 500ms colour change.\n\nRow 3, two columns. Left, a 460px SVG wheel: grey ring, progress stroke in #0e61fa that covers the finished part (400ms ease), five 64px round nodes with icon and label, a tick badge on finished nodes, a thin dashed outer ring that turns once in 90s, and \"Stage {n} of 5\" with {stage name} in the centre. The active node has a ripple: 2.6s, scale 0.35 to 2.6, opacity 0.7 to 0.\n\nRight, a white card, 28px radius, soft shadow, with a 4px progress line on its top edge. Content: {stage title}, one sentence, four rows (48px high, 12px 16px padding, 12px radius, #f7faff, 1px #dce4f2 ring) with a tick icon and an amber tag \"Do first\" or \"Do next\", then up to four service chips.\n\nSplit the scroll distance into five equal parts; the part in view sets the stage. A click on a tab or node scrolls to that part. New card content appears at once and pops from scale 0.96 in 700ms, cubic-bezier(0.16, 1, 0.3, 1).\n\nAt 390px: wheel 260px on top, card below. With reduced motion or a window under 700px high: no pinning, all five stages listed one after another.",
+  "checks": [
+   "Clicking a tab and scrolling to it give the same state",
+   "The card is never empty, also during fast scrolling",
+   "Arrow keys move between the five tabs",
+   "Reduced motion shows all stages without pinning"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-problem-chips-gather-around-statement",
+  "name": "Pinned statement with problem chips appearing around it",
+  "category": "scroll-story",
+  "styles": [
+   "dark",
+   "immersive",
+   "technical"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "blur-in",
+   "scale",
+   "stagger",
+   "crossfade"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "threejs",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "crm-erp"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "problem section before the solution on a B2B page",
+   "showing many small pains without a bullet list"
+  ],
+  "avoid_when": "Avoid when the pains need explanation; chips hold only a few words. Avoid more than one scene like this near the top.",
+  "purpose": "Lets the reader feel clutter building up around a calm statement, then clears it for a one-line answer.",
+  "anatomy": "Dark pinned stage. Centre: numbered label, three-line statement, muted two-line paragraph. Around it about ten chips, each with an orange dot, a short complaint and a small source tag. Loose 3D pieces drift behind. Second beat: chips vanish and a new three-line answer replaces the statement.",
+  "layout": "Sticky 1440x900px stage inside a 3294px track. Chips are 36 to 40px high and 250 to 364px wide, placed in rows of 50px slots on both sides of the 640px wide statement.",
+  "typography_color": "Statement Mona Sans 77.76px/73.87px w740 -3.11px #eceae4 centred. Paragraph about 18px #9aa1ab. Chip text about 14px #eceae4; tag Inter about 9 to 10px uppercase #9aa1ab. Dot #e4531f family orange. Answer last line in teal #0aa2b5. Stage #0b0f15.",
+  "spacing": "Chip padding 8px 12px, radius 6px, 1px rgba(236,234,228,0.1), dark fill at 85% with 8px backdrop blur.",
+  "motion": "Chips enter from scale 0.86, opacity 0, blur 8px to scale 1, opacity 1, blur 0, then drift up or down 16 to 45px with scroll. They leave at scale 0.9, opacity 0 and 38px offset. Statement lines rise 81px in masks. All values follow scroll progress.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the statement is 38.4px/36.5px at the top, chips sit in one column below it and slide in from the right edge, and the stage stays 844px high.",
+  "implementation": "Tall wrapper with one sticky child. Give each chip its slot as a CSS variable and its own progress window, for example 0.05 wide with 0.03 steps. Animate opacity, transform and filter only. The hard part is legibility: keep a clear zone for the statement and test chip positions at 1024, 1280 and 1440px, because some chips touched the headline in the capture.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "one scrubbed timeline is easier to keep in order than many observers"
+   }
+  ],
+  "customize": "Chip count (6 to 12), texts, side balance and track length. Keep the entrance values and the clean second beat.",
+  "a11y_perf": "Chips are a real list in the DOM. Blur filters on ten elements are heavy, so drop the blur on phones. For reduced motion unpin the section and show the statement, the list and the answer stacked.",
+  "prompt": "Build a pinned scroll scene on a near-black stage #0b0f15. The wrapper is about 3.6 viewports tall with one sticky 100svh child. Centre a small numbered label, a three-line statement at 78px/74px weight 740 in #eceae4, and a two-line 18px paragraph in #9aa1ab. Around it place eight to ten chips, half on each side, never covering the statement. A chip is 36 to 40px high, 250 to 364px wide, padding 8px 12px, radius 6px, dark 85% fill with 8px backdrop blur and a 1px line at 10% light. It holds a small orange dot, a few words at 14px, and a 10px uppercase source tag. Tie everything to scroll: chips enter one by one from scale .86, opacity 0 and blur 8px, drift 16 to 45px, then all leave at scale .9 and opacity 0. After they are gone, swap the statement for a three-line answer whose last line is teal #0aa2b5 and rises from a mask. At 390px the statement is 38px, chips stack in one column below it without blur. With reduced motion, show statement, chip list and answer as normal stacked content.",
+  "checks": [
+   "No chip overlaps the statement at 1024px, 1280px and 1440px",
+   "Scrolling back plays the scene in reverse",
+   "At 390px chips stay inside the screen once shown",
+   "With reduced motion the section is not pinned and all text is visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-sideways-one-line-supply-journey",
+  "name": "Sideways journey where one ground line draws each stage of the supply chain",
+  "category": "scroll-story",
+  "styles": [
+   "illustration-led",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "scroll-scrub",
+   "draw-svg",
+   "fade"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "svg",
+   "react"
+  ],
+  "industries": [
+   "footwear",
+   "manufacturing",
+   "travel-logistics",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "agency-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "wholesale or logistics process with four to six places",
+   "explain where goods are at each stage"
+  ],
+  "avoid_when": "Avoid when the steps have no order in space, or when visitors need to compare them.",
+  "purpose": "Explains a supply chain as one trip, so the visitor remembers the order of the stages.",
+  "anatomy": "Fixed title at the upper left. Below it a wide track with five scenes that stand on one continuous ground line: storage shelves, stacked size boxes with a product, a phone with an order button, a loaded van, a shop front. All are single-weight outlines. Small details appear after the outline: numbers, labels, one filled button. Under the line each scene has a short title and two lines of text.",
+  "layout": "Stage 1440 x 900px, sticky at top 0. The section runs from 2700px to 7752px of the page, about 5050px of scroll. Scenes measure 1101 x 590px and stand side by side without a gap. Ground line at about 75 percent of the stage height. Title at the 63px page margin.",
+  "typography_color": "Title Julius Sans One 58px/62.6px 400, tracking -0.7px, #1e1a16. Scene title about 30px 400. Text Plus Jakarta Sans 17px/27.2px at about 400px width. Lines #ff7a00, one fill #ffc21e, ground #fff8f1.",
+  "spacing": "Line weight about 5px with round ends. Text starts about 30px below the ground line.",
+  "motion": "The track moves left with scroll (0 to -1214px in the recorded part). Outlines draw themselves as their scene arrives. Details fade in and rise 8px over 450ms cubic-bezier(0.6, 0, 0.15, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "On phones there is no sideways track: scenes stack in normal flow, each with a drawing about 280px high on its own piece of ground line and the text below.",
+  "implementation": "Move the track by (track width - viewport width) and set the section height to match, so one pixel of scroll is about one pixel of travel. Draw each path with pathLength 1 and link its offset to the position of its scene. Only enable pinning from 1024px. Draw the scenes with a shared ground height so the line never breaks.",
+  "libraries": [
+   {
+    "name": "GSAP ScrollTrigger",
+    "why": "containerAnimation ties the drawing of each scene to the sideways track"
+   }
+  ],
+  "customize": "Scenes and texts are free, four to six of them. Keep one line weight, one ground height and one filled detail per page.",
+  "a11y_perf": "Use an ordered list with all texts in the document. Keyboard focus must not land in scenes that are off screen, so keep links out of the track. Under reduced motion use the stacked phone layout.",
+  "prompt": "Build a pinned sideways story with five scenes. Section background #fff8f1; stage sticky at top 0, 100vh; title [How it reaches you] fixed in the stage at the upper left (63px margin), thin wide capitals, 58px/63px, #1e1a16. Below, a track of five scenes, each 1101px wide and 590px high, without gaps. One continuous ground line, 5px, #ff7a00, runs through all scenes at 75 percent of the stage height. On it stand outline drawings in the same line weight, no fill: [scene 1: shelves with boxes], [scene 2: stacked size boxes and product], [scene 3: phone with product list], [scene 4: loaded van], [scene 5: shop front]. 30px below the line each scene has a 30px title and two lines of 17px/27px text, 400px wide. Vertical scroll moves the track left at about one pixel per pixel. While a scene enters, draw its strokes from 0 to 100 percent tied to the scroll; then fade in its small details (numbers, labels, one #ffc21e button) with an 8px rise over 450ms cubic-bezier(0.6, 0, 0.15, 1). Below 1024px and with reduced motion remove pinning and stack the scenes: drawing about 280px high, then title and text. Mark the scenes up as an ordered list.",
+  "checks": [
+   "The ground line has no visible break between scenes",
+   "All five scenes are reached before the stage releases",
+   "At 390px scenes stack without sideways scroll",
+   "Texts exist in the page without scripts"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-stacked-product-cards-chip-nav",
+  "name": "Product cards that stack on scroll under a sticky row of chips",
+  "category": "scroll-story",
+  "styles": [
+   "soft-gradient",
+   "light",
+   "photo-led"
+  ],
+  "interactions": [
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "intersection-observer"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "suite of four to six products that each need a real pitch",
+   "use-case section where the visitor should be able to jump as well as scroll"
+  ],
+  "avoid_when": "Avoid when cards are taller than the free viewport height (viewport minus about 200px); the lower part of each card would never be seen.",
+  "purpose": "Gives every product a full card but keeps the count, the order and a way to jump in view.",
+  "anatomy": "Centred section head, a row of icon chips, then full-width cards in one column. Card: left half with icon and tracked label, serif title in two lines, short text, filled button and text link, a small \"included\" label and a two-by-two list of icon tiles; right half with a photo and a floating product window. The chip of the current card is stronger.",
+  "layout": "Section 3769px high at 1440px, padding 70px 0. Chips stick at top 102px. Cards are 1232x540px with a 30px gap; each is sticky and each next card sticks 16px lower: 190, 206, 222, 238, 254px. A vertical hairline splits the card at about 50%. The compact variant uses 1104x526px cards that stick at 180, 196, 212 and 228px under chips at 96px.",
+  "typography_color": "Section title: serif 54px/64.8px weight 400, first two words #e06a3e, the rest #171821. Label 12px capitals tracking 1.92px #e06a3e. Chips 13px #171821 on white. Section ground #fcf3e7. Card white with two radial glows in amber (#f4a63c at 22% to 0) and pink from the right corners.",
+  "spacing": "Card radius 28px, border 1px #171821 at 12%. Chip height 47px, padding 14px 18px, radius 999px, active border #e06a3e at 35% and shadow 0 2px 8px -4px. Photo inset about 40px, radius about 20px.",
+  "motion": "Pure position: sticky. As the page scrolls, each card slides up over the one before and leaves a 16px edge of it visible, so finished cards look like a file stack. Chips ease colour, border and shadow over 200ms when the active card changes.",
+  "hover": "Text link arrow and icon tiles ease transform over 220 to 250ms.",
+  "responsive": "At 390px the section is 4596px high, cards become a plain column with 24px gaps, the photo half goes below the text, the title drops to 32px and stacking is switched off.",
+  "implementation": "Give each card position: sticky with top set to calc(190px + var(--i) * 16px) and later cards a higher order in the DOM; no scroll script is needed. An IntersectionObserver marks the active chip and chips scroll to card anchors. The hard part: sticky fails if any ancestor has overflow hidden, and anchors land in the wrong place because the card is already stuck, so scroll to a separate 1px marker placed before each card.",
+  "libraries": [],
+  "customize": "Card content, glow colours and count (three to six) are free. Keep the equal card height, the 16px step and the opaque card fill; without them the stack looks broken.",
+  "a11y_perf": "Use links or a labelled nav for the chips and set aria-current. Focus inside a covered card must scroll that card into view. Disable sticky for short viewports with a max-height query. Nothing needs to change for reduced motion except smooth scrolling.",
+  "prompt": "Build a stacking product section on a cream ground #fcf3e7 with 70px vertical padding. Centre a 12px tracked orange label, a serif title 54px/65px weight 400 with its first words in #e06a3e, and one line of 17px text. Below it place five white icon chips, 47px high, radius 999px, 13px text; the row is sticky at top 102px and the current chip has an orange 35% border and a small shadow. Then one column of five white cards, 1232x540px, radius 28px, 1px border #171821 at 12%, 30px gap. Card number i is position: sticky at top 190px + i x 16px, so scrolled cards stay visible as 16px edges behind the new one. Inside each card a vertical hairline splits two halves. Left, 40px padding: icon with a tracked label, two-line serif title about 32px, two lines of text, a filled pill button with a text link, then four icon tiles with labels in two columns. Right: a rounded landscape photo with a white product window floating in it, and a soft amber radial glow in the corner. Chips jump to their card and follow the scroll. At 390px turn sticky off, stack text above photo, use 24px gaps and a 32px title. Turn sticky off too when the viewport is lower than 760px.",
+  "checks": [
+   "After scrolling through, 16px of every earlier card is visible above the current one",
+   "All cards have the same height and an opaque background",
+   "Clicking a chip shows the full matching card",
+   "At 390px no card is sticky and the photo is below the text",
+   "No ancestor of the cards has overflow hidden"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   },
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/signup/united-states-phone-number/amazon-sellers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-sticky-screen-crossfade-recordings-lit-steps",
+  "name": "Sticky product screen that cross-fades recordings while steps light up",
+  "category": "scroll-story",
+  "styles": [
+   "dark",
+   "minimal"
+  ],
+  "interactions": [
+   "play-media",
+   "hover"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "crossfade",
+   "fade-up",
+   "video-loop",
+   "scale"
+  ],
+  "tech": [
+   "intersection-observer",
+   "video",
+   "webgl",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "three to five steps of one workflow",
+   "feature tour with short recordings"
+  ],
+  "avoid_when": "Avoid when steps do not share one screen, or with more than five steps; the section gets very long.",
+  "purpose": "Keeps the product in view while the visitor reads, so each step is seen as it is explained.",
+  "anatomy": "Head row with a large title and a text link at the right. Then a narrow text column with tall steps and a wide sticky stage: a rounded grainy field with a framed recording. The step in view is bright, the others are dim.",
+  "layout": "Section 1440 by 2987px, top padding 172.8px. Text column about 438px, steps 666px high. Stage 905 by 602px, sticky at 197.5px, so in the 900px capture its centre is about 48px below the middle of the window and clear of the header. Recording about 805px wide inside the stage.",
+  "typography_color": "Title 65.6px/64.3px weight 400, tracking -2.3px. Step title 25.9px weight 500 #f2eeec. Text 19px/29.5px, #f2eeec when active and #8a8283 when not. Keycaps in the step title on #17141a, radius about 7px.",
+  "spacing": "Stage radius 20px, recording radius about 14px, field visible as a border of about 48px. Step column right padding 8px.",
+  "motion": "Text colour 400ms ease. Recordings swap with opacity and transform over 500ms cubic-bezier(0.2,0.8,0.2,1); one recording also moves from scale 1.55 to 1 to zoom out from a detail. Section parts rise 22px in 520ms.",
+  "hover": "A round pause button fades in on the stage.",
+  "responsive": "At 390px the stage sticks near the top at about 355 by 238px and the steps scroll under it. Section 2526px high.",
+  "implementation": "Observe each step with a root margin that leaves a thin line at the middle of the window; the step on that line sets the index. Stack the videos in one cell, play only the active one and reset the others. Set sticky top to half the window minus half the stage plus about 48px for the header. Load the next video early and keep posters for all.",
+  "libraries": [],
+  "customize": "Change count and recordings. Keep steps at least two thirds of the window high and keep one stage size.",
+  "a11y_perf": "The dim colour on black must still pass 4.5:1; #8a8283 does. All steps stay in the page as text. Reduced motion: posters with instant swaps. Add captions or a short description for each recording.",
+  "prompt": "Build a scroll section on #0e0a0c. Head: a 66px title (weight 400, -0.035em) left and an underlined link right. Below, two columns: 438px of steps and a 905 by 602px stage. The stage is sticky, centred about 48px below the window middle to clear the header (about 198px from the top at 900px height). It has radius 20px, a dark grainy colour field as its base and, inset by about 48px, a stack of framed recordings with radius 14px. There are four steps, each 666px high: a 26px weight 500 title and a 19px text with 29px line height. The step that crosses the middle of the window is active: its text is #f2eeec and the others are #8a8283, with a 400ms colour change. The matching recording fades in over 500ms with cubic-bezier(0.2,0.8,0.2,1), may start at scale 1.55 on a detail and settle to 1, and starts playing from zero; all others pause. A round pause button appears on hover and focus. At 390px the stage is about 355px wide, sticks below the header, and the steps scroll beneath it with solid page colour behind the stage. Use an IntersectionObserver, no scroll hijacking. Under reduced motion show posters and swap them without fading. Without script, each step shows its poster below its text.",
+  "checks": [
+   "The active step and the visible recording always match",
+   "Only one video plays at a time",
+   "At 390px step text is never hidden behind the stage",
+   "All steps can be read with scripts off"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-sticky-stacked-pillar-cards",
+  "name": "Service pillars as tall cards that stack while their coloured top edges stay visible",
+  "category": "scroll-story",
+  "styles": [
+   "light",
+   "corporate",
+   "illustration-led"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade",
+   "pinned-scroll",
+   "draw-svg"
+  ],
+  "tech": [
+   "css",
+   "css-grid",
+   "css-scroll-driven",
+   "svg",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "three to five service groups that follow a natural order",
+   "product areas that each need a list and a picture",
+   "replacing a tab set that visitors do not open"
+  ],
+  "avoid_when": "Avoid with more than five cards or with cards taller than the viewport minus the header, because the lower part of a stuck card can never be read.",
+  "purpose": "Gives each service group a full screen while the growing pile shows how many groups came before.",
+  "anatomy": "Section heading and one line, then four cards. Each card: number and group label with an icon, title, short intro, a small list heading, a two-column grid of ticked service links, a pill button in the group colour and a \"more\" count. The right part is a solid blue panel with two status pills, a looping line drawing and one sentence. A thick top edge in the group colour runs across the card.",
+  "layout": "Section 3292px high on #f7faff for four cards. Cards about 1200px wide, inner 12-column grid: text 7 columns with 40px padding (620px inner width), picture panel 5 columns. Sticky offsets 88, 101.6, 115.2 and 128.8px, so each card stops 13.6px lower than the last.",
+  "typography_color": "Section heading Geist 45.92px/48.68px weight 600 tracking -1.61px #0a1533. Service links 14px/19px weight 600 on #f7faff. Group colours #0e61fa, #3346a8, #0f7a52, #a35f00, used for edge, label, ticks and button. Picture panel #0a56e6 with #d6e3ff text.",
+  "spacing": "Each sticky wrapper has 24px bottom padding, the last none. Service links 306 x 44px, 12px padding, 12px radius, 1px ring #dce4f2.",
+  "motion": "Stacking comes from position sticky, with no script. Card text enters from 40px left with opacity 0 to 1, tied to scroll. The line drawing strokes itself in 1.6s cubic-bezier(0.25, 1, 0.5, 1) once, then small parts loop.",
+  "hover": "Service links declare a 150ms colour change and the button arrow a 150ms shift. End states were not measured.",
+  "responsive": "At 390px the section is 3155px high, heading 28px/29.68px, cards become one column with the picture panel under the text, and stacking is kept.",
+  "implementation": "Use plain position sticky with top calc(var(--hdr) + 12px + var(--i) * 13.6px). Give every card the same min-height so a shorter card never shows the one beneath it. The hard part is short windows: below about 760px of height, turn sticky off, or the button at the card foot is unreachable. No overflow hidden is allowed on any parent.",
+  "libraries": [],
+  "customize": "Change the group colours, the count of cards (three to five) and the pictures. Keep the offset step equal to or larger than the coloured edge.",
+  "a11y_perf": "Cards are normal sections in reading order, each with a heading. Focused links in a covered card must scroll into view: set scroll-margin-top. Text over the solid panel is #d6e3ff on #0a56e6, 4.7:1.",
+  "prompt": "Build a section with a heading (46px/49px, weight 600, letter-spacing -1.6px, #0a1533), one line of intro, and four stacked service cards on #f7faff, container 1200px.\n\nEach card sits in its own sticky wrapper: position sticky, top calc(88px + var(--i) * 13.6px) with --i from 0 to 3, padding-bottom 24px. Cards are white, 32px radius, min-height 600px, soft shadow, with a 6px top edge in the group colour, so earlier cards stay visible as thin coloured lines above the current one. Group colours: #0e61fa, #3346a8, #0f7a52, #a35f00.\n\nInside: a 12-column grid. Columns 1 to 7, 40px padding: a row with a 36px icon tile, \"0{n}\" and {group name}; an h3 of 36px; a two-line intro; the label \"Key services\"; a two-column grid of six links, each 44px high, 12px padding, 12px radius, #f7faff fill, 1px #dce4f2 ring, 14px weight 600, with a round tick in the group colour; then a pill button in the group colour and \"+{n} more\". Columns 8 to 12: a solid #0a56e6 panel with two translucent pills, a white line drawing of {the work}, and one sentence in #d6e3ff.\n\nAs a card arrives, its text slides in from 40px left with a fade, tied to scroll.\n\nAt 390px: one column, picture panel 220px high below the text, h3 26px. Turn sticky off when the window is lower than 760px, and drop the slide under reduced motion.",
+  "checks": [
+   "Every earlier card shows only its coloured top edge when the next one is stuck",
+   "The button at the foot of each card is reachable at 1440 x 760px",
+   "No parent of the sticky wrappers has overflow hidden",
+   "Tab order follows card order and focused links are not hidden"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-39",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-stop-tracker-changing-exhibit",
+  "name": "Sticky four-step story with a dotted stop tracker and a different exhibit for every step",
+  "category": "scroll-story",
+  "styles": [
+   "photo-led",
+   "handcrafted",
+   "light",
+   "dark"
+  ],
+  "interactions": [
+   "scroll-scrub",
+   "tabs",
+   "play-media"
+  ],
+  "animations": [
+   "crossfade",
+   "rotate",
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "nextjs",
+   "intersection-observer",
+   "css",
+   "video"
+  ],
+  "industries": [
+   "pets",
+   "travel-logistics",
+   "home-services",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "how-it-works page with four stages per route",
+   "service story that needs photos, chat and documents as proof"
+  ],
+  "avoid_when": "Avoid when all steps look the same; the pinned stage only pays off if each step has its own picture.",
+  "purpose": "Explains a purchase route step by step while the visitor always sees which stage they are at.",
+  "anatomy": "Left: section title and text, followed by four tall step blocks with a round icon, title and text. Right: a sticky stage with a row of four round stops joined by dots at the top and one exhibit below. Exhibits change by step: a fan of five prints, the same fan with one print pulled up and marked with a heart, a portrait clip, a chat, a travel ticket, a framed photo with caption. A small round item photo sits on the current stop. The second route repeats the layout on a dark ground.",
+  "layout": "Each story is 3105px high at 1440px. Step blocks are 535px wide and at least 70svh (630px). The stage is sticky at top 72px, one viewport high, about 768px wide. Stops about 56px, spread over the full stage width.",
+  "typography_color": "Section title General Sans 74.6px/73px 300, tracking -1.49px. Step title about 32px 300, step text about 21px in #7a6758. Light story #2b2420 on #f3f0ea; dark story #f3f0ea on #2b2420 with #cdbea8 text. Passed stops are solid ink, coming stops #e6ded2 or #7a6758.",
+  "spacing": "Prints have a light mat of about 11px. Dots about 3px. No radius on photos.",
+  "motion": "Inactive steps rest at opacity 0.5 and change over 500ms. Exhibits cross-fade over 500ms; prints move and turn over 900ms cubic-bezier(0.23, 1, 0.32, 1) with about 10deg between neighbours; the heart pops over 300ms with overshoot. On phones each step has a progress bar that fills in 5.5s and its text rises 8px over 600ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the story is one compact block about 780px high: exhibit on top, four tab buttons of 83.5px with 8px gaps and a filling bar, text below. Steps change by timer or tap, not by scroll.",
+  "implementation": "Observe the step blocks with IntersectionObserver at the middle of the viewport and set one activeStep; everything on the stage reads that state. Render all exhibits in one grid cell and switch opacity and visibility. On phones render tabs with aria-selected and pause the timer on touch, focus and when off screen.",
+  "libraries": [],
+  "customize": "Exhibits, icons and step count (three to five) are free. Keep one stage size, the tracker position and one active step at a time.",
+  "a11y_perf": "All step texts must be in the document without scrolling effects. Inactive text at 50 percent opacity can fall below the contrast limit, so use about 0.65. Give the phone version a pause control and do not auto-advance under reduced motion.",
+  "prompt": "Build a scroll story with four steps. Desktop: left column 535px with a 75px/73px weight 300 section title and four step blocks, each at least 70svh high: a 56px round icon, a 32px weight 300 title and 21px muted text. The step nearest the viewport centre has full opacity, the others about 0.6, changing over 500ms. Right: a stage about 768px wide, sticky below the 72px header and one viewport high. At its top four 56px round stops are joined by a dotted line; passed stops are solid #2b2420, coming stops #e6ded2, and a round photo of [item] marks the current stop. Under it show one exhibit per step and cross-fade over 500ms: step 1 a fan of five photo prints, 10 degrees apart; step 2 the middle print moves up and a heart badge pops in; step 3 a portrait clip with a pause button; step 4 a framed photo with a caption. Prints move over 900ms cubic-bezier(0.23, 1, 0.32, 1). For a second route repeat the section on #2b2420 with light text. At 390px replace scrolling by a 780px block: exhibit, four equal tabs with a bar that fills in 5.5s, then the text. A tap selects a step and stops the timer.",
+  "checks": [
+   "The tracker and the text always show the same step",
+   "Scrolling back restores earlier steps",
+   "At 390px a tap changes the step and stops the timer",
+   "All texts are readable without JavaScript"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "scroll-story-three-steps-photo-with-proof-card",
+  "name": "Pinned three-step story: text and photo swap while a segmented line fills",
+  "category": "scroll-story",
+  "styles": [
+   "dark",
+   "photo-led",
+   "editorial"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "pinned-scroll",
+   "crossfade",
+   "fade-up",
+   "scroll-scrub"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "intersection-observer"
+  ],
+  "industries": [
+   "real-estate",
+   "home-services",
+   "hospitality",
+   "finance-lending",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "local-business",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "three-step process where each step has its own photo and proof",
+   "service explanation on an about page"
+  ],
+  "avoid_when": "Avoid for more than four steps or for steps without real pictures. Avoid if the page already has a pinned scene.",
+  "purpose": "Explains how the service works one step at a time and shows proof on the picture itself: phone numbers, an approval status, a visit label.",
+  "anatomy": "Black band. Intro section with eyebrow and two-tone title. Then a tall track with a pinned stage in two columns. Left: \"Step 1 of 3\" eyebrow, title, paragraph, and a three-part progress line with a name under each part. Right: one framed photo per step, each with a different overlay: a cream contact card, a status pill plus listing strip, or an accent pill that hangs over the photo edge.",
+  "layout": "Track 2700px, three viewports of 900px; stage 100svh, sticky at top 0, flex column centred. Text column 648px, photo column at the right, about 530px wide and 665px high, portrait. The third photo is smaller in height. Progress line three equal parts, about 170px each with 12px gap.",
+  "typography_color": "Background #0a0a0a. Eyebrow 11.52px caps weight 600, tracking 2.76px, #bc6f45. Title 60px/62.4px weight 500, tracking -2.4px, #f7f6f2. Text 20.8px/31.2px weight 500, cream at about 75%. Progress track cream at 15%, fill #bc6f45, labels 12.5px weight 500 grey, active one #f7f6f2 weight 600.",
+  "spacing": "Photo radius 4px. Contact card on #f7f6f2, about 24px padding, inset about 36px from the photo sides and 45px from its bottom. Listing strip about 135px high joined to the bottom of the photo. Status pill 100px radius.",
+  "motion": "Each step fades between 0 and 1 and rises from 32px to 0 over 600ms cubic-bezier(0.16,1,0.3,1) when its range starts; the old one fades out at the same time. Overlays follow with opacity 500ms. Progress segments scale on the X axis from 0 to 1 tied to scroll.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the pinned stage stays, 2532px in total, with the photo on top (about 300px wide) and the text under it, title 32px/33px, progress line at the bottom. Cross-fading text overlaps for a moment, so fade the old text out fully before the new one appears.",
+  "implementation": "Sticky stage in a track of steps x 100svh. Compute progress once per frame, set data-active on the stage and a custom property per segment. Stack all steps in one grid cell so the stage height is the tallest step and nothing jumps. Run text changes as timed transitions on step change, not scrubbed, so a quick scroll never leaves half-faded text. CSS view timelines can drive the segment fill.",
+  "libraries": [],
+  "customize": "Photos, overlays and copy are free. Keep three or four steps, one overlay per photo and the named progress line; without names it is only decoration.",
+  "a11y_perf": "Keep all steps in the DOM in order and do not hide them from screen readers. Under reduced motion, and on short screens under 600px high, unpin and show the steps as a plain list. Preload the next photo. Add a skip link if the track is longer than three screens.",
+  "prompt": "Build a pinned three-step story on black. Intro: accent uppercase eyebrow [HOW IT WORKS] and a 60px medium two-tone title. Then a track three viewports high with a sticky 100svh stage. Stage grid: left column 648px, right a portrait photo about 530x665px, radius 4px. Left holds [STEP 1 OF 3] in 11.5px accent caps, title at 60px medium cream, 20.8px text at 75% cream, and a progress line of three segments with 12px gaps, each with a name under it. Every segment fills left to right in the accent colour with scroll. Every photo has its own proof overlay: a cream card with [contact details], a [status pill] plus a joined listing strip, an accent pill hanging over the edge. On step change fade the old text and photo out in 200ms, then bring the new ones in from 32px below over 600ms with cubic-bezier(0.16, 1, 0.3, 1). Stack steps in one grid cell to avoid jumps. At 390px keep it pinned with the photo on top and 32px titles; on screens under 600px high or with reduced motion show a normal list of three steps.",
+  "checks": [
+   "The old and new text are never readable at the same time",
+   "The stage does not change height between steps",
+   "The active segment name matches the visible step",
+   "Under reduced motion all three steps are visible without pinning"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "sticky-overprint-discs-assemble-with-value-rows",
+  "name": "Sticky figure of four ink discs that slide together while four principles scroll past",
+  "category": "scroll-story",
+  "styles": [
+   "editorial",
+   "bold-color",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "scroll-scrub"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "scale",
+   "pinned-scroll"
+  ],
+  "tech": [
+   "gsap",
+   "scrolltrigger",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "agency",
+   "events",
+   "manufacturing",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "three to five company values that add up to one result",
+   "explain how layers, services or materials combine"
+  ],
+  "avoid_when": "Avoid when the values are independent; the figure promises that all parts are needed. Avoid with more than five parts, since overlaps become muddy.",
+  "purpose": "Makes a list of values visible as one process. Each paragraph adds a colour, and the full overlap appears only at the last one.",
+  "anatomy": "Head row with condensed title, serif paragraph and a heavy rule. Left: a sticky square figure with four corner crop marks and four flat discs in cyan, magenta, yellow and black, with a caption under it. Right: four rows, each with a small dot in the matching ink, a condensed heading, a serif paragraph and a small italic label, separated by hairlines.",
+  "layout": "Section 1514px high at 1440px. Figure about 520px square, sticky at 92px from the top, just under the 61px fixed bar. Row column 647px wide at the right, four rows of 280px. Discs about 230px across; the black one ends at about 130px in the centre.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Row heading: League Gothic about 54px/51px. Row text: Source Serif 4 17px/26.35px #34332f. Label 13px italic #5c5b56. Inks #00f2fd, #ff1f8e, #ffe600, #121212 on #eae9e4; overlaps read as blue, red and green.",
+  "spacing": "Rows have 64px padding above and below and 1px #121212 rules. Crop marks are 1px corners about 22px long. Dots about 22px.",
+  "motion": "Scroll-linked, each disc bound to its row: cyan from translate(-130px, -71px), magenta from (-71px, 85px), yellow from (71px, 85px), black from (130px, -140px) at scale 1.76, all to 0 and scale 1. Scrolling back separates them again.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the figure stays sticky as a strip under the bar: a drawing of about 190px at the left with its caption beside it, closed by a hairline, while the rows scroll below it in one 354px column. Section height 1501px, title 44.8px/40.3px.",
+  "implementation": "Discs are divs with border-radius 50% and mix-blend-mode multiply, inside a figure with isolation isolate. The hard part is order: give every disc its own trigger range tied to its row so only one moves at a time. CSS view-timeline can do the same without a library. Keep the figure ground light, since multiply does nothing on black.",
+  "libraries": [
+   {
+    "name": "gsap ScrollTrigger",
+    "why": "binds each disc to the position of its text row; CSS scroll timelines are an alternative"
+   }
+  ],
+  "customize": "Safe: number of parts from three to five, ink colours, end arrangement. Keep multiply blending, one disc per row and the sticky figure; without the figure in view the idea is lost.",
+  "a11y_perf": "Describe the figure once in the caption and hide the discs. Under reduced motion show the final overlap from the start. Only transforms change, so the cost is low. On phones the sticky strip must leave more than half of the screen for text.",
+  "prompt": "Build a values section in which a sticky figure is assembled by scroll. Paper ground #eae9e4, content 1319px. Head: condensed title 84px/76px at the left, serif paragraph 24px/33px at the right, 3px rule below. Left column: a figure about 520px square, position sticky, top 92px, with four 1px crop marks in the corners. Inside are four flat discs of about 230px with multiply blending: cyan #00f2fd, magenta #ff1f8e, yellow #ffe600 and near-black #121212. Right column, 647px: four rows of 280px with 64px padding and 1px rules. Each row has a 22px dot in its ink, a condensed heading at about 54px, a 17px/26px serif paragraph and a 13px italic label. Tie one disc to each row with scroll: cyan travels from (-130px, -71px), magenta from (-71px, 85px), yellow from (71px, 85px), and black from (130px, -140px) with scale 1.76; each ends at 0 and scale 1 when its row reaches the middle of the screen. At the end cyan, magenta and yellow form a three-leaf overlap with the black disc in the centre. Scrolling back reverses it. At 390px keep the figure as a sticky strip about 190px high with the caption at its side and let the rows scroll under it. With reduced motion show the finished overlap.",
+  "checks": [
+   "Only the disc of the current row moves",
+   "The figure stays 92px from the top until the last row ends",
+   "Overlaps show blended colours, not the top disc alone",
+   "At 390px the sticky strip covers less than half of the screen",
+   "With reduced motion the final figure is shown at once"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ }
+]

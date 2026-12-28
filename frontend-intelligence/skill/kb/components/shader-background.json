@@ -1,0 +1,146 @@
+[
+ {
+  "id": "shader-field-panel-page-colour-grain-headers",
+  "name": "Rounded panel with a grainy WebGL light field and its own palette per page",
+  "category": "shader-background",
+  "styles": [
+   "dark",
+   "soft-gradient",
+   "immersive",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "shader",
+   "fade-up",
+   "gradient-shift"
+  ],
+  "tech": [
+   "webgl",
+   "css"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "developer-tools",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "creative-portfolio"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "inner page headers",
+   "closing bands",
+   "a product name or icon panel"
+  ],
+  "avoid_when": "Avoid under body text or on pages that need many panels in view at once.",
+  "purpose": "Gives every page its own light while the layout, type and controls stay the same.",
+  "anatomy": "A clipped rounded panel. Bottom layer: a flat colour. Above it a canvas with soft ribbons of light and coarse grain. On top: a large title, an optional lead and one pill. The same panel is used as a page header, a closing band with title left and pill right, and a split panel with an app icon.",
+  "layout": "Panel 1371px wide with 34.6px side margins. Header 558px high, title low in the panel; band 359px high; icon panel 684px high with columns of 672 and 497px and a 396px icon.",
+  "typography_color": "Header title 130.6px/120.1px weight 400, tracking -5.2px. Icon panel title 112.5px/103.5px. Band title 65.6px/64.3px. Lead 25.9px/33.7px. Text #f2eeec. Each field mixes two or three hues, for example cyan with magenta, or orange with deep blue. Flat colours under the canvas per page: #0c3964 blue, #522803 brown, #493a8e violet, #416728 green, #5c3951 plum.",
+  "spacing": "Radius 20px. Header padding 115.2px 57.6px 72px. Band padding 115.2px 57.6px. Pill 60px high, padding 0 32px.",
+  "motion": "Panel rises 22px and fades in over 520ms cubic-bezier(0.2,0.8,0.2,1). Title rises 0.25em in 620ms. The light moves slowly inside the canvas; the canvas fades in when ready.",
+  "hover": "No hover change on the panel; the pill has its own.",
+  "responsive": "At 390px the header is 302px high with 72px 22px 36px padding and a 46px title; the band is 263px high with 56px 24px padding and its pill wraps below the title.",
+  "implementation": "One shared renderer with a small fragment shader: a flow line made from layered noise, a smooth falloff around it, two or three ramp colours, and hash grain that gets stronger in the dark parts. Pass colours and a seed as uniforms per panel. Create the context only near the viewport and release it after, because browsers limit live contexts; the source runs up to five on one page.",
+  "libraries": [
+   {
+    "name": "ogl",
+    "why": "optional small WebGL helper if you do not want to write the setup code"
+   }
+  ],
+  "customize": "Change ramp, seed and panel height. Keep the darkest part under the text, one palette per page and the same grain size everywhere.",
+  "a11y_perf": "Test text contrast on the brightest frame and add a dark layer under text if needed. Cap pixel ratio at 1 to 1.5; grain hides the low resolution. Still frame under reduced motion, flat colour without WebGL.",
+  "prompt": "Build a reusable light-field panel for a dark site on #0e0a0c. Panel: 1371px wide at 1440px (35px side margins), radius 20px, clipped, with a flat deep colour as base. On it a canvas that fades in when its first frame is ready: a fragment shader draws one or two broad ribbons of light that bend slowly, made from layered noise and a smooth falloff, coloured by a ramp of two or three contrasting hues, such as cyan and magenta or orange and deep blue, with coarse per-pixel grain that dissolves the edges into the dark. Use uniforms for ramp, seed and speed so each page has its own palette over its own flat base. Three layouts: page header, 558px high, padding 115px 58px 72px, with a 131px title (weight 400, -0.04em), a 26px lead and a 60px pill; closing band, 359px high, title 66px at the left and pill at the right; split panel, 684px high, with a 112px title and text at the left and a 396px object at the right. Keep the dark side of the field under the text. On scroll the panel rises 22px and fades in within 520ms, cubic-bezier(0.2,0.8,0.2,1). Render only panels near the viewport, at pixel ratio 1. At 390px: header about 302px high, title 46px, radius 20px. Reduced motion: one still frame.",
+  "checks": [
+   "Title contrast is at least 4.5:1 on the brightest frame",
+   "Panels out of view do not render frames",
+   "Without WebGL each panel shows its flat page colour",
+   "At 390px the pill wraps below the band title"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-08",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "shader-halftone-cmyk-image-develop",
+  "name": "Halftone develop shader: picture resolves from offset CMYK dots into a clean image",
+  "category": "shader-background",
+  "styles": [
+   "retro",
+   "immersive",
+   "bold-color",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "shader",
+   "fade"
+  ],
+  "tech": [
+   "webgl",
+   "threejs"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 5,
+  "use_cases": [
+   "entrance of a 3D product viewer",
+   "reveal of hero pictures for a print, photo or music brand",
+   "loading state that hides texture streaming"
+  ],
+  "avoid_when": "Avoid for product photos where colour accuracy must be judged at once, and for long image lists; one or two uses per page is enough.",
+  "purpose": "Gives loading and entrance time a meaning. The picture looks as if it is being printed, and it links the 3D parts with the misregistered headings on the rest of the page.",
+  "anatomy": "One full-frame pass over the rendered picture. Three effects are mixed by a single value: colour planes shifted apart, each plane turned into a dot screen, and a white or paper base showing between the dots. At the end only the normal picture is left.",
+  "layout": "Fills its frame, for example a 645px by 538px canvas inside a 1px border, or a full 864px by 900px stage.",
+  "typography_color": "No text. Planes use the brand inks #00f2fd, #ff1f8e, #ffe600 and #121212; the base is the section ground, so dots look printed on the page.",
+  "spacing": "Dot pitch looks close to 6px on a 645px frame (seen in an image). Plane shift about 4px to 8px. No radius, no shadow.",
+  "motion": "Plays once when the viewer is ready: the offset goes to zero, the dots shrink into full tone and the picture is clean after roughly one second. The poster image under the canvas fades out in 600ms, cubic-bezier(0.16, 1, 0.3, 1). The exact shader time was not measured.",
+  "hover": "No hover change measured.",
+  "responsive": "Same effect at 390px. Set the dot pitch in CSS pixels, not in a share of the frame, so it stays visible on small canvases.",
+  "implementation": "Render the scene to a texture, then run a fragment pass. For each ink: shift the UV by offset times (1 minus p), rotate the grid (15, 75, 0 and 45 degrees are the classic screen angles), take the plane value from the CMYK split, and compare it with the distance to the cell centre using smoothstep. Mix the result with the source by p. Combine planes by multiplication. Multiply the pitch by devicePixelRatio. When p is 1 skip the pass and draw the scene straight to the screen. For a plain image without 3D, one textured quad and about 40 lines of raw WebGL are enough.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "only when the source is already a three scene; EffectComposer or one render target runs the pass"
+   }
+  ],
+  "customize": "Safe: pitch from 4px to 10px, duration from 0.6s to 1.4s, ink colours. Keep a single progress value and different screen angles, or the dots form a moire pattern.",
+  "a11y_perf": "Under reduced motion crossfade from poster to clean picture. Keep a real img with alt text under the canvas. The pass is cheap but runs per pixel, so clamp DPR to 2 and stop it once it is finished. Handle webglcontextlost by showing the poster again.",
+  "prompt": "Build a WebGL entrance effect that makes a picture look freshly printed. Input: a texture (a [product render] or [image]) shown in a frame of about 645px by 538px. One uniform p goes from 0 to 1 in about 1s, eased with cubic-bezier(0.16, 1, 0.3, 1). At p = 0 the picture is split into four ink planes: cyan #00f2fd, magenta #ff1f8e, yellow #ffe600 and black #121212. Each plane is shifted 4px to 8px in its own direction and drawn as round dots on its own rotated grid (15, 75, 0 and 45 degrees) with a pitch near 6 CSS pixels; dot size follows the tone. The page ground shows between the dots. As p rises the shifts go to zero, dots grow into continuous tone and the result blends into the original pixels; at p = 1 output the source untouched and stop running the pass. Multiply the pitch by device pixel ratio, clamped to 2. Under the canvas keep a normal image with alt text; fade it out in 600ms when the first frame is ready and bring it back if the WebGL context is lost or missing. Play the effect once per page view, when the frame is at least 40% visible. At 390px keep the same 6px pitch. With reduced motion, use a plain 200ms crossfade.",
+  "checks": [
+   "Final frame is pixel-identical to the source picture",
+   "Poster image with alt text shows when WebGL is off",
+   "The pass stops after the entrance and uses no GPU time at rest",
+   "Dot pitch looks the same at 1x and 2x pixel ratio"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ],
+  "recipe": "shader-hero.html"
+ }
+]

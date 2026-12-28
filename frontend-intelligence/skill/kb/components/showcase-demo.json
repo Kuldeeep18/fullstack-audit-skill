@@ -1,0 +1,2066 @@
+[
+ {
+  "id": "audit-log-prints-from-slot",
+  "name": "Activity log that prints line by line from a dark slot",
+  "category": "showcase-demo",
+  "styles": [
+   "minimal",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "slide",
+   "stagger"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "finance-lending",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "crm",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "audit trail or history features",
+   "showing accountability on a landing page"
+  ],
+  "avoid_when": "Avoid as the real log view: that needs filters and full dates.",
+  "purpose": "Makes a dry compliance feature visible as a paper record.",
+  "anatomy": "Heading and text at left. At right a thick dark bar, the printer slot, and a white paper strip that comes out of it. Rows: time at left, then bold person name and action. The lower paper edge is dashed. Faint times and lines fill the background.",
+  "layout": "Section 1440 by 798px. Slot about 510px wide and 28px high; paper 432px of text width with rows of 53px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Row 16px, name weight 600, time 15px #5a5f7f.",
+  "spacing": "Row padding 13.6px 0, 1px #d9dde8 rule. Slot radius about 8px #12142b.",
+  "motion": "The paper slides down out of the slot and new rows come in at the top. Exact timing was not measured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 923px high, heading 32px/32.64px, text above the paper.",
+  "implementation": "Clip the paper in a box under the slot and move it by one row height per event with a stepped easing. Newest on top. Stop after six rows.",
+  "libraries": [],
+  "customize": "Change events and speed. Keep who, what and when in each row.",
+  "a11y_perf": "Use an ordered list with time elements. Do not announce each printed row. Reduced motion: show the full strip.",
+  "prompt": "Build an activity log section on #eceef4 in two columns. Left: a two-line 61px heading, weight 600, tracking -0.04em, and a 20px text in #464b67. Right: a dark horizontal slot, 510 by 28px, radius 8px, #12142b, and under it a white paper strip about 480px wide that seems to come out of the slot. The strip is an ordered list of six events. Each row is 53px high with a 1px #d9dde8 rule: a time at the left in 15px grey, about 70px wide, then a sentence at 16px that starts with the person in weight 600 and says what changed. The lower edge of the paper is a dashed tear line. When the section enters, print the rows one at a time: the strip moves down by exactly one row in about 400ms with a short pause between rows, newest on top, always clipped by the slot. Stop when six rows are out. Behind the strip repeat very faint times and thin lines, fading to the left. At 390px place the strip under the text at full width. Provide the list in the HTML from the start, use time elements, and show all rows at once under reduced motion.",
+  "checks": [
+   "Rows never show above the slot",
+   "Each row has who, what and when",
+   "The list is complete without script",
+   "Reduced motion shows all rows"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "board-kanban-tinted-columns-with-value-bar",
+  "name": "Kanban board with tinted stages and an open-versus-won value bar",
+  "category": "showcase-demo",
+  "styles": [
+   "minimal",
+   "bold-color"
+  ],
+  "interactions": [
+   "drag",
+   "keyboard"
+  ],
+  "animations": [
+   "slide",
+   "color-shift",
+   "count-up"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "agency",
+   "jobs-hr"
+  ],
+  "project_types": [
+   "crm",
+   "saas-landing",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "deal, hiring or task pipelines with values",
+   "try-it board on a product page"
+  ],
+  "avoid_when": "Avoid with more than six stages without sideways scroll.",
+  "purpose": "Lets visitors move a deal and see the money bar react at once.",
+  "anatomy": "Heading and one line. A white summary card with one long bar: open value as orange hatching, won value as solid green, with both amounts under it. Then four stage columns, each a stronger tint, the last green; header with a square, name and count; white cards with company, contact and amount. A note explains the keyboard way.",
+  "layout": "Section 1440 by 1064px, inner 1319px, blocks 32px apart. Four equal columns of about 320px with 14px gaps, about 335px high. Bar about 26px high.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Column title 17px weight 600. Card company 15.5px weight 600, contact 14px #5a5f7f, amount 18px weight 600. Totals about 27px weight 600.",
+  "spacing": "Column radius about 20px, padding 14px. Card radius about 14px, gap 10px. Tints from #ffeddd to #ffc8ac and #baf0b0 (read from images).",
+  "motion": "The two bar parts change by flex-grow in 520ms cubic-bezier(0.23, 1, 0.32, 1); card shadow in 160ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 1026px high with 20px gaps. Use sideways scroll with snap or stacked stages.",
+  "implementation": "Pointer events or a drag library with sorting. Left and right arrow keys move a focused card between stages. Update counts and totals from one list.",
+  "libraries": [
+   {
+    "name": "dnd-kit",
+    "why": "Optional for React: gives pointer, touch and keyboard dragging with announcements."
+   }
+  ],
+  "customize": "Change stages and tints. Keep hatched for open and solid for won.",
+  "a11y_perf": "Announce the new stage. Arrow keys must not scroll the page while a card is moved. Hatching gives a second sign beside colour.",
+  "prompt": "Build a small working pipeline board, 1319px wide, on #eceef4. First a 61px heading and a 20px line that invites a drag. Then a white summary card, radius 20px, with a 26px-high bar: the open value is drawn as diagonal orange lines, the won value as solid #4cd527, in proportion; under the ends print \"Open\" and \"Won\" with 27px amounts. Below it are four columns with 14px gaps, radius 20px, padding 14px. Column tints go from very pale orange to stronger orange, and the last is pale green. Column header: a small square in the stage colour, the stage name at 17px weight 600 and the card count at the right. Cards are white, radius 14px, with company, contact and amount in three lines. Cards can be dragged with mouse or touch, and moved with the left and right arrow keys when focused. A drop in the last column turns the card into won value: the bar shares change in 520ms with cubic-bezier(0.23, 1, 0.32, 1), and counts and totals update. A lifted card gets a deeper shadow in 160ms. Under the board one 15px note says the data is sample data and names the keys. At 390px let the board scroll sideways with snap and show 85 percent of the width per column.",
+  "checks": [
+   "Moving a card updates counts, totals and bar",
+   "Arrow keys move a focused card",
+   "Open and won differ by pattern as well as colour",
+   "Touch dragging does not scroll the page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "card-grid-client-pigeonholes-receive-post",
+  "name": "Client workspaces as open boxes that catch thrown messages",
+  "category": "showcase-demo",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "rotate",
+   "spring"
+  ],
+  "tech": [
+   "css-grid",
+   "css-3d",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "crm",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "multi-tenant products, agencies and folders",
+   "showing that data of clients stays apart"
+  ],
+  "avoid_when": "Avoid if tenants share data; the metaphor would be wrong.",
+  "purpose": "Shows separation in one look: each client has a box, and mail only lands in its own.",
+  "anatomy": "Hero version: orange field with a faint grid of boxes, title, text and button left, then the selected workspace with four figures. Right: a 3 by 2 grid of boxes drawn with a darker inside and a coloured front label; the last box is \"your next client\". Small message cards fly in and stand in their box. Home version: pale field, colour lines run into the boxes, each has a counter disc, and a tap sends one more.",
+  "layout": "Hero 1440 by 1900px, sticky inner screen; boxes 223 by 237px with 13px gaps. Home section 1440 by 897px; boxes 229px square with 14.4px gaps.",
+  "typography_color": "Hero title 88.16px/87.28px weight 600, tracking -3.97px. Box name 17 to 18px weight 600. Figures about 27px weight 600 with 14px labels. Inside of a box: the hue mixed with about 26 percent black.",
+  "spacing": "Box radius 12 to 14px; label strip about a third of the height; selected box has a 3px #12142b outline with a gap. Home section padding 172.8px 0 216px.",
+  "motion": "On scroll, cards fly from below with turns of 40 to 50 degrees and settle at small angles of 2 to 6 degrees.",
+  "hover": "Box rises 3px in 180ms cubic-bezier(0.23, 1, 0.32, 1) and scales to 0.98 when pressed.",
+  "responsive": "At 390px boxes stay in 3 columns, 112px wide with 7 to 8px gaps; hero title 35.1px.",
+  "implementation": "Build a box from a back plate, a clipped inner shape and a front strip with a higher z-index, so cards sit between them. Animate cards along an arc from a shared start point to the box centre.",
+  "libraries": [],
+  "customize": "Change clients, hues and card face. Keep one empty last box as the invitation.",
+  "a11y_perf": "Boxes are buttons that name the client and the count. Announce the change. Reduced motion: cards appear in place.",
+  "prompt": "Build a client boxes section. Left column: an 88px title, weight 600, tracking -0.045em, a 20px text, a dark pill button, and below it the selected client name with four small figures. Right: six boxes in a 3 by 2 grid, 223 by 237px, 13px gaps, radius 14px. Each box looks open: the back and inner sides use the client hue mixed with 26 percent black, and a front strip over the lower third uses the pure hue with the name at 17px weight 600. Use blue, red, pink, green, yellow and cyan. The last box says \"Your next client\". Message cards are white, radius 14px, with a coloured dot and dark bars. As the user scrolls through the pinned section, cards fly up from the lower left, turning 40 to 50 degrees, and land upright behind the front strip of the right box, tilted 2 to 6 degrees. Selecting a box gives it a 3px ink outline and updates the figures. A tap also throws one more card and raises the counter disc. On hover a box rises 3px in 180ms with cubic-bezier(0.23, 1, 0.32, 1). At 390px keep three columns of 112px. Reduced motion places all cards at once.",
+  "checks": [
+   "Cards end between the back and the front strip",
+   "Selecting a box changes the figures",
+   "The last box invites a new client",
+   "At 390px three boxes fit in a row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "code-demo-split-language-tabs-response-panel",
+  "name": "Split code demo with language tabs, copy button and response panel",
+  "category": "showcase-demo",
+  "styles": [
+   "dark",
+   "technical",
+   "glassmorphism"
+  ],
+  "interactions": [
+   "tabs",
+   "copy"
+  ],
+  "animations": [
+   "slide",
+   "fade",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "framer-motion"
+  ],
+  "industries": [
+   "developer-tools",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "show the first request of an API on a marketing page",
+   "compare the same call in several languages"
+  ],
+  "avoid_when": "Avoid when the sample cannot run as shown; developers test it and lose trust fast.",
+  "purpose": "Proves that integration is simple by showing one real request and its response next to four short developer benefits.",
+  "anatomy": "Left: pill, heading with a gradient word, lead, a bulleted list of benefits with cyan dots (title plus one line). Right: glass code panel with a toolbar (three language tabs with icons, copy button at right), the code body in monospace, and a nested response box with a status chip and body text. A cyan glow surrounds the panel.",
+  "layout": "Section 751px tall at 1440px with 128px vertical padding. Two columns of about 536px with a 64px gap.",
+  "typography_color": "H2 Space Grotesk 48px/48px 700 #ffffff. Lead Manrope 18px/29.25px #9ca3af. Tabs 14px/20px 500; active #67e8f9 on rgba(6,182,212,0.2). Code monospace about 13px. Status chip green on dark green. Background gradient #111827, #111827, #1f2937.",
+  "spacing": "Tabs 36px tall, 8px 16px padding, 8px radius, 4px gap. Panel radius about 16px with a thin slate border. Response box inset with a 1px border.",
+  "motion": "The code column slides in from translateX(30px) and the benefit rows from translateX(-20px), each with opacity 0 to 1, when the section enters the viewport. Tabs change over 150ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 1124px tall, single column, copy first. The three tabs stay in one row; long code lines scroll inside the panel.",
+  "implementation": "Use a tabs pattern with roving focus and render all snippets on the server so they are indexable. Highlight at build time with Shiki. Fix the code body height to the longest snippet so switching tabs does not move the page. Copy should give a \"Copied\" message in a live region.",
+  "libraries": [
+   {
+    "name": "Radix Tabs",
+    "why": "Correct tab roles and arrow-key movement; recommended, not detected on the source."
+   },
+   {
+    "name": "Shiki",
+    "why": "Build-time highlighting with no client script."
+   }
+  ],
+  "customize": "Safe: languages, snippet, accent. Keep the response directly under the request and keep the snippet under about 14 lines.",
+  "a11y_perf": "Code must scroll inside a focusable region with a label. Do not put real credentials in samples; use environment variable names. Use overflow clip on the section so sideways reveals never widen the page.",
+  "prompt": "Build a dark two-column code demo section, 128px vertical padding, 1136px content, 64px gap, background gradient to bottom right #111827 to #1f2937. Left column: a pill, a 48/48 bold white heading with one gradient word, an 18/29 lead in #9ca3af, and four benefits, each with a small cyan dot, a 16px semibold white title and a 14px grey line. Right column: a glass panel with 16px radius, thin slate border and a soft cyan outer glow. Its toolbar holds three language tabs (36px tall, 8px 16px padding, 8px radius, 14px medium; active tab #67e8f9 text on cyan at 20%) and a copy button at right. The body shows a syntax-coloured monospace request of at most 14 lines using environment variable names for secrets. Under it, inset, a response box with a green \"200 OK\" chip and a short JSON body. Switching tabs swaps the snippet without changing panel height. Copy writes to the clipboard and announces \"Copied\". On first view the left rows slide in from 20px left and the panel from 30px right with a fade, once. At 390px stack copy above the panel and let long lines scroll inside it. Use tab roles with arrow keys and skip the slides under reduced motion.",
+  "checks": [
+   "Switching languages does not change the panel height",
+   "Copy places the visible snippet on the clipboard and announces it",
+   "At 390px code scrolls inside the panel and the page does not scroll sideways",
+   "Tabs work with arrow keys"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "perione.in",
+    "url": "https://perione.in/",
+    "access": "public"
+   }
+  ],
+  "recipe": "code-tabs.html"
+ },
+ {
+  "id": "dashboard-frame-straddling-dots-to-blue",
+  "name": "Framed dashboard between a dotted white area and a deep blue area, with four steps below",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "bold-color",
+   "technical"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "dashboard",
+   "crm"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "main product screenshot with the working steps under it",
+   "transition from a light page to a dark one"
+  ],
+  "avoid_when": "Avoid when the screenshot is unreadable at about 800px or shows real customer data.",
+  "purpose": "Uses the product picture as the hinge between promise (white) and method (blue).",
+  "anatomy": "Eyebrow and heading on white with a faint dot grid. A browser-style screenshot in a thick gradient frame. Half way down the frame the background becomes blue and darkens to navy. Four columns with icon tile, title and text follow, then a hairline and a row of outlined pills.",
+  "layout": "Section 1107px high. Frame about 836px wide and 468px high, blue starts at about 82% of its height. Four columns of 234.5px with 24px gap, items 196px high. Six pills in one row.",
+  "typography_color": "Heading 36px/41.4px weight 600 #051441. Step title about 18px weight 600 white, text 14px/21px weight 500 white. Blue runs from about #0036d9 to #051441.",
+  "spacing": "Frame about 16px thick, radius about 24px, inner image radius 12px. Icon tiles about 50px, radius 8px, background rgba(255,255,255,0.11), border 1px rgba(255,255,255,0.3). Pills radius 50px with the same fill and border.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the frame fits 360px, still crossing into blue near its lower edge; steps stack in one 360px column with 24px gap and hairlines; section 1588px high.",
+  "implementation": "Paint the split on a wrapper that contains only the frame, so the change point follows the frame height, then continue the gradient below. Make the frame with padding and a gradient background on the parent. Dots are a radial-gradient tile of about 12px.",
+  "libraries": [],
+  "customize": "Gradient frame colours, steps (3 to 5) and pills are free. Keep the background change inside the frame height.",
+  "a11y_perf": "Write alt text that says what the screen shows. Serve 836px and 1672px AVIF versions and set aspect-ratio. Check pill text on the lightest blue.",
+  "prompt": "Build a product showcase that crosses from white to blue. Top area: white with a 12px radial-dot pattern in very light grey; centred eyebrow and heading 36px/41px weight 600 #051441. Below it a product screenshot about 836x468px: image radius 12px inside a 16px thick frame with radius 24px, the frame filled by a gradient from #0036d9 on the left through pale lavender to cyan #46b9e6 on the right. At 82% of the frame height the section background switches to blue #0036d9 and then darkens to #051441 at the bottom. Under the frame, 48px lower, a four-column grid in a 1010px container with 24px gaps: each item has a 50px tile (radius 8px, white at 11% fill, 1px white border at 30%) with a white line icon, a title at 18px weight 600 and text at 14px/21px, all white. Then a 1px white line at 25% opacity and a centred row of six pills, 40px high, radius 50px, same translucent style, 12px weight 600 text. No motion. At 390px the frame is 360px wide with an 8px border, the steps stack in one column separated by hairlines, and pills wrap. The colour change must stay inside the frame at every width.",
+  "checks": [
+   "The background change is hidden behind the frame at 390px, 768px and 1440px",
+   "Four step columns share one top line at 1440px",
+   "Pills wrap without overflow at 390px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-agent-chat-with-stage-rail",
+  "name": "AI agent chat demo with visible tool steps and a stage rail",
+  "category": "showcase-demo",
+  "styles": [
+   "dark",
+   "technical",
+   "minimal"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "scale"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "ai",
+   "saas",
+   "crm-erp",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "hero of an AI agent service",
+   "explaining what happens between a question and an answer"
+  ],
+  "avoid_when": "Avoid when the product is not a chat, or when the shown steps do not match what the system really does.",
+  "purpose": "Shows that the agent looks things up and acts, and does not only talk.",
+  "anatomy": "Near-black window with a title bar and a status sign. The chat sits at the bottom of the window: customer message left in a dark bubble, a small pill in the centre that names the tool call and its result count, agent answer right in an accent bubble. Below is a rail of four stages (understand, retrieve, act, update CRM) where done stages are ticked and the current one is lit. Under the window three small facts in ruled columns.",
+  "layout": "Window 640px wide in the right half of a 1320px shell, 494px high with its caption rows; the hero section is 1093px high. The chat area aligns to the bottom. Rail is four equal cells about 40px high. The facts row has three equal columns.",
+  "typography_color": "Bubbles 13.76px: customer #eceae4 on #121822, agent #04161a on #2bcbdc. Tool pill about 11px #9aa1ab with accent check. Rail labels Inter about 10px uppercase, active #eceae4, others #5f6570. Window about #0a0e14.",
+  "spacing": "Bubbles 10px 14px padding, 16px radius, at most 82% of the width, about 10px between messages. Rail has a 1px rgba(236,234,228,0.1) top line.",
+  "motion": "Messages and tool pills enter from scale 0.98, 10px lower and opacity 0 to rest over 0.5s cubic-bezier(0.16, 1, 0.3, 1), one after another. While the agent works, three dots loop between opacity 0.35 and 1 and rise 3px. The rail stage changes together with the message it belongs to.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the window is one 350px column under the hero text and the rail keeps four cells with shorter labels.",
+  "implementation": "Drive the scene from one script array of steps: {type, text, stage, delay}. Render the list bottom-aligned with flex-end so new messages push older ones up without layout jumps outside the window. Fixed window height. Start when half visible, and hold the final frame for some seconds before a restart.",
+  "libraries": [],
+  "customize": "Conversation, tool names, stage names and accent. Keep tool steps visible and keep one conversation per page.",
+  "a11y_perf": "Provide the conversation as a static text list for assistive tech and hide the moving copy. Give a pause button if it loops. Under reduced motion show the finished conversation. In the capture the upper part of the window was empty at the start, so begin with the first message present.",
+  "prompt": "Build an AI agent demo window, about 640x490px, fill #0a0e14, 14px radius, 1px rgba(236,234,228,0.1) ring. Title bar 40px: three dots, a channel title at 11px uppercase, and a \"in production\" sign with a dot at the right. The chat area aligns its content to the bottom. Play one conversation from a step list: a customer bubble at the left (#121822, text #eceae4, 14px, 16px radius, 10px 14px padding, at most 82% wide), then a centred tool pill at 11px such as \"retrieve: inventory, 3 matches\" with an accent check, then the agent bubble at the right (#2bcbdc with #04161a text), then a second tool pill for the action. While the agent works show three dots that pulse and rise 3px. Every item enters from scale 0.98, 10px lower, opacity 0 to rest over 500ms cubic-bezier(.16,1,.3,1), with 900 to 1400ms between items. Under the chat put a rail with four equal cells: understand, retrieve, act, update CRM, 10px uppercase. Done cells show a check, the current cell is #eceae4, later ones #5f6570. The rail changes with the matching step. Begin with the first message already visible, hold the end for 5s, then restart. Add a pause button. Below the window show three facts in ruled columns. At 390px use 350px width. Under reduced motion show the finished conversation with all stages checked.",
+  "checks": [
+   "First message is visible before the animation starts",
+   "Rail stage always matches the last shown step",
+   "Window height never changes",
+   "Reduced motion shows the full conversation"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-audio-review-waveform-findings-reveal",
+  "name": "Scrubbable call waveform that reveals transcript lines and a verdict row",
+  "category": "showcase-demo",
+  "styles": [
+   "skeuomorphic",
+   "minimal"
+  ],
+  "interactions": [
+   "range-slider",
+   "drag",
+   "keyboard"
+  ],
+  "animations": [
+   "scroll-scrub",
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css-grid",
+   "svg"
+  ],
+  "industries": [
+   "ai",
+   "telecom",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "AI review, transcription or quality scoring products",
+   "showing a check that disagrees with what a person saved"
+  ],
+  "avoid_when": "Avoid if there is no contradiction or finding to reveal; a plain player is clearer.",
+  "purpose": "Shows how an automated review finds a mismatch, step by step, on one sample.",
+  "anatomy": "Heading left, two-line text right. One tall pale panel: speaker label and the line being spoken, a wide bar waveform with a yellow round knob on the playhead, then a bottom row with a big score and three label and value pairs: what the person saved, what the review heard, and the result in red when they differ. A small note under the panel.",
+  "layout": "Section 1440 by 1144px. Panel 1360px wide. Bottom row is 4 columns: 87px, then three of about 334px, column gap 57.6px. Waveform spans nearly the full panel.",
+  "typography_color": "Heading 58.24px/61.15px weight 500. Spoken line about 26px. Score about 60px weight 600 with a 15px label. Values about 26px weight 500; mismatch #c4231a. Unplayed bars #bdb7b9-like grey, played bars #241e20, knob #f2d32e.",
+  "spacing": "Section padding 123.84px 0. Panel radius 36px, padding about 48px, inner highlight and wide shadow. Bars about 5px wide with round ends.",
+  "motion": "The played layer is uncovered by clip-path inset from the right as progress grows. Before their moment the results sit at low opacity; each fades and moves up in 260ms cubic-bezier(0.22, 1, 0.36, 1). The page capture tied the playhead to scroll as well as to an input.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the bottom grid becomes 2 columns (84px and 190px) with 20px by 43px gaps; the section is 1095px high.",
+  "implementation": "Put a native range input over the waveform, visually hidden but focusable. Render the bars twice, grey and ink, and clip the ink layer with a custom property. Keep a list of time marks for transcript lines and results. Scroll may set the value until the user first touches the control.",
+  "libraries": [],
+  "customize": "Change bars, lines and result fields. Keep the order: hear, then score, then mismatch last.",
+  "a11y_perf": "Faded results must stay out of the reading order or be fully readable; do not leave 20 percent grey text as content. Give the slider a value text such as time and line. Provide the transcript as text.",
+  "prompt": "Build an audio review demo. Header row: a 58px two-line heading at left and a short 19px text at right. Under it one panel, 1360px wide, radius 36px, padding 48px, pale gradient, soft wide shadow. Top of the panel: speaker label in 15px and the current spoken line in 26px. Middle: a waveform of about 90 vertical round-ended bars across the full width, unplayed in light grey, played in #241e20, with a 48px yellow knob at the playhead. Make the knob a range input that can be dragged and moved with arrow keys. Bottom: a row of four columns, 87px plus three of 334px, 57px gap: a 60px score, then label and value pairs for saved result, detected result and verdict. Start with the values hidden from view and reveal each at its time mark by fade and 14px rise in 260ms with cubic-bezier(0.22, 1, 0.36, 1). The verdict comes last and turns #c4231a when the two results differ. Advance the playhead with scroll until the visitor uses the slider, then leave it to them. At 390px use two columns for the results. Under reduced motion show the finished state and keep the slider working.",
+  "checks": [
+   "Dragging the knob changes the spoken line and played bars",
+   "The verdict appears only after both results are shown",
+   "The slider works from the keyboard",
+   "With reduced motion all results are visible"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-chat-thread-types-itself-square-bubbles",
+  "name": "Scripted chat thread that types and answers as it enters, beside a heading or photos",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "minimal",
+   "playful"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up",
+   "stagger",
+   "pulse"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "intersection-observer"
+  ],
+  "industries": [
+   "pets",
+   "home-services",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "show how a personal consultation feels before the first message",
+   "aftercare or support promise without testimonials"
+  ],
+  "avoid_when": "Avoid when it could be mistaken for a real customer conversation; label it as an example.",
+  "purpose": "Makes \"we answer personally\" believable by showing three or four typical lines.",
+  "anatomy": "A short thread. Visitor lines at the right on tan, business lines at the left on light with a small round logo. Before a business line appears, a small bubble with three moving dots takes its place. In the aftercare version three tilted photo prints stand beside the thread and a message button closes the section.",
+  "layout": "Bubbles use at most 448px or 88 percent of the thread. Aftercare thread: 12px gaps, bubbles 45px high for one line, 244 to 376px wide. Section 1440 x 828px.",
+  "typography_color": "Bubble text about 17.95px with a tight line height of 1.375. Visitor bubble #cdbea8, business bubble #f3f0ea on the dark ground, all with #2b2420 text. Section title General Sans 74.6px/73px 300.",
+  "spacing": "Bubble padding 10px 14px, radius 0. Logo about 28px with a 10px gap, aligned to the bottom of the bubble.",
+  "motion": "A line fades in and rises 10px over 450ms cubic-bezier(0.23, 1, 0.32, 1). The typing bubble shows for 900ms; its dots go from opacity 0.45 to 1 and rise 0.28em in turn. Then the answer fades in over 400ms in the same place.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the thread takes the full column under the heading; the aftercare section grows to 937px and keeps the 12px gap.",
+  "implementation": "Reserve the full height from the start: render the real bubble invisibly and put the typing bubble on top of it, so nothing below moves. Use CSS animation-delay per line and start it with one class when the thread is 40 percent visible. Play once.",
+  "libraries": [],
+  "customize": "Lines, tints and logo are free. Keep three to five lines, one speaker per side and a total length under 6 seconds.",
+  "a11y_perf": "Mark the thread up as a list with the speaker in hidden text. Hide typing dots from assistive technology. Under reduced motion show all lines at once.",
+  "prompt": "Build a scripted example chat for a marketing page. Thread width up to 768px, gap 12px. Visitor lines are aligned right in #cdbea8; business lines are aligned left in #f3f0ea with a 28px round [logo] at the lower left. All text is 18px in #2b2420 with line height 1.375; bubbles have padding 10px 14px, radius 0 and a maximum width of min(448px, 88%). When 40 percent of the thread is visible, play it once: each line fades in and rises 10px over 450ms cubic-bezier(0.23, 1, 0.32, 1). Before a business line, show a small bubble with three dots for 900ms; the dots pulse between 45 and 100 percent opacity and hop 0.28em in turn. Then replace it with the message over 400ms. Reserve the height of every line from the start so the page does not jump. Use this script: visitor \"[question about item]\", business \"[friendly answer]\", business \"[next step]\". Add a small caption \"Example conversation\". Place it beside a 75px/73px weight 300 heading on desktop and under the heading at 390px. With reduced motion show the complete thread at once. Mark it up as an ordered list with hidden speaker names.",
+  "checks": [
+   "Nothing below the thread moves while it plays",
+   "The thread plays only once",
+   "Speaker names exist in the markup",
+   "Reduced motion shows all lines immediately"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-frame-breathing-glow-browser-recording",
+  "name": "Browser recording in a violet-edged frame with a slow breathing glow",
+  "category": "showcase-demo",
+  "styles": [
+   "dark",
+   "soft-gradient",
+   "technical"
+  ],
+  "interactions": [
+   "play-media"
+  ],
+  "animations": [
+   "pulse",
+   "video-loop"
+  ],
+  "tech": [
+   "css",
+   "video"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "light product interface shown on a dark marketing page",
+   "screen recording of a browser extension at work",
+   "framing one key demo without a heavy device mockup"
+  ],
+  "avoid_when": "Avoid on light pages, where the glow is invisible, and avoid more than one glowing frame on screen; two breathing lights read as noise.",
+  "purpose": "Separates a white product interface from a near-black page and signals that the recording is live, without a laptop or phone mockup.",
+  "anatomy": "Three layers: a blurred colour glow centred behind, a rounded frame with a thin violet edge, and the recording itself, which keeps its real dark browser toolbar on top so the frame needs no fake window controls.",
+  "layout": "Frame about 1000px by 563px (16:9), centred inside a 1152px container. The glow is absolutely centred with translate(-50%, -50%) and extends slightly past the frame on all sides.",
+  "typography_color": "No text of its own. Edge about #c084fc, page #0f1419, recording mostly white with a dark grey toolbar.",
+  "spacing": "Radius about 16px, border 1px solid #c084fc, overflow clipped. About 128px of clear space sits between the button row and the frame.",
+  "motion": "Glow loop: opacity 0.25 to 0.35 to 0.25 with scale 1 to 1.02 to 1, 4s ease-in-out, infinite. The frame does not move.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the frame is about 322px wide with the same ratio, so interface text becomes unreadable. Supply a phone crop of the recording there.",
+  "implementation": "Wrap the video in a position: relative box with isolation: isolate. Add ::before with inset 0, a violet-to-blue background, filter: blur(40px), z-index -1. Animate opacity and transform only, and keep the change small (0.1 opacity, 2% scale); larger values look like a loading state.",
+  "libraries": [],
+  "customize": "Change the glow hue and blur freely. Keep the amplitude tiny and the cycle at 4s or longer. Keep the edge thinner than 2px.",
+  "a11y_perf": "Blur on a large layer is costly on weak phones; use a pre-blurred image or radial-gradient there. Provide captions or a text summary of what the recording shows, and a pause button because the loop runs longer than 5 seconds. Disable the pulse under reduced motion.",
+  "prompt": "Build a product demo frame for a dark page (#0f1419). Create a relative wrapper, max width 1000px, centred, aspect ratio 16:9, isolation isolate. Inside it place a muted looping screen recording [PRODUCT VIDEO] with a poster, object-fit cover, 16px radius and a 1px solid #c084fc edge. Let the recording include its own browser toolbar so no fake window dots are needed. Behind the frame add a pseudo-element of the same size filled with a violet-to-blue radial gradient and blurred by 40px. Animate this layer in a 4s ease-in-out infinite loop between opacity 0.25 at scale 1 and opacity 0.35 at scale 1.02; animate nothing else. Leave about 128px of empty space above the frame. Add a visible 44px pause button in the lower corner and a one-sentence text description below for people who cannot see the video. At 390px swap to a [PHONE CROP] recording that shows only the active panel, so labels stay readable at about 322px width, and replace the blur filter with a static radial gradient. Under prefers-reduced-motion hold the glow at opacity 0.3 and show the poster until the visitor presses play.",
+  "checks": [
+   "The glow never covers the recording",
+   "Opacity stays between 0.25 and 0.35 during the loop",
+   "The frame keeps a 16:9 ratio before the video loads",
+   "Reduced motion stops both the glow and autoplay"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "lazyapply.com",
+    "url": "https://lazyapply.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-hold-to-talk-device-waveform-timer",
+  "name": "Hold-to-talk device demo with status line, timer, waveform and playback line",
+  "category": "showcase-demo",
+  "styles": [
+   "playful",
+   "editorial",
+   "illustration-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard",
+   "hover"
+  ],
+  "animations": [
+   "pulse",
+   "rotate",
+   "scale"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "events",
+   "telecom",
+   "saas",
+   "ai"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "creative-portfolio",
+   "ecommerce"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "explain a voice or recording product without asking for the microphone",
+   "show a press-and-hold gesture before the visitor buys the device"
+  ],
+  "avoid_when": "Avoid when a real recording is expected; this demo must say that nothing is recorded. Avoid on pages where Space is needed for scrolling while the demo has focus by default.",
+  "purpose": "Lets people feel the main gesture of the product, lift, talk, hang up, in the page itself.",
+  "anatomy": "Section head: condensed title left, serif paragraph right, heavy rule below. Under it two parts. Left: a flat drawing of the device with thick outlines; the whole device is one button, with a two-line instruction under it. Right, behind a vertical hairline: status with a dot at the left and a large timer at the right, then a row of small bars as the waveform, then a thin line with a round marker, then a caption that states the demo is simulated.",
+  "layout": "Section 1055px high with 158.4px top padding. Content 1319px. Device about 240px wide by 400px high, centred in the left third. Panel about 822px wide starting at about 500px from the content edge. Waveform is a flex row of about 48 bars, each 14px wide and 10px high at rest, 3px gap.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Paragraph: Source Serif 4 24px/33.12px #34332f. Status: Libre Franklin 15px weight 600. Timer: League Gothic about 84px #121212. Instruction: about 13px weight 620, centred. Caption 13px/18.85px italic serif #5c5b56. Device red #e8262b with #121212 outlines, marker #00f2fd on paper #eae9e4.",
+  "spacing": "Panel left border 1px #121212 with about 50px inside. Bars solid #121212, radius 0. Track line 1px, marker about 20px with a 2px outline. Closing rule 3px at the section end.",
+  "motion": "While held: a recording dot blinks to 0.25 opacity, the timer counts, bar heights follow a simulated wave (deduced from the caption and code names). At rest all bars return to 10px and the timer shows 0:00.",
+  "hover": "The handset lifts by translate(-2px, -5px) and rotates -2deg in 260ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "responsive": "At 390px it is one 354px column with 18px gaps: paragraph, rule, device about 180px wide and 340px high, instruction, status and timer, waveform, caption. Section height 1115px. The bars get narrower so the row still fits.",
+  "implementation": "Make the device a real button. Start on pointerdown, stop on pointerup, pointercancel and blur; for keyboard use Space keydown and keyup and ignore repeats. Drive bars with a few sine waves plus noise in requestAnimationFrame and scale them with transform scaleY, not height. Keep three states: idle, recording, playback. Set touch-action none on the device only while held.",
+  "libraries": [],
+  "customize": "Safe: device drawing, state words, number of bars, accent colour. Keep the state line and the timer on one row and keep the honest caption; without it people look for a permission prompt.",
+  "a11y_perf": "Announce state changes in a polite live region, not each second. Offer a click-to-start and click-to-stop alternative for people who cannot hold a button. Stop the animation frame loop at idle. Under reduced motion keep the timer and use a static wave.",
+  "prompt": "Build an interactive explainer for a voice device. Section on paper #eae9e4, content 1319px, title [Lift. Talk. Hang up.] in a condensed grotesque 84px/76px at the left, a serif paragraph 24px/33px at the right and a 3px rule below. Under the rule, left third: a flat SVG drawing of [the device] about 240px by 400px in red #e8262b with 2px to 3px #121212 outlines. The drawing is one button; below it a centred 13px bold instruction explains press and hold, and Space for keyboard users. Right two thirds, behind a 1px vertical line with 50px padding: a row with a dot and the state word (15px bold) at the left and a condensed timer 0:00 at about 84px on the right; a row of 48 black bars, 14px wide, 10px high at rest, 3px apart; a 1px track with a 20px cyan #00f2fd marker; a 13px italic caption that says the sound is simulated and no microphone is used. Hover lifts the handset by -2px, -5px and -2 degrees in 260ms, cubic-bezier(0.16, 1, 0.3, 1). While held, the dot blinks, the timer counts and the bars scale with a simulated wave. On release show a saved state and play the wave back along the track. At 390px stack in one column: device first, then state row, bars, caption.",
+  "checks": [
+   "Holding and releasing works with mouse, touch and the Space key",
+   "No microphone permission is requested",
+   "Releasing outside the device still stops the recording state",
+   "At 390px the bar row fits the content width without clipping",
+   "A caption states that the demo is simulated"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-keyboard-shortcut-keys-drive-list",
+  "name": "Keyboard shortcut demo with pressable keycaps and a live list",
+  "category": "showcase-demo",
+  "styles": [
+   "bold-color",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "keyboard",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "js-vanilla",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "power-user features",
+   "teaching three to six shortcuts"
+  ],
+  "avoid_when": "Avoid when most visitors are on phones and the keys mean little there.",
+  "purpose": "Teaches shortcuts by use: press the key and the list reacts.",
+  "anatomy": "Yellow field with a pattern of outlined keys. Left: heading, text and four raised keycaps with a letter and a name. Right: a white list window with five conversations, status chips, a blue outline on the current row, and a reply box at the foot.",
+  "layout": "List window about 720px wide, rows about 70px high. Keycaps about 92px square with small gaps, in one line.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Key letter about 30px weight 600, name 14px. Row name 16px weight 600, message 15px, chip 13px weight 600 on pale green.",
+  "spacing": "Keycaps radius about 14px with a darker lower side of about 8px. Selected row 1.5px #0063fd line on #e3ecff, radius about 10px. Window radius about 20px.",
+  "motion": "Keys go down and rows change on press. Times were not measured; use about 100ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the heading is 32px/32.64px, the keys fit in one row of four and act as buttons above the list.",
+  "implementation": "Listen for keys only while the demo is in view and no field has focus. Buttons and keys call the same actions. Return the reply box focus with Escape.",
+  "libraries": [],
+  "customize": "Change letters and actions. Keep to four or five keys.",
+  "a11y_perf": "Single-letter shortcuts can clash with screen readers: limit them to the focused demo area. Keep a visible focus. Text on yellow must be ink.",
+  "prompt": "Build a shortcut demo on a flat #fee203 section with a faint pattern of outlined keycaps. Left: a two-line 61px heading, weight 600, tracking -0.04em, a 20px text and a row of four keycaps, 92px square, radius 14px, yellow with a darker 8px lower side: J next, K previous, R reply, E done, each with the name in 14px below the letter. Right: a white list window, 720px wide, radius 20px, with five rows of 70px: initials disc, name in weight 600, one line of message and a pale green status chip. The current row has a pale blue ground and a 1.5px blue line. A reply box sits under the list. J and K move the current row; R puts focus into the reply box, whose label names the person; E marks the row as done: it gets a tick, slides out and the next one becomes current. Pressing the real key or clicking the keycap does the same, and the cap goes down 6px for about 100ms. When the list is empty, show a short \"all done\" line with a reset. Listen for keys only while this section has focus or is hovered, and never while the user types. At 390px keep the caps as buttons above the list.",
+  "checks": [
+   "Real keys and keycap clicks give the same result",
+   "Shortcuts do nothing while typing in the reply box",
+   "The current row is visible at all times",
+   "Reset restores the list"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-kiosk-capture-feeds-live-lead-table",
+  "name": "Kiosk screen demo whose captured email drops into a live lead table",
+  "category": "showcase-demo",
+  "styles": [
+   "dark",
+   "playful",
+   "illustration-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "form-input",
+   "multi-step",
+   "hover"
+  ],
+  "animations": [
+   "float-loop",
+   "pulse",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "canvas-2d",
+   "js-vanilla"
+  ],
+  "industries": [
+   "events",
+   "saas",
+   "crm-erp",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "crm",
+   "creative-portfolio"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "prove that a front-end device feeds a back-office list",
+   "explain lead capture to buyers who care about the list, not the device"
+  ],
+  "avoid_when": "Avoid when real data would be collected; a demo that keeps an address needs consent. Avoid if the visitor cannot see both sides at once on desktop.",
+  "purpose": "Shows cause and result side by side: the guest taps and types on the left, the team gets a new row on the right.",
+  "anatomy": "Dark section with a title left and a serif paragraph right. Below left: the device drawn in CSS, a tall capsule with a white shell, a pale light ring and a black screen; the screen shows a logo, four small floating shapes, a tap prompt and a hand icon; under it a pole, a foot and a caption that says the data is a sample. Below right: an inbox icon in a square with a count badge, a list title and note, then a table with guest, photo thumbnail and time.",
+  "layout": "Section 1281px high, 158.4px padding. Device shell 318px by 566px, pole 29px by 68px, foot 204px by 14px, centred in the left half. Table 647px wide in the right half. Rows repeat every 61px, thumbnails 54px by 36px, time right-aligned.",
+  "typography_color": "Title: League Gothic 84px/75.6px #f2f1ec. Paragraph: Source Serif 4 24px/33.12px #d3d2cc. List title: League Gothic 33.6px. Cells: Libre Franklin 15px weight 600 #f2f1ec; heads 13px #a9a8a2. Shell #f7f7f4, shapes outlined 2px in #ffe600, #ff1f8e and #00f2fd, badge #00f2fd with #121212 text, ground #121212.",
+  "spacing": "Shell radius 999px, screen inset about 24px. Table head between a 3px and a 1px #f2f1ec rule, rows with 1px #34332f rules. Icon square about 60px with a 1px border.",
+  "motion": "Four shapes float with translateY from -5cqi to 5cqi and rotate from -8deg to 8deg, 4.6s to 7s, ease-in-out, endless and out of step. The hand icon taps every 2.4s: still until 60%, up 16%, down 6%, rest. After a tap the screen goes on to an email step and the new row appears in the table (deduced from the caption and controls).",
+  "hover": "The tap label gets a 2px underline. The button to start again turns to #f2f1ec with dark text in 160ms.",
+  "responsive": "At 390px one column: device 256px wide first, caption, then the list head and the table at full width. Section height 1362px.",
+  "implementation": "Hold one state: step (idle, countdown, email, done) and a list of rows. Set container-type inline-size on the screen and size its content in cqi, so the same markup works at 318px and 256px. Mask addresses before they enter the table and keep them in memory only. Draw thumbnails once on small canvases.",
+  "libraries": [],
+  "customize": "Safe: device shape, list columns, shapes and colours. Keep the list beside the device and the count badge; the badge is what the eye catches when the row lands.",
+  "a11y_perf": "Label the email field, keep focus inside the step sequence and announce the new row politely. Pause the floating shapes and the tap hint off screen and under reduced motion. State clearly that nothing is sent or stored. Use a real table with th cells.",
+  "prompt": "Build a two-part demo on ink #121212 that links a capture kiosk to a lead list. Head: condensed title 84px/76px #f2f1ec at the left, serif paragraph 24px/33px #d3d2cc at the right. Left half: draw the kiosk in CSS: a white #f7f7f4 capsule 318px by 566px with radius 999px, a pale cyan light ring inside, a near-black screen, a 29px by 68px pole and a 204px by 14px foot. The idle screen shows [logo], a bold tap prompt, a hand icon and four small outlined shapes in yellow, magenta and cyan that float 5cqi up and down and turn 8 degrees over 4.6s to 7s. The hand taps every 2.4s. Tapping starts a short countdown, then a one-field email step with validation, then a thank-you with a start-again button. Right half, 647px wide: a 60px square inbox icon with a cyan count badge, a condensed list title, a small italic note that the data is a sample, and a table with guest, photo and time. Rows are 61px apart, thumbnails 54px by 36px, time right-aligned, 1px rules. When the step is done, add a masked address with a thumbnail at the top of the table and raise the badge by one. Nothing is sent or stored. At 390px stack the kiosk at 256px wide above the table. Pause all loops under reduced motion.",
+  "checks": [
+   "Submitting a valid address adds one masked row at the top and raises the count",
+   "An invalid address shows an error and adds nothing",
+   "No network request is made by the demo",
+   "Screen content scales with the device at 318px and 256px without overflow",
+   "Loops stop under reduced motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-list-file-sorted-into-hatched-slots",
+  "name": "List file that spills its entries into a grid of hatched slots",
+  "category": "showcase-demo",
+  "styles": [
+   "bold-color",
+   "playful"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs"
+  ],
+  "animations": [
+   "slide",
+   "rotate",
+   "count-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "import, validation or clean-up features",
+   "showing what is left of a list after a check"
+  ],
+  "avoid_when": "Avoid with real addresses or more than about sixty entries; the cards get too small to read.",
+  "purpose": "Shows a batch check as a visible event: one file goes in, sorted entries come out.",
+  "anatomy": "A pink field with a faint repeated at-sign pattern. Heading, text and a two-part switch between bringing a list and finding one. A tilted stack of paper with a list drawing, file name and entry count is the thing to tap. Beside it lies a grid of hatched empty slots. Entries fly out as small white cards with a letter disc and a short name and land in the slots. A large count of valid entries stands under the file, with the other results in one line.",
+  "layout": "Slots on desktop: 6 columns by 9 rows, 54 in all, each about 137 by 49px with about 12px gaps, from about 497px to the right margin. File about 155px square at the left. On phones the slots use 3 columns.",
+  "typography_color": "Geist. Ink #12142b on #fd42ab. Count about 70px weight 600 with a 17px label. File name about 17px weight 600. Section heading 61.44px/62.67px weight 600. Card name about 15px weight 600.",
+  "spacing": "Slot and card radius 15.2px. Section top radius 43.2px. Switch parts are 999px pills, the active one #12142b with white text.",
+  "motion": "The phone capture shows cards on their way from the file to the slots, slightly turned. Timing was not measured; about 500ms per card with a 30ms stagger suits it. The count rises as cards land.",
+  "hover": "No hover change measured.",
+  "responsive": "On a phone the order is heading, text, switch, file, slots in three columns. The heading is 32px/32.64px.",
+  "implementation": "Lay out the final grid first. For each card read the slot rectangle, start it at the file position with a transform and animate to zero, so only transforms move. Give each sample a fixed result, so the count is always the same. Run it once per tap.",
+  "libraries": [],
+  "customize": "Change the file, entry type and result names. Keep the empty hatched slots visible before the start, because they show that something will arrive.",
+  "a11y_perf": "The file is a button with a clear name. Announce only the final result. Give each result a word or an icon as well as a colour. Under reduced motion fill all slots at once. Invented entries only.",
+  "prompt": "Build a list-check demo on a #fd42ab section with 43px rounded top corners and a faint at-sign pattern. Show a 61px heading, weight 600, colour #12142b, a 20px text and a two-part pill switch with an #12142b active part. At the left place a button that looks like a small stack of white paper, about 155px square, turned by 4 degrees, with a list drawing, a file name and the number of entries. Beside it place a grid of 54 empty slots, six columns by nine rows, each about 137 by 49px with 12px gaps and a 15px radius, drawn only with diagonal ink lines at low opacity. Under the file print a large 70px count with the word \"valid\" and one line for the other results. When the file is pressed, 54 white cards leave it one after another, 30ms apart, each with a letter disc and a short invented name; they fly with a small turn and land in their slots in about 500ms. Cards that fail the check get another disc colour and a word such as \"unknown\". The counts rise while cards land. At 390px stack everything and use three columns of slots. With reduced motion fill the grid at once and show the final counts.",
+  "checks": [
+   "Pressing the file fills every slot once",
+   "The counts add up to the number of entries",
+   "Failed entries differ by a word and not only by colour",
+   "At 390px the slots form three columns with no sideways scroll"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-live-call-app-window-screen-tabs",
+  "name": "Live app window with sidebar screens, an acting record and a changing caption",
+  "category": "showcase-demo",
+  "styles": [
+   "dark",
+   "skeuomorphic"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle"
+  ],
+  "animations": [
+   "pulse",
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "canvas-2d",
+   "svg"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "showing a real workflow of a software product without video",
+   "call centre, inbox, ticket or dispatch products"
+  ],
+  "avoid_when": "Avoid when the product screen is still changing: the mock must be kept in line with the real one. Not for tiny products with a single screen.",
+  "purpose": "Lets a visitor operate a small copy of the product, so the claim in the heading is proven in place.",
+  "anatomy": "Dark band. Small label heading, a large claim that changes with the active screen, one grey sentence. Then a light app window: logo and four menu items at left with the agent status at the bottom; a current-record card with timer, round controls and four outcome buttons; a queue list with status chips. Below: main button, a mask-numbers switch, pause demo and a \"sample data\" note. Feature pages reuse the record card alone as a try-it panel.",
+  "layout": "Section 1440 by 990px on #241e20, inner width 1360px. Window is full inner width: sidebar about 210px, record card about 340px, list fills the rest. List column 740px with 76px rows. Caption area 1360 by 138px.",
+  "typography_color": "Switzer. Claim about 58px weight 500, white. Section label 28.5px/30.8px weight 500, tracking -0.855px. Copy 19px/28.5px #bdb7b9. UI text 15px, secondary #6b6466 on #ffffff; selected menu #241e20 with white text; accent #f2d32e, end call #d42e22, positive #12793d on #e2f5e8.",
+  "spacing": "Section padding 100.8px 0 108px. Window radius about 20px, cards 12px, buttons 146 by 44px radius 10px, round controls about 48px, row padding 0 20px.",
+  "motion": "Waveform bars scale from 0.16 on a 0.9s cubic-bezier(0.76, 0, 0.24, 1) infinite loop; the live dot fades to 0.3 on 1.6s ease-in-out. Status chips move with 240ms cubic-bezier(0.22, 1, 0.36, 1), buttons react in 140ms. The demo advances by itself and has a pause control.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 1050px high with 72px padding and stacks in one column; the claim is 25.5px in the label role, and the call card becomes the main visible part.",
+  "implementation": "Model the demo as a small state machine: ringing, talking, wrap-up, next. One timer drives it and every click calls the same transitions. Build real tabs for the menu and swap both the panel and the caption. Draw the waveform on a canvas or as scaled bars. Stop the timer when the window leaves the viewport.",
+  "libraries": [],
+  "customize": "Replace screens, records and outcomes. Keep the pause control, the sample-data note and one accent for the recommended outcome.",
+  "a11y_perf": "Use role tablist and tabpanel. Do not announce timer ticks; put only state changes in a polite live region. Pause under reduced motion and leave the controls usable. Use reserved example numbers only.",
+  "prompt": "Build a dark product demo section, background #241e20, padding about 100px, inner width 1360px. Top: a 28px label, then a 58px claim and one 19px grey sentence that both change with the active screen. Below place a light app window, radius 20px, in three columns: a 210px sidebar with four tabs and the user status at the bottom; a 340px record card with initials, name, company, timer, a dotted waveform, three 48px round controls (mute, hold, end in red) and a two by two grid of 44px outcome buttons; and a list of 76px rows with initials, name, place, number and a status chip. The first row is highlighted while it is active. Run a state machine: ringing, talking with a moving waveform and running timer, wrap-up, then the next row. Clicking an outcome saves it on the row and moves on. Tabs change the window content and the caption. Under the window add the main pill button, a switch that masks all numbers, a pause demo button and a small sample-data note. Chips change in 240ms with cubic-bezier(0.22, 1, 0.36, 1). At 390px show the record card first in one column and turn the sidebar into a row of tabs. Pause automatically off screen and under reduced motion.",
+  "checks": [
+   "Choosing an outcome updates the list row and loads the next record",
+   "Pause stops the timer and the waveform",
+   "Tabs work with arrow keys",
+   "At 390px the page does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-permission-switches-change-client-view",
+  "name": "Permission switches beside a mini app that loses or gains its parts",
+  "category": "showcase-demo",
+  "styles": [
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "fade",
+   "slide",
+   "height-expand"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "roles, client portals and access rights",
+   "settings pages that need a preview"
+  ],
+  "avoid_when": "Avoid with more than five switches in the demo.",
+  "purpose": "Shows the exact result of each right instead of a permission table.",
+  "anatomy": "Yellow field with a faint key pattern. Left: a mini app with four menu items, a campaign card with a segmented bar and a message card with an optional reply box. Right: heading, text and three switches: reports, inbox, can reply. Switching one off removes its menu item and card.",
+  "layout": "Section 1440 by 772px. App about 720px wide. Text column 530px with 22.4px gaps; switch list 239 by 154px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Switch label 16px weight 600. App menu 15px weight 600, active white on #12142b.",
+  "spacing": "Section padding 172.8px 0 216px, radius 43.2px on top, ground #fee203. App radius about 20px, cards radius 14px with 1px #d9dde8.",
+  "motion": "Parts leave and enter by opacity, transform and visibility in 260ms cubic-bezier(0.23, 1, 0.32, 1); the switch ground changes in 180ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 851px high, app first or directly below the switches so the change is seen.",
+  "implementation": "Use native checkboxes and drive the app with :has() or one state object. Disable \"can reply\" when the inbox is off. Animate height with grid rows to avoid jumps.",
+  "libraries": [],
+  "customize": "Change rights and parts. Keep a visible effect for each switch.",
+  "a11y_perf": "Announce the effect, for example \"Inbox hidden\". Do not hide a disabled switch; explain it.",
+  "prompt": "Build a permissions demo in two columns on a #fee203 field with 43px top corners. Left: a mini app window, about 720px wide, white, radius 20px, soft shadow. It has a grey sidebar with four items at 15px weight 600, the active one as a dark pill, and a content area with two outlined cards: a report card with a name and a segmented bar in green, blue, cyan and red, and an inbox card with a sender, one message and a reply box. Right: a 530px column with a 61px heading, weight 600, tracking -0.04em, a 20px text and three native switches with 16px labels: Reports, Inbox, Can reply. Turning Reports off removes the report card and its menu items. Turning Inbox off removes the inbox card and item and disables Can reply. Can reply shows or hides only the reply box. Parts fade and slide in 260ms with cubic-bezier(0.23, 1, 0.32, 1) while heights close smoothly, and the switch colour changes in 180ms. If everything is off, show one line that says the client sees only the account page. At 390px put the switches directly above the app so both are visible. Announce each effect in a polite live region.",
+  "checks": [
+   "Each switch changes at least one part",
+   "Can reply is disabled when Inbox is off",
+   "The app does not jump in height",
+   "At 390px switches and app are visible together"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-prepaid-wallet-statement-adds-rows",
+  "name": "Prepaid wallet card that adds a statement line for each sample charge",
+  "category": "showcase-demo",
+  "styles": [
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "height-expand",
+   "count-up",
+   "fade"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "prepaid credit, wallet or token billing",
+   "showing where each charge will appear"
+  ],
+  "avoid_when": "Avoid if balances are not part of the product.",
+  "purpose": "Shows the money side in one small working card, with a clear top-up and clear deductions.",
+  "anatomy": "Left: accent stage with one white card: balance block with a chip, statement rows (what, when, amount), one button that makes a sample charge and a note. Right: heading, paragraph and four ticked facts.",
+  "layout": "Section 1440 by 816px. Stage about 780 by 385px. Card inner column 422px, 12px row gaps; balance block 422 by 104px.",
+  "typography_color": "Heading 58.24px/61.15px. Balance about 32px weight 500. Row title 15px weight 500, meta 12.5px/17.5px #6b6466. Credit amount #12793d.",
+  "spacing": "Balance block #f4f4f2, padding 14px, radius 10px. Button 145 by 42px, radius 8px, #f2d32e. Stage #f2d32e radius about 28px.",
+  "motion": "New rows open from zero height with grid-template-rows and fade in 560ms cubic-bezier(0.16, 1, 0.3, 1). Button reacts in 140ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the card column is 280px, the section 1168px high, one column.",
+  "implementation": "Keep amounts as whole small units, not floats. Render the last few rows and animate the wrapper from 0fr to 1fr. Update the balance at the same time.",
+  "libraries": [],
+  "customize": "Change currency and rows. Keep the newest row on top and the sample note.",
+  "a11y_perf": "Use a list or table for the statement. Announce the new balance once. Signs must be text, not only colour.",
+  "prompt": "Build a wallet section in two columns, 1360px inner width. At the left place a stage, about 780 by 385px, flat accent #f2d32e, radius 28px, with one white card centred, inner width 422px, rows 12px apart. The card starts with a #f4f4f2 balance block, 104px high, radius 10px: small label, balance at 32px, one line \"available\", and a pale green chip for the billing mode. Under it is a statement list. Each row has a 15px title, a 12.5px line with date and detail, and the amount at the right: green with a plus for top-ups, ink with a minus for charges. The last row holds a 42px accent button \"Make a sample charge\" and a short note that the data is sample data. Each click adds a row on top; it opens from zero height and fades in over 560ms with cubic-bezier(0.16, 1, 0.3, 1), and the balance changes at the same moment. Show at most four rows. At the right: a 58px heading, a 19px paragraph and four facts with green ticks. At 390px put the text first, then the card at full width. Announce the new balance once to screen readers.",
+  "checks": [
+   "Each click lowers the balance by the amount shown",
+   "New rows open without a jump",
+   "Plus and minus signs are text",
+   "At 390px card text does not wrap into amounts"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-11",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-sort-test-items-into-three-boxes",
+  "name": "Test run that throws eight sample letters into three result boxes",
+  "category": "showcase-demo",
+  "styles": [
+   "playful",
+   "bold-color"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "rotate",
+   "slide",
+   "count-up",
+   "stagger"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "css-3d"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "placement, routing or classification tests",
+   "comparing results of a few inputs"
+  ],
+  "avoid_when": "Avoid when results have many classes, or for exact analysis.",
+  "purpose": "Shows a test result as a physical count instead of a percentage.",
+  "anatomy": "Heading, text and three pills to pick a sample. A dark tag \"8 test inboxes\" with a small stack of letters. Below: three wide open boxes in green, cyan and red, with a name and a big count on the front. Letters fly out of the tag, land in a box and raise its count. A line sums up the result.",
+  "layout": "Section 1440 by 1229px. Three boxes of 424 by 304px with 23px gaps. Letters about 75 by 50px, each a little smaller than the last.",
+  "typography_color": "Heading 61.44px/62.67px weight 600. Box name about 26px weight 600, count about 60px weight 600, ink on all hues. Ground #e1f6d9.",
+  "spacing": "Box radius about 16px; tag 141 by 44px, radius 10px #12142b, padding 9.6px 16px. Section padding 172.8px 0 216px.",
+  "motion": "Letters travel in an arc with a turn and drop behind the box front. Pills change in 180ms. Flight times were not measured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px boxes stay in 3 columns of 111px with 8px gaps; section 854px high.",
+  "implementation": "Store a result list per sample. Start letters with a small stagger, move with two nested transforms for x and y, and add to the count at landing. A new pick cancels the running test.",
+  "libraries": [],
+  "customize": "Change samples, boxes and unit count. Keep the total small enough to count.",
+  "a11y_perf": "Announce only the final sum. Boxes need text names. Reduced motion shows the final counts.",
+  "prompt": "Build a sample test demo on a pale green #e1f6d9 section with 43px rounded top corners. Upper left: a 61px heading, weight 600, tracking -0.04em, a 20px text and three pills, 44px high, that choose a sample; the active pill is dark. In the middle, a dark tag \"8 test inboxes\", 141 by 44px, with a loose stack of eight small white letters under it. Along the bottom, three open boxes, 424 by 304px, 23px gaps, radius 16px, in green #4cd527, cyan #04b4da and red #fc3711. The upper part of each box shows its inside in a darker shade; the front carries the result name at 26px and a count at 60px. Picking a sample runs the test: the letters leave the stack one after another, about 120ms apart, fly in an arc with a turn, disappear behind the front of their box and raise its count by one. When all have landed, print one sentence below, for example \"7 of 8 reached the first box\". A new pick clears the boxes and starts again. At 390px keep three boxes side by side, 111px wide with 8px gaps, and smaller letters. Announce only the final sentence, and show final counts at once with reduced motion.",
+  "checks": [
+   "The three counts add up to eight",
+   "A new sample cancels the running one",
+   "Letters go behind the box front",
+   "At 390px three boxes fit side by side"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-touch-device-countdown-prints-strip",
+  "name": "Touch-the-device demo: a glowing mirror that counts down, flashes and prints a strip",
+  "category": "showcase-demo",
+  "styles": [
+   "illustration-led",
+   "playful",
+   "editorial"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "pulse",
+   "rotate",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "canvas-2d",
+   "js-vanilla"
+  ],
+  "industries": [
+   "events",
+   "manufacturing",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "explain a physical device with one main action",
+   "give a product page a small toy that ends with a real result"
+  ],
+  "avoid_when": "Avoid when the product has several modes; one button can show only one path. Do not use a full-page flash.",
+  "purpose": "The visitor starts the machine and gets a print, so the benefit is felt before the specification is read.",
+  "anatomy": "Left: condensed title, serif paragraph, hairline and a status line with a dot. Right: an illustration of the device made of simple outlined shapes. The capsule-shaped mirror is the button: wooden frame, rainbow light ring, black glass with a camera dot, a camera icon, a short prompt and a hand icon. Beside it a printer on a small table that pushes out a photo strip. A ground line and a dotted shadow finish the scene, with a caption under it on phones.",
+  "layout": "Section 1007px high, 158.4px top padding and none at the bottom, so the device stands on the section edge. Left column 535px with 22px gaps: title 76px, text 371px wide, status row 44px. Mirror button 228px by 456px, radius 999px, on two splayed legs. Printed strip 191px by 74px, lying at the foot of the table.",
+  "typography_color": "Title: League Gothic 84px/75.6px #121212. Paragraph: Source Serif 4 24px/33.12px #34332f. Status: Libre Franklin 15px weight 600. Screen text: about 13px bold #f2f1ec. Wood #e6b87d with fine grain lines, glass #0b0b0c, ring from cyan over yellow and red to magenta, ground #eae9e4.",
+  "spacing": "Outlines 1px #121212 on all parts. Wood grain is a repeating gradient at 100deg with 1px lines every 6px. Ring glow is a soft blur around the inner edge.",
+  "motion": "A reflection on the glass sways from -11deg to 11deg over 7s, ease-in-out, endless. The hand icon taps every 2.6s: still until 62%, up 14%, down 6%, rest. On press: countdown, flash on the glass and a strip sliding out of the printer; the status line names each step (sequence described by the page copy, timing not measured).",
+  "hover": "The light bloom around the ring goes to 0.9 opacity in 260ms, cubic-bezier(0.16, 1, 0.3, 1).",
+  "responsive": "At 390px one 354px column with 22px gaps: title 44.8px, text, status line, then the device at about 130px wide with the printer at its right. Section height 934px.",
+  "implementation": "Build the device from divs with border-radius 999px and a conic or linear gradient for the ring; use one button element for the glass. Run the sequence with async steps and an AbortController so a second press or leaving the page stops it cleanly. Draw the strip once on a canvas and move it with transform behind a clipped slot. Disable the button while the sequence runs.",
+  "libraries": [],
+  "customize": "Safe: device drawing, ring colours, the printed result. Keep the status line close to the title and keep the output visible after the run; it is the reward.",
+  "a11y_perf": "The mirror button needs a spoken name with the action. Send status text to a polite live region. Limit the flash to the glass area, once per run, and leave it out under reduced motion together with the sway and the tap hint. Stop loops off screen.",
+  "prompt": "Build a playful product demo on paper #eae9e4. Left column 535px wide: condensed title 84px/76px #121212, serif paragraph 24px/33px limited to 371px, a hairline and a status row with a dot and a 15px bold sentence. Right: a flat illustration standing on the bottom edge of the section. The main part is a capsule-shaped mirror, 228px by 456px, radius 999px, wooden frame #e6b87d with fine diagonal grain lines, 1px #121212 outline, an inner light ring that runs from cyan over yellow and red to magenta, and a near-black glass with a camera dot, a camera icon, a two-line prompt and a hand icon. It stands on two splayed legs; next to it a small table with a white printer. The whole mirror is one button. Idle: a soft reflection rotates between -11 and 11 degrees over 7s and the hand taps every 2.6s. Hover: the ring glow rises to 0.9 opacity in 260ms. On press: disable the button, show 3, 2, 1 on the glass, flash the glass once, then slide a 191px by 74px photo strip out of the printer and leave it on the ground. The status row names each step. Then enable the button to run again. At 390px stack text first and show the device smaller with the printer beside it. Under reduced motion skip sway, tap and flash and show the finished strip after the press.",
+  "checks": [
+   "The sequence cannot be started twice at the same time",
+   "The printed strip stays visible when the sequence has ended",
+   "The flash stays inside the glass area",
+   "Status text changes are announced politely",
+   "At 390px device and printer fit the content width"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "demo-white-label-login-types-your-brand",
+  "name": "White-label preview: type a name and the sign-in window takes it",
+  "category": "showcase-demo",
+  "styles": [
+   "minimal"
+  ],
+  "interactions": [
+   "form-input"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "white-label and custom domain features",
+   "any product that shows the customer brand"
+  ],
+  "avoid_when": "Avoid if only the logo changes in the real product; do not promise more.",
+  "purpose": "Lets an agency see its own name in the product within seconds.",
+  "anatomy": "Left: heading, text and one labelled input for the company name. Right: a browser window with the address line and a small sign-in card inside: initials tile, \"Sign in to\" plus name, two fields and a button. Faint rows of sample addresses run across the background.",
+  "layout": "Section 1440 by 891px. Window about 545px wide; sign-in card with a 280px inner column and 12.8px gaps; initials tile 54px.",
+  "typography_color": "Heading 61.44px/62.67px weight 600, tracking -2.46px, #12142b. Text 20px/30px #464b67. Card title about 22px weight 600. Address in 14 to 15px.",
+  "spacing": "Section padding 172.8px 0 216px, top radius 43.2px, ground #eceef4. Tile radius 13px #12142b, fields 42px high, button 45px radius 999px.",
+  "motion": "Text blocks rise 22px and fade in 700ms cubic-bezier(0.23, 1, 0.32, 1). The preview follows typing with no delay.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column, 887px high, card column 231px, heading 32px/32.64px.",
+  "implementation": "Build initials from the first letters of up to two words, and a slug for the domain by lowercasing, stripping accents and joining. Write with textContent. Fall back to a sample name when empty.",
+  "libraries": [],
+  "customize": "Add a colour picker or logo upload if the product supports it. Keep one input as the start.",
+  "a11y_perf": "Label the input. Mark the fake sign-in fields inert so nobody types a password. Use an example domain.",
+  "prompt": "Build a white-label demo in two columns on #eceef4 with 173px top padding. Left: a two-line 61px heading, weight 600, tracking -0.04em, a 20px text and one labelled text input, about 380px wide, with a sample company name. Right: a browser-style window, about 545px wide, radius 22px, soft shadow. Its white top bar has a green dot and an address made from the typed name, such as portal.yourname.example. The body is pale blue-grey and holds a centred white card with a 280px inner column and 13px gaps: a 54px dark tile, radius 13px, with the initials; the text \"Sign in to\" plus the name at 22px weight 600, up to two lines; two 42px dummy fields; and a 45px dark pill button. Every key press updates the initials, title and address at once. If the input is empty, use the sample name. Limit the name to 40 characters and cut very long names with an ellipsis in the address only. Behind it, print rows of faint monospaced addresses at a small angle, fading to the left. Text blocks rise 22px in 700ms with cubic-bezier(0.23, 1, 0.32, 1). At 390px place the window under the input. The dummy form must be inert and hidden from assistive technology.",
+  "checks": [
+   "Typing changes initials, title and address together",
+   "An empty input shows the sample name",
+   "The fake form cannot be focused",
+   "At 390px a long name does not overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hero-industry-picker-grid-with-flow-preview",
+  "name": "Hero with a grid of industry buttons that change a small flow preview",
+  "category": "showcase-demo",
+  "styles": [
+   "technical",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "pulse",
+   "fade-up",
+   "color-shift"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "crm-erp",
+   "saas",
+   "agency"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "crm"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "index page for many industry solutions",
+   "self-selection in the first screen"
+  ],
+  "avoid_when": "Avoid with fewer than six choices, or when the choice does not change what is shown.",
+  "purpose": "Lets visitors say who they are in one click and shows their own process before they open a page.",
+  "anatomy": "Left: hero text with one main button. Right: a panel with twelve small industry buttons in a grid, and a preview with a row of round step nodes, the texts of those steps and the tools that connect. The current node sends out a soft ring.",
+  "layout": "Buttons in three columns of 209px with 6px gap, each 33px high. Nodes are 28px round. Hero 983px high, including 237.6px of bottom space.",
+  "typography_color": "Button text 13.76px w500. Step text about 13.8px w500. Integration names 12.16px w500. The capture shows the seasonal dark theme colours; active accent #2bcbdc with a 2px node border.",
+  "spacing": "6px between buttons, button radius about 10px with 1px border, node border 2px.",
+  "motion": "Node ring: box-shadow from 0 0 0 0 accent at 45% to 0 0 0 8px transparent, 1.6s ease-out, infinite. New step text enters from 6px lower with opacity over 0.55s cubic-bezier(0.16, 1, 0.3, 1). Node and line states change over 0.7s; buttons over 0.3s.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the buttons are two 172px columns with 6px gap and the panel sits below the text; the hero is 1383px high.",
+  "implementation": "One data object per industry: steps, tools and target URL. The preview is keyed by industry so its entry animation restarts. After a choice show a link to that industry page inside the panel. This record comes from the measured blocks and animations; the finished panel was not visible in the images.",
+  "libraries": [],
+  "customize": "Industries, step count (4 to 6) and tools. Keep the button size equal and one pulsing node.",
+  "a11y_perf": "Use a radio group or toggle buttons and announce the new preview politely. Buttons are 33px high, so raise them to 44px on touch. No ring and no entry motion under reduced motion.",
+  "prompt": "Build a hero panel that lets visitors pick their industry. Panel about 640px wide with 18px radius and a 1px border. Top: twelve toggle buttons in three columns of about 209px with 6px gaps, 33px high on desktop and 44px on touch, 10px radius, 13.8px weight 500 text, small icon at the left. The active button uses an accent tint and border. Below: a preview for the chosen industry with four to six round nodes of 28px on one line, 2px borders, a short step name under each (13.8px weight 500), and a row with the tools that connect at 12.2px. Steps light up one after another; the current node sends out a ring from 0 to 8px that fades, 1.6s ease-out, repeated. When the industry changes, new step texts rise 6px and fade in over 550ms cubic-bezier(.16,1,.3,1), and node colours change over 700ms. Add a text link to the page of the chosen industry. Start with the first industry selected in the server HTML. Announce changes politely. At 390px use two columns of buttons and a vertical list of steps. Under reduced motion show all steps lit, with no ring and no movement.",
+  "checks": [
+   "Preview changes with each button",
+   "A link to the chosen industry page is present",
+   "Buttons are at least 44px high on touch",
+   "No motion under reduced motion"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "hero-product-switcher-browser-frame-auto-tabs",
+  "name": "Hero with a browser window whose tabs switch between products on a timer",
+  "category": "showcase-demo",
+  "styles": [
+   "technical",
+   "photo-led",
+   "corporate"
+  ],
+  "interactions": [
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "crossfade",
+   "slide",
+   "count-up"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "css-grid"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "crm-erp",
+   "ai"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "hero for a suite of three to six products",
+   "overview page for product modules"
+  ],
+  "avoid_when": "Avoid for one product with one message, or when screens are unreadable at about 500px width.",
+  "purpose": "Shows the full range of a product family in the first screen without a carousel feel.",
+  "anatomy": "Left: breadcrumb, small tag with side label, two-line headline, paragraph, main and ghost button. Right: a browser window. Its title bar has three dots and five product tabs with icons. The active tab has a thin progress bar. The window shows a product screenshot, and a bottom line gives the product address and a small quote link. Under both parts: four ruled numbers.",
+  "layout": "12-column grid with 40px gap in the 1320px shell: text 7 columns (753px), window 5 columns (527x374px, screen area 525x283px). Number row 1320x92px. Hero height 1025px including 237.6px bottom scenery space.",
+  "typography_color": "Headline Mona Sans 77.76px/73.87px w760 -3.27px. Paragraph about 18px. Tabs about 12px w500 #adbfd3, active #f5f9fe. Bottom line Inter 11.2px uppercase with the quote link in accent. In this capture the hero uses the seasonal night colours; the base version uses the site tokens for text and surface.",
+  "spacing": "Window radius about 14 to 18px, ring 1px rgba(205,228,255,0.26). Buttons 52px high with radius 10px.",
+  "motion": "The active tab bar fills from 0 to 1 with scaleX in 5.2s linear, then the next product comes. The screenshot cross-fades. Tab colour changes over 0.3s cubic-bezier(0.16, 1, 0.3, 1).",
+  "hover": "Tab text goes from #adbfd3 to #d2deeb in 0.3s. Main button: 1px up with a 5px lower edge.",
+  "responsive": "At 390px the parts stack in one 350px column with 48px gap, headline 36.8px/34.96px, and the hero is 1333px high. The tab row needs sideways scroll or icons only.",
+  "implementation": "Use the tablist pattern and drive the change from the animationend event of the progress bar, so bar and content never differ. A click selects a tab and stops the timer for good; hover and focus pause it. Keep all screenshots stacked with fixed ratio and load the next one early.",
+  "libraries": [],
+  "customize": "Product count (3 to 6), interval (5 to 7s) and the bottom line. Keep the progress bar as the only sign of the timer.",
+  "a11y_perf": "Real tabs with arrow keys and aria-selected. A pause control is needed because the change runs longer than 5s. No auto change under reduced motion. Use 2x images of about 1050px width.",
+  "prompt": "Build a product suite hero in a 1320px shell with a 12-column grid and 40px gap. Left, 7 columns: breadcrumb, a small tag, a two-line headline at 78px/74px weight 760 with -3.3px tracking, an 18px paragraph, a 52px main button and a ghost button. Right, 5 columns: a browser window of 527x374px with about 16px radius and a 1px light ring. Its title bar holds three dots and five tabs with a small icon and product name at 12px. The screen area is 525x283px and shows a screenshot of the active product. The bottom line shows the product address at the left and \"Get a quote\" at the right in 11px uppercase. The active tab carries a 2px progress bar that fills linearly in 5.2s; when it ends, the next tab becomes active and the screenshot cross-fades in 400ms. A click on a tab selects it and stops the timer. Pointer over the window or focus inside pauses it. Arrow keys move between tabs. Below, a row of four big numbers with vertical hairlines, 92px high. At 390px stack text, window and numbers with 48px gaps, headline 36.8px/35px, and let the tab row scroll sideways. Under reduced motion do not advance by itself.",
+  "checks": [
+   "Tabs work with arrow keys and report selection",
+   "A user click stops the automatic change",
+   "The window keeps its height when products change",
+   "No auto change under reduced motion"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-36",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "list-reply-tasks-tick-off-rows",
+  "name": "Task rows that come from messages and can be ticked off",
+  "category": "showcase-demo",
+  "styles": [
+   "bold-color",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle"
+  ],
+  "animations": [
+   "fade-up",
+   "fade"
+  ],
+  "tech": [
+   "html-native",
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "crm",
+   "dashboard",
+   "internal-tool"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "showing that messages create follow-up tasks",
+   "a short daily task list inside a product"
+  ],
+  "avoid_when": "Avoid for long lists; there is no grouping, sorting or due-date order.",
+  "purpose": "Shows in four rows that waiting messages are already tasks and that finishing one is a single click.",
+  "anatomy": "A yellow field with a faint pattern of double ticks. Left: a three-line heading and a short text. Right: four wide rows, each with a hatched square checkbox, a bold task, a smaller line for its origin and the waiting or due time at the right end.",
+  "layout": "Section 1440 by 750px. Rows 717 by 83px in one column with 9.6px gaps, at the right of a 1319px width.",
+  "typography_color": "Heading Geist 61.44px/62.67px weight 600, tracking -2.46px. Text 20px/30px. All #12142b on #fee203. Rows are white, seen only part way through their fade. Task about 17px weight 600, origin and time about 15px.",
+  "spacing": "Section padding 172.8px 0 216px, top radius 43.2px. Row radius about 18px. Checkbox about 28px, radius about 7px, with an ink line and diagonal hatching while open.",
+  "motion": "Rows rise 22px and fade in on entry one after another. Ticking changes opacity in 240ms ease and transform in 240ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one column of 350px, 803px high, padding 88px 0 112px, heading 32px/32.64px, rows keep 9.6px gaps.",
+  "implementation": "Four labels with native checkboxes in a list. Style the ticked state with :has(:checked) or the checked sibling. Do not remove a ticked row at once; dim it so the action can be undone.",
+  "libraries": [],
+  "customize": "Change tasks, ground and pattern. Keep the origin line, which explains where the task came from, and the time at the right.",
+  "a11y_perf": "The whole row is the label, so the target is 83px high. Do not show the finished state by opacity alone; add the tick and a line through the text. Keep finished text readable.",
+  "prompt": "Build a feature section on yellow #fee203 with rounded 43px top corners, 173px top and 216px bottom padding, and a faint pattern of double ticks. Inner width 1319px, two columns. Left: a three-line heading at 61px, weight 600, tracking -0.04em, colour #12142b, and a 20px text with a 30px line height. Right: a list of four rows, 717px wide and 83px high with 10px gaps, white, radius 18px. Each row is a label with a native checkbox drawn as a 28px square with 7px radius, an ink line and diagonal hatching while open. Next to it stand a bold 17px task and a 15px line that says where it came from, such as \"From the inbox\"; at the right end stands how long it has waited or when it is due. Ticking fills the square with green #4cd527 and a dark tick, strikes the task through and dims the row, in 240ms with cubic-bezier(0.23, 1, 0.32, 1). Ticking again restores it. Rows rise 22px and fade in one after another on entry. At 390px stack the text above the list, use a 32px heading and let the time move under the task if there is no room. Under reduced motion change states without movement.",
+  "checks": [
+   "A click anywhere on a row toggles it",
+   "A finished task can be reopened",
+   "Finished state is visible without colour",
+   "At 390px long task names wrap inside the row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-12",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-emblem-swaps-to-expected-version",
+  "name": "Brand story screen where touching the emblem shows its ordinary counterpart",
+  "category": "showcase-demo",
+  "styles": [
+   "luxury",
+   "editorial",
+   "light",
+   "illustration-led"
+  ],
+  "interactions": [
+   "hover",
+   "click-toggle"
+  ],
+  "animations": [
+   "crossfade",
+   "draw-svg",
+   "fade-up"
+  ],
+  "tech": [
+   "svg",
+   "css",
+   "react"
+  ],
+  "industries": [
+   "fashion-retail",
+   "hospitality",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site",
+   "ecommerce"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "explaining the meaning of a brand name",
+   "before and after of a single object"
+  ],
+  "avoid_when": "Avoid when the two versions differ only slightly, or when the point is lost if nobody touches the picture.",
+  "purpose": "Lets the visitor discover the idea behind a name instead of only reading it.",
+  "anatomy": "Left: large emblem as one button, with a short hint line below that invites a tap or hover. Right: small label, two-line heading with a metallic second line, one paragraph. Faint line drawings at the edges.",
+  "layout": "Section 1440 x 900px, padding 108px 49px 54px, content centred vertically. Text column starts at about 52 percent of the width and is about 445px wide. The hint line sits near the left margin below the emblem.",
+  "typography_color": "Heading Mona Sans condensed 92px/79px weight 860, tracking -1.1px, capitals, #1c1915 and a #b8904f to #8e6b3d gradient. Label 12.5px 500 #8e6b3d, hint 12.5px 500 #1c1915 at 50 percent. Ground #e8e1d5.",
+  "spacing": "No boxes. About 28px between heading and text.",
+  "motion": "Label, heading, text and hint rise 28px and fade over 800ms cubic-bezier(0.16, 1, 0.3, 1). Line drawings draw over 1.7s cubic-bezier(0.55, 0, 0.3, 1). The swap itself was not captured.",
+  "hover": "The hint text promises a second version of the emblem on hover or tap. End state and timing were not measured; a 500ms cross-fade is a suggestion.",
+  "responsive": "At 390px the emblem comes first at large size, then the text; heading 44px/38px, section 844px high.",
+  "implementation": "Use a button with aria-pressed and two aligned images in one grid cell. Change opacity from data-state, set by click and, for fine pointers, by hover. Both versions need the same outline so only the material seems to change.",
+  "libraries": [],
+  "customize": "Object, hint and copy are free. Keep identical outlines and one clear difference.",
+  "a11y_perf": "The hint needs at least 4.5 to 1 contrast; 50 percent ink is too weak at 12.5px. Name the button after its action and describe both versions in text. Preload the second image when the section is near.",
+  "prompt": "Build a brand story screen, 900px high at 1440px, background #e8e1d5, padding 108px 49px 54px, two columns centred vertically. Left: one large button, about 560px wide, without a visible box, that holds two exactly aligned pictures of [emblem]: the brand version on top and [the ordinary version] below it. Under it a 13px hint in #1c1915 at 75 percent: \"Tap or hover to see [the expected one]\". Right, starting at 52 percent and 445px wide: a 12.5px weight 500 label, a two-line heading in heavy condensed capitals at 92px/79px, first line #1c1915, second line in a gradient from #b8904f to #8e6b3d, then one 15px/24px paragraph that tells the story behind the name. On click toggle the pictures with a 500ms cross-fade and set aria-pressed; on devices with a fine pointer, hover shows the second version until the pointer leaves. Keyboard focus shows a 2px outline and Enter toggles. When the section enters, texts rise 28px and fade over 800ms cubic-bezier(0.16, 1, 0.3, 1). At 390px place the emblem first at about 80 percent of the width, then hint and text, heading 44px/38px. The paragraph must make sense without the interaction. With reduced motion swap the pictures at once.",
+  "checks": [
+   "Both pictures share the same outline and position",
+   "The swap works by tap, keyboard and pointer",
+   "The story is complete without the swap",
+   "The hint reaches 4.5 to 1 contrast"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-34",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-framed-actual-screen-caption-strip",
+  "name": "Framed product screenshot with a caption strip that says it is the real screen",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "bold-color",
+   "technical"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "crm-erp",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "proof figure in a hero",
+   "two screens side by side for two roles",
+   "screens inside a guide"
+  ],
+  "avoid_when": "Avoid when the screen contains real customer data, or when the picture is a mock-up; the caption would be false.",
+  "purpose": "Makes a plain screenshot look intentional and trustworthy with a frame, an offset shadow and an honest caption.",
+  "anatomy": "A figure with a rounded ink frame and hard shadow. Optional title bar with three dots and a window name on a tint. The screenshot. A caption strip below a line, either one sentence (\"actual screen\") or a bold name at the left with a grey note at the right. In the double version two figures stand side by side, followed by a dark strip with a question at the left and a link at the right.",
+  "layout": "Single figure about 540px wide and about 400px tall. Double version: two figures of about 632px with a 20px gap in 1280px, then a strip of 1280 x 54px, 18px below.",
+  "typography_color": "Window name 13px 600 #3a4560 on #fff1e2 with dots in orange and grey. Caption 13px #66708c or 14px 700 #0b132a with a 12px note. Strip #0b132a, white 13px bold question, orange 13px bold link.",
+  "spacing": "Frame 2px #0b132a, radius about 18px, shadow 6px 6px 0 #0b132a (3 to 4px in the double version). Caption padding 12px 18px. Strip radius about 14px.",
+  "motion": "Static.",
+  "hover": "In the double version a figure rises 2px and its shadow grows.",
+  "responsive": "At 390px the figures stack at full width; the note in the caption moves below the name.",
+  "implementation": "figure with overflow: hidden and figcaption inside the frame. Keep the screenshot at its natural ratio. Put the shadow on the figure, not on the image.",
+  "libraries": [],
+  "customize": "Change shadow colour, title bar and caption. Keep the frame weight equal to the rest of the site.",
+  "a11y_perf": "Small screens of a full app are not readable; add a zoom or a sharper crop. Alt text describes the task on the screen. Set width and height to avoid shifts.",
+  "prompt": "Build a reusable product figure. A figure element with a 2px #0b132a border, radius 18px, overflow hidden and a hard shadow 6px 6px 0 #0b132a. Optional top bar, 36px high, on #fff1e2 with three 8px dots and [window name] at 13px weight 600, closed by a 2px line. Then the screenshot at its natural ratio. Then a caption strip on white, padding 12px 18px, above it a 2px line: either \"[Actual workspace screen]\" at 13px in #66708c, or [name] bold at 14px left and a 12px note right. Make two uses: a single figure 540px wide beside hero text, and a pair of 632px figures with a 20px gap, followed 18px below by a dark strip, 1280 x 54px, radius 14px, #0b132a, with a white bold question and a grey line at the left and an orange bold link with an arrow at the right. In the pair a figure rises 2px on hover within 150ms. At 390px stack everything at full width and put the note under the name. Use only sample data in the screens, set image dimensions and write alt text that names the task.",
+  "checks": [
+   "The caption is inside the frame",
+   "The screenshot is not stretched",
+   "At 390px the figures stack without overflow, including the shadow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt/rollout",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "crm-erp"
+  ],
+  "project_types": [
+   "saas-landing",
+   "mobile-app",
+   "marketing-site"
+  ],
+  "libraries": [],
+  "id": "showcase-ink-panel-two-phones-accent-hard-shadow",
+  "name": "Ink panel with an accent hard shadow: statement left, two staggered phone screens right",
+  "category": "showcase-demo",
+  "styles": [
+   "dark",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "nextjs"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "one strong product proof between two card rows",
+   "start panel for a short assessment"
+  ],
+  "avoid_when": "Avoid when the app screens are dark and you cannot give them a light outline; they vanish into the panel.",
+  "purpose": "Breaks a run of light cards with one dark block that shows the real product.",
+  "anatomy": "Dark rounded panel. Left: accent eyebrow, white headline, short paragraph, text link with arrow. Right: two tall phone screens with a light outline, the second a little lower than the first. A sister panel uses the same skin with a round icon, text and a white pill button in one row.",
+  "layout": "Panel about 1232px wide and about 540px tall. Phones about 188px wide and 24px apart, the second about 28px lower. The assessment panel is a grid of 60px, 741px and 207px with 26px gaps, in a 1180 x 467px section.",
+  "typography_color": "Panel #0b132a. Eyebrow 12px 700 caps, tracking 1.68px, #f38b26. Headline about 38px to 44px 800 white; assessment version 34px/38.1px, tracking -1.19px. Text 15.5px/24.8px #e7eaf2. Link #f38b26 14px 700.",
+  "spacing": "Radius 20px, shadow 6px 6px 0 #f38b26. Phone radius about 20px with a 2px white line. Round icon 60px, #f38b26 fill, 2px white border. White button 40px tall, 16px side padding.",
+  "motion": "Static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the panel is one column with the text first and the phones side by side below it. The assessment panel is 751px tall with a 24px/26.9px headline and one 258px column.",
+  "implementation": "Grid of two columns with align-items: center. Shift the second phone with margin-top 28px rather than a transform so the panel height includes it. Put the accent shadow on the panel, not on a wrapper.",
+  "customize": "Change screens, accent and text. Keep the accent shadow for this one panel on the page; that is what lifts it from the ink-shadow cards.",
+  "a11y_perf": "Describe each screen in alt text and use sample data. Serve screens at about 400px width and lazy-load them. #f38b26 on #0b132a passes for small text.",
+  "prompt": "Build one dark proof panel for a light page. Container 1232px, fill #0b132a, radius 20px, 40px padding, shadow 6px 6px 0 #f38b26 without blur. Two columns, centred vertically. Left: eyebrow at 12px bold caps with 1.68px tracking in #f38b26, headline at 40px/43px weight 800 in white, two lines of 15.5px/25px text in #e7eaf2 and one text link in #f38b26 with an arrow. Right: two real app screenshots, 188px wide, 24px apart, 20px radius, 2px white outline, the second one 28px lower than the first. Use sample data in both. Offer a second layout with the same skin for a short assessment: a grid of 60px, 1fr and auto with 26px gaps, holding a round 60px accent icon with a white border, the text with a 34px/38px headline and a row of three facts, and a white pill button 40px tall. Use this panel once per page; all other cards keep ink-coloured shadows. No motion. At 390px stack the parts in one column with 28px padding, put the phones next to each other at about 45% width each and keep the 28px step between them. Keep 6px free at the right so the shadow shows.",
+  "checks": [
+   "The panel is the only block with an accent-coloured shadow",
+   "Phones have a visible outline on the dark fill",
+   "At 390px both phones fit side by side"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/partners/affiliates",
+    "access": "public"
+   },
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/adopt",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-one-large-film-two-stacked-short-clips",
+  "name": "One large product film with two short clips stacked beside it, captions and durations below",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "corporate",
+   "minimal"
+  ],
+  "interactions": [
+   "play-media"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css-grid",
+   "video",
+   "nextjs"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "product page with one walkthrough and two side topics",
+   "about page with a single company film"
+  ],
+  "avoid_when": "Avoid with more than three clips; use tabs or a library. The space under the large film stays empty, so do not use it when the side clips need long texts.",
+  "purpose": "Ranks the films by size: the walkthrough first, partner and integration clips second, all visible without tabs.",
+  "anatomy": "Tinted band with a split heading. Left: one large 16:9 player, and under it one row with the film title at the left and its duration at the right. Right: a narrower column with two smaller players, each with the same title and duration row plus two lines of text. A one-film version uses only the large player, left aligned.",
+  "layout": "Band 1440 x 979px, 56px side padding. Large player about 813 x 457px, side players about 479 x 269px, about 28px between the columns. One-film version: band 871px tall, player about 1040px wide.",
+  "typography_color": "Heading Plus Jakarta Sans 36px/39.6px 600, tracking -1.08px, #020617. Lead Inter 16px/26.4px #475569. Film title about 16px 600 #020617, duration about 14px 600 #0046e6, text about 15px #475569. Band #e8f0f9 with a 1px #cbd5e1 line.",
+  "spacing": "About 10px from player to title row, about 25px between the side clips. Radius 0, 1px ink line around each player.",
+  "motion": "Static. Native video controls, no autoplay.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px all players stack at full width, the walkthrough first. The one-film band is 480px tall there, heading 25.6px/28px.",
+  "implementation": "Grid of about 1.7fr and 1fr. Each clip is a figure with a video and a figcaption. Use preload=\"none\" with a poster and pause the other clips when one starts.",
+  "libraries": [],
+  "customize": "Change clips, texts and band tint. Keep the size difference between the first film and the others, and the durations.",
+  "a11y_perf": "Three videos are heavy, so load posters only. Add captions to every clip and name the film in the label of its player.",
+  "prompt": "Build a product film section on a pale band (#e8f0f9) with a 1px #cbd5e1 line at its edge and 56px side padding at 1440px. Top: split heading, title left at 36px/40px weight 600 in #020617, one sentence right at 16px/26px in #475569. Below, a grid with two columns in 1320px and a 28px gap. Left column: one 16:9 player, 813 x 457px, 1px #020617 border, radius 0; 10px under it one row with [film title] at 16px weight 600 left and [duration] at 14px weight 600 in #0046e6 right. Right column: two 16:9 players, 479 x 269px each, 25px apart, each with the same title and duration row and two lines of 15px text in #475569. Use native controls, a poster per film, no autoplay and preload none. Starting one film pauses the others. There is no motion and no hover effect. If only one film exists, show it alone at 1040px, left aligned, with the same caption row. At 390px stack all players at full width with 18px side padding, walkthrough first, title at 26px/28px. Every film has captions and a poster that names the topic, so the section also works without playing anything.",
+  "checks": [
+   "The first player is clearly larger than the other two at 1440px",
+   "Every film shows its duration before it is played",
+   "No video data loads before play is pressed",
+   "At 390px players are full width in one column"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-prompt-box-wires-into-three-artifact-cards",
+  "name": "Prompt box wired to three result cards with light running through the connectors",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "technical",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "form-input",
+   "hover"
+  ],
+  "animations": [
+   "draw-svg",
+   "clip-reveal",
+   "crossfade",
+   "shimmer"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "ai",
+   "agency",
+   "saas",
+   "developer-tools"
+  ],
+  "project_types": [
+   "saas-landing",
+   "agency-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "AI tool that turns one sentence into several outputs",
+   "agency that wants to show idea, structure and design as one motion",
+   "agent builder that fans out to several tasks"
+  ],
+  "avoid_when": "Avoid when the input does nothing on this page; a dead prompt box annoys people. Label it as an example or link it to the real tool.",
+  "purpose": "Shows cause and effect: one request at the top, three finished artifacts below, joined by lines that light up in order.",
+  "anatomy": "Split heading above. A wide prompt box with a gradient edge: text area, three small colour icons with a list of output types, a quiet \"use example\" button and a square send button. A vertical trunk leaves the box, meets a horizontal bar, and three drops lead to three tall cards. Card one swaps two site maps, card two swaps two wireframes, card three shows a palette of five swatches.",
+  "layout": "Section 1440 x 1108px with 56px side padding. Prompt box about 800 x 106px, centred. Three cards of 424 x 494px with 24px gaps. The bar runs from the centre of card one to the centre of card three.",
+  "typography_color": "Heading Plus Jakarta Sans 52px/56px 600, tracking -1.8px, #020617. Prompt text about 16px #475569. Buttons 14px 500 #475569. Cards #f0f0f0 inside a gradient edge #0046e6 to #00c7fd. Page #eef6ff.",
+  "spacing": "Card padding 2px, which forms the gradient edge, radius 16px. Example button 108 x 30px, 6px 12px padding, radius 6px, border 1px black at 15%. Prompt box padding about 20px.",
+  "motion": "One 6s linear loop. Trunk scaleY 0 to 1 at 10 to 26%, bar scaleX at 24 to 40%, drops scaleY at 38 to 58%, then the gradient card edges uncover from top to bottom by clip-path at 58 to 80%. All hold to 86% and retract at the end. Site maps crossfade every 4s, wireframes every 5s.",
+  "hover": "Send button brightens by 6% and gains a blue 0 8px 22px shadow. The example button takes a pale fill.",
+  "responsive": "At 390px the three cards stay in one row at 113px each with 8px gaps, heading 32px/35px, section 764px tall. The wires stay, which keeps the idea intact.",
+  "implementation": "Build the wires from three kinds of plain div with a transform-origin at their start; no SVG is needed because every line is straight. Put the coloured flow in a child over a pale idle line. Derive all percentages from one timeline. For the card edge, stack a gradient layer behind the card and animate its clip-path inset. When the user sends a prompt, run the timeline once and show loading shimmer in the cards instead of looping.",
+  "libraries": [],
+  "customize": "Change the outputs, their count (two to four) and the colours. Keep the order trunk, bar, drops, cards and the hold at the end.",
+  "a11y_perf": "Mark the wires as decorative. Label the text area. Stop the loop off-screen and under reduced motion, where the wires should stay fully lit. The capture showed empty grey cards while images loaded; reserve space and use a light placeholder.",
+  "prompt": "Build a section that shows one prompt becoming three outputs. Top: split heading at 52px/56px weight 600. Below, a centred prompt box 800 x 106px, radius 12px, with a thin blue gradient edge, placeholder text, a row of small icons with the output types, a quiet example button and a 36px square send button. From its lower edge run a vertical line to a horizontal bar, and from the bar three vertical drops to three cards, 424 x 494px each with 24px gaps, radius 16px, fill #f0f0f0 and a 2px gradient edge. Card one crossfades two site maps every 4s, card two two wireframes every 5s, card three shows five colour swatches. Light the lines on one 6s linear loop: trunk 10 to 26%, bar 24 to 40%, drops 38 to 58%, then uncover each card edge from top to bottom until 80%, hold to 86% and retract. Lines use scale transforms from their start point. At 390px keep three cards in one row, 113px wide with 8px gaps, and set the heading to 32px. With reduced motion keep all lines lit and stop the crossfades.",
+  "checks": [
+   "The bar ends exactly at the centres of the first and last card",
+   "Card edges light up only after the drops reach them",
+   "At 390px all three cards and the wires fit without sideways scroll",
+   "Reduced motion shows a fully lit static diagram"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-tutorial-player-language-segments-chapters",
+  "name": "Tutorial video with language segments and a clickable chapter list",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "soft-gradient",
+   "minimal"
+  ],
+  "interactions": [
+   "play-media",
+   "tabs",
+   "language-toggle",
+   "keyboard"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "video",
+   "html-native",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "saas",
+   "developer-tools",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "docs",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "how-to pages for software used in several languages",
+   "short product tours where people want one step only",
+   "help pages next to written steps"
+  ],
+  "avoid_when": "Avoid for clips under about 30 seconds or with a single topic; chapters add noise. Do not lay the play button over the poster title, which happens in the capture.",
+  "purpose": "Lets a visitor pick a spoken language and jump straight to the step they need, without scrubbing.",
+  "anatomy": "Intro text and one filled button. Below, a segmented control with one segment per language, written in its own script. Then a wide video frame with a designed poster (logo, small label, title, three numbered step pills) and a round play button. To the right, a white chapter card: small heading, then rows of number disc, chapter name and start time.",
+  "layout": "Video and card span about 1205px, centred in a 1500px capture. Video about 866px by 487px (16:9). Gap about 32px. Chapter card about 307px by 260px, aligned to the top of the video. Segmented control about 245px by 44px, left-aligned, about 14px above the video.",
+  "typography_color": "Sans close to Plus Jakarta Sans. Segment labels about 16px semibold, active #06122a on white, others #4a5570 on #ecedf3. Chapter heading about 13px semibold grey #5d6785; chapter names about 16px semibold #06122a; times about 14px tabular grey #7a8296. Number discs about 30px, #ecedf3 with 13px bold text. Poster about #f3f7fb with a pale blue glow #deeafc at the top and #def0fc in the bottom right corner.",
+  "spacing": "Video radius about 24px with a 1px pale border and a wide soft shadow. Card radius about 22px, padding about 23px, rows about 51px apart. Segment control padding about 4px, full radius. Play button about 63px, grey #8a8a90 with a white triangle.",
+  "motion": "Static in the capture.",
+  "hover": "No hover change measured. Suggested: chapter row fill #f4f6fb in 150ms and play button scale to 1.05.",
+  "responsive": "Phone layout not captured. Suggested at 390px: segments fill the width, video full width, chapter card below the video with 48px rows.",
+  "implementation": "One video element with preload=\"none\", a poster image and one caption track per language. When the language changes, keep the current time, swap the source and resume if it was playing. Chapter rows are buttons that set currentTime and play. Mark the active chapter from the timeupdate event by finding the last start time that is not later than the current time. Store chapter times per language, since each voice track has its own length. Remember the language in local storage.",
+  "libraries": [],
+  "customize": "Languages, chapters and poster art are free. Keep the chapter card top-aligned with the video and the times visible.",
+  "a11y_perf": "Set lang on each segment label. Provide captions and a transcript. Use tab or radio semantics for the languages. Do not load any video bytes until play; the poster should be an AVIF or WebP of about 60 KB. Announce the active chapter with aria-current.",
+  "prompt": "Build a tutorial player block, 1205px wide, centred. Row one, left: a segmented control 44px tall, full radius, background #ecedf3, 4px padding, one segment per language written in its own script; active segment white with a soft shadow and #06122a text, others #4a5570, 16px semibold. Row two, 14px below: a 16:9 video, 866px wide, radius 24px, 1px pale border, wide soft shadow; and 32px to the right a white chapter card, 307px wide, radius 22px, padding 23px, aligned to the top of the video. Card: 13px grey heading, then one button row per chapter, 51px pitch: 30px disc #ecedf3 with a two-digit number, chapter name 16px semibold #06122a, start time 14px tabular grey at the right edge. Poster: pale background with a soft blue glow, small logo, title and numbered step pills; leave the centre 80px empty for a 63px round play button so it never covers text. Clicking a chapter seeks and plays. The playing chapter gets a blue disc #3c6cd8 with white text and aria-current. Changing language swaps audio, captions and chapter times and keeps the position. Row hover fill #f4f6fb over 150ms. Load no video until the first play. At 390px stack: segments full width, video full width with radius 16px, chapter card below with rows at least 48px tall.",
+  "checks": [
+   "The play button does not cover any poster text",
+   "Clicking a chapter starts playback at its time",
+   "Changing language keeps the position and updates captions",
+   "No video file is requested before the first play",
+   "At 390px the chapter list sits below the video"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "chat-screenshot:lead-extraction-saas",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "showcase-video-tab-strip-player-side-note",
+  "name": "Product video player with a joined tab strip and a side note in one ruled frame",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "corporate",
+   "swiss-grid"
+  ],
+  "interactions": [
+   "tabs",
+   "play-media",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "one walkthrough video per product in a suite",
+   "feature tour with clips of one to two minutes"
+  ],
+  "avoid_when": "Avoid when there is only one video, or when clips have different aspect ratios.",
+  "purpose": "Puts five walkthroughs in the space of one and always shows what the clip covers, how long it is and where to go next.",
+  "anatomy": "Split section heading. Below it one ruled frame with three parts and no gaps: a row of five equal tabs (name and small descriptor), the video at the left, and a note column at the right with duration, title, two lines of text, a solid button and an underlined text link. The active tab is filled with ink. Under the frame there can be a row of short extra films, each with its duration.",
+  "layout": "Frame 1320px wide. Tabs 263 x 70px. Player 821 x 462px (16:9), note column about 497px, its content centred vertically. Section 1440 x 838px with 56px side padding.",
+  "typography_color": "Tab name Inter 16px, descriptor 13px. Active tab #020617 with #eef6ff text. Note title Plus Jakarta Sans about 26px 600. Text 16px #475569. Duration 13px 700 #0046e6. Button #0046e6 with white text. Lines 1px #020617 outside and #cbd5e1 between tabs.",
+  "spacing": "Tab padding 14px 18px. Note padding about 40px. Everything has radius 0.",
+  "motion": "Static. The tab and the player swap at once.",
+  "hover": "Button darkens by 14%. Items in the extra row change their border from grey to ink.",
+  "responsive": "At 390px the tabs wrap into two columns, three rows, with the last tab alone in its row; the player and the note stack below. Section 1137px tall, side padding 18px, heading 28px/30px.",
+  "implementation": "Use a tablist with one video element per panel, or change src and poster on one element. Set preload=\"none\" with a real poster frame. Pause the current clip when the tab changes. Draw the frame with one outer border and inner border-left and border-bottom, so lines never double.",
+  "libraries": [],
+  "customize": "Change the number of tabs from three to six and the note content. Keep zero gaps and one line weight; the shared frame makes it one object.",
+  "a11y_perf": "Arrow keys move between tabs. Give videos captions and visible controls. Posters must have the size of the player to avoid layout shift. An empty sixth cell on phones looks unfinished; let the last tab span both columns.",
+  "prompt": "Build a tabbed product video block inside one ruled frame. Frame: 1320px wide, 1px #020617 border, radius 0, no inner gaps. Row one: five equal tabs, 263 x 70px, padding 14px 18px, each with a 16px product name and a 13px descriptor, split by 1px #cbd5e1 lines. The active tab is filled with #020617 and has pale text. Row two: a 16:9 player, 821 x 462px, at the left, and a note column at the right with a 1px line between them. The note is centred vertically and holds the duration in blue at 13px, a 26px title, two lines of 16px text, one solid blue button and one underlined link. Changing the tab swaps player and note at once and pauses the old clip. Use poster images, no autoplay, and native controls. At 390px place the tabs in two columns, let the last tab span both, then stack player and note. Keep all corners square. Use a tablist with arrow-key support and captions on each video. Placeholders: [product], [descriptor], [duration], [summary].",
+  "checks": [
+   "Only one tab is filled at a time",
+   "Changing the tab stops the previous video",
+   "The player keeps 16:9 at all widths",
+   "At 390px tabs form two columns without overflow"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "tabs-four-even-line-segments-product-screens-on-mat",
+  "name": "Four evenly spread tabs with separate line segments above a product screen on a warm mat",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "minimal",
+   "corporate"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle",
+   "swipe"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "html-native"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "ai",
+   "crm-erp",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "showing three to five main screens of a dashboard product",
+   "free tool or extension page that must prove what the visitor will get"
+  ],
+  "avoid_when": "Avoid when the screens look nearly the same, or when phone visitors must read the details of a wide dashboard.",
+  "purpose": "Lets visitors look into each main area of the product without leaving the page.",
+  "anatomy": "Centred serif heading and one line. Row of four text tabs, each with its own line segment below; the active segment is accent coloured, the others grey. Below, a large mat with rounded corners that holds the product screen, one per tab. A radio input per tab keeps the state.",
+  "layout": "Section 1440x884px. Tab row about 1280px wide: four tabs of 283x39px with a 50px gap, so there are visible breaks between the line segments. The mat has the same outer width and the screen sits inside it with an even margin of about 45px.",
+  "typography_color": "Heading: light serif 42px/50px, tracking -0.4px, #000000. Line 18px/28.8px #000000. Tabs about 16px medium. Active segment #de6c33, idle segments light grey. Mat warm off-white; screen white.",
+  "spacing": "Section padding 30px 0. Tab bottom padding 12px, line about 2px. Mat radius about 16px.",
+  "motion": "No tab change was captured; treat the switch as instant.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the section is 458px high, the heading 28px/36px; tabs keep their size with a 20px gap in a row that scrolls sideways, with a small round accent arrow at the right edge as a hint. The screen scales to the page width.",
+  "implementation": "Use buttons with role tab and arrow-key support, or radio inputs with labels if no script is wanted. Stack all screens in one grid cell and toggle visibility, so the height never changes. On phones scroll the active tab into view and hide the arrow at the end of the row.",
+  "libraries": [],
+  "customize": "Number of tabs (three to five), mat colour and accent are free. Keep equal tab widths and the gaps between line segments.",
+  "a11y_perf": "Radio inputs announce as a choice, not as tabs; label the group. Load the first screen eagerly and the others after interaction or idle. Provide alt text that says what each screen shows. Use invented data in the screens.",
+  "prompt": "Build a product screens section with tabs. White section, 30px vertical padding, content 1280px wide. Top: a centred heading in a light serif, 42px/50px, letter-spacing -0.4px, black, and one sentence at 18px/29px. Then a row of four equal text tabs, 283px wide each with a 50px gap, labels centred at 16px medium, 12px of space below the label. Every tab has its own 2px line segment across its width: #de6c33 for the active tab, #dddddd for the rest, so that the row reads as four separate segments and not as one rail. About 35px lower: a mat with the full content width, warm off-white #f6f5f3, radius 16px, and inside it one product screenshot with an even 45px margin and a radius of 8px. Put the screens of all tabs in the same grid cell and show only the active one, so the section height stays constant; switch with a 150ms opacity change and none under reduced motion. Use real tab semantics: tablist, tab, tabpanel, arrow keys to move, visible focus ring. At 390px set the heading to 28px/36px, let the tab row scroll sideways with a 20px gap and natural tab widths, show a 24px round accent button with an arrow at the right edge until the row reaches its end, reduce the mat margin to 8px and scale the screen to the width. Screens must use sample data only.",
+  "checks": [
+   "Section height does not change when a tab changes",
+   "Arrow keys move between tabs",
+   "Line segments have visible gaps at 1440px",
+   "At 390px only the tab row scrolls sideways, not the page",
+   "Only the first screen loads before interaction"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/free-tools/ai-activity-tracker",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "use-case-tabs-audio-orb-demo",
+  "name": "Use-case tabs above an audio demo stage with orb and waveform",
+  "category": "showcase-demo",
+  "styles": [
+   "light",
+   "technical",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "tabs",
+   "play-media",
+   "keyboard"
+  ],
+  "animations": [
+   "pulse",
+   "float-loop"
+  ],
+  "tech": [
+   "css",
+   "svg",
+   "js-vanilla"
+  ],
+  "industries": [
+   "ai",
+   "telecom",
+   "saas"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "let visitors hear sample calls per scenario",
+   "demo of any audio product: voice, music, podcast"
+  ],
+  "avoid_when": "Avoid if you have only one sample; a plain player is clearer than tabs with one live choice.",
+  "purpose": "Turns a claim about voice quality into something the visitor can test in one click, sorted by the job they care about.",
+  "anatomy": "Centred eyebrow, heading and one line of text. White panel with a row of four tabs with icons, a dotted stage below with a central green orb and mirrored bars left and right, and a play button under the orb. A sign-up strip follows below the panel.",
+  "layout": "Panel about 924px wide, about 480px high. Tabs: grid of 4 columns, 202px each, gap 16px, 59px high. Orb about 160px. Bars fill the width on both sides of the orb. Section 974px high on a pale blue wash.",
+  "typography_color": "Heading Gilroy 32px/38.4px weight 600 #051441. Tab label 14px/16.8px weight 500, white on #0036d9 when active, #40475b on a pale tint when not. Play label 14px weight 700 uppercase white.",
+  "spacing": "Tab padding 20px 16px, radius 8px, border 1px. Active tab shadow 0 12px 24px rgba(0,54,217,0.18). Panel shadow 0 24px 70px rgba(9,42,95,0.08), radius about 24px.",
+  "motion": "Waveform drifts sideways in a 2.8s linear infinite loop; bars pulse with ease-in-out periods from 0.82s to 1.62s; the orb pulses every 3.2s and the microphone disc every 1.85s. Tab colours change over 200ms ease.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the tabs become one column of 294px with 12px gap, the stage sits below them, and the section grows to 1263px.",
+  "implementation": "Build tabs with roving focus and one audio element whose source changes with the tab. Idle state uses CSS loops. While playing, read an AnalyserNode and set bar heights from it, so motion matches the sound. The hard part is the first tap on phones: create or resume the AudioContext inside the click handler.",
+  "libraries": [
+   {
+    "name": "Web Audio API",
+    "why": "Suggested for the rebuild, not detected in the source: AnalyserNode gives real levels for the bars while a sample plays"
+   }
+  ],
+  "customize": "Tab count (3 to 5), icons and orb colour are free. Keep one stage for all tabs; changing the layout per tab breaks the idea of one agent doing many jobs.",
+  "a11y_perf": "Give play and pause clear labels, offer a transcript for each sample and never start sound by itself. Load audio only on play. Stop loops off screen and under reduced motion.",
+  "prompt": "Build an audio demo section on a pale blue wash. Centre an eyebrow, a 32px/38px weight 600 heading in #051441 and one line of 14px text. Below, a white panel about 924px wide, radius 24px, 32px padding, shadow 0 24px 70px rgba(9,42,95,0.08). Top of panel: four tabs in equal columns, 16px gap, 59px high, radius 8px, icon plus 14px weight 500 label; active tab #0036d9 with white text and shadow 0 12px 24px rgba(0,54,217,0.18), others pale lavender with a 1px border; 200ms colour change. Below the tabs: a stage with a fine dot pattern, a 160px green orb with a white microphone in the centre, thin rings, and thin vertical bars spreading left and right, fading at the edges. Idle: bars pulse at mixed periods of 0.8 to 1.6s, the wave drifts in a 2.8s linear loop, the orb breathes every 3.2s. Under the orb a pill button about 133x45px with a play icon. Each tab loads its own sample into one player; while playing, bar heights follow an AnalyserNode and the label changes to pause. Provide a transcript link. At 390px stack the tabs in one column with 12px gaps above the stage. No autoplay; freeze idle loops under reduced motion.",
+  "checks": [
+   "Changing tab stops the current sample and loads the new one",
+   "Tabs work with arrow keys",
+   "No audio request is made before the first press of play",
+   "At 390px the tabs form one column of four rows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/ai-voice-bot",
+    "access": "public"
+   }
+  ]
+ }
+]
