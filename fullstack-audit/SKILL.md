@@ -48,10 +48,6 @@ Example:
 ```bash
 python <skill-dir>/scripts/recon.py <repo-root> --out recon.md --json recon.json --quiet
 ```
-Example:
-
-```bash
-python <skill-dir>/scripts/recon.py <repo-root> --out recon.md --json recon.json --quiet```
 
 It is read-only, offline and dependency-free. It reports the detected stack, file counts per top-level folder, a route and entry-point inventory, and **hotspots**: risky code patterns grouped by vulnerability class, with secret values redacted. Hotspots are leads, not findings. Many are safe in context, and the most damaging real bugs (missing authorization, business-logic flaws) match no pattern at all. Read the recon output, then the README, manifests, entry files, auth/session code and data layer.
 
