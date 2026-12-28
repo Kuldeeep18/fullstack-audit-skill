@@ -83,7 +83,11 @@ def test_unquoted_env_lowercase_and_asia_keys_detected_and_redacted(tmp_path: Pa
     assert ".env:4" not in sa_locs
     assert ".env:5" not in sa_locs
     assert ".env:6" not in sa_locs
-    assert "config.ts:1" in sa_locs
+    # jwt_secret assignment is reported by the dedicated JWT rule (#106),
+    # not duplicated under the generic assignment rule
+    assert "config.ts:1" not in sa_locs
+    jwt_locs = {h["loc"] for h in hotspots["secret-jwt-hardcoded"]["hits"]}
+    assert "config.ts:1" in jwt_locs
     assert "config.ts:2" not in sa_locs
 
     # Raw secrets must never leak into Markdown, JSON, or SARIF
@@ -109,3 +113,46 @@ def test_unquoted_env_lowercase_and_asia_keys_detected_and_redacted(tmp_path: Pa
     sr_locs = {h["loc"] for h in hotspots["supabase-service-role-client"]["hits"]}
     assert "config.ts:5" in sr_locs
     assert "config.ts:6" in sr_locs
+
+
+def test_hardcoded_jwt_and_weak_hmac_secrets_detected_and_redacted(tmp_path: Path):
+    """#106: short/weak JWT + HMAC keys slip past the 8-char assignment rule."""
+    app = tmp_path / "app"
+    app.mkdir()
+    strong = "kX9$mQ2!vR7#zL4p"
+    (app / "auth.js").write_text(
+        "\n".join([
+            'const a = jwt.sign(payload, "secret");',
+            "const b = jwt.verify(token, 'supersecret');",
+            'const c = jwt.sign(payload, process.env.JWT_SECRET);',
+            "const d = jwt.verify(token, publicKey);",
+            'const e = createHmac("sha256", "jwt_secret");',
+            f'const f = jwt.sign(payload, "{strong}");',
+            'const g = jwt.sign(payload, "your-jwt-secret-here");',
+        ]) + "\n",
+        encoding="utf-8",
+    )
+    (app / "config.py").write_text(
+        "\n".join([
+            'JWT_SECRET = "changeme"',
+            "hmac_key = 'weakkey1'",
+            "signing_secret = os.environ['SIGNING_SECRET']",
+            "secretOrKey = 'keyboard cat'",
+        ]) + "\n",
+        encoding="utf-8",
+    )
+    (app / ".env").write_text("JWT_SECRET=secret\nHMAC_KEY=${FROM_ENV}\n", encoding="utf-8")
+
+    md, data, sarif = _run_recon(app, tmp_path)
+    hits = data["hotspots"]["secret-jwt-hardcoded"]["hits"]
+    locs = [h["loc"] for h in hits]
+    assert locs.count("auth.js:1") == 1
+    for loc in ("auth.js:2", "auth.js:5", "auth.js:6", "config.py:1", "config.py:2", "config.py:4", ".env:1"):
+        assert loc in locs, loc
+    for loc in ("auth.js:3", "auth.js:4", "auth.js:7", "config.py:3", ".env:2"):
+        assert loc not in locs, loc
+    sarif_text = json.dumps(sarif)
+    for raw in ("supersecret", strong, "weakkey1", "keyboard cat"):
+        assert raw not in md
+        assert raw not in json.dumps(data)
+        assert raw not in sarif_text
