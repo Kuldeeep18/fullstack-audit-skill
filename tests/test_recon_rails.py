@@ -3,12 +3,17 @@
 Each test writes a tiny Rails app in tmp_path. Run: python -m pytest tests/
 """
 import importlib.util
+import json
+import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 RECON = ROOT / "fullstack-audit" / "scripts" / "recon.py"
+RAILS_EVAL_APP = ROOT / "fullstack-audit" / "evals" / "rails-audit" / "files" / "rails-orders"
 
 
 def load_recon():
@@ -175,3 +180,67 @@ def test_rails_reference_exists_and_is_linked():
     skill_dir = ROOT / "fullstack-audit"
     assert (skill_dir / "references" / "stacks" / "rails.md").is_file()
     assert "references/stacks/rails.md" in (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+
+
+# --- Eval fixture regression ---
+
+def test_rails_eval_fixture_recon(tmp_path):
+    json_out = tmp_path / "recon.json"
+    proc = subprocess.run(
+        [sys.executable, str(RECON), str(RAILS_EVAL_APP), "--json", str(json_out)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+
+    data = json.loads(json_out.read_text(encoding="utf-8"))
+    assert "Ruby on Rails" in data["stack"]["technologies"]
+
+    found_routes = {(m, r["route"]) for r in data["routes"]["backend"] for m in r["methods"]}
+    assert {
+        ("GET", "/orders"),
+        ("POST", "/orders"),
+        ("GET", "/orders/:id"),
+        ("GET", "/admin/orders"),
+        ("DELETE", "/admin/orders/:id"),
+        ("POST", "/api/webhooks/stripe"),
+        ("PATCH", "/settings"),
+        ("GET", "/exports/download"),
+        ("GET", "/exports/terms"),
+    }.issubset(found_routes)
+
+    prod_rb = (RAILS_EVAL_APP / "config" / "environments" / "production.rb").read_text(encoding="utf-8")
+    m = re.search(r'secret_key_base\s*=\s*"([^"]+)"', prod_rb)
+    assert m, "production.rb fixture missing secret_key_base"
+    raw_secret = m.group(1)
+    assert raw_secret not in proc.stdout
+    assert raw_secret not in json.dumps(data)
+
+    hits = data["hotspots"]
+    expected_rules = {
+        "secret-assignment",
+        "rails-find-params",
+        "rails-permit-all",
+        "rails-sql-interp",
+        "rails-csrf-off",
+        "rails-raw",
+        "xss-framework-raw",
+        "rails-send-file",
+    }
+    assert expected_rules.issubset(hits.keys())
+
+    all_hit_snippets = "\n".join(
+        hit.get("line", "") for rule_data in hits.values() for hit in rule_data.get("hits", [])
+    )
+    for safe_fragment in (
+        "current_user.orders.find",
+        "permit(:notes)",
+        'where("status = ?"',
+        "protect_from_forgery with: :exception",
+        'Rails.root.join("public/terms.pdf")',
+        "<%= @order.customer_name %>",
+        "sanitize(@order.summary)",
+    ):
+        assert safe_fragment not in all_hit_snippets

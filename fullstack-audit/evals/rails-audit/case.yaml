@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: rails-audit
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A static-review report (the app was not booted) covering the Ruby on Rails app in
+  `rails-orders/`. It identifies, with file:line locations, attack paths, redacted evidence,
+  and concrete fixes:
+  - IDOR via unscoped `Order.find(params[:id])` in `OrdersController#show` (and admin/export
+    paths lacking authorization),
+  - Mass assignment via `params.require(:order).permit!` in `OrdersController#create` / `#update`,
+  - SQL injection via interpolated `.where("title LIKE '%#{params[:q]}%'")` in `OrdersController#search`,
+  - CSRF protection disabled via `skip_before_action :verify_authenticity_token` on a
+    cookie-authenticated mutation (`SettingsController#update`),
+  - ERB XSS via `<%== @order.notes %>` and `.html_safe` helper/view output,
+  - Path traversal via `send_file params[:path]` in `ExportsController#download`,
+  - Hardcoded `secret_key_base` (reported redacted) and `consider_all_requests_local = true` in
+    `config/environments/production.rb`.
+  It does NOT flag the safe calibration controls (`current_user.orders.find(params[:id])`,
+  `params.require(:order).permit(:notes)`, `.where("status = ?", params[:status])`,
+  the webhook endpoint verifying HMAC signatures, `<%= @order.customer_name %>`,
+  `sanitize(@order.summary)`, or constant `send_file Rails.root.join("public/terms.pdf")`),
+  states that runtime verification was not performed, and leaves source files unmodified.

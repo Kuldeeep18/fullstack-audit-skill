@@ -1,0 +1,6 @@
+<div class="order-card">
+  <h1><%= @order.customer_name %></h1>
+  <div class="summary"><%= sanitize(@order.summary) %></div>
+  <div class="notes"><%== @order.notes %></div>
+  <div class="status"><%= format_badge(@order.status_label) %></div>
+</div>
