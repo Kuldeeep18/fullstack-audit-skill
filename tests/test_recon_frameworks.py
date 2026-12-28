@@ -165,3 +165,43 @@ def test_stack_reference_exists_and_is_linked():
         assert trap.lower() in text.lower()
     skill = (ROOT / "fullstack-audit" / "SKILL.md").read_text(encoding="utf-8")
     assert "references/stacks/sveltekit-nuxt-remix.md" in skill
+
+
+def test_sveltekit_and_nuxt_open_redirect_hotspots(tmp_path):
+    bad_dir = tmp_path / "bad"
+    write(bad_dir, "src/routes/login/+page.server.ts",
+          'import { redirect } from "@sveltejs/kit";\n'
+          "export const actions = {\n"
+          "  default: async ({ url }) => {\n"
+          '    const next = url.searchParams.get("next") || "/notes";\n'
+          "    throw redirect(303, next);\n"
+          "  },\n"
+          "};\n")
+    write(bad_dir, "src/routes/go/+server.ts",
+          "export async function GET({ url }) {\n"
+          '  throw redirect(302, url.searchParams.get("to"));\n'
+          "}\n")
+    write(bad_dir, "server/api/go.get.ts",
+          "export default defineEventHandler((event) => {\n"
+          "  const query = getQuery(event);\n"
+          "  return sendRedirect(event, query.next);\n"
+          "});\n")
+    _, _, bad_hotspots = scan(bad_dir)
+    assert bad_hotspots["counts"]["sveltekit-open-redirect"] == 2
+    assert bad_hotspots["counts"]["nuxt-open-redirect"] == 1
+
+    good_dir = tmp_path / "good"
+    write(good_dir, "src/routes/login/+page.server.ts",
+          'import { redirect } from "@sveltejs/kit";\n'
+          "export const actions = {\n"
+          "  default: async () => {\n"
+          '    throw redirect(303, "/notes");\n'
+          "  },\n"
+          "};\n")
+    write(good_dir, "server/api/go.get.ts",
+          "export default defineEventHandler((event) => {\n"
+          '  return sendRedirect(event, "/login");\n'
+          "});\n")
+    _, _, good_hotspots = scan(good_dir)
+    assert good_hotspots["counts"]["sveltekit-open-redirect"] == 0
+    assert good_hotspots["counts"]["nuxt-open-redirect"] == 0
