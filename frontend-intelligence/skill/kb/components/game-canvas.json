@@ -1,0 +1,194 @@
+[
+ {
+  "id": "game-controls-card-device-switch-keycap-rows",
+  "name": "Compact controls card with a device switch and keycap rows",
+  "category": "game-canvas",
+  "styles": [
+   "dark",
+   "technical"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "html-native",
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "gaming",
+   "developer-tools"
+  ],
+  "project_types": [
+   "game",
+   "docs",
+   "dashboard"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "controls beside a playable stage",
+   "shortcut summary in a tool sidebar"
+  ],
+  "avoid_when": "Avoid when there are more than about six actions; link to a full table instead and keep only the basics here.",
+  "purpose": "Teaches the minimum needed to start, for the input device the player actually has, without leaving the stage.",
+  "anatomy": "Heading with two slanted accent strokes before it, one or two lines of plain instruction, a three-part device switch (active part shows icon and label, the others icon only), four rows with the action at the left and the keys at the right, then a link with an arrow to the full list.",
+  "layout": "Panel about 274px wide. Rows are flex with space between and a hairline under each. The active segment takes about half of the switch.",
+  "typography_color": "Heading: italic condensed grotesque about 27px weight 800 uppercase #fff2dc; strokes #ff766c. Text about 14px weight 500 #d6d2e8. Row labels 14 to 16px weight 600 #f6f0fa. Keycaps: system font 12px weight 600 #f6f0fa on #353249. Link #ffcb70.",
+  "spacing": "Panel padding about 17px, row height about 30px. Keycap radius 5px, 1px rgba(255,255,255,0.15) border and a hard lower edge 0 2px 0 #111022. Gap between keys about 5px.",
+  "motion": "Static.",
+  "hover": "Inactive device buttons gain rgba(255,255,255,0.09). The link goes from #ffcb70 to #fff2dc, arrow included.",
+  "responsive": "At 390px the same card spans the full column of about 366px and the active segment keeps its label.",
+  "implementation": "Mark keys up as kbd elements. Pick the first device from a pointer media query, and switch to gamepad on the gamepadconnected event. Render the three lists in the page and toggle hidden, so the text can be found and needs no fetch.",
+  "libraries": [],
+  "customize": "Change actions, icons and accent. Keep keycaps right-aligned and in the system font; that is what makes them scan as keys.",
+  "a11y_perf": "Icon-only segments need an accessible name and aria-pressed or tab roles. Do not rely on the key shape alone; keep words such as Hold in text.",
+  "prompt": "Build a how-to-play card, 274px wide, on #211f36 with radius 14px, 17px padding and a 1px rgba(255,255,255,0.11) border. Start with an uppercase italic condensed heading at 27px in #fff2dc, preceded by two short slanted strokes in #ff766c. Add two lines of instruction at 14px in #d6d2e8. Next, a three-part device switch on a darker track: the active part shows icon plus label on #353249 and takes half the width, the others show only an icon. Below, four rows about 30px high with a hairline between them: action name left, keys right. Keys are kbd elements in the system font, 12px weight 600, on #353249, radius 5px, 1px rgba(255,255,255,0.15) border and a hard 2px lower edge in #111022, 5px apart; put plain words such as Hold before a key when needed. End with an accent link in #ffcb70 and an arrow at the far right that leads to the full list. Choose the first device from the pointer type and change it when a gamepad connects. At 390px the card fills the column. Hover on inactive device buttons adds a 9 percent white fill.",
+  "checks": [
+   "Each action and its keys share one line at 274px",
+   "Switching device changes the rows without changing the page scroll position",
+   "Icon-only device buttons have accessible names"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "game-loadout-round-portraits-two-tier-picker",
+  "name": "Loadout panel with round portrait picker in two size tiers",
+  "category": "game-canvas",
+  "styles": [
+   "dark",
+   "playful"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "color-shift"
+  ],
+  "tech": [
+   "html-native",
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "gaming"
+  ],
+  "project_types": [
+   "game",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "character or avatar choice before play",
+   "theme or persona picker in a settings panel"
+  ],
+  "avoid_when": "Avoid with more than about ten options; round thumbnails need a scrolling grid or search beyond that.",
+  "purpose": "Lets the player change character without leaving the game page, and shows the current choice in three ways: name, ring and tick.",
+  "anatomy": "A segmented switch with two icon tabs at the top. Below it the name of the selected character, centred. Then two labelled groups: a rule runs from each small group label to the panel edge. First group has two large portraits, second group has four smaller ones, each with a name under it. The chosen one has an accent ring, a round tick at the lower right and an accent name.",
+  "layout": "Panel about 274px wide and about 350px high. First group: two columns, portraits about 63px. Second group: four columns, portraits about 48px.",
+  "typography_color": "Tabs and names: condensed italic grotesque weight 800, uppercase, about 15 to 17px; selected name title about 26px #fff2dc. Group labels about 14px #c4bfd9. Active tab: fill #ffcb70 with ink #141326. Selected name and ring #ffcb70. Panel is a vertical dark violet #2c2845 to #211f36.",
+  "spacing": "Panel padding about 17px, radius about 14px. Switch track radius 10px with radius 7px on the active segment. Portrait radius 50% with a 2px transparent border that becomes the ring.",
+  "motion": "Static apart from instant state changes. No transition was measured on the portraits.",
+  "hover": "Portrait border goes to rgba(242,233,255,0.6). The label of a hovered or pressed portrait turns #ffbf77. Inactive tabs turn #ffbf77.",
+  "responsive": "On phones the panel is not shown inline. Two buttons under the stage, one with the current portrait as its icon, take its place; the opened state was not captured, so the sheet in the prompt is a proposal.",
+  "implementation": "Use a radio group per character set, or buttons with aria-pressed as the source does. Reserve the 2px border on every portrait so selection never moves the layout. Draw the tick with a pseudo element on the checked state. Write the choice to local storage and apply it to the running game without a restart.",
+  "libraries": [],
+  "customize": "Change portraits, group names and accent freely. Keep the two size tiers only when the groups really differ in rank; keep ring, tick and name colour together so state does not depend on colour alone.",
+  "a11y_perf": "Give each option its name as accessible text and hide the picture. Arrow keys should move inside a group. Serve portraits near 128px as WebP or AVIF.",
+  "prompt": "Build a loadout panel 274px wide on #211f36, radius 14px, padding 17px, 1px rgba(255,255,255,0.11) border. Top: a two-segment switch on a darker track, radius 10px; the active segment is filled #ffcb70 with ink #141326 text, each segment has a small icon and an uppercase italic condensed label weight 800. Under it, centred, the name of the current character at 26px in #fff2dc. Then two groups, each headed by a 14px uppercase label with a hairline that runs to the right edge. Group one: two portraits of 63px side by side. Group two: four portraits of 48px in equal columns. Every portrait is a circle with a 2px transparent border and a 13px uppercase name below. Selected state: border #ffcb70, a 16px accent disc with a tick at the lower right, and the name in the accent. Hover: border rgba(242,233,255,0.6). Use native radio inputs so arrow keys work, and save the choice. At 390px replace the panel with two buttons under the stage, where the first shows the current portrait, and open the same panel as a sheet.",
+  "checks": [
+   "Selecting a portrait does not move any neighbour",
+   "The selected state is visible in greyscale through the ring and the tick",
+   "Arrow keys move through one group at a time"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "game-page-poster-stage-loadout-side-panel",
+  "name": "Browser game page: poster stage with a loadout and controls column beside it",
+  "category": "game-canvas",
+  "styles": [
+   "dark",
+   "illustration-led",
+   "playful"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs",
+   "keyboard"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "css-grid",
+   "js-vanilla",
+   "canvas-2d"
+  ],
+  "industries": [
+   "gaming"
+  ],
+  "project_types": [
+   "game",
+   "marketing-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "landing page that is also the game",
+   "web demo of a downloadable game",
+   "interactive 3D toy with a few settings"
+  ],
+  "avoid_when": "Avoid when the game needs the full window from the first second, or when there are no settings to choose; the side column then only shrinks the stage.",
+  "purpose": "Lets a visitor start in one click while character, settings and controls stay readable next to the stage, so no menu screen is needed before play.",
+  "anatomy": "Three columns on a dark dusk-city backdrop. Left: wordmark with a menu button, a loadout panel with two tabs, a challenge tile, and a how-to-play panel. Centre: the stage, a poster picture with a tilted title, one large Play key and a small hint pill; under it a joined caption bar with a tip at the left and Fullscreen at the right. Right: a column with two utility links above reserved empty space.",
+  "layout": "Grid of 273.6px, 745.5px and 300px at 1440px, inside a 1368px wrap, column gap 24.5px, row gap 12px. The centre stack is 745 by 978px and starts at the top edge of the window. The left column is 811px high. The page below returns to a 1060px centred column.",
+  "typography_color": "Title on the poster: condensed grotesque italic 96.9px/92px weight 800, tracking -2.4px, uppercase, #fff2d6 with a coral and ink block edge. Panel heads: the same face about 27px. UI text: normal-width grotesque 16.4px/23.8px weight 500 #fff2dc. Muted text #c4bfd9 and #d6d2e8. Page #141326, panels #211f36, controls #353249, main accent #ffcb70, second accent #ff766c.",
+  "spacing": "Panels radius 14 to 16px with a 1px rgba(255,255,255,0.11) line. Inner padding about 17px. Gaps between panels about 12px. Keycaps radius 5px with a 0 2px 0 #111022 lower edge.",
+  "motion": "The Play key moves over 150ms ease (translate). The stage itself is a still poster until the player presses Play; no canvas was present before that.",
+  "hover": "Play key: translate 0 -4px and fill #ffde87. Tabs and header links change to #ffbf77. Menu button: #2c2845 to #ffca7b with ink icon.",
+  "responsive": "On phones the order changes: the poster comes first, then a bar inside the stage card with Character, Settings and Fullscreen buttons, then the site header, a consent strip, the challenge tile and the how-to panel. Page height is 2792px at 390px with no sideways scroll.",
+  "implementation": "Render the poster as a normal image with a real button, and load the engine only on click, or preload it on pointer enter. Keep the stage in a fixed aspect box so the canvas replaces the poster with no shift. Side panels are HTML that writes to a small shared store the engine reads. Use the Fullscreen API on the stage wrapper so HUD and caption go with it. The hard part is input: capture keys only while the stage has focus and release them on Escape, so page scrolling still works.",
+  "libraries": [
+   {
+    "name": "three",
+    "why": "only if the game itself is 3D; load it after Play, not with the page"
+   }
+  ],
+  "customize": "Swap poster, panel contents and accents. Keep the stage as the largest and brightest object, and keep the first control hint visible without scrolling. Drop the third column when nothing fills it.",
+  "a11y_perf": "Lazy loading the engine keeps first paint small. Label the device icons and give the stage a text name. Pause the loop when the tab is hidden. Respect reduced motion with a still backdrop and a lower camera shake setting.",
+  "prompt": "Build a browser-game landing page on #141326 with a grid of 274px, 745px and 300px columns, 24px gap, inside a 1368px wrap. Centre: a stage card starting at the window top, radius 16px at the bottom, holding a full-height poster image, a tilted italic condensed title at 97px weight 800 with a two-layer block edge, one large Play button about 212px wide, and a dark hint pill with the first control. Below the picture, joined to it, a caption bar with a tip left and a Fullscreen button right. Left column: wordmark and 44px menu button, a panel with two tabs (Character, Settings), a small illustrated challenge tile, and a how-to-play panel with a three-way device switch and four rows of action and keycaps. Panels use #211f36, 1px rgba(255,255,255,0.11), radius 14px. Text is #fff2dc, muted #d6d2e8, accent #ffcb70. Do not load the game engine until Play is pressed; then swap the poster for a canvas in the same box. Hover on Play lifts it 4px in 150ms. At 390px put the stage first, move Character and Settings into a bar under the poster, then the header, then the other panels in one column. Pause when the tab is hidden and keep page scrolling free until the stage has focus.",
+  "checks": [
+   "The first screen at 1440px shows the Play button, the character panel and the four basic controls",
+   "No engine script is requested before Play is pressed",
+   "At 390px the stage is the first block and the page does not scroll sideways",
+   "Escape returns keyboard control to the page"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "swingverse.io",
+    "url": "https://swingverse.io/",
+    "access": "public"
+   }
+  ]
+ }
+]

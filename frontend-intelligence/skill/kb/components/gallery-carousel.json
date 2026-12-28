@@ -1,0 +1,1917 @@
+[
+ {
+  "id": "article-slider-joined-tinted-cards-edge-bleed",
+  "name": "Article slider with joined tinted cards that run off the right edge",
+  "category": "gallery-carousel",
+  "styles": [
+   "minimal",
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "swipe",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "swiper",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "related reading near the end of a product page",
+   "mixed row of articles and case studies"
+  ],
+  "avoid_when": "Avoid with fewer than four items; the row would not reach the edge and the arrows would do nothing.",
+  "purpose": "Offers further reading in one row and shows by the cut-off card that more follows.",
+  "anatomy": "Section head with two outlined round arrow buttons at its right end. Below, one row of cards on a shared pale tint: picture, meta line with type and reading time split by a small bar, title in two lines, text link with a diagonal arrow at the bottom.",
+  "layout": "Cards 345px wide and 419px high, placed edge to edge with no gap, starting at the 1010px column and running past the right screen edge, so about three and a half cards show at 1440px. Section 786px high; six cards.",
+  "typography_color": "Section heading geometric sans 32px/38.4px weight 600 #051441. Card title about 16px weight 600 to 700 #051441. Meta about 13px #40475b. Link about 14px. Card ground #fafaff. Arrow buttons outlined in #0036d9.",
+  "spacing": "Card padding 16px, radius 16px. Picture about 310x200px with a small radius. Arrow buttons about 40px across, about 18px apart.",
+  "motion": "The row moves as a slider. Card properties ease over 500ms ease-in-out and small parts over 300ms.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px it stays one swipe row, 798px high including the head, with the heading at 32px/38.4px.",
+  "implementation": "A scroll container with scroll-snap and a left padding equal to the page column inset is enough; arrows call scrollBy with one card width and disable at the ends. The hard part is the inset: compute it from the viewport and column width so the first card lines up with the heading.",
+  "libraries": [
+   {
+    "name": "Swiper",
+    "why": "The source marks its cards up as Swiper slides; plain scroll-snap covers the same behaviour"
+   }
+  ],
+  "customize": "Tint, picture ratio and card count. Keep the cut-off card at the right and the link pinned to the card floor.",
+  "a11y_perf": "One link per card with the article title as its name. Arrow buttons need labels and a disabled state. Lazy-load pictures but reserve their ratio; some source pictures appeared late and left empty boxes.",
+  "prompt": "Build a related-reading slider. Section on white, about 780px high, content column 1010px centred on a 1440px screen. Head row: a heading at 32px/38px weight 600 in #051441 with one line of 14px text at the left, and two round arrow buttons at the right end, 40px across, 1px #0036d9 outline, blue arrow, 18px apart. About 40px lower a horizontal row of at least six cards that starts exactly at the left edge of the column and runs past the right edge of the screen, so the fourth card is cut. Cards touch each other without a gap and share the ground #fafaff; each is 345px wide and 419px high with 16px padding and 16px radius. Card order: picture 313x200px with 8px radius; a meta line at 13px in #40475b with type and reading time, split by a thin bar; a title at 16px/22px weight 600, at most two lines; a text link with a small diagonal arrow, pinned to the bottom of the card. Arrows move the row by one card over 300ms, and each is disabled at its end. The row also scrolls by touch with scroll-snap. The whole card is one link. At 390px the row starts at the page padding, cards are about 300px wide and part of the next card is visible. Under reduced motion the row jumps without easing. Reserve picture space so nothing shifts while images load.",
+  "checks": [
+   "The first card lines up with the heading at 1440px",
+   "The last visible card is cut by the screen edge until the end is reached",
+   "Arrows are disabled at both ends",
+   "The page itself never scrolls sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/industries/logistics",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/post-conversation-analytics",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "carousel-active-slide-wider-photo-cards",
+  "name": "Photo card carousel where the active slide is wider and opens its text",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover",
+   "swipe"
+  ],
+  "animations": [
+   "morph",
+   "fade",
+   "blur-in"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla"
+  ],
+  "industries": [
+   "saas",
+   "telecom",
+   "finance-lending",
+   "real-estate",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "list of industries or audiences with one photo each",
+   "section that must show many options but explain only one at a time"
+  ],
+  "avoid_when": "Avoid with fewer than four items, or when all items must be compared at once.",
+  "purpose": "Shows the breadth of industries as photos and spends text only on the one in focus.",
+  "anatomy": "Centred head, one row of equal-height photo cards, two round arrow buttons centred below. Closed card: clear photo, name and a round arrow at the bottom. Active card: same photo blurred and darkened, icon with tracked label, two-line serif title, one line, three ticked facts, then the same bottom row.",
+  "layout": "Row of eight cards, 450px high, 22px gap: active 440px wide, the others 330px. The row starts at the 1280px container edge and is cut at the right, so about three and a quarter cards are visible. Section 856px high with 70px padding.",
+  "typography_color": "Section title: serif 46px/48.76px, tracking -0.92px, #2a1410 with a two-word phrase in #e06a3e. Card text white on #2a1410 under the blurred photo. Card title about 28px serif. Ticks are small orange discs.",
+  "spacing": "Card radius 24px, inner padding about 30px, round arrow button about 40px white.",
+  "motion": "On change the width eases over 550ms with cubic-bezier(0.22, 0.7, 0.2, 1); the photo filter and transform, and the text opacity, use the same duration and curve. Neighbour cards slide along because they share the flex row.",
+  "hover": "The round arrow button eases transform, background and colour over 200ms.",
+  "responsive": "At 390px the row keeps the side-scroll layout with a 12px gap; the section is 861px high and the title is 32px.",
+  "implementation": "Use a flex row; set flex-basis 330px and 440px for the active card and transition the width. Move the row with scrollTo or a translate based on the index. The hard part is that text inside the growing card reflows: give the text block a fixed width of about 380px and fade it in, so lines never re-break during the 550ms.",
+  "libraries": [],
+  "customize": "Photos, facts and widths can change; keep the ratio near 4:3 between active and closed width, and one shared curve for width, blur and opacity.",
+  "a11y_perf": "Animating width causes layout on every frame; with eight cards it is acceptable, otherwise animate clip-path. Closed cards are buttons with aria-expanded. Blur a small pre-blurred image instead of a live filter on phones. Under reduced motion switch without a transition.",
+  "prompt": "Build an industry carousel on white with 70px vertical padding. Centre a 12px tracked orange label, a serif title 46px/49px in #2a1410 with one phrase in #e06a3e, and one text line. Below, lay eight photo cards in a flex row: height 450px, radius 24px, 22px gap, starting at the left edge of a 1280px container and running off the right edge. Closed cards are 330px wide and show a clear photo with the industry name and a white 40px round arrow at the bottom left. The active card is 440px wide: its photo is blurred and covered by #2a1410 at about 60%, and it shows an icon with a tracked label, a two-line white serif title about 28px, one line of text and three facts with small orange tick discs. Clicking a card, or the two round arrow buttons centred under the row, moves the active state. Width, blur, photo scale and text opacity all ease together over 550ms, cubic-bezier(0.22, 0.7, 0.2, 1). Keep the text block at a fixed 380px width so its lines do not re-break while the card grows. At 390px use a 12px gap, a 32px title and horizontal swipe with snap points. Each closed card is a button that names its industry. Under reduced motion swap states at once.",
+  "checks": [
+   "Exactly one card is 440px wide and the rest are 330px",
+   "Text lines do not re-wrap during the width change",
+   "Arrow buttons and card clicks set the same active state",
+   "At 390px the row can be swiped and the page does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "callhippo.com",
+    "url": "https://callhippo.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "carousel-answer-cards-active-shadow-next-peeks",
+  "name": "Answer carousel: active card with a coloured hard shadow, the next one peeks in",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "bold-color"
+  ],
+  "interactions": [
+   "swipe",
+   "click-toggle"
+  ],
+  "animations": [
+   "scale",
+   "fade",
+   "slide"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "ai",
+   "telecom",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "docs"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "three to six short definitions beside a longer explanation",
+   "questions people ask before they read the page"
+  ],
+  "avoid_when": "Avoid when all answers must be read; hidden slides are skipped by most people.",
+  "purpose": "Adds direct answers to a definition section without making it longer.",
+  "anatomy": "Split section between two strong lines. Left: eyebrow, question as headline, two paragraphs, a dated review line and two plain links to machine-readable facts. Right: a clipped row of cards. The active card is full size with an orange offset shadow; the next card shows a slice, smaller and half transparent. Below: round previous and next buttons and dots, where the active dot is a longer pill.",
+  "layout": "Active card 479 x 250px, others 460 x 240px, 18px gap, about 95px of the next card visible. Buttons 44px. Section 1440 x 548px.",
+  "typography_color": "Card title Poppins about 20px 800 #0b132a. Text about 16px/27px #3a4560. Active shadow #f59332. Dots: active #f59332, others pale orange. Review line 13px 700 #a4520a.",
+  "spacing": "Card padding 22px, radius 20px, border 2px #0b132a, active shadow 6px 6px 0. Buttons radius 50%, 2px line, shadow 3px 3px 0.",
+  "motion": "Opacity 0.5 to 1, scale 0.96 to 1 and the shadow change over 400ms ease. The dot changes width and colour over 300ms ease.",
+  "hover": "No card hover measured.",
+  "responsive": "At 390px the text comes first and the row stays swipeable with 18px gaps; section 1159px tall.",
+  "implementation": "Use a scroll-snap row and set the active class with an IntersectionObserver on the row, so swipe, buttons and keyboard all work. Leave right and bottom padding of 10px in the clipping box or the hard shadow is cut.",
+  "libraries": [],
+  "customize": "Change shadow colour, card width and count. Keep the visible slice of the next card.",
+  "a11y_perf": "Label the row as a list of answers and the buttons with words. Half transparent text on inactive slides is fine only because it becomes active on demand. Put the same answers in the page text for search.",
+  "prompt": "Build a definition section with an answer carousel. Section on white between two 2px #0b132a lines. Left column 595px: caps eyebrow, \"[What is X?]\" at 44px/48px weight 800, two paragraphs at 16px/26px, a 13px bold line with the date of the last review. Right column 595px: a horizontal scroll-snap row, clipped at its right edge. Cards are white, 460 x 240px, radius 20px, 2px ink border, padding 22px, a question at 20px weight 800 and up to five lines of answer. Inactive cards have 50% opacity. The active card is scaled so it measures 479 x 250px, has full opacity and a hard shadow 6px 6px 0 in orange; changes take 400ms ease. About 95px of the next card is visible. 24px below, centred: a round 44px previous button, dots of 10px where the active one is a 28px pill, and a round next button; the round buttons have a 2px line and a 3px hard shadow. Buttons, swipe and arrow keys all move by one card. At 390px stack the columns and let the card fill 86% of the width. With reduced motion jump without scaling.",
+  "checks": [
+   "A part of the next card is always visible",
+   "The hard shadow of the active card is not clipped",
+   "Swipe, buttons and arrow keys keep the dots in sync",
+   "At 390px a card fits the screen with the next one peeking"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "coldcall.in",
+    "url": "https://coldcall.in/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "carousel-cover-rail-cut-edge-under-ranking",
+  "name": "Plain sideways cover rail with the last cover cut by the container edge",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "swipe",
+   "hover"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "events",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "mobile-app"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "new items between two dense blocks",
+   "ten or so covers on a page where a grid would take too much height"
+  ],
+  "avoid_when": "Avoid as the only way to reach the items; many visitors never scroll sideways, so keep the full list one link away.",
+  "purpose": "Adds a light row of artwork between ranking tables without adding much height, and shows by the cut cover that more items follow.",
+  "anatomy": "Head row: a tiny uppercase scope line over a serif title at the left, an uppercase Browse all link at the right end. Below, one row of ten covers with a one-line name and the author. No arrows, no dots and no card boxes. The ninth cover is cut by the container edge.",
+  "layout": "1200px wide and 309px high at 1440px. Flex row, items 132px wide and 242px high with a 16px gap; they never shrink. Covers in 2:3, about 132 by 198px. Eight full covers and part of the ninth are visible.",
+  "typography_color": "Scope line 10px/15px sans weight 600, tracking 1.8px, uppercase #444748. Title 22px/27.5px serif weight 400 #0a0a0a. Browse link 11px weight 600 uppercase. Name about 13px weight 600 #0a0a0a on one line with an ellipsis. Author about 11px #444748. Page tint about #f8f4f1.",
+  "spacing": "Gap 16px, cover radius about 4px, about 10px from cover to name. No borders.",
+  "motion": "Static; the row moves only with the native scroll of the visitor.",
+  "hover": "Browse all gains an underline. No change was measured on the covers.",
+  "responsive": "At 390px the row keeps 132px items, the 16px gap and the 309px height; two covers and part of the third are visible.",
+  "implementation": "A list with display flex, overflow-x auto and items set not to shrink. Add scroll-snap-type x proximity and overscroll-behavior-x contain. Keep the item width fixed so that some cover is always cut; check it at common widths. On desktop add previous and next buttons, since a mouse wheel does not scroll sideways.",
+  "libraries": [],
+  "customize": "Change item width and count. Keep one line of text per row and keep a partly visible item at the right edge.",
+  "a11y_perf": "The scroll area must be reachable by keyboard: links inside bring it along on focus, and the area needs a label. Lazy load covers past the first eight at about 264px wide.",
+  "prompt": "Build a sideways cover rail in a 1200px column, about 309px high. Head row: at the left a 10px uppercase scope line (weight 600, 1.8px tracking, #444748) over a 22px serif title in #0a0a0a; at the right an 11px uppercase weight 600 link to the full list that is underlined on hover. Below, a list as a flex row with a 16px gap and sideways overflow. Each item is one link, fixed at 132px wide and not allowed to shrink: a 2:3 cover, 132 by 198px, radius 4px; 10px below it the name at 13px weight 600 on one line with an ellipsis; then the author at 11px in #444748. Use ten items, no card boxes and no dots. The right edge of the column cuts the ninth cover, which is the sign that the row continues. Use native scrolling with proximity snap to the item start, contain the overscroll and hide the scrollbar only if arrow buttons are present. On devices with a mouse show two 40px round arrow buttons in the head row that move the row by three items, disabled at each end. At 390px keep the same 132px items, so two and a part of the third are visible, and hide the arrows. Nothing moves by itself. Under reduced motion the arrows jump without smooth scrolling.",
+  "checks": [
+   "A cover is partly cut at the right edge at 390px and 1440px",
+   "The page itself does not scroll sideways",
+   "All items can be reached with the keyboard",
+   "Names stay on one line"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "carousel-curved-portrait-video-rail",
+  "name": "Curved rail of portrait video cards on a virtual cylinder",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "immersive",
+   "soft-gradient"
+  ],
+  "interactions": [
+   "swipe",
+   "drag",
+   "click-toggle",
+   "play-media"
+  ],
+  "animations": [
+   "slide",
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "css-3d",
+   "swiper",
+   "react",
+   "nextjs"
+  ],
+  "industries": [
+   "finance-lending",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "Client video testimonials recorded on phones",
+   "Short vertical clips from a channel shown as one social proof band"
+  ],
+  "avoid_when": "Avoid with fewer than seven clips, because the curve then shows gaps, and avoid for landscape video. Do not use it as the only place where the testimonial text exists.",
+  "purpose": "Turns a pile of ordinary phone videos into one strong object: the centre card is largest and faces the reader while neighbours turn away along a curve.",
+  "anatomy": "Centred heading block with a two-part pill, two-line headline, lead and a row of three proof items. Below, a full-width rail of nine portrait cards. Each card: poster image, red format badge top left, coloured topic badge top right, dark gradient foot with five stars, bold title and one grey line. The active card adds a white round play button. Round white arrows sit near both edges. Under the rail: one short bar as progress and a counter in the form 03 / 09. A pale glass panel with a headline and two pills closes the section.",
+  "layout": "Section 1272px tall at 1440px with 96px padding. Rail bleeds to the full width. Rendered card sizes from the centre outwards: 256x456, 229x425, 194x398, 149x372, 98x349 and 43x327px, which comes from rotation plus depth, not from different card widths.",
+  "typography_color": "Headline: Poppins stack 44px/40px, weight 800, tracking -1.1px, #111827 with one gradient phrase. Lead: Plus Jakarta Sans 17px/24px #4b5563. Badges: 10px/15px bold uppercase, tracking 0.5px, white on red #dc2626 or on green, blue and purple. Card ring colour changes per topic, for example rgba(52,211,153,0.4).",
+  "spacing": "Card radius 32px, ring 1px, shadow 0 16px 40px -20px rgba(0,0,0,0.25). Cards touch with no gap at the centre.",
+  "motion": "Moving to the next card shifts the track and rotates every card around the vertical axis. The measured rotation step between neighbours is about 19.4 degrees, so cards rest at 0, 19, 39, 58 and 78 degrees and the last visible sliver is near 97. Cards on the right turn by a negative angle and cards on the left by a positive one, so outer edges come towards the viewer, as on the inside of a cylinder. The rail moved on by one card between two samples without any input, which points to automatic advance; its interval was not measured. Card state transitions run 500ms cubic-bezier(0.4, 0, 0.2, 1), the poster scales over 700ms ease-out, and controls use 350ms cubic-bezier(0.22, 1, 0.36, 1). The heading block rises 28px while fading in once.",
+  "hover": "No hover change measured. The stylesheet turns a pagination bar to #cbd5e1 on hover.",
+  "responsive": "At 390px the section is 1266px tall with 64px padding, the headline is 26px/28.6px and the rail stays a horizontal swipe track. Show one full card and part of each neighbour.",
+  "implementation": "Set perspective of about 1200px on the rail and give each card a transform from its distance to the active index: rotateY(-19.4deg times offset), with the offset positive to the right, plus a depth on the Z axis. Swiper with a creative or coverflow effect does this and adds drag, loop and keyboard. The hard part is performance: use poster images and load one video player only after the play button is pressed.",
+  "libraries": [
+   {
+    "name": "Swiper",
+    "why": "Gives drag, loop, keyboard and per-slide progress values, which the rotation formula needs"
+   }
+  ],
+  "customize": "Change badge colours, card count and the foot text. Keep the 9:16 ratio, one constant rotation step and the flat centre card; an uneven step breaks the cylinder illusion.",
+  "a11y_perf": "Name each card button with the client and result. Hide cards beyond 80 degrees from focus. Provide captions. Add a pause button if the rail advances by itself. Under reduced motion replace the curve with a flat scroll-snap row. Posters near 512px wide in AVIF are enough.",
+  "prompt": "Build a full-width carousel of nine portrait video cards that looks like the inside of a curved wall. Section padding is 96px at 1440px. Start with a centred 44px/40px weight 800 heading in #111827, a 17px/24px lead in #4b5563 and a row of three small proof items. The rail has perspective 1200px. Every card is 256px by 456px with a 32px radius, a 1px coloured ring and shadow 0 16px 40px -20px rgba(0,0,0,0.25). The active card faces the viewer; each neighbour turns a further 19.4 degrees on the Y axis, negative to the right and positive to the left so faces point inwards, and the visible height falls from 456px to about 425, 398, 372 and 349px. Card content: [poster image], a red 10px uppercase format badge at the top left, a coloured topic badge at the top right, and a dark gradient foot with five stars, [result title] and [client type]. Only the active card shows a white 84px play button; pressing it loads one video in place. Put round white arrow buttons near both edges, a short progress bar below and a counter like 03 / 09 at the right. Changing card takes 500ms cubic-bezier(0.4, 0, 0.2, 1). Support drag, swipe and arrow keys. At 390px use 64px section padding, a 26px/28.6px heading and one centred card with the neighbours cut by the screen edge. With reduced motion use a flat scroll-snap row.",
+  "checks": [
+   "The centre card has no rotation when the rail is at rest",
+   "Card height drops evenly on both sides of the centre",
+   "No video file loads before a play button is pressed",
+   "At 390px swiping changes the card and the page does not scroll sideways",
+   "Reduced motion shows a flat row"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "carousel-equal-height-offer-cards-action-foot",
+  "name": "Offer carousel with equal-height cards and one action per card",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "corporate"
+  ],
+  "interactions": [
+   "swipe",
+   "drag",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide",
+   "color-shift"
+  ],
+  "tech": [
+   "swiper",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "saas-landing",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "Five or six loan products, plans or schemes with the same facts",
+   "Service range on a home page where a grid would be too tall"
+  ],
+  "avoid_when": "Avoid when people must compare all offers at once, because only three are visible; use a grid or table. Avoid automatic movement.",
+  "purpose": "Shows a range of offers with full details and a direct action each, in the height of a single row.",
+  "anatomy": "Centred heading block with pill, headline and text. A track of cards. Each card: a small uppercase type tag, the name, who it is for, a list of facts with icons, and at the bottom a full-width action. Arrows and short bars below the track; the current bar is longer.",
+  "layout": "1216px container. Slides are 391px and 392px wide, so three fit with a gap of about 20px. Cards are 543px tall in one use and 432px in the other, all equal because slides stretch. Extra 4px vertical padding inside slides leaves room for the shadow.",
+  "typography_color": "Heading: Poppins stack 41.6px/46px, weight 800, tracking -1.04px, #111827. Tag: 10px/15px bold uppercase, tracking 0.5px, #1d4ed8. Action: 14px/20px bold, #1e40af on #eff6ff at 80% with border #bfdbfe, or #1f2937 on #f9fafb with border #e5e7eb.",
+  "spacing": "Action 342px by 44px, padding 8px 16px, full radius in one use and 12px in the other. Card padding is therefore about 24px. Section padding 96px and 112px.",
+  "motion": "The track moves with the pointer or arrows. Bars change width and background over 200ms ease. Cards transition over 300ms ease.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the first use drops the carousel and stacks the cards in a column; the second keeps the horizontal track. Headings are 30px/37.5px and 26px/32.5px, padding is 56px.",
+  "implementation": "A flex track with scroll-snap covers this without a library: set slides to height auto and cards to height 100% with the action at margin-top: auto. The hard part is equal height with different text length; stretch does it, fixed heights break on zoom. Card details were hidden by a popup, so their order comes from the page text.",
+  "libraries": [
+   {
+    "name": "Swiper",
+    "why": "Shipped on the source; only needed if you want mouse drag and custom bars, otherwise use CSS scroll snap"
+   }
+  ],
+  "customize": "Change facts and action style. Keep the same fact order in every card and the action on one line at the bottom.",
+  "a11y_perf": "Arrows are buttons with labels and disable at the ends. Each action names its offer. Keep the track focusable and scrollable by keyboard.",
+  "prompt": "Build an offer carousel in a 1216px container with 96px section padding. Heading block, centred: small pill, 42px/46px weight 800 heading in #111827 with -0.025em tracking, 16px/24px text in #4b5563. The track shows three cards of 392px with a 20px gap and holds [six] cards. It uses CSS scroll snap with snap points at card starts. Slides stretch, so all cards are as tall as the tallest one, about 432px. Card: white, 24px padding, 20px radius, 1px #e5e7eb border, shadow 0 1px 2px rgba(0,0,0,0.05). Content order: a 10px bold uppercase type tag in #1d4ed8 on #eff6ff, an 18px bold [offer name], a 14px line that says who it is for, a list of three facts with 16px icons, then at the bottom a full-width 44px pill in #1e40af on #eff6ff with a 1px #bfdbfe border. The pill fills with #1e40af and white text on hover over 150ms. Below the track place a row of short bars, 8px by 6px, where the current bar is 28px wide and #1e40af; width and colour change over 200ms ease. Put two 44px round arrow buttons at the right of the bars. Leave 4px of vertical padding inside each slide so shadows are not cut. At 390px show one card at 86% width with the next one visible, 56px padding and a 26px/32px heading. No automatic movement.",
+  "checks": [
+   "All cards have equal height at every width",
+   "Actions line up on one baseline",
+   "Arrow buttons are disabled at both ends",
+   "Shadows are not cut by the track edge",
+   "At 390px part of the next card is visible"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "client-site-38",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "carousel-funding-cards-headline-ceiling-progress-line",
+  "name": "Drag row of offer cards led by one ceiling figure, with progress line and honesty note",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "corporate",
+   "data-dense"
+  ],
+  "interactions": [
+   "drag",
+   "click-toggle",
+   "scroll-snap",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "finance-lending",
+   "tax-compliance",
+   "general"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "eight or so comparable programmes with a limit each",
+   "plans where the ceiling matters more than the price"
+  ],
+  "avoid_when": "Avoid when visitors must compare all items at once; use a table. Avoid when there are only three items, because the arrows then do nothing.",
+  "purpose": "Lets a visitor scan many programmes by one number each, then read the conditions without leaving the row.",
+  "anatomy": "Centred heading. Row of cards: tinted head with icon tile and type tag, programme name, large figure and its unit line; white body with one sentence, rule, four ticked conditions and a full-width button. Below the row: a progress line, dots with a hint, two round arrows, then a cream note that says the figures are ceilings, with one button.",
+  "layout": "Container 1216px. Cards are a third of the container, 392x484px, with 20px gap; eight cards in a flex row. The note panel spans the container.",
+  "typography_color": "Mona Sans. Title 44px/46.2px weight 600, tracking -1.32px, #0a2236. Figure about 24px weight 600 #14517b. Conditions about 13px #566b78. Head tint between #eef4f8 and #bfd7e6. Button #0d416a with white 14px/21px weight 500 text. Note on #f8f6f0.",
+  "spacing": "Section padding 72px. Button 342x44px, radius 12px. Card radius about 18px with 1px #dce6ec border. Note radius about 14px.",
+  "motion": "Cards fade in. The progress line and dots follow the scroll position. Card border and shadow change over 300ms, cubic-bezier(0.4,0,0.2,1).",
+  "hover": "Border colour and shadow change over 300ms; button icons tilt slightly.",
+  "responsive": "From 640px two cards show; at 390px one card fills the row, gap 12px, title 30.4px/31.9px and section padding 28px. The row bleeds, the page does not.",
+  "implementation": "A native overflow-x auto list with scroll-snap-align start covers touch and keyboard; add pointer drag only for a mouse. Compute progress from scrollLeft / (scrollWidth - clientWidth). Arrows call scrollBy with one card width plus gap. Push the button down with margin-top auto so short lists still align.",
+  "customize": "Colours, tags and the number of conditions (three to five) can change. Keep one figure per card and the same row order inside cards; that is what makes scanning possible.",
+  "a11y_perf": "Use a list, named arrow buttons and disabled states at both ends. Do not hide off-screen cards from assistive technology. The note must be plain text beside the figures, not a tooltip. Use instant scroll with reduced motion.",
+  "prompt": "Build a horizontal row of offer cards on white, inside a 1216px container with 72px section padding and a centred 44px weight 600 heading in #0a2236. Each card is 392x484px (one third of the container, 20px gap), 18px radius, 1px #dce6ec border. Its head is a pale blue tint (#eef4f8 to #bfd7e6) with a 40px icon tile, a small type tag at the right, the programme name, one large figure of about 24px weight 600 in #14517b, and a caption that explains the figure. Its body holds one sentence, a hairline, three to five ticked conditions at 13px, and a full-width 44px button (#0d416a, 12px radius) pinned to the bottom. Under the row place a thin progress line that follows scroll, small dots with the hint [DRAG OR USE THE ARROWS], and two round arrow buttons at the right. End with a cream note panel (#f8f6f0) that states what the figures do not promise, next to one button. Use a native scroll-snap list, with mouse drag as an extra. Show two cards from 640px and one at 390px with a 12px gap. Arrows are disabled at the ends. Border and shadow ease over 300ms on hover.",
+  "checks": [
+   "Three full cards fit at 1440px and one at 390px",
+   "Buttons in all cards sit on the same line",
+   "Arrows are disabled at the first and last card",
+   "The note about the figures is visible without interaction"
+  ],
+  "sources": [
+   {
+    "site": "client-site-41",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "carousel-split-ruled-card-segment-progress-mirrored",
+  "name": "Auto-advancing split card with a segmented progress line, used as a mirrored pair",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "swiss-grid",
+   "corporate"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "saas",
+   "agency",
+   "ai",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "saas-landing",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "a company that sells products and services and wants both lists in equal weight",
+   "six short capability stories with a screenshot each"
+  ],
+  "avoid_when": "Avoid when people must compare the items; a carousel hides five of six.",
+  "purpose": "Shows six offers in the space of one card and tells people with a filling segment how long the slide stays and how many there are.",
+  "anatomy": "A small row: list title at the left, six thin segments at the right. Below it one ruled card split in two halves by a vertical line. One half holds eyebrow, title, text or four bullets, a button and two round arrow buttons in the lower corner. The other half holds a screenshot on a pale tint. A second block repeats the pattern with the halves swapped, so the page zigzags.",
+  "layout": "Card 1320px wide and about 380px high, two halves of 660px. Text column up to 560px. Segments about 42px by 3px with about 9px between them. Both blocks fill a 1239px tall section.",
+  "typography_color": "List title Plus Jakarta Sans about 20px 600. Slide title about 30px 600 #020617. Eyebrow Inter 13px 600 caps, tracking 0.5px, #475569. Bullets 16px. Segment idle about #a9c4f2, fill gradient #0046e6 to #00c7fd. Image half #e7eff8. Card line 1px #020617.",
+  "spacing": "Text half padding about 40px. Bullet gap 8px. Arrow buttons about 40px, 10px apart. Radius 0 on the card, full on the arrows.",
+  "motion": "The active segment fills with scaleX 0 to 1 over 5s linear, then the next slide enters from 36px at the right with a fade over 650ms cubic-bezier(0.22, 1, 0.36, 1). Under reduced motion the source keeps only the fade.",
+  "hover": "Arrows and button brighten by 6% and gain a blue shadow (0 6px 18px and 0 8px 22px) over 200ms.",
+  "responsive": "At 390px the halves stack with the image first, bullets in one 287px column, arrows at the lower right. The segments span the whole row under the title. Section 1409px tall.",
+  "implementation": "Let the CSS animation of the active segment be the timer: listen for animationend and go to the next slide, so the line and the change cannot drift apart. Pause it with animation-play-state on hover, focus and when the tab is hidden. Render the six segments as tabs. Set a fixed min-height from the longest slide.",
+  "libraries": [],
+  "customize": "Change slide count from three to six, the 5s time and which half holds the image. Keep the segment as the timer and the shared frame height.",
+  "a11y_perf": "Add a pause button. Stop auto-advance after a manual change. Segments 3px high are too small to tap, so give each a 24px hit area. Load the images of later slides lazily; an empty half was visible in the capture.",
+  "prompt": "Build an auto-advancing split card. Header row: list title at 20px left, six progress segments right, each 42 x 3px with 9px gaps. Under it one card, 1320 x 380px, 1px #020617 border, radius 0, split into two 660px halves by a 1px line. Text half: 13px caps eyebrow, 30px title, short text or four bullets with 8px gaps, one button, and two 40px round arrow buttons in the lower corner. Image half: pale #e7eff8 fill with an inset screenshot. The active segment fills from left to right over 5s linear; when it ends, the next slide moves in 36px from the right with a fade over 650ms cubic-bezier(0.22, 1, 0.36, 1). Drive the change from the end of the segment animation. Pause on hover, on focus and in hidden tabs, and add a pause button. Below it place a second card for another list with the halves swapped. At 390px stack image above text, stretch the segments over the row and keep the arrows at the lower right. With reduced motion fade only and do not advance by itself.",
+  "checks": [
+   "The slide changes exactly when the segment is full",
+   "Hover or focus stops the fill",
+   "Card height stays the same for all slides",
+   "The second block shows the halves in reverse order on desktop"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "collage-numbered-clips-active-in-colour-reel",
+  "name": "Three-clip process collage where one clip plays in colour and the others wait muted",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "light",
+   "minimal"
+  ],
+  "interactions": [
+   "play-media"
+  ],
+  "animations": [
+   "clip-reveal",
+   "scale",
+   "video-loop",
+   "color-shift",
+   "stagger"
+  ],
+  "tech": [
+   "react",
+   "video",
+   "css",
+   "css-grid",
+   "intersection-observer"
+  ],
+  "industries": [
+   "laundry",
+   "manufacturing",
+   "home-services",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "booking-service",
+   "marketing-site",
+   "local-business",
+   "agency-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "show three stages of a craft or service beside a text",
+   "hero media for a business page"
+  ],
+  "avoid_when": "Avoid with clips that show no clear difference between stages, or with more than four clips.",
+  "purpose": "Tells a three-stage story in the space of one image and always guides the eye to one stage.",
+  "anatomy": "One tall tile at the left, two stacked tiles at the right. Each tile holds a muted clip and a white chip at the lower left with number, stage name and, on the active one, a short progress line.",
+  "layout": "Home version: columns 276px and 309px, gap 16px, tall tile 516px, small tiles 250px each. Business hero version: columns 302px and 252px, gap 14px, tall tile 640px, right tiles 328px and 298px, text column at the right.",
+  "typography_color": "Chip text 14px weight 500 #0c2340. Number in a 22px disc: active #f6a71c with #04203d, idle #eaf5fc with #094e8f. Progress line #02acf1. Tile placeholder #f3f6f9.",
+  "spacing": "Tile radius 20px, chip radius 999px, inset about 12px from the tile corner, padding about 6px 14px 6px 6px.",
+  "motion": "Entry: clip-path inset(0 0 100%) to inset(0) while the clip scales from 1.14 to 1, both 1.25s cubic-bezier(0.65,0,0.35,1), staggered. Then a loop: active clip plays for 3.6s with its line filling linearly (scaleX 0 to 1); idle clips pause with filter saturate(0.35) brightness(0.92). Filter and chip change over 0.4s.",
+  "hover": "No hover change measured on the tiles.",
+  "responsive": "At 390px the same three-tile shape stays: 170px columns with 10px gap on the home page, 183px and 153px with 14px gap on the business page. It moves below the text.",
+  "implementation": "One index on a timer or, better, on the ended event of the active clip. Only the active video plays; the rest show their current frame. Preload metadata only and start the reel when the collage is in view. Use grid-template-areas, so the shape survives on phones. Give each tile a poster: in the capture tiles stayed grey until clips had loaded.",
+  "libraries": [],
+  "customize": "Clips, names and ratio are free. Keep one tall tile and one active clip.",
+  "a11y_perf": "Give a visible pause control, since the loop runs longer than five seconds. Clips are decorative; the stage names must be text. Under reduced motion show posters in full colour and no loop. Keep each clip under 1 MB.",
+  "prompt": "Build a three-tile process collage. Grid with a tall tile at the left (276x516px) and two stacked tiles at the right (309x250px each), gap 16px, radius 20px. Each tile holds a muted, inline [clip of the stage] with a poster and a white pill chip 12px from the lower left corner: a 22px round number and the stage name [Washed], [Pressed], [Folded] at 14px medium. When the collage enters the view, each tile opens from the top with clip-path inset(0 0 100%) to inset(0) while its clip scales from 1.14 to 1, 1.25s, cubic-bezier(0.65, 0, 0.35, 1), 120ms apart. Then run a reel: one clip plays for about 3.6s in full colour, its number disc turns amber and a short aqua line in the chip fills from left to right; the other two pause and fade to saturate(0.35) brightness(0.92). Then the next one takes over. Pause off screen. Add a small pause button. At 390px keep the same shape with 170px columns and a 10px gap. Under reduced motion show the posters in colour with no reel.",
+  "checks": [
+   "Exactly one clip plays at any time",
+   "Tiles show a poster before the clip loads",
+   "The collage keeps its three-tile shape at 390px",
+   "The reel can be paused"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-33",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-article-carousel-three-up-edge-arrows",
+  "name": "Three-up article carousel in an overlapping white sheet with arrows outside the row",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "photo-led",
+   "minimal"
+  ],
+  "interactions": [
+   "swipe",
+   "click-toggle"
+  ],
+  "animations": [
+   "slide"
+  ],
+  "tech": [
+   "swiper",
+   "react",
+   "tailwind",
+   "nextjs"
+  ],
+  "industries": [
+   "general",
+   "agency",
+   "events",
+   "finance-lending"
+  ],
+  "project_types": [
+   "marketing-site",
+   "agency-site",
+   "blog"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "press mentions or lead articles with cover images",
+   "a short set of recent posts on a home page"
+  ],
+  "avoid_when": "Avoid for more than nine stories or for text-only posts; use a list with dates. Avoid repeating the same fallback cover on several cards, as the source does: it hides the difference between stories.",
+  "purpose": "Shows three recent stories at once and signals with side arrows that more exist.",
+  "anatomy": "White sheet with rounded top corners over the previous section, a wide italic centred title, then a row of three equal cards. Card: cover image on top, small label at the right, headline of up to three lines, read link with an arrow. Two dark round arrows sit outside the row, near the screen edges.",
+  "layout": "Sheet 1440px wide with a 32px radius and a 1px #b0b0b0 top border, pulled up 80px over the section above. Carousel track 1152px wide with six cards. In the desktop images three cards show at once, each about 355px wide with about 37px between them; arrows sit about 55px from the screen edges.",
+  "typography_color": "Title Inter 60px/44px weight 400 italic tracking 3.6px black. Card headline about 20px weight 600 near black, label about 10px uppercase, read link about 14px grey. Arrows: dark round buttons with white icons.",
+  "spacing": "Card radius about 20px with a soft shadow, inner padding about 24px. Arrows about 40px.",
+  "motion": "Cards declare 300ms transitions and the cover a 500ms transform, both cubic-bezier(0.4, 0, 0.2, 1). The slide movement and any autoplay were not captured.",
+  "hover": "Not captured. The declared 500ms transform on the cover suggests a slow zoom; its end value is unknown.",
+  "responsive": "At 390px the block is 526px high, the title is 24px/24px, and one card shows with the edge of the next one visible.",
+  "implementation": "A scroll-snap row is enough: three cards per view, arrows that scroll by one card. The source ships Swiper. Place the arrows in the side margin of the sheet, not over the covers, and give the image box a fixed ratio so cards keep one height. The hard part is the space for the arrows between 1024 and 1280px; move them under the row there.",
+  "libraries": [
+   {
+    "name": "swiper",
+    "why": "The wrapper and slide classes are in the block; it handles centred slides, touch and keyboard. Scroll snap is enough without dimming."
+   }
+  ],
+  "customize": "Card count per view, label text and title style. Keep equal card heights and one arrow style.",
+  "a11y_perf": "Name the region and both arrows. Make each card one link. Load covers below the first view lazily. Disable the arrow at each end instead of hiding it.",
+  "prompt": "Build an article carousel inside a white sheet. The sheet spans the full width, has a 32px top radius, a 1px #b0b0b0 top border and a negative top margin of 80px, so it overlaps the section above. Padding 64px top and bottom.\n\nTitle centred: Inter 60px/64px weight 400 italic, letter-spacing 3.6px, black.\n\nRow: container 1152px, a horizontal scroll-snap list that shows exactly three cards, 36px gap, each card about 360px wide. Six cards in total. Two round 40px arrow buttons in #1f2937 with white icons sit outside the row, 56px from the screen edges and vertically centred on it. Each press moves one card over 300ms; the arrow at the end of the list is disabled.\n\nCard: white, 20px radius, overflow hidden, soft shadow 0 8px 24px rgba(0, 0, 0, 0.08), flex column of equal height. Cover image in a fixed 16:9 box on top. Below it 24px padding: a small uppercase label at the right (11px weight 600), a headline 20px/28px weight 600 of at most three lines, and at the foot a 14px link \"{Read full post}\" with an arrow. The whole card is one link.\n\nHover and focus: cover scales to 1.04 inside its box in 500ms with cubic-bezier(0.4, 0, 0.2, 1).\n\nFrom 640px to 1023px show two cards and move the arrows under the row. At 390px show one card at 85% of the width so the next one peeks in, title 24px. No autoplay. Under reduced motion jump without smooth scrolling and drop the zoom. Lazy-load covers after the third.",
+  "checks": [
+   "Exactly three full cards show at 1440px",
+   "The arrows never cover a card at 1440px",
+   "Cards keep equal height with one-line and three-line headlines",
+   "At 390px the next card is partly visible and the page does not scroll sideways"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-dark-wall-opposing-rows-centre-count",
+  "name": "Dark wall of project thumbnails in opposing rows with a count pill in the middle",
+  "category": "gallery-carousel",
+  "styles": [
+   "dark",
+   "immersive",
+   "corporate"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "marquee",
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css"
+  ],
+  "industries": [
+   "agency",
+   "saas",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "agency with a large number of delivered projects",
+   "template or app gallery teaser that links to the full list"
+  ],
+  "avoid_when": "Avoid with fewer than about 30 pictures; repeats become obvious and the wall claims more than it shows. In the captures most thumbnails had not loaded and the wall was plain black, so preload the visible ones; the row count here is worked out from the number of images.",
+  "purpose": "Proves volume. The eye reads \"very many\" before it reads any single project, and one pill in the centre leads to the portfolio.",
+  "anatomy": "A black rounded panel set into the light page. Inside, about five rows of project thumbnails that drift in alternating directions and run past the panel edges. In the centre lies one large white pill button with a gradient number, a few words and a chevron, held off the wall by a dark glow.",
+  "layout": "Panel about 1320px wide in a 1440 x 798px section, clipped. Thumbnails 230 x 139px, 28.8px apart, 23 per track plus a copy. Pill 603 x 74px, centred both ways.",
+  "typography_color": "Pill text Plus Jakarta Sans about 34px 500 #020617, the number in a blue gradient. Pill fill white with a 2px edge #b8bfed. Panel almost black (about #0a0a0a).",
+  "spacing": "Panel radius about 16px. Pill radius 16px with a 2px padding as edge and the shadow 0 24px 48px 12px black at 20%.",
+  "motion": "Tracks move by translateX 0 to -50% or back over 70s linear, endless, neighbouring rows in opposite directions.",
+  "hover": "Hovering the wall dims all thumbnails to 50% opacity over 300ms. The pointed one returns to 100% and scales to 1.05 over 600ms ease. The pill edge gradient fades in.",
+  "responsive": "At 390px the wall is full bleed, 596px tall, with 16px gaps; the pill shrinks to the text width.",
+  "implementation": "Each row is a flex track with its list twice and translateX(-50%). Set the dimming with :has() or a parent hover on the images only, so the pill is not affected. Give the panel a real dark colour, because images arrive late and the wall is plain black until then. Use one image size of about 460px width for 2x screens.",
+  "libraries": [],
+  "customize": "Change row count, speed and pill text. Keep opposite directions and one single call to action.",
+  "a11y_perf": "More than 200 linked images is heavy: lazy-load rows, use AVIF or WebP, and hide the copied half from screen readers and tab order. Pause the rows on hover and focus. Stop them under reduced motion. Offer a normal project list on the target page.",
+  "prompt": "Build a project wall. A near-black panel, 1320px wide, radius 16px, overflow hidden, holds five rows of thumbnails, each 230 x 139px with 28.8px gaps. Every row is a track with its pictures twice that moves by 50% of its own width in 70s, linear, endless; neighbouring rows run in opposite directions and bleed past the panel. In the centre put one link styled as a pill: 603 x 74px, white, radius 16px, 2px edge #b8bfed, shadow 0 24px 48px 12px black at 20%, text at 34px weight 500 reading \"[number]+ [what was delivered]\" with the number in a blue gradient and a chevron at the end. On hover dim all thumbnails to 50% over 300ms and bring the pointed one back to 100% at scale 1.05 over 600ms. Pause all rows while hovered or focused. At 390px make the panel full bleed, 596px tall, gaps 16px, pill width by content. Lazy-load pictures, hide the copied half from assistive tech, and stop the rows with reduced motion. The panel must look finished while pictures load, so keep the dark fill.",
+  "checks": [
+   "Neighbouring rows move in opposite directions without a jump at the loop point",
+   "Only the pointed thumbnail stays at full opacity",
+   "The pill stays readable above any picture",
+   "Reduced motion stops all rows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-filmstrip-equal-height-natural-width",
+  "name": "Dark photo strip with equal heights, natural widths, numbered captions and a progress line",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "dark",
+   "editorial"
+  ],
+  "interactions": [
+   "scroll-snap",
+   "swipe",
+   "hover",
+   "click-toggle",
+   "modal"
+  ],
+  "animations": [
+   "scale",
+   "slide"
+  ],
+  "tech": [
+   "css",
+   "react",
+   "html-native"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "agency",
+   "events",
+   "fashion-retail",
+   "general"
+  ],
+  "project_types": [
+   "real-estate",
+   "creative-portfolio",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "mixed landscape and portrait photos, renders and brochure pages in one row",
+   "project gallery where cropping would lose content"
+  ],
+  "avoid_when": "Avoid for more than about 20 images or when visitors must compare photos side by side; use a grid with a lightbox.",
+  "purpose": "Shows a mixed set of images large and uncropped, in order, with a caption for each.",
+  "anatomy": "Black band. Head row: two-tone title at the left, short note with the photo count at the right. Strip of figures: image, then a small number and a two-line caption (name, what it is). Foot row: thin progress line and two round arrow buttons.",
+  "layout": "Band 1440x1107px, padding 112px 0. Strip starts at the 56px page margin and runs off the right edge. Every figure is 669px high including the caption; widths follow the picture: 859, 1008 and 622px. Gap 24px. Foot row spans the content width: line fills, buttons 48x48px at the right.",
+  "typography_color": "Background #0a0a0a. Title 60px/62.4px weight 500, #f7f6f2 with the second part in grey. Number and note 12.5 to 14px weight 500, cream at 50 to 70%. Caption name 14px weight 600 #f7f6f2, description 14px weight 500 cream at 65%.",
+  "spacing": "Image radius 4px. Caption about 16px under the image with the number in a narrow column. Buttons radius 50% with a 1px ring of cream at 35%.",
+  "motion": "Native scroll with snap to each start. The progress line follows the scroll position. The title rises 36px and fades in over 900ms cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Image scales to 1.04 over 1.2s cubic-bezier(0.16,1,0.3,1) inside its rounded frame. Arrow button fills #f7f6f2 and its icon turns #0a0a0a.",
+  "responsive": "At 390px the band is 911px high with 80px padding and 16px gap; swipe replaces the arrows. Limit figure width to about 84vw so the next one peeks in.",
+  "implementation": "An overflow-x scroller with scroll-snap-type x mandatory and scroll-padding equal to the page margin. Give all images one height and width auto with an aspect-ratio from the file, so widths are known before loading. Arrows call scrollBy with one figure width; disable them at the ends. Drive the line with a scroll-timeline or one passive scroll handler. Link each image to a full-size view.",
+  "libraries": [],
+  "customize": "Height can go from 400 to 700px. Keep one height for all, natural widths and visible captions; equal widths would turn it into a normal carousel.",
+  "a11y_perf": "The scroller needs tabindex 0 and a label; arrows need names and a disabled state. Links say \"Open photo 3 of 11 full size: [name]\". Lazy-load from the third image on. No autoplay.",
+  "prompt": "Build a dark photo strip for [project]. Full-width black band #0a0a0a, padding 112px 0. Head row inside the 1328px container: title 60px medium, second half in grey, and a short 14px note at the right with the number of photos. Below, a horizontal scroll strip that starts at the 56px page margin and bleeds off the right edge, gap 24px, scroll-snap mandatory with matching scroll padding. All figures have the same image height, about 600px, and keep their natural width, for example 860, 1008 and 622px; no cropping. Radius 4px. Under each image: [01] in dim cream, bold 14px name and a 14px dim description. Foot row: a 1px progress line that fills with scroll position, and two 48px round outline buttons for previous and next; they invert to cream on hover and disable at the ends. Hover scales the image to 1.04 over 1.2s inside its frame. Each image links to a full-size view. At 390px use 80px padding, 16px gap, figures at most 84vw wide, and hide the buttons in favour of swiping. Reserve sizes with aspect-ratio and lazy-load from the third image.",
+  "checks": [
+   "All images share one height and none is cropped",
+   "The first figure lines up with the title above it",
+   "The previous button is disabled at the start and next at the end",
+   "At 390px part of the next image is visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-framed-portrait-snapshot-grid-captions",
+  "name": "Snapshot wall: portrait photos and clips in white print frames with captions",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "photo-led",
+   "minimal"
+  ],
+  "interactions": [
+   "hover",
+   "modal",
+   "play-media"
+  ],
+  "animations": [
+   "scale"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "events",
+   "hospitality",
+   "agency",
+   "jobs-hr",
+   "general"
+  ],
+  "project_types": [
+   "agency-site",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "team camera roll",
+   "event recap with 8 to 20 pictures",
+   "guest photos of a venue"
+  ],
+  "avoid_when": "Avoid when formats vary; cropping everything to 9:16 cuts landscape group photos badly.",
+  "purpose": "Makes mixed phone pictures and clips look like one collection by printing each on the same white card with a one-line caption.",
+  "anatomy": "Split heading on a pale tinted band, then a dense grid. Each item is a white frame with a hairline, a tall picture or a clip, and one caption line inside the frame. Clips have a round expand badge; photos have none.",
+  "layout": "Four columns of 316.5px with 18px gaps in 1320px. Items 576px tall, sixteen in all. Section 2664px tall.",
+  "typography_color": "Caption Inter 14px #020617. Frame white with a 1px #cbd5e1 line. Band #e8f0f9. Badge #05070d at 62% with a white icon.",
+  "spacing": "Frame padding about 9px, caption row about 32px high. Radius 0, no shadow.",
+  "motion": "Badge changes over 200ms cubic-bezier(0.2, 0.8, 0.2, 1). Dialog scales in from 0.94.",
+  "hover": "Badge scales to 1.08 and turns #0046e6.",
+  "responsive": "At 390px two columns of 171px with 12px gaps, section 2996px tall.",
+  "implementation": "Use figure and figcaption with aspect-ratio 9/16 on the media. Give videos a poster image; the capture shows many black frames because clips had no poster. Load rows lazily.",
+  "libraries": [],
+  "customize": "Change column count, caption and band colour. Keep one ratio and equal frame width on three sides.",
+  "a11y_perf": "Write an alt text beyond the caption. Fourteen inline videos are heavy; use posters and fetch a clip only when it opens. Offer a way to have a picture removed.",
+  "prompt": "Build a snapshot gallery on a pale band (#e8f0f9) with a 1px #cbd5e1 line above. Split heading on top: title left at 40px, one sentence right. Grid: four columns of 316px with 18px gaps in 1320px. Each item is a figure styled like a print: white card, 1px #cbd5e1 line, radius 0, 9px padding, a 9:16 picture and a single caption line of 14px text in #020617 inside the card below it. Every item is 576px tall. Items that are clips show a poster picture and a 36px round expand badge in the lower right corner, near-black at 62% with a white icon; on hover the badge scales to 1.08 and turns #0046e6 over 200ms. A click opens the clip in a native dialog at 425 x 756px. Mix clips and photos so that no row has only clips. At 390px use two columns of 171px with 12px gaps and allow captions to wrap to two lines. Lazy-load all rows after the first and never show a black box: use the poster colour as a fill until it is loaded.",
+  "checks": [
+   "All frames have the same size within a row",
+   "Every clip has a poster",
+   "At 390px two columns fit without sideways scroll"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-35",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-full-bleed-row-equal-height-mixed-width",
+  "name": "Full-bleed row of customer photos with one height and two widths",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "swipe",
+   "drag"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "react",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "hospitality",
+   "events",
+   "home-services",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site",
+   "local-business"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "photos that customers send after the purchase",
+   "before and after pictures or event pictures in mixed formats"
+  ],
+  "avoid_when": "Avoid with very different picture quality or with people who did not agree to be shown.",
+  "purpose": "Uses large, unpolished customer photos as proof; the size says more than a small star rating.",
+  "anatomy": "Head row: large headline at the left, two short lines and a text link with the total number at the right. Under it a single row of photos from edge to edge. Portrait and landscape pictures alternate, all with the same height. No captions, no cards.",
+  "layout": "Section 1440 x 828px. Photos 537px tall; portrait 403px wide (3:4), landscape 565px or 447px wide; gap 14px. 28 photos. The row starts at the screen edge and overflows at the right.",
+  "typography_color": "Headline General Sans 74.6px/73px 300, tracking -1.5px, #2b2420. Side text 18px/28px. Link 15px 500 with a thin underline. Background #f3f0ea.",
+  "spacing": "Section padding 110px 0 54px. Photo gap 14px on desktop and 8px on phones. Radius 0, no shadow.",
+  "motion": "The capture shows no running animation on the row. The link arrow moves over 260ms cubic-bezier(0.23, 1, 0.32, 1).",
+  "hover": "The link underline becomes solid over 200ms and its arrow moves about 5px to the right.",
+  "responsive": "At 390px the headline is 40px/39px, the side text sits below it and the row keeps the full height left on the 780px screen with 8px gaps; one photo and the edge of the next are visible.",
+  "implementation": "Flex row with a fixed height and width auto from the aspect ratio of each picture. Use overflow-x: auto with scroll-snap-type: x proximity so touch, trackpad and keyboard work without a library. Let the row take the free height with flex: 1 so the section always fits one screen.",
+  "libraries": [],
+  "customize": "Change the height, the mix of formats and the link text. Keep one shared height and the cut-off at the right edge, which tells people to scroll.",
+  "a11y_perf": "Make the scroller focusable with a label and arrow-key scrolling. Write alt text that says what the photo shows, without names. Lazy-load everything after the first three pictures.",
+  "prompt": "Build a one-screen section of customer photos, 828px tall at 1440px, on #f3f0ea. Head row inside 46px side margins: headline 75px/73px weight 300 in #2b2420 at the left; at the right a block about 420px wide with two lines at 18px/28px and an underlined text link \"See all [count]\" with an arrow that moves 5px on hover over 260ms. Below it, a horizontal row of photos from screen edge to screen edge. All photos are 537px tall. Portrait pictures are 403px wide, landscape pictures 565px wide, and the two formats alternate irregularly. Gap 14px, radius 0, no captions, no shadow. The row scrolls sideways natively with overflow-x auto, soft scroll snapping and hidden scrollbar; the last visible photo is cut by the screen edge as a hint. Let the row fill the height that is left under the head row. At 390px use a 40px/39px headline, put the text under it and use 8px gaps so that one photo and a strip of the next are visible. Make the row focusable and scrollable with the arrow keys, set width and height on every image and lazy-load all but the first three.",
+  "checks": [
+   "All photos share one height at every width",
+   "The row scrolls by touch, trackpad and arrow keys",
+   "The page itself does not scroll sideways",
+   "At 390px part of the second photo is visible"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   },
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/careers",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "libraries": [],
+  "confidence": "measured",
+  "id": "gallery-packed-goods-rail-square-arrows",
+  "name": "Horizontal rail of packed goods photos with captions and two arrow buttons",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "corporate",
+   "photo-led"
+  ],
+  "interactions": [
+   "click-toggle",
+   "swipe",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "nextjs"
+  ],
+  "industries": [
+   "manufacturing",
+   "travel-logistics",
+   "automotive"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "how goods are packed and labelled",
+   "five to eight photos of one theme"
+  ],
+  "avoid_when": "Avoid when every photo must be seen; a grid shows them all at once.",
+  "purpose": "Shows how an order arrives, one packed product after another, in little height.",
+  "anatomy": "Section head with title at the left, note at the right and a thin blue rule. A row of five photos of one size, each with a bold name and one line below; the row is cut at the right edge. Two buttons for previous and next.",
+  "layout": "Section 1440x886px with 115.2px padding. Items 440x412px with 16px gaps, so about three show; photos about 440x330px.",
+  "typography_color": "Title Archivo 59px/59px weight 600, tracking -1.77px, #0a1f3f. Note and captions 17px/28px or smaller in #56677d. Section #eef2f6.",
+  "spacing": "Photo radius about 6px. Caption starts about 16px below the photo.",
+  "motion": "The head rises and fades in 1s, cubic-bezier(0.22,1,0.36,1). Movement of the row after a click was not measured; use native smooth scrolling.",
+  "hover": "By the shipped rule the photo scales to 1.05 inside its frame in 1.2s. The arrow buttons change fill, icon and border colour in 300ms.",
+  "responsive": "At 390px the row stays horizontal with 16px gaps; section 773px high, 72px padding, title 33.6px.",
+  "implementation": "Use a list with overflow-x auto and scroll snapping; the buttons call scrollBy with one item width plus the gap. Disable a button at its end.",
+  "customize": "Photos, captions and item width. Keep the last visible photo cut, as a hint that the row moves.",
+  "a11y_perf": "Label both buttons and make the row focusable with a name. Lazy-load photos past the third at a fixed ratio. No zoom and no smooth scroll with reduced motion.",
+  "prompt": "Build a photo rail that shows how products are packed. Section #eef2f6 with 115px vertical padding and a 1328px container that the row may leave at the right. Head: a 59px/59px weight 600 title in #0a1f3f with -1.77px tracking at the left, a 17px/28px note in #56677d at the right, and a 1px blue rule under both. Row: five items, 440px wide, 16px apart, scrolling sideways with scroll snapping and a hidden scrollbar. Each item has a 440x330px photo with 6px radius, a 17px weight 600 [PRODUCT NAME] 16px below and one 15px line on packing and labels. The last visible photo is cut by the window edge. Under the row, at the right, place two 48px outline buttons with arrows; each click moves the row by one item, and a button is disabled at its end. On hover a button fills with navy and its arrow turns white in 300ms, and the photo scales to 1.05 inside its frame over 1.2 seconds with cubic-bezier(0.22,1,0.36,1). At 390px use items of about 300px, a 34px title and 72px padding, and keep swipe. With reduced motion turn off the zoom and the smooth scroll.",
+  "checks": [
+   "Each click moves the row by exactly one item",
+   "Buttons are disabled at the start and the end",
+   "The next photo is partly visible at 1440px and 390px",
+   "The row can be scrolled with the keyboard"
+  ],
+  "sources": [
+   {
+    "site": "www.gallopswire.com",
+    "url": "https://www.gallopswire.com/manufacturing",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-photos-clipped-to-brand-letter",
+  "name": "Row of photos clipped to one bold letter shape",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "editorial",
+   "bold-color"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "fade-up"
+  ],
+  "tech": [
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "real-estate",
+   "agency",
+   "fashion-retail",
+   "events"
+  ],
+  "project_types": [
+   "real-estate",
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "ordinary interior or product photos that need a brand frame",
+   "divider between two text sections"
+  ],
+  "avoid_when": "Avoid when the photo content must be fully visible, or when the brand letter is thin or round (I, O, S); wide strokes with straight edges work best.",
+  "purpose": "Makes plain photos feel owned by the brand by repeating its initial as the picture frame.",
+  "anatomy": "Centred heading, then one row of five equal tiles. Each tile is a different photo clipped to the same capital letter. The row runs off the right edge. A centred lead paragraph sits below.",
+  "layout": "Tiles 19vw wide (274px at 1440px), aspect 1 / 0.92, so 252px tall. Gap 28.8px, which is 2vw. Row starts at the 56px gutter and is wider than the container, so the fifth tile is cropped by the viewport.",
+  "typography_color": "Heading Montserrat 60px/62.4px weight 500, tracking -2.4px: first sentence #0a0a0a, second at 55% ink. Lead 20.8px/31.2px, max 52ch, centred. Background #f7f6f2.",
+  "spacing": "Lead sits 40px below the row. Section bottom padding 128px. No radius, no border, no shadow; the letter edge is the only shape.",
+  "motion": "Heading and lead fade and rise 36px over 900ms with cubic-bezier(0.16, 1, 0.3, 1) on enter. The tiles themselves are static.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px tiles are 30vw wide with a 7.8px gap (2vw), so about three letters show; heading drops to 32px/33.28px and bottom padding to 96px. Section height 475px.",
+  "implementation": "For a straight-edged letter use clip-path: polygon() with percentages, so it scales with the tile. For curves use an SVG mask-image. Set width in vw and aspect-ratio, and keep the row in a wrapper with overflow hidden. Choose photos with contrast near the letter strokes; the middle notch hides the centre of the picture.",
+  "libraries": [],
+  "customize": "Swap the letter, photos and count (four to six). Keep all tiles the same letter and size, and keep the gap near 2vw; mixed letters turn it into a word and lose the pattern.",
+  "a11y_perf": "Give each photo real alt text because the clipping hides context. Clipping does not reduce download size, so serve images near 550px wide. Contain the overflow on the wrapper to stop sideways scrolling.",
+  "prompt": "Build a centred section on #f7f6f2. Heading at 60px/1.04, weight 500, tracking -0.04em, with the first sentence near-black and the second at 55% ink. Below it place one row of five photo tiles, each 19vw wide with aspect-ratio 1 / 0.92 and a 2vw gap, starting at the 56px page gutter and running past the right edge so the last tile is cropped. Clip every tile to the same bold capital letter, [brand initial], using clip-path polygon in percentages if its strokes are straight, or an SVG mask if they are curved; stroke width should be about 22% of the tile width so the photo stays recognisable. No radius, border or shadow. Forty pixels below, add a centred 20.8px lead, max 52 characters per line. On enter, heading and lead rise 36px and fade over 900ms with cubic-bezier(0.16, 1, 0.3, 1). At 390px make tiles 30vw with the same 2vw gap and the heading 32px. Hide overflow on the row wrapper so the page never scrolls sideways. Give each photo descriptive alt text.",
+  "checks": [
+   "All tiles have the same width, height and letter shape",
+   "The row crops at the viewport edge without page overflow",
+   "At 390px at least three tiles are visible",
+   "Each image has alt text"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-portrait-video-trio-loads-player-on-press",
+  "name": "Three portrait social videos as poster tiles that load the player only after a press",
+  "category": "gallery-carousel",
+  "styles": [
+   "dark",
+   "photo-led",
+   "minimal"
+  ],
+  "interactions": [
+   "play-media",
+   "hover",
+   "scroll-snap",
+   "swipe"
+  ],
+  "animations": [
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "nextjs",
+   "react",
+   "tailwind",
+   "css-grid",
+   "video"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "fashion-retail",
+   "automotive",
+   "events"
+  ],
+  "project_types": [
+   "real-estate",
+   "local-business",
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "reuse social clips on a product or project page",
+   "customer stories in portrait format"
+  ],
+  "avoid_when": "Avoid when the clips repeat the photos above, or when posters contain cut or blurred text.",
+  "purpose": "Brings social video to a page without the weight and tracking of three embedded players.",
+  "anatomy": "Black section. Head row: two-tone title at the left, a small note at the right that says the external player loads on press. Below, three 9:16 posters with a round play disc in the centre and, on a dark fade at the foot, a tiny tracked label and a short title.",
+  "layout": "Section 1440x1109px, side padding 56px. Three columns of 426.7px, gap 24px, tiles 427x759px.",
+  "typography_color": "Title 60px/62.4px weight 500, tracking -2.4px, #f7f6f2 with a dimmed second phrase. Note and clip title 14px/20.3px weight 500. Label 11.52px weight 600, tracking 2.765px, uppercase, cream at 70 percent. Section #0a0a0a.",
+  "spacing": "Section padding 112px 0. Tile radius about 4px. Play disc about 64px, cream with a dark triangle. Text about 16px from the tile corner.",
+  "motion": "The block rises and fades once in 0.9s cubic-bezier(0.16,1,0.3,1).",
+  "hover": "Transitions are declared for a slow poster zoom over 1.4s and a disc change over 0.5s, both cubic-bezier(0.16,1,0.3,1); the size was not measured. A poster scale of 1.03 and disc scale of 1.06 fit.",
+  "responsive": "At 390px the row becomes a horizontal snap list with tiles 68vw wide (about 265px) and 16px gap, so the next tile shows. Title 32px/33.3px, section 798px high.",
+  "implementation": "Each tile is a button with a poster image. On press, replace the poster by the iframe or video with autoplay, and move focus to it; stop any other tile that plays. Store posters locally, because hot-linked social thumbnails expire. Add a plain link to the original post for people who block third parties.",
+  "libraries": [],
+  "customize": "Number of clips from three to five, labels and disc colour. Keep one ratio for all tiles and the note about loading.",
+  "a11y_perf": "Name each button [Play: title]. Give the iframe a title. No third-party request may happen before the press. Captions are needed for spoken clips. Reserve the 9:16 box to avoid layout shift.",
+  "prompt": "Build a section with three portrait social videos. Background #0a0a0a, 112px vertical and 56px side padding. Head row: at the left a title 60px/62.4px, weight 500, -2.4px tracking, first word #f7f6f2 and the rest dimmed; at the right a 14px note that the [platform] player loads only after a press. Under it three equal columns with 24px gap. Each tile is a button with a 9:16 poster (427x759px at 1440px), 4px radius, a 64px round cream disc with a dark play triangle in the centre, and at the foot a dark gradient with an 11.5px uppercase label tracked 0.24em [Reel] and a 14px medium title [Clip title]. Hover and focus: the poster scales to 1.03 over 1.4s and the disc to 1.06 over 0.5s, both cubic-bezier(0.16, 1, 0.3, 1). On press, swap the poster for the player in the same box, start it, stop any other clip and move focus into it. Before that no request goes to the video host. At 390px the tiles sit in a horizontal scroll-snap list, each 68vw wide with 16px gaps, with a 20px start inset; the title is 32px/33.3px. Under reduced motion remove the zoom. Add a text link to each original post.",
+  "checks": [
+   "No request goes to the video host before a press",
+   "Starting one clip stops the others",
+   "Tiles keep 9:16 before and after loading",
+   "At 390px the second tile is partly visible and the page itself does not scroll sideways"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-small-tilted-prints-straighten-on-hover",
+  "name": "One row of small tilted photo prints with names that straighten on hover",
+  "category": "gallery-carousel",
+  "styles": [
+   "handcrafted",
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "rotate"
+  ],
+  "tech": [
+   "css-grid",
+   "css"
+  ],
+  "industries": [
+   "pets",
+   "events",
+   "hospitality",
+   "general"
+  ],
+  "project_types": [
+   "local-business",
+   "ecommerce",
+   "marketing-site",
+   "blog"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "past items or members on a category page",
+   "short proof strip between article and related posts"
+  ],
+  "avoid_when": "Avoid with more than about eight pictures; use a square grid or a list for a full archive.",
+  "purpose": "Adds quiet proof at the end of a page with little height and a personal tone.",
+  "anatomy": "Tinted band. Head: two-line title and one sentence left, button to the full archive right. Below: six white-bordered prints in one row, each turned a little in a different direction, with the name centred under it.",
+  "layout": "Band 1440 x 632px, padding 90px 0. Six columns of 186px with a 46px column gap; a turned item measures 194 x 221px.",
+  "typography_color": "Title General Sans 74.6px/73px 300, tracking -1.49px, #2b2420. Sentence 25px/34.5px 400 at 80 percent ink. Names about 14px #7a6758. Band #e6ded2, print border #ffffff.",
+  "spacing": "Print shadow 0 18px 36px -18px #2b2420 at 45 percent plus 0 1px 2px at 8 percent. Radius 0. Button 52px high with 24px side padding.",
+  "motion": "Rotation changes over 500ms cubic-bezier(0.23, 1, 0.32, 1). Otherwise static.",
+  "hover": "The shipped rule sets the rotation of the hovered item to 0deg, so print and name stand straight.",
+  "responsive": "At 390px three columns of 109px with a 16px gap in two rows, title 40px/39px, band 712px high.",
+  "implementation": "Set the resting angle with a custom property from the index, between about -2 and 2 degrees. Rotate the list item, so the name turns with the print. Do not make items links unless a page exists.",
+  "libraries": [],
+  "customize": "Number of prints, angles and band colour are free. Keep equal print sizes and angles under 3 degrees.",
+  "a11y_perf": "Items are not interactive, so keep them out of the tab order and put the name in real text. Lazy-load images at about 400px. Under reduced motion remove the hover rotation.",
+  "prompt": "Build a proof band for [past items]. Background #e6ded2, padding 90px 46px, about 632px high at 1440px. Head row: left a two-line title at 75px/73px weight 300, tracking -1.5px, #2b2420, with one 25px/34px sentence at 80 percent ink below; right, aligned to the bottom, a 52px button to the full archive, radius 0. Under it a grid of six equal columns, about 186px each, 46px apart. Each item is a list entry with a square photo as a print: 8px white border, no radius, shadow 0 18px 36px -18px in #2b2420 at 45 percent, and [name] centred below in 14px #7a6758. Turn the items by fixed angles from their index, for example -1.6, 1.2, -0.8, 1.8, -1.2 and 0.9 degrees. On hover the item turns to 0 degrees over 500ms cubic-bezier(0.23, 1, 0.32, 1); nothing else moves and neighbours stay in place. At 390px use three columns of about 109px with 16px gaps in two rows, title 40px/39px, and put the button under the sentence. Items are not links, so give them no pointer cursor. Load images lazily with fixed dimensions. With reduced motion keep the resting angles and skip the hover change.",
+  "checks": [
+   "Six prints share one row at 1440px",
+   "Hover straightens only the hovered print",
+   "At 390px there are three prints per row and no sideways scroll",
+   "Angles are identical on every load"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-story-progress-photo-tour",
+  "name": "Auto-advancing photo tour with story-style progress segments and pause",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "dark"
+  ],
+  "interactions": [
+   "click-toggle",
+   "keyboard",
+   "play-media"
+  ],
+  "animations": [
+   "crossfade"
+  ],
+  "tech": [
+   "css",
+   "js-vanilla",
+   "react"
+  ],
+  "industries": [
+   "coworking",
+   "real-estate",
+   "hospitality",
+   "events",
+   "home-services"
+  ],
+  "project_types": [
+   "real-estate",
+   "booking-service",
+   "local-business",
+   "ecommerce",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "rooms or venues that have photos but no video",
+   "product pages with six to ten images"
+  ],
+  "avoid_when": "Avoid when users must compare or zoom photos; a grid with a lightbox is better. Avoid above about ten images; the segments get too thin.",
+  "purpose": "Turns a set of photos into a short tour that plays by itself but can be stopped at any time.",
+  "anatomy": "Dark rounded frame. Top strip with one thin segment per photo: finished ones full white, the current one filling, the rest dim. Photo in the middle. Bottom strip with label and counter at the left and three round buttons at the right: previous, pause, next.",
+  "layout": "About 742px by 537px in a 1500px capture, in the left column beside a 463px info card. Photo about 465px tall between a 32px top strip and a 40px bottom strip. Seven segments of about 98px with 6px gaps.",
+  "typography_color": "Frame #080f1f. Label about 15px semibold white, counter about 15px white. Segments: white, or white at about 40%. Buttons about #333a48 with white icons.",
+  "spacing": "Frame radius about 24px, segments about 3px tall and about 12px from the edges, buttons about 41px round with 8px gaps, label inset about 15px.",
+  "motion": "Inferred from a still: the current segment fills from 0 to 100 percent while the photo shows, about 5s linear, then the next photo appears. Suggested crossfade 400ms.",
+  "hover": "No hover change measured. Suggested: pause while the pointer rests on the photo.",
+  "responsive": "Phone layout not captured. Suggested at 390px: full column width, photo 4:3, buttons 44px, swipe to change.",
+  "implementation": "Drive time with one requestAnimationFrame clock or a CSS animation on the segment and its animationend event; pausing sets animation-play-state. Stop when the block leaves the viewport or the tab is hidden. Preload only the next image. Hard part: keep segment, counter and photo in one state so fast clicks do not skip. After a manual click, stay paused.",
+  "libraries": [],
+  "customize": "Duration (4 to 7s), label and frame colour can change. Keep the pause button visible, and keep segments equal in width.",
+  "a11y_perf": "Automatic change over 5 seconds needs a pause control; it is there, keep it. Start paused under reduced motion. Buttons need names; the slide change should not be announced while playing. Give each photo alt text.",
+  "prompt": "Build a photo tour player. Frame: column width (about 742px), background #080f1f, radius 24px, overflow hidden. Top strip 32px: one segment per photo, equal width, 3px tall, 6px gaps, 12px side inset; seen segments are white, the current one fills from left to right, later ones are white at 40%. Photo area: 16:10, object-fit cover. Bottom strip: at the left \"Photo tour\" 15px semibold and \"2 / 7\" 15px, both white; at the right three round buttons, 41px, 8px gaps, fill #333a48, white 16px icons: previous, pause or play, next. Behaviour: each photo stays 5 seconds; the segment fill is a linear CSS animation and its end moves to the next photo with a 400ms crossfade; after the last photo it stops with the play icon. Pause freezes the fill. Previous and next, arrow keys and swipe change the photo and leave the player paused. It plays only while at least half of it is in view and the tab is visible, and rests while the pointer is over the photo. Under reduced motion it starts paused and changes without fade. Preload only the next image and reserve the ratio to avoid shift. Use a section with aria-roledescription \"carousel\", real alt texts, and aria-live off while playing and polite when paused. At 390px the photo is 4:3 and the buttons are 44px.",
+  "checks": [
+   "Pause freezes both the fill and the photo change",
+   "The tour does not run outside the viewport",
+   "Manual navigation leaves the player paused",
+   "Under reduced motion it starts paused",
+   "Segment count equals photo count"
+  ],
+  "confidence": "inferred",
+  "sources": [
+   {
+    "site": "chat-screenshot:space-marketplace",
+    "access": "chat-screenshot"
+   }
+  ]
+ },
+ {
+  "id": "gallery-tall-story-cards-under-topic-pills",
+  "name": "Tall dark story cards in a swipe row under topic pills and a round search button",
+  "category": "gallery-carousel",
+  "styles": [
+   "bold-color",
+   "photo-led",
+   "playful"
+  ],
+  "interactions": [
+   "swipe",
+   "filter",
+   "typeahead",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "fade"
+  ],
+  "tech": [
+   "swiper",
+   "react",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "finance-lending",
+   "agency",
+   "government"
+  ],
+  "project_types": [
+   "blog",
+   "marketing-site",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "short explainers that readers flip through",
+   "topic feeds inside a larger blog page"
+  ],
+  "avoid_when": "Avoid for long lists that people need to search or compare; a swipe row hides most items.",
+  "purpose": "Turns articles into quick, story-like cards that can be narrowed by topic.",
+  "anatomy": "A row with a round accent search button and white topic pills, each with a small icon. A centred promise line with one accent phrase. Then a row of tall cards: dark cover, small coloured category chip, title and one line of text at the bottom.",
+  "layout": "Cards 407 x 580px on desktop, five in the row. The block is 1726px high and 1440px wide there, and 867px high on a phone. Topic pill for \"all\" 101 x 46px. Desktop arrangement around the cards was not seen in an image.",
+  "typography_color": "Promise line Inter 24px/32px weight 700 #364153 with one phrase in teal. Card title 20px/28px weight 600 white on black. Pill text 14px/20px weight 600 tracking 0.35px #4a5565.",
+  "spacing": "Pills 12px 24px padding, full radius, 1px #e5e7eb border, light shadow. Card radius about 24px on a phone. Block radius 16px.",
+  "motion": "Pills declare 300ms transitions. The swipe movement was not captured.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px one card fills about 300px and the next one shows at the right edge; the pills run in one sideways row beside the search button.",
+  "implementation": "A scroll-snap row with real links; Swiper is only needed for drag with a mouse. Filter by adding a topic to the URL. The hard part is an empty topic: keep the row height and show a message in its place.",
+  "libraries": [
+   {
+    "name": "swiper",
+    "why": "The slides carry its classes in the source; native scroll snap covers the same need with less script."
+   }
+  ],
+  "customize": "Topics, chip colours and card count. Keep the tall ratio near 7:10 and the text at the bottom.",
+  "a11y_perf": "Put a dark fade behind the text on photo covers. Use aria-pressed on pills and name the search button. Load only the first two covers eagerly.",
+  "prompt": "Build a story-style article feed.\n\nTop row: a 44px round search button filled with an accent such as #7e22ce and a white icon, then topic pills in one line with 12px gaps: {All}, {Topic A}, {Topic B}, {Topic C}, {Topic D}. Pill: 46px high, 24px side padding, full radius, white, 1px #e5e7eb border, light shadow, 16px icon, label 14px weight 600 with 0.35px tracking in #4a5565. Active pill: #364153 fill with white text and aria-pressed. The search button expands into a text field, 280px wide.\n\nBelow, centred: one promise line in Inter 24px/32px weight 700 #364153, max-width 640px, with one phrase in #0f766e.\n\nFeed: a horizontal scroll-snap row, 24px gap. Card: 407 x 580px, 24px radius, overflow hidden, black, one link. The cover fills the card, with a gradient from transparent at 40% to black at 90% over the bottom half. At the bottom, 24px padding: a category chip (12px weight 600 white on the topic colour, full radius), the title 20px/28px weight 600 white on at most three lines, and one 14px line in white at 80%.\n\nA pill or a search narrows the row, resets it to the first card, updates the URL and announces \"{n} stories\". With no match keep the 580px height and show a short message with a reset button.\n\nAt 390px cards are 300px wide and 430px high with the next one visible, and the pills scroll sideways. No autoplay. Under reduced motion the row jumps without smooth scrolling.",
+  "checks": [
+   "At 390px the next card is partly visible",
+   "An empty topic keeps the row height",
+   "White card text reaches 4.5:1 over every cover",
+   "The topic filter survives a page reload"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "startupflora.com",
+    "url": "https://startupflora.com/post",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-thumb-picker-detail-card-beside-choice-grid",
+  "name": "Thumbnail picker with a live detail card beside a quiet two-column list",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "editorial"
+  ],
+  "interactions": [
+   "click-toggle",
+   "tabs",
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "fashion-retail"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "mobile-app"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "five finished titles with a short preview",
+   "featured products next to editor picks"
+  ],
+  "avoid_when": "Avoid when each item needs a long description; the card changes height and pushes the page.",
+  "purpose": "Offers a preview without a page load and pairs it with a plain list, so one section serves browsers and quick pickers.",
+  "anatomy": "Two parts, each with its own serif title. Left: a pale bordered card with five small covers in a row; the chosen one has a ring and sets the content below (large cover, title, category, rating, text, Read pill and a round plus button). Right: six items in two columns, each a small cover with name and category, with a Switch and a View all link in the title row.",
+  "layout": "Section 430px high in 1200px. Left card about 580px wide, right part about 580px with two columns of 278px and a gap of 20px 24px. Small covers about 52 by 74px, large cover about 150 by 222px, list covers about 65 by 85px.",
+  "typography_color": "Titles 32px/41.6px serif weight 500. Card title about 20px serif weight 600. Text 15px/24.4px sans #343029. Names 15px weight 600. Read pill 12px uppercase white on #0a0a0a. Switch link #2563eb.",
+  "spacing": "Card fill #fafafa, radius 8px, 1px #e5e5e5, padding about 20px. List items padding 8px with -8px margin, radius 8px. Pill 111 by 33px, padding 8px 20px.",
+  "motion": "Cover images 300ms cubic-bezier(0,0,0.2,1). Buttons 150ms. No measured transition for the content swap; a short fade is a fair addition.",
+  "hover": "List items gain a pale grey fill that reaches past the text thanks to the negative margin. Covers scale slightly.",
+  "responsive": "At 390px the parts stack at 358px width. Thumbnails stay in one row, the large cover sits above its text, and the list becomes one column with a 20px gap. Section 1287px high.",
+  "implementation": "Thumbnails are tabs that control one panel. Render all five panels stacked in one grid cell so the height stays fixed. The Switch link shows another set of six from the same data.",
+  "libraries": [],
+  "customize": "Change counts and labels. Keep the thumbnails small enough for one row at 390px (five at 44 to 52px).",
+  "a11y_perf": "Use tab roles or buttons with aria-pressed and the title as name. Do not preload five large covers; load them on first use or on hover.",
+  "prompt": "Build a two-part section in 1200px. Left part: a 32px serif title and a card of about 580px on #fafafa, radius 8px, 1px #e5e5e5 border, 20px padding. At the top of the card five small covers (52 by 74px, 12px apart) work as tabs; the selected one has a 2px ring. Below, a preview of the selected item: a 150 by 222px cover, a 20px serif title, category and star rating, four lines of 15px text, a black 33px pill button and a 33px round plus button. Stack all five previews in one grid cell so the card height never changes, and fade between them in 200ms. Right part: a serif title, a small text button that loads another set and an underlined View all link; below, six items in two columns of 278px with gaps of 20px and 24px. Each item is one link with a 65 by 85px cover, a 15px weight 600 name and a category line; hover shows a pale grey fill with radius 8px that extends 8px past the content. At 390px stack the parts, keep the five thumbnails in one row, place the large cover above its text and use one list column. Support arrow keys in the thumbnail tabs.",
+  "checks": [
+   "Choosing another cover does not change the card height",
+   "Five thumbnails fit in one row at 390px",
+   "The selected thumbnail is announced as selected"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "gallery-wide-photo-notched-corner-round-arrow",
+  "name": "Wide photo slides with a scooped corner that holds a round arrow button",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "light",
+   "organic"
+  ],
+  "interactions": [
+   "swipe",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "crossfade"
+  ],
+  "tech": [
+   "swiper",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "telecom",
+   "saas",
+   "real-estate",
+   "agency",
+   "general"
+  ],
+  "project_types": [
+   "saas-landing",
+   "marketing-site",
+   "agency-site",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "industry or project entries that open a page",
+   "any large photo card with one action in its corner"
+  ],
+  "avoid_when": "Avoid when the photo has its subject in the lower right corner; the scoop removes it.",
+  "purpose": "Makes the link part of the picture shape, so a big photo is clearly clickable without a button over it.",
+  "anatomy": "Centred title and line. One slide at a time: a very wide photo with large rounded corners, its lower right corner cut away in a soft concave curve; a round solid button with a diagonal arrow sits in the gap. Under the photo a small tinted pill with the industry name and one bold line. Below the slider a text link to all industries.",
+  "layout": "Slide 1010x733px including the caption; the photo is about 1010x590px. The scoop is about 180px wide and about 165px high, the button about 58px and set in its lower right corner. Section about 996 to 1065px high.",
+  "typography_color": "Button #0036d9 with a white arrow. Pill: small #0036d9 text on #f8f9ff. Caption about 17.6px weight 600 #051441. Title 25.6px/30.7px weight 600 #051441.",
+  "spacing": "Photo radius about 56px at the other corners. Both ends of the scoop are rounded with the same soft radius. About 24px between photo and pill.",
+  "motion": "Swiper track; images ease over 500ms ease-in-out, slide opacity over 300ms.",
+  "hover": "No separate hover values were measured; link and button ease over 300 to 500ms.",
+  "responsive": "At 390px the section is 619 to 695px high, one slide per view, title 28px/33.6px; the scoop and button shrink with the photo.",
+  "implementation": "Three ways: a CSS mask made of radial gradients, an SVG clipPath in objectBoundingBox units, or a page-coloured corner element with two small inverse-radius helpers. The last one is the most robust on a plain ground. Newer browsers support corner-shape: scoop as an enhancement. The hard part is the two convex joints where the scoop meets the photo edges; without them it looks like a bite.",
+  "libraries": [
+   {
+    "name": "Swiper",
+    "why": "The source marks its slides up as Swiper slides; scroll-snap is enough for a simple version"
+   }
+  ],
+  "customize": "Photo, button colour and scoop size are free. Keep the button centre in the scoop and equal gaps between button and photo edge.",
+  "a11y_perf": "Make the whole slide one link with the industry name; the arrow is decoration. Serve photos near 2020px wide with srcset and load only the active and next slide.",
+  "prompt": "Build a photo slider for industries on white. Centre a title 26px weight 600 #051441 and one line of text. Below, one slide per view, 1010px wide: a photo of about 1010x590px with 56px corner radius on three corners. The lower right corner is scooped out: an area of about 180x165px is removed with a smooth concave curve, and the two places where the curve meets the photo edges are rounded as well, so the outline is one flowing line. In the free corner sits a solid round button, 58px, #0036d9, with a white diagonal arrow, with the same distance to the curve on both sides. Under the photo, 24px lower, a small pill with the industry name (#0036d9 on #f8f9ff) and one line in 17.6px weight 600. The whole slide is one link. Slides change by drag, by arrow keys and by small dots; images ease over 500ms. On hover or focus the photo scales to 1.03 inside its shape and the button turns its arrow by a few pixels. Add a text link to all industries below. At 390px the photo is about 350x260px with a 28px radius, a 40px button and a scoop in the same proportion. Under reduced motion change slides without sliding.",
+  "checks": [
+   "The outline of the photo has no sharp point at the scoop",
+   "The button never covers the photo",
+   "The whole slide is one link with a clear name",
+   "At 390px the scoop keeps its proportion"
+  ],
+  "confidence": "observed",
+  "sources": [
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/",
+    "access": "public"
+   },
+   {
+    "site": "www.acefone.com",
+    "url": "https://www.acefone.com/products/interactions-hub",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "grid-square-archive-names-on-hover",
+  "name": "Edge-to-edge grid of small square photos of past items, named on hover",
+  "category": "gallery-carousel",
+  "styles": [
+   "photo-led",
+   "light"
+  ],
+  "interactions": [
+   "hover"
+  ],
+  "animations": [
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "css-grid",
+   "tailwind",
+   "react"
+  ],
+  "industries": [
+   "pets",
+   "fashion-retail",
+   "home-services",
+   "general"
+  ],
+  "project_types": [
+   "ecommerce",
+   "local-business",
+   "creative-portfolio"
+  ],
+  "complexity": 1,
+  "use_cases": [
+   "proof of completed work or sold items below a catalogue",
+   "people or client wall with one name each"
+  ],
+  "avoid_when": "Avoid with fewer than about 18 pictures or with photos that do not survive a square crop.",
+  "purpose": "Turns past sales into visible volume: the visitor sees many real cases at a glance and can look up a name.",
+  "anatomy": "Tinted band. Head row: large title left, two short lines and a text link right. Below it a full-bleed grid of equal squares; each square is a link with its name as a small overlay on hover.",
+  "layout": "Band 1440 x 828px. Nine columns of 201px in three rows, 27 squares, 13px gap. The grid is about 1913px wide, so the last columns are cut by the right edge on a 1440px screen.",
+  "typography_color": "Title General Sans 74.6px/73px 300, tracking -1.49px, #2b2420. Text 17.95px/27.8px 400. Band #e6ded2; empty square #cdbea8.",
+  "spacing": "Band padding 49.5px 0 22.5px, head inset 46px. Squares have no radius, border or shadow.",
+  "motion": "Static until hover.",
+  "hover": "The picture inside the square scales over 500ms cubic-bezier(0.23, 1, 0.32, 1); the overflow stays hidden so neighbours do not move. The name becomes visible.",
+  "responsive": "At 390px the band is 780px high and the squares wrap in rows with a 6px gap, about four per row.",
+  "implementation": "Size squares from the height that is left in the band so three rows always fit: grid-template-rows: repeat(3, 1fr) with grid-auto-flow: column and aspect-ratio 1. If the grid overflows, make the strip scrollable rather than cutting it off, because hidden items cannot be reached.",
+  "libraries": [],
+  "customize": "Square size, row count and tint are free. Keep the gap small and the crop identical; do not add captions under the squares.",
+  "a11y_perf": "Names must exist as alt text or link text, not only on hover. Load the pictures lazily at about 400px. Show names permanently or on tap for touch users.",
+  "prompt": "Build a proof band for past items. Band: 828px high at 1440px, background #e6ded2, padding 50px 0 22px. Head row inset 46px: title [past items title] at 75px/73px weight 300, tracking -1.5px, colour #2b2420, at the left; at the right two lines of 18px/28px text and one underlined text link with an arrow. Below, a full-width grid of square photos in 3 rows, each about 201px, 13px gap, no radius, no border. Fill it column by column with at least 27 pictures and let the visitor scroll the strip sideways if it is wider than the screen; do not simply clip it. Each square is a link. On hover or focus scale the picture inside its square to about 1.05 over 500ms cubic-bezier(0.23, 1, 0.32, 1) and show [name] in a small label at the lower left. The name is also the image alt text. At 390px wrap the squares, about 4 per row with 6px gaps, title at 40px/39px. Use #cdbea8 as the placeholder colour while pictures load.",
+  "checks": [
+   "All squares are the same size",
+   "Every picture can be reached by scroll or keyboard",
+   "Hover does not move neighbouring squares",
+   "Names are available without hover"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-40",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "reel-film-strip-canvas-hover-to-run",
+  "name": "Film-strip reel cards that run a canvas animation on hover",
+  "category": "gallery-carousel",
+  "styles": [
+   "dark",
+   "illustration-led",
+   "retro",
+   "bold-color"
+  ],
+  "interactions": [
+   "hover-play",
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "canvas-2d",
+   "scale",
+   "fade"
+  ],
+  "tech": [
+   "canvas-2d",
+   "css-grid",
+   "js-vanilla"
+  ],
+  "industries": [
+   "events",
+   "agency",
+   "hospitality"
+  ],
+  "project_types": [
+   "marketing-site",
+   "creative-portfolio",
+   "agency-site"
+  ],
+  "complexity": 4,
+  "use_cases": [
+   "show several event or project types without loading several videos",
+   "sample reels before real footage exists",
+   "portfolio teaser with three stories"
+  ],
+  "avoid_when": "Avoid when real video is ready and matters more than style, and avoid more than three or four reels in view; each one runs its own canvas loop.",
+  "purpose": "Lets visitors sample three stories cheaply. Everything stays still until someone points at a reel, so the section is calm and light.",
+  "anatomy": "Dark section. Header row: condensed title left, serif intro right. Three portrait frames, each a film strip: dark edge bands with sprocket holes, a still picture, a canvas over it, and a small tag at bottom left with a play icon and the words \"Hover to run\". Under each frame: part number in grey plus title, an italic line and a figure note.",
+  "layout": "Section 1440px by 900px. Grid of three columns, 423.4px each, 24.48px gap. Each item is 659px high; the frame is a button of 423px by 566px (ratio 3:4) with a 380px by 567px canvas between the two sprocket bands of about 21px.",
+  "typography_color": "Title: League Gothic 84px/75.6px -0.42px #f2f1ec on #121212. Intro: Source Serif 4 24px/33.12px weight 420 #d3d2cc. Item title: League Gothic about 33.6px, part number in #a9a8a2. Caption: Source Serif 4 italic 13px. Tag: Libre Franklin 13px bold #f2f1ec on #121212 at 72%.",
+  "spacing": "Frame radius 0, frame ground #151514. Tag inset about 24px from the left and bottom, padding about 6px 12px. Header and grid fill the viewport with about 12px between frame and caption.",
+  "motion": "On hover or press the still is replaced by a canvas loop (illustrated guests move, confetti falls), the sprocket holes roll by 18px per step in a loop, and a time code counts from 00:00:00. Overlays fade in 260ms; the still scales to 1.03 in 600ms, cubic-bezier(0.16, 1, 0.3, 1). Leaving stops the loop. The running state was not captured: the loop content, the 18px roll and the time code are deduced from the stylesheet and markup.",
+  "hover": "Still image scale 1 to 1.03 in 600ms; dark gate over the frame goes to opacity 0 in 260ms; the reel plays while the pointer stays.",
+  "responsive": "At 390px the section stays one viewport high (844px) and the reels become a horizontal flex row with 16px gap that is swiped; a tap runs a reel. Title drops to 44.8px/40.3px.",
+  "implementation": "Make each frame a real button with aria-pressed. Draw stills once at build time or at first paint. Start requestAnimationFrame only for the active reel and stop it on pointerleave, blur, tab hide and when the section leaves the viewport. Clamp canvas DPR to 2. Animate the sprocket band as a repeating background moved 18px with steps, so it needs no canvas. On touch, tap toggles and starting one reel stops the others. Real footage can replace the canvas with a muted, playsinline video without changing the frame.",
+  "libraries": [],
+  "customize": "Safe: picture content, frame colours, tag wording, number of reels from two to four. Keep the 3:4 ratio, sprocket bands and \"only one runs at a time\".",
+  "a11y_perf": "Hover-only play fails on touch and keyboard, so support click, Enter and focus. Respect reduced motion by keeping stills and offering an explicit play. Keep the tag text at 13px or larger with its dark ground. Add a text description of each reel to the button name.",
+  "prompt": "Build a dark section, one viewport high, ground #121212, with a header row: [title] in a condensed grotesque 84px/76px #f2f1ec on the left and a serif sentence 24px/33px #d3d2cc on the right. Below, three film-strip cards in a grid of 423px columns with a 24px gap. Each frame is a button, 423px by 566px, square corners, ground #151514, with a 21px band on each side showing a column of small sprocket holes. Between the bands sits a still picture with a canvas of the same size over it. Bottom left inside the frame: a 13px bold tag on #121212 at 72% with a play icon and \"Hover to run\". Under the frame: grey part number plus white title at about 34px condensed, then one italic serif line at 13px. On pointer enter, focus plus Enter, or tap: start the canvas loop, fade the dark overlay to 0 in 260ms, scale the still to 1.03 in 600ms with cubic-bezier(0.16, 1, 0.3, 1), roll the sprocket bands in 18px steps and count a time code. On leave, stop the loop and return to the still. Only one card may run at a time, and no loop may run off screen. At 390px turn the grid into a swipeable row with 16px gaps and tap to play. With reduced motion, show stills until the visitor presses play.",
+  "checks": [
+   "No animation frame loop runs while no reel is active",
+   "Reels can be started by keyboard and by touch",
+   "Starting one reel stops the previous one",
+   "At 390px the reels scroll sideways inside their row and the page itself does not"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-featured-story-synced-numbered-scroll-list",
+  "name": "Collection panel: featured item at the left synced with a numbered list at the right",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "editorial",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "hover"
+  ],
+  "animations": [
+   "crossfade",
+   "slide"
+  ],
+  "tech": [
+   "react",
+   "css-grid",
+   "tailwind"
+  ],
+  "industries": [
+   "general",
+   "events"
+  ],
+  "project_types": [
+   "ecommerce",
+   "blog",
+   "mobile-app"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "exclusive or own collection on a home page",
+   "course list with a preview",
+   "playlist with a featured track"
+  ],
+  "avoid_when": "Avoid when the featured text is short; the left panel then holds a large empty area, as it does in the source.",
+  "purpose": "Presents a whole collection as one object and lets visitors step through it from a list or from dots.",
+  "anatomy": "One large rounded panel. Head: a tag pill with a dot, collection title, and a short description at the right. Body left: a pale card with cover, small label, title, category, rating, length, text, action pill and plus button, with dots at the bottom centre. Body right: a caption row with Browse all, then a scrolling list of rows with number, tiny cover, name and category; the current row is filled and has an arrow.",
+  "layout": "Section 638px high. Panel 1200px wide. Left card about 615px, list about 500px. Rows about 78px high with about 8px between them; the last visible row is cut to show that the list scrolls.",
+  "typography_color": "Collection title 30px/36px serif weight 600, tracking -0.75px. Featured title about 24px serif. Text 14px/22.8px sans #343029. Tag 11px weight 700, tracking 2.2px. Row number 10px weight 700 in a pale tile. Name 14px weight 600.",
+  "spacing": "Panel radius 24px with a hairline border. Inner card radius 8px on #fafafa. Rows radius 8px, 1px pale border, current row #f5f5f5. Action pill 141 by 33px.",
+  "motion": "Buttons 150ms, covers 300ms. The active dot is a wider bar.",
+  "hover": "Rows change border and fill in 150ms.",
+  "responsive": "At 390px the section is 491px high. Tag and title (24px/30px) share a line, the description goes below, and the two parts stay side by side in columns of about 155px: a narrow featured card with cover, title, facts, a shorter button and dots but no text, and the scrolling list with names that wrap or are cut.",
+  "implementation": "Keep one index in state for list, dots and featured card. When the index changes from the dots, scroll the current row into view inside the list only (block nearest). Use a CSS mask to fade the cut row. Set the list height to that of the featured card.",
+  "libraries": [],
+  "customize": "Change collection, tag and row count. Keep the featured card and the list the same height, and shorten the panel when the text is short.",
+  "a11y_perf": "Make rows buttons with aria-current, or links when they go to the item. The inner scroll area needs keyboard access. Lazy load list covers.",
+  "prompt": "Build a collection panel, 1200px wide, white, radius 24px, hairline border, padding 24px. Head row: a small pill tag with a dot (11px, weight 700, 2.2px tracking), a 30px serif title, and at the right a two-line 14px description. Body grid: a featured card (55 percent) and a list (45 percent) of equal height, about 480px. Featured card on #fafafa, radius 8px: a 140 by 210px cover, a small uppercase label, a 24px serif title, a facts line with category, rating and chapters, four lines of 14px text with 23px line height, a black 33px pill and a round plus button; centred at the bottom, one dot per item where the active one is a 28px bar. List: a caption with a Browse all link, then rows of 78px, 8px apart, radius 8px, 1px pale border, each with a two-digit number tile, a 36px cover, a name at 14px weight 600 and a category. The current row is #f5f5f5 with an arrow. The list scrolls inside its box and the last visible row is cut. Dots and rows share one index; changing it cross-fades the featured card in 200ms and brings the row into view without moving the page. At 390px keep both parts side by side at about 155px each: drop the featured text, shorten the button label and let the list scroll inside its box.",
+  "checks": [
+   "Dots, list and featured card always show the same item",
+   "Changing the item never scrolls the page",
+   "Featured card and list end on one line at 1440px"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-17",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-listing-viewer-pill-tabs-dark",
+  "name": "Dark listing viewer: photo stage with thumbnails, pill tabs and a facts panel",
+  "category": "gallery-carousel",
+  "styles": [
+   "dark",
+   "photo-led",
+   "luxury"
+  ],
+  "interactions": [
+   "tabs",
+   "click-toggle"
+  ],
+  "animations": [
+   "crossfade",
+   "scale",
+   "fade-up"
+  ],
+  "tech": [
+   "react",
+   "tailwind",
+   "css-grid"
+  ],
+  "industries": [
+   "real-estate",
+   "hospitality",
+   "automotive"
+  ],
+  "project_types": [
+   "real-estate",
+   "ecommerce",
+   "marketing-site",
+   "booking-service"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "preview several listings on the home page without leaving it",
+   "compare rooms, models or units with the same facts"
+  ],
+  "avoid_when": "Avoid with more than about ten items or very long titles: a long name makes a 720px pill that runs off the panel. Truncate tab labels at about 24 characters.",
+  "purpose": "Lets a visitor browse every live listing and its photos in one place before opening a detail page.",
+  "anatomy": "Heading row with a short intro at right. Below: a large photo stage on the left with caption bottom-left, counter bottom-right and a thumbnail strip. On the right: wrapped pill tabs, a text link to all items, then eyebrow, name, price, rule, two-column facts, availability note and two buttons.",
+  "layout": "Section 1047px tall, padding 128px 0. Photo stage 872x545px. Right panel about 415px wide with a 40px gap. Thumbnails about 112x80px with an 8px gap. Tabs wrap with an 8px gap.",
+  "typography_color": "Background #0a0a0a. Heading 60px/62.4px weight 500 #f7f6f2, second half at about 45%. Eyebrow 11.52px weight 600, tracking 2.76px, uppercase, 60% cream. Item name about 43px. Price 27.6px in #bc6f45. Facts: 12.48px label over 14px weight 600 value. Active tab #0a0a0a on #f7f6f2; idle tabs have a 1.5px inset cream ring.",
+  "spacing": "Pills 36px high, padding 0 16px, radius 100px. Photo radius 4px. Facts separated by a 1px rule of cream at 15%.",
+  "motion": "On tab or thumbnail change photos crossfade with opacity and scale over 1.1s, cubic-bezier(0.16, 1, 0.3, 1). The facts panel re-enters with a 14px rise and fade over 800ms, its button group over 900ms.",
+  "hover": "Idle pills fill, light pills turn #bc6f45 over 300ms. Thumbnails go from dimmed to full opacity in 300ms.",
+  "responsive": "At 390px everything stacks: heading, intro, wrapped tabs, photo, thumbnails, facts. Section padding 96px, total height 1453px. Heading 32px/33.28px.",
+  "implementation": "Keep one state for the active item and one for the active photo; reset the photo index on item change. Stack photos absolutely and crossfade; render only current and next images. Key the facts panel by item id so its entry animation replays. Use role tablist for the pills with arrow keys, and reserve the panel height so the section does not jump between items with different fact counts.",
+  "libraries": [],
+  "customize": "Fact fields, tab count and accent are free. Keep the photo at about 65% of the width and the price in the accent; that contrast directs the eye.",
+  "a11y_perf": "Mark tabs with aria-selected and link them to the panel. Announce the photo counter politely. Lazy-load photos of inactive items on first tab hover or focus. Drop the scale and keep a short fade under reduced motion.",
+  "prompt": "Build a full-width near-black section (#0a0a0a, 128px vertical padding) that previews [6 to 10 listings]. Top row: 60px heading in cream, weight 500, and a 20.8px intro at the right at 75% cream. Below, two columns with a 40px gap. Left: a photo stage about 872x545px, radius 4px, with a caption at bottom left over a dark gradient, an \"01 / 05\" counter at bottom right, and a strip of 112x80px thumbnails underneath with 8px gaps; the active thumbnail has an accent outline and the rest are dimmed. Right, about 415px: wrapping pill tabs, 36px high with 16px side padding, active one filled cream, others with a 1.5px inset cream ring; then an 11.5px uppercase eyebrow, a 43px name, a 27.6px price in the accent colour, a 15% cream rule, two columns of label and value facts, and two pill buttons. Changing item or photo crossfades images over 1.1s with a slight scale, cubic-bezier(0.16, 1, 0.3, 1); the facts rise 14px and fade over 800ms. Truncate tab labels at 24 characters. At 390px stack all parts in that order.",
+  "checks": [
+   "Arrow keys move between tabs and aria-selected follows",
+   "Switching items does not change the section height",
+   "No tab label runs past its column",
+   "At 390px the photo comes after the tabs and nothing overflows"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-31",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-output-samples-tilted-prints-on-dark",
+  "name": "Sample outputs at true proportion, slightly tilted on a dark field with a bullet list of formats",
+  "category": "gallery-carousel",
+  "styles": [
+   "dark",
+   "playful",
+   "illustration-led",
+   "editorial"
+  ],
+  "interactions": [
+   "none"
+  ],
+  "animations": [
+   "none"
+  ],
+  "tech": [
+   "css",
+   "canvas-2d"
+  ],
+  "industries": [
+   "events",
+   "fashion-retail",
+   "agency"
+  ],
+  "project_types": [
+   "marketing-site",
+   "ecommerce",
+   "creative-portfolio"
+  ],
+  "complexity": 2,
+  "use_cases": [
+   "show what customers take home in two to four formats",
+   "present print, card or certificate samples without a slider"
+  ],
+  "avoid_when": "Avoid with more than four samples or when all samples have the same format; use a grid then.",
+  "purpose": "Lays real results on a dark table so their sizes and colours can be compared directly.",
+  "anatomy": "Head row: condensed title at the left, short list with coloured dots at the right. Below, a centred wrapping row of samples: one wide print, one narrow strip, one tall print, each with a white paper edge, names, date and logo area. A small italic note under them says these are samples. When a product has no print, only the head row is used and the section becomes a low band.",
+  "layout": "Section 957px high at 1440px with 158.4px padding. Samples in a centred flex row with wrap and a 56px gap: 626px by 441px, 133px by 400px and 301px by 422px, bounding boxes that include the tilt. Bullet column 423px wide with 8px gaps, starting at about 68% of the content width. Without samples the band is 396px high.",
+  "typography_color": "Title: League Gothic 84px/75.6px #f2f1ec. Bullets: Libre Franklin 15px/21px #d3d2cc with #00f2fd dots about 8px. Note: Source Serif 4 13px/18.85px italic #a9a8a2. Ground #121212 with grain; the prints carry red #e8262b, #ffe600, #ff1f8e and #00f2fd.",
+  "spacing": "Tilt of about -5deg for the wide print, 0deg to 1deg for the strip and about 5deg for the tall print. Shadow 0 18px 28px #121212 at 45%. Paper edge about 16px to 24px. Radius 0.",
+  "motion": "Static, except the title that settles into register on scroll.",
+  "hover": "No hover change measured.",
+  "responsive": "At 390px the row wraps with 16px gaps and the section is 923px high with samples, 629px with one sheet and 319px without samples.",
+  "implementation": "Draw samples from one template function on canvas, or export them as images with the paper edge included, and rotate the element, not the drawing. Set each width as a share of the row and keep the real format ratio (3:2, 1:3, 2:3), so sizes stay true to each other.",
+  "libraries": [],
+  "customize": "Safe: number of samples from one to four, tilt up to 6deg, artwork. Keep real ratios, the white paper edge and different tilts; equal tilts look like a mistake.",
+  "a11y_perf": "Give each sample an alt text with the format and content type. A shadow on near-black is almost invisible, so the paper edge must do the separation. Avoid real people or names in samples without permission.",
+  "prompt": "Build a sample-output section on #121212 with a faint grain, 158px padding, content 1319px. Head row: condensed title [What you take home] at 84px/76px #f2f1ec on the left; on the right, starting near 68% of the width, a list of two to four formats in a sans at 15px/21px #d3d2cc with 8px cyan #00f2fd dots and 8px gaps. Below, centre a wrapping flex row with 56px gaps that holds the samples in their true ratios: one landscape print 3:2 about 600px wide, one narrow strip 1:3 about 130px wide, one portrait print 2:3 about 270px wide. Each sample is a white paper sheet with an edge of 16px to 24px, bold flat artwork, a [name] line in serif italic, a [date] in small spaced figures and a [logo]. Tilt the first about -5 degrees, leave the strip almost straight, tilt the last about 5 degrees. Shadow 0 18px 28px in #121212 at 45%. Centre one 13px italic note in #a9a8a2 below that says these are samples. For a product without a printed result show only the head row, so the section becomes a band of about 396px. At 390px reduce padding to 88px, wrap the samples with 16px gaps and keep their ratios.",
+  "checks": [
+   "Samples keep their true ratios at every width",
+   "Tilted corners are not cut off by the section at 390px",
+   "The note marks the content as sample data",
+   "With no samples the section closes up without an empty area"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "client-site-15",
+    "access": "public"
+   }
+  ]
+ },
+ {
+  "id": "showcase-product-stage-with-shelf-of-thumbnails",
+  "name": "Product stage with one large item and a shelf of small cut-outs that stand on a line",
+  "category": "gallery-carousel",
+  "styles": [
+   "light",
+   "photo-led",
+   "minimal"
+  ],
+  "interactions": [
+   "click-toggle",
+   "filter",
+   "hover"
+  ],
+  "animations": [
+   "slide",
+   "rotate",
+   "fade"
+  ],
+  "tech": [
+   "react",
+   "css",
+   "svg"
+  ],
+  "industries": [
+   "footwear",
+   "fashion-retail",
+   "automotive",
+   "manufacturing"
+  ],
+  "project_types": [
+   "ecommerce",
+   "marketing-site"
+  ],
+  "complexity": 3,
+  "use_cases": [
+   "sample of a large wholesale range",
+   "five to twelve products with transparent cut-outs"
+  ],
+  "avoid_when": "Avoid when product photos have mixed backgrounds or when visitors need price and stock for every item.",
+  "purpose": "Lets a visitor try on a small range quickly and suggests the full stock behind it.",
+  "anatomy": "Left: title, one sentence with a live stock figure in bold, product name, a two by two fact list. Right: very large product cut-out in front of an open ring, with previous and next pills under it. Below left: four filter pills. Along the bottom: a row of small cut-outs that stand on a full-width line; the current one is pale because it has moved to the stage.",
+  "layout": "Section 1440 x 911px, padding 86px 0 101px. Copy column about 400px at the 63px margin. Product about 780px wide at the right. Shelf of eight buttons, each 164 x 140px, no gap.",
+  "typography_color": "Title Julius Sans One 58px/62.6px 400 #1e1a16. Product name about 31.5px 400. Fact labels 15px at 68 percent, values 17px 600. Buttons 17px 600 on white with a 1.5px #f0d9c2 line; active filter white on #1e1a16. Lines #ff7a00, ground #fff8f1.",
+  "spacing": "Pills 123 x 52px, padding 12px 26px, radius 999px, filters about 44px high.",
+  "motion": "The new product enters from 34 percent to the side with a 30deg turn and fades in; the old one leaves by 30 percent with a 16deg turn. The direction follows the button used. Filtered items change opacity over 350ms and flex-basis over 450ms cubic-bezier(0.6, 0, 0.15, 1). The ring uses a slow 1.1s transform.",
+  "hover": "A shelf item rises 10px and turns by -5deg over 450ms. The pills get an orange line.",
+  "responsive": "At 390px title, text, stage, facts and shelf stack in a section 1103px high; the shelf scrolls sideways; title 32px/34px.",
+  "implementation": "Hold index and direction in state and set --dir to 1 or -1 on the stage, so one pair of keyframes serves both directions. Remove filtered items by shrinking flex-basis to 0. Preload the neighbours. Read the stock figure on the server and show a date if it is cached.",
+  "libraries": [],
+  "customize": "Ring colour, facts and number of items are free. Keep cut-outs at the same angle and scale, standing on the same line.",
+  "a11y_perf": "Shelf items are buttons with product names and aria-pressed. Announce the product name after a change. Support arrow keys. Under reduced motion swap with a plain fade.",
+  "prompt": "Build a product showcase on #fff8f1, about 911px high at 1440px. Left column at a 63px margin, 400px wide: title [On our shelves] in thin wide capitals, 58px/63px, #1e1a16; a 17px/27px sentence with a bold live figure \"[n] articles\"; product name at 31px; a 2 x 2 fact list (15px muted label over 17px weight 600 value). Right: a transparent product photo about 780px wide in front of an open ring in #ff7a00, 5px thick; under it two white pills, 52px high, \"Previous\" and \"Next\", with a 1.5px #f0d9c2 line. Below the copy: filter pills [All, A, B, C], active one #1e1a16 with white text. Along the bottom: eight buttons, 164 x 140px, each with a small cut-out that stands on a full-width 3px orange line; the current one is at 25 percent opacity. Choosing an item moves the new product in from 34 percent sideways with a 30 degree turn and a fade, and the old one out by 30 percent with 16 degrees, following the direction, 450ms cubic-bezier(0.6, 0, 0.15, 1). Hover lifts a shelf item 10px and turns it -5 degrees. Filtering shrinks hidden items to zero width over 450ms. At 390px stack everything and let the shelf scroll sideways with snap.",
+  "checks": [
+   "Previous and next move in opposite directions",
+   "All cut-outs stand on the line",
+   "Arrow keys change the product",
+   "After filtering the stage shows an item of that group"
+  ],
+  "confidence": "measured",
+  "sources": [
+   {
+    "site": "private-app",
+    "access": "login-screen"
+   }
+  ]
+ }
+]
