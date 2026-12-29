@@ -547,3 +547,60 @@ def test_max_per_rule_rejects_zero_and_negative(tmp_path):
         )
         assert proc.returncode == 2
         assert "--max-per-rule must be >= 1" in proc.stderr
+
+
+def test_find_routes_skips_frontend_axios_client_calls(tmp_path):
+    app = tmp_path / "app"
+    (app / "src").mkdir(parents=True)
+    (app / "src" / "client.ts").write_text(
+        "import axios from 'axios';\n"
+        "const api = axios.create({ baseURL: '/api' });\n"
+        "export const listUsers = () => api.get('/users');\n"
+        "export const deleteUser = (id: string) => api.delete('/users/' + id);\n",
+        encoding="utf-8",
+    )
+    _, data = run_recon(app, tmp_path)
+    assert data["routes"]["backend"] == []
+
+
+def test_find_routes_detects_named_routers_and_joins_mount_prefixes(tmp_path):
+    app = tmp_path / "app"
+    (app / "src").mkdir(parents=True)
+    (app / "src" / "server.ts").write_text(
+        "import express from 'express';\n"
+        "import axios from 'axios';\n"
+        "const app = express();\n"
+        "const api = axios.create({ baseURL: 'https://partner.example' });\n"
+        "const adminRouter = express.Router();\n"
+        "const ordersRouter = Router();\n"
+        "adminRouter.delete('/users/:id', handler);\n"
+        "adminRouter.get('/', listAdmins);\n"
+        "ordersRouter.post('/create', createOrder);\n"
+        "app.use('/api/admin', requireAuth, adminRouter);\n"
+        "app.use('/api/v1/orders', ordersRouter);\n"
+        "export const pingPartner = () => api.get('/health');\n",
+        encoding="utf-8",
+    )
+    _, data = run_recon(app, tmp_path)
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/api/admin/users/:id", ("DELETE",)) in routes
+    assert ("/api/admin", ("GET",)) in routes
+    assert ("/api/v1/orders/create", ("POST",)) in routes
+    assert ("/health", ("GET",)) not in routes
+
+
+def test_find_routes_detects_hono_and_koa_named_routers(tmp_path):
+    app = tmp_path / "app"
+    (app / "src").mkdir(parents=True)
+    (app / "src" / "hono_app.ts").write_text(
+        "import { Hono } from 'hono';\n"
+        "const billingApp = new Hono();\n"
+        "billingApp.post('/invoices', createInvoice);\n"
+        "const mainApp = new Hono();\n"
+        "mainApp.route('/billing', billingApp);\n",
+        encoding="utf-8",
+    )
+    _, data = run_recon(app, tmp_path)
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/billing/invoices", ("POST",)) in routes
+

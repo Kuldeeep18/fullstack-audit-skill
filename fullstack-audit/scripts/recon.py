@@ -364,9 +364,90 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
 # --------------------------------------------------------------------------------------
 # Routes and entry points
 # --------------------------------------------------------------------------------------
+DEFAULT_JS_ROUTER_RECEIVERS = frozenset(
+    {"app", "router", "server", "api", "route", "routes", "r", "fastify", "instance"}
+)
+JS_ROUTER_DECL = re.compile(
+    r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*"
+    r"(?:(?:express\s*\.\s*Router|Router|express|fastify|createRouter)\s*\(|"
+    r"new\s+(?:Hono|KoaRouter|Router)\s*\()"
+)
+JS_HTTP_CLIENT_DECL = re.compile(
+    r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*"
+    r"(?:axios\.create|ky\.create|got\.extend|ofetch\.create|wretch)\s*\("
+)
+JS_HTTP_CLIENT_IMPORT = re.compile(
+    r"""(?:import\b[^;\n]*from\s+|require\s*\(\s*)['"](?:axios|ky|got|ofetch|wretch)['"]"""
+)
+JS_SERVER_IMPORT = re.compile(
+    r"""(?:import\b[^;\n]*from\s+|require\s*\(\s*)['"](?:express|fastify|hono(?:/[^'"]*)?|koa|@koa/router|koa-router|restify|polka)['"]"""
+)
+JS_MOUNT_PREFIX = re.compile(
+    r"\b([A-Za-z_$][\w$]*)\.(?:use|route)\(\s*['\"`]([^'\"`]+)['\"`]\s*,\s*([^)]+)\)"
+)
+JS_IDENT = re.compile(r"\b[A-Za-z_$][\w$]*\b")
+
+
+def _join_route_prefix(prefix: str, path: str) -> str:
+    if not prefix:
+        return path
+    p = prefix.strip().rstrip("/")
+    r = path.strip().lstrip("/")
+    if not p:
+        return "/" + r
+    if not r:
+        return p if p.startswith("/") else "/" + p
+    joined = f"{p}/{r}"
+    return joined if joined.startswith("/") else "/" + joined
+
+
+def _analyze_js_routers(text: str) -> tuple[set[str], dict[str, str]]:
+    """Return (allowed_receivers, mount_prefixes) for express/hono/koa route scanning."""
+    declared_routers = set(JS_ROUTER_DECL.findall(text))
+    http_clients = set(JS_HTTP_CLIENT_DECL.findall(text))
+
+    # Skip express/hono/koa matching entirely for pure frontend HTTP client modules.
+    if (
+        JS_HTTP_CLIENT_IMPORT.search(text)
+        and not JS_SERVER_IMPORT.search(text)
+        and not declared_routers
+    ):
+        return set(), {}
+
+    allowed = (set(DEFAULT_JS_ROUTER_RECEIVERS) | declared_routers) - http_clients
+
+    # Map child router variable -> (parent variable, mount prefix) for same-file mounts.
+    parent_mounts: dict[str, tuple[str, str]] = {}
+    for parent_var, prefix, args_str in JS_MOUNT_PREFIX.findall(text):
+        if parent_var not in allowed:
+            continue
+        for token in JS_IDENT.findall(args_str):
+            if token != parent_var and token in allowed and token not in parent_mounts:
+                parent_mounts[token] = (parent_var, prefix)
+
+    # Resolve potentially chained mounts (e.g. app.use('/api', apiRouter) + apiRouter.use('/admin', adminRouter)).
+    prefixes: dict[str, str] = {}
+    for child in parent_mounts:
+        chain: list[str] = []
+        cur = child
+        seen: set[str] = set()
+        while cur in parent_mounts and cur not in seen:
+            seen.add(cur)
+            parent_var, pref = parent_mounts[cur]
+            chain.append(pref)
+            cur = parent_var
+        resolved = ""
+        for seg in reversed(chain):
+            resolved = _join_route_prefix(resolved, seg)
+        if resolved:
+            prefixes[child] = resolved
+
+    return allowed, prefixes
+
+
 ROUTE_PATTERNS = [
     # (label, exts, regex, group index for method, group index for path)
-    ("express/hono/koa", JS, re.compile(r"\b(app|router|server|api|route|routes|r|fastify|instance)\.(get|post|put|patch|delete|all|options)\(\s*['\"`]([^'\"`]+)"), 2, 3),
+    ("express/hono/koa", JS, re.compile(r"\b([A-Za-z_$][\w$]*)\.(get|post|put|patch|delete|all|options)\(\s*['\"`]([^'\"`]+)"), 2, 3),
     ("nestjs", JS, re.compile(r"@(Get|Post|Put|Patch|Delete|All)\(\s*['\"]?([^'\")]*)"), 1, 2),
     ("flask", PY, re.compile(r"@\w+\.route\(\s*['\"]([^'\"]+)['\"](?:[^)]*methods\s*=\s*\[([^\]]+)\])?"), 2, 1),
     ("fastapi", PY, re.compile(r"@\w+\.(get|post|put|patch|delete|api_route)\(\s*['\"]([^'\"]+)"), 1, 2),
@@ -638,13 +719,22 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
             route = "/" + re.sub(r"(?:^|/)index\.html?$", "", route)
             pages.append({"route": route, "file": rel})
         applicable = [rp for rp in ROUTE_PATTERNS if ext in rp[1]]
+        js_receivers, js_prefixes = _analyze_js_routers(text) if ext in JS else (set(), {})
         for lineno, line in enumerate(text.splitlines() if applicable else [], 1):
             for label, exts, rx, mg, pg in applicable:
                 m = rx.search(line)
                 if not m:
                     continue
+                if label == "express/hono/koa":
+                    receiver = m.group(1)
+                    if receiver not in js_receivers:
+                        continue
                 method = (m.group(mg) or "").upper() if mg else ""
                 path = (m.group(pg) if pg else "") or "(path matched elsewhere: read the line)"
+                if label == "express/hono/koa":
+                    prefix = js_prefixes.get(m.group(1), "")
+                    if prefix:
+                        path = _join_route_prefix(prefix, path)
                 if label == "flask" and not m.group(2):
                     method = "GET"
                 if label == "firebase functions":
