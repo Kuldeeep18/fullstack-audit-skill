@@ -137,6 +137,33 @@ def test_get_outside_the_routes_file_is_ignored(tmp_path):
     assert routes(tmp_path, 'get "/posts"', rel="spec/requests/posts_spec.rb") == set()
 
 
+@pytest.mark.parametrize("line, expected", [
+    ('mount Sidekiq::Web => "/sidekiq"', {"* /sidekiq"}),
+    ('mount MyEngine::Engine, at: "/engine"', {"* /engine"}),
+    ('match "/health", to: "health#show", via: :get', {"GET /health"}),
+    ('match "status" => "status#show", via: [:get, :post]', {"GET /status", "POST /status"}),
+    ('match "/ping", to: "ping#show", via: %i[get put]', {"GET /ping", "PUT /ping"}),
+    ('match "webhook" => "webhooks#create", via: :all', {"* /webhook"}),
+    ('match "/legacy", to: "legacy#index"', {"* /legacy"}),
+    ("devise_for :users", {"* /users"}),
+    ('devise_for :admins, path: "auth"', {"* /auth"}),
+])
+def test_mount_match_and_devise_routes(tmp_path, line, expected):
+    assert routes(tmp_path, line) == expected
+
+
+@pytest.mark.parametrize("opening, line, expected", [
+    ("namespace :admin do", 'mount Sidekiq::Web => "/sidekiq"', {"* /admin/sidekiq"}),
+    ('scope "/api" do', 'match "ping", to: "ping#show", via: [:get, :post]', {"GET /api/ping", "POST /api/ping"}),
+    ("namespace :admin do", "devise_for :users", {"* /admin/users"}),
+    ('scope "/v1" do', 'devise_for :users, path: "auth"', {"* /v1/auth"}),
+    ("namespace :admin do", 'mount Sidekiq::Web => "/"', {"* /admin"}),
+])
+def test_mount_match_and_devise_honor_prefixes(tmp_path, opening, line, expected):
+    body = f"{opening}\n  {line}\nend"
+    assert routes(tmp_path, body) == expected
+
+
 # --- Hotspots ---
 
 CONTROLLER = "app/controllers/posts_controller.rb"
@@ -154,7 +181,18 @@ VIEW = "app/views/posts/show.html.erb"
     (CONTROLLER, "skip_before_action :verify_authenticity_token", "CSRF"),
     (CONTROLLER, "skip_forgery_protection", "CSRF"),
     (CONTROLLER, "send_file params[:path]", "Path traversal"),
+    (CONTROLLER, "send_data File.read(params[:path])", "Path traversal"),
+    (CONTROLLER, "File.read(params[:path])", "Path traversal"),
+    (CONTROLLER, 'File.read(Rails.root.join("files", params[:name]))', "Path traversal"),
+    (CONTROLLER, "render file: params[:template]", "Path traversal"),
+    (CONTROLLER, "redirect_to params[:next]", "Open redirect"),
+    (CONTROLLER, "redirect_to(params[:url], allow_other_host: true)", "Open redirect"),
     (CONTROLLER, "Post.where(\"title = '#{params[:t]}'\")", "SQL injection"),
+    (CONTROLLER, "Post.order(Arel.sql(params[:sort]))", "SQL injection"),
+    (CONTROLLER, 'Post.order(Arel.sql("created_at #{params[:dir]}"))', "SQL injection"),
+    (CONTROLLER, 'ActiveRecord::Base.connection.execute("DELETE FROM posts WHERE id = #{params[:id]}")', "SQL injection"),
+    (CONTROLLER, 'Post.update_all("status = \'#{params[:status]}\'")', "SQL injection"),
+    (CONTROLLER, 'Post.delete_all("id = #{params[:id]}")', "SQL injection"),
 ])
 def test_risky_line_is_reported_once(tmp_path, rel, line, category):
     assert hotspot_categories(tmp_path, rel, line) == [category]
@@ -167,8 +205,17 @@ def test_risky_line_is_reported_once(tmp_path, rel, line, category):
     (CONTROLLER, "current_user.posts.find(params[:id])"),
     (CONTROLLER, "protect_from_forgery with: :exception"),
     (CONTROLLER, 'send_file Rails.root.join("public/a.pdf")'),
+    (CONTROLLER, 'send_data pdf_bytes, filename: "report.pdf"'),
+    (CONTROLLER, 'File.read(Rails.root.join("config/data.json"))'),
+    (CONTROLLER, 'render file: "public/404.html"'),
+    (CONTROLLER, "redirect_to dashboard_path"),
+    (CONTROLLER, "redirect_to posts_path(page: params[:page])"),
     (CONTROLLER, 'Post.where("title = ?", params[:t])'),
     (CONTROLLER, "Post.where(title: params[:t])"),
+    (CONTROLLER, 'Post.order(Arel.sql("created_at DESC"))'),
+    (CONTROLLER, 'ActiveRecord::Base.connection.execute("SELECT 1")'),
+    (CONTROLLER, 'Post.update_all(status: "archived")'),
+    (CONTROLLER, 'Post.delete_all("expired = true")'),
 ])
 def test_safe_line_is_silent(tmp_path, rel, line):
     assert hotspot_categories(tmp_path, rel, line) == []

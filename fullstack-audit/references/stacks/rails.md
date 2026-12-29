@@ -47,4 +47,4 @@ Many Rails defaults depend on `config.load_defaults X.Y` in `config/application.
 - `send_file` with a constant path.
 
 ## Tools
-`bundle-audit check --update` (dependencies), `brakeman` (static analysis). `bin/rails routes` prints the full route table but boots the app. Recon only reads `config/routes.rb` as text and skips `devise_for`, `mount`, `concern` and `match`, so read those lines yourself.
+`bundle-audit check --update` (dependencies), `brakeman` (static analysis). `bin/rails routes` prints the full route table but boots the app. Recon reads `config/routes.rb` as text (including `mount`, `match` with `via:`, and `devise_for` inside `namespace`/`scope` blocks) but skips `concern`, so read concern definitions and engine internals yourself.
