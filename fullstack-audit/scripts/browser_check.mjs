@@ -21,6 +21,7 @@
  */
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -80,9 +81,33 @@ if (!argv[0] || argv[0].startsWith('--')) {
   process.exit(2);
 }
 const baseUrl = argv[0].replace(/\/+$/, '');
+const VALUE_OPTS = new Set(['routes', 'out', 'viewports', 'timeout', 'storage-state', 'header', 'a11y-tab-limit']);
+const BOOL_FLAGS = new Set(['full-page', 'no-a11y-deep', 'fail-on-error']);
+for (let i = 1; i < argv.length; i += 1) {
+  const arg = argv[i];
+  if (!arg.startsWith('--')) {
+    console.error(`Unexpected argument "${arg}".`);
+    process.exit(2);
+  }
+  const eq = arg.indexOf('=');
+  const name = eq === -1 ? arg.slice(2) : arg.slice(2, eq);
+  if (VALUE_OPTS.has(name)) {
+    if (eq === -1) i += 1;
+  } else if (!BOOL_FLAGS.has(name) || eq !== -1) {
+    console.error(`Unknown or malformed flag "${arg}".`);
+    process.exit(2);
+  }
+}
 const opt = (name, def) => {
-  const i = argv.indexOf(`--${name}`);
-  return i > -1 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : def;
+  for (let i = 1; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg.startsWith(`--${name}=`)) return arg.slice(name.length + 3);
+    if (arg === `--${name}`) {
+      return argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : def;
+    }
+    if (VALUE_OPTS.has(arg.slice(2)) && !arg.includes('=')) i += 1;
+  }
+  return def;
 };
 const flag = (name) => argv.includes(`--${name}`);
 // Git Bash (MSYS) rewrites args that start with "/" into Windows paths ("/login" -> "C:/Program Files/Git/login").
@@ -96,14 +121,23 @@ const normalizeRoute = (r) => {
   }
   return s.startsWith('/') ? s : `/${s}`;
 };
-const routes = opt('routes', '/').split(',').filter((r) => r.trim()).map(normalizeRoute);
+const routes = opt('routes', '/').split(',').map((r) => r.trim()).filter(Boolean).map(normalizeRoute);
+if (routes.length === 0) {
+  console.error('--routes must contain at least one route.');
+  process.exit(2);
+}
 if (!/^https?:\/\//i.test(argv[0])) {
   console.error(`Base URL must start with http:// or https:// (got "${argv[0]}").`);
   process.exit(2);
 }
 const outDir = path.resolve(opt('out', './audit-browser'));
 const timeout = Number(opt('timeout', '20000'));
+if (!Number.isFinite(timeout) || timeout <= 0) {
+  console.error('--timeout must be a positive number.');
+  process.exit(2);
+}
 const fullPage = flag('full-page');
+const failOnError = flag('fail-on-error');
 const a11yDeep = !flag('no-a11y-deep');
 const tabLimit = Number(opt('a11y-tab-limit', argv.includes('--a11y-tab-limit') ? '' : '40'));
 if (!Number.isInteger(tabLimit) || tabLimit < 1 || tabLimit > 50) {
@@ -122,7 +156,13 @@ const VIEWPORTS = {
   mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   tablet: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
 };
-const viewports = opt('viewports', 'desktop,mobile').split(',').filter((v) => VIEWPORTS[v]);
+const rawViewports = opt('viewports', 'desktop,mobile').split(',').map((v) => v.trim()).filter(Boolean);
+const invalidViewports = rawViewports.filter((v) => !VIEWPORTS[v]);
+if (rawViewports.length === 0 || invalidViewports.length > 0) {
+  console.error(`--viewports must be a comma-separated list of: ${Object.keys(VIEWPORTS).join(', ')}.`);
+  process.exit(2);
+}
+const viewports = rawViewports;
 
 // ---------- resolve playwright (local install first, then global) ----------
 function loadPlaywright() {
@@ -442,7 +482,11 @@ async function withProbeTimeout(work, ms) {
 }
 
 const SESSIONISH = /sess|sid|token|auth|jwt|login|remember|connect\.sid|laravel_session|phpsessid|_session$/i;
-const slug = (r) => (r === '/' ? 'home' : r.replace(/^\//, '').replace(/[^\w.-]+/g, '_').slice(0, 60));
+const slug = (r) => {
+  const base = r === '/' ? 'home' : r.replace(/^\//, '').replace(/[^\w.-]+/g, '_').slice(0, 52);
+  const hash = crypto.createHash('sha256').update(r).digest('hex').slice(0, 6);
+  return `${base}_${hash}`;
+};
 
 // ---------- run ----------
 fs.mkdirSync(outDir, { recursive: true });
@@ -456,6 +500,7 @@ try {
 
 const results = [];
 const baseOrigin = new URL(baseUrl).origin;
+try {
 for (const vpName of viewports) {
   const context = await browser.newContext({
     ...VIEWPORTS[vpName],
@@ -492,12 +537,17 @@ for (const vpName of viewports) {
       rec.loadMs = Date.now() - t0;
       if (resp && vpName === viewports[0]) {
         const h = resp.headers();
-        const https = url.startsWith('https:');
+        const finalUrl = resp.url() || url;
+        const https = finalUrl.startsWith('https:');
+        const csp = h['content-security-policy'] || '';
+        const faMatch = /(?:^|;)\s*frame-ancestors\s+([^;]+)/i.exec(csp);
+        const frameAncestorsOk = Boolean(faMatch && faMatch[1].trim() !== '*');
+        const xcto = (h['x-content-type-options'] || '').trim().toLowerCase();
         rec.securityHeaders = {
           'content-security-policy': h['content-security-policy'] || null,
-          'x-frame-options / frame-ancestors': h['x-frame-options'] || (/(^|;)\s*frame-ancestors/i.test(h['content-security-policy'] || '') ? 'via CSP' : null),
+          'x-frame-options / frame-ancestors': h['x-frame-options'] || (frameAncestorsOk ? 'via CSP' : null),
           'strict-transport-security': https ? (h['strict-transport-security'] || null) : 'n/a (http)',
-          'x-content-type-options': h['x-content-type-options'] || null,
+          'x-content-type-options': xcto === 'nosniff' ? 'nosniff' : null,
           'referrer-policy': h['referrer-policy'] || null,
           'x-powered-by (should be absent)': h['x-powered-by'] || 'absent',
         };
@@ -559,7 +609,7 @@ for (const vpName of viewports) {
     await page.close({ runBeforeUnload: false });
   }
   if (vpName === viewports[0]) {
-    const https = baseUrl.startsWith('https:');
+    const https = baseUrl.startsWith('https:') || results.some((r) => typeof r.url === 'string' && r.url.startsWith('https:'));
     results.cookies = (await context.cookies()).map((c) => ({
       name: c.name, domain: c.domain, httpOnly: c.httpOnly, secure: c.secure, sameSite: c.sameSite,
       sessionLike: SESSIONISH.test(c.name),
@@ -572,7 +622,9 @@ for (const vpName of viewports) {
   }
   await context.close();
 }
-await browser.close();
+} finally {
+  await browser.close();
+}
 
 // ---------- verdicts ----------
 const rows = results.map((r) => {
@@ -597,8 +649,9 @@ md.push(`Generated ${new Date().toISOString()} · viewports: ${viewports.join(',
 md.push('\n> Automated smoke checks only. Look at the screenshots, then exercise the real user flows (forms, login, checkout, error paths). Contrast and focus findings are heuristic leads, not a WCAG compliance verdict.\n');
 md.push('| Route | Viewport | Status | Identity | Not blank | No overlay | Console | Network | Overflow |');
 md.push('|---|---|---|---|---|---|---|---|---|');
+const mdCell = (v) => String(v ?? '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '\\|');
 for (const { r, checks } of rows) {
-  md.push(`| \`${r.route}\` | ${r.viewport} | ${r.status ?? '-'} | ${checks.identity} | ${checks.notBlank} | ${checks.noOverlay} | ${checks.console} | ${checks.network} | ${checks.overflow} |`);
+  md.push(`| \`${mdCell(r.route)}\` | ${mdCell(r.viewport)} | ${mdCell(r.status ?? '-')} | ${mdCell(checks.identity)} | ${mdCell(checks.notBlank)} | ${mdCell(checks.noOverlay)} | ${mdCell(checks.console)} | ${mdCell(checks.network)} | ${mdCell(checks.overflow)} |`);
 }
 for (const { r } of rows) {
   md.push(`\n## \`${r.route}\` @ ${r.viewport}`);
@@ -653,6 +706,9 @@ fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify({ baseUrl: sa
 fs.writeFileSync(path.join(outDir, 'summary.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
 console.log(`\nSaved: ${path.join(outDir, 'summary.md')}, results.json and screenshots in ${outDir}`);
+if (failOnError && rows.some(({ checks }) => Object.values(checks).some((v) => String(v).startsWith('FAIL')))) {
+  process.exit(1);
+}
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
