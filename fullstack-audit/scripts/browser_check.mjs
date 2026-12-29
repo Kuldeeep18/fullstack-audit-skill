@@ -198,8 +198,14 @@ function inspectPage(expectedWidth) {
   // names that are only a number or a symbol (icon button whose only text is a badge count)
   interactive.forEach((el) => {
     const n = accName(el);
-    if (n && /^[\d\s\W]{1,3}$/.test(n) && !/^[A-Za-z]/.test(n)) unnamed.push(`${describe(el)} (name is only "${n}")`);
+    if (n && /^[\p{N}\p{P}\p{S}\s]{1,3}$/u.test(n)) unnamed.push(`${describe(el)} (name is only "${n}")`);
   });
+  const iframesNoTitle = [...document.querySelectorAll('iframe')].filter(visible).filter((f) => {
+    const title = (f.getAttribute('title') || '').trim();
+    const ariaLabel = (f.getAttribute('aria-label') || '').trim();
+    const labelledBy = (f.getAttribute('aria-labelledby') || '').trim();
+    return !title && !ariaLabel && !labelledBy;
+  }).map(describe);
   const fields = [...document.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]), select, textarea')].filter(visible);
   const unlabeled = fields.filter((f) => {
     if (f.getAttribute('aria-label') || f.getAttribute('aria-labelledby') || f.getAttribute('title')) return false;
@@ -242,7 +248,7 @@ function inspectPage(expectedWidth) {
     lang: document.documentElement.getAttribute('lang'),
     h1Count: document.querySelectorAll('h1').length,
     docWidth, viewportWidth: vw, overflowOffenders,
-    a11y: { imgsNoAlt, unnamed, unlabeled, clickableDivs, dupIds, smallTargets },
+    a11y: { imgsNoAlt, unnamed, unlabeled, clickableDivs, dupIds, smallTargets, iframesNoTitle },
     storage, mixed,
   };
 }
@@ -300,12 +306,20 @@ function inspectContrast() {
     processed.add(el);
 
     let bg = [0, 0, 0, 0], hidden = false, unknown = false;
+    const isVisuallyHidden = (layer) => {
+      if (layer.clipPath && layer.clipPath.includes('inset(50%)')) return true;
+      if (layer.clip === 'rect(0px, 0px, 0px, 0px)' || layer.clip === 'rect(0, 0, 0, 0)') return true;
+      const w = parseFloat(layer.width);
+      const h = parseFloat(layer.height);
+      if (layer.overflow === 'hidden' && Number.isFinite(w) && Number.isFinite(h) && w <= 1 && h <= 1) return true;
+      return false;
+    };
     // Compose nearest layers over farther layers. Stop reading background
     // colors at an opaque layer, but still check ancestor rendering effects.
     for (let ancestor = el; ancestor; ancestor = ancestor.parentElement) {
       if (performance.now() >= deadline) { unknown = true; break; }
       const layer = style(ancestor);
-      if (Number(layer.opacity) === 0) { hidden = true; break; }
+      if (Number(layer.opacity) === 0 || isVisuallyHidden(layer)) { hidden = true; break; }
       if (Number(layer.opacity) !== 1 || layer.filter !== 'none' ||
           layer.mixBlendMode !== 'normal' || layer.backdropFilter !== 'none') unknown = true;
       if (bg[3] < 1 && !unknown) {
@@ -615,6 +629,7 @@ for (const { r } of rows) {
   const a = r.a11y || {};
   const a11yLines = [];
   if (a.imgsNoAlt?.length) a11yLines.push(`images without alt: ${a.imgsNoAlt.length} (${a.imgsNoAlt.slice(0, 3).join(', ')})`);
+  if (a.iframesNoTitle?.length) a11yLines.push(`iframes without title: ${a.iframesNoTitle.length} (${a.iframesNoTitle.slice(0, 3).join(', ')})`);
   if (a.unnamed?.length) a11yLines.push(`buttons/links without accessible name: ${a.unnamed.length} (${a.unnamed.slice(0, 5).join(', ')})`);
   if (a.unlabeled?.length) a11yLines.push(`form fields without label: ${a.unlabeled.length} (${a.unlabeled.slice(0, 5).join(', ')})`);
   if (a.clickableDivs?.length) a11yLines.push(`clickable div/span without role/tabindex: ${a.clickableDivs.slice(0, 5).join(', ')}`);
