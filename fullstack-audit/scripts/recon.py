@@ -2270,6 +2270,16 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                         continue
                     if value not in file_secret_values:
                         file_secret_values.append(value)
+        if is_env:
+            for line in lines:
+                if len(line) > 3000:
+                    continue
+                for m in ENV_SECRET_UNQUOTED.finditer(line):
+                    value = m.group(1)
+                    if PLACEHOLDER.search(value):
+                        continue
+                    if value not in file_secret_values:
+                        file_secret_values.append(value)
 
         seen_rule_lines: set[tuple[str, int]] = set()
         for rid, cat, exts, rx, note, *rest in RULES:
@@ -3106,10 +3116,9 @@ def build_sarif(
         rid, category = "rls-not-enabled", "BaaS rules"
         note = "Table created without `enable row level security` in the repo SQL."
         for gap in rls:  # "table (created at path:line)"
-            m = re.search(r"\(created at (.+):(\d+)\)$", gap)
-            uri, line_no = (m.group(1), int(m.group(2))) if m else (gap, 1)
+            uri, line_no, stable = _rls_gap_location(gap)
             is_test = bool(TEST_PATH.search(uri.replace("\\", "/")))
-            append_result(rid, category, f"{note} {gap}", uri, line_no, gap, is_test)
+            append_result(rid, category, f"{note} {gap}", uri, line_no, stable, is_test)
 
     if env_tracked:
         rid, category = "env-file-tracked", "Secret exposure"
