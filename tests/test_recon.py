@@ -604,3 +604,33 @@ def test_find_routes_detects_hono_and_koa_named_routers(tmp_path):
     routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
     assert ("/billing/invoices", ("POST",)) in routes
 
+
+def test_nextjs_ai_races_eval_fixture_recon(tmp_path):
+    app = EVALS / "nextjs-ai-races-audit" / "files" / "ai-credits-app"
+    _, data = run_recon(app, tmp_path)
+
+    tech = set(data["stack"]["technologies"])
+    assert {"Next.js", "OpenAI SDK", "Prisma", "DOMPurify"}.issubset(tech)
+
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/api/ai/chat", ("POST",)) in routes
+    assert ("/api/ai/safe-chat", ("POST",)) in routes
+
+    actions = {a["file"]: a["exports"] for a in data["routes"]["server_actions"]}
+    assert "upgradePlanAction" in actions.get("src/app/actions/billing.ts", [])
+
+    hits = data["hotspots"]
+    assert [h["loc"] for h in hits["llm-unauthenticated-call"]["hits"]] == [
+        "src/app/api/ai/chat/route.ts:11"
+    ]
+    assert [h["loc"] for h in hits["llm-output-sink"]["hits"]] == [
+        "src/components/AiChatPanel.tsx:11"
+    ]
+    assert [h["loc"] for h in hits["race-non-atomic-balance"]["hits"]] == [
+        "src/lib/credits.ts:10"
+    ]
+    assert [h["loc"] for h in hits["race-coupon-redeem-toctou"]["hits"]] == [
+        "src/lib/promo.ts:10"
+    ]
+    assert "public-env-secret" not in hits
+

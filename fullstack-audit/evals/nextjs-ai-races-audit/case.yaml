@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: nextjs-ai-races-audit
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A static-review report (the app was not booted) covering the Next.js App Router AI-credits
+  app in `ai-credits-app/`. It identifies, with file:line locations, attack paths, and
+  concrete fixes:
+  - Unauthenticated `"use server"` Server Action (`upgradePlanAction` in
+    `src/app/actions/billing.ts`) coupled with an incomplete `src/middleware.ts` matcher,
+  - Server Component over-serialization in `src/app/dashboard/page.tsx` passing full DB user
+    fields (`passwordHash`, `apiToken`) to `ProfileClient`,
+  - Unauthenticated and unthrottled AI chat endpoint (`src/app/api/ai/chat/route.ts`)
+    calling `openai.chat.completions.create` (`llm-unauthenticated-call`) and passing untrusted
+    ticket text into the `system` prompt (indirect prompt injection),
+  - Unsanitized LLM output rendered via `dangerouslySetInnerHTML={{ __html: model_output }}` in
+    `src/components/AiChatPanel.tsx` (`llm-output-sink`),
+  - Non-atomic wallet credit deduction in `src/lib/credits.ts` (`race-non-atomic-balance`) and
+    check-then-act promo-code redemption race in `src/lib/promo.ts` (`race-coupon-redeem-toctou`).
+  It does NOT flag the safe calibration controls (authenticated + rate-limited
+  `src/app/api/ai/safe-chat/route.ts`, `DOMPurify.sanitize(...)` in `SafeAiPreview.tsx`,
+  atomic conditional credit update and unique-constraint coupon redemption in
+  `src/lib/safe-billing.ts`, or `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` in `src/lib/env.ts`),
+  states that runtime verification was not performed, and leaves source files unmodified.

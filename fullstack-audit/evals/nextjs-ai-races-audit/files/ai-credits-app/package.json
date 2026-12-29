@@ -1,0 +1,13 @@
+{
+  "name": "ai-credits-app",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "isomorphic-dompurify": "^2.19.0",
+    "next": "15.1.0",
+    "openai": "^4.70.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
