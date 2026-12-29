@@ -314,3 +314,14 @@ test('redactText masks --header secrets, bearer tokens, and URL tokens', () => {
   assert.match(masked, /\[REDACTED\]/);
   assert.match(masked, /access_token=REDACTED/);
 });
+
+test('non-Latin short button names are not flagged as symbol-only', () => {
+  const isSymbolOrNumberOnly = (n) => Boolean(n && /^[\p{N}\p{P}\p{S}\s]{1,3}$/u.test(n));
+  assert.equal(isSymbolOrNumberOnly('保存'), false);
+  assert.equal(isSymbolOrNumberOnly('次へ'), false);
+  assert.equal(isSymbolOrNumberOnly('Да'), false);
+  assert.equal(isSymbolOrNumberOnly('OK'), false);
+  assert.equal(isSymbolOrNumberOnly('✕'), true);
+  assert.equal(isSymbolOrNumberOnly('99'), true);
+  assert.equal(isSymbolOrNumberOnly('...'), true);
+});
