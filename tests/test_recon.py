@@ -634,3 +634,39 @@ def test_nextjs_ai_races_eval_fixture_recon(tmp_path):
     ]
     assert "public-env-secret" not in hits
 
+
+def test_multiline_sqli_detection_and_no_duplicates(tmp_path):
+    js_path = tmp_path / "query.ts"
+    js_text = (
+        "const bad1 = `\n"
+        "  SELECT id, email\n"
+        "  FROM users\n"
+        "  WHERE id = ${userId}\n"
+        "`;\n"
+        "const bad2 = 'SELECT * FROM items '\n"
+        "  + 'WHERE owner_id = '\n"
+        "  + ownerId;\n"
+        "const single = `SELECT * FROM users WHERE id = ${id}`;\n"
+        "const safe = db.query('SELECT * FROM users WHERE id = $1', [userId]);\n"
+    )
+    py_path = tmp_path / "query.py"
+    py_text = (
+        'sql = f"""\n'
+        "SELECT id\n"
+        "FROM accounts\n"
+        "WHERE name = '{name}'\n"
+        '"""\n'
+        'safe = cursor.execute("SELECT id FROM accounts WHERE name = %s", (name,))\n'
+    )
+    js_path.write_text(js_text, encoding="utf-8")
+    py_path.write_text(py_text, encoding="utf-8")
+    texts = {js_path: js_text, py_path: py_text}
+    hs = recon.scan_hotspots(tmp_path, [js_path, py_path], texts, 50)
+
+    tpl_locs = [h["loc"] for h in hs["hits"]["sqli-template-literal"]]
+    assert tpl_locs == ["query.ts:9", "query.ts:4"] or set(tpl_locs) == {"query.ts:4", "query.ts:9"}
+    assert hs["counts"]["sqli-template-literal"] == 2
+    assert [h["loc"] for h in hs["hits"]["sqli-concat"]] == ["query.ts:8"]
+    assert [h["loc"] for h in hs["hits"]["sqli-python-format"]] == ["query.py:4"]
+
+

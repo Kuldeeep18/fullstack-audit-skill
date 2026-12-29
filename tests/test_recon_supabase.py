@@ -259,3 +259,21 @@ def test_limit_test_flag_and_sarif(tmp_path):
     assert hs["hits"][DEFINER][0]["line"].startswith("create or replace function")
     results = recon.build_sarif(hs, [], [])["runs"][0]["results"]
     assert {JWT, DEFINER, BUCKET} <= {r["ruleId"] for r in results}
+
+
+# --- supabase-policy (comment-masked & multi-line) -------------------------------
+
+def test_supabase_policy_flags_multiline_and_ignores_comments(tmp_path):
+    sql = (
+        "-- using (true)\n"
+        "/* security definer */\n"
+        "CREATE POLICY read_all ON items FOR SELECT USING (\n"
+        "  true\n"
+        ");\n"
+        "CREATE POLICY write_all ON items FOR INSERT WITH CHECK (\n"
+        "  true\n"
+        ");\n"
+        "SELECT 'using (true)' AS note;\n"
+    )
+    assert lines(tmp_path, sql, "supabase-policy") == [3, 6]
+

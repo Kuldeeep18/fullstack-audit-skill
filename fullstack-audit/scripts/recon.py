@@ -852,7 +852,6 @@ RULES = [
     # --- BaaS rules ---
     ("supabase-verify-jwt-off", "BaaS rules", {".toml"}, R(r"^[^#]*\bverify_jwt[\"\']?\s*=\s*false\b"), "Edge Function skips JWT verification: does it verify the caller itself?"),
     ("firebase-open-rules", "BaaS rules", ANY, R(r"allow\s+[\w\s,]*:\s*if\s+true|\"\.(?:read|write)\"\s*:\s*(?:true|\"true\")|allow\s+[\w\s,]*:\s*if\s+request\.time\s*<|allow\s+[\w\s,]*:\s*if\s+request\.auth\s*!=\s*null\s*;"), "Open or any-signed-in-user Firebase rule."),
-    ("supabase-policy", "BaaS rules", SQL, R(r"security\s+definer|user_metadata|using\s*\(\s*true\s*\)|with\s+check\s*\(\s*true\s*\)|auth\.role\(\)", I), "Risky Postgres/RLS construct."),
     # --- Webhooks / payments ---
     ("webhook", "Webhooks", JS | PY | PHP, R(r"webhook|constructEvent\(|x-hub-signature|stripe-signature|x-twilio-signature|svix-signature", I), "Webhook handler: signature verified on the raw body? replay protection?"),
     ("client-price", "Business logic", JS | PY | PHP, R(r"(?:req\.body|request\.(?:data|json|POST)|\$request->input\(|\$_POST)\s*(?:\.|\[\s*['\"]|\(\s*['\"])(?:price|amount|total|discount|unit_price|unitPrice|cost)\b"), "Price/amount taken from the client."),
@@ -1049,7 +1048,64 @@ def run_script_lines(lines: list[str]) -> list[str]:
 SQL_LEAD_RULES = [
     ("supabase-definer-no-search-path", "SECURITY DEFINER function without SET search_path: can a caller-controlled schema shadow objects?"),
     ("supabase-public-bucket", "Storage bucket created as public: are all its files meant to be readable by anyone?"),
+    ("supabase-policy", "Risky Postgres/RLS construct."),
 ]
+
+_SQLI_KW = re.compile(
+    r"\b(?:select\b[\s\S]*?\bfrom|insert\s+into|update\s+[\w\"`.]+\s+set|delete\s+from|where\s|order\s+by)\b",
+    re.I,
+)
+_ML_TEMPLATE_SQLI = re.compile(r"`([^`]+)`", re.S)
+_ML_PY_FSTRING = re.compile(r"\b(?:[rR][fF]|[fF][rR]|[fF])(\"\"\"|''')([\s\S]*?)\1")
+_ML_UNESCAPED_BRACE = re.compile(r"(?<!\{)\{(?!\{)")
+_ML_CONCAT_SQLI = re.compile(
+    r"(?P<quote>[\"'])[^\"'\n]*\b(?:select\b[^\"'\n]*\bfrom|insert\s+into|update\s+\w+\s+set|delete\s+from|where\s+[\w.]+\s*(?:=|like|in)|order\s+by)\b[^\"'\n]*(?P=quote)"
+    r"(?:\s*(?:\+|\.(?!\w*\())\s*(?:[\"'][^\"'\n]*[\"']))*"
+    r"\s*(?:\+|\.(?!\w*\())\s*(?P<rhs>\$?(?!['\"`])[A-Za-z_][\w.()\[\]]*)",
+    re.I,
+)
+
+
+def multiline_sqli_hits(ext: str, text: str, seen: set[tuple[str, int]]) -> list[tuple[str, int]]:
+    """Detect multi-line SQL interpolation without duplicating single-line RULES hits."""
+    if "\n" not in text:
+        return []
+    newlines = [m.start() for m in re.finditer("\n", text)]
+    out: list[tuple[str, int]] = []
+    emitted: set[tuple[str, int]] = set()
+
+    def add(rid: str, offset: int) -> None:
+        lineno = bisect_left(newlines, offset) + 1
+        key = (rid, lineno)
+        if key not in seen and key not in emitted:
+            emitted.add(key)
+            out.append(key)
+
+    if ext in JS:
+        for m in _ML_TEMPLATE_SQLI.finditer(text):
+            body = m.group(1)
+            if "\n" not in body or not _SQLI_KW.search(body):
+                continue
+            interp = re.search(r"\$\{", body)
+            if interp:
+                add("sqli-template-literal", m.start(1) + interp.start())
+
+    if ext in JS | PHP | PY | RB:
+        for m in _ML_CONCAT_SQLI.finditer(text):
+            if "\n" not in m.group(0):
+                continue
+            add("sqli-concat", m.start("rhs"))
+
+    if ext in PY:
+        for m in _ML_PY_FSTRING.finditer(text):
+            body = m.group(2)
+            if "\n" not in body or not _SQLI_KW.search(body):
+                continue
+            brace = _ML_UNESCAPED_BRACE.search(body)
+            if brace:
+                add("sqli-python-format", m.start(2) + brace.start())
+
+    return out
 
 
 def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per_rule: int) -> dict:
@@ -1102,6 +1158,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     if value not in file_secret_values:
                         file_secret_values.append(value)
 
+        seen_rule_lines: set[tuple[str, int]] = set()
         for rid, cat, exts, rx, note, *rest in RULES:
             eff_ext = ext if not is_env else ".env"
             if exts is not None and eff_ext not in exts:
@@ -1119,7 +1176,11 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 if len(line) > 3000:
                     continue
                 if rx.search(line):
+                    seen_rule_lines.add((rid, lineno))
                     record(rid, rel, lineno, line)
+
+        for rid, lineno in multiline_sqli_hits(ext, text, seen_rule_lines):
+            record(rid, rel, lineno, lines[lineno - 1] if 0 < lineno <= len(lines) else "")
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
             found = must.search(text) if ext in exts else None
@@ -1348,6 +1409,10 @@ def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) ->
     norm = lambda s: re.sub(r"\s*([(),.])\s*", r"\1", " ".join(s.replace('"', "").split())).lower()  # noqa: E731
     name_of = lambda s: norm(s).removeprefix("public.")  # noqa: E731
     security = re.compile(r"\bsecurity\s+(definer|invoker)\b", re.I)
+    policy_rx = re.compile(
+        r"\bsecurity\s+definer\b|\buser_metadata\b|\busing\s*\(\s*true\s*\)|\bwith\s+check\s*\(\s*true\s*\)|\bauth\.role\s*\(\s*\)",
+        re.I,
+    )
     set_path = re.compile(r'\bset\s+"?search_path"?\s*(?:=|to\b|from\s+current\b)', re.I)
     reset_path = re.compile(r'\breset\s+(?:all\b|"?search_path\b)', re.I)
     # Sorted, because a later migration is how an applied one gets fixed.
@@ -1358,6 +1423,12 @@ def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) ->
         newlines = [m.start() for m in re.finditer("\n", text)]
         code, plain = mask_sql(text)
         leads += [("supabase-public-bucket", p, bisect_left(newlines, pos) + 1) for pos in public_bucket_offsets(code, plain)]
+        seen_policy_lines: set[int] = set()
+        for pm in policy_rx.finditer(code):
+            ln = bisect_left(newlines, pm.start()) + 1
+            if ln not in seen_policy_lines:
+                seen_policy_lines.add(ln)
+                leads.append(("supabase-policy", p, ln))
         routines = list(SQL_ROUTINE.finditer(code))
         for m, stop in zip(routines, [n.start() for n in routines[1:]] + [len(code)]):
             # Also stop at the next routine, so files without ';' don't scan quadratically.
