@@ -192,7 +192,7 @@ function inspectPage(expectedWidth) {
   }
 
   // accessibility basics
-  const imgsNoAlt = [...document.querySelectorAll('img:not([alt])')].filter(visible).map((i) => (i.getAttribute('src') || '').slice(0, 80));
+  const imgsNoAlt = [...document.querySelectorAll('img:not([alt]), input[type="image"]:not([alt])')].filter(visible).map((i) => (i.getAttribute('src') || describe(i)).slice(0, 80));
   const interactive = [...document.querySelectorAll('button, a[href], [role="button"], [role="link"], input[type="submit"], input[type="button"]')].filter(visible);
   const unnamed = interactive.filter((el) => !accName(el)).map(describe);
   // names that are only a number or a symbol (icon button whose only text is a badge count)
@@ -206,7 +206,7 @@ function inspectPage(expectedWidth) {
     if (f.labels && f.labels.length && [...f.labels].some((l) => l.textContent.trim())) return false;
     return true;
   }).map((f) => `${describe(f)}${f.name ? `[name=${f.name}]` : ''}${f.placeholder ? ` (placeholder only: "${f.placeholder.slice(0, 30)}")` : ''}`);
-  const clickableDivs = [...document.querySelectorAll('div[onclick], span[onclick]')].filter((e) => !e.getAttribute('role') || e.tabIndex < 0).map(describe);
+  const clickableDivs = [...document.querySelectorAll('div[onclick], span[onclick], li[onclick], td[onclick]')].filter((e) => !e.getAttribute('role') || e.tabIndex < 0).map(describe);
   const ids = {};
   document.querySelectorAll('[id]').forEach((e) => { ids[e.id] = (ids[e.id] || 0) + 1; });
   const dupIds = Object.entries(ids).filter(([, n]) => n > 1).map(([id, n]) => `${id} x${n}`);
@@ -231,6 +231,35 @@ function inspectPage(expectedWidth) {
     ? performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.startsWith('http:')).slice(0, 10)
     : [];
 
+  const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
   return {
     title: document.title,
     url: location.href,
@@ -242,7 +271,7 @@ function inspectPage(expectedWidth) {
     lang: document.documentElement.getAttribute('lang'),
     h1Count: document.querySelectorAll('h1').length,
     docWidth, viewportWidth: vw, overflowOffenders,
-    a11y: { imgsNoAlt, unnamed, unlabeled, clickableDivs, dupIds, smallTargets },
+    a11y: { imgsNoAlt, unnamed, unlabeled, clickableDivs, dupIds, smallTargets, viewportZoomLocked, headingSkips, missingMain, emptyTitle, danglingAriaRefs },
     storage, mixed,
   };
 }
@@ -332,6 +361,35 @@ function inspectContrast() {
       if (issues.length > 15) issues.pop();
     }
   }
+  const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
   return {
     contrastIssues: issues.map((issue) => ({ ...issue, ratio: Number(issue.ratio.toFixed(3)) })),
     contrastUnverifiable: unverifiable,
@@ -346,7 +404,36 @@ function focusBaseline() {
     const cs = getComputedStyle(el);
     const borders = ['Top', 'Right', 'Bottom', 'Left'].map((side) =>
       [cs['border' + side + 'Style'], cs['border' + side + 'Width'], cs['border' + side + 'Color']]);
-    return { outline: [cs.outlineStyle, cs.outlineWidth, cs.outlineColor], shadow: cs.boxShadow,
+    const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
+  return { outline: [cs.outlineStyle, cs.outlineWidth, cs.outlineColor], shadow: cs.boxShadow,
       borders, background: cs.backgroundColor, color: cs.color, textDecoration: cs.textDecorationLine };
   };
   const painted = (color) => color !== 'transparent' && !/^rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(color);
@@ -394,13 +481,100 @@ function focusBaseline() {
     const selector = describe(el);
     if (seen.has(el)) {
       const remaining = [...candidates.keys()].some((candidate) => candidate.isConnected && !visited(candidate));
-      return { end: true, issue: !baselineLimited && remaining ? { selector, type: 'possible-focus-loop' } : null };
+      const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
+  return { end: true, issue: !baselineLimited && remaining ? { selector, type: 'possible-focus-loop' } : null };
     }
     seen.add(el);
     const before = candidates.get(el);
     if (!before) return { unverifiable: true };
-    return { issue: hasIndicator(before, snapshot(el)) ? null : { selector, type: 'no-visible-focus-indicator' } };
+    const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
+  return { issue: hasIndicator(before, snapshot(el)) ? null : { selector, type: 'no-visible-focus-indicator' } };
   };
+  const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
   return { inspect, baselineLimited };
 }
 
@@ -424,7 +598,36 @@ async function probeFocus(page, limit) {
       if (i === limit - 1) focusProbe.status = 'limited';
     }
     if (baselineLimited && focusProbe.status === 'complete') focusProbe.status = 'limited';
-    return { focusIssues, focusProbe };
+    const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
+  return { focusIssues, focusProbe };
   } finally {
     await state.dispose().catch(() => {});
   }
@@ -492,7 +695,8 @@ for (const vpName of viewports) {
       rec.loadMs = Date.now() - t0;
       if (resp && vpName === viewports[0]) {
         const h = resp.headers();
-        const https = url.startsWith('https:');
+        const finalUrl = resp?.url() || url;
+        const https = finalUrl.startsWith('https:');
         rec.securityHeaders = {
           'content-security-policy': h['content-security-policy'] || null,
           'x-frame-options / frame-ancestors': h['x-frame-options'] || (/(^|;)\s*frame-ancestors/i.test(h['content-security-policy'] || '') ? 'via CSP' : null),
@@ -559,7 +763,7 @@ for (const vpName of viewports) {
     await page.close({ runBeforeUnload: false });
   }
   if (vpName === viewports[0]) {
-    const https = baseUrl.startsWith('https:');
+    const https = baseUrl.startsWith('https:') || pages.some((p) => (p.url || '').startsWith('https:'));
     results.cookies = (await context.cookies()).map((c) => ({
       name: c.name, domain: c.domain, httpOnly: c.httpOnly, secure: c.secure, sameSite: c.sameSite,
       sessionLike: SESSIONISH.test(c.name),
@@ -586,6 +790,35 @@ const rows = results.map((r) => {
     network: (r.failedRequests?.length || ownBad.length) ? `FAIL (${r.failedRequests.length} failed, ${ownBad.length} 4xx/5xx)` : 'PASS',
     overflow: r.navigationError ? 'n/a' : (!r.viewportMeta && r.viewport !== 'desktop' ? 'n/a (no viewport meta)' : (r.docWidth > r.viewportWidth + 1 ? `FAIL (${r.docWidth}px > ${r.viewportWidth}px)` : 'PASS')),
   };
+  const viewportEl = document.querySelector('meta[name="viewport"]');
+  const viewportContent = (viewportEl?.getAttribute('content') || '').toLowerCase();
+  const maxScaleMatch = /maximum-scale\s*=\s*([0-9.]+)/.exec(viewportContent);
+  const viewportZoomLocked = /user-scalable\s*=\s*(no|0)\b/.test(viewportContent)
+    || (maxScaleMatch !== null && Number(maxScaleMatch[1]) < 2);
+  const headingSkips = [];
+  let prevHeading = 0;
+  for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const level = Number(h.tagName[1]);
+    if (prevHeading > 0 && level > prevHeading + 1) {
+      headingSkips.push(`h${prevHeading}->h${level} (${describe(h)})`);
+    }
+    prevHeading = level;
+  }
+  const missingMain = !document.querySelector('main, [role="main"]');
+  const emptyTitle = !(document.title || '').trim();
+  const danglingAriaRefs = [];
+  for (const el of document.querySelectorAll('[aria-labelledby], [aria-describedby]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const val = el.getAttribute(attr);
+      if (!val) continue;
+      for (const id of val.trim().split(/\s+/)) {
+        if (id && !document.getElementById(id)) {
+          danglingAriaRefs.push(`${describe(el)}[${attr}="${id}"]`);
+        }
+      }
+    }
+  }
+
   return { r, checks };
 });
 
