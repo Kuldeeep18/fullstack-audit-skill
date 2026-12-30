@@ -12,7 +12,7 @@ Two skills for Claude Code and other AI coding agents. Install one or both.
 
 `fullstack-audit` works with React/Next.js/Vue, SvelteKit/Nuxt/Remix, Node (Express/Nest/Fastify), Python (Django/Flask/FastAPI), PHP (Laravel/WordPress), Ruby on Rails and Supabase/Firebase.
 
-**Contents:** [Quick start](#quick-start) · [Install](#install) · [Update and remove](#update-and-remove) · [Use fullstack-audit](#use-fullstack-audit) · [Use frontend-intelligence](#use-frontend-intelligence) · [Safety rules](#safety-rules-built-in) · [Layout](#layout) · [Test the skill](#test-the-skill) · [Contributing](#contributing-winter-of-code-social-wocs-2026) · [License](#license)
+**Contents:** [Quick start](#quick-start) · [Install](#install) · [Update and remove](#update-and-remove) · [Use fullstack-audit](#use-fullstack-audit) · [GitHub Code Scanning](#github-code-scanning-integration) · [Use frontend-intelligence](#use-frontend-intelligence) · [Safety rules](#safety-rules-built-in) · [Layout](#layout) · [Test the skill](#test-the-skill) · [Contributing](#contributing-winter-of-code-social-wocs-2026) · [License](#license)
 
 ## Quick start
 
@@ -177,6 +177,132 @@ gitignore syntax (no negation or re-inclusion). Recon lists active patterns in
 the report; the separate check for git-tracked environment files still runs.
 Installed copies of these two skills (for example `.claude/skills/fullstack-audit`)
 are always skipped and listed under skipped folders.
+
+### GitHub Code Scanning integration
+
+`recon.py` can also write a [SARIF 2.1.0](https://sarifweb.azurewebsites.net/) report, so its leads can be uploaded to [GitHub Code Scanning](https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning) and reviewed next to your other security alerts. These are still leads, not confirmed findings: each alert message says so, and a lead should be verified (or dismissed as a false positive) before it is treated as a vulnerability.
+
+Generate the report locally with `--sarif`:
+
+```bash
+python fullstack-audit/scripts/recon.py . --sarif recon.sarif --sarif-exclude-tests
+```
+
+`--sarif-exclude-tests` keeps test-fixture hits out of the uploaded report (without it, test fixtures are included at `note` level). Results are capped per rule by `--max-per-rule` (default `30`); if a rule is truncated, the SARIF report carries a tool notification saying how many leads were omitted.
+
+To run it in GitHub Actions, add a workflow such as `.github/workflows/fullstack-audit-recon.yml`:
+
+```yaml
+name: fullstack-audit recon
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run fullstack-audit recon
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/Kuldeeep18/fullstack-audit-skill/main/fullstack-audit/scripts/recon.py -o "$RUNNER_TEMP/recon.py"
+          python "$RUNNER_TEMP/recon.py" . --sarif recon.sarif --sarif-exclude-tests
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && hashFiles('recon.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: recon.sarif
+          category: fullstack-audit-recon
+```
+
+Notes on the workflow:
+
+- The upload step is `github/codeql-action/upload-sarif@v3`. Uploading needs the `security-events: write` permission shown above.
+- `category: fullstack-audit-recon` keeps these results separate from CodeQL or any other SARIF tool in the same repository. Keep the category stable between runs so GitHub can track alerts across commits instead of treating them as new.
+- `recon.py` is standard-library-only Python, so no dependency install step is needed. Downloading it to `$RUNNER_TEMP` also keeps the skill's own pattern definitions out of the scanned tree.
+- Pull requests from forks get a read-only token, so the upload can fail there; the `push` trigger still uploads results for branches in the repository itself.
+
+#### Category and rule IDs
+
+| SARIF field | Value |
+|---|---|
+| Tool driver (`runs[].tool.driver.name`) | `fullstack-audit-recon` (version `1.0.0`) |
+| Upload category (`category:` in the workflow) | `fullstack-audit-recon` |
+| Rule ID (`ruleId`) | The hotspot ID from `recon.py`, for example `xss-react-dangerous`, `sqli-template-literal`, `secret-aws`, `rls-not-enabled` or `env-file-tracked`. Only rules with at least one hit are included in `runs[].tool.driver.rules`. |
+| Rule category (`properties.category`, also in `properties.tags` after `security`) | The hotspot category, for example `XSS / injection`, `SQL / NoSQL injection`, `Hard-coded secret`, `BaaS rules` or a `Frontend: ...` category. |
+| Level and `security-severity` | `error` / `8.0` for hard-coded-secret, secret-exposure, SQL/NoSQL-injection, command-injection, CI-workflow, code-injection, template-injection and BaaS-rule leads; `warning` / `5.0` for most other leads (including XSS leads); `note` / `2.0` for `Frontend: ...` leads and test fixtures. |
+| Fingerprint (`partialFingerprints`) | `fullstackAuditLead/v1`, derived from the rule, file, line and matched text, so GitHub can recognise the same lead on later runs. |
+
+A trimmed, illustrative example of the generated SARIF (one result; the real file also includes the rule metadata for every rule that matched):
+
+```json
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "fullstack-audit-recon",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "xss-react-dangerous",
+              "shortDescription": { "text": "XSS / injection: dangerouslySetInnerHTML" },
+              "properties": {
+                "category": "XSS / injection",
+                "tags": ["security", "XSS / injection"],
+                "security-severity": "5.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "xss-react-dangerous",
+          "level": "warning",
+          "message": {
+            "text": "XSS / injection lead, not a confirmed finding: dangerouslySetInnerHTML - verify the value is sanitized"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "src/Profile.tsx" },
+                "region": { "startLine": 42, "snippet": { "text": "<div dangerouslySetInnerHTML={{ __html: bio }} />" } }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### What the alerts look like
+
+After the workflow runs, alerts appear under **Security → Code scanning** (filter by the `fullstack-audit-recon` tool/category), and new alerts on a pull request are annotated in the PR checks and on the changed lines. Illustrative example:
+
+```text
+Code scanning results / fullstack-audit-recon
+
+  xss-react-dangerous  (XSS / injection)
+  XSS / injection lead, not a confirmed finding: dangerouslySetInnerHTML - verify the value is sanitized
+  src/Profile.tsx:42
+```
+
+Triage each alert like any other recon lead: open the location, confirm whether untrusted data can actually reach it, fix confirmed issues, and dismiss false positives in the Code Scanning UI with a reason so they do not reappear on the next run.
 
 ## Use frontend-intelligence
 
