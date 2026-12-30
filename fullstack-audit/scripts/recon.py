@@ -677,8 +677,11 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 backend.append({"kind": "nuxt/nitro middleware", "route": "/*", "methods": ["*"], "file": rel})
             elif "/server/api/" in f"/{rel}" or "/server/routes/" in f"/{rel}":
                 r = "/" + rel.split("server/", 1)[1].rsplit(".", 1)[0]
-                r = re.sub(r"\.(get|post|put|patch|delete|head|options)$", "", r)
-                backend.append({"kind": "nuxt/nitro server route", "route": re.sub(r"/?index$", "", r) or "/", "methods": ["*"], "file": rel})
+                m = re.search(r"\.(get|post|put|patch|delete|head|options)$", r)
+                methods = [m.group(1).upper()] if m else ["*"]
+                if m:
+                    r = r[:m.start()]
+                backend.append({"kind": "nuxt/nitro server route", "route": re.sub(r"/?index$", "", r) or "/", "methods": methods, "file": rel})
             elif "/supabase/functions/" in f"/{rel}" and stem == "index":
                 fn_part = rel.split("supabase/functions/", 1)[1]
                 fn_segments = fn_part.split("/")
@@ -1572,7 +1575,11 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
         w("| Kind | Method | Route | Location |")
         w("|---|---|---|---|")
         for r in be[:150]:
-            w(f"| {r['kind']} | {','.join(r['methods'])} | `{r['route']}` | `{r['file']}` |")
+            kind = r["kind"].replace("|", "\\|")
+            methods = ",".join(r["methods"]).replace("|", "\\|")
+            route = r["route"].replace("|", "\\|").replace("`", "'")
+            loc = r["file"].replace("|", "\\|").replace("`", "'")
+            w(f"| {kind} | {methods} | `{route}` | `{loc}` |")
         if len(be) > 150:
             w(f"\n... {len(be) - 150} more")
     else:
@@ -1581,10 +1588,14 @@ def render_md(root: Path, stack: dict, inventory: dict, routes: dict, hs: dict, 
         w(f"\n### Server Actions / 'use server' modules ({len(routes['server_actions'])}): each export is a public POST endpoint")
         for a in routes["server_actions"][:50]:
             w(f"- `{a['file']}`: {', '.join(a['exports']) or '(inline)'}")
+        if len(routes["server_actions"]) > 50:
+            w(f"\n... {len(routes['server_actions']) - 50} more")
     if routes["pages"]:
         w(f"\n### Frontend pages ({len(routes['pages'])}): candidates for browser_check --routes")
         for pg in routes["pages"][:60]:
             w(f"- `{pg['route']}` <- `{pg['file']}`")
+        if len(routes["pages"]) > 60:
+            w(f"\n... {len(routes['pages']) - 60} more")
     w("")
 
     if rls:

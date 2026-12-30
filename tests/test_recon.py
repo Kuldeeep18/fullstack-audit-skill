@@ -670,3 +670,44 @@ def test_multiline_sqli_detection_and_no_duplicates(tmp_path):
     assert [h["loc"] for h in hs["hits"]["sqli-python-format"]] == ["query.py:4"]
 
 
+def test_nuxt_nitro_method_suffix_preserved(tmp_path):
+    import json
+
+    root = tmp_path / "app"
+    api_dir = root / "server" / "api"
+    api_dir.mkdir(parents=True)
+    (api_dir / "orders.delete.ts").write_text("export default defineEventHandler(() => ({}));\n", encoding="utf-8")
+    (api_dir / "health.ts").write_text("export default defineEventHandler(() => ({ ok: true }));\n", encoding="utf-8")
+
+    out_json = tmp_path / "recon.json"
+    proc = subprocess.run(
+        [sys.executable, str(RECON), str(root), "--json", str(out_json)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert proc.returncode == 0, proc.stderr
+    data = json.loads(out_json.read_text(encoding="utf-8"))
+    by_route = {r["route"]: r["methods"] for r in data["routes"]["backend"]}
+    assert by_route["/api/orders"] == ["DELETE"]
+    assert by_route["/api/health"] == ["*"]
+
+
+def test_render_md_escapes_pipes_and_reports_truncation(tmp_path):
+    from collections import Counter
+
+    root = tmp_path / "app"
+    root.mkdir()
+    stack = {"technologies": {}, "versions": {}}
+    inventory = {"total": 1, "skipped_seen": set(), "by_dir": Counter({"app": 1})}
+    routes = {
+        "backend": [{"kind": "django path", "methods": ["*"], "route": "^(a|b)/$", "file": "urls.py"}],
+        "server_actions": [{"file": f"actions/a{i}.ts", "exports": ["run"]} for i in range(53)],
+        "pages": [{"route": f"/p{i}", "file": f"pages/p{i}.tsx"} for i in range(64)],
+    }
+    hs = {"hits": {}, "counts": Counter(), "meta": {}}
+    md = recon.render_md(root, stack, inventory, routes, hs, [], [])
+
+    table_rows = [line for line in md.splitlines() if line.startswith("| django path ")]
+    assert len(table_rows) == 1
+    assert r"`^(a\|b)/$`" in table_rows[0]
+    assert "... 3 more" in md
+    assert "... 4 more" in md
