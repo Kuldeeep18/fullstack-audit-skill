@@ -199,7 +199,7 @@ function inspectPage(expectedWidth) {
   const docWidth = document.documentElement.scrollWidth;
   const overflowOffenders = [];
   if (docWidth > vw + 1) {
-    for (const el of document.body.querySelectorAll('*')) {
+    for (const el of document.body?.querySelectorAll('*') ?? []) {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.right <= vw + 1) continue;
       const p = el.parentElement;
@@ -513,13 +513,13 @@ for (const vpName of viewports) {
     page.on('pageerror', (e) => pageErrors.push(redactText(String(e.message || e), headerSecrets).slice(0, 400)));
     page.on('requestfailed', (r) => {
       const err = redactText(r.failure()?.errorText || '', headerSecrets);
-      if (!/ERR_ABORTED/.test(err) || r.resourceType() === 'document') failed.push({ url: redactUrl(r.url()).slice(0, 200), type: r.resourceType(), error: err });
+      if (!/ERR_ABORTED/.test(err) || r.resourceType() === 'document') failed.push({ url: redactText(redactUrl(r.url()), headerSecrets).slice(0, 200), type: r.resourceType(), error: err });
     });
     page.on('response', (r) => {
-      if (r.status() >= 400) badResponses.push({ url: redactUrl(r.url()).slice(0, 200), status: r.status(), type: r.request().resourceType(), sameOrigin: r.url().startsWith(baseOrigin) });
+      if (r.status() >= 400) badResponses.push({ url: redactText(redactUrl(r.url()), headerSecrets).slice(0, 200), status: r.status(), type: r.request().resourceType(), sameOrigin: r.url().startsWith(baseOrigin) });
     });
 
-    const rec = { route, viewport: vpName, url: redactUrl(url) };
+    const rec = { route: redactText(redactUrl(route), headerSecrets), viewport: vpName, url: redactText(redactUrl(url), headerSecrets) };
     const t0 = Date.now();
     try {
       const resp = await page.goto(url, { waitUntil: 'load', timeout });
@@ -543,6 +543,7 @@ for (const vpName of viewports) {
       pageData.url = redactUrl(pageData.url);
       pageData.textSample = redactText(pageData.textSample, headerSecrets);
       if (Array.isArray(pageData.mixed)) pageData.mixed = pageData.mixed.map((m) => redactUrl(m));
+      if (Array.isArray(pageData.imgsNoAlt)) pageData.imgsNoAlt = pageData.imgsNoAlt.map((s) => redactText(redactUrl(s), headerSecrets).slice(0, 80));
       Object.assign(rec, pageData);
     } catch (e) {
       rec.navigationError = redactText(e.message.split('\n')[0], headerSecrets);
