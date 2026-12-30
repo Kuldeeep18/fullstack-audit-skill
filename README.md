@@ -302,6 +302,8 @@ Code scanning results / fullstack-audit-recon
   src/Profile.tsx:42
 ```
 
+Code Scanning is available for public repositories; private repositories need GitHub Advanced Security / Code Security enabled (Settings → Code security).
+
 Triage each alert like any other recon lead: open the location, confirm whether untrusted data can actually reach it, fix confirmed issues, and dismiss false positives in the Code Scanning UI with a reason so they do not reappear on the next run.
 
 ## Use frontend-intelligence
