@@ -20,8 +20,11 @@ def make_skill(tmp_path):
     (skill_dir / "SKILL.md").write_text(
         '---\nname: fullstack-audit\ndescription: "Audits."\n---\n',
         encoding="utf-8",
+        newline="\n",
     )
-    (skill_dir / "scripts" / "recon.py").write_text("print(1)\n", encoding="utf-8")
+    (skill_dir / "scripts" / "recon.py").write_text(
+        "print(1)\n", encoding="utf-8", newline="\n"
+    )
     # Things that must not ship.
     evals = skill_dir / "evals" / "case" / "files" / "app"
     evals.mkdir(parents=True)
