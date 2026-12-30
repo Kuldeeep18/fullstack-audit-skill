@@ -1369,6 +1369,7 @@ RULES = [
     ("ssrf-node", "SSRF", JS, R(r"(?:fetch|axios(?:\.(?:get|post|put|request|head))?|got(?:\.\w+)?|needle|superagent\.\w+|https?\.(?:get|request))\s*\(\s*(?:req\.|request\.|ctx\.request|params\.|body\.|query\.|searchParams|url\s*[,)]|`[^`]*\$\{[^}]*(?:req|url|host|query|params|body))"), "Server-side request to a user-influenced URL."),
     ("ssrf-python", "SSRF", PY, R(r"(?:requests|httpx|session)\.(?:get|post|put|head|request)\(\s*(?:request\.|f[\"']|url\b|params|data\[)|urllib\.request\.urlopen\(|urlopen\("), "Server-side request to a user-influenced URL."),
     ("ssrf-php", "SSRF", PHP, R(r"(?:file_get_contents|fopen|curl_init)\(\s*\$_|CURLOPT_URL\s*,\s*\$(?:_|url|request)"), "Server-side request to a user-influenced URL."),
+    ("browser-ssrf-html", "SSRF", JS | PY, R(r"\bpage\.(?:goto|setContent|set_content)\s*\(\s*(?!\s*(?:\)|(?:'[^'\\]*(?:\\.[^'\\]*)*'|\"[^\"\\]*(?:\\.[^\"\\]*)*\"|`[^`$\\]*(?:\\.[^`$\\]*)*`)\s*(?:,|\))))"), "Headless browser navigation/HTML render with non-literal input: SSRF or HTML injection if user-controlled.", R(r"""(?i)(?:from|require\s*\(|import\s*\(|import\s+)\s*['"]?(?:puppeteer(?:-core)?|playwright(?:\.[\w.]+|-core)?|@playwright/test)['"]?""")),
     # --- Files ---
     ("path-node", "Path traversal", JS, R(r"(?:readFile|readFileSync|createReadStream|sendFile|download|unlink|unlinkSync|writeFile|writeFileSync|rm|rmSync)\s*\([^)]*(?:req\.|request\.|params|query|body|filename|fileName|name\b)"), "File operation with a user-influenced path: containment check?"),
     ("path-join-user", "Path traversal", JS | PY, R(r"(?:path\.(?:join|resolve)|os\.path\.join)\([^)]*(?:req\.|request\.|params|query|body|args\.get|GET\[|filename)"), "Path built from user input."),
@@ -1380,6 +1381,7 @@ RULES = [
     # --- Deserialization / XXE / prototype pollution ---
     ("deserialize", "Insecure deserialization", PY | PHP | JS | RB, R(r"pickle\.loads?\(|yaml\.load\((?![^)]*(?:SafeLoader|safe_load))|yaml\.unsafe_load|\bunserialize\(|node-serialize|jsonpickle\.decode|Marshal\.load"), "Deserializing data: is it attacker-controlled?"),
     ("xxe", "XXE", JS | PY | PHP, R(r"resolve_entities\s*=\s*True|noent\s*:\s*true|LIBXML_NOENT|XMLParser\([^)]*resolve_entities"), "XML parser with external entities enabled."),
+    ("xxe-python-xml", "XXE", PY, R(r"\b(?:(?:xml\.etree\.)?(?:ET|ElementTree)\.(?:fromstring|parse)|(?:xml\.dom\.)?minidom\.parse(?:String)?|(?:xml\.)?sax\.parse(?:String)?|(?:lxml\.)?etree\.(?:fromstring|parse))\s*\("), "Python stdlib xml / lxml parsing without defusedxml: untrusted XML risks XXE/DTD expansion (use defusedxml).", R(r"(?m)^[^#\n]*\b(?:from\s+(?:xml(?:\.[\w.]+)?|lxml(?:\.[\w.]+)?)\s+import|import\s+(?:xml\.\w+|lxml\b))")),
     ("proto-pollution", "Prototype pollution", JS, R(r"__proto__|\b(?:merge|deepMerge|mergeDeep|defaultsDeep|set|setWith|extend)\([^)]*(?:req|request)\.(?:body|query)"), "Deep merge/set with user-controlled keys."),
     # --- AuthN / sessions / crypto ---
     ("jwt-decode", "Auth / JWT", JS | PY, R(r"\bjwt\.decode\(|jwtDecode\(|jwt_decode\("), "jwt.decode does not verify: is it used for an auth decision?"),
@@ -1399,6 +1401,7 @@ RULES = [
     ("wp-nopriv", "Auth (WordPress)", PHP, R(r"wp_ajax_nopriv_|admin_post_nopriv_|['\"]permission_callback['\"]\s*=>\s*['\"]__return_true"), "Unauthenticated WordPress handler: nonce + capability checks?"),
     # --- Access control / mass assignment ---
     ("mass-assignment", "Mass assignment", JS | PY | PHP, R(r"\.(?:create|update|insert|findByIdAndUpdate|findOneAndUpdate|updateOne|updateMany|build|upsert|fill|forceFill)\(\s*(?:\{\s*)?(?:\.\.\.)?(?:req\.body|request\.(?:data|json|POST|form)|\$request->all\(\)|\$_POST)|Object\.assign\(\s*\w+\s*,\s*req\.body|\.\.\.req\.body|\$guarded\s*=\s*\[\s*\]|fields\s*=\s*[\"']__all__[\"']|\*\*request\.(?:data|json|POST|GET|form)"), "Whole request body written to a model: can users set role/owner/price?"),
+    ("django-orm-kwargs", "Access control (lead)", PY, R(r"\.(?:filter|exclude|get)\s*\([^)\n]*\*\*\s*request\.(?:GET|POST|data)\b"), "Django ORM query unpacked directly from request kwargs: callers can filter on sensitive relations (e.g. user__password__startswith). Pass explicit allowlisted fields instead."),
     ("idor-lookup", "Access control (lead)", JS | PY | PHP, R(r"\.(?:findById|findByPk|findUnique|findOne|get|find|findOrFail|first)\(\s*(?:\{\s*(?:where:\s*\{\s*)?id\s*:\s*)?(?:req\.params|req\.query|request\.args|params\.id|\$id\b|pk\s*=\s*pk|id\s*=\s*(?:id|item_id|pk))"), "Object fetched by client-supplied id: is it scoped to the caller?"),
     ("idor-sql-by-id", "Access control (lead)", JS | PY | PHP | RB, R(r"\bwhere\s+(?:\w+\.)?id\s*=\s*(?:\?|\$\d|:\w+|%s)(?![^\"'`]*\b(?:user_id|owner_id|owner|tenant_id|account_id|org_id|organization_id)\b)", I), "Row fetched/changed by id alone: public data, or must it be scoped to the caller?"),
     # --- Rails ---
@@ -1928,6 +1931,8 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     ):
                         seen_rule_lines.add(key)
                         record(rid, rel, lineno, lines[lineno - 1])
+                continue
+            if rid == "xxe-python-xml" and re.search(r"(?m)^[^#\n]*\b(?:import|from)\s+defusedxml\b", text):
                 continue
             for lineno, line in enumerate(run_script_lines(lines) if rid == "gha-script-injection" else lines, 1):
                 if len(line) > 3000:
