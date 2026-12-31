@@ -1563,7 +1563,7 @@ RULES = [
     ("ssti", "Template injection", JS | PY | PHP, R(r"render_template_string\(|Handlebars\.compile\(|ejs\.render\(|pug\.render\(|nunjucks\.renderString\(|Environment\([^)]*\)\.from_string\(|Template\(\s*request|_\.template\("), "Template compiled from a string: is the template user-controlled?"),
     # --- SSRF ---
     ("ssrf-node", "SSRF", JS, R(r"(?:fetch|axios(?:\.(?:get|post|put|request|head))?|got(?:\.\w+)?|needle|superagent\.\w+|https?\.(?:get|request))\s*\(\s*(?:req\.|request\.|ctx\.request|params\.|body\.|query\.|searchParams|url\s*[,)]|`[^`]*\$\{[^}]*(?:req|url|host|query|params|body))"), "Server-side request to a user-influenced URL."),
-    ("ssrf-python", "SSRF", PY, R(r"(?:requests|httpx|session)\.(?:get|post|put|head|request)\(\s*(?:request\.|f[\"']|url\b|params|data\[)|urllib\.request\.urlopen\(|urlopen\("), "Server-side request to a user-influenced URL."),
+    ("ssrf-python", "SSRF", PY, R(r"(?:requests|httpx|session)\.(?:get|post|put|head|request)\(\s*(?:request\.|f[\"']|\w*[Uu]rl\w*\b|params|data\[)|urllib\.request\.urlopen\(|urlopen\("), "Server-side request to a user-influenced URL."),
     ("ssrf-php", "SSRF", PHP, R(r"(?:file_get_contents|fopen|curl_init)\(\s*\$_|CURLOPT_URL\s*,\s*\$(?:_|url|request)"), "Server-side request to a user-influenced URL."),
     ("browser-ssrf-html", "SSRF", JS | PY, R(r"\bpage\.(?:goto|setContent|set_content)\s*\(\s*(?!\s*(?:\)|(?:'[^'\\]*(?:\\.[^'\\]*)*'|\"[^\"\\]*(?:\\.[^\"\\]*)*\"|`[^`$\\]*(?:\\.[^`$\\]*)*`)\s*(?:,|\))))"), "Headless browser navigation/HTML render with non-literal input: SSRF or HTML injection if user-controlled.", R(r"""(?i)(?:from|require\s*\(|import\s*\(|import\s+)\s*['"]?(?:puppeteer(?:-core)?|playwright(?:\.[\w.]+|-core)?|@playwright/test)['"]?""")),
     # --- Files ---
@@ -2074,6 +2074,180 @@ def multiline_sqli_hits(ext: str, text: str, seen: set[tuple[str, int]]) -> list
     return out
 
 
+
+# Comment styles per extension: (line-comment markers, /* */ blocks, <!-- --> blocks).
+# SQL files are deliberately absent: SQL text is handled by the SQL scanners,
+# and masking here would also hide the prompt-injection / secret leads that
+# must keep scanning comments (those rules run on the raw text below).
+_COMMENT_STYLES: dict[str, tuple[tuple[str, ...], bool, bool]] = {}
+for _ext in JS | CS | {".go", ".java", ".kt", ".scss", ".less"}:
+    _COMMENT_STYLES[_ext] = (("//",), True, _ext in {".vue", ".svelte", ".astro"})
+for _ext in PY | RB:
+    _COMMENT_STYLES[_ext] = (("#",), False, False)
+for _ext in PHP:
+    _COMMENT_STYLES[_ext] = (("//", "#"), True, False)
+for _ext in RAZOR:
+    _COMMENT_STYLES[_ext] = (("//",), True, True)
+for _ext in MARKUP:
+    _COMMENT_STYLES.setdefault(_ext, ((), False, True))
+for _ext in {".css"}:
+    _COMMENT_STYLES[_ext] = ((), True, False)
+for _ext in {".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".properties"}:
+    _COMMENT_STYLES[_ext] = (("#",), False, False)
+_COMMENT_STYLES[".tf"] = (("#", "//"), True, False)
+del _ext
+
+
+def _mask_comments(text: str, ext: str) -> str:
+    """Blank comments for ``ext`` while preserving offsets, line numbers and strings.
+
+    Comment characters become spaces (newlines are kept), so a hit found in the
+    masked text maps to the same line in the original. String literals are
+    copied verbatim, so ``"https://x"`` or ``"#tag"`` never starts a comment.
+    Extensions without a known comment style (including ``.sql``) are returned
+    unchanged.
+    """
+    style = _COMMENT_STYLES.get(ext)
+    if style is None or not text:
+        return text
+    line_markers, block, html_block = style
+    out = list(text)
+    i, n = 0, len(text)
+    # Previous significant (non-space) character, for JS regex-literal guesses.
+    prev = ""
+    while i < n:
+        ch = text[i]
+        # Ruby =begin/=end block comments must start in column 0.
+        if ext in RB and (i == 0 or text[i - 1] == "\n") and text.startswith("=begin", i):
+            end = text.find("\n=end", i)
+            stop = n if end == -1 else end + len("\n=end")
+            for j in range(i, stop):
+                if text[j] != "\n":
+                    out[j] = " "
+            i = stop
+            continue
+        if html_block and text.startswith("<!--", i):
+            end = text.find("-->", i + 4)
+            stop = n if end == -1 else end + 3
+            for j in range(i, stop):
+                if text[j] != "\n":
+                    out[j] = " "
+            i = stop
+            continue
+        if block and text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            stop = n if end == -1 else end + 2
+            for j in range(i, stop):
+                if text[j] != "\n":
+                    out[j] = " "
+            i = stop
+            continue
+        marker = next((m for m in line_markers if text.startswith(m, i)), None)
+        if marker is not None:
+            # A '#' glued to a word in YAML/TOML (``key: value#x``) or a JS
+            # private field (``#count``) is not a comment. PHP/Ruby/Python
+            # treat any bare '#' outside a string as a comment start.
+            if marker == "#" and ext not in PY | RB | PHP and i > 0 and not text[i - 1].isspace():
+                pass
+            else:
+                while i < n and text[i] != "\n":
+                    out[i] = " "
+                    i += 1
+                continue
+        if ch in "\"'`":
+            # Python triple-quoted strings (docstrings) may span lines.
+            if ext in PY and ch in "\"'" and text.startswith(ch * 3, i):
+                end = text.find(ch * 3, i + 3)
+                i = n if end == -1 else end + 3
+                prev = ch
+                continue
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == ch:
+                    j += 1
+                    break
+                if text[j] == "\n" and ch != "`":
+                    break  # unterminated string: resume at the newline
+                j += 1
+            i = j
+            prev = ch
+            continue
+        if ch == "/" and block and prev in ("", "(", ",", "=", ":", "[", "!", "&", "|", "?", "{", ";", "+", "-", "*", "%", "<", ">", "^", "~"):
+            # Likely a JS/PHP regex literal: copy it so a ``//`` or ``/*``
+            # inside the pattern is not mistaken for a comment.
+            j, in_class = i + 1, False
+            while j < n and text[j] != "\n":
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == "[":
+                    in_class = True
+                elif text[j] == "]":
+                    in_class = False
+                elif text[j] == "/" and not in_class:
+                    j += 1
+                    break
+                j += 1
+            else:
+                j = i + 1  # no closing slash on this line: plain division
+            if j > i + 1:
+                i = j
+                prev = "/"
+                continue
+        if not ch.isspace():
+            prev = ch
+        elif ch == "\n":
+            prev = "\n"
+        i += 1
+    return "".join(out)
+
+
+# Sink families whose call/statement may be split across lines by a formatter
+# (Prettier/Black): matched against the whole comment-masked text as well as
+# line by line, de-duplicated against the single-line hits.
+_MULTILINE_RULE_PREFIXES = ("path-", "ssrf-")
+_MULTILINE_RULES = {"open-redirect", "mass-assignment", "cors-permissive", "xss-react-dangerous"}
+
+
+def _is_multiline_rule(rid: str) -> bool:
+    return rid in _MULTILINE_RULES or rid.startswith(_MULTILINE_RULE_PREFIXES)
+
+
+def _multiline_rule_hits(rid: str, rx, masked_text: str, seen: set[tuple[str, int]]) -> list[int]:
+    """Start lines of multi-line matches for one sink rule, without duplicates.
+
+    A match is kept only when it actually spans lines, stays within a short
+    statement-sized window, and does not cross a blank line or a statement
+    terminator -- so an unrelated user-input token in a later statement cannot
+    complete a sink call from an earlier one.
+    """
+    if "\n" not in masked_text:
+        return []
+    newlines = [m.start() for m in re.finditer("\n", masked_text)]
+    out: list[int] = []
+    emitted_spans: list[tuple[int, int]] = []
+    for m in rx.finditer(masked_text):
+        body = m.group(0)
+        if "\n" not in body or len(body) > 1000 or body.count("\n") > 11:
+            continue
+        if re.search(r"\n\s*\n", body):
+            continue
+        if rid not in ("cors-permissive", "xss-react-dangerous") and re.search(r";\s*\n", body):
+            continue
+        start_line = bisect_left(newlines, m.start()) + 1
+        end_line = bisect_left(newlines, m.end()) + 1
+        if any((rid, ln) in seen for ln in range(start_line, end_line + 1)):
+            continue  # the single-line pass already reported this statement
+        if any(m.start() < stop and start < m.end() for start, stop in emitted_spans):
+            continue
+        emitted_spans.append((m.start(), m.end()))
+        out.append(start_line)
+    return out
+
+
 IAC_RULES = [
     ("gha-unpinned-action-write", "CI workflow", "Write-enabled workflow uses a third-party action that is not pinned to a 40-character commit SHA."),
     ("dockerfile-risky", "Container", "Dockerfile runs as root, uses chmod 777, fetches a remote ADD, or pipes curl/wget into a shell."),
@@ -2263,6 +2437,13 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         is_real_env = is_env and not is_env_tpl
         is_test = bool(TEST_PATH.search(rel))
         lines = text.splitlines()
+        # Non-SQL RULES scan comment-masked text (same line numbers); the
+        # prompt-injection rule and SECRET_RULES below keep scanning raw text.
+        masked_text = _mask_comments(text, ext)
+        masked_lines = masked_text.splitlines()
+        if len(masked_lines) != len(lines):
+            masked_lines = lines
+            masked_text = text
         file_secret_values.clear()
         for rid, rx, _note in SECRET_RULES:
             for line in lines:
@@ -2337,6 +2518,8 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     r"@(?:media|container|supports)\b[^{};]*\)",
                     lambda m: re.sub(r"[^\r\n]", " ", m.group()), text, flags=re.I,
                 ).splitlines()
+            elif rid != "prompt-injection":
+                scan_lines = masked_lines
             for lineno, line in enumerate(scan_lines, 1):
                 if len(line) > 3000:
                     continue
@@ -2347,8 +2530,13 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 if matched:
                     seen_rule_lines.add((rid, lineno))
                     record(rid, rel, lineno, lines[lineno - 1])
+            if _is_multiline_rule(rid):
+                for lineno in _multiline_rule_hits(rid, rx, masked_text, seen_rule_lines):
+                    if lineno <= len(lines) and len(lines[lineno - 1]) <= 3000:
+                        seen_rule_lines.add((rid, lineno))
+                        record(rid, rel, lineno, lines[lineno - 1])
 
-        for rid, lineno in multiline_sqli_hits(ext, text, seen_rule_lines):
+        for rid, lineno in multiline_sqli_hits(ext, masked_text, seen_rule_lines):
             record(rid, rel, lineno, lines[lineno - 1] if 0 < lineno <= len(lines) else "")
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
