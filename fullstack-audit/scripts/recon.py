@@ -1635,6 +1635,175 @@ SQL_LEAD_RULES = [
     ("supabase-policy", "Risky Postgres/RLS construct."),
 ]
 
+NEXTJS_LEAD_RULES = [
+    (
+        "nextjs-server-action-no-auth",
+        "Auth / access control",
+        "Server Action ('use server') performs a state mutation without an obvious auth/session check inside the action.",
+    ),
+    (
+        "nextjs-rsc-unprojected-prisma",
+        "Data exposure",
+        "Unprojected Prisma find* record (no select/omit) passed directly into a JSX component prop — may serialize sensitive fields into HTML.",
+    ),
+    (
+        "nextjs-personalized-shared-cache",
+        "Caching",
+        "Route/module reads cookies()/headers()/auth session while also using shared caching (unstable_cache, 'use cache', revalidate, or Cache-Control: public).",
+    ),
+    (
+        "nextjs-cve-2025-29927",
+        "Vulnerable dependency",
+        "Next.js version may be vulnerable to CVE-2025-29927 (x-middleware-subrequest auth bypass); upgrade to >=15.2.3, >=14.2.25, >=13.5.9, or >=12.3.5.",
+    ),
+]
+
+_USE_SERVER_DIRECTIVE = re.compile(r"""(?m)^\s*['"]use server['"]\s*;?""")
+_USE_CLIENT_DIRECTIVE = re.compile(r"""(?m)^\s*['"]use client['"]\s*;?""")
+_JS_FUNC_DECL = re.compile(r"""(?m)^[ \t]*(?:export\s+)?(?:default\s+)?async\s+function\s+([A-Za-z_$][\w$]*)\s*\(""")
+_SERVER_ACTION_MUTATION = re.compile(
+    r"""(?:\.\s*(?:create|createMany|update|updateMany|upsert|delete|deleteMany|insert|save)\s*\(|\$executeRaw\b)"""
+)
+_SERVER_ACTION_AUTH_GUARD = re.compile(
+    r"""\b(?:getSession|getServerSession|currentUser|auth|getUser|requireAuth|requireSession|requireUser|verifySession|checkAuth)\s*\(|\bsession\??\.user\b"""
+)
+_PRISMA_FIND = re.compile(
+    r"""\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*await\s+[\w$.]*prisma\s*\.\s*\w+\s*\.\s*find(?:Unique|UniqueOrThrow|First|FirstOrThrow|Many)\s*\(([\s\S]*?)\)\s*;?"""
+)
+_PRISMA_PROJECTION = re.compile(r"""\b(?:select|omit)\s*:""")
+_PERSONALIZED_CONTEXT = re.compile(
+    r"""\b(?:cookies|headers|getSession|getServerSession|currentUser|auth)\s*\(\s*\)"""
+)
+_SHARED_CACHE_PATTERNS = [
+    re.compile(r"""\bunstable_cache\s*\("""),
+    re.compile(r"""['"]use cache['"]"""),
+    re.compile(r"""\bexport\s+const\s+revalidate\s*=\s*(?!0\b)\d+"""),
+    re.compile(r"""Cache-Control['"]?\s*[:=,]\s*['"][^'"]*\bpublic\b""", re.I),
+]
+_NEXT_SEMVER = re.compile(r"""^\s*(?:[~^=<>]+\s*)?(\d+)\.(\d+)\.(\d+)""")
+_NEXT_JSON_LINE = re.compile(r""""next"\s*:\s*"([^"]+)\"""")
+
+
+def _extract_brace_body(text: str, start: int) -> str:
+    """Return the balanced {...} block starting at or after ``start``."""
+    brace = text.find("{", start)
+    if brace == -1:
+        return ""
+    depth = 0
+    for idx in range(brace, len(text)):
+        ch = text[idx]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[brace : idx + 1]
+    return text[brace:]
+
+
+def _is_nextjs_cve_2025_29927_vulnerable(spec: str) -> bool:
+    """Check whether a package.json Next.js version spec falls in a CVE-2025-29927 range."""
+    if not isinstance(spec, str):
+        return False
+    lowered = spec.strip().lower()
+    if not lowered or any(tag in lowered for tag in ("latest", "canary", "workspace:", "file:", "http")):
+        return False
+    m = _NEXT_SEMVER.match(lowered)
+    if not m:
+        return False
+    version = tuple(int(part) for part in m.groups())
+    major = version[0]
+    if major == 11:
+        return version >= (11, 1, 4)
+    if major == 12:
+        return version < (12, 3, 5)
+    if major == 13:
+        return version < (13, 5, 9)
+    if major == 14:
+        return version < (14, 2, 25)
+    if major == 15:
+        return version < (15, 2, 3)
+    return False
+
+
+def nextjs_hotspot_leads(root: Path, files: list[Path], texts: dict[Path, str]) -> list[tuple[str, Path, int]]:
+    """Emit Next.js App Router/RSC/middleware hotspot leads for manual triage."""
+    out: list[tuple[str, Path, int]] = []
+    seen: set[tuple[str, Path, int]] = set()
+
+    def add(rid: str, p: Path, lineno: int) -> None:
+        key = (rid, p, lineno)
+        if key not in seen:
+            seen.add(key)
+            out.append((rid, p, lineno))
+
+    for p in files:
+        text = texts.get(p, "")
+        if not text or looks_minified(text):
+            continue
+        ext = p.suffix.lower()
+
+        if p.name == "package.json":
+            try:
+                pkg = json.loads(text)
+            except (json.JSONDecodeError, ValueError):
+                continue
+            if not isinstance(pkg, dict):
+                continue
+            next_spec = None
+            for section in ("dependencies", "devDependencies"):
+                deps = pkg.get(section)
+                if isinstance(deps, dict) and isinstance(deps.get("next"), str):
+                    next_spec = deps["next"]
+                    break
+            if next_spec and _is_nextjs_cve_2025_29927_vulnerable(next_spec):
+                lineno = 1
+                for idx, line in enumerate(text.splitlines(), 1):
+                    if _NEXT_JSON_LINE.search(line):
+                        lineno = idx
+                        break
+                add("nextjs-cve-2025-29927", p, lineno)
+            continue
+
+        if ext not in {".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs"}:
+            continue
+
+        # 1. Unguarded 'use server' mutations
+        file_level_server = bool(_USE_SERVER_DIRECTIVE.search(text[:200]))
+        for fn in _JS_FUNC_DECL.finditer(text):
+            body = _extract_brace_body(text, fn.end())
+            if not body:
+                continue
+            fn_level_server = bool(_USE_SERVER_DIRECTIVE.search(body[:160]))
+            if not (file_level_server or fn_level_server):
+                continue
+            if _SERVER_ACTION_MUTATION.search(body) and not _SERVER_ACTION_AUTH_GUARD.search(body):
+                lineno = text[: fn.start()].count("\n") + 1
+                add("nextjs-server-action-no-auth", p, lineno)
+
+        # 2. Unprojected Prisma find* passed directly into JSX props (Server Components)
+        if ext in {".tsx", ".jsx"} and not _USE_CLIENT_DIRECTIVE.search(text[:200]):
+            for pm in _PRISMA_FIND.finditer(text):
+                var_name = pm.group(1)
+                args_text = pm.group(2)
+                if _PRISMA_PROJECTION.search(args_text):
+                    continue
+                prop_rx = re.compile(rf"""<\w+[\s\S]{{0,240}}?\b\w+\s*=\s*\{{\s*{re.escape(var_name)}\s*\}}""")
+                if prop_rx.search(text[pm.end() :]):
+                    lineno = text[: pm.start()].count("\n") + 1
+                    add("nextjs-rsc-unprojected-prisma", p, lineno)
+
+        # 3. Personalized request context paired with shared caching
+        if _PERSONALIZED_CONTEXT.search(text):
+            for cache_rx in _SHARED_CACHE_PATTERNS:
+                cm = cache_rx.search(text)
+                if cm:
+                    lineno = text[: cm.start()].count("\n") + 1
+                    add("nextjs-personalized-shared-cache", p, lineno)
+                    break
+
+    return out
+
 _SQLI_KW = re.compile(
     r"\b(?:select\b[\s\S]*?\bfrom|insert\s+into|update\s+[\w\"`.]+\s+set|delete\s+from|where\s|order\s+by)\b",
     re.I,
@@ -1853,6 +2022,8 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         meta[rid] = ("Hard-coded secret", note)
     for rid, note in SQL_LEAD_RULES:
         meta[rid] = ("BaaS rules", note)
+    for rid, cat, note in NEXTJS_LEAD_RULES:
+        meta[rid] = (cat, note)
     for rid, cat, note in IAC_RULES:
         meta[rid] = (cat, note)
 
@@ -2007,6 +2178,10 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
 
     split: dict[Path, list[str]] = {}
     for rid, p, lineno in supabase_sql_leads(root, files, texts):
+        if p not in split:
+            split[p] = texts[p].split("\n")
+        record(rid, p.relative_to(root).as_posix(), lineno, split[p][lineno - 1])
+    for rid, p, lineno in nextjs_hotspot_leads(root, files, texts):
         if p not in split:
             split[p] = texts[p].split("\n")
         record(rid, p.relative_to(root).as_posix(), lineno, split[p][lineno - 1])

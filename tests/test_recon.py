@@ -632,6 +632,23 @@ def test_nextjs_ai_races_eval_fixture_recon(tmp_path):
     assert [h["loc"] for h in hits["race-coupon-redeem-toctou"]["hits"]] == [
         "src/lib/promo.ts:10"
     ]
+    assert [h["loc"] for h in hits["nextjs-server-action-no-auth"]["hits"]] == [
+        "src/app/actions/billing.ts:5"
+    ]
+    assert [h["loc"] for h in hits["nextjs-rsc-unprojected-prisma"]["hits"]] == [
+        "src/app/dashboard/page.tsx:7"
+    ]
+    assert [h["loc"] for h in hits["nextjs-cve-2025-29927"]["hits"]] == [
+        "package.json:8"
+    ]
+    for rid in (
+        "nextjs-server-action-no-auth",
+        "nextjs-rsc-unprojected-prisma",
+        "nextjs-personalized-shared-cache",
+        "nextjs-cve-2025-29927",
+    ):
+        locs = [h["loc"] for h in hits.get(rid, {}).get("hits", [])]
+        assert not any("safe-billing.ts" in loc or "SafeAiPreview.tsx" in loc for loc in locs), (rid, locs)
     assert "public-env-secret" not in hits
 
 
@@ -711,3 +728,85 @@ def test_render_md_escapes_pipes_and_reports_truncation(tmp_path):
     assert r"`^(a\|b)/$`" in table_rows[0]
     assert "... 3 more" in md
     assert "... 4 more" in md
+
+
+def test_nextjs_hotspot_leads_positive_and_safe_controls(tmp_path):
+    app = tmp_path / "nextapp"
+    (app / "src" / "app" / "actions").mkdir(parents=True)
+    (app / "src" / "app" / "profile").mkdir(parents=True)
+    (app / "src" / "app" / "api" / "me").mkdir(parents=True)
+    (app / "src" / "app" / "api" / "safe-me").mkdir(parents=True)
+
+    # Server Action with auth check must NOT trigger; inline 'use server' without auth MUST trigger.
+    (app / "src" / "app" / "actions" / "mixed.ts").write_text(
+        "export async function safeDelete(id: string) {\n"
+        "  'use server';\n"
+        "  const session = await getSession();\n"
+        "  if (!session?.user) throw new Error('unauthorized');\n"
+        "  return prisma.item.delete({ where: { id } });\n"
+        "}\n"
+        "export async function unsafeUpdate(id: string, name: string) {\n"
+        "  'use server';\n"
+        "  return prisma.item.update({ where: { id }, data: { name } });\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+    # Projected Prisma query (select:) must NOT trigger; unprojected findFirst passed to JSX MUST trigger.
+    (app / "src" / "app" / "profile" / "safe.tsx").write_text(
+        "export default async function SafeProfile() {\n"
+        "  const user = await prisma.user.findUnique({ where: { id: '1' }, select: { id: true, name: true } });\n"
+        "  return <ProfileCard user={user} />;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (app / "src" / "app" / "profile" / "bad.tsx").write_text(
+        "export default async function BadProfile() {\n"
+        "  const user = await prisma.user.findFirst({ where: { id: '1' } });\n"
+        "  return <ProfileCard user={user} />;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+    # Personalized caching: cookies() + Cache-Control: public MUST trigger; revalidate = 0 MUST NOT.
+    (app / "src" / "app" / "api" / "me" / "route.ts").write_text(
+        "import { cookies } from 'next/headers';\n"
+        "export async function GET() {\n"
+        "  const token = cookies().get('sid');\n"
+        "  return new Response(token?.value ?? '', { headers: { 'Cache-Control': 'public, max-age=60' } });\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (app / "src" / "app" / "api" / "safe-me" / "route.ts").write_text(
+        "import { cookies } from 'next/headers';\n"
+        "export const revalidate = 0;\n"
+        "export async function GET() {\n"
+        "  const token = cookies().get('sid');\n"
+        "  return new Response(token?.value ?? '', { headers: { 'Cache-Control': 'private, no-store' } });\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+    # Patched Next.js version must NOT trigger CVE-2025-29927.
+    (app / "package.json").write_text(
+        '{"name":"safe-next","dependencies":{"next":"15.2.3"}}\n',
+        encoding="utf-8",
+    )
+
+    _, data = run_recon(app, tmp_path)
+    hits = data["hotspots"]
+    assert [h["loc"] for h in hits["nextjs-server-action-no-auth"]["hits"]] == [
+        "src/app/actions/mixed.ts:7"
+    ]
+    assert [h["loc"] for h in hits["nextjs-rsc-unprojected-prisma"]["hits"]] == [
+        "src/app/profile/bad.tsx:2"
+    ]
+    assert [h["loc"] for h in hits["nextjs-personalized-shared-cache"]["hits"]] == [
+        "src/app/api/me/route.ts:4"
+    ]
+    assert "nextjs-cve-2025-29927" not in hits
+
+    for bad in ("11.1.4", "12.3.4", "13.5.8", "14.2.24", "15.2.2", "^14.1.0"):
+        assert recon._is_nextjs_cve_2025_29927_vulnerable(bad) is True, bad
+    for good in ("11.1.3", "12.3.5", "13.5.9", "14.2.25", "15.2.3", "16.0.0", "latest", "canary"):
+        assert recon._is_nextjs_cve_2025_29927_vulnerable(good) is False, good
