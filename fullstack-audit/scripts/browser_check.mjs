@@ -25,13 +25,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SENSITIVE_PARAM_RX = /(?:token|key|secret|code|auth)/i;
+const SENSITIVE_PARAM_RX = /(?:token|key|secret|code|auth|jwt|session|passw(?:or)?d|pwd|signature|credential)|^(?:sid|sig)$|[_-](?:sid|sig)$/i;
 
 export function redactUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
   try {
     const parsed = new URL(rawUrl);
     let changed = false;
+    // Embedded credentials (https://user:secret@host/) never belong in a report.
+    if (parsed.username) { parsed.username = 'REDACTED'; changed = true; }
+    if (parsed.password) { parsed.password = 'REDACTED'; changed = true; }
     for (const [k] of parsed.searchParams) {
       if (SENSITIVE_PARAM_RX.test(k)) {
         parsed.searchParams.set(k, 'REDACTED');
@@ -58,6 +61,23 @@ export function extractHeaderSecrets(headerArgs) {
     }
   }
   return [...secrets].sort((a, b) => b.length - a.length);
+}
+
+// Merge --header values over a request's headers. Names are compared
+// case-insensitively because Playwright reports request headers in lowercase.
+export function withHeaders(requestHeaders, extra) {
+  const merged = { ...requestHeaders };
+  for (const [name, value] of Object.entries(extra)) merged[name.toLowerCase()] = value;
+  return merged;
+}
+
+// Turn a "Cookie: a=1; b=2" header value into Playwright cookies bound to one origin.
+export function parseCookieHeader(value, origin) {
+  return String(value).split(';').map((pair) => pair.trim()).filter(Boolean).flatMap((pair) => {
+    const eq = pair.indexOf('=');
+    if (eq < 1) return [];
+    return [{ name: pair.slice(0, eq).trim(), value: pair.slice(eq + 1).trim(), url: origin }];
+  });
 }
 
 export function redactText(text, extraSecrets = []) {
@@ -461,8 +481,25 @@ for (const vpName of viewports) {
     ...VIEWPORTS[vpName],
     ignoreHTTPSErrors: false,
     ...(storageState ? { storageState } : {}),
-    ...(Object.keys(extraHTTPHeaders).length ? { extraHTTPHeaders } : {}),
   });
+  // --header values (Authorization, Cookie, ...) go only to requests for baseOrigin,
+  // never to cross-origin CDN, analytics or third-party hosts the page loads.
+  // A Cookie header is sent as cookies scoped to baseOrigin (Chromium ignores a Cookie
+  // override on an intercepted request); every other header is added by a route handler.
+  const scopedHeaders = Object.fromEntries(Object.entries(extraHTTPHeaders).filter(([name]) => name.toLowerCase() !== 'cookie'));
+  const cookies = Object.entries(extraHTTPHeaders)
+    .filter(([name]) => name.toLowerCase() === 'cookie')
+    .flatMap(([, value]) => parseCookieHeader(value, baseOrigin));
+  if (cookies.length) await context.addCookies(cookies);
+  if (Object.keys(scopedHeaders).length) {
+    await context.route('**/*', (route) => {
+      const request = route.request();
+      let sameOrigin = false;
+      try { sameOrigin = new URL(request.url()).origin === baseOrigin; } catch { /* non-URL request */ }
+      if (!sameOrigin) return route.continue();
+      return route.continue({ headers: withHeaders(request.headers(), scopedHeaders) });
+    });
+  }
   for (const route of routes) {
     const url = new URL(route, baseUrl + '/').toString();
     const page = await context.newPage();

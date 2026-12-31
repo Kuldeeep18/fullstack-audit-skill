@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { extractHeaderSecrets, redactText, redactUrl } from '../fullstack-audit/scripts/browser_check.mjs';
+import { extractHeaderSecrets, redactText, redactUrl, withHeaders, parseCookieHeader } from '../fullstack-audit/scripts/browser_check.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const script = path.join(root, 'fullstack-audit/scripts/browser_check.mjs');
@@ -313,4 +313,96 @@ test('redactText masks --header secrets, bearer tokens, and URL tokens', () => {
   assert.ok(!masked.includes('abc12345'));
   assert.match(masked, /\[REDACTED\]/);
   assert.match(masked, /access_token=REDACTED/);
+});
+
+test('redactUrl scrubs embedded credentials and extra sensitive query parameters', () => {
+  const input = 'https://bob:hunter2@example.invalid/p?jwt=a.b.c&session=s1&sid=s2&password=p1&passwd=p2&pwd=p3&sig=g1&signature=g2&credential=c1&user_sid=s3&page=2&inside=ok&side=ok';
+  const redacted = redactUrl(input);
+  for (const leaked of ['bob', 'hunter2', 'a.b.c', 's1', 's2', 's3', 'p1', 'p2', 'p3', 'g1', 'g2', 'c1']) {
+    assert.ok(!redacted.includes(leaked), `${leaked} leaked: ${redacted}`);
+  }
+  for (const name of ['jwt', 'session', 'sid', 'password', 'passwd', 'pwd', 'sig', 'signature', 'credential', 'user_sid']) {
+    assert.match(redacted, new RegExp(`[?&]${name}=REDACTED`));
+  }
+  assert.match(redacted, /\/\/REDACTED:REDACTED@example\.invalid/);
+  // Names that merely contain "sid" or "sig" as part of a word stay readable.
+  assert.ok(redacted.includes('page=2') && redacted.includes('inside=ok') && redacted.includes('side=ok'));
+  // A user name with no password is still userinfo.
+  assert.ok(!redactUrl('https://tok3n@example.invalid/').includes('tok3n'));
+  // Plain URLs are returned unchanged.
+  assert.equal(redactUrl('https://example.invalid/a?b=1'), 'https://example.invalid/a?b=1');
+});
+
+test('redactText scrubs URL userinfo inside log lines', () => {
+  const masked = redactText('GET https://bob:hunter2@example.invalid/x?jwt=abc.def failed');
+  assert.ok(!masked.includes('hunter2') && !masked.includes('abc.def'));
+});
+
+test('withHeaders merges --header values case-insensitively over request headers', () => {
+  const merged = withHeaders({ accept: '*/*', authorization: 'old' }, { Authorization: 'Bearer new', 'X-Test': '1' });
+  assert.deepEqual(merged, { accept: '*/*', authorization: 'Bearer new', 'x-test': '1' });
+});
+
+test('parseCookieHeader splits a Cookie header into cookies bound to one origin', () => {
+  assert.deepEqual(parseCookieHeader('a=1; b=x=y;; broken; =no', 'http://127.0.0.1:3000'), [
+    { name: 'a', value: '1', url: 'http://127.0.0.1:3000' },
+    { name: 'b', value: 'x=y', url: 'http://127.0.0.1:3000' },
+  ]);
+});
+
+test('--header values reach baseOrigin but not cross-origin hosts', { timeout: 90000 }, async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'browser-check-header-'));
+  const seen = { base: [], other: [] };
+  const record = (key) => (req, res) => {
+    const route = new URL(req.url, 'http://localhost').pathname;
+    seen[key].push({ route, authorization: req.headers.authorization, cookie: req.headers.cookie, xTest: req.headers['x-test'] });
+    if (route === '/pixel.svg') {
+      res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Access-Control-Allow-Origin': '*' });
+      res.end('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="12" height="12"/></svg>');
+    } else if (route === '/favicon.ico') {
+      res.writeHead(204).end();
+    } else {
+      res.writeHead(200, { 'Content-Type': 'text/html' });
+      res.end(html('Header fixture', `<h1>Header fixture</h1><img alt="same origin" src="/pixel.svg"><img alt="cross origin" src="http://localhost:${other.address().port}/pixel.svg">`));
+    }
+  };
+  // The cross-origin host is reached as localhost, not 127.0.0.1: cookies ignore ports, so only a
+  // different host name is a truly separate origin for both headers and cookies.
+  const base = http.createServer(record('base'));
+  const other = http.createServer(record('other'));
+  try {
+    other.listen(0, '127.0.0.1');
+    await once(other, 'listening');
+    base.listen(0, '127.0.0.1');
+    await once(base, 'listening');
+    const baseUrl = `http://127.0.0.1:${base.address().port}`;
+    const run = await runCli([baseUrl, '--routes', '/', '--viewports', 'desktop', '--out', out,
+      '--header', 'Authorization: Bearer synthetic-hdr-token-777', '--header', 'Cookie: sid=synthetic-cookie-555', '--header', 'X-Test: 1']);
+    const missingDependency = run.code === 3 && /Playwright not found/.test(run.stderr);
+    const missingBrowser = run.code === 4 && /Could not launch Chromium:.*Executable doesn't exist/.test(run.stderr);
+    if ((missingDependency || missingBrowser) && process.env.REQUIRE_CHROMIUM !== '1') {
+      t.skip(missingDependency ? 'Playwright is not installed' : 'Chromium is not installed');
+      return;
+    }
+    assert.equal(run.code, 0, run.stderr || run.stdout);
+    const sameOriginPixel = seen.base.find((r) => r.route === '/pixel.svg');
+    assert.ok(seen.base.length > 0 && sameOriginPixel, 'base origin should receive the page and its subresource');
+    for (const r of seen.base.filter((x) => x.route === '/' || x.route === '/pixel.svg')) {
+      assert.equal(r.authorization, 'Bearer synthetic-hdr-token-777');
+      assert.equal(r.cookie, 'sid=synthetic-cookie-555');
+      assert.equal(r.xTest, '1');
+    }
+    const crossOriginPixel = seen.other.find((r) => r.route === '/pixel.svg');
+    assert.ok(crossOriginPixel, 'the cross-origin host should still be requested');
+    for (const r of seen.other) {
+      assert.equal(r.authorization, undefined, 'Authorization must not leak cross-origin');
+      assert.equal(r.cookie, undefined, 'Cookie must not leak cross-origin');
+      assert.equal(r.xTest, undefined, 'custom headers must not leak cross-origin');
+    }
+    const files = await readFile(path.join(out, 'results.json'), 'utf8');
+    assert.ok(!files.includes('synthetic-hdr-token-777') && !files.includes('synthetic-cookie-555'));
+  } finally {
+    base.close(); other.close();
+    await rm(out, { recursive: true, force: true });
+  }
 });

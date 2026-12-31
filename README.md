@@ -135,7 +135,7 @@ node fullstack-audit/scripts/browser_check.mjs http://localhost:3000 --routes /,
 - `--full-page`: capture full-page screenshots
 - `--no-a11y-deep`, `--a11y-tab-limit N`: turn off or limit the deeper accessibility probes (see below)
 - `--storage-state state.json`: reuse a saved browser session, for example a logged-in one
-- `--header "Authorization: Bearer x"`: send an extra request header (repeatable)
+- `--header "Authorization: Bearer x"`: send an extra request header to the audited site's own origin only, never to third-party hosts (repeatable)
 
 **Git Bash on Windows:** Git Bash rewrites arguments that start with `/` into Windows paths (`/login` becomes `C:/Program Files/Git/login`). Set `MSYS_NO_PATHCONV=1` before running `browser_check.mjs`, or pass routes without the leading slash:
 
