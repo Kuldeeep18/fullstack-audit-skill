@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 RECON = Path(__file__).resolve().parent.parent / "fullstack-audit" / "scripts" / "recon.py"
 
 
@@ -143,3 +145,24 @@ def test_without_baseline_json_omits_baseline_key(tmp_path: Path):
     out_json = tmp_path / "out.json"
     assert _run_recon(repo, "--out", str(tmp_path / "o.md"), "--json", str(out_json)).returncode == 0
     assert "baseline" not in json.loads(out_json.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize(
+    "hotspots",
+    [
+        {"rule": "x"},
+        {"rule": {"hits": "x"}},
+        {"rule": {"hits": {"loc": "a.py:1"}}},
+        {"rule": {"hits": ["x"]}},
+        {"rule": ["x"]},
+        {"rule": {"hits": [{"loc": 1}]}},
+    ],
+)
+def test_malformed_baseline_hotspots_exit_2(tmp_path, hotspots):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    baseline = tmp_path / "baseline.json"
+    baseline.write_text(json.dumps({"hotspots": hotspots}), encoding="utf-8")
+    res = _run_recon(repo, "--baseline", str(baseline))
+    assert res.returncode == 2
+    assert "Traceback" not in res.stderr

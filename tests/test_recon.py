@@ -842,3 +842,22 @@ def test_nextjs_hotspot_leads_positive_and_safe_controls(tmp_path):
         assert recon._is_nextjs_cve_2025_29927_vulnerable(bad) is True, bad
     for good in ("11.1.3", "12.3.5", "13.5.9", "14.2.25", "15.2.3", "16.0.0", "latest", "canary"):
         assert recon._is_nextjs_cve_2025_29927_vulnerable(good) is False, good
+@pytest.mark.parametrize("filename", ["package.json", "composer.json"])
+@pytest.mark.parametrize("content", ["[]", "null", '"express"', "42"])
+def test_detect_stack_non_dict_manifest(tmp_path, filename, content):
+    (tmp_path / filename).write_text(content, encoding="utf-8")
+    stack = recon.detect_stack(tmp_path, [tmp_path / filename], {})
+    assert "Express" not in stack["technologies"]
+    assert "Laravel" not in stack["technologies"]
+
+
+def test_detect_stack_non_dict_dependency_sections(tmp_path):
+    (tmp_path / "package.json").write_text(
+        '{"dependencies": ["express"], "devDependencies": {"express": "^4.0.0"}}', encoding="utf-8"
+    )
+    (tmp_path / "composer.json").write_text(
+        '{"require": ["laravel/framework"], "require-dev": "laravel/framework"}', encoding="utf-8"
+    )
+    stack = recon.detect_stack(tmp_path, [tmp_path / "package.json", tmp_path / "composer.json"], {})
+    assert "Express" in stack["technologies"]
+    assert "Laravel" not in stack["technologies"]

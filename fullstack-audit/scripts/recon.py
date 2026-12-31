@@ -851,10 +851,13 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
         if name == "package.json":
             try:
                 data = json.loads(get_text(p) or "{}")
+                if not isinstance(data, dict):
+                    data = {}
             except json.JSONDecodeError:
                 continue
             for section in ("dependencies", "devDependencies", "peerDependencies"):
-                for dep, ver in (data.get(section) or {}).items():
+                section_deps = data.get(section)
+                for dep, ver in (section_deps if isinstance(section_deps, dict) else {}).items():
                     if dep in JS_DEPS:
                         add(JS_DEPS[dep], rel)
                         if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit", "@remix-run/node", "@remix-run/react"):
@@ -868,10 +871,13 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
         elif name == "composer.json":
             try:
                 data = json.loads(get_text(p) or "{}")
+                if not isinstance(data, dict):
+                    data = {}
             except json.JSONDecodeError:
                 continue
             for section in ("require", "require-dev"):
-                for dep in (data.get(section) or {}):
+                section_deps = data.get(section)
+                for dep in section_deps if isinstance(section_deps, dict) else {}:
                     if dep in PHP_DEPS:
                         add(PHP_DEPS[dep], rel)
         elif name in ("pom.xml", "build.gradle", "build.gradle.kts"):
@@ -2932,6 +2938,17 @@ def load_baseline(path: str) -> dict:
         )
     if not isinstance(data.get("hotspots"), dict):
         raise ValueError(f"baseline file {path} is missing a valid 'hotspots' object")
+    for rule_id, entry in data["hotspots"].items():
+        if isinstance(entry, dict):
+            hits = entry.get("hits", [])
+        elif isinstance(entry, list):
+            hits = entry
+        else:
+            raise ValueError(f"baseline file {path} hotspots[{rule_id!r}] must be an object")
+        if not isinstance(hits, list) or not all(
+            isinstance(hit, dict) and isinstance(hit.get("loc", ""), str) for hit in hits
+        ):
+            raise ValueError(f"baseline file {path} hotspots[{rule_id!r}].hits must be a list of objects")
     for field in ("rls_gaps", "env_files_tracked"):
         if field in data and not isinstance(data[field], list):
             raise ValueError(f"baseline file {path} field '{field}' must be a list")
