@@ -126,8 +126,9 @@ The argument-validation test always runs. The browser test skips only if Playwri
 ## Add a new stack reference
 
 1. Create `fullstack-audit/references/stacks/<stack-name>.md`. Existing examples:
-   `nextjs-react.md`, `node-express.md`, `php-laravel-wordpress.md`,
-   `python-web.md`, `rails.md`, `supabase-firebase.md`, `sveltekit-nuxt-remix.md`.
+   `aspnet-core.md`, `nextjs-react.md`, `node-express.md`,
+   `php-laravel-wordpress.md`, `python-web.md`, `rails.md`,
+   `supabase-firebase.md`, `sveltekit-nuxt-remix.md`.
 2. Cover framework-specific traps and common false positives.
 3. Register the new reference in `fullstack-audit/SKILL.md` under the stack-reference list so the audit can select it based on the detected stack.
 4. Add the stack to the README if it lists supported stacks.
@@ -153,9 +154,11 @@ From the repository root, run:
 python -m pytest -q
 ruff check .
 python scripts/ci_checks.py
+node --test tests/browser_check.test.mjs
+node --test tests/npm_package.test.mjs
 ```
 
-These commands run the test suite, check Python code quality, and run the repository's CI checks.
+These commands run the Python test suite, check Python code quality, run the repository's CI checks, and run the two Node test suites.
 
 
 ## Test fixtures

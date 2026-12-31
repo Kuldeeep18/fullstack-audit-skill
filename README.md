@@ -10,7 +10,7 @@ Two skills for Claude Code and other AI coding agents. Install one or both.
 | **fullstack-audit** | Finds evidence-backed security vulnerabilities (frontend and backend) and frontend bugs in web apps you own, then reports each with proof, severity and a concrete fix | "Audit this repo" |
 | **[frontend-intelligence](frontend-intelligence/README.md)** | Reads your project, picks from 975 documented UI components, and guides the agent to build them in your own stack | "Build a landing page" |
 
-`fullstack-audit` works with React/Next.js/Vue, SvelteKit/Nuxt/Remix, Node (Express/Nest/Fastify), Python (Django/Flask/FastAPI), PHP (Laravel/WordPress), Ruby on Rails, Rust (Axum/Actix-web/Rocket/Warp) and Supabase/Firebase.
+`fullstack-audit` works with React/Next.js/Vue, SvelteKit/Nuxt/Remix, Node (Express/Nest/Fastify), Python (Django/Flask/FastAPI), PHP (Laravel/WordPress), Ruby on Rails, Rust (Axum/Actix-web/Rocket/Warp), ASP.NET Core and Supabase/Firebase.
 
 **Contents:** [Quick start](#quick-start) · [Install](#install) · [Update and remove](#update-and-remove) · [Use fullstack-audit](#use-fullstack-audit) · [GitHub Code Scanning](#github-code-scanning-integration) · [Use frontend-intelligence](#use-frontend-intelligence) · [Safety rules](#safety-rules-built-in) · [Layout](#layout) · [Test the skill](#test-the-skill) · [Contributing](#contributing-winter-of-code-social-wocs-2026) · [License](#license)
 
@@ -239,7 +239,7 @@ Notes on the workflow:
 | Tool driver (`runs[].tool.driver.name`) | `fullstack-audit-recon` (version `1.0.0`) |
 | Upload category (`category:` in the workflow) | `fullstack-audit-recon` |
 | Rule ID (`ruleId`) | The hotspot ID from `recon.py`, for example `xss-react-dangerous`, `sqli-template-literal`, `secret-aws`, `rls-not-enabled` or `env-file-tracked`. Only rules with at least one hit are included in `runs[].tool.driver.rules`. |
-| Rule category (`properties.category`, also in `properties.tags` after `security`) | The hotspot category, for example `XSS / injection`, `SQL / NoSQL injection`, `Hard-coded secret`, `BaaS rules` or a `Frontend: ...` category. |
+| Rule category (`properties.category`, also in `properties.tags` after `security`) | The hotspot category, for example `XSS`, `SQL injection`, `NoSQL injection`, `Hard-coded secret`, `BaaS rules` or a `Frontend: ...` category. |
 | Level and `security-severity` | `error` / `8.0` for hard-coded-secret, secret-exposure, SQL/NoSQL-injection, command-injection, CI-workflow, code-injection, template-injection and BaaS-rule leads; `warning` / `5.0` for most other leads (including XSS leads); `note` / `2.0` for `Frontend: ...` leads and test fixtures. |
 | Fingerprint (`partialFingerprints`) | `fullstackAuditLead/v1`, derived from the rule, file, line and matched text, so GitHub can recognise the same lead on later runs. |
 
@@ -258,10 +258,10 @@ A trimmed, illustrative example of the generated SARIF (one result; the real fil
           "rules": [
             {
               "id": "xss-react-dangerous",
-              "shortDescription": { "text": "XSS / injection: dangerouslySetInnerHTML" },
+              "shortDescription": { "text": "XSS lead (xss-react-dangerous)" },
               "properties": {
-                "category": "XSS / injection",
-                "tags": ["security", "XSS / injection"],
+                "category": "XSS",
+                "tags": ["security", "XSS"],
                 "security-severity": "5.0"
               }
             }
@@ -273,7 +273,7 @@ A trimmed, illustrative example of the generated SARIF (one result; the real fil
           "ruleId": "xss-react-dangerous",
           "level": "warning",
           "message": {
-            "text": "XSS / injection lead, not a confirmed finding: dangerouslySetInnerHTML - verify the value is sanitized"
+            "text": "XSS lead, not a confirmed finding: Raw HTML into React: is the value attacker-influenced and sanitized on the final HTML?"
           },
           "locations": [
             {
@@ -297,8 +297,8 @@ After the workflow runs, alerts appear under **Security → Code scanning** (fil
 ```text
 Code scanning results / fullstack-audit-recon
 
-  xss-react-dangerous  (XSS / injection)
-  XSS / injection lead, not a confirmed finding: dangerouslySetInnerHTML - verify the value is sanitized
+  xss-react-dangerous  (XSS)
+  XSS lead, not a confirmed finding: Raw HTML into React: is the value attacker-influenced and sanitized on the final HTML?
   src/Profile.tsx:42
 ```
 
@@ -371,7 +371,7 @@ fullstack-audit/
 │   ├── report-template.md           report structure and writing rules
 │   ├── fixing.md                    fix-and-verify contract (only when asked to fix)
 │   └── stacks/                      framework traps + common false positives
-│       ├── nextjs-react.md  node-express.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md  rails.md  sveltekit-nuxt-remix.md
+│       ├── nextjs-react.md  node-express.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md  rails.md  sveltekit-nuxt-remix.md  aspnet-core.md
 ├── scripts/
 │   ├── recon.py                     stack detection, route inventory, risky-pattern hotspots (secrets redacted)
 │   └── browser_check.mjs            Playwright smoke QA at desktop + mobile: errors, overflow, a11y, headers, screenshots
