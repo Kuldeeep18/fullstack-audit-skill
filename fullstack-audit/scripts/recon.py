@@ -53,7 +53,7 @@ SKIP_FILES = {
     "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "composer.lock", "poetry.lock",
     "Pipfile.lock", "Gemfile.lock", "bun.lockb", "bun.lock", "go.sum", "Cargo.lock",
 }
-JS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte", ".astro"}
+JS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".svelte", ".astro"}
 CS = {".cs"}
 RAZOR = {".cshtml", ".razor"}
 MARKUP = {".html", ".htm", ".ejs", ".hbs", ".handlebars", ".pug", ".njk", ".jinja", ".jinja2", ".j2", ".twig", ".liquid", ".erb", ".cshtml", ".razor", ".tera", ".askama"}
@@ -64,7 +64,7 @@ SQL = {".sql"}
 CSS = {".css", ".scss", ".sass", ".less"}
 CONF = {".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".xml", ".properties", ".rules", ".tf", ".csproj"}
 SOURCE = JS | MARKUP | PY | PHP | RB | SQL | CSS | {".go", ".java", ".kt", ".cs", ".rs"}
-SPECIAL_NAMES = {"dockerfile", "docker-compose.yml", "docker-compose.yaml", "procfile", "makefile", "gemfile", "pipfile", "go.mod"}
+SPECIAL_NAMES = {"dockerfile", "docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml", "procfile", "makefile", "gemfile", "pipfile", "go.mod"}
 REQUIREMENTS_NAME = re.compile(r"requirements(?:[-_].*)?\.(?:txt|in)$")
 MAX_BYTES = 1_500_000
 TEST_PATH = re.compile(r"(^|/)(tests?|__tests__|specs?|e2e|cypress|playwright|fixtures?|mocks?|__mocks__|stories|examples?|seeds?|seeders)(/|$)|\.(test|spec|stories)\.\w+$", re.I)
@@ -906,7 +906,7 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
             add("Vercel deploy config", rel)
         elif name == "netlify.toml":
             add("Netlify deploy config", rel)
-        elif name in ("dockerfile", "docker-compose.yml", "docker-compose.yaml"):
+        elif is_dockerfile(name) or is_compose_file(name):
             add("Docker", rel)
         elif name.startswith(("next.config", "nuxt.config", "vite.config", "svelte.config", "astro.config", "remix.config", "react-router.config")):
             add("Framework config", rel)
