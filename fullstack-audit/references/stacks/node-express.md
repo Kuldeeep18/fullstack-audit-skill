@@ -49,7 +49,25 @@
 - Missing CORS preflight handling for PUT/DELETE causing "works in Postman, fails in browser".
 - Returning 200 with an error body, so the frontend shows success.
 
+## Hono
+
+- **Middleware order:** `app.use('/api/*', auth)` only guards that path prefix, and middleware registered after a route does not guard it. Check mounted sub apps and sibling routes for the same gap.
+- **CORS reflection:** `cors({ origin: (origin) => origin, credentials: true })`, or an origin function that echoes the request origin without an allowlist, lets any site read authenticated responses. Plain `cors()` allows `*`, so flag it where credentials or sensitive data are involved rather than on a public read only API.
+- **Raw HTML:** `c.html(userInput)`, `raw(userInput)` inside an `html` template, or JSX `dangerouslySetInnerHTML` with user data. Values interpolated into an `html` template are escaped, so the finding needs the raw bypass or an unescaped string response.
+- **Context trust:** identity taken from `c.req.header('x-user-id')`, a query value, or an unsigned cookie without session or token verification in middleware. `c.set('user', ...)` only helps when an earlier middleware verified it.
+- **Body and errors:** `c.req.json()` or `c.req.parseBody()` on public routes with no size limit at the runtime or proxy layer, and `app.onError` returning `err.message` or a stack trace to clients.
+
+## Koa
+
+- **Middleware order:** auth registered after `router.routes()` does not protect those routes, and an error handler only catches errors from middleware registered after it. A missing `await next()` can also stop downstream middleware from running at all.
+- **Proxy trust:** `app.proxy = true` without a trusted proxy in front makes `ctx.ip`, `ctx.protocol`, and `ctx.host` spoofable through forwarded headers. That matters for IP rate limits, secure cookie decisions, and absolute redirects.
+- **Cookies:** `ctx.cookies.set(...)` for session data without `httpOnly`, `secure`, and `sameSite`. With `signed: true`, check `app.keys` for weak or default values and for old keys kept after rotation.
+- **Body parser:** `koa-bodyparser` or `@koa/bodyparser` with no `jsonLimit` or `formLimit` on public routes, or `enableTypes` wider than the API needs. Multipart uploads through `@koa/multer` need the same stored name and size checks as Express.
+- **Errors, redirects, and HTML:** error handling that sends `err.stack` to clients, `ctx.redirect(userUrl)` with no allowlist, and `ctx.body = userHtml` served as HTML.
+
 ## Common false positives
 - Parameterized queries (`?`, `$1`) even when the SQL string is built with template literals for static parts only.
 - `exec` with a constant command string.
 - Auth missing on routes that are deliberately public (health checks, public product listings); confirm the data is meant to be public.
+- Hono `html` templates without `raw(...)`, and JSX that escapes user values, are not XSS on their own.
+- Koa `app.proxy = true` behind a trusted proxy that strips client forwarded headers, and Hono `cors()` on a public read only API with no credentials.
