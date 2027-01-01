@@ -180,3 +180,40 @@ def test_unverified_webhook_route_is_flagged_at_the_route(tmp_path, name, route)
 ])
 def test_verified_or_unrelated_route_is_not_flagged(tmp_path, name, text):
     assert hit_lines(tmp_path, name, text, "webhook-no-verification") == []
+
+
+# --- file-based webhook routes and framework controllers ----------------------
+
+@pytest.mark.parametrize("name", [
+    "app/api/webhooks/stripe/route.ts",
+    "pages/api/webhooks/github.js",
+    "src/routes/webhook/+server.ts",
+    "server/api/stripe-webhook.post.ts",
+])
+def test_unverified_file_route_is_flagged(tmp_path, name):
+    text = "export default function handler(req) { save(req.body) }\n"
+    assert hit_lines(tmp_path, name, text, "webhook-no-verification") == [1]
+
+
+@pytest.mark.parametrize("name, text", [
+    ("app/api/webhooks/stripe/route.ts", "stripe.webhooks.constructEvent(body, sig, secret)\n"),
+    ("app/api/orders/route.ts", "export async function POST(req) {}\n"),
+])
+def test_verified_or_unrelated_file_route_is_silent(tmp_path, name, text):
+    assert hit_lines(tmp_path, name, text, "webhook-no-verification") == []
+
+
+@pytest.mark.parametrize("name, text", [
+    ("views.py", "def stripe_webhook(request):\n    save(request.body)\n"),
+    ("WebhookController.php", "<?php\nclass WebhookController extends Controller {}\n"),
+])
+def test_unverified_django_and_laravel_handlers_are_flagged(tmp_path, name, text):
+    assert hit_lines(tmp_path, name, text, "webhook-no-verification")
+
+
+@pytest.mark.parametrize("name, text", [
+    ("views.py", "def stripe_webhook(request):\n    stripe.Webhook.construct_event(b, s, k)\n"),
+    ("WebhookController.php", "<?php\nclass WebhookController { function h() { hash_hmac('sha256', $b, $k); } }\n"),
+])
+def test_verified_django_and_laravel_handlers_are_silent(tmp_path, name, text):
+    assert hit_lines(tmp_path, name, text, "webhook-no-verification") == []

@@ -1526,6 +1526,17 @@ RACE_COUPON_GUARD = R(
     I,
 )
 
+# Webhook handlers that the URL string does not reveal: file-based routes and controller names.
+WEBHOOK_FILE = R(r"(?:^|/)(?:app/(?:.*/)?[^/]*webhook[^/]*/(?:.*/)?route\.[jt]s"
+                 r"|pages/api/(?:.*/)?[^/]*webhook.*\.[jt]s"
+                 r"|routes/(?:.*/)?[^/]*webhook[^/]*/(?:.*/)?\+server\.[jt]s"
+                 r"|server/(?:api|routes)/.*webhook.*\.[jt]s)$", I)
+WEBHOOK_HANDLER = {
+    ".py": R(r"^[ \t]*(?:async[ \t]+)?def[ \t]+\w*webhook\w*\(\s*(?:self\s*,\s*)?request\b|^class[ \t]+\w*Webhook\w*\([^)]*(?:View|APIView)\b", I | re.M),
+    ".php": R(r"class[ \t]+\w*Webhook\w*Controller\b", I),
+    ".rb": R(r"class[ \t]+(?:\w+::)*\w*Webhook\w*Controller\b", I),
+}
+
 # File-level heuristics: (id, category, exts, must_contain, must_not_contain, note)
 FILE_RULES = [
     ("fe-listener-no-cleanup", "Frontend: leaks", JS, R(r"(?:useEffect|onMounted|componentDidMount|ngOnInit|\$effect|onMount)\b[\s\S]*addEventListener\("), R(r"removeEventListener\(|AbortController|\{\s*once\s*:\s*true"), "Component adds event listeners in a lifecycle hook but never removes them."),
@@ -1533,8 +1544,8 @@ FILE_RULES = [
     ("fe-fetch-no-error-handling", "Frontend: error states", JS | MARKUP, R(r"\bfetch\(|axios\.\w+\("), R(r"\.catch\(|\btry\s*\{|onError|isError|error\s*[:=]"), "Network calls with no visible error handling."),
     ("fe-no-viewport-meta", "Frontend: responsive", {".html", ".htm"}, R(r"<head", I), R(r"name\s*=\s*[\"']viewport[\"']", I), "HTML document without a viewport meta tag."),
     ("fe-no-lang", "Frontend: a11y", {".html", ".htm"}, R(r"<html", I), R(r"<html[^>]*\blang\s*=", I), "<html> without lang attribute."),
-    # shortcut: sees only path-string routes verified in the same file, add file-based routes (Next.js) and Django/Laravel if leads are missed
-    ("webhook-no-verification", "Webhooks", JS | PY, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
+    # shortcut: only sees verification done in the same file (not in middleware or a parent class)
+    ("webhook-no-verification", "Webhooks", JS | PY | PHP | RB, R(r"(?:(?:@(?!responses\b|respx\b)\w+|\b(?:app|\w*router|server|fastify))\.(?:post|all|route|api_route)|@Post)\(\s*[\"'`][^\"'`]*webhook", I), R(r"hmac\s*[.(]|import\s+hmac|timingSafeEqual|compare_digest|construct_?event|createVerify|svix|(?:verif|valid|check)\w*(?:signature|webhook)|signature\w*(?:verif|valid)|secure_compare|RequestValidator|twilio\.(?:webhook|validate)|webhooks\.unwrap", I), "Webhook route with no visible signature check in this file: can anyone post forged events?"),
     ("llm-unauthenticated-call", "AI / LLM", JS | PY, R(r"\A(?=[\s\S]*?(?:@\w+\.(?:route|get|post|put)\(\s*['\"]/|\b(?:app|router)\.(?:get|post|put)\(\s*['\"`]/|export\s+(?:async\s+)?function\s+(?:GET|POST)\b))[\s\S]*?\b(?:chat\.completions\.create|messages\.create|responses\.create|generate_content|generateText|streamText)\s*\("), R(r"login_required|auth_required|require_?auth|Depends\s*\(|get_?current_?user|current_user|getServerSession|getSession|verify_?(?:token|api_key)|require_?api_key|x-api-key|Authorization|rate_?limit|limiter\.limit|Ratelimit|throttle", I), "Route calls an LLM provider with no visible auth or rate-limit guard in this file: can anonymous callers exhaust credits?"),
     (
         "race-non-atomic-balance",
@@ -2117,6 +2128,11 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
             found = must.search(text) if ext in exts else None
+            if rid == "webhook-no-verification" and not found and text:
+                if WEBHOOK_FILE.search(rel):
+                    found = re.match("", text)  # the file itself is the route: report line 1
+                elif ext in WEBHOOK_HANDLER:
+                    found = WEBHOOK_HANDLER[ext].search(text)
             if found and not must_not.search(text):
                 # Report the line that triggered *this* rule, not whichever line first
                 # matches a token of some other rule (a fetch( above the listener, <html

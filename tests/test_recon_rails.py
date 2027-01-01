@@ -291,3 +291,15 @@ def test_rails_eval_fixture_recon(tmp_path):
         "sanitize(@order.summary)",
     ):
         assert safe_fragment not in all_hit_snippets
+
+
+@pytest.mark.parametrize("body, flagged", [
+    ("head :ok", True),
+    ("head :unauthorized unless ActiveSupport::SecurityUtils.secure_compare(a, b)", False),
+])
+def test_rails_webhook_controller_verification(tmp_path, body, flagged):
+    text = f"class WebhooksController < ApplicationController\n  def stripe\n    {body}\n  end\nend\n"
+    path = tmp_path / "webhooks_controller.rb"
+    path.write_text(text)
+    hits = recon.scan_hotspots(tmp_path, [path], {path: text}, 50)["hits"]
+    assert bool(hits.get("webhook-no-verification")) is flagged
