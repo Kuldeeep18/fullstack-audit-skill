@@ -102,6 +102,7 @@ def want_file(p: Path) -> bool:
     ext = p.suffix.lower()
     return (
         ext in SOURCE
+        or name in {"build.gradle", "build.gradle.kts"}
         or ext in CONF
         or is_env_file(name)
         or name.lower() in SPECIAL_NAMES
@@ -873,6 +874,11 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
                 for dep in (data.get(section) or {}):
                     if dep in PHP_DEPS:
                         add(PHP_DEPS[dep], rel)
+        elif name in ("pom.xml", "build.gradle", "build.gradle.kts"):
+            manifest = read_text(p)
+            manifest = re.sub(r"<!--.*?-->|/\\*.*?\\*/", "", manifest, flags=re.S)
+            if re.search(r"\\borg\\.springframework\\.boot\\b|\\bspring-boot(?:-[\\w-]+)?\\b", manifest):
+                add("Spring Boot", rel)
         elif name == "gemfile":
             if re.search(r"""^\s*gem\s+["']rails["']""", get_text(p), re.M):
                 add("Ruby on Rails", rel)
@@ -1193,6 +1199,68 @@ def _join_aspnet_route(prefix: str, suffix: str) -> str:
     return "/" + prefix + "/" + suffix
 
 
+
+
+def spring_routes(text: str, rel: str) -> list[dict]:
+    """Heuristic inventory of literal Spring MVC annotation mappings."""
+    # Preserve offsets while removing comments, but retain quoted strings.
+    tokens = re.compile(r'"(?:\\.|[^"\\])*"|//[^\\n]*|/\\*[\\s\\S]*?\\*/')
+    text = tokens.sub(lambda m: m[0] if m[0].startswith('"') else
+                      re.sub(r"[^\\n]", " ", m[0]), text)
+    mapping = re.compile(r'@(?:org\\.springframework\\.web\\.bind\\.annotation\\.)?'
+                         r'(Get|Post|Put|Delete|Patch|Request)Mapping\\b'
+                         r'(?:\\s*\\(((?:"(?:\\.|[^"\\])*"|[^()\\"] )*)\\))?')
+    # Keep a simpler balanced-argument matcher for annotation contents.
+    mapping = re.compile(r'@(?:org\\.springframework\\.web\\.bind\\.annotation\\.)?'
+                         r'(Get|Post|Put|Delete|Patch|Request)Mapping\\b'
+                         r'(?:\\s*\\(((?:"(?:\\.|[^"\\])*"|[^()\\"] )*)\\))?')
+    boundaries = re.compile(r'\\b(?:class|interface|record)\\s+\\w+[^;{]*\\{')
+    events = sorted([(m.start(), "mapping", m) for m in mapping.finditer(text)] +
+                    [(m.start(), "class", m) for m in boundaries.finditer(text)])
+    prefixes = [""]
+    pending = None
+    routes = []
+
+    def paths(args):
+        match = re.search(r'\\b(?:path|value)\\s*=\\s*(\\{[^}]*\\}|"(?:\\.|[^"\\])*")', args)
+        if match:
+            value = match[1]
+        else:
+            value = args.strip()
+            if not value.startswith(('"', '{')):
+                return [""] if not value or re.match(r'\\w+\\s*=', value) else ["(dynamic path)"]
+            value_match = re.match(r'\\{(?:\\s*"(?:\\.|[^"\\])*"|[^}])*\\}|"(?:\\.|[^"\\])*"', value)
+            value = value_match[0] if value_match else ""
+        return re.findall(r'"((?:\\.|[^"\\])*)"', value) or [""]
+
+    def emit(match):
+        args = match[2] or ""
+        methods = [match[1].upper()] if match[1] != "Request" else (
+            re.findall(r'\\bRequestMethod\\.(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|TRACE)\\b', args) or ["*"])
+        for prefix in prefixes:
+            for path in paths(args):
+                route = "/" + "/".join(part.strip("/") for part in (prefix, path) if part.strip("/"))
+                routes.append({"kind": "spring boot", "route": route, "methods": methods,
+                               "file": f"{rel}:{text.count(chr(10), 0, match.start()) + 1}"})
+
+    for _, kind, match in events:
+        if kind == "class":
+            prefixes = paths(pending[2] or "") if pending and pending[1] == "Request" and not re.search(
+                r'[;{}]', text[pending.end():match.start()]) else [""]
+            pending = None
+        else:
+            if pending:
+                emit(pending)
+            pending = match
+            tail = text[match.end():]
+            next_class = boundaries.search(tail)
+            if not next_class or re.search(r'[;{}]', tail[:next_class.start()]):
+                emit(match)
+                pending = None
+    if pending:
+        emit(pending)
+    return routes
+
 def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
     backend, pages, actions = [], [], []
     for p in files:
@@ -1201,6 +1269,8 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
         text = texts.get(p, "")
         if not text:
             continue
+        if ext == ".java":
+            backend.extend(spring_routes(text, rel))
         stem = p.stem.lower()
         if f"/{rel}".endswith("/config/routes.rb"):
             for method, path in rails_routes(text):
@@ -1343,6 +1413,11 @@ LLM_OUTPUT_VAR = (
 
 # Each rule: id, category, exts (None = any), regex, note, [file_requires regex], [secret: bool]
 RULES = [
+    ("spring-permit-all", "Authorization", {".java"}, R(r"\\.permitAll\\s*\\("), "Review matcher and filter-chain order; public routes may be intentional."),
+    ("spring-method-auth", "Authorization", {".java"}, R(r"@PreAuthorize\\b|@EnableMethodSecurity\\b"), "Check method security activation, proxy boundaries and sibling operations."),
+    ("spring-query-concat", "SQL injection", {".java"}, R(r'(?:create(?:Native)?Query|@Query|queryForObject|executeQuery)\\s*\\(\\s*"[^"]*"\\s*\\+'), "Trace concatenated query input; use bound parameters."),
+    ("spring-actuator-exposure", "Misconfiguration", CONF, R(r'(?:management\\.endpoints\\.web\\.exposure\\.include|include)\\s*[:=]\\s*["\\x27]?\\*'), "Check actuator exposure, management network and authorization."),
+    ("spring-deserialization", "Unsafe deserialization", {".java"}, R(r'ObjectInputStream|\\.readObject\\s*\\(|\\.activateDefaultTyping\\s*\\(|\\.enableDefaultTyping\\s*\\('), "Trace untrusted serialized input and type restrictions."),
     # --- XSS ---
     ("xss-react-dangerous", "XSS", JS, R(r"dangerouslySetInnerHTML"), "Raw HTML into React: is the value attacker-influenced and sanitized on the final HTML?"),
     ("xss-dom-innerhtml", "XSS", JS | MARKUP, R(r"\.(?:inner|outer)HTML\s*\+?=\s*(?!\s*(?:'[^'\\]*'|\"[^\"\\]*\"|`[^`$\\]*`)\s*;?\s*$)"), "DOM HTML sink: trace the value back to user/server data."),
