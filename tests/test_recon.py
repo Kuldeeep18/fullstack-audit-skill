@@ -1043,3 +1043,97 @@ def test_commented_multiline_sink_is_not_flagged(tmp_path):
         "/*\nfs.readFile(\n  req.query.path,\n);\n*/\nconst ok = 1;\n",
     )
     assert "path-node" not in hits
+
+
+def _write_nest_controller(tmp_path, source: str):
+    app = tmp_path / "app"
+    (app / "src").mkdir(parents=True)
+    (app / "src" / "orders.controller.ts").write_text(source, encoding="utf-8")
+    return app
+
+
+def test_find_routes_joins_nestjs_controller_prefix_with_method_paths(tmp_path):
+    app = _write_nest_controller(
+        tmp_path,
+        "@Controller('orders')\n"
+        "export class OrdersController {\n"
+        "  @Get()\n"
+        "  list() {}\n"
+        "\n"
+        "  @Get(':id')\n"
+        "  one() {}\n"
+        "\n"
+        "  @Post('bulk')\n"
+        "  bulk() {}\n"
+        "}\n",
+    )
+    _, data = run_recon(app, tmp_path)
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/orders", ("GET",)) in routes
+    assert ("/orders/:id", ("GET",)) in routes
+    assert ("/orders/bulk", ("POST",)) in routes
+
+
+def test_find_routes_handles_nestjs_controller_object_form_and_verbs(tmp_path):
+    app = _write_nest_controller(
+        tmp_path,
+        "@Controller({ path: 'admin/users' })\n"
+        "export class AdminController {\n"
+        "  @Head('health')\n"
+        "  head() {}\n"
+        "\n"
+        "  @Options()\n"
+        "  opts() {}\n"
+        "\n"
+        "  @All('*')\n"
+        "  any() {}\n"
+        "\n"
+        "  @Patch(':id')\n"
+        "  patch() {}\n"
+        "\n"
+        "  @Delete(':id')\n"
+        "  remove() {}\n"
+        "}\n",
+    )
+    _, data = run_recon(app, tmp_path)
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/admin/users/health", ("HEAD",)) in routes
+    assert ("/admin/users", ("OPTIONS",)) in routes
+    assert ("/admin/users/*", ("*",)) in routes
+    assert ("/admin/users/:id", ("PATCH",)) in routes
+    assert ("/admin/users/:id", ("DELETE",)) in routes
+
+
+def test_find_routes_nestjs_empty_controller_path_is_root(tmp_path):
+    app = _write_nest_controller(
+        tmp_path,
+        "@Controller()\n"
+        "export class RootController {\n"
+        "  @Get()\n"
+        "  root() {}\n"
+        "}\n",
+    )
+    _, data = run_recon(app, tmp_path)
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/", ("GET",)) in routes
+
+
+def test_find_routes_nestjs_prefix_does_not_leak_to_the_next_class(tmp_path):
+    app = _write_nest_controller(
+        tmp_path,
+        "@Controller('billing')\n"
+        "export class BillingController {\n"
+        "  @Get('invoices')\n"
+        "  invoices() {}\n"
+        "}\n"
+        "\n"
+        "export class HelperService {\n"
+        "  @Get('diagnostics')\n"
+        "  diagnostics() {}\n"
+        "}\n",
+    )
+    _, data = run_recon(app, tmp_path)
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/billing/invoices", ("GET",)) in routes
+    assert ("/diagnostics", ("GET",)) in routes
+    assert not any(route == "/billing/diagnostics" for route, _ in routes)

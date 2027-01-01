@@ -1029,10 +1029,65 @@ def _analyze_js_routers(text: str) -> tuple[set[str], dict[str, str]]:
     return allowed, prefixes
 
 
+NESTJS_CONTROLLER_PATH = re.compile(r"@Controller\s*\(\s*['\"]([^'\"]*)['\"]")
+NESTJS_CONTROLLER_OBJECT = re.compile(r"@Controller\s*\(\s*\{[^}]*?path\s*:\s*['\"]([^'\"]*)['\"]")
+NESTJS_CONTROLLER_EMPTY = re.compile(r"@Controller\s*\(\s*\)")
+NESTJS_CLASS = re.compile(r"\bclass\s+\w+")
+NESTJS_METHOD = re.compile(r"@(Get|Post|Put|Patch|Delete|All|Head|Options)\s*\(\s*(?:['\"]([^'\"]*)['\"])?")
+
+
+def _normalize_nest_prefix(raw: str) -> str:
+    """`@Controller('orders')` and `@Controller('/orders/')` both mean `/orders`."""
+    seg = raw.strip().strip("/")
+    return f"/{seg}" if seg else ""
+
+
+def nestjs_routes(text: str, rel: str) -> list[dict]:
+    """NestJS routes: the class-level @Controller prefix joined with each method decorator.
+
+    A method decorator with no argument (`@Get()`) serves the controller path
+    itself, or `/` when the controller declares no prefix.
+    """
+    routes: list[dict] = []
+    prefix = ""
+    pending: str | None = None
+    for lineno, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if stripped.startswith("//") or stripped.startswith("*"):
+            continue
+        ctrl = NESTJS_CONTROLLER_PATH.search(line) or NESTJS_CONTROLLER_OBJECT.search(line)
+        if ctrl:
+            pending = _normalize_nest_prefix(ctrl.group(1))
+            continue
+        if NESTJS_CONTROLLER_EMPTY.search(line):
+            pending = ""
+            continue
+        # A controller prefix belongs to one class; a new class without its own
+        # @Controller must not inherit the previous one.
+        if NESTJS_CLASS.search(line):
+            prefix = pending if pending is not None else ""
+            pending = None
+            continue
+        m = NESTJS_METHOD.search(line)
+        if not m:
+            continue
+        verb = m.group(1).upper()
+        path = m.group(2) or ""
+        route = _join_route_prefix(prefix, path) if path else (prefix or "/")
+        if not route.startswith("/"):
+            route = "/" + route
+        routes.append({
+            "kind": "nestjs",
+            "route": route,
+            "methods": ["*" if verb == "ALL" else verb],
+            "file": f"{rel}:{lineno}",
+        })
+    return routes
+
+
 ROUTE_PATTERNS = [
     # (label, exts, regex, group index for method, group index for path)
     ("express/hono/koa", JS, re.compile(r"\b([A-Za-z_$][\w$]*)\.(get|post|put|patch|delete|all|options)\(\s*['\"`]([^'\"`]+)"), 2, 3),
-    ("nestjs", JS, re.compile(r"@(Get|Post|Put|Patch|Delete|All)\(\s*['\"]?([^'\")]*)"), 1, 2),
     ("flask", PY, re.compile(r"@\w+\.route\(\s*['\"]([^'\"]+)['\"](?:[^)]*methods\s*=\s*\[([^\]]+)\])?"), 2, 1),
     ("fastapi", PY, re.compile(r"@\w+\.(get|post|put|patch|delete|api_route)\(\s*['\"]([^'\"]+)"), 1, 2),
     ("django urls", PY, re.compile(r"\b(?:path|re_path|url)\(\s*r?['\"]([^'\"]*)['\"]\s*,\s*([\w\.]+(?:\.as_view\(\))?)"), 2, 1),
@@ -1477,6 +1532,8 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
             if USE_SERVER.search(text):
                 names = [a or b for a, b in EXPORTED_FN.findall(text)]
                 actions.append({"file": rel, "exports": names[:20]})
+        if ext in JS:
+            backend.extend(nestjs_routes(text, rel))
         if ext in CS or ext == ".cshtml":
             asp_backend, asp_pages = aspnet_routes(text, rel)
             backend.extend(asp_backend)
