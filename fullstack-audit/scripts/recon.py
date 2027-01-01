@@ -1185,6 +1185,12 @@ def rails_routes(text: str) -> list[tuple[str, str]]:
 ASPNET_CONTROLLER_ROUTE = re.compile(r"\[Route\(\s*\"([^\"]*)\"")
 ASPNET_HTTP_ATTR = re.compile(r"\[Http(Get|Post|Put|Patch|Delete|Head|Options)(?:\(\s*\"([^\"]*)\"[^)]*\))?\]")
 ASPNET_MINIMAL_API = re.compile(r"\b(?:app|\w*group|builder|routes|endpoints)\.(Map(?:Get|Post|Put|Patch|Delete|Methods))\(\s*\"([^\"]+)\"", re.I)
+ASPNET_MAP_CALL = re.compile(r"\b(\w+)\.(Map(?:Get|Post|Put|Patch|Delete|Methods))\(\s*\"([^\"]*)\"")
+ASPNET_MAP_GROUP = re.compile(r"\b(?:(\w+)\s*=\s*)?(\w+)\.MapGroup\(\s*\"([^\"]*)\"\s*\)")
+ASPNET_MAP_GROUP_CHAIN = re.compile(r"\b(\w+)\.MapGroup\(\s*\"([^\"]*)\"\s*\)\s*(?:\.\w+\([^)]*\)\s*)*\.(Map(?:Get|Post|Put|Patch|Delete|Methods))\(\s*\"([^\"]*)\"")
+ASPNET_ACTION_DECL = re.compile(r"^\s*(?:(?:public|internal|protected|private|static|virtual|override|async|sealed|new)\s+)*[\w<>\[\],.?]+(?:\s+[\w<>\[\],.?]+)*?\s+(\w+)\s*(?:<[^>]*>)?\s*\(")
+ASPNET_RAZOR_PAGE_DIRECTIVE = re.compile(r"^\s*@page\b(?:\s+\"([^\"]*)\")?", re.M)
+ASPNET_PAGE_HANDLER = re.compile(r"\b(?:public|protected|internal)\s+(?:virtual\s+|override\s+)?(?:async\s+)?[\w<>\[\],.?]+\s+On(Get|Post|Put|Patch|Delete|Head|Options)(\w*?)(?:Async)?\s*\(")
 
 
 def _join_aspnet_route(prefix: str, suffix: str) -> str:
@@ -1199,6 +1205,142 @@ def _join_aspnet_route(prefix: str, suffix: str) -> str:
     return "/" + prefix + "/" + suffix
 
 
+def _razor_page_route(rel: str) -> str | None:
+    """Convention-based Razor Pages route from a path under Pages/ (or Areas/<a>/Pages/)."""
+    norm = rel.replace("\\", "/")
+    for ending in (".cshtml.cs", ".cshtml"):
+        if norm.endswith(ending):
+            norm = norm[: -len(ending)]
+            break
+    else:
+        return None
+    area = re.search(r"(?:^|/)Areas/([^/]+)/Pages/(.*)$", norm, re.I)
+    if area:
+        tail, head = area.group(2), area.group(1)
+    else:
+        m = re.search(r"(?:^|/)Pages/(.*)$", norm, re.I)
+        if not m:
+            return None
+        tail, head = m.group(1), ""
+    segs = [x for x in tail.split("/") if x]
+    if segs and segs[-1].lower() == "index":
+        segs.pop()
+    if segs and segs[0].startswith("_"):  # _ViewImports, _Layout, ...
+        return None
+    if segs and segs[-1].startswith("_"):
+        return None
+    return _join_aspnet_route(head, "/".join(segs))
+
+
+def aspnet_routes(text: str, rel: str) -> tuple[list[dict], list[dict]]:
+    """Heuristic ASP.NET Core inventory: MVC controllers, Minimal APIs (incl. MapGroup), Razor Pages.
+
+    Returns (backend_routes, pages).
+    """
+    backend: list[dict] = []
+    pages: list[dict] = []
+    norm = rel.replace("\\", "/")
+
+    if norm.endswith(".cshtml"):
+        m = ASPNET_RAZOR_PAGE_DIRECTIVE.search(text)
+        base = _razor_page_route(norm)
+        if m and base is not None:
+            arg = m.group(1)
+            if arg is None:
+                route = base
+            elif arg.startswith("/") or arg.startswith("~/"):
+                route = _join_aspnet_route("", arg.lstrip("~"))
+            else:
+                route = _join_aspnet_route(base, arg)
+            pages.append({"route": route, "file": rel, "kind": "razor page"})
+        return backend, pages
+
+    lines = text.splitlines()
+
+    # Razor PageModel handlers (Pages/**/X.cshtml.cs)
+    if norm.endswith(".cshtml.cs"):
+        base = _razor_page_route(norm)
+        if base is not None:
+            for lineno, line in enumerate(lines, 1):
+                if line.strip().startswith("//"):
+                    continue
+                h = ASPNET_PAGE_HANDLER.search(line)
+                if h:
+                    route = base + (f"?handler={h.group(2)}" if h.group(2) else "")
+                    backend.append({"kind": "razor page handler", "route": route, "methods": [h.group(1).upper()], "file": f"{rel}:{lineno}"})
+        return backend, pages
+
+    ctrl_match = re.search(r"\bclass\s+(\w+)Controller\b", text)
+    ctrl_name = ctrl_match.group(1) if ctrl_match else ""
+    ctrl_line = text[: ctrl_match.start()].count("\n") + 1 if ctrl_match else 0
+    controller_prefix = ""
+    groups: dict[str, str] = {}
+    pending: list[tuple[str, str | None, int]] = []  # (kind, arg, lineno) of attributes awaiting a method
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if stripped.startswith("//"):
+            continue
+
+        # --- Minimal APIs with MapGroup prefixes (incl. nested groups) ---
+        chain = ASPNET_MAP_GROUP_CHAIN.search(line)
+        if chain:
+            recv, gpath, verb_raw, rpath = chain.groups()
+            verb = verb_raw.removeprefix("Map").upper()
+            full = _join_aspnet_route(_join_aspnet_route(groups.get(recv, ""), gpath), rpath)
+            backend.append({"kind": "aspnet minimal api", "route": full, "methods": ["*" if verb == "METHODS" else verb], "file": f"{rel}:{lineno}"})
+            continue
+        grp = ASPNET_MAP_GROUP.search(line)
+        if grp:
+            var, recv, gpath = grp.groups()
+            if var:
+                groups[var] = _join_aspnet_route(groups.get(recv, ""), gpath)
+            continue
+        mapped = ASPNET_MAP_CALL.search(line)
+        if mapped and (mapped.group(1) in groups or ASPNET_MINIMAL_API.search(line)):
+            recv, verb_raw, rpath = mapped.groups()
+            verb = verb_raw.removeprefix("Map").upper()
+            full = _join_aspnet_route(groups.get(recv, ""), rpath)
+            backend.append({"kind": "aspnet minimal api", "route": full, "methods": ["*" if verb == "METHODS" else verb], "file": f"{rel}:{lineno}"})
+            continue
+
+        # --- MVC controllers: class [Route] + action [HttpX]/[Route] with [action] tokens ---
+        route_attr = ASPNET_CONTROLLER_ROUTE.search(line)
+        if route_attr and ctrl_match and lineno <= ctrl_line:
+            raw_prefix = route_attr.group(1)
+            if ctrl_name:
+                raw_prefix = re.sub(r"\[controller\]", ctrl_name, raw_prefix, flags=re.I)
+            controller_prefix = raw_prefix
+            continue
+        http_attr = ASPNET_HTTP_ATTR.search(line)
+        if http_attr:
+            pending.append((http_attr.group(1).upper(), http_attr.group(2), lineno))
+            if route_attr:
+                pending.append(("*", route_attr.group(1), lineno))
+            continue
+        if route_attr:
+            pending.append(("*", route_attr.group(1), lineno))
+            continue
+        if pending and stripped and not stripped.startswith("["):
+            decl = ASPNET_ACTION_DECL.match(line)
+            if not decl:
+                continue
+            action = decl.group(1)
+            # An action-level [Route] is the template; [HttpX("...")] without it supplies its own.
+            route_tpl = next((a for k, a, _ in pending if k == "*" and a is not None), None)
+            verbs = [(k, a, ln) for k, a, ln in pending if k != "*"] or [("*", None, pending[0][2])]
+            for verb, arg, ln in verbs:
+                tpl = arg if arg is not None else route_tpl
+                if arg is not None and route_tpl is not None:
+                    tpl = _join_aspnet_route(route_tpl, arg)
+                tpl = re.sub(r"\[action\]", action, tpl or "", flags=re.I)
+                prefix = controller_prefix
+                if tpl.startswith("/") or tpl.startswith("~/"):
+                    prefix, tpl = "", tpl.lstrip("~")
+                prefix = re.sub(r"\[action\]", action, prefix, flags=re.I)
+                kind = "aspnet controller" if (controller_prefix or ctrl_match) else "aspnet route"
+                backend.append({"kind": kind, "route": _join_aspnet_route(prefix, tpl), "methods": [verb], "file": f"{rel}:{ln}"})
+            pending = []
+    return backend, pages
 
 
 def spring_routes(text: str, rel: str) -> list[dict]:
@@ -1329,36 +1471,10 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
             if USE_SERVER.search(text):
                 names = [a or b for a, b in EXPORTED_FN.findall(text)]
                 actions.append({"file": rel, "exports": names[:20]})
-        if ext in CS:
-            lines = text.splitlines()
-            ctrl_match = re.search(r"\bclass\s+(\w+)Controller\b", text)
-            ctrl_name = ctrl_match.group(1) if ctrl_match else ""
-            controller_prefix = ""
-            for lineno, line in enumerate(lines, 1):
-                stripped = line.strip()
-                if stripped.startswith("//"):
-                    continue
-                route_attr = ASPNET_CONTROLLER_ROUTE.search(line)
-                if route_attr and ctrl_match and lineno <= text[:ctrl_match.start()].count("\n") + 1:
-                    raw_prefix = route_attr.group(1)
-                    if ctrl_name:
-                        raw_prefix = re.sub(r"\[controller\]", ctrl_name, raw_prefix, flags=re.I)
-                    controller_prefix = raw_prefix
-                    continue
-                http_attr = ASPNET_HTTP_ATTR.search(line)
-                if http_attr:
-                    method = http_attr.group(1).upper()
-                    suffix = http_attr.group(2) or ""
-                    full_route = _join_aspnet_route(controller_prefix, suffix)
-                    backend.append({"kind": "aspnet controller", "route": full_route, "methods": [method], "file": f"{rel}:{lineno}"})
-                    continue
-                if route_attr and not controller_prefix:
-                    backend.append({"kind": "aspnet route", "route": _join_aspnet_route("", route_attr.group(1)), "methods": ["*"], "file": f"{rel}:{lineno}"})
-                minimal = ASPNET_MINIMAL_API.search(line)
-                if minimal:
-                    verb = minimal.group(1).removeprefix("Map").removeprefix("map").upper()
-                    method = "*" if verb == "METHODS" else verb
-                    backend.append({"kind": "aspnet minimal api", "route": minimal.group(2), "methods": [method], "file": f"{rel}:{lineno}"})
+        if ext in CS or ext == ".cshtml":
+            asp_backend, asp_pages = aspnet_routes(text, rel)
+            backend.extend(asp_backend)
+            pages.extend(asp_pages)
         if ext in (".html", ".htm"):
             route = re.sub(r"^(?:public|static|www|dist|src)/", "", rel)
             route = "/" + re.sub(r"(?:^|/)index\.html?$", "", route)
