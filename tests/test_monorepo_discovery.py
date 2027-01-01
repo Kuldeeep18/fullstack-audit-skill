@@ -156,3 +156,72 @@ class MonorepoDiscoveryTests(unittest.TestCase):
 
             rels = sorted(p.relative_to(root).as_posix() for p in recon.walk(root, patterns))
             self.assertEqual(rels, ["apps/web/app.ts"])
+
+    def test_find_routes_misleading_monorepo_substrings_and_index_stripping(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Misleading -pages parent dir (page and API index route)
+            _write(root, "apps/my-pages/src/pages/about.tsx", "export default function About() { return null; }\n")
+            _write(root, "apps/my-pages/src/pages/api/orders/index.ts", "export default function handler(req, res) {}\n")
+            # Misleading my-pages/api/ parent dir (must not trigger pages/api/ exclusion or split)
+            _write(root, "apps/my-pages/api/web/src/pages/home.tsx", "export default function Home() { return null; }\n")
+            _write(root, "apps/my-pages/api/web/src/pages/api/ping.ts", "export default function handler(req, res) {}\n")
+            # Misleading -server parent dir with Nuxt server/api and server/routes
+            _write(root, "apps/my-server/server/api/users.get.ts", "export default () => [];\n")
+            _write(root, "apps/my-server/server/routes/health/index.ts", "export default () => ({ ok: true });\n")
+            # Misleading parent dirs affecting Nuxt app/pages and Supabase functions
+            _write(root, "apps/my-app/pages/web/app/pages/dashboard.vue", "<template><div /></template>\n")
+            _write(root, "apps/my-supabase/functions/pkg/supabase/functions/hello/index.ts", "Deno.serve(() => new Response('hi'));\n")
+            # Root-level and ordinary nested routes
+            _write(root, "pages/index.tsx", "export default function Root() { return null; }\n")
+            _write(root, "pages/contact.tsx", "export default function Contact() { return null; }\n")
+            _write(root, "app/pages/index.vue", "<template><div /></template>\n")
+            _write(root, "server/api/status.post.ts", "export default () => ({ ok: true });\n")
+            _write(root, "supabase/functions/notify/index.ts", "Deno.serve(() => new Response('ok'));\n")
+            _write(root, "apps/web/src/pages/docs/intro.tsx", "export default function Intro() { return null; }\n")
+            # Next.js API root index route
+            _write(root, "pages/api/index.ts", "export default function handler(req, res) {}\n")
+            _write(root, "apps/web/src/pages/api/index.ts", "export default function handler(req, res) {}\n")
+            # Routes ending in "reindex" must not be shortened to "re"
+            _write(root, "apps/my-pages/src/pages/api/reindex.ts", "export default function handler(req, res) {}\n")
+            _write(root, "apps/my-pages/src/pages/reindex.tsx", "export default function Reindex() { return null; }\n")
+            _write(root, "apps/my-server/server/api/reindex.get.ts", "export default () => ({ ok: true });\n")
+            _write(root, "apps/my-app/pages/web/app/pages/reindex.vue", "<template><div /></template>\n")
+
+            files = list(recon.walk(root))
+            texts = {p: recon.read_text(p) for p in files}
+            routes = recon.find_routes(root, files, texts)
+
+            pages = {(item["route"], item["file"]) for item in routes["pages"]}
+            backend = {
+                (item["kind"], item["route"], tuple(item["methods"]), item["file"])
+                for item in routes["backend"]
+            }
+
+            expected_pages = {
+                ("/about", "apps/my-pages/src/pages/about.tsx"),
+                ("/home", "apps/my-pages/api/web/src/pages/home.tsx"),
+                ("/dashboard", "apps/my-app/pages/web/app/pages/dashboard.vue"),
+                ("/", "pages/index.tsx"),
+                ("/contact", "pages/contact.tsx"),
+                ("/", "app/pages/index.vue"),
+                ("/docs/intro", "apps/web/src/pages/docs/intro.tsx"),
+                ("/reindex", "apps/my-pages/src/pages/reindex.tsx"),
+                ("/reindex", "apps/my-app/pages/web/app/pages/reindex.vue"),
+            }
+            self.assertEqual(pages, expected_pages)
+
+            expected_backend = {
+                ("next pages api", "/api/orders", ("*",), "apps/my-pages/src/pages/api/orders/index.ts"),
+                ("next pages api", "/api/ping", ("*",), "apps/my-pages/api/web/src/pages/api/ping.ts"),
+                ("nuxt/nitro server route", "/api/users", ("GET",), "apps/my-server/server/api/users.get.ts"),
+                ("nuxt/nitro server route", "/routes/health", ("*",), "apps/my-server/server/routes/health/index.ts"),
+                ("supabase edge function", "/functions/v1/hello", ("*",), "apps/my-supabase/functions/pkg/supabase/functions/hello/index.ts"),
+                ("nuxt/nitro server route", "/api/status", ("POST",), "server/api/status.post.ts"),
+                ("supabase edge function", "/functions/v1/notify", ("*",), "supabase/functions/notify/index.ts"),
+                ("next pages api", "/api", ("*",), "pages/api/index.ts"),
+                ("next pages api", "/api", ("*",), "apps/web/src/pages/api/index.ts"),
+                ("next pages api", "/api/reindex", ("*",), "apps/my-pages/src/pages/api/reindex.ts"),
+                ("nuxt/nitro server route", "/api/reindex", ("GET",), "apps/my-server/server/api/reindex.get.ts"),
+            }
+            self.assertEqual(backend, expected_backend)
