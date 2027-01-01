@@ -1629,7 +1629,7 @@ RULES = [
     ("remix-open-redirect", "Open redirect", JS, R(r"(?<![\w.])redirect\(\s*(?:String\(\s*)?(?:[\w$]+\.)?(?:get\(|formData|searchParams|params\.|request\.)|(?<![\w.])redirect\(\s*(?:next|returnTo|redirectTo|returnUrl)\b"), "Remix redirect() target from request data: allowlisted, or an open redirect after login/forms?", R(r"@remix-run/|react-router")),
     ("cookie-weak-flags", "Auth / sessions", JS, R(r"\b(?:secure|httpOnly)\s*:\s*false"), "Cookie created with secure/httpOnly off: is it a session cookie, and is that deliberate?", R(r"createCookie|createSessionStorage|cookies\.set|setCookie")),
     # --- Frontend bug leads ---
-    ("fe-img-no-alt", "Frontend: a11y", JS | MARKUP, R(r"<img\b(?![^>]*\balt\s*=)[^>]*>"), "Image without alt attribute."),
+    ("fe-img-no-alt", "Frontend: a11y", JS | MARKUP, R(r"<img\b"), "Image without alt attribute."),
     ("fe-click-div", "Frontend: a11y", JS | MARKUP, R(r"<(?:div|span|li|td)\b[^>]*\bon[Cc]lick\s*="), "Click handler on a non-interactive element (keyboard users?)."),
     ("fe-index-key", "Frontend: React", JS, R(r"key\s*=\s*\{\s*(?:index|i|idx)\s*\}"), "Array index as key: wrong item updates if the list reorders/deletes."),
     ("fe-fixed-width", "Frontend: responsive", CSS | JS | MARKUP, R(r"(?<![-\w])(?:min-)?width\s*:\s*['\"]?(?:[6-9]\d{2}|\d{4,})px"), "Large fixed width: horizontal overflow on mobile?"),
@@ -1803,6 +1803,23 @@ def redact(value: str) -> str:
 def clip(line: str, n: int = 170) -> str:
     line = line.strip()
     return line if len(line) <= n else line[: n - 3] + "..."
+
+
+def img_missing_alt(line: str, start: int) -> bool:
+    """Only count attributes and closing > outside quotes and JSX expressions."""
+    depth = 0
+    tokens = r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[{}>]|(?<=\s)alt\s*='''
+    for match in re.finditer(tokens, line[start:]):
+        token = match.group()
+        if token == "{":
+            depth += 1
+        elif token == "}":
+            depth = max(0, depth - 1)
+        elif depth == 0 and token == ">":
+            return True
+        elif depth == 0 and token.startswith("alt"):
+            return False
+    return False
 
 
 def run_script_lines(lines: list[str]) -> list[str]:
@@ -2295,12 +2312,25 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 continue
             if rid == "xxe-python-xml" and re.search(r"(?m)^[^#\n]*\b(?:import|from)\s+defusedxml\b", text):
                 continue
-            for lineno, line in enumerate(run_script_lines(lines) if rid == "gha-script-injection" else lines, 1):
+            scan_lines = lines
+            if rid == "gha-script-injection":
+                scan_lines = run_script_lines(lines)
+            elif rid == "fe-fixed-width" and "@" in text:
+                # Mask only the condition, keeping line numbers and same-line declarations.
+                scan_lines = re.sub(
+                    r"@(?:media|container|supports)\b[^{};]*\)",
+                    lambda m: re.sub(r"[^\r\n]", " ", m.group()), text, flags=re.I,
+                ).splitlines()
+            for lineno, line in enumerate(scan_lines, 1):
                 if len(line) > 3000:
                     continue
-                if rx.search(line):
+                if rid == "fe-img-no-alt":
+                    matched = any(img_missing_alt(line, m.end()) for m in rx.finditer(line))
+                else:
+                    matched = rx.search(line)
+                if matched:
                     seen_rule_lines.add((rid, lineno))
-                    record(rid, rel, lineno, line)
+                    record(rid, rel, lineno, lines[lineno - 1])
 
         for rid, lineno in multiline_sqli_hits(ext, text, seen_rule_lines):
             record(rid, rel, lineno, lines[lineno - 1] if 0 < lineno <= len(lines) else "")

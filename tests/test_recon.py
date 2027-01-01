@@ -549,6 +549,38 @@ def test_max_per_rule_rejects_zero_and_negative(tmp_path):
         assert "--max-per-rule must be >= 1" in proc.stderr
 
 
+def test_fixed_width_ignores_conditions_but_checks_declarations(tmp_path):
+    path = tmp_path / "layout.css"
+    css = """@media (min-width: 768px) {
+  .panel { width: 920px; }
+}
+@container sidebar (min-width: 640px) { .card { width: 100%; } }
+@supports (width: 1000px) { .wide { min-width: 800px; } }
+@media screen and
+  (min-width: 1024px) { .small { max-width: 960px; } }
+@supports (min-width: 900px) { .fluid { width: auto; } }
+"""
+    hits = recon.scan_hotspots(tmp_path, [path], {path: css}, 50)["hits"]
+    assert [hit["loc"] for hit in hits["fe-fixed-width"]] == ["layout.css:2", "layout.css:5"]
+
+
+def test_img_no_alt_checks_past_jsx_operators(tmp_path):
+    path = tmp_path / "Images.tsx"
+    jsx = """<img onError={(e) => hide(e)} src="/a.png" alt="Logo" />
+<img src={size > 2 ? large : small} alt="" />
+<img onLoad={() => { if (size > 2) resize(); }} alt={label} />
+<img onError={(e) => hide(e)} src="/a.png" />
+<img src={size > 2 ? large : small} /><img alt="Other" />
+<img src="/plain.png" />
+<img title="a > b" alt="Chart" />
+<img data-alt="metadata" src="/plain.png" />
+"""
+    hits = recon.scan_hotspots(tmp_path, [path], {path: jsx}, 50)["hits"]
+    assert [hit["loc"] for hit in hits["fe-img-no-alt"]] == [
+        "Images.tsx:4", "Images.tsx:5", "Images.tsx:6", "Images.tsx:8"
+    ]
+
+
 def test_find_routes_skips_frontend_axios_client_calls(tmp_path):
     app = tmp_path / "app"
     (app / "src").mkdir(parents=True)
