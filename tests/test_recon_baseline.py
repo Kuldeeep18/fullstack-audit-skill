@@ -115,6 +115,31 @@ def test_baseline_detects_new_hotspot_past_default_per_rule_limit(tmp_path: Path
     assert data["hotspots"]["code-eval"]["hits"][0]["loc"] == "app.js:31"
 
 
+def test_baseline_does_not_mark_truncated_existing_hit_as_resolved(tmp_path: Path):
+    repo = tmp_path / "app"
+    repo.mkdir()
+    later_src = repo / "z.js"
+    later_src.write_text("const value = eval(userInput);\n" * 30, encoding="utf-8")
+    base_json = tmp_path / "base.json"
+    baseline = _run_recon(repo, "--out", str(tmp_path / "base.md"), "--json", str(base_json))
+    assert baseline.returncode == 0, baseline.stderr
+
+    (repo / "a.js").write_text("const value = eval(userInput);\n", encoding="utf-8")
+    diff_json = tmp_path / "diff.json"
+    diff = _run_recon(
+        repo,
+        "--baseline", str(base_json),
+        "--out", str(tmp_path / "diff.md"),
+        "--json", str(diff_json),
+    )
+
+    assert diff.returncode == 0, diff.stderr
+    data = json.loads(diff_json.read_text(encoding="utf-8"))
+    assert data["baseline"]["new"] == 1
+    assert data["baseline"]["unchanged"] == 30
+    assert data["baseline"]["resolved"] == 0
+
+
 def test_max_per_rule_limits_emitted_new_hits_after_baseline_diff(tmp_path: Path):
     repo = tmp_path / "app"
     repo.mkdir()
