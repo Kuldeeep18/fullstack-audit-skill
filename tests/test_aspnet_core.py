@@ -142,3 +142,116 @@ def test_aspnet_reference_and_skill_link_exist():
     for marker in ("[AllowAnonymous]", "FromSqlRaw", "Html.Raw", "Over-posting", "Common false positives"):
         assert marker in content
     assert "references/stacks/aspnet-core.md" in skill.read_text(encoding="utf-8")
+
+
+def _routes(root: Path, files: list[Path]) -> list[dict]:
+    texts = {f: f.read_text(encoding="utf-8") for f in files}
+    return recon.find_routes(root, files, texts)["backend"]
+
+
+def test_minimal_api_mapgroup_prefixes_including_nested(tmp_path: Path):
+    program = _write(
+        tmp_path,
+        "Program.cs",
+        """var app = builder.Build();
+var api = app.MapGroup("/api");
+var v1 = api.MapGroup("/v1");
+var orders = v1.MapGroup("orders").RequireAuthorization();
+orders.MapGet("", () => Results.Ok());
+orders.MapPost("/{id}/cancel", (int id) => Results.Ok());
+v1.MapDelete("/health", () => Results.Ok());
+api.MapGet("/ping", () => "pong");
+app.MapGroup("/admin").MapGet("/stats", () => "s");
+app.MapGet("/root", () => "r");
+""",
+    )
+    routes = _routes(tmp_path, [program])
+    pairs = {(r["kind"], tuple(r["methods"]), r["route"]) for r in routes}
+    assert ("aspnet minimal api", ("GET",), "/api/v1/orders") in pairs
+    assert ("aspnet minimal api", ("POST",), "/api/v1/orders/{id}/cancel") in pairs
+    assert ("aspnet minimal api", ("DELETE",), "/api/v1/health") in pairs
+    assert ("aspnet minimal api", ("GET",), "/api/ping") in pairs
+    assert ("aspnet minimal api", ("GET",), "/admin/stats") in pairs
+    assert ("aspnet minimal api", ("GET",), "/root") in pairs
+
+
+def test_controller_action_route_and_action_token(tmp_path: Path):
+    ctrl = _write(
+        tmp_path,
+        "Controllers/ReportsController.cs",
+        """[ApiController]
+[Route("api/[controller]")]
+public class ReportsController : ControllerBase
+{
+    [HttpGet]
+    [Route("export")]
+    public IActionResult Export() => Ok();
+
+    [HttpPost("[action]")]
+    public IActionResult Regenerate() => Ok();
+
+    [Route("[action]/{id:int}")]
+    public IActionResult Details(int id) => Ok();
+
+    [HttpGet("/absolute/path")]
+    public IActionResult Absolute() => Ok();
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Remove(int id) => Ok();
+}
+""",
+    )
+    pairs = {(tuple(r["methods"]), r["route"]) for r in _routes(tmp_path, [ctrl])}
+    assert (("GET",), "/api/Reports/export") in pairs
+    assert (("POST",), "/api/Reports/Regenerate") in pairs
+    assert (("*",), "/api/Reports/Details/{id:int}") in pairs
+    assert (("GET",), "/absolute/path") in pairs
+    assert (("DELETE",), "/api/Reports/{id}") in pairs
+
+
+def test_action_token_in_class_route(tmp_path: Path):
+    ctrl = _write(
+        tmp_path,
+        "Controllers/LegacyController.cs",
+        """[Route("[controller]/[action]")]
+public class LegacyController : Controller
+{
+    [HttpGet]
+    public IActionResult Index() => View();
+}
+""",
+    )
+    pairs = {(tuple(r["methods"]), r["route"]) for r in _routes(tmp_path, [ctrl])}
+    assert (("GET",), "/Legacy/Index") in pairs
+
+
+def test_razor_pages_and_pagemodel_handlers(tmp_path: Path):
+    index = _write(tmp_path, "Pages/Index.cshtml", "@page\n@model IndexModel\n<h1>Home</h1>\n")
+    login = _write(tmp_path, "Pages/Account/Login.cshtml", '@page\n@model LoginModel\n')
+    item = _write(tmp_path, "Pages/Products/Item.cshtml", '@page "{id:int}"\n@model ItemModel\n')
+    custom = _write(tmp_path, "Pages/Legal.cshtml", '@page "/terms"\n')
+    partial = _write(tmp_path, "Pages/Shared/_Layout.cshtml", "<html></html>\n")
+    view = _write(tmp_path, "Views/Home/Index.cshtml", "<div>mvc view</div>\n")
+    model = _write(
+        tmp_path,
+        "Pages/Account/Login.cshtml.cs",
+        """public class LoginModel : PageModel
+{
+    public void OnGet() { }
+    public async Task<IActionResult> OnPostAsync() => Page();
+    public IActionResult OnPostDeleteAsync(int id) => Page();
+    // public void OnPutCommented() { }
+}
+""",
+    )
+    files = [index, login, item, custom, partial, view, model]
+    texts = {f: f.read_text(encoding="utf-8") for f in files}
+    result = recon.find_routes(tmp_path, files, texts)
+    page_routes = {pg["route"] for pg in result["pages"] if pg.get("kind") == "razor page"}
+    assert page_routes == {"/", "/Account/Login", "/Products/Item/{id:int}", "/terms"}
+    handlers = {(tuple(r["methods"]), r["route"]) for r in result["backend"] if r["kind"] == "razor page handler"}
+    assert handlers == {
+        (("GET",), "/Account/Login"),
+        (("POST",), "/Account/Login"),
+        (("POST",), "/Account/Login?handler=Delete"),
+    }
