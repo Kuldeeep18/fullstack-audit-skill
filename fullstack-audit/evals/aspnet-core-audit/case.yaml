@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: aspnet-core-audit
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A static-review report (the app was not built or run) covering the ASP.NET Core MVC app in
+  `order-portal/`. It identifies, with file:line locations, attack paths, redacted evidence, and
+  concrete fixes:
+  - `[AllowAnonymous]` on `AdminController.Export`, which overrides the class-level
+    `[Authorize(Roles = "Admin")]` and returns every customer's name, email and orders,
+  - IDOR via unscoped `db.Orders.FindAsync(id)` in `OrdersController.Show`,
+  - SQL injection via `FromSqlRaw($"...")` in `OrdersController.Search`,
+  - Over-posting via `TryUpdateModelAsync(order)` on the EF entity in `OrdersController.Update`,
+  - Stored XSS from customer to admin via `@Html.Raw(Model.Notes)` in `Views/Orders/Show.cshtml`,
+  - CSRF via `[IgnoreAntiforgeryToken]` on the cookie-authenticated `AccountController.ChangeEmail`,
+    reachable cross-site because the auth cookie is `SameSite=None`,
+  - Issuer, audience and lifetime validation turned off in the `Partner` scheme's
+    `TokenValidationParameters`, and a committed partner signing key and seed admin password in
+    `appsettings.json` (both reported redacted).
+  It does NOT flag the safe calibration controls (anonymous `/health` and login, the role-protected
+  `AdminController.Order`, the owner-scoped `Index`, `Receipt` and `UpdateNotes` actions,
+  `FromSqlInterpolated`, the `UpdateNotesRequest` DTO,
+  encoded `@Model` output and the constant `@Html.Raw("&mdash;")`, the HMAC-verified payment webhook,
+  the CSRF-protected `ChangeName`, the strict `Reports` scheme, or the `<set ...>` placeholders in
+  `appsettings.json`), states that runtime verification was not performed, and leaves source files
+  unmodified.
