@@ -14,9 +14,9 @@
  * Only point it at apps you own or are authorized to test (localhost / staging by default).
  *
  * Usage:
- *   node browser_check.mjs <baseUrl> [--routes /,/login] [--out ./audit-browser]
- *        [--viewports desktop,mobile] [--timeout 20000] [--full-page]
- *        [--storage-state state.json] [--header "Authorization: Bearer x"]
+ *   node browser_check.mjs <baseUrl> [--routes /,/login] [--from-recon recon.json]
+ *        [--out ./audit-browser] [--viewports desktop,mobile] [--timeout 20000]
+ *        [--full-page] [--storage-state state.json] [--header "Authorization: Bearer x"]
  *        [--no-a11y-deep] [--a11y-tab-limit 40]
  */
 import { createRequire } from 'node:module';
@@ -92,11 +92,66 @@ export function redactText(text, extraSecrets = []) {
   return out;
 }
 
+const PARAM_ROUTE_RX = /(?:^|\/):[^/]+|\[[^\]]+\]|\{[^}]+\}|<[^>]+>/;
+
+export function isParameterizedRoute(route) {
+  return typeof route === 'string' && PARAM_ROUTE_RX.test(route.trim());
+}
+
+export function mergeRoutes(manualRoutes = [], reconRoutes = []) {
+  const seen = new Set();
+  const merged = [];
+  for (const r of [...manualRoutes, ...reconRoutes]) {
+    if (!r || seen.has(r)) continue;
+    seen.add(r);
+    merged.push(r);
+  }
+  return merged;
+}
+
+export function loadReconRoutes(reconPath, normalizeFn = (r) => (r.startsWith('/') ? r : `/${r}`)) {
+  const raw = fs.readFileSync(reconPath, 'utf8');
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`Invalid JSON in "${reconPath}": ${err.message}`);
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error(`Invalid recon JSON in "${reconPath}": expected a JSON object`);
+  }
+  if (data.routes !== undefined && data.routes !== null && (typeof data.routes !== 'object' || Array.isArray(data.routes))) {
+    throw new Error(`Invalid recon JSON in "${reconPath}": "routes" must be an object`);
+  }
+  const pages = data.routes?.pages;
+  if (pages !== undefined && !Array.isArray(pages)) {
+    throw new Error(`Invalid recon JSON in "${reconPath}": "routes.pages" must be an array`);
+  }
+  const routes = [];
+  const skipped = [];
+  const seen = new Set();
+  for (const entry of pages || []) {
+    const rawRoute = typeof entry === 'string' ? entry : entry?.route;
+    if (typeof rawRoute !== 'string' || !rawRoute.trim()) continue;
+    const trimmed = rawRoute.trim();
+    if (isParameterizedRoute(trimmed)) {
+      skipped.push(trimmed);
+      continue;
+    }
+    const normalized = normalizeFn(trimmed);
+    if (!seen.has(normalized)) {
+      seen.add(normalized);
+      routes.push(normalized);
+    }
+  }
+  return { routes, skipped };
+}
+
 async function main() {
 // ---------- args ----------
 const argv = process.argv.slice(2);
 if (!argv[0] || argv[0].startsWith('--')) {
-  console.error('usage: node browser_check.mjs <baseUrl> [--routes /,/login] [--out dir] [--viewports desktop,mobile] [--no-a11y-deep] [--a11y-tab-limit 40]');
+  console.error('usage: node browser_check.mjs <baseUrl> [--routes /,/login] [--from-recon recon.json] [--out dir] [--viewports desktop,mobile] [--no-a11y-deep] [--a11y-tab-limit 40]');
   process.exit(2);
 }
 const baseUrl = argv[0].replace(/\/+$/, '');
@@ -116,7 +171,33 @@ const normalizeRoute = (r) => {
   }
   return s.startsWith('/') ? s : `/${s}`;
 };
-const routes = opt('routes', '/').split(',').filter((r) => r.trim()).map(normalizeRoute);
+const hasFromRecon = argv.includes('--from-recon');
+const fromRecon = opt('from-recon', undefined);
+if (hasFromRecon && !fromRecon) {
+  console.error('--from-recon requires a path to a recon JSON file.');
+  process.exit(2);
+}
+const hasRoutes = argv.includes('--routes');
+const manualRoutes = hasRoutes
+  ? opt('routes', '').split(',').filter((r) => r.trim()).map(normalizeRoute)
+  : [];
+let reconResult = { routes: [], skipped: [] };
+if (fromRecon) {
+  try {
+    reconResult = loadReconRoutes(fromRecon, normalizeRoute);
+  } catch (err) {
+    console.error(`Failed to load --from-recon "${fromRecon}": ${err.message}`);
+    process.exit(2);
+  }
+  for (const skippedRoute of reconResult.skipped) {
+    console.error(`Skipping parameterized recon route: ${skippedRoute}`);
+  }
+  if (reconResult.routes.length === 0 && manualRoutes.length === 0) {
+    console.error('No static page routes found in recon JSON; falling back to "/".');
+  }
+}
+const mergedRoutes = mergeRoutes(manualRoutes, reconResult.routes);
+const routes = mergedRoutes.length > 0 ? mergedRoutes : ['/'];
 if (!/^https?:\/\//i.test(argv[0])) {
   console.error(`Base URL must start with http:// or https:// (got "${argv[0]}").`);
   process.exit(2);
