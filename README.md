@@ -125,6 +125,7 @@ node fullstack-audit/scripts/browser_check.mjs http://localhost:3000 --routes /,
 - `--baseline FILE`: compare against an earlier `--json` report and emit only new leads; add `--fail-on-new` to exit with status 1 when new non-test leads appear (requires `--baseline`)
 - `--max-per-rule N`: limit the hits listed per rule (default 30; must be at least 1)
 - `--exclude PATTERN`: skip names, paths or globs (repeatable or comma-separated, see below)
+- `--quiet`, `-q`: suppress informational stdout output; errors remain visible on stderr
 
 `browser_check.mjs` options:
 

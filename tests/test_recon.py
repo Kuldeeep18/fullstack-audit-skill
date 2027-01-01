@@ -810,3 +810,68 @@ def test_nextjs_hotspot_leads_positive_and_safe_controls(tmp_path):
         assert recon._is_nextjs_cve_2025_29927_vulnerable(bad) is True, bad
     for good in ("11.1.3", "12.3.5", "13.5.9", "14.2.25", "15.2.3", "16.0.0", "latest", "canary"):
         assert recon._is_nextjs_cve_2025_29927_vulnerable(good) is False, good
+
+
+def test_quiet_mode_suppresses_stdout_and_writes_json(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "server.js").write_text(
+        "const http = require('node:http');\n"
+    )
+
+    json_out = tmp_path / "recon.json"
+
+    proc = subprocess.run(
+        [
+            sys.executable, str(RECON), str(app),
+            "--json", str(json_out), "--quiet",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == ""
+    assert json_out.is_file()
+    json.loads(json_out.read_text(encoding="utf-8"))
+
+
+def test_quiet_mode_suppresses_markdown_message_and_writes_report(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "server.js").write_text("const x = 1;\n")
+
+    md_out = tmp_path / "recon.md"
+
+    proc = subprocess.run(
+        [
+            sys.executable, str(RECON), str(app),
+            "--out", str(md_out), "--quiet",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == ""
+    assert md_out.is_file()
+    assert "# Recon:" in md_out.read_text(encoding="utf-8")
+
+
+def test_quiet_mode_does_not_suppress_errors(tmp_path):
+    missing = tmp_path / "missing"
+
+    proc = subprocess.run(
+        [
+            sys.executable, str(RECON), str(missing), "--quiet",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+    assert proc.returncode == 2
+    assert proc.stdout == ""
+    assert "not a directory" in proc.stderr

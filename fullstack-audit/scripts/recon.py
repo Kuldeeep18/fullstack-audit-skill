@@ -14,7 +14,11 @@ Secret values are redacted in the output.
 Usage:
   python recon.py <repo-root> [--out report.md] [--json report.json]
                               [--sarif report.sarif] [--sarif-exclude-tests]
-                              [--max-per-rule 30] [--exclude PATTERN[,PATTERN...]]
+                              [--quiet] [--max-per-rule 30]
+                              [--exclude PATTERN[,PATTERN...]]
+
+Use --quiet or -q to suppress informational stdout output.
+Error messages on stderr are still displayed.
 """
 from __future__ import annotations
 
@@ -3146,6 +3150,8 @@ def main() -> int:
     ap.add_argument("--max-per-rule", type=int, default=30)
     ap.add_argument("--exclude", action="append", default=[], metavar="PATTERN",
                     help="exclude a name, relative path, or glob (repeatable, comma-separated)")
+    ap.add_argument("-q", "--quiet", action="store_true",
+                    help="suppress informational stdout output")
     args = ap.parse_args()
 
     if args.max_per_rule < 1:
@@ -3217,11 +3223,18 @@ def main() -> int:
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(md, encoding="utf-8")
+
         total_hits = sum(hs["counts"].values())
-        print(f"recon written to {args.out}: {len(files)} files, {len(routes['backend'])} backend handlers, "
-              f"{len(routes['pages'])} pages, {total_hits} hotspot hits")
-    else:
+
+        if not args.quiet:
+            print(
+                f"recon written to {args.out}: {len(files)} files, "
+                f"{len(routes['backend'])} backend handlers, "
+                f"{len(routes['pages'])} pages, {total_hits} hotspot hits"
+            )
+    elif not args.quiet:
         print(md)
+
     if args.json_out:
         data = {
             "schema_version": "1.0",

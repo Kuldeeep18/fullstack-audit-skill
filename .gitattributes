@@ -3,3 +3,5 @@
 *.py text eol=lf
 *.mjs text eol=lf
 *.skill binary
+# Keep packaged skill sources consistent across platforms.
+fullstack-audit/** text=auto eol=lf
