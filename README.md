@@ -371,7 +371,7 @@ fullstack-audit/
 │   ├── report-template.md           report structure and writing rules
 │   ├── fixing.md                    fix-and-verify contract (only when asked to fix)
 │   └── stacks/                      framework traps + common false positives
-│       ├── nextjs-react.md  node-express.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md  rails.md  sveltekit-nuxt-remix.md  aspnet-core.md
+│       ├── nextjs-react.md  node-express.md  go.md  supabase-firebase.md  python-web.md  php-laravel-wordpress.md  rails.md  sveltekit-nuxt-remix.md  aspnet-core.md
 ├── scripts/
 │   ├── recon.py                     stack detection, route inventory, risky-pattern hotspots (secrets redacted)
 │   └── browser_check.mjs            Playwright smoke QA at desktop + mobile: errors, overflow, a11y, headers, screenshots

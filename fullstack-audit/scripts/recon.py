@@ -775,6 +775,38 @@ def _rust_routes(text: str, rel: str) -> list[dict]:
     return [found[key] for key in sorted(found)]
 
 
+GO_MODULES = {
+    "github.com/gin-gonic/gin": "Gin",
+    "github.com/labstack/echo": "Echo",
+    "github.com/gofiber/fiber": "Fiber",
+    "github.com/go-chi/chi": "chi",
+}
+
+
+def go_requirements(text: str):
+    """Only direct requirements identify a framework. Ignore replace/exclude blocks."""
+    in_require = False
+    for line in text.splitlines():
+        code, _, comment = line.partition("//")
+        fields = code.replace("(", " ( ").split()
+        if not fields:
+            continue
+        if fields == [")"]:
+            in_require = False
+        elif fields == ["require", "("]:
+            in_require = True
+        else:
+            if fields[0] == "require":
+                fields = fields[1:]
+            elif not in_require:
+                continue
+            if len(fields) != 2 or re.match(r"\s*indirect\b", comment):
+                continue
+            module = re.sub(r"/v\d+$", "", fields[0].strip('"'))
+            if module in GO_MODULES:
+                yield GO_MODULES[module]
+
+
 def _normalize_py_name(name: str) -> str:
     """PEP 503 normalization: runs of -, _ and . collapse to a single -."""
     return re.sub(r"[-_.]+", "-", name.lower())
@@ -890,6 +922,13 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
                 add("Ruby on Rails", rel)
         elif name == "go.mod":
             add("Go", rel)
+            for framework in go_requirements(get_text(p)):
+                add(framework, rel)
+        elif p.suffix.lower() == ".go":
+            source = get_text(p)
+            if "net/http" in source and go_http_server(source):
+                add("Go", rel)
+                add("net/http", rel)
         elif name.endswith(".csproj"):
             text = get_text(p)
             if "Microsoft.NET.Sdk.Web" in text or "Microsoft.AspNetCore" in text:
@@ -942,7 +981,9 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
         if mig.is_dir():
             rel_mig = mig.relative_to(root).as_posix().rstrip("/") + "/"
             add("Supabase migrations", rel_mig)
-    return {"technologies": {k: v[:3] for k, v in sorted(found.items())}, "versions": versions}
+    # Keep Go before the framework labels, preserving the order of other stacks.
+    technologies = {k: found[k][:3] for k in sorted(found, key=lambda k: (k != "Go", k))}
+    return {"technologies": technologies, "versions": versions}
 
 
 # --------------------------------------------------------------------------------------
@@ -1405,6 +1446,225 @@ def spring_routes(text: str, rel: str) -> list[dict]:
     if pending:
         emit(pending)
     return routes
+# Go strings and comments can contain entire examples. Keep literals atomic and
+# index balanced delimiters so inline handlers don't look like extra arguments.
+GO_TOKEN = re.compile(
+    r'//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|`[^`]*(?:`|\Z)|'
+    r'"(?:[^"\\\n]|\\.)*"?|\'(?:[^\'\\\n]|\\.)*\'?|\w+|:=|==|\S'
+)
+
+
+class GoSource:
+    def __init__(self, text: str):
+        self.tokens, self.lines, self.ends = [], [], {}
+        stack = []
+        line, last = 1, 0
+        for match in GO_TOKEN.finditer(text):
+            line += text.count("\n", last, match.start())
+            last = match.start()
+            token = match[0]
+            if token.startswith(("//", "/*")):
+                continue
+            pos = len(self.tokens)
+            if token in ("(", "[", "{"):
+                stack.append(pos)
+            elif token in (")", "]", "}") and stack:
+                self.ends[stack.pop()] = pos
+            self.tokens.append(token)
+            self.lines.append(line)
+        self.imports = self._imports()
+
+    def assignment(self, start: int) -> list[str]:
+        """Simple RHS only. Skip over nested calls and stop at statement boundaries."""
+        end = start
+        while end < len(self.tokens) and self.tokens[end] not in (";", "{", "}", ",", ")"):
+            if end > start and self.lines[end] != self.lines[end - 1] and self.tokens[end - 1] not in ("+", "."):
+                break
+            end = self.ends.get(end, end) + 1
+        return self.tokens[start:end]
+
+    def args(self, opening: int) -> list[list[str]]:
+        end = self.ends.get(opening, opening)
+        start = i = opening + 1
+        args = []
+        while i < end:
+            if self.tokens[i] == ",":
+                args.append(self.tokens[start:i])
+                start = i + 1
+            i = self.ends.get(i, i) + 1
+        if start < end:
+            args.append(self.tokens[start:end])
+        return args
+
+    def _imports(self) -> dict[str, str]:
+        aliases = {}
+        t = self.tokens
+        for i, token in enumerate(t):
+            if token != "import" or i + 1 >= len(t):
+                continue
+            j = i + 1
+            block = t[j] == "("
+            end = self.ends.get(j, len(t))
+            if block:
+                j += 1
+            while j < end:
+                alias = ""
+                if t[j].isidentifier() or t[j] == ".":
+                    alias = t[j]
+                    j += 1
+                if j >= end or t[j][:1] not in ('"', '`'):
+                    break
+                path = re.sub(r"/v\d+$", "", t[j][1:-1])
+                aliases[path] = alias or path.rsplit("/", 1)[-1]
+                if not block:
+                    break
+                j += 1
+                if j < end and t[j] == ";":
+                    j += 1
+        return aliases
+
+
+def go_http_server(text: str) -> bool:
+    src = GoSource(text)
+    http = src.imports.get("net/http")
+    server = {"NewServeMux", "ServeMux", "HandleFunc", "Handle", "ListenAndServe",
+              "ListenAndServeTLS", "Serve", "Server", "DefaultServeMux"}
+    t = src.tokens
+    return any(token == http and t[i + 1] == "." and t[i + 2] in server
+               for i, token in enumerate(t) if i + 2 < len(t))
+
+
+GO_RECEIVERS = {"app", "r", "e", "router", "api", "routes", "server", "mux"}
+GO_ROUTERS = {
+    "gin": {"Default", "New", "Engine", "RouterGroup", "IRouter", "IRoutes"},
+    "echo": {"New", "Echo", "Group"},
+    "fiber": {"New", "App", "Router"},
+    "chi": {"NewRouter", "NewMux", "Mux", "Router"},
+    "http": {"NewServeMux", "ServeMux", "DefaultServeMux"},
+}
+GO_VERBS = {"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"}
+GO_ROUTE_CALLS = GO_VERBS | {v.title() for v in GO_VERBS} | {"Handle", "HandleFunc", "Group", "Route", "Use"}
+
+
+def go_path(arg: list[str]) -> str:
+    if len(arg) == 1 and arg[0].startswith(('"', '`')):
+        return arg[0][1:-1].replace("\n", r"\n")
+    return "(dynamic)"
+
+
+def go_join(prefix: str, path: str) -> str:
+    if not prefix or not path:
+        return prefix or path
+    return prefix.rstrip("/") + "/" + path.lstrip("/")
+
+
+def go_registration(framework: str, call: str, args: list[list[str]]):
+    """A client Get(url) or HandlerFunc conversion isn't a route registration."""
+    if len(args) < 2 or not args[1]:
+        return None
+    path = go_path(args[0])
+    if call in ("Handle", "HandleFunc"):
+        if framework not in ("", "http", "chi") or (not framework and "/" not in path):
+            return None
+        kind = "chi" if framework == "chi" else "net/http"
+        # Since Go 1.22 a ServeMux pattern can include a method and a host.
+        parts = path.split(None, 1)
+        if len(parts) == 2:
+            return kind, parts[0], parts[1]
+        return kind, "?" if path == "(dynamic)" else "*", path
+    if framework in ("gin", "echo") and not call.isupper():
+        return None
+    if framework in ("chi", "fiber") and call.isupper():
+        return None
+    if not framework and (not path.startswith("/") or args[1][0] in ("&", "nil")):
+        return None
+    kind = "chi" if framework == "chi" else framework.title()
+    if not kind:
+        kind = "Gin/Echo" if call.isupper() else "Fiber/chi"
+    return kind, call.upper(), path
+
+
+def go_routes(src: GoSource):
+    """Yield registrations and whether a sensitive group needs middleware review."""
+    t = src.tokens
+    packages = {alias: path.split("/")[-1] for path, alias in src.imports.items()
+                if path in GO_MODULES or path == "net/http"}
+    # Receiver -> (framework, prefix, middleware seen, sensitive group).
+    routers = {}
+    scopes = []
+    params = {}
+    callbacks = {}
+    for i, token in enumerate(t):
+        if token == "{":
+            scopes.append(routers)
+            routers = {**routers, **params, **callbacks.pop(i, {})}
+            params = {}
+        elif token == "}" and scopes:
+            routers = scopes.pop()
+        elif token in (":=", "=") and i and i + 3 < len(t):
+            name = t[i - 1]
+            pkg = packages.get(t[i + 1], t[i + 1])
+            if t[i + 2] == "." and t[i + 3] in GO_ROUTERS.get(pkg, ()):
+                routers[name] = (pkg, "", False, False)
+            elif t[i + 2:i + 4] == [".", "Group"]:
+                continue  # resolved below, including g := g.Group(...)
+            elif name in routers or name in GO_RECEIVERS:
+                routers[name] = None  # shadowed by a non-router
+        elif token == "." and i and i + 2 < len(t):
+            name, call = t[i - 1], t[i + 1]
+            pkg = packages.get(name, name)
+            if i >= 2 and call in GO_ROUTERS.get(pkg, ()) and t[i + 2] in (",", ")"):
+                # A typed function parameter, e.g. register(api *gin.RouterGroup).
+                at = i - 3 if t[i - 2] == "*" else i - 2
+                if at >= 0 and t[at].isidentifier():
+                    params[t[at]] = (pkg, "(dynamic)" if call in ("RouterGroup", "Group") else "", False, False)
+            if call not in GO_ROUTE_CALLS or t[i + 2] != "(":
+                continue
+            receiver = routers.get(name)
+            if name not in routers:
+                if pkg == "http" or name in ("mux", "DefaultServeMux"):
+                    receiver = ("http", "", False, False)
+                elif name in GO_RECEIVERS:
+                    receiver = ("", "", False, False)
+            if not receiver:
+                continue
+            framework, prefix, middleware, sensitive = receiver
+            if framework == "http" and call not in ("Handle", "HandleFunc"):
+                continue
+            if call == "Use":
+                routers[name] = (framework, prefix, True, sensitive)
+                continue
+            args = src.args(i + 2)
+            if not args:
+                continue
+            if call in ("Group", "Route"):
+                path = go_path(args[0])
+                if args[-1][:2] == ["func", "("] and "{" in args[-1] and "Router" in args[-1][:7]:
+                    # chi.Route("/v1", func(r chi.Router) {...}) or chi.Group(func ...).
+                    if call == "Group" and len(args) == 1:
+                        path = ""
+                    elif len(args) != 2:
+                        continue
+                    opening = t.index("{", i + 3, src.ends[i + 2])
+                    child = args[-1][2]
+                    target = callbacks.setdefault(opening, {})
+                    framework = "chi"
+                elif call == "Group" and i >= 3 and t[i - 2] in (":=", "="):
+                    child = t[i - 3]
+                    target = routers
+                    middleware = middleware or len(args) > 1
+                else:
+                    continue
+                sensitive = sensitive or bool(re.search(r"(?:^|/)(?:admin|private|protected|internal)(?:/|$)", path, re.I))
+                target[child] = (framework, go_join(prefix, path), middleware, sensitive)
+                continue
+            registration = go_registration(framework, call, args)
+            if not registration:
+                continue
+            kind, method, path = registration
+            path = go_join(prefix, path)
+            review = sensitive and not middleware and len(args) == 2 and "(" not in args[1]
+            yield f"go {kind}", method, path, src.lines[i - 1], review
 
 
 def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
@@ -1423,6 +1683,9 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 backend.append({"kind": "rails route", "route": path, "methods": [method], "file": rel})
         if ext == ".rs":
             backend.extend(_rust_routes(text, rel))
+        if ext == ".go":
+            for kind, method, path, lineno, _ in go_routes(GoSource(text)):
+                backend.append({"kind": kind, "route": path, "methods": [method], "file": f"{rel}:{lineno}"})
         # Next.js / SvelteKit / Nuxt file-system routes
         if ext in JS:
             if "/app/" in f"/{rel}" and stem == "route":
@@ -2397,6 +2660,114 @@ def iac_hits(path: Path, text: str) -> list[tuple[str, int, str]]:
     return [(rid, n, lines[n - 1]) for rid, n in found]
 
 
+# Like the SQL leads, these need more context than a single matching line.
+GO_LEAD_RULES = {
+    "go-sql-dynamic": ("SQL injection", "SQL built with formatting or concatenation. Check variable sources, bind values and allowlist identifiers."),
+    "go-group-auth": ("Access control (lead)", "Sensitive group with no visible middleware on this registration. Verify outer guards and handler-level authorization."),
+    "go-text-template": ("XSS", "text/template used for HTML. Check for untrusted data and use html/template for contextual escaping."),
+    "go-path-join": ("Path traversal", "Request input in filepath.Join. Check containment and symlinks before file access."),
+    "go-jwt-alg": ("Auth / JWT", "Inline JWT key callback without a visible method check. Verify the expected algorithm is pinned."),
+    "go-ignored-input-error": ("Insecure deserialization", "Request decoding error discarded. Reject malformed input before using a partially populated value."),
+}
+
+
+def go_dynamic_sql(expr: list[str]) -> bool:
+    formatted = expr[:4] == ["fmt", ".", "Sprintf", "("]
+    sql = expr[4:] if formatted else expr
+    if not sql or not re.match(r'["`]\s*(?:SELECT|INSERT|UPDATE|DELETE|WITH|ALTER|DROP|CREATE)\b', sql[0], re.I):
+        return False
+    if formatted:
+        return bool(re.search(r"%[-+#0 .\d]*[svqdxfg]", sql[0])
+                    and any(token.isidentifier() for token in sql[1:]))
+    return any(sql[i] == "+" and not sql[i + 1].startswith(('"', '`')) for i in range(1, len(sql) - 1))
+
+
+def go_request_value(expr: list[str]) -> bool:
+    # Only direct request accessors, not arbitrary variables named "file" or "path".
+    return bool(re.match(
+        r"\w+\.(?:URL\.Query\(\)\.Get\(|URL\.Path\b|(?:Post)?FormValue\(|PathValue\(|"
+        r"Params?\(|Query(?:Param)?\(|GetHeader\(|Header\.Get\(|URLParam\()",
+        "".join(expr[:12]),
+    ))
+
+
+def go_discarded(src: GoSource, start: int) -> bool:
+    """Explicit discard or a standalone call, excluding a continued assignment."""
+    t = src.tokens
+    if start == 0 or t[start - 2:start] == ["_", "="]:
+        return True
+    prev = t[start - 1]
+    if prev in ("=", ":=", "(", ",", "return", "if"):
+        return False
+    return prev in ("{", ";") or src.lines[start - 1] < src.lines[start]
+
+
+def go_hotspots(text: str):
+    src = GoSource(text)
+    t = src.tokens
+    text_template = src.imports.get("text/template")
+    jwt = src.imports.get("github.com/golang-jwt/jwt", "jwt")
+    for _, _, _, line, review in go_routes(src):
+        if review:
+            yield "go-group-auth", line
+
+    # Track one local assignment, e.g. q := fmt.Sprintf(...); db.Query(q).
+    values, scopes = {}, []
+    for i, token in enumerate(t):
+        if token == "{":
+            scopes.append(values)
+            values = values.copy()
+        elif token == "}" and scopes:
+            values = scopes.pop()
+        elif token in ("=", ":=") and i:
+            expr = src.assignment(i + 1)
+            values.pop(t[i - 1], None)
+            if go_dynamic_sql(expr) or go_request_value(expr):
+                values[t[i - 1]] = expr
+        if token != "." or not i or t[i + 2:i + 3] != ["("]:
+            continue
+        name, call = t[i - 1], t[i + 1]
+        line = src.lines[i - 1]
+        if re.fullmatch(r"(?:Query(?:Row)?|Exec|Prepare)(?:Context)?", call):
+            args = src.args(i + 2)
+            pos = int(call.endswith("Context"))
+            if len(args) > pos:
+                sql = args[pos]
+                if len(sql) == 1:
+                    sql = values.get(sql[0], sql)
+                if go_dynamic_sql(sql):
+                    yield "go-sql-dynamic", line
+        elif call == "Join" and name == src.imports.get("path/filepath", "filepath"):
+            args = src.args(i + 2)
+            if any(go_request_value(values.get(a[0], a) if len(a) == 1 else a) for a in args):
+                yield "go-path-join", line
+        elif name == jwt and call in ("Parse", "ParseWithClaims"):
+            args = src.args(i + 2)
+            pos = 2 if call == "ParseWithClaims" else 1
+            if len(args) > pos and args[pos][:1] == ["func"]:
+                key = args[pos]
+                if ("return" in key and "Method" not in key and "Alg" not in key
+                        and not any("WithValidMethods" in option for option in args[pos + 1:])):
+                    yield "go-jwt-alg", line
+        elif name == text_template and call in ("New", "ParseFiles", "ParseGlob"):
+            end = src.ends.get(i + 2, i + 2)
+            start = i + 3
+            if call == "New":
+                if t[end + 1:end + 4] != [".", "Parse", "("]:
+                    continue
+                start, end = end + 4, src.ends.get(end + 3, end)
+                if not any("{{" in value for value in t[start:end]):
+                    continue
+            if any(re.search(r'\.html?["`]|<[a-z!][^>]*>', s, re.I) for s in t[start:end]):
+                yield "go-text-template", line
+        elif call == "NewDecoder" and name == src.imports.get("encoding/json", "json"):
+            end = src.ends.get(i + 2, i + 2)
+            if "Body" in t[i + 3:end] and t[end + 1:end + 4] == [".", "Decode", "("] and go_discarded(src, i - 1):
+                yield "go-ignored-input-error", line
+        elif call in ("ShouldBindJSON", "BodyParser") and go_discarded(src, i - 1):
+            yield "go-ignored-input-error", line
+
+
 def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per_rule: int) -> dict:
     hits: dict[str, list[dict]] = defaultdict(list)
     counts: Counter = Counter()
@@ -2407,6 +2778,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         meta[rid] = (cat, note)
     for rid, rx, note in SECRET_RULES:
         meta[rid] = ("Hard-coded secret", note)
+    meta.update(GO_LEAD_RULES)
     for rid, note in SQL_LEAD_RULES:
         meta[rid] = ("BaaS rules", note)
     for rid, cat, note in NEXTJS_LEAD_RULES:
@@ -2552,6 +2924,13 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
 
         for rid, lineno, line in iac_hits(Path(rel), text):
             record(rid, rel, lineno, line)
+        if ext == ".go":
+            for rid, lineno in go_hotspots(text):
+                line = lines[lineno - 1]
+                if rid == "go-jwt-alg":
+                    # Inline key callbacks can return a literal without a named secret.
+                    line = re.sub(r'"(?:[^"\\]|\\.)*"|`[^`]*`', '"[redacted]"', line)
+                record(rid, rel, lineno, line)
 
         specific_values: set[tuple[int, str]] = set()
         for rid, rx, note in SECRET_RULES:

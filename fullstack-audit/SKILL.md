@@ -54,6 +54,7 @@ Load the stack reference that matches the recon result. Each one lists traps spe
 - Next.js / React / Vue / Angular / SPA: `references/stacks/nextjs-react.md`
 - SvelteKit / Nuxt / Remix (React Router framework mode): `references/stacks/sveltekit-nuxt-remix.md`
 - Node (Express, Fastify, NestJS, Hono, Koa): `references/stacks/node-express.md`
+- Go (net/http, Gin, Echo, Fiber, chi): `references/stacks/go.md`
 - Supabase / Firebase / other BaaS: `references/stacks/supabase-firebase.md`
 - Java (Spring Boot): `references/stacks/spring-boot.md`
 - Python (Django, Flask, FastAPI): `references/stacks/python-web.md`
