@@ -8,17 +8,21 @@
 #                                      without asking
 set -euo pipefail
 
+is_blank() {
+  [ -z "${1//[[:space:]]/}" ]
+}
+
 project=""
 force=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --project)
       [ $# -ge 2 ] || { echo "error: --project needs a path" >&2; exit 2; }
-      [ -n "$2" ] || { echo "error: --project needs a path" >&2; exit 2; }
+      ! is_blank "$2" || { echo "error: --project needs a path" >&2; exit 2; }
       project="$2"; shift 2 ;;
     --project=*)
       project="${1#--project=}"
-      [ -n "$project" ] || { echo "error: --project needs a path" >&2; exit 2; }
+      ! is_blank "$project" || { echo "error: --project needs a path" >&2; exit 2; }
       shift ;;
     --force|-f) force=1; shift ;;
     -h|--help)
@@ -35,14 +39,22 @@ if [ ! -f "$src/SKILL.md" ]; then
 fi
 
 if [ -n "$project" ]; then
+  if { [ -e "$project" ] || [ -L "$project" ]; } && [ ! -d "$project" ]; then
+    echo "error: --project path is not a directory: $project" >&2
+    exit 2
+  fi
   dest="$project/.claude/skills/fullstack-audit"
 elif [ -n "${CLAUDE_CONFIG_DIR:-}" ]; then
+  if is_blank "$CLAUDE_CONFIG_DIR"; then
+    echo "error: CLAUDE_CONFIG_DIR must not be whitespace-only" >&2
+    exit 2
+  fi
   dest="$CLAUDE_CONFIG_DIR/skills/fullstack-audit"
 else
   dest="$HOME/.claude/skills/fullstack-audit"
 fi
 
-if [ -e "$dest" ] && [ "$force" -ne 1 ]; then
+if { [ -e "$dest" ] || [ -L "$dest" ]; } && [ "$force" -ne 1 ]; then
   if [ -t 0 ]; then
     printf '%s already exists. Overwrite it? [y/N] ' "$dest"
     read -r answer || answer=""
@@ -91,7 +103,7 @@ trap 'rm -rf "$tmp"' EXIT
 copy_skill_tree "$src" "$tmp/fullstack-audit"
 
 backup=""
-if [ -e "$dest" ]; then
+if [ -e "$dest" ] || [ -L "$dest" ]; then
   backup="${dest}.bak.$$"
   mv "$dest" "$backup"
 fi
@@ -102,7 +114,7 @@ if mv "$tmp/fullstack-audit" "$dest"; then
   fi
 else
   status=$?
-  if [ -n "$backup" ] && [ ! -e "$dest" ]; then
+  if [ -n "$backup" ] && [ ! -e "$dest" ] && [ ! -L "$dest" ]; then
     mv "$backup" "$dest" || true
   fi
   exit "$status"
