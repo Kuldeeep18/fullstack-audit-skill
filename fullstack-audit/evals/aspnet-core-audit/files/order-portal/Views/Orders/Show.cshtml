@@ -1,0 +1,13 @@
+@model Order
+<h1>@Model.Title @Html.Raw("&mdash;") @Model.Status</h1>
+<section class="notes">@Html.Raw(Model.Notes)</section>
+
+<form asp-controller="Orders" asp-action="Update" asp-route-id="@Model.Id" method="post">
+    <label>Title <input name="Title" value="@Model.Title"></label>
+    <button type="submit">Rename</button>
+</form>
+
+<form asp-controller="Orders" asp-action="UpdateNotes" asp-route-id="@Model.Id" method="post">
+    <label>Notes <textarea name="Notes">@Model.Notes</textarea></label>
+    <button type="submit">Save notes</button>
+</form>

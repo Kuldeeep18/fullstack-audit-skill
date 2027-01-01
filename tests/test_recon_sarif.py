@@ -279,6 +279,35 @@ class CliSarifTests(unittest.TestCase):
             self.assertTrue(any(u == "src/App.tsx" for u in uris))
             self.assertFalse(any("tests/" in u for u in uris))
 
+    def test_rls_not_enabled_fingerprint_stable_across_line_shifts(self):
+        def run_for_sql(sql_text: str) -> tuple[str, int]:
+            with tempfile.TemporaryDirectory() as tmp:
+                app = Path(tmp) / "app"
+                app.mkdir()
+                (app / "schema.sql").write_text(sql_text, encoding="utf-8")
+                sarif_path = Path(tmp) / "out.sarif"
+                proc = subprocess.run(
+                    [sys.executable, str(RECON), str(app), "--sarif", str(sarif_path)],
+                    capture_output=True, text=True, timeout=60,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                sarif = json.loads(sarif_path.read_text(encoding="utf-8"))
+                rls_results = [
+                    r for r in sarif["runs"][0]["results"]
+                    if r["ruleId"] == "rls-not-enabled"
+                ]
+                self.assertEqual(len(rls_results), 1)
+                res = rls_results[0]
+                fp = res["partialFingerprints"]["fullstackAuditLead/v1"]
+                line_no = res["locations"][0]["physicalLocation"]["region"]["startLine"]
+                return fp, line_no
+
+        fp1, line1 = run_for_sql("CREATE TABLE items (id int);\n")
+        fp2, line2 = run_for_sql("-- header\n-- comment\nCREATE TABLE items (id int);\n")
+        self.assertEqual(line1, 1)
+        self.assertEqual(line2, 3)
+        self.assertEqual(fp1, fp2)
+
 
 if __name__ == "__main__":
     unittest.main()

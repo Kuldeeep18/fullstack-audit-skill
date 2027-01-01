@@ -156,3 +156,26 @@ def test_hardcoded_jwt_and_weak_hmac_secrets_detected_and_redacted(tmp_path: Pat
         assert raw not in md
         assert raw not in json.dumps(data)
         assert raw not in sarif_text
+
+
+def test_unquoted_env_secrets_redacted_in_rules_snippets(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / ".env").write_text(
+        "NEXT_PUBLIC_ADMIN_SECRET=unquotedrealvalue99\n"
+        "VITE_PRIVATE_PASSWORD=mysecretpass99\n"
+        "NEXT_PUBLIC_EXAMPLE_SECRET=your_placeholder_secret\n",
+        encoding="utf-8",
+    )
+
+    md, data, sarif = _run_recon(app, tmp_path)
+    pub_hits = data["hotspots"].get("public-env-secret", {}).get("hits", [])
+    assert len(pub_hits) >= 2
+    json_text = json.dumps(data)
+    sarif_text = json.dumps(sarif)
+    for raw in ("unquotedrealvalue99", "mysecretpass99"):
+        assert raw not in md
+        assert raw not in json_text
+        assert raw not in sarif_text
+    assert "unquot...[redacted]" in json_text
+    assert "mysecr...[redacted]" in json_text

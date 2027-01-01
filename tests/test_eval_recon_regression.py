@@ -130,6 +130,58 @@ def test_django_drf_audit_eval_regression(tmp_path: Path):
     assert raw_key not in json.dumps(sarif)
 
 
+def test_aspnet_core_audit_eval_regression(tmp_path: Path):
+    fixture = EVALS / "aspnet-core-audit" / "files" / "order-portal"
+    md, data, sarif = _run_recon(fixture, tmp_path)
+
+    for tech in ("ASP.NET Core", "ASP.NET Core JWT Bearer", "Entity Framework Core"):
+        assert tech in data["stack"]["technologies"]
+
+    backend = {(r["kind"], tuple(r["methods"]), r["route"]) for r in data["routes"]["backend"]}
+    for method, route in (
+        ("GET", "/admin/export"),
+        ("GET", "/orders/search"),
+        ("GET", "/orders/{id:int}"),
+        ("POST", "/orders/{id:int}"),
+        ("POST", "/account/email"),
+        ("GET", "/api/partner/orders"),
+        ("POST", "/api/webhooks/payments"),
+    ):
+        assert ("aspnet controller", (method,), route) in backend
+    assert ("aspnet minimal api", ("GET",), "/health") in backend
+
+    # Exact locations: planted bugs are found, and FromSqlInterpolated, the strict Reports
+    # scheme, encoded Razor output and the <set ...> placeholders stay silent.
+    hotspots = data["hotspots"]
+    for rid, expected in {
+        "aspnet-ef-raw-sql": {"Controllers/OrdersController.cs:23"},
+        "aspnet-jwt-validation-off": {"Program.cs:35", "Program.cs:36", "Program.cs:37"},
+        "secret-assignment": {"appsettings.json:6"},
+        "secret-jwt-hardcoded": {"appsettings.json:9"},
+        # These rules flag every use as a lead, so safe uses are listed after the planted one.
+        "aspnet-allow-anonymous": {
+            "Controllers/AdminController.cs:19",
+            "Controllers/AccountController.cs:19",
+            "Controllers/AccountController.cs:23",
+            "Controllers/IntegrationsController.cs:29",
+            "Program.cs:89",
+        },
+        "aspnet-ignore-antiforgery": {
+            "Controllers/AccountController.cs:49",
+            "Controllers/IntegrationsController.cs:30",
+        },
+        "aspnet-razor-html-raw": {"Views/Orders/Show.cshtml:3", "Views/Orders/Show.cshtml:2"},
+    }.items():
+        assert {h["loc"] for h in hotspots[rid]["hits"]} == expected, rid
+
+    # Synthetic secrets must be redacted across Markdown, JSON, and SARIF.
+    settings = json.loads((fixture / "appsettings.json").read_text(encoding="utf-8"))
+    for raw in (settings["Seed"]["AdminPassword"], settings["PartnerJwt"]["SigningKey"]):
+        assert raw.startswith("synthetic-")
+        for output in (md, json.dumps(data), json.dumps(sarif)):
+            assert raw not in output
+
+
 def test_sveltekit_audit_eval_regression(tmp_path: Path):
     fixture = EVALS / "sveltekit-audit" / "files" / "sveltekit-notes"
     _md, data, _sarif = _run_recon(fixture, tmp_path)

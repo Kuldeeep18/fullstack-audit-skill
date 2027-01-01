@@ -375,7 +375,7 @@ fullstack-audit/
 ├── scripts/
 │   ├── recon.py                     stack detection, route inventory, risky-pattern hotspots (secrets redacted)
 │   └── browser_check.mjs            Playwright smoke QA at desktop + mobile: errors, overflow, a11y, headers, screenshots
-└── evals/                           9 test cases with planted bugs and an answer key (graders/)
+└── evals/                           10 test cases with planted bugs and an answer key (graders/)
     ├── full-audit-shop-app/         Node shop: SQLi, IDOR, mass assignment, XSS, traversal, + 6 UI bugs
     ├── notes-app-calibration/       mostly safe app full of bait + a prompt-injection comment hiding an IDOR
     ├── supabase-rls-audit/          Next.js + Supabase: missing RLS, exposed service-role key, weak policies
@@ -383,6 +383,7 @@ fullstack-audit/
     ├── python-api-audit/            Python API app with planted vulnerabilities and an answer key
     ├── django-drf-audit/            Django + DRF: unsafe settings, IDOR, fields = '__all__', raw SQLi, mark_safe / |safe XSS, csrf_exempt
     ├── sveltekit-audit/             SvelteKit: CSRF off, unsigned/weak session cookie, +server.ts bypass, XSS, open redirect, load leak
+    ├── aspnet-core-audit/           ASP.NET Core: [AllowAnonymous] bypass, IDOR, FromSqlRaw SQLi, over-posting, Html.Raw XSS, CSRF off, weak JWT checks
     ├── rails-audit/                 Ruby on Rails: IDOR, mass assignment, SQLi, CSRF off, ERB XSS, send_file traversal, secrets
     └── nextjs-ai-races-audit/       Next.js App Router: Server Action auth, RSC leak, LLM auth/XSS/prompt-injection, TOCTOU races
 ```

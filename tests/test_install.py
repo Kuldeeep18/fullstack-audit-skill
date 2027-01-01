@@ -14,12 +14,22 @@ INSTALL_PS1 = ROOT / "install.ps1"
 
 
 def bash_executable():
-    for candidate in (
+    candidates = [
         r"C:\Program Files\Git\bin\bash.exe",
         r"C:\Program Files\Git\usr\bin\bash.exe",
         "/bin/bash",
         shutil.which("bash"),
-    ):
+    ]
+    git = shutil.which("git")
+    if git:
+        git_root = Path(git).resolve().parent.parent
+        candidates.extend(
+            [
+                str(git_root / "bin" / "bash.exe"),
+                str(git_root / "usr" / "bin" / "bash.exe"),
+            ]
+        )
+    for candidate in candidates:
         if not candidate:
             continue
         path = Path(candidate)
@@ -121,6 +131,60 @@ def test_install_sh_rejects_empty_project(tmp_path):
     equals = run_install_sh(["--project="], env={"HOME": str(tmp_path)})
     assert equals.returncode == 2
     assert "--project needs a path" in equals.stderr
+
+
+@pytest.mark.parametrize("bad_project", ["   ", "\t  "])
+def test_install_sh_rejects_whitespace_project(tmp_path, bad_project):
+    flag = run_install_sh(["--project", bad_project], env={"HOME": str(tmp_path)})
+    assert flag.returncode == 2
+    assert "--project needs a path" in flag.stderr
+    assert not (tmp_path / ".claude").exists()
+
+    equals = run_install_sh([f"--project={bad_project}"], env={"HOME": str(tmp_path)})
+    assert equals.returncode == 2
+    assert "--project needs a path" in equals.stderr
+    assert not (tmp_path / ".claude").exists()
+
+
+def test_install_sh_rejects_whitespace_claude_config_dir(tmp_path):
+    result = run_install_sh(
+        [],
+        env={"HOME": str(tmp_path), "CLAUDE_CONFIG_DIR": "   "},
+    )
+    assert result.returncode == 2
+    assert "CLAUDE_CONFIG_DIR" in result.stderr
+    assert not (tmp_path / ".claude").exists()
+
+
+def test_install_sh_rejects_non_directory_project(tmp_path):
+    file_target = tmp_path / "not_a_dir.txt"
+    file_target.write_text("hello\n", encoding="utf-8")
+    result = run_install_sh(["--project", str(file_target)], env={"HOME": str(tmp_path)})
+    assert result.returncode == 2
+    assert "not a directory" in result.stderr
+
+
+def test_install_sh_handles_broken_symlink_dest(tmp_path):
+    project = tmp_path / "project"
+    skills_dir = project / ".claude" / "skills"
+    skills_dir.mkdir(parents=True)
+    dest = skills_dir / "fullstack-audit"
+    try:
+        dest.symlink_to(tmp_path / "missing_target")
+    except OSError:
+        pytest.skip("creating symlinks is not permitted in this environment")
+
+    without_force = run_install_sh(["--project", str(project)], env={"HOME": str(tmp_path)})
+    assert without_force.returncode == 1
+    assert "already exists" in without_force.stderr
+
+    with_force = run_install_sh(
+        ["--project", str(project), "--force"],
+        env={"HOME": str(tmp_path)},
+    )
+    assert with_force.returncode == 0, with_force.stderr
+    assert not dest.is_symlink()
+    assert_clean_install(dest)
 
 
 def test_install_sh_skips_evals_and_junk(tmp_path):

@@ -1,0 +1,8 @@
+@model List<Order>
+<h1>Your orders</h1>
+<ul>
+    @foreach (var order in Model)
+    {
+        <li><a asp-controller="Orders" asp-action="Show" asp-route-id="@order.Id">@order.Title</a> (@order.Status)</li>
+    }
+</ul>

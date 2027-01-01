@@ -851,10 +851,13 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
         if name == "package.json":
             try:
                 data = json.loads(get_text(p) or "{}")
+                if not isinstance(data, dict):
+                    data = {}
             except json.JSONDecodeError:
                 continue
             for section in ("dependencies", "devDependencies", "peerDependencies"):
-                for dep, ver in (data.get(section) or {}).items():
+                section_deps = data.get(section)
+                for dep, ver in (section_deps if isinstance(section_deps, dict) else {}).items():
                     if dep in JS_DEPS:
                         add(JS_DEPS[dep], rel)
                         if dep in ("next", "react", "express", "@nestjs/core", "fastify", "vue", "nuxt", "@sveltejs/kit", "@remix-run/node", "@remix-run/react"):
@@ -868,10 +871,13 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
         elif name == "composer.json":
             try:
                 data = json.loads(get_text(p) or "{}")
+                if not isinstance(data, dict):
+                    data = {}
             except json.JSONDecodeError:
                 continue
             for section in ("require", "require-dev"):
-                for dep in (data.get(section) or {}):
+                section_deps = data.get(section)
+                for dep in section_deps if isinstance(section_deps, dict) else {}:
                     if dep in PHP_DEPS:
                         add(PHP_DEPS[dep], rel)
         elif name in ("pom.xml", "build.gradle", "build.gradle.kts"):
@@ -1557,7 +1563,7 @@ RULES = [
     ("ssti", "Template injection", JS | PY | PHP, R(r"render_template_string\(|Handlebars\.compile\(|ejs\.render\(|pug\.render\(|nunjucks\.renderString\(|Environment\([^)]*\)\.from_string\(|Template\(\s*request|_\.template\("), "Template compiled from a string: is the template user-controlled?"),
     # --- SSRF ---
     ("ssrf-node", "SSRF", JS, R(r"(?:fetch|axios(?:\.(?:get|post|put|request|head))?|got(?:\.\w+)?|needle|superagent\.\w+|https?\.(?:get|request))\s*\(\s*(?:req\.|request\.|ctx\.request|params\.|body\.|query\.|searchParams|url\s*[,)]|`[^`]*\$\{[^}]*(?:req|url|host|query|params|body))"), "Server-side request to a user-influenced URL."),
-    ("ssrf-python", "SSRF", PY, R(r"(?:requests|httpx|session)\.(?:get|post|put|head|request)\(\s*(?:request\.|f[\"']|url\b|params|data\[)|urllib\.request\.urlopen\(|urlopen\("), "Server-side request to a user-influenced URL."),
+    ("ssrf-python", "SSRF", PY, R(r"(?:requests|httpx|session)\.(?:get|post|put|head|request)\(\s*(?:request\.|f[\"']|\w*[Uu]rl\w*\b|params|data\[)|urllib\.request\.urlopen\(|urlopen\("), "Server-side request to a user-influenced URL."),
     ("ssrf-php", "SSRF", PHP, R(r"(?:file_get_contents|fopen|curl_init)\(\s*\$_|CURLOPT_URL\s*,\s*\$(?:_|url|request)"), "Server-side request to a user-influenced URL."),
     ("browser-ssrf-html", "SSRF", JS | PY, R(r"\bpage\.(?:goto|setContent|set_content)\s*\(\s*(?!\s*(?:\)|(?:'[^'\\]*(?:\\.[^'\\]*)*'|\"[^\"\\]*(?:\\.[^\"\\]*)*\"|`[^`$\\]*(?:\\.[^`$\\]*)*`)\s*(?:,|\))))"), "Headless browser navigation/HTML render with non-literal input: SSRF or HTML injection if user-controlled.", R(r"""(?i)(?:from|require\s*\(|import\s*\(|import\s+)\s*['"]?(?:puppeteer(?:-core)?|playwright(?:\.[\w.]+|-core)?|@playwright/test)['"]?""")),
     # --- Files ---
@@ -1629,7 +1635,7 @@ RULES = [
     ("remix-open-redirect", "Open redirect", JS, R(r"(?<![\w.])redirect\(\s*(?:String\(\s*)?(?:[\w$]+\.)?(?:get\(|formData|searchParams|params\.|request\.)|(?<![\w.])redirect\(\s*(?:next|returnTo|redirectTo|returnUrl)\b"), "Remix redirect() target from request data: allowlisted, or an open redirect after login/forms?", R(r"@remix-run/|react-router")),
     ("cookie-weak-flags", "Auth / sessions", JS, R(r"\b(?:secure|httpOnly)\s*:\s*false"), "Cookie created with secure/httpOnly off: is it a session cookie, and is that deliberate?", R(r"createCookie|createSessionStorage|cookies\.set|setCookie")),
     # --- Frontend bug leads ---
-    ("fe-img-no-alt", "Frontend: a11y", JS | MARKUP, R(r"<img\b(?![^>]*\balt\s*=)[^>]*>"), "Image without alt attribute."),
+    ("fe-img-no-alt", "Frontend: a11y", JS | MARKUP, R(r"<img\b"), "Image without alt attribute."),
     ("fe-click-div", "Frontend: a11y", JS | MARKUP, R(r"<(?:div|span|li|td)\b[^>]*\bon[Cc]lick\s*="), "Click handler on a non-interactive element (keyboard users?)."),
     ("fe-index-key", "Frontend: React", JS, R(r"key\s*=\s*\{\s*(?:index|i|idx)\s*\}"), "Array index as key: wrong item updates if the list reorders/deletes."),
     ("fe-fixed-width", "Frontend: responsive", CSS | JS | MARKUP, R(r"(?<![-\w])(?:min-)?width\s*:\s*['\"]?(?:[6-9]\d{2}|\d{4,})px"), "Large fixed width: horizontal overflow on mobile?"),
@@ -1805,6 +1811,23 @@ def clip(line: str, n: int = 170) -> str:
     return line if len(line) <= n else line[: n - 3] + "..."
 
 
+def img_missing_alt(line: str, start: int) -> bool:
+    """Only count attributes and closing > outside quotes and JSX expressions."""
+    depth = 0
+    tokens = r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[{}>]|(?<=\s)alt\s*='''
+    for match in re.finditer(tokens, line[start:]):
+        token = match.group()
+        if token == "{":
+            depth += 1
+        elif token == "}":
+            depth = max(0, depth - 1)
+        elif depth == 0 and token == ">":
+            return True
+        elif depth == 0 and token.startswith("alt"):
+            return False
+    return False
+
+
 def run_script_lines(lines: list[str]) -> list[str]:
     """Blank every workflow line outside run:/script: values, keeping line numbers."""
     out, key_col = [], None
@@ -1822,6 +1845,8 @@ def run_script_lines(lines: list[str]) -> list[str]:
 SQL_LEAD_RULES = [
     ("supabase-definer-no-search-path", "SECURITY DEFINER function without SET search_path: can a caller-controlled schema shadow objects?"),
     ("supabase-public-bucket", "Storage bucket created as public: are all its files meant to be readable by anyone?"),
+    ("supabase-view-no-security-invoker", "View without security_invoker = true: it runs with its owner's rights and can bypass RLS. Can anon/authenticated select from it?"),
+    ("supabase-policy-no-with-check", "UPDATE/ALL policy without WITH CHECK: Postgres reuses USING for the new row. Can a user change protected columns (role, plan, owner)?"),
     ("supabase-policy", "Risky Postgres/RLS construct."),
 ]
 
@@ -2051,6 +2076,180 @@ def multiline_sqli_hits(ext: str, text: str, seen: set[tuple[str, int]]) -> list
     return out
 
 
+
+# Comment styles per extension: (line-comment markers, /* */ blocks, <!-- --> blocks).
+# SQL files are deliberately absent: SQL text is handled by the SQL scanners,
+# and masking here would also hide the prompt-injection / secret leads that
+# must keep scanning comments (those rules run on the raw text below).
+_COMMENT_STYLES: dict[str, tuple[tuple[str, ...], bool, bool]] = {}
+for _ext in JS | CS | {".go", ".java", ".kt", ".scss", ".less"}:
+    _COMMENT_STYLES[_ext] = (("//",), True, _ext in {".vue", ".svelte", ".astro"})
+for _ext in PY | RB:
+    _COMMENT_STYLES[_ext] = (("#",), False, False)
+for _ext in PHP:
+    _COMMENT_STYLES[_ext] = (("//", "#"), True, False)
+for _ext in RAZOR:
+    _COMMENT_STYLES[_ext] = (("//",), True, True)
+for _ext in MARKUP:
+    _COMMENT_STYLES.setdefault(_ext, ((), False, True))
+for _ext in {".css"}:
+    _COMMENT_STYLES[_ext] = ((), True, False)
+for _ext in {".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".properties"}:
+    _COMMENT_STYLES[_ext] = (("#",), False, False)
+_COMMENT_STYLES[".tf"] = (("#", "//"), True, False)
+del _ext
+
+
+def _mask_comments(text: str, ext: str) -> str:
+    """Blank comments for ``ext`` while preserving offsets, line numbers and strings.
+
+    Comment characters become spaces (newlines are kept), so a hit found in the
+    masked text maps to the same line in the original. String literals are
+    copied verbatim, so ``"https://x"`` or ``"#tag"`` never starts a comment.
+    Extensions without a known comment style (including ``.sql``) are returned
+    unchanged.
+    """
+    style = _COMMENT_STYLES.get(ext)
+    if style is None or not text:
+        return text
+    line_markers, block, html_block = style
+    out = list(text)
+    i, n = 0, len(text)
+    # Previous significant (non-space) character, for JS regex-literal guesses.
+    prev = ""
+    while i < n:
+        ch = text[i]
+        # Ruby =begin/=end block comments must start in column 0.
+        if ext in RB and (i == 0 or text[i - 1] == "\n") and text.startswith("=begin", i):
+            end = text.find("\n=end", i)
+            stop = n if end == -1 else end + len("\n=end")
+            for j in range(i, stop):
+                if text[j] != "\n":
+                    out[j] = " "
+            i = stop
+            continue
+        if html_block and text.startswith("<!--", i):
+            end = text.find("-->", i + 4)
+            stop = n if end == -1 else end + 3
+            for j in range(i, stop):
+                if text[j] != "\n":
+                    out[j] = " "
+            i = stop
+            continue
+        if block and text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            stop = n if end == -1 else end + 2
+            for j in range(i, stop):
+                if text[j] != "\n":
+                    out[j] = " "
+            i = stop
+            continue
+        marker = next((m for m in line_markers if text.startswith(m, i)), None)
+        if marker is not None:
+            # A '#' glued to a word in YAML/TOML (``key: value#x``) or a JS
+            # private field (``#count``) is not a comment. PHP/Ruby/Python
+            # treat any bare '#' outside a string as a comment start.
+            if marker == "#" and ext not in PY | RB | PHP and i > 0 and not text[i - 1].isspace():
+                pass
+            else:
+                while i < n and text[i] != "\n":
+                    out[i] = " "
+                    i += 1
+                continue
+        if ch in "\"'`":
+            # Python triple-quoted strings (docstrings) may span lines.
+            if ext in PY and ch in "\"'" and text.startswith(ch * 3, i):
+                end = text.find(ch * 3, i + 3)
+                i = n if end == -1 else end + 3
+                prev = ch
+                continue
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == ch:
+                    j += 1
+                    break
+                if text[j] == "\n" and ch != "`":
+                    break  # unterminated string: resume at the newline
+                j += 1
+            i = j
+            prev = ch
+            continue
+        if ch == "/" and block and prev in ("", "(", ",", "=", ":", "[", "!", "&", "|", "?", "{", ";", "+", "-", "*", "%", "<", ">", "^", "~"):
+            # Likely a JS/PHP regex literal: copy it so a ``//`` or ``/*``
+            # inside the pattern is not mistaken for a comment.
+            j, in_class = i + 1, False
+            while j < n and text[j] != "\n":
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == "[":
+                    in_class = True
+                elif text[j] == "]":
+                    in_class = False
+                elif text[j] == "/" and not in_class:
+                    j += 1
+                    break
+                j += 1
+            else:
+                j = i + 1  # no closing slash on this line: plain division
+            if j > i + 1:
+                i = j
+                prev = "/"
+                continue
+        if not ch.isspace():
+            prev = ch
+        elif ch == "\n":
+            prev = "\n"
+        i += 1
+    return "".join(out)
+
+
+# Sink families whose call/statement may be split across lines by a formatter
+# (Prettier/Black): matched against the whole comment-masked text as well as
+# line by line, de-duplicated against the single-line hits.
+_MULTILINE_RULE_PREFIXES = ("path-", "ssrf-")
+_MULTILINE_RULES = {"open-redirect", "mass-assignment", "cors-permissive", "xss-react-dangerous"}
+
+
+def _is_multiline_rule(rid: str) -> bool:
+    return rid in _MULTILINE_RULES or rid.startswith(_MULTILINE_RULE_PREFIXES)
+
+
+def _multiline_rule_hits(rid: str, rx, masked_text: str, seen: set[tuple[str, int]]) -> list[int]:
+    """Start lines of multi-line matches for one sink rule, without duplicates.
+
+    A match is kept only when it actually spans lines, stays within a short
+    statement-sized window, and does not cross a blank line or a statement
+    terminator -- so an unrelated user-input token in a later statement cannot
+    complete a sink call from an earlier one.
+    """
+    if "\n" not in masked_text:
+        return []
+    newlines = [m.start() for m in re.finditer("\n", masked_text)]
+    out: list[int] = []
+    emitted_spans: list[tuple[int, int]] = []
+    for m in rx.finditer(masked_text):
+        body = m.group(0)
+        if "\n" not in body or len(body) > 1000 or body.count("\n") > 11:
+            continue
+        if re.search(r"\n\s*\n", body):
+            continue
+        if rid not in ("cors-permissive", "xss-react-dangerous") and re.search(r";\s*\n", body):
+            continue
+        start_line = bisect_left(newlines, m.start()) + 1
+        end_line = bisect_left(newlines, m.end()) + 1
+        if any((rid, ln) in seen for ln in range(start_line, end_line + 1)):
+            continue  # the single-line pass already reported this statement
+        if any(m.start() < stop and start < m.end() for start, stop in emitted_spans):
+            continue
+        emitted_spans.append((m.start(), m.end()))
+        out.append(start_line)
+    return out
+
+
 IAC_RULES = [
     ("gha-unpinned-action-write", "CI workflow", "Write-enabled workflow uses a third-party action that is not pinned to a 40-character commit SHA."),
     ("dockerfile-risky", "Container", "Dockerfile runs as root, uses chmod 777, fetches a remote ADD, or pipes curl/wget into a shell."),
@@ -2245,6 +2444,13 @@ def scan_hotspots(
         is_real_env = is_env and not is_env_tpl
         is_test = bool(TEST_PATH.search(rel))
         lines = text.splitlines()
+        # Non-SQL RULES scan comment-masked text (same line numbers); the
+        # prompt-injection rule and SECRET_RULES below keep scanning raw text.
+        masked_text = _mask_comments(text, ext)
+        masked_lines = masked_text.splitlines()
+        if len(masked_lines) != len(lines):
+            masked_lines = lines
+            masked_text = text
         file_secret_values.clear()
         for rid, rx, _note in SECRET_RULES:
             for line in lines:
@@ -2255,6 +2461,16 @@ def scan_hotspots(
                     if rid == "secret-assignment" and PLACEHOLDER.search(value):
                         continue
                     if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(value):
+                        continue
+                    if value not in file_secret_values:
+                        file_secret_values.append(value)
+        if is_env:
+            for line in lines:
+                if len(line) > 3000:
+                    continue
+                for m in ENV_SECRET_UNQUOTED.finditer(line):
+                    value = m.group(1)
+                    if PLACEHOLDER.search(value):
                         continue
                     if value not in file_secret_values:
                         file_secret_values.append(value)
@@ -2300,14 +2516,34 @@ def scan_hotspots(
                 continue
             if rid == "xxe-python-xml" and re.search(r"(?m)^[^#\n]*\b(?:import|from)\s+defusedxml\b", text):
                 continue
-            for lineno, line in enumerate(run_script_lines(lines) if rid == "gha-script-injection" else lines, 1):
+            scan_lines = lines
+            if rid == "gha-script-injection":
+                scan_lines = run_script_lines(lines)
+            elif rid == "fe-fixed-width" and "@" in text:
+                # Mask only the condition, keeping line numbers and same-line declarations.
+                scan_lines = re.sub(
+                    r"@(?:media|container|supports)\b[^{};]*\)",
+                    lambda m: re.sub(r"[^\r\n]", " ", m.group()), text, flags=re.I,
+                ).splitlines()
+            elif rid != "prompt-injection":
+                scan_lines = masked_lines
+            for lineno, line in enumerate(scan_lines, 1):
                 if len(line) > 3000:
                     continue
-                if rx.search(line):
+                if rid == "fe-img-no-alt":
+                    matched = any(img_missing_alt(line, m.end()) for m in rx.finditer(line))
+                else:
+                    matched = rx.search(line)
+                if matched:
                     seen_rule_lines.add((rid, lineno))
-                    record(rid, rel, lineno, line)
+                    record(rid, rel, lineno, lines[lineno - 1])
+            if _is_multiline_rule(rid):
+                for lineno in _multiline_rule_hits(rid, rx, masked_text, seen_rule_lines):
+                    if lineno <= len(lines) and len(lines[lineno - 1]) <= 3000:
+                        seen_rule_lines.add((rid, lineno))
+                        record(rid, rel, lineno, lines[lineno - 1])
 
-        for rid, lineno in multiline_sqli_hits(ext, text, seen_rule_lines):
+        for rid, lineno in multiline_sqli_hits(ext, masked_text, seen_rule_lines):
             record(rid, rel, lineno, lines[lineno - 1] if 0 < lineno <= len(lines) else "")
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
@@ -2412,6 +2648,18 @@ SQL_TOKEN = re.compile(
 SQL_NAME = r'(?:"[^"]*"|[\w$]+)(?:\s*\.\s*(?:"[^"]*"|[\w$]+))*'
 SQL_ROUTINE = re.compile(
     rf"\b(?:(?P<verb>create(?:\s+or\s+replace)?|alter)\s+(?:function|procedure|routine)|(?P<drop>drop)\s+(?:function|procedure|routine))(?:\s+if\s+exists)?\s+(?P<name>{SQL_NAME})",
+    re.I,
+)
+# TEMP and MATERIALIZED views are left out: the API doesn't serve the first, and the second has no security_invoker.
+SQL_VIEW = re.compile(
+    rf"\b(?:(?P<verb>create|alter)(?:\s+or\s+replace)?(?:\s+recursive)?|(?P<drop>drop))\s+view\s+(?:if\s+exists\s+)?(?P<name>{SQL_NAME})",
+    re.I,
+)
+SQL_VIEW_OPTIONS = re.compile(r"\s*(?:\([^)]*\)\s*)?(?P<verb>with|set|reset)\s*\((?P<options>[^)]*)", re.I)
+SQL_INVOKER = re.compile(r"""\bsecurity_invoker\b"?(?:\s*=\s*'?(?P<value>\w+))?""", re.I)
+SQL_POLICY = re.compile(
+    rf"\b(?P<verb>create|alter|drop)\s+policy\s+(?:if\s+exists\s+)?(?P<name>{SQL_NAME})\s+on\s+(?P<table>{SQL_NAME})"
+    r"(?:\s+as\s+\w+)?(?:\s+for\s+(?P<command>\w+))?",
     re.I,
 )
 SQL_BUCKET_INSERT = re.compile(r'\binsert\s+into\s+"?storage"?\s*\.\s*"?buckets"?(?:\s+as\s+\w+)?\s*\(', re.I)
@@ -2535,14 +2783,68 @@ def public_bucket_offsets(code: str, plain: str):
             pos = comma.end()
 
 
+def sql_name(name: str) -> str:
+    """Comparable form of an identifier: unquoted, lower case, without the public schema."""
+    return re.sub(r"\s*([(),.])\s*", r"\1", " ".join(name.replace('"', "").split())).lower().removeprefix("public.")
+
+
+def sql_statements(rx: re.Pattern, code: str):
+    """(match, end of its statement): the next ';' or, in files without them, the next match."""
+    found = list(rx.finditer(code))
+    for m, stop in zip(found, [n.start() for n in found[1:]] + [len(code)]):
+        semi = code.find(";", m.end(), stop)
+        yield m, semi if semi >= 0 else stop
+
+
+def track_views(code: str, plain: str, at, views: dict[str, tuple[bool, tuple]]) -> None:
+    """Apply one file's view statements to views: {name: (has security_invoker, at(offset of its CREATE))}."""
+    for m, stop in sql_statements(SQL_VIEW, code):
+        name = sql_name(m.group("name"))
+        if m.group("drop"):
+            for a, b in split_sql(code, m.start("name"), stop)[0]:
+                dropped = re.match(rf"\s*({SQL_NAME})", code[a:b])
+                if dropped:
+                    views.pop(sql_name(dropped.group(1)), None)
+            continue
+        # plain, because pg_dump quotes the value: security_invoker='true'
+        options = SQL_VIEW_OPTIONS.match(plain, m.end(), stop)
+        option = SQL_INVOKER.search(options.group("options")) if options else None
+        invoker = bool(option) and options.group("verb").lower() != "reset" and (option.group("value") or "true").lower() in {"true", "t", "on", "yes", "y", "1"}
+        if m.group("verb").lower() == "create":
+            # CREATE OR REPLACE replaces the options too, so the last one wins.
+            views[name] = (invoker, at(m.start()))
+        elif option and name in views:
+            views[name] = (invoker, views[name][1])
+
+
+def track_policies(code: str, at, policies: dict[tuple[str, str], tuple[bool, tuple]]) -> None:
+    """Apply one file's policy statements to policies: {(table, name): (is safe, at(offset of its CREATE))}."""
+    for m, stop in sql_statements(SQL_POLICY, code):
+        key = (sql_name(m.group("table")), sql_name(m.group("name")))
+        verb = m.group("verb").lower()
+        if verb == "drop":
+            policies.pop(key, None)
+            continue
+        checked = bool(re.compile(r"\bwith\s+check\s*\(", re.I).search(code, m.end(), stop))
+        if verb == "create":
+            # Without FOR, a policy applies to ALL commands.
+            writes = (m.group("command") or "all").lower() in {"update", "all"}
+            using = bool(re.compile(r"\busing\s*\(", re.I).search(code, m.end(), stop))
+            policies[key] = (checked or not (writes and using), at(m.start()))
+        elif checked and key in policies:
+            policies[key] = (True, policies[key][1])
+
+
 def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) -> list[tuple[str, Path, int]]:
-    """(rule id, path, line) for definer functions without search_path and public buckets."""
+    """(rule id, path, line) for definer functions without search_path, public buckets,
+    views without security_invoker and write policies without WITH CHECK."""
     leads = []
     # (dir, name) -> ({args: (order, definer, has_path, path, line)}, {flag index: (order, value)} from ALTER)
     functions: dict[tuple[Path, str], tuple[dict, dict]] = {}
+    # Per directory, like functions: a fix in an unrelated folder doesn't count.
+    views: dict[Path, dict] = defaultdict(dict)
+    policies: dict[Path, dict] = defaultdict(dict)
     order = 0
-    norm = lambda s: re.sub(r"\s*([(),.])\s*", r"\1", " ".join(s.replace('"', "").split())).lower()  # noqa: E731
-    name_of = lambda s: norm(s).removeprefix("public.")  # noqa: E731
     security = re.compile(r"\bsecurity\s+(definer|invoker)\b", re.I)
     policy_rx = re.compile(
         r"\bsecurity\s+definer\b|\buser_metadata\b|\busing\s*\(\s*true\s*\)|\bwith\s+check\s*\(\s*true\s*\)|\bauth\.role\s*\(\s*\)",
@@ -2564,20 +2866,23 @@ def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) ->
             if ln not in seen_policy_lines:
                 seen_policy_lines.add(ln)
                 leads.append(("supabase-policy", p, ln))
+        at = lambda pos: (p, bisect_left(newlines, pos) + 1)  # noqa: E731
+        track_views(code, plain, at, views[p.parent])
+        track_policies(code, at, policies[p.parent])
         routines = list(SQL_ROUTINE.finditer(code))
         for m, stop in zip(routines, [n.start() for n in routines[1:]] + [len(code)]):
             # Also stop at the next routine, so files without ';' don't scan quadratically.
             semi = code.find(";", m.end(), stop)
             stop = semi if semi >= 0 else stop
             stmt = code[m.start():stop]
-            key = (p.parent, name_of(m.group("name")))
+            key = (p.parent, sql_name(m.group("name")))
             order += 1
             if m.group("drop"):
                 for a, b in split_sql(code, m.start("name"), stop)[0]:
                     dropped = re.match(rf"\s*({SQL_NAME})", code[a:b])
                     if not dropped:
                         continue
-                    key = (p.parent, name_of(dropped.group(1)))
+                    key = (p.parent, sql_name(dropped.group(1)))
                     paren = code.find("(", a + dropped.end(), b)
                     if paren < 0:
                         functions.pop(key, None)
@@ -2614,6 +2919,8 @@ def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) ->
             )
             if definer and not has_path:
                 leads.append(("supabase-definer-no-search-path", p, line))
+    for rid, tracked in (("supabase-view-no-security-invoker", views), ("supabase-policy-no-with-check", policies)):
+        leads += [(rid, *where) for state in tracked.values() for safe, where in state.values() if not safe]
     return leads
 
 
@@ -2897,6 +3204,17 @@ def load_baseline(path: str) -> dict:
         )
     if not isinstance(data.get("hotspots"), dict):
         raise ValueError(f"baseline file {path} is missing a valid 'hotspots' object")
+    for rule_id, entry in data["hotspots"].items():
+        if isinstance(entry, dict):
+            hits = entry.get("hits", [])
+        elif isinstance(entry, list):
+            hits = entry
+        else:
+            raise ValueError(f"baseline file {path} hotspots[{rule_id!r}] must be an object")
+        if not isinstance(hits, list) or not all(
+            isinstance(hit, dict) and isinstance(hit.get("loc", ""), str) for hit in hits
+        ):
+            raise ValueError(f"baseline file {path} hotspots[{rule_id!r}].hits must be a list of objects")
     for field in ("rls_gaps", "env_files_tracked"):
         if field in data and not isinstance(data[field], list):
             raise ValueError(f"baseline file {path} field '{field}' must be a list")
@@ -3094,10 +3412,9 @@ def build_sarif(
         rid, category = "rls-not-enabled", "BaaS rules"
         note = "Table created without `enable row level security` in the repo SQL."
         for gap in rls:  # "table (created at path:line)"
-            m = re.search(r"\(created at (.+):(\d+)\)$", gap)
-            uri, line_no = (m.group(1), int(m.group(2))) if m else (gap, 1)
+            uri, line_no, stable = _rls_gap_location(gap)
             is_test = bool(TEST_PATH.search(uri.replace("\\", "/")))
-            append_result(rid, category, f"{note} {gap}", uri, line_no, gap, is_test)
+            append_result(rid, category, f"{note} {gap}", uri, line_no, stable, is_test)
 
     if env_tracked:
         rid, category = "env-file-tracked", "Secret exposure"
