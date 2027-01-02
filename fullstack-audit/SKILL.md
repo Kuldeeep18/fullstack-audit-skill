@@ -96,6 +96,28 @@ node <skill-dir>/scripts/browser_check.mjs http://localhost:3000 --routes /,/log
 
 It visits each route at desktop and mobile widths. For each, it records page identity, blank-page and framework error-overlay detection, console errors and uncaught exceptions, failed and 4xx/5xx requests, horizontal overflow with the offending elements, basic accessibility gaps (images without alt, unnamed buttons/links, unlabeled inputs, missing `lang`/`h1`, small touch targets), security headers, cookie flags, auth tokens in Web Storage, and screenshots. **Open the screenshots and look at them.** The script cannot judge clipped text, overlap or broken layout as well as you can.
 
+By default (unless `--no-a11y-deep` is passed), it also runs three bounded, read-only deeper accessibility probes after capturing each screenshot so Tab traversal cannot alter the screenshot (heuristic leads, not a WCAG compliance verdict):
+- **Text contrast (`inspectContrast`):** runs on all viewports (scans up to 5000 text nodes, 1200 ms internal deadline, 3000 ms timeout), composites semi-transparent layers over ancestor backgrounds (white canvas fallback), and checks computed colors against WCAG 2.2 AA thresholds (3:1 for large text at `>=24px` or `>=18.66px` bold, 4.5:1 otherwise). Elements with unsupported color spaces, `background-image`, `opacity !== 1`, `filter`, `mix-blend-mode`, or `backdrop-filter` are counted as unverifiable. Reports the worst 15 suspected failures.
+- **Keyboard focus (`probeFocus`):** runs on `desktop` only (800 ms baseline deadline, up to 5000 elements, 6000 ms timeout). Snapshots unfocused styles, presses `Tab` up to `--a11y-tab-limit` times (default `40`, valid `1`–`50`), and flags `no-visible-focus-indicator` or `possible-focus-loop` (radio groups count as one stop; stops at iframes/shadow roots).
+- **Reduced motion (`reducedMotion`):** runs on `desktop` only after `probeFocus` completes cleanly (2000 ms timeout). Emulates `prefers-reduced-motion: reduce` and records the count of currently running animations/transitions with positive duration (`activeAnimations`) as a snapshot for manual review.
+
+Common flags for authenticated routes and probe control:
+- `--storage-state <file>`: loads a Playwright storage-state JSON file (cookies/localStorage) into the browser context.
+- `--header "Name: value"`: repeatable; sends extra headers only to the target origin (never cross-origin). `Cookie:` values are bound as cookies to the target origin. Sensitive query params, `Bearer`/`Basic` tokens, and `--header` values are redacted from outputs.
+- `--no-a11y-deep`: skips `inspectContrast`, `probeFocus`, and `reducedMotion`.
+- `--a11y-tab-limit <n>`: sets the desktop `Tab` stop limit for `probeFocus` (integer `1`–`50`, default `40`).
+
+```bash
+node <skill-dir>/scripts/browser_check.mjs http://localhost:3000 \
+  --routes /,/dashboard --storage-state state.json \
+  --header "Authorization: Bearer $TOKEN" --a11y-tab-limit 40 --out <workdir>/browser
+```
+
+Outputs written to `--out` (default `./audit-browser`):
+- `summary.md`: Markdown summary table per route × viewport, errors, overflow, basic and deep accessibility leads, Web Storage, mixed content, security headers, and cookie flags.
+- `results.json`: machine-readable JSON (`baseUrl`, `viewports`, `routes`, `results`, `cookies`), including `contrastIssues`, `contrastUnverifiable`, `contrastProbe`, `focusIssues`, `focusProbe`, and `reducedMotion` per route × viewport record.
+- `<viewport>-<route-slug>.png`: screenshots (`/` saved as `home`).
+
 Then exercise the core flows the script cannot infer (sign-up/login, the main form, list/detail, error paths) with a short Playwright script or the browser tools available in the session. After each interaction, capture proof of the resulting state: DOM text, URL change, screenshot or network response. Try empty submit, very long input, double-clicking submit, the back button after submit, a failed API (`page.route(..., r => r.abort())`), an expired session and a narrow viewport.
 
 **Static pass.** Read components for bugs one render won't show: missing error/loading/empty states, unhandled promise rejections, effects without cleanup, stale closures, index keys on reorderable lists, request races, double submission, client-only validation, dead links, and hydration mismatches.
