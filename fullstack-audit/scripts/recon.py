@@ -1033,7 +1033,8 @@ NESTJS_CONTROLLER_PATH = re.compile(r"@Controller\s*\(\s*['\"]([^'\"]*)['\"]")
 NESTJS_CONTROLLER_OBJECT = re.compile(r"@Controller\s*\(\s*\{[^}]*?path\s*:\s*['\"]([^'\"]*)['\"]")
 NESTJS_CONTROLLER_EMPTY = re.compile(r"@Controller\s*\(\s*\)")
 NESTJS_CLASS = re.compile(r"\bclass\s+\w+")
-NESTJS_METHOD = re.compile(r"@(Get|Post|Put|Patch|Delete|All|Head|Options)\s*\(\s*(?:['\"]([^'\"]*)['\"])?")
+NESTJS_METHOD = re.compile(r"@(Get|Post|Put|Patch|Delete|All|Head|Options)\s*\(\s*([^)]*)\)")
+NESTJS_METHOD_LITERAL = re.compile(r"""(['"])([^'"]*)\1""")
 
 
 def _normalize_nest_prefix(raw: str) -> str:
@@ -1042,11 +1043,28 @@ def _normalize_nest_prefix(raw: str) -> str:
     return f"/{seg}" if seg else ""
 
 
+def _nestjs_method_path(arg: str) -> str | None:
+    """The path a method decorator declares, or None when it is only known at runtime.
+
+    `@Get()` declares the controller path itself (""). A quoted argument is a
+    literal path. Anything else - `@Get(ROUTE_PATH)`, `@Get(PATHS.list)`,
+    `@Get(['a', 'b'])` - is resolved at runtime, so the decorator serves no
+    concrete path and is left out rather than reported at the controller root.
+    """
+    arg = arg.strip()
+    if not arg:
+        return ""
+    literal = NESTJS_METHOD_LITERAL.fullmatch(arg)
+    return literal.group(2) if literal else None
+
+
 def nestjs_routes(text: str, rel: str) -> list[dict]:
     """NestJS routes: the class-level @Controller prefix joined with each method decorator.
 
     A method decorator with no argument (`@Get()`) serves the controller path
-    itself, or `/` when the controller declares no prefix.
+    itself, or `/` when the controller declares no prefix. A decorator whose
+    argument is only resolved at runtime is skipped: reporting the controller
+    root for it would name a route the app may not serve.
     """
     routes: list[dict] = []
     prefix = ""
@@ -1071,8 +1089,10 @@ def nestjs_routes(text: str, rel: str) -> list[dict]:
         m = NESTJS_METHOD.search(line)
         if not m:
             continue
+        path = _nestjs_method_path(m.group(2))
+        if path is None:
+            continue
         verb = m.group(1).upper()
-        path = m.group(2) or ""
         route = _join_route_prefix(prefix, path) if path else (prefix or "/")
         if not route.startswith("/"):
             route = "/" + route
@@ -1902,6 +1922,8 @@ def run_script_lines(lines: list[str]) -> list[str]:
 SQL_LEAD_RULES = [
     ("supabase-definer-no-search-path", "SECURITY DEFINER function without SET search_path: can a caller-controlled schema shadow objects?"),
     ("supabase-public-bucket", "Storage bucket created as public: are all its files meant to be readable by anyone?"),
+    ("supabase-view-no-security-invoker", "View without security_invoker = true: it runs with its owner's rights and can bypass RLS. Can anon/authenticated select from it?"),
+    ("supabase-policy-no-with-check", "UPDATE/ALL policy without WITH CHECK: Postgres reuses USING for the new row. Can a user change protected columns (role, plan, owner)?"),
     ("supabase-policy", "Risky Postgres/RLS construct."),
 ]
 
@@ -2700,6 +2722,18 @@ SQL_ROUTINE = re.compile(
     rf"\b(?:(?P<verb>create(?:\s+or\s+replace)?|alter)\s+(?:function|procedure|routine)|(?P<drop>drop)\s+(?:function|procedure|routine))(?:\s+if\s+exists)?\s+(?P<name>{SQL_NAME})",
     re.I,
 )
+# TEMP and MATERIALIZED views are left out: the API doesn't serve the first, and the second has no security_invoker.
+SQL_VIEW = re.compile(
+    rf"\b(?:(?P<verb>create|alter)(?:\s+or\s+replace)?(?:\s+recursive)?|(?P<drop>drop))\s+view\s+(?:if\s+exists\s+)?(?P<name>{SQL_NAME})",
+    re.I,
+)
+SQL_VIEW_OPTIONS = re.compile(r"\s*(?:\([^)]*\)\s*)?(?P<verb>with|set|reset)\s*\((?P<options>[^)]*)", re.I)
+SQL_INVOKER = re.compile(r"""\bsecurity_invoker\b"?(?:\s*=\s*'?(?P<value>\w+))?""", re.I)
+SQL_POLICY = re.compile(
+    rf"\b(?P<verb>create|alter|drop)\s+policy\s+(?:if\s+exists\s+)?(?P<name>{SQL_NAME})\s+on\s+(?P<table>{SQL_NAME})"
+    r"(?:\s+as\s+\w+)?(?:\s+for\s+(?P<command>\w+))?",
+    re.I,
+)
 SQL_BUCKET_INSERT = re.compile(r'\binsert\s+into\s+"?storage"?\s*\.\s*"?buckets"?(?:\s+as\s+\w+)?\s*\(', re.I)
 
 
@@ -2821,14 +2855,68 @@ def public_bucket_offsets(code: str, plain: str):
             pos = comma.end()
 
 
+def sql_name(name: str) -> str:
+    """Comparable form of an identifier: unquoted, lower case, without the public schema."""
+    return re.sub(r"\s*([(),.])\s*", r"\1", " ".join(name.replace('"', "").split())).lower().removeprefix("public.")
+
+
+def sql_statements(rx: re.Pattern, code: str):
+    """(match, end of its statement): the next ';' or, in files without them, the next match."""
+    found = list(rx.finditer(code))
+    for m, stop in zip(found, [n.start() for n in found[1:]] + [len(code)]):
+        semi = code.find(";", m.end(), stop)
+        yield m, semi if semi >= 0 else stop
+
+
+def track_views(code: str, plain: str, at, views: dict[str, tuple[bool, tuple]]) -> None:
+    """Apply one file's view statements to views: {name: (has security_invoker, at(offset of its CREATE))}."""
+    for m, stop in sql_statements(SQL_VIEW, code):
+        name = sql_name(m.group("name"))
+        if m.group("drop"):
+            for a, b in split_sql(code, m.start("name"), stop)[0]:
+                dropped = re.match(rf"\s*({SQL_NAME})", code[a:b])
+                if dropped:
+                    views.pop(sql_name(dropped.group(1)), None)
+            continue
+        # plain, because pg_dump quotes the value: security_invoker='true'
+        options = SQL_VIEW_OPTIONS.match(plain, m.end(), stop)
+        option = SQL_INVOKER.search(options.group("options")) if options else None
+        invoker = bool(option) and options.group("verb").lower() != "reset" and (option.group("value") or "true").lower() in {"true", "t", "on", "yes", "y", "1"}
+        if m.group("verb").lower() == "create":
+            # CREATE OR REPLACE replaces the options too, so the last one wins.
+            views[name] = (invoker, at(m.start()))
+        elif option and name in views:
+            views[name] = (invoker, views[name][1])
+
+
+def track_policies(code: str, at, policies: dict[tuple[str, str], tuple[bool, tuple]]) -> None:
+    """Apply one file's policy statements to policies: {(table, name): (is safe, at(offset of its CREATE))}."""
+    for m, stop in sql_statements(SQL_POLICY, code):
+        key = (sql_name(m.group("table")), sql_name(m.group("name")))
+        verb = m.group("verb").lower()
+        if verb == "drop":
+            policies.pop(key, None)
+            continue
+        checked = bool(re.compile(r"\bwith\s+check\s*\(", re.I).search(code, m.end(), stop))
+        if verb == "create":
+            # Without FOR, a policy applies to ALL commands.
+            writes = (m.group("command") or "all").lower() in {"update", "all"}
+            using = bool(re.compile(r"\busing\s*\(", re.I).search(code, m.end(), stop))
+            policies[key] = (checked or not (writes and using), at(m.start()))
+        elif checked and key in policies:
+            policies[key] = (True, policies[key][1])
+
+
 def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) -> list[tuple[str, Path, int]]:
-    """(rule id, path, line) for definer functions without search_path and public buckets."""
+    """(rule id, path, line) for definer functions without search_path, public buckets,
+    views without security_invoker and write policies without WITH CHECK."""
     leads = []
     # (dir, name) -> ({args: (order, definer, has_path, path, line)}, {flag index: (order, value)} from ALTER)
     functions: dict[tuple[Path, str], tuple[dict, dict]] = {}
+    # Per directory, like functions: a fix in an unrelated folder doesn't count.
+    views: dict[Path, dict] = defaultdict(dict)
+    policies: dict[Path, dict] = defaultdict(dict)
     order = 0
-    norm = lambda s: re.sub(r"\s*([(),.])\s*", r"\1", " ".join(s.replace('"', "").split())).lower()  # noqa: E731
-    name_of = lambda s: norm(s).removeprefix("public.")  # noqa: E731
     security = re.compile(r"\bsecurity\s+(definer|invoker)\b", re.I)
     policy_rx = re.compile(
         r"\bsecurity\s+definer\b|\buser_metadata\b|\busing\s*\(\s*true\s*\)|\bwith\s+check\s*\(\s*true\s*\)|\bauth\.role\s*\(\s*\)",
@@ -2850,20 +2938,23 @@ def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) ->
             if ln not in seen_policy_lines:
                 seen_policy_lines.add(ln)
                 leads.append(("supabase-policy", p, ln))
+        at = lambda pos: (p, bisect_left(newlines, pos) + 1)  # noqa: E731
+        track_views(code, plain, at, views[p.parent])
+        track_policies(code, at, policies[p.parent])
         routines = list(SQL_ROUTINE.finditer(code))
         for m, stop in zip(routines, [n.start() for n in routines[1:]] + [len(code)]):
             # Also stop at the next routine, so files without ';' don't scan quadratically.
             semi = code.find(";", m.end(), stop)
             stop = semi if semi >= 0 else stop
             stmt = code[m.start():stop]
-            key = (p.parent, name_of(m.group("name")))
+            key = (p.parent, sql_name(m.group("name")))
             order += 1
             if m.group("drop"):
                 for a, b in split_sql(code, m.start("name"), stop)[0]:
                     dropped = re.match(rf"\s*({SQL_NAME})", code[a:b])
                     if not dropped:
                         continue
-                    key = (p.parent, name_of(dropped.group(1)))
+                    key = (p.parent, sql_name(dropped.group(1)))
                     paren = code.find("(", a + dropped.end(), b)
                     if paren < 0:
                         functions.pop(key, None)
@@ -2900,6 +2991,8 @@ def supabase_sql_leads(root: Path, files: list[Path], texts: dict[Path, str]) ->
             )
             if definer and not has_path:
                 leads.append(("supabase-definer-no-search-path", p, line))
+    for rid, tracked in (("supabase-view-no-security-invoker", views), ("supabase-policy-no-with-check", policies)):
+        leads += [(rid, *where) for state in tracked.values() for safe, where in state.values() if not safe]
     return leads
 
 
