@@ -90,6 +90,278 @@ def test_unresolved_workspace_dependency_is_not_guessed(tmp_path):
     assert "Axum" not in recon.detect_stack(tmp_path, files, texts)["technologies"]
 
 
+@pytest.mark.parametrize(
+    "inline_toml, table_toml, expected",
+    [
+        (
+            '[dependencies]\naxum = "0.7"\n',
+            '[dependencies.axum]\nversion = "0.7"\n',
+            {"Axum": ["Cargo.toml"]},
+        ),
+        (
+            '[dev-dependencies]\ntokio = { version = "1", features = ["full"] }\n',
+            '[dev-dependencies.tokio]\nversion = "1"\nfeatures = ["full"]\n',
+            {"Tokio": ["Cargo.toml"]},
+        ),
+        (
+            '[build-dependencies]\nsqlx = "0.8"\n',
+            '[build-dependencies.sqlx]\nversion = "0.8"\n',
+            {"SQLx": ["Cargo.toml"]},
+        ),
+        (
+            "[target.'cfg(windows)'.dependencies]\nrocket = \"0.5\"\n",
+            "[target.'cfg(windows)'.dependencies.rocket]\nversion = \"0.5\"\n",
+            {"Rocket": ["Cargo.toml"]},
+        ),
+        (
+            '[target."cfg(all(unix, target_feature = \\"sse4.2\\"))".dev-dependencies]\n'
+            'web = { package = "actix-web", version = "4" }\n',
+            '[target."cfg(all(unix, target_feature = \\"sse4.2\\"))".dev-dependencies.web]\n'
+            'package = "actix-web"\nversion = "4"\n',
+            {"Actix-web": ["Cargo.toml"]},
+        ),
+        (
+            '[target.x86_64-unknown-linux-gnu.build-dependencies]\nsea-orm = "1"\n',
+            '[target.x86_64-unknown-linux-gnu.build-dependencies.sea-orm]\nversion = "1"\n',
+            {"SeaORM": ["Cargo.toml"]},
+        ),
+        (
+            "[dependencies]\nweb = { package = 'axum', version = \"0.7\" }\n",
+            "[dependencies.web]\npackage = 'axum'\nversion = \"0.7\"\n",
+            {"Axum": ["Cargo.toml"]},
+        ),
+        (
+            '[dependencies]\n"actix-web" = "4"\n',
+            '[dependencies."actix-web"]\nversion = "4"\n',
+            {"Actix-web": ["Cargo.toml"]},
+        ),
+        (
+            '[dependencies]\naxum = { package = "serde", version = "1" }\n',
+            '[dependencies.axum]\npackage = "serde"\nversion = "1"\n',
+            {},
+        ),
+        (
+            '[dependencies]\naxum = { workspace = false, version = "0.7" }\n',
+            '[dependencies.axum]\nworkspace = false\nversion = "0.7"\n',
+            {"Axum": ["Cargo.toml"]},
+        ),
+    ],
+)
+def test_cargo_dependency_subtables_match_inline_equivalents(
+    tmp_path, inline_toml, table_toml, expected
+):
+    inline_root = tmp_path / "inline"
+    table_root = tmp_path / "table"
+    write(inline_root, "Cargo.toml", inline_toml)
+    write(table_root, "Cargo.toml", table_toml)
+
+    recon, inline_files, inline_texts = scan(inline_root)
+    inline_stack = recon.detect_stack(inline_root, inline_files, inline_texts)
+    recon, table_files, table_texts = scan(table_root)
+    table_stack = recon.detect_stack(table_root, table_files, table_texts)
+
+    assert inline_stack["technologies"] == expected
+    assert table_stack["technologies"] == expected
+
+
+def test_cargo_dependency_subtables_support_workspace_inheritance_and_comments(tmp_path):
+    write(
+        tmp_path,
+        "Cargo.toml",
+        """
+[workspace]
+members = ["app"]
+
+[workspace.dependencies.web]
+package = "axum" # alias in workspace sub-table
+version = "0.7"
+note = "workspace = true"
+
+[workspace.dependencies]
+db = { package = "sqlx", version = "0.8" }
+""",
+    )
+    write(
+        tmp_path,
+        "app/Cargo.toml",
+        """
+[dependencies.web]
+workspace = true # resolved from workspace sub-table
+features = [
+    "macros",
+    # package = "warp"
+]
+
+[dependencies.db]
+workspace = true
+
+[dependencies.missing]
+workspace = true
+
+[dependencies.tokio]
+version = "1"
+note = 'package = "warp" and workspace = true'
+
+[dependencies.rocket]
+features = [
+    "json",
+    # commented out entry
+]
+package = "serde" # alias shadows crate key
+
+[target.'cfg(unix)'.dev-dependencies.axum]
+version = "0.7"
+optional = true
+
+[dependencies]
+tera = "1"
+""",
+    )
+    recon, files, texts = scan(tmp_path)
+    stack = recon.detect_stack(tmp_path, files, texts)
+    assert stack["technologies"] == {
+        "Axum": ["app/Cargo.toml"],
+        "SQLx": ["app/Cargo.toml"],
+        "Tera": ["app/Cargo.toml"],
+        "Tokio": ["app/Cargo.toml"],
+    }
+    _, app_entries = recon._cargo_manifest(texts[tmp_path / "app/Cargo.toml"])
+    assert len(app_entries) == 7
+    assert (
+        sum(1 for section, key, _ in app_entries if section == "dependencies" and key == "web")
+        == 1
+    )
+
+
+def test_cargo_dependency_subtables_ignore_unrelated_tables_and_nested_sections(tmp_path):
+    write(
+        tmp_path,
+        "Cargo.toml",
+        """
+[package.metadata.dependencies.axum]
+version = "0.7"
+
+[workspace.metadata.dependencies.rocket]
+version = "0.5"
+
+[dependencies.web.extra]
+package = "warp"
+
+[target.dependencies]
+sqlx = "0.8"
+
+[target.'cfg(unix)'.dependencies.web.extra]
+package = "tokio"
+
+[patch.crates-io.diesel]
+path = "../diesel"
+
+[profile.dev.package.tera]
+opt-level = 3
+
+[[dependencies.askama]]
+version = "0.12"
+
+[features]
+default = ["jsonwebtoken"]
+""",
+    )
+    recon, files, texts = scan(tmp_path)
+    assert recon.detect_stack(tmp_path, files, texts)["technologies"] == {}
+
+
+def test_cargo_dependency_subtable_transitions_and_empty_eof_table(tmp_path):
+    write(
+        tmp_path,
+        "Cargo.toml",
+        """[dependencies.web]
+package = "rocket"
+version = "0.5"
+
+[dependencies]
+axum = "0.7"
+
+[dependencies.tokio]""",
+    )
+    recon, files, texts = scan(tmp_path)
+    assert recon.detect_stack(tmp_path, files, texts)["technologies"] == {
+        "Axum": ["Cargo.toml"],
+        "Rocket": ["Cargo.toml"],
+        "Tokio": ["Cargo.toml"],
+    }
+
+
+def test_cargo_subtables_ignore_headers_inside_multiline_values_and_hashes_in_multiline_strings(
+    tmp_path,
+):
+    write(
+        tmp_path,
+        "Cargo.toml",
+        '''[dependencies.axum]
+note = """
+[dependencies.warp]
+text # comment before closing """ # trailing comment
+package = "serde"
+
+[dependencies.rocket]
+note = \'\'\'
+[dependencies.diesel]
+text # literal comment before closing \'\'\' # trailing comment
+package = "serde"
+
+[dependencies.sqlx]
+note = """extra quote"""" # trailing comment
+package = "serde"
+
+[dependencies.tokio]
+features = [
+    ["x"]
+]
+package = "serde"
+
+[dependencies.tera]
+meta = [
+    [dependencies.askama]
+]
+package = "serde"
+''',
+    )
+    recon, files, texts = scan(tmp_path)
+    assert recon.detect_stack(tmp_path, files, texts)["technologies"] == {}
+
+
+def test_cargo_subtables_handle_quoted_hash_header_workspace_array_spaced_dots_and_commented_eof(
+    tmp_path,
+):
+    write(
+        tmp_path,
+        "Cargo.toml",
+        """[[workspace]]
+name = "not-a-workspace-root"
+
+[workspace.dependencies.web]
+package = "rocket"
+version = "0.5"
+
+[target.'cfg(feature = "a#b")'.dependencies.axum] # inline comment
+version = "0.7"
+
+[ dependencies . sqlx ]
+version = "0.8"
+
+[dependencies.tokio] # trailing comment
+# comment-only body at EOF""",
+    )
+    recon, files, texts = scan(tmp_path)
+    is_workspace, _ = recon._cargo_manifest(texts[tmp_path / "Cargo.toml"])
+    assert is_workspace is False
+    assert recon.detect_stack(tmp_path, files, texts)["technologies"] == {
+        "Axum": ["Cargo.toml"],
+        "SQLx": ["Cargo.toml"],
+        "Tokio": ["Cargo.toml"],
+    }
+
+
 def test_routes_cover_axum_nesting_actix_scopes_and_rocket_mounts(tmp_path):
     write(
         tmp_path,
