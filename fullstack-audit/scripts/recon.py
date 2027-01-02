@@ -28,6 +28,7 @@ import subprocess
 import sys
 from bisect import bisect_left
 from collections import Counter, defaultdict, deque
+from collections.abc import Iterable
 from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -1811,6 +1812,73 @@ def clip(line: str, n: int = 170) -> str:
     return line if len(line) <= n else line[: n - 3] + "..."
 
 
+# No \b: jwt-hardcoded-secret also matches `_jwt.sign(`.
+JWT_CALL = R(r"(?i)(?:jwt|jsonwebtoken)\.(?:sign|verify|encode|decode)\s*\(")
+_QUOTED = r"""\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`"""
+_CALL_TOKEN = R(_QUOTED + r"|[(\[{}\]),]")
+_JWT_KEY_ARG = R(r"\s*b?(" + _QUOTED + r")")
+
+
+def jwt_key_span(line: str, start: int) -> tuple[int, int] | None:
+    """Span of the literal passed as second argument to the jwt call whose arguments begin at start."""
+    depth = 0
+    for m in _CALL_TOKEN.finditer(line, start):
+        t = m.group()
+        if t in "([{":
+            depth += 1
+        elif t in ")]}":
+            depth -= 1
+            if depth < 0:
+                return None
+        elif t == "," and not depth:
+            key = _JWT_KEY_ARG.match(line, m.end())
+            return (key.start(1) + 1, key.end(1) - 1) if key else None
+    return None
+
+
+def secret_spans(line: str, is_env: bool = False) -> list[tuple[int, int]]:
+    """Where the secrets are on a line; placeholders are left out."""
+    spans = []
+    for rid, rx, _note in SECRET_RULES:
+        for m in rx.finditer(line):
+            start, end = m.span(1)
+            if rid == "secret-assignment" and PLACEHOLDER.search(m.group(1)):
+                continue
+            if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(m.group(1)):
+                continue
+            if rid == "secret-private-key":
+                # The rule matches the header; a one-line PEM has the key right after it.
+                end = re.compile(r"[^\"'`]*").match(line, end).end()
+            spans.append((start, end))
+    if is_env:
+        spans += [m.span(1) for m in ENV_SECRET_UNQUOTED.finditer(line) if not PLACEHOLDER.search(m.group(1))]
+    for m in JWT_CALL.finditer(line):
+        span = jwt_key_span(line, m.end())
+        if span and span[0] < span[1] and not JWT_PLACEHOLDER.search(line[slice(*span)]):
+            spans.append(span)
+    return spans
+
+
+def redact_line(line: str, known: Iterable[str] = (), is_env: bool = False) -> str:
+    """Redact every secret on a line, plus any value in known (secrets found elsewhere in its file)."""
+    spans = secret_spans(line, is_env)
+    for value in known:
+        # Short values ("secret") are common inside identifiers: only redact them as whole words.
+        rx = re.escape(value) if len(value) >= 8 else rf"(?<!\w){re.escape(value)}(?!\w)"
+        spans += [m.span() for m in re.finditer(rx, line)]
+    merged: list[list[int]] = []
+    for start, end in sorted(spans):
+        if merged and start < merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    out, last = [], 0
+    for start, end in merged:
+        out += [line[last:start], redact(line[start:end])]
+        last = end
+    return "".join(out) + line[last:]
+
+
 def img_missing_alt(line: str, start: int) -> bool:
     """Only count attributes and closing > outside quotes and JSX expressions."""
     depth = 0
@@ -2416,17 +2484,18 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
     for rid, cat, note in IAC_RULES:
         meta[rid] = (cat, note)
 
-    # Secret values found in the current file, so non-secret hotspot rules
-    # (e.g. jwt-hardcoded-secret) never echo a raw secret in their line.
-    file_secret_values: list[str] = []
+    # Secret values found in each file, so a line that repeats one outside an
+    # assignment is redacted too. Kept per file: some leads are recorded after the loop.
+    file_secrets: dict[str, list[str]] = {}
+
+    def snippet(rel, line):
+        # clip() shows 170 characters, so there is no need to scan a huge line whole.
+        return clip(redact_line(line.strip()[:3000], file_secrets.get(rel, ()), is_env_file(rel.rsplit("/", 1)[-1])))
 
     def record(rid, rel, lineno, line):
         counts[rid] += 1
         if len(hits[rid]) < max_per_rule:
-            for value in sorted(file_secret_values, key=len, reverse=True):
-                if value in line:
-                    line = line.replace(value, redact(value))
-            hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(line), "test": bool(TEST_PATH.search(rel))})
+            hits[rid].append({"loc": f"{rel}:{lineno}", "line": snippet(rel, line), "test": bool(TEST_PATH.search(rel))})
 
     for p in files:
         text = texts.get(p, "")
@@ -2446,29 +2515,8 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
         if len(masked_lines) != len(lines):
             masked_lines = lines
             masked_text = text
-        file_secret_values.clear()
-        for rid, rx, _note in SECRET_RULES:
-            for line in lines:
-                if len(line) > 3000:
-                    continue
-                for m in rx.finditer(line):
-                    value = m.group(1)
-                    if rid == "secret-assignment" and PLACEHOLDER.search(value):
-                        continue
-                    if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(value):
-                        continue
-                    if value not in file_secret_values:
-                        file_secret_values.append(value)
-        if is_env:
-            for line in lines:
-                if len(line) > 3000:
-                    continue
-                for m in ENV_SECRET_UNQUOTED.finditer(line):
-                    value = m.group(1)
-                    if PLACEHOLDER.search(value):
-                        continue
-                    if value not in file_secret_values:
-                        file_secret_values.append(value)
+        values = {line[a:b] for line in lines if len(line) <= 3000 for a, b in secret_spans(line, is_env)}
+        file_secrets[rel] = [v for v in values if len(v) >= 3]
 
         seen_rule_lines: set[tuple[str, int]] = set()
         for rid, cat, exts, rx, note, *rest in RULES:
@@ -2574,10 +2622,9 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                         continue
                     if rid == "secret-assignment" and re.fullmatch(r"[a-z_]+", value) and len(value) < 16:
                         continue  # short identifiers, not secrets
-                    shown = line.replace(value, redact(value))
                     counts[rid] += 1
                     if len(hits[rid]) < max_per_rule:
-                        hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
+                        hits[rid].append({"loc": f"{rel}:{lineno}", "line": snippet(rel, line), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
 
         if is_env:
             for lineno, line in enumerate(lines, 1):
@@ -2597,10 +2644,9 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 if any(h["loc"] == f"{rel}:{lineno}" for h in hits["secret-assignment"]):
                     continue
                 specific_values.add((lineno, value))
-                shown = line.replace(value, redact(value))
                 counts["secret-assignment"] += 1
                 if len(hits["secret-assignment"]) < max_per_rule:
-                    hits["secret-assignment"].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
+                    hits["secret-assignment"].append({"loc": f"{rel}:{lineno}", "line": snippet(rel, line), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
 
     split: dict[Path, list[str]] = {}
     for rid, p, lineno in supabase_sql_leads(root, files, texts):

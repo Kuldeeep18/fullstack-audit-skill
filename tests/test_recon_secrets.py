@@ -1,11 +1,18 @@
 """Regression tests for secret detection and redaction hardening (#79)."""
 
+import importlib.util
 import json
 import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 RECON = Path(__file__).resolve().parent.parent / "fullstack-audit" / "scripts" / "recon.py"
+
+spec = importlib.util.spec_from_file_location("recon", RECON)
+recon = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(recon)
 
 
 def _run_recon(root: Path, tmp_path: Path):
@@ -179,3 +186,109 @@ def test_unquoted_env_secrets_redacted_in_rules_snippets(tmp_path):
         assert raw not in sarif_text
     assert "unquot...[redacted]" in json_text
     assert "mysecr...[redacted]" in json_text
+
+
+def _assert_absent(raw_values, *outputs):
+    for raw in raw_values:
+        for out in outputs:
+            assert raw not in (out if isinstance(out, str) else json.dumps(out)), raw
+
+
+def test_every_secret_on_a_line_is_redacted_in_all_outputs(tmp_path: Path):
+    """#61: each hit redacted only its own value and printed its neighbours in full."""
+    app = tmp_path / "app"
+    app.mkdir()
+    first, second = "firstRealValue123", "secondRealValue456"
+    db_password, api_key = "dbPasswordValue345", "assignedValue678"
+    (app / "config.js").write_text(
+        f'const a = {{ apiKey: "{first}", authToken: "{second}" }};\n'
+        f'const b = {{ url: "postgres://user:{db_password}@localhost/db", apiKey: "{api_key}" }};\n',
+        encoding="utf-8",
+    )
+
+    md, data, sarif = _run_recon(app, tmp_path)
+    _assert_absent((first, second, db_password, api_key), md, data, sarif)
+    hotspots = data["hotspots"]
+    # One hit per secret, as before: redaction must not change what is reported.
+    assert [h["loc"] for h in hotspots["secret-assignment"]["hits"]] == ["config.js:1", "config.js:1", "config.js:2"]
+    assert [h["loc"] for h in hotspots["secret-db-url"]["hits"]] == ["config.js:2"]
+    assert hotspots["secret-assignment"]["hits"][0]["line"] == (
+        'const a = { apiKey: "firstR...[redacted]", authToken: "second...[redacted]" };'
+    )
+    assert "@localhost" not in hotspots["secret-db-url"]["hits"][0]["line"]
+
+
+def test_jwt_literal_secrets_are_redacted_in_all_outputs(tmp_path: Path):
+    """#61: shapes jwt-hardcoded-secret matches but the secret-jwt-hardcoded regex misses."""
+    app = tmp_path / "app"
+    app.mkdir()
+    secrets = {
+        'jwt.sign(payload, "{}")': "plainSigningValue1",
+        "jwt.verify(token, '{}')": "plainVerifyValue2",
+        "jwt.sign(payload, `{}`)": "backtickValue3",
+        'jwt.sign(buildPayload(user), "{}")': "nestedCallValue4",
+        'this._jwt.sign(payload, "{}")': "prefixedObjectValue5",
+        'jwt.sign(payload, "{}", {{ issuer: "acme" }})': "it's-quotedValue6",
+    }
+    (app / "auth.js").write_text(
+        "".join(f"const t{i} = {code.format(raw)};\n" for i, (code, raw) in enumerate(secrets.items())),
+        encoding="utf-8",
+    )
+
+    md, data, sarif = _run_recon(app, tmp_path)
+    locs = {h["loc"] for h in data["hotspots"]["jwt-hardcoded-secret"]["hits"]}
+    assert {f"auth.js:{n}" for n in range(1, 6)} <= locs
+    _assert_absent([*secrets.values(), "quotedValue6"], md, data, sarif)
+    assert "jwt.sign(payload" in md
+
+
+def test_leads_recorded_after_the_file_loop_are_redacted(tmp_path: Path):
+    """The SQL leads used the secrets of whichever file was scanned last, not their own."""
+    app = tmp_path / "app"
+    (app / "supabase" / "migrations").mkdir(parents=True)
+    key = "sk_" + "live_" + "1234567890abcdef"
+    (app / "supabase" / "migrations" / "1.sql").write_text(
+        f"create view public.v as select '{key}' as k;\n", encoding="utf-8"
+    )
+    (app / "zz.js").write_text("export const a = 1;\n", encoding="utf-8")
+
+    md, data, sarif = _run_recon(app, tmp_path)
+    assert data["hotspots"]["supabase-view-no-security-invoker"]["hits"]
+    _assert_absent((key,), md, data, sarif)
+
+
+def test_one_line_private_key_body_is_redacted(tmp_path: Path):
+    app = tmp_path / "app"
+    app.mkdir()
+    body = "MIIEsyntheticKeyBody0123456789"
+    (app / "key.js").write_text(
+        f'const pem = "-----BEGIN PRIVATE KEY-----\\n{body}\\n-----END PRIVATE KEY-----";\n', encoding="utf-8"
+    )
+    md, data, sarif = _run_recon(app, tmp_path)
+    assert data["hotspots"]["secret-private-key"]["hits"]
+    _assert_absent((body,), md, data, sarif)
+
+
+@pytest.mark.parametrize("line, expected", [
+    # Overlapping matches become one span, so no tail is left behind.
+    ('password = "postgres://u:hunter22@db/app"', 'password = "postgr...[redacted]"'),
+    # The value is redacted where it is a value, not inside the variable's name.
+    ('jwt_secret = "secret"', 'jwt_secret = "se...[redacted]"'),
+    # The signing key is the second argument, not the first quoted item.
+    ('jwt.sign({ roles: [1, "admin"] }, "s3cr3t-k3y")', None),
+    # Placeholders and references stay readable.
+    ('apiKey: "your_api_key_here"', 'apiKey: "your_api_key_here"'),
+    ('jwt.sign(payload, "your-jwt-secret-here")', 'jwt.sign(payload, "your-jwt-secret-here")'),
+    ("jwt.sign(payload, process.env.JWT_SECRET)", "jwt.sign(payload, process.env.JWT_SECRET)"),
+    ("const total = price * qty;", "const total = price * qty;"),
+])
+def test_redact_line(line, expected):
+    shown = recon.redact_line(line)
+    if expected is None:
+        assert "s3cr3t-k3y" not in shown
+    else:
+        assert shown == expected
+
+
+def test_redact_line_covers_known_values_from_the_rest_of_the_file():
+    assert recon.redact_line('send("plainvalue99")', ["plainvalue99"]) == 'send("plainv...[redacted]")'
