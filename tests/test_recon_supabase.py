@@ -1,4 +1,5 @@
-"""Supabase leads: verify_jwt off, SECURITY DEFINER without search_path, public buckets."""
+"""Supabase leads: verify_jwt off, SECURITY DEFINER without search_path, public buckets,
+views without security_invoker and policies without WITH CHECK."""
 
 import importlib.util
 from pathlib import Path
@@ -13,6 +14,8 @@ spec.loader.exec_module(recon)
 JWT = "supabase-verify-jwt-off"
 DEFINER = "supabase-definer-no-search-path"
 BUCKET = "supabase-public-bucket"
+VIEW = "supabase-view-no-security-invoker"
+CHECK = "supabase-policy-no-with-check"
 
 
 def scan(tmp_path, sources, max_per_rule=50):
@@ -277,3 +280,142 @@ def test_supabase_policy_flags_multiline_and_ignores_comments(tmp_path):
     )
     assert lines(tmp_path, sql, "supabase-policy") == [3, 6]
 
+
+# --- views without security_invoker ----------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    "create view public.v as select 1;",
+    'CREATE OR REPLACE VIEW "public"."v" AS select 1;',
+    "create recursive view v (n) as select 1;",
+    "create view v with (security_invoker = false) as select 1;",
+    "create view v with (security_invoker = 'off') as select 1;",
+    "create view v with (security_barrier = true) as select 1;",
+    "create view v /* with (security_invoker = true) */ as select 1;",
+    "create view v as select 'with (security_invoker = true)';",
+    "create view v as with (security_invoker) as select 1;",
+    "do $$ begin create view v as select 1; end $$;",
+])
+def test_view_without_security_invoker_is_flagged(tmp_path, text):
+    assert lines(tmp_path, "\n" + text + "\n", VIEW) == [2]
+
+
+@pytest.mark.parametrize("text", [
+    "create view v with (security_invoker = true) as select 1;",
+    "create view v with (security_invoker) as select 1;",
+    "create view v with (security_invoker=on) as select 1;",
+    "create view v (a, b) with (security_barrier, security_invoker = 1) as select 1, 2;",
+    "CREATE OR REPLACE VIEW \"public\".\"v\" WITH (\"security_invoker\"='true') AS select 1;",
+    "create view v\n  with (\n    security_invoker = true -- RLS\n  ) as select 1;",
+    "create materialized view v as select 1;",
+    "create temp view v as select 1;",
+    "-- create view v as select 1;",
+    "create function f() returns void language plpgsql as $$ begin create view v as select 1; end $$;",
+])
+def test_invoker_or_out_of_scope_view_is_not_flagged(tmp_path, text):
+    assert lines(tmp_path, text, VIEW) == []
+
+
+@pytest.mark.parametrize("later", [
+    "alter view v set (security_invoker = true);",
+    'ALTER VIEW IF EXISTS "public"."V" SET (security_barrier, security_invoker = on);',
+    "drop view v;",
+    "drop view if exists other, public.v cascade;",
+    "create or replace view v with (security_invoker = true) as select 1;",
+])
+def test_later_migration_fixes_the_view(tmp_path, later):
+    assert locs(tmp_path, {"m/2.sql": later, "m/1.sql": "create view public.v as select 1;"}, VIEW) == []
+
+
+@pytest.mark.parametrize("later", [
+    "alter view v set (security_invoker = false);",
+    "alter view v reset (security_invoker);",
+])
+def test_alter_can_turn_security_invoker_off(tmp_path, later):
+    first = "create view v with (security_invoker = true) as select 1;"
+    assert locs(tmp_path, {"m/1.sql": first, "m/2.sql": later}, VIEW) == ["m/1.sql:1"]
+
+
+def test_replacing_a_view_drops_its_options(tmp_path):
+    # Postgres replaces the whole option list, so the second statement turns security_invoker off.
+    text = "create view v with (security_invoker = true) as select 1;\ncreate or replace view v as select 2;\n"
+    assert lines(tmp_path, text, VIEW) == [2]
+
+
+def test_view_fix_must_match_name_order_and_directory(tmp_path):
+    bad, fix = "create view v as select 1;\n", "alter view v set (security_invoker = true);\n"
+    assert lines(tmp_path, fix + bad, VIEW) == [2]
+    assert lines(tmp_path, bad + "alter view w set (security_invoker = true);\n", VIEW) == [1]
+    assert lines(tmp_path, bad + "alter view v set (security_barrier = true);\n", VIEW) == [1]
+    assert lines(tmp_path, bad + "alter view v owner to postgres;\n" + fix, VIEW) == []
+    assert locs(tmp_path, {"a/1.sql": bad, "b/2.sql": fix}, VIEW) == ["a/1.sql:1"]
+
+
+# --- UPDATE / ALL policies without WITH CHECK -------------------------------------
+
+def policy(options, name="p", table="public.t"):
+    return f"create policy {name}\n  on {table} {options};\n"
+
+
+@pytest.mark.parametrize("options", [
+    "for update using (a = 1)",
+    "for all using (a = 1)",
+    "using (a = 1)",  # no FOR means ALL
+    "as restrictive for update to authenticated using (a = 1)",
+    "FOR UPDATE TO authenticated\n  USING ((select auth.uid()) = id)",
+    "for update using (a = 1) -- with check (a = 1)",
+    "for update using (a = 'with check (true)')",
+])
+def test_write_policy_without_with_check_is_flagged(tmp_path, options):
+    assert lines(tmp_path, "\n" + policy(options), CHECK) == [2]
+
+
+@pytest.mark.parametrize("text", [
+    policy("for update using (a = 1) with check (a = 1)"),
+    policy("for all using (a = 1)\n  WITH  CHECK (a = 1)"),
+    policy("for all with check (a = 1)"),
+    policy("for select using (a = 1)"),
+    policy("for delete using (a = 1)"),
+    policy("for insert with check (a = 1)"),
+    policy("as permissive for select to anon using (a = 1)", name='"for update using"'),
+    "-- create policy p on t for update using (a = 1);",
+])
+def test_checked_or_read_policy_is_not_flagged(tmp_path, text):
+    assert lines(tmp_path, text, CHECK) == []
+
+
+@pytest.mark.parametrize("later", [
+    'alter policy "Edit Own" on t with check (a = 1);',
+    'ALTER POLICY "Edit Own" ON "public"."t" USING (a = 2) WITH CHECK (a = 2);',
+    'drop policy "Edit Own" on t;',
+    'drop policy if exists "Edit Own" on public.t;',
+    'drop policy "Edit Own" on t;\n' + policy("for update using (a = 1) with check (a = 1)", name='"Edit Own"'),
+])
+def test_later_migration_fixes_the_policy(tmp_path, later):
+    first = policy("for update using (a = 1)", name='"Edit Own"')
+    assert locs(tmp_path, {"m/2.sql": later, "m/1.sql": first}, CHECK) == []
+
+
+def test_policy_fix_must_match_name_table_and_order(tmp_path):
+    bad = policy("for update using (a = 1)")
+    for other in ("drop policy q on t;", "drop policy p on u;", "alter policy p on t using (a = 2);", "alter policy p on t to anon;"):
+        assert lines(tmp_path, bad + other, CHECK) == [1]
+    assert lines(tmp_path, "drop policy if exists p on t;\n" + bad, CHECK) == [2]
+    assert lines(tmp_path, bad + policy("for select using (true)", name="q"), CHECK) == [1]
+    checked = policy("for update using (a = 1) with check (a = 1)")
+    assert lines(tmp_path, checked + "alter policy p on t using (a = 2);", CHECK) == []
+
+
+def test_statements_without_semicolons_stay_separate(tmp_path):
+    text = "create view a as select 1\ncreate view b with (security_invoker) as select 1\n"
+    assert lines(tmp_path, text, VIEW) == [1]
+    text = "create policy a on t using (x)\ncreate policy b on t using (x) with check (x)\n"
+    assert lines(tmp_path, text, CHECK) == [1]
+
+
+def test_bundled_eval_fixture_has_view_and_policy_leads():
+    app = ROOT / "fullstack-audit" / "evals" / "supabase-rls-audit" / "files" / "invoice-app"
+    files = list(recon.walk(app))
+    hits = recon.scan_hotspots(app, files, {p: recon.read_text(p) for p in files}, 50)["hits"]
+    sql = "supabase/migrations/20250110120000_init.sql"
+    assert [h["loc"] for h in hits[VIEW]] == [f"{sql}:72"]
+    assert [h["loc"] for h in hits[CHECK]] == [f"{sql}:46"]
