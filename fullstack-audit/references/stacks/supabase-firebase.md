@@ -18,7 +18,7 @@ Traps (from Supabase's own security guidance):
 - **`service_role` / secret key** in any client code, `NEXT_PUBLIC_*`/`VITE_*` env var, or mobile app: Critical (bypasses all RLS).
 - **Storage:** buckets marked public for private files; `storage.objects` policies not checking `owner` or the folder path (`(storage.foldername(name))[1] = auth.uid()::text`). A public bucket serves its files to anyone with the URL, without a policy check.
 - **Edge Functions:** `verify_jwt = false` in `config.toml` with sensitive logic; functions using the service role key acting on `userId` from the request body. `verify_jwt = false` is legitimate for signed webhooks if the function verifies the caller itself.
-- `recon.py` flags `SECURITY DEFINER` without `search_path`, public bucket inserts and `verify_jwt = false` as leads.
+- `recon.py` flags `SECURITY DEFINER` without `search_path`, views without `security_invoker = true`, `UPDATE`/`ALL` policies without `WITH CHECK`, public bucket inserts and `verify_jwt = false` as leads.
 - **Deleting a user doesn't revoke existing access tokens** until they expire.
 - **Realtime:** channels broadcasting rows without RLS on the published tables.
 
