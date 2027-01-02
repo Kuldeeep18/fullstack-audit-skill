@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Skill checks
+        run: python scripts/ci_checks.py
+
       - name: Build the .skill package
         run: python scripts/package_skill.py
 
