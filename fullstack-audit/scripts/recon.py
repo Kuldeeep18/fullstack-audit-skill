@@ -1686,6 +1686,10 @@ RULES = [
     ("rust-jwt-weak", "Auth / JWT", {".rs"}, R(r"insecure_disable_signature_validation\s*\(|Validation\s*\{[^}]*\b(?:validate_exp|validate_aud|validate_nbf)\s*:\s*false\b|\b(?:algorithms|algs)\s*[:=]\s*(?:vec!\s*\[\s*)?\[?\s*Algorithm::None\b"), "JWT signature or required claim validation is explicitly disabled; a decode call alone is not evidence."),
     ("rust-html-raw", "XSS", {".rs", ".html", ".tera", ".askama"}, R(r"\bHtml\s*\(\s*(?:format!\s*\(\s*[\"'][^\"']*\{|(?:user|input|request|query|params|body|content|comment|description|html)\w*)|\{\{\s*(?:user|input|request|query|params|body|content|comment|description|html)\w*\s*\|\s*safe\b", I), "Explicit raw HTML sink receives a visibly dynamic value; verify it is escaped or sanitized before rendering."),
     ("rust-path-join", "Path traversal", {".rs"}, R(r"(?:File::(?:open|create)|(?:std::fs|tokio::fs)::(?:read|read_to_string|write|remove_file|metadata)|NamedFile::open)\s*\([^;]*(?:Path::new\([^)]*\)|\b(?:root|base|dir|path)\w*)\s*\.\s*join\s*\(\s*(?:user|input|request|params|query|filename|file_name|name|path)\w*"), "File access uses a path joined with a visibly user-controlled value; verify canonicalization and containment."),
+    # --- GraphQL / WebSocket / tRPC ---
+    ("graphql-introspection-enabled", "GraphQL", JS | PY, R(r"\b(?:introspection|graphiql|playground)\s*[:=]\s*(?:true|True)\b"), "GraphQL introspection, GraphiQL, or Playground explicitly enabled: confirm this is disabled in production and doesn't leak internal schema."),
+    ("ws-wildcard-cors", "WebSocket / CSWSH", JS, R(r"\bcors\s*:\s*\{[^}]*\borigin\s*:\s*(?:['\"]\*['\"]|true\b)"), "Socket.IO / WebSocket server configured with wildcard or reflected CORS origin: enables Cross-Site WebSocket Hijacking (CSWSH) when auth uses cookies.", R(r"""(?i)(?:socket\.io|\bnew\s+Server\s*\(|WebSocketServer|\bws\b)""")),
+    ("trpc-public-mutation", "tRPC / Access control", JS, R(r"\bpublicProcedure(?:\s*\.\s*(?:input|output|meta)\s*\([^;]*?\))*\s*\.\s*mutation\s*\("), "Unauthenticated tRPC publicProcedure mutation: confirm this write endpoint is intentionally public or switch to protectedProcedure."),
 ]
 
 # Shared fragments for concurrency / TOCTOU file-level leads.
@@ -1755,6 +1759,22 @@ FILE_RULES = [
         RACE_COUPON_GUARD,
         "Check-then-act coupon/voucher/promo redemption with no visible lock, conditional UPDATE ... WHERE, or unique-constraint conflict handling in this file (race lead; verify DB constraints or caller transactions).",
     ),
+    (
+        "graphql-no-depth-limit",
+        "GraphQL",
+        JS,
+        R(r"\b(?:new\s+ApolloServer|createYoga|graphqlHTTP|startServerAndCreateNextHandler)\s*\("),
+        R(r"\b(?:depthLimit|maxDepth|complexityLimit|createComplexityLimitRule|queryComplexity|graphql-depth-limit|query-complexity|costLimit|armor)\b", I),
+        "GraphQL server initialized without visible query depth or complexity limiting in this file: deeply nested queries can cause DoS.",
+    ),
+    (
+        "ws-no-origin-check",
+        "WebSocket / CSWSH",
+        JS,
+        R(r"\bnew\s+(?:WebSocket\.Server|WebSocketServer)\s*\("),
+        R(r"\bverifyClient\b|origin\s*(?:===?|!==?|includes\(|startsWith\(|match\(|test\(|allowedOrigins?|ALLOWED_ORIGINS)", I),
+        "WebSocket server created without visible verifyClient or Origin header validation in this file: cookie-authenticated sockets may be vulnerable to CSWSH.",
+    ),
 ]
 
 # Where a FILE_RULES hit is reported. By default that is the first place the rule's own
@@ -1766,6 +1786,8 @@ FILE_RULE_LOCATORS = {
     "llm-unauthenticated-call": R(r"\b(?:chat\.completions\.create|messages\.create|responses\.create|generate_content|generateText|streamText)\s*\("),
     "race-non-atomic-balance": R(RACE_NON_ATOMIC_MUTATION, I),
     "race-coupon-redeem-toctou": R(RACE_COUPON_MUTATION, I),
+    "graphql-no-depth-limit": R(r"\b(?:new\s+ApolloServer|createYoga|graphqlHTTP|startServerAndCreateNextHandler)\s*\("),
+    "ws-no-origin-check": R(r"\bnew\s+(?:WebSocket\.Server|WebSocketServer)\s*\("),
 }
 
 SECRET_RULES = [
@@ -2281,7 +2303,7 @@ def _mask_comments(text: str, ext: str) -> str:
 # (Prettier/Black): matched against the whole comment-masked text as well as
 # line by line, de-duplicated against the single-line hits.
 _MULTILINE_RULE_PREFIXES = ("path-", "ssrf-")
-_MULTILINE_RULES = {"open-redirect", "mass-assignment", "cors-permissive", "xss-react-dangerous"}
+_MULTILINE_RULES = {"open-redirect", "mass-assignment", "cors-permissive", "xss-react-dangerous", "ws-wildcard-cors", "trpc-public-mutation"}
 
 
 def _is_multiline_rule(rid: str) -> bool:
