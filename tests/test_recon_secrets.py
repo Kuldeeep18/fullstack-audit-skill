@@ -179,3 +179,57 @@ def test_unquoted_env_secrets_redacted_in_rules_snippets(tmp_path):
         assert raw not in sarif_text
     assert "unquot...[redacted]" in json_text
     assert "mysecr...[redacted]" in json_text
+
+
+def test_provider_secret_prefixes_detected_and_redacted(tmp_path: Path):
+    """#120: distinctive provider tokens detected regardless of variable name."""
+    app = tmp_path / "app"
+    app.mkdir()
+
+    whsec = "whsec_" + "AbCdEfGh1234567890IjKlMnOpQrStUv=="
+    sg = "SG." + "AbCdEfGh12345678" + "." + "ZyXwVuTs9876543210QpOnMl"
+    hf = "hf_" + "AbCdEfGhIjKlMnOpQrSt1234"
+    npm = "npm_" + "AbCdEfGhIjKlMnOpQrStUvWxYz123456"
+    pypi = "pypi-AgEIcHlwaS5vcmc" + "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-" + "abcdef"
+    sb = "sb_secret_" + "AbCdEfGhIjKlMnOpQrStUvWx"
+
+    placeholder_whsec = "whsec_example_1234567890abcdef123456"
+    placeholder_hf = "hf_" + "x" * 24
+
+    (app / "tokens.ts").write_text(
+        "\n".join([
+            f'const webhook = "{whsec}";',
+            f'const mail = "{sg}";',
+            f'const model = "{hf}";',
+            f'const registry = "{npm}";',
+            f'const pkg = "{pypi}";',
+            f'const supa = "{sb}";',
+            f'const doc1 = "{placeholder_whsec}";',
+            f'const doc2 = "{placeholder_hf}";',
+        ]) + "\n",
+        encoding="utf-8",
+    )
+
+    md, data, sarif = _run_recon(app, tmp_path)
+    hotspots = data["hotspots"]
+
+    expected = [
+        ("secret-stripe-webhook", "tokens.ts:1"),
+        ("secret-sendgrid", "tokens.ts:2"),
+        ("secret-huggingface", "tokens.ts:3"),
+        ("secret-npm", "tokens.ts:4"),
+        ("secret-pypi", "tokens.ts:5"),
+        ("secret-supabase-secret", "tokens.ts:6"),
+    ]
+    for rid, loc in expected:
+        locs = {h["loc"] for h in hotspots[rid]["hits"]}
+        assert loc in locs, (rid, locs)
+        assert "tokens.ts:7" not in locs
+        assert "tokens.ts:8" not in locs
+
+    sarif_text = json.dumps(sarif)
+    data_text = json.dumps(data)
+    for raw in (whsec, sg, hf, npm, pypi, sb):
+        assert raw not in md
+        assert raw not in data_text
+        assert raw not in sarif_text

@@ -1768,6 +1768,12 @@ FILE_RULE_LOCATORS = {
 SECRET_RULES = [
     ("secret-aws", R(r"\b((?:AKIA|ASIA)[0-9A-Z]{16})\b"), "AWS access key id"),
     ("secret-stripe", R(r"\b((?:sk|rk)_(?:live|test)_[0-9A-Za-z]{10,})"), "Stripe secret/restricted key"),
+    ("secret-stripe-webhook", R(r"\b(whsec_[A-Za-z0-9+/=]{24,})"), "Stripe webhook signing secret"),
+    ("secret-sendgrid", R(r"\b(SG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,})"), "SendGrid API key"),
+    ("secret-huggingface", R(r"\b(hf_[A-Za-z0-9]{20,})"), "Hugging Face access token"),
+    ("secret-npm", R(r"\b(npm_[A-Za-z0-9]{30,})"), "npm access token"),
+    ("secret-pypi", R(r"\b(pypi-AgEIcHlwaS5vcmc[A-Za-z0-9_-]{40,})"), "PyPI API token"),
+    ("secret-supabase-secret", R(r"\b(sb_secret_[A-Za-z0-9_-]{20,})"), "Supabase secret key"),
     ("secret-github", R(r"\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})"), "GitHub token"),
     ("secret-slack", R(r"\b(xox[baprs]-[A-Za-z0-9-]{10,})"), "Slack token"),
     ("secret-openai-anthropic", R(r"\b(sk-(?:proj-|ant-)?[A-Za-z0-9_\-]{24,})"), "AI provider API key"),
@@ -1794,6 +1800,14 @@ PLACEHOLDER = re.compile(r"(?i)(process\.env|os\.environ|getenv|env\(|\$\{|<[^>]
 # For JWT/HMAC keys, weak defaults ("secret", "changeme", ...) are the finding,
 # so only true template markers are placeholders here.
 JWT_PLACEHOLDER = re.compile(r"(?i)(your[_-]|example|placeholder|dummy|sample|<[^>]+>|\$\{|^\$[A-Za-z_]|x{4,}|\*{4,}|redacted|replace[_-]?me|todo|fixme)")
+PROVIDER_PREFIX_RIDS = frozenset({
+    "secret-stripe-webhook",
+    "secret-sendgrid",
+    "secret-huggingface",
+    "secret-npm",
+    "secret-pypi",
+    "secret-supabase-secret",
+})
 
 
 def redact(value: str) -> str:
@@ -2451,7 +2465,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     continue
                 for m in rx.finditer(line):
                     value = m.group(1)
-                    if rid == "secret-assignment" and PLACEHOLDER.search(value):
+                    if rid in ("secret-assignment", *PROVIDER_PREFIX_RIDS) and PLACEHOLDER.search(value):
                         continue
                     if rid == "secret-jwt-hardcoded" and JWT_PLACEHOLDER.search(value):
                         continue
@@ -2568,7 +2582,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                         continue
                     if rid != "secret-assignment":
                         specific_values.add((lineno, value))
-                    if rid == "secret-assignment" and PLACEHOLDER.search(value):
+                    if rid in ("secret-assignment", *PROVIDER_PREFIX_RIDS) and PLACEHOLDER.search(value):
                         continue
                     if rid == "secret-assignment" and re.fullmatch(r"[a-z_]+", value) and len(value) < 16:
                         continue  # short identifiers, not secrets
