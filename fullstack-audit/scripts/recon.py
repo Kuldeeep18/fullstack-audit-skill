@@ -1426,14 +1426,16 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
             backend.extend(_rust_routes(text, rel))
         # Next.js / SvelteKit / Nuxt file-system routes
         if ext in JS:
-            if "/app/" in f"/{rel}" and stem == "route":
+            slash_rel = f"/{rel}"
+            if "/app/" in slash_rel and stem == "route":
                 methods = sorted(set(NEXT_METHOD.findall(text))) or ["?"]
                 backend.append({"kind": "next route handler", "route": fs_route(rel, "app"), "methods": methods, "file": rel})
-            elif "/pages/api/" in f"/{rel}":
-                backend.append({"kind": "next pages api", "route": "/api" + "/" + rel.split("pages/api/")[1].rsplit(".", 1)[0], "methods": ["*"], "file": rel})
-            elif "/app/" in f"/{rel}" and stem == "page":
+            elif "/pages/api/" in slash_rel:
+                r = "/api/" + slash_rel.split("/pages/api/", 1)[1].rsplit(".", 1)[0]
+                backend.append({"kind": "next pages api", "route": re.sub(r"/index$", "", r) or "/", "methods": ["*"], "file": rel})
+            elif "/app/" in slash_rel and stem == "page":
                 pages.append({"route": fs_route(rel, "app") or "/", "file": rel})
-            elif "/app/routes/" in f"/{rel}":
+            elif "/app/routes/" in slash_rel:
                 # Remix / React Router: loader = GET data endpoint, action = POST handler
                 methods = []
                 if REMIX_LOADER.search(text):
@@ -1444,13 +1446,13 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                     backend.append({"kind": "remix loader/action", "route": remix_route(rel), "methods": methods, "file": rel})
                 if re.search(r"export\s+default\b", text) or not methods:
                     pages.append({"route": remix_route(rel), "file": rel})
-            elif "/app/pages/" in f"/{rel}" and not stem.startswith("_"):
+            elif "/app/pages/" in slash_rel and not stem.startswith("_"):
                 # Nuxt 4 pages live under app/pages/ (Nuxt 3: pages/, handled below)
-                r = "/" + rel.split("app/pages/", 1)[1].rsplit(".", 1)[0]
-                pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
-            elif "/pages/" in f"/{rel}" and "pages/api/" not in f"/{rel}" and not stem.startswith("_"):
-                r = "/" + rel.split("pages/", 1)[1].rsplit(".", 1)[0]
-                pages.append({"route": re.sub(r"/?index$", "", r) or "/", "file": rel})
+                r = "/" + slash_rel.split("/app/pages/", 1)[1].rsplit(".", 1)[0]
+                pages.append({"route": re.sub(r"/index$", "", r) or "/", "file": rel})
+            elif "/pages/" in slash_rel and "/pages/api/" not in slash_rel and not stem.startswith("_"):
+                r = "/" + slash_rel.split("/pages/", 1)[1].rsplit(".", 1)[0]
+                pages.append({"route": re.sub(r"/index$", "", r) or "/", "file": rel})
             elif stem in ("+server",):
                 backend.append({"kind": "sveltekit endpoint", "route": fs_route(rel, "routes"), "methods": sorted(set(NEXT_METHOD.findall(text))) or ["?"], "file": rel})
             elif stem in ("+page.server", "+layout.server"):
@@ -1461,17 +1463,17 @@ def find_routes(root: Path, files: list[Path], texts: dict[Path, str]) -> dict:
                 pages.append({"route": fs_route(rel, "routes") or "/", "file": rel})
             elif p.name in ("hooks.server.ts", "hooks.server.js"):
                 backend.append({"kind": "sveltekit hooks", "route": "/*", "methods": ["*"], "file": rel})
-            elif "/server/middleware/" in f"/{rel}":
+            elif "/server/middleware/" in slash_rel:
                 backend.append({"kind": "nuxt/nitro middleware", "route": "/*", "methods": ["*"], "file": rel})
-            elif "/server/api/" in f"/{rel}" or "/server/routes/" in f"/{rel}":
-                r = "/" + rel.split("server/", 1)[1].rsplit(".", 1)[0]
+            elif "/server/api/" in slash_rel or "/server/routes/" in slash_rel:
+                r = "/" + slash_rel.split("/server/", 1)[1].rsplit(".", 1)[0]
                 m = re.search(r"\.(get|post|put|patch|delete|head|options)$", r)
                 methods = [m.group(1).upper()] if m else ["*"]
                 if m:
                     r = r[:m.start()]
-                backend.append({"kind": "nuxt/nitro server route", "route": re.sub(r"/?index$", "", r) or "/", "methods": methods, "file": rel})
-            elif "/supabase/functions/" in f"/{rel}" and stem == "index":
-                fn_part = rel.split("supabase/functions/", 1)[1]
+                backend.append({"kind": "nuxt/nitro server route", "route": re.sub(r"/index$", "", r) or "/", "methods": methods, "file": rel})
+            elif "/supabase/functions/" in slash_rel and stem == "index":
+                fn_part = slash_rel.split("/supabase/functions/", 1)[1]
                 fn_segments = fn_part.split("/")
                 if len(fn_segments) == 2 and fn_segments[0] and not fn_segments[0].startswith("_"):
                     backend.append({"kind": "supabase edge function", "route": f"/functions/v1/{fn_segments[0]}", "methods": ["*"], "file": rel})
