@@ -1546,9 +1546,9 @@ RULES = [
     ("xss-react-dangerous", "XSS", JS, R(r"dangerouslySetInnerHTML"), "Raw HTML into React: is the value attacker-influenced and sanitized on the final HTML?"),
     ("xss-dom-innerhtml", "XSS", JS | MARKUP, R(r"\.(?:inner|outer)HTML\s*\+?=\s*(?!\s*(?:'[^'\\]*'|\"[^\"\\]*\"|`[^`$\\]*`)\s*;?\s*$)"), "DOM HTML sink: trace the value back to user/server data."),
     ("xss-dom-other", "XSS", JS | MARKUP, R(r"insertAdjacentHTML\(|document\.write(?:ln)?\(|\.html\(\s*[^)\s]"), "HTML sink (insertAdjacentHTML/document.write/jQuery .html)."),
-    ("xss-framework-raw", "XSS", JS | MARKUP | PHP | PY | RB, R(r"v-html\s*=|\{@html\s|bypassSecurityTrust\w+\(|\{!!.*?!!\}|\|\s*safe\b|mark_safe\(|\bMarkup\(|\.html_safe\b|autoescape\s+(?:off|false)"), "Framework escape hatch for raw HTML."),
+    ("xss-framework-raw", "XSS", JS | MARKUP | PHP | PY | RB, R(r"v-html\s*=|\{@html\s|set:html\s*=|bypassSecurityTrust\w+\(|\{!!.*?!!\}|\|\s*safe\b|mark_safe\(|\bMarkup\(|\.html_safe\b|autoescape\s+(?:off|false)"), "Framework escape hatch for raw HTML."),
     ("xss-php-echo", "XSS", PHP, R(r"(?:echo|print)\s*\(?\s*\$_(?:GET|POST|REQUEST|COOKIE|SERVER)"), "Echoing request data without escaping."),
-    ("xss-js-url", "XSS", JS, R(r"(?:href|src|action)\s*=\s*\{\s*(?!['\"`/#])[\w.]*(?:url|link|href|website|redirect)\w*\s*\}", I), "User URL in href/src: javascript: URLs?"),
+    ("xss-js-url", "XSS", JS, R(r"(?:href|src|action)\s*=\s*\{\s*(?!['\"`/#])[\w.]*(?:url|link|href|website|redirect)\w*\s*\}|(?:v-bind)?:(?:href|src|action)\s*=\s*[\"']\s*(?!['\"`/#])[\w.]*(?:url|link|href|website|redirect)\w*\s*[\"']|\.href\s*=\s*(?!['\"`/#])[\w.$()\[\]]*(?:url|link|href|website|redirect)\w*|\.setAttribute\s*\(\s*[\"'](?:href|src|action)[\"']\s*,\s*(?!['\"`/#])[\w.$()\[\]]*(?:url|link|href|website|redirect)\w*", I), "User URL in href/src: javascript: URLs?"),
     # --- SQL / NoSQL ---
     ("sqli-template-literal", "SQL injection", JS, R(r"`[^`]*\b(?:select\s[^`]*\bfrom|insert\s+into|update\s+[\w\"`.]+\s+set|delete\s+from|where\s|order\s+by)\b[^`]*\$\{", I), "SQL built with template-literal interpolation."),
     ("sqli-concat", "SQL injection", JS | PHP | PY | RB, R(r"[\"'][^\"']*\b(?:select\s.+\sfrom|insert\s+into|update\s+\w+\s+set|delete\s+from|where\s+[\w.]+\s*(?:=|like|in))\b[^\"']*[\"']\s*(?:\+|\.(?!\w*\())\s*\$?[\w(]", I), "SQL built by string concatenation."),
@@ -1630,7 +1630,7 @@ RULES = [
     ("firebase-open-rules", "BaaS rules", ANY, R(r"allow\s+[\w\s,]*:\s*if\s+true|\"\.(?:read|write)\"\s*:\s*(?:true|\"true\")|allow\s+[\w\s,]*:\s*if\s+request\.time\s*<|allow\s+[\w\s,]*:\s*if\s+request\.auth\s*!=\s*null\s*;"), "Open or any-signed-in-user Firebase rule."),
     # --- Webhooks / payments ---
     ("webhook", "Webhooks", JS | PY | PHP, R(r"webhook|constructEvent\(|x-hub-signature|stripe-signature|x-twilio-signature|svix-signature", I), "Webhook handler: signature verified on the raw body? replay protection?"),
-    ("client-price", "Business logic", JS | PY | PHP, R(r"(?:req\.body|request\.(?:data|json|POST)|\$request->input\(|\$_POST)\s*(?:\.|\[\s*['\"]|\(\s*['\"])(?:price|amount|total|discount|unit_price|unitPrice|cost)\b"), "Price/amount taken from the client."),
+    ("client-price", "Business logic", JS | PY | PHP, R(r"(?:req\.body|request\.(?:data|json|POST)|\$request->input\(|\$_POST)\s*(?:\.|\[\s*['\"]|\(\s*['\"])(?:price|amount|total|discount|unit_price|unitPrice|cost)\b|\{[^}\n]*\b(?:price|amount|total|discount|unit_price|unitPrice|cost)\b[^}\n]*\}\s*=\s*(?:await\s+)?(?:req\.body\b|readBody\s*\(\s*\w+\s*\)|request\.json\s*\(\s*\))"), "Price/amount taken from the client."),
     # --- SvelteKit / Nuxt / Remix ---
     ("sveltekit-csrf-off", "CSRF", JS | CONF, R(r"checkOrigin\s*:\s*false"), "SvelteKit form-action origin check disabled: CSRF defense gone unless replaced by hand."),
     ("nuxt-public-runtime-secret", "Secret exposure", JS, R(r"public\s*:\s*\{[^}]*\b\w*(?:secret|private|password|api[_-]?key|access[_-]?token)\w*\s*:", I), "Secret-looking key under runtimeConfig.public: that block is shipped to the browser."),
@@ -2288,6 +2288,40 @@ def _is_multiline_rule(rid: str) -> bool:
     return rid in _MULTILINE_RULES or rid.startswith(_MULTILINE_RULE_PREFIXES)
 
 
+_NUXT_PUBLIC_OPEN_RE = re.compile(r"\bpublic\s*:\s*\{", I)
+_NUXT_SECRET_KEY_RE = re.compile(
+    r"\b\w*(?:secret|private|password|api[_-]?key|access[_-]?token)\w*\s*:", I
+)
+
+
+def _nuxt_public_runtime_secret_hits(masked_text: str) -> list[int]:
+    """Find line numbers of secret-looking keys inside `public: { ... }` blocks."""
+    if not masked_text or "public" not in masked_text.lower():
+        return []
+    newlines = [m.start() for m in re.finditer("\n", masked_text)]
+    hits: list[int] = []
+    seen_lines: set[int] = set()
+    for open_m in _NUXT_PUBLIC_OPEN_RE.finditer(masked_text):
+        depth = 1
+        pos = open_m.end()
+        end = len(masked_text)
+        while pos < end and depth > 0:
+            ch = masked_text[pos]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+            pos += 1
+        block = masked_text[open_m.end():pos - 1 if depth == 0 else end]
+        for key_m in _NUXT_SECRET_KEY_RE.finditer(block):
+            abs_pos = open_m.end() + key_m.start()
+            lineno = bisect_left(newlines, abs_pos) + 1
+            if lineno not in seen_lines:
+                seen_lines.add(lineno)
+                hits.append(lineno)
+    return hits
+
+
 def _multiline_rule_hits(rid: str, rx, masked_text: str, seen: set[tuple[str, int]]) -> list[int]:
     """Start lines of multi-line matches for one sink rule, without duplicates.
 
@@ -2558,6 +2592,14 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     ):
                         seen_rule_lines.add(key)
                         record(rid, rel, lineno, lines[lineno - 1])
+                continue
+            if rid == "nuxt-public-runtime-secret":
+                for lineno in _nuxt_public_runtime_secret_hits(masked_text):
+                    if lineno <= len(lines) and len(lines[lineno - 1]) <= 3000:
+                        key = (rid, lineno)
+                        if key not in seen_rule_lines:
+                            seen_rule_lines.add(key)
+                            record(rid, rel, lineno, lines[lineno - 1])
                 continue
             if rid == "xxe-python-xml" and re.search(r"(?m)^[^#\n]*\b(?:import|from)\s+defusedxml\b", text):
                 continue
