@@ -1633,6 +1633,8 @@ RULES = [
     ("nuxt-public-runtime-secret", "Secret exposure", JS, R(r"public\s*:\s*\{[^}]*\b\w*(?:secret|private|password|api[_-]?key|access[_-]?token)\w*\s*:", I), "Secret-looking key under runtimeConfig.public: that block is shipped to the browser."),
     ("server-only-in-component", "Secret exposure", {".svelte"}, R(r"(?:from|import)\s+['\"](?:\$lib/server|\$env/(?:static|dynamic)/private)"), "Server-only module imported into a .svelte component: the build should reject it, verify no secret reaches the client bundle."),
     ("remix-open-redirect", "Open redirect", JS, R(r"(?<![\w.])redirect\(\s*(?:String\(\s*)?(?:[\w$]+\.)?(?:get\(|formData|searchParams|params\.|request\.)|(?<![\w.])redirect\(\s*(?:next|returnTo|redirectTo|returnUrl)\b"), "Remix redirect() target from request data: allowlisted, or an open redirect after login/forms?", R(r"@remix-run/|react-router")),
+    ("sveltekit-open-redirect", "Open redirect", JS, R(r"(?<![\w.])redirect\(\s*3\d{2}\s*,\s*(?:String\(\s*)?(?:[\w$]+\.)?(?:get\(|formData|searchParams|params\.|request\.|url\.searchParams)|(?<![\w.])redirect\(\s*3\d{2}\s*,\s*(?:next|returnTo|redirectTo|returnUrl|target|redirect_to)\b"), "SvelteKit redirect() target from request data: allowlisted, or an open redirect after login/forms?"),
+    ("nuxt-open-redirect", "Open redirect", JS, R(r"\bsendRedirect\(\s*[\w$]+\s*,\s*(?:String\(\s*)?(?:[\w$]+\.(?:get\(|searchParams|params|query)|(?:query|params|body|req|request)\.\w+|(?:getQuery|getRouterParam|readBody)\(|(?:next|returnTo|redirectTo|returnUrl|target|redirect_to)\b)"), "Nuxt/h3 sendRedirect() target from request data: allowlisted, or an open redirect?"),
     ("cookie-weak-flags", "Auth / sessions", JS, R(r"\b(?:secure|httpOnly)\s*:\s*false"), "Cookie created with secure/httpOnly off: is it a session cookie, and is that deliberate?", R(r"createCookie|createSessionStorage|cookies\.set|setCookie")),
     # --- Frontend bug leads ---
     ("fe-img-no-alt", "Frontend: a11y", JS | MARKUP, R(r"<img\b"), "Image without alt attribute."),
@@ -2477,6 +2479,11 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
             if requires is not None and not requires.search(text):
                 continue
             if rid == "supabase-verify-jwt-off" and p.name != "config.toml":
+                continue
+            if rid == "sveltekit-open-redirect" and not (
+                "@sveltejs/kit" in text
+                or p.name.startswith(("+page.server.", "+server.", "hooks.server."))
+            ):
                 continue
             if rid == "supabase-service-role-client":
                 # only interesting in code that runs in the browser
