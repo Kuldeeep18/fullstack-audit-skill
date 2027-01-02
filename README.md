@@ -129,6 +129,7 @@ node fullstack-audit/scripts/browser_check.mjs http://localhost:3000 --routes /,
 `browser_check.mjs` options:
 
 - `--routes /,/login`: routes to visit
+- `--from-recon FILE`: load discovered static `routes.pages` from a `recon.py --json` report, merging with `--routes` (deduplicated) and skipping parameterized templates (`:id`, `[id]`, `{id}`, `<id>`)
 - `--out DIR`: output folder
 - `--viewports desktop,mobile`: viewports to test
 - `--timeout MS`: per-page timeout in milliseconds (for example `20000`)

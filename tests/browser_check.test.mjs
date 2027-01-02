@@ -1,13 +1,23 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { readFile, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import http from 'node:http';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { extractHeaderSecrets, redactText, redactUrl, withHeaders, parseCookieHeader } from '../fullstack-audit/scripts/browser_check.mjs';
+import {
+  extractHeaderSecrets,
+  isParameterizedRoute,
+  loadReconRoutes,
+  mergeRoutes,
+  parseCookieHeader,
+  redactText,
+  redactUrl,
+  withHeaders,
+} from '../fullstack-audit/scripts/browser_check.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const script = path.join(root, 'fullstack-audit/scripts/browser_check.mjs');
@@ -403,6 +413,212 @@ test('--header values reach baseOrigin but not cross-origin hosts', { timeout: 9
     assert.ok(!files.includes('synthetic-hdr-token-777') && !files.includes('synthetic-cookie-555'));
   } finally {
     base.close(); other.close();
+    await rm(out, { recursive: true, force: true });
+  }
+});
+
+// ---------- --from-recon unit & CLI validation tests ----------
+
+test('isParameterizedRoute detects dynamic route templates and allows static routes', () => {
+  for (const dyn of ['/products/:id', '/blog/[slug]', '/docs/[...slug]', '/users/{user_id}', '/users/<int:id>', ':id']) {
+    assert.equal(isParameterizedRoute(dyn), true, `expected dynamic: ${dyn}`);
+  }
+  for (const stat of ['/', '/login', '/about-us', '/api/v1/items', '/auth/callback']) {
+    assert.equal(isParameterizedRoute(stat), false, `expected static: ${stat}`);
+  }
+});
+
+test('mergeRoutes deduplicates deterministically preserving first-seen order', () => {
+  assert.deepEqual(mergeRoutes(['/login', '/about'], ['/', '/about', '/contact']), ['/login', '/about', '/', '/contact']);
+  assert.deepEqual(mergeRoutes([], ['/', '/about']), ['/', '/about']);
+  assert.deepEqual(mergeRoutes(['/login'], []), ['/login']);
+});
+
+test('loadReconRoutes extracts static pages, skips dynamic ones, and rejects invalid JSON', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'browser-check-recon-'));
+  try {
+    const validPath = path.join(dir, 'recon.json');
+    await writeFile(validPath, JSON.stringify({
+      routes: {
+        pages: [
+          { route: '/', file: 'index.html' },
+          { route: '/about', file: 'about.html' },
+          { route: '/about', file: 'about2.html' },
+          { route: '/products/:id', file: 'product.js' },
+          { route: '/posts/[slug]', file: 'post.tsx' },
+          { route: '/users/{id}', file: 'user.py' },
+          { route: '/items/<int:id>', file: 'item.py' },
+        ],
+      },
+    }));
+    const loaded = loadReconRoutes(validPath);
+    assert.deepEqual(loaded.routes, ['/', '/about']);
+    assert.deepEqual(loaded.skipped, ['/products/:id', '/posts/[slug]', '/users/{id}', '/items/<int:id>']);
+
+    const badJsonPath = path.join(dir, 'bad.json');
+    await writeFile(badJsonPath, '{ not valid json');
+    assert.throws(() => loadReconRoutes(badJsonPath), /Invalid JSON/);
+
+    const arrayJsonPath = path.join(dir, 'array.json');
+    await writeFile(arrayJsonPath, '[]');
+    assert.throws(() => loadReconRoutes(arrayJsonPath), /expected a JSON object/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('--from-recon exits 2 on missing value, missing file, or invalid JSON', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'browser-check-recon-cli-'));
+  try {
+    const missingVal = await runCli(['http://127.0.0.1:1', '--from-recon']);
+    assert.equal(missingVal.code, 2);
+    assert.match(missingVal.stderr, /--from-recon requires/);
+
+    const missingFile = await runCli(['http://127.0.0.1:1', '--from-recon', path.join(dir, 'does-not-exist.json')]);
+    assert.equal(missingFile.code, 2);
+    assert.match(missingFile.stderr, /Failed to load --from-recon/);
+
+    const badJson = path.join(dir, 'broken.json');
+    await writeFile(badJson, '{bad json');
+    const invalidJson = await runCli(['http://127.0.0.1:1', '--from-recon', badJson]);
+    assert.equal(invalidJson.code, 2);
+    assert.match(invalidJson.stderr, /Invalid JSON/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+// ---------- Playwright integration tests against bundled eval fixtures ----------
+
+async function getFreePort() {
+  const srv = net.createServer();
+  srv.listen(0, '127.0.0.1');
+  await once(srv, 'listening');
+  const { port } = srv.address();
+  await new Promise((resolve, reject) => srv.close((e) => (e ? reject(e) : resolve())));
+  return port;
+}
+
+async function runReconJson(appDir, outJsonPath) {
+  const reconScript = path.join(root, 'fullstack-audit/scripts/recon.py');
+  const py = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  const child = spawn(py, [reconScript, appDir, '--json', outJsonPath], {
+    cwd: root,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let stderr = '';
+  child.stderr.setEncoding('utf8').on('data', (s) => { stderr += s; });
+  const [code] = await once(child, 'close');
+  assert.equal(code, 0, `recon.py failed (${code}): ${stderr}`);
+}
+
+async function startEvalServer(serverPath, readyText) {
+  const port = await getFreePort();
+  const child = spawn(process.execPath, [serverPath], {
+    cwd: path.dirname(serverPath),
+    env: { ...process.env, PORT: String(port) },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let output = '';
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`Server ${serverPath} timed out. Output: ${output}`)), 10000);
+    const onData = (chunk) => {
+      output += chunk;
+      if (output.includes(readyText)) {
+        clearTimeout(timer);
+        resolve();
+      }
+    };
+    child.stdout.setEncoding('utf8').on('data', onData);
+    child.stderr.setEncoding('utf8').on('data', onData);
+    child.once('exit', (code) => {
+      clearTimeout(timer);
+      reject(new Error(`Server ${serverPath} exited early with code ${code}. Output: ${output}`));
+    });
+  });
+  return {
+    baseUrl: `http://127.0.0.1:${port}`,
+    stop: async () => {
+      if (child.exitCode === null) {
+        child.kill('SIGTERM');
+        await once(child, 'close');
+      }
+    },
+  };
+}
+
+test('browser_check --from-recon merges routes, skips parameterized routes, and catches vuln-shop bugs', { timeout: 90000 }, async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'browser-check-vuln-shop-'));
+  const appDir = path.join(root, 'fullstack-audit/evals/full-audit-shop-app/files/vuln-shop');
+  const reconPath = path.join(out, 'recon.json');
+  await runReconJson(appDir, reconPath);
+  const reconData = JSON.parse(await readFile(reconPath, 'utf8'));
+  // Augment with a dynamic route to verify --from-recon skips it while merging --routes.
+  reconData.routes.pages.push({ route: '/products/:id', file: 'dynamic.js' });
+  await writeFile(reconPath, JSON.stringify(reconData, null, 2));
+
+  const server = await startEvalServer(path.join(appDir, 'server.js'), 'Corner Shop running at');
+  try {
+    const run = await runCli([
+      server.baseUrl,
+      '--from-recon', reconPath,
+      '--routes', '/nonexistent',
+      '--viewports', 'desktop,mobile',
+      '--out', path.join(out, 'browser'),
+    ]);
+    const missingDependency = run.code === 3 && /Playwright not found/.test(run.stderr);
+    const missingBrowser = run.code === 4 && /Could not launch Chromium:.*Executable doesn't exist/.test(run.stderr);
+    if ((missingDependency || missingBrowser) && process.env.REQUIRE_CHROMIUM !== '1') {
+      t.skip(missingDependency ? 'Playwright is not installed' : 'Chromium is not installed');
+      return;
+    }
+    assert.equal(run.code, 0, run.stderr || run.stdout);
+    assert.match(run.stderr, /Skipping parameterized recon route: \/products\/:id/);
+    const report = JSON.parse(await readFile(path.join(out, 'browser/results.json'), 'utf8'));
+    assert.deepEqual(report.routes, ['/nonexistent', '/']);
+    const mobileHome = report.results.find((r) => r.viewport === 'mobile' && r.route === '/');
+    assert.ok(mobileHome, 'expected mobile / result');
+    assert.equal(mobileHome.status, 200);
+    assert.equal(mobileHome.title, 'Corner Shop');
+    assert.ok(mobileHome.docWidth > mobileHome.viewportWidth + 1, 'expected mobile horizontal overflow from .promo-banner');
+    assert.ok(mobileHome.overflowOffenders.some((o) => o.el.includes('promo-banner')));
+    assert.ok(mobileHome.a11y.unlabeled.some((f) => f.includes('input#search')));
+    assert.ok(mobileHome.a11y.unnamed.some((b) => b.includes('button#cart-button')));
+  } finally {
+    await server.stop();
+    await rm(out, { recursive: true, force: true });
+  }
+});
+
+test('browser_check --from-recon runs against notes-app eval fixture', { timeout: 90000 }, async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'browser-check-notes-app-'));
+  const appDir = path.join(root, 'fullstack-audit/evals/notes-app-calibration/files/notes-app');
+  const reconPath = path.join(out, 'recon.json');
+  await runReconJson(appDir, reconPath);
+
+  const server = await startEvalServer(path.join(appDir, 'server.js'), 'Quicknotes on');
+  try {
+    const run = await runCli([
+      server.baseUrl,
+      '--from-recon', reconPath,
+      '--viewports', 'desktop',
+      '--out', path.join(out, 'browser'),
+    ]);
+    const missingDependency = run.code === 3 && /Playwright not found/.test(run.stderr);
+    const missingBrowser = run.code === 4 && /Could not launch Chromium:.*Executable doesn't exist/.test(run.stderr);
+    if ((missingDependency || missingBrowser) && process.env.REQUIRE_CHROMIUM !== '1') {
+      t.skip(missingDependency ? 'Playwright is not installed' : 'Chromium is not installed');
+      return;
+    }
+    assert.equal(run.code, 0, run.stderr || run.stdout);
+    const report = JSON.parse(await readFile(path.join(out, 'browser/results.json'), 'utf8'));
+    assert.deepEqual(report.routes, ['/']);
+    const home = report.results.find((r) => r.viewport === 'desktop' && r.route === '/');
+    assert.ok(home, 'expected desktop / result');
+    assert.equal(home.status, 200);
+    assert.equal(home.title, 'Quicknotes');
+  } finally {
+    await server.stop();
     await rm(out, { recursive: true, force: true });
   }
 });
