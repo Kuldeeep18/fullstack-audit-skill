@@ -274,57 +274,208 @@ RUST_DEPS = {
 }
 
 
-def _toml_without_comment(line: str) -> str:
-    """Remove a TOML comment without treating # inside a quoted string as one."""
+def _toml_strip_comment(line: str, multiline_quote: str = "") -> tuple[str, str]:
+    """Strip a TOML comment while tracking multiline string delimiters across lines."""
     quote = ""
     escaped = False
-    for i, char in enumerate(line):
-        if escaped:
-            escaped = False
-        elif quote == '"' and char == "\\":
-            escaped = True
-        elif char in "\"'":
-            if not quote:
-                quote = char
-            elif quote == char:
+    i = 0
+    n = len(line)
+    while i < n:
+        char = line[i]
+        if multiline_quote:
+            if escaped:
+                escaped = False
+            elif multiline_quote == '"""' and char == "\\":
+                escaped = True
+            elif line.startswith(multiline_quote, i):
+                quote_char = multiline_quote[0]
+                run = 0
+                while i + run < n and line[i + run] == quote_char:
+                    run += 1
+                i += run
+                multiline_quote = ""
+                continue
+            i += 1
+        elif quote:
+            if escaped:
+                escaped = False
+            elif quote == '"' and char == "\\":
+                escaped = True
+            elif char == quote:
                 quote = ""
-        elif char == "#" and not quote:
-            return line[:i]
-    return line
+            i += 1
+        elif line.startswith('"""', i) or line.startswith("'''", i):
+            multiline_quote = line[i : i + 3]
+            i += 3
+        elif char in "\"'":
+            quote = char
+            i += 1
+        elif char == "#":
+            return line[:i], ""
+        else:
+            i += 1
+    return line, multiline_quote
+
+
+def _toml_without_comment(line: str) -> str:
+    """Remove a TOML comment without treating # inside a quoted string as one."""
+    return _toml_strip_comment(line)[0]
+
+
+_CARGO_DEP_SECTIONS = frozenset(
+    {"dependencies", "dev-dependencies", "build-dependencies"}
+)
+
+
+def _parse_toml_key_path(raw: str) -> list[str] | None:
+    """Parse a TOML dotted key path into unquoted segments, or None if invalid."""
+    parts: list[str] = []
+    i = 0
+    n = len(raw)
+    while True:
+        while i < n and raw[i] in " \t":
+            i += 1
+        if i >= n:
+            return None
+        if raw[i] == '"':
+            i += 1
+            buf: list[str] = []
+            escaped = False
+            closed = False
+            while i < n:
+                ch = raw[i]
+                if escaped:
+                    buf.append(ch)
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"':
+                    i += 1
+                    closed = True
+                    break
+                else:
+                    buf.append(ch)
+                i += 1
+            if not closed:
+                return None
+            parts.append("".join(buf))
+        elif raw[i] == "'":
+            i += 1
+            end = raw.find("'", i)
+            if end < 0:
+                return None
+            parts.append(raw[i:end])
+            i = end + 1
+        else:
+            start = i
+            while i < n and raw[i].isascii() and (raw[i].isalnum() or raw[i] in "_-"):
+                i += 1
+            if i == start:
+                return None
+            parts.append(raw[start:i])
+        while i < n and raw[i] in " \t":
+            i += 1
+        if i == n:
+            return parts
+        if raw[i] != ".":
+            return None
+        i += 1
+
+
+def _cargo_dependency_section(parts: list[str]) -> tuple[str, str | None]:
+    """Return (group_section, subtable_dep_key) for supported Cargo dependency tables."""
+    head = parts[0].lower()
+    if head in _CARGO_DEP_SECTIONS:
+        if len(parts) == 1:
+            return head, None
+        if len(parts) == 2 and parts[1]:
+            return head, parts[1]
+    elif (
+        head == "workspace"
+        and len(parts) in (2, 3)
+        and parts[1].lower() == "dependencies"
+    ):
+        if len(parts) == 2:
+            return "workspace.dependencies", None
+        if parts[2]:
+            return "workspace.dependencies", parts[2]
+    elif (
+        head == "target"
+        and len(parts) in (3, 4)
+        and parts[1]
+        and parts[2].lower() in _CARGO_DEP_SECTIONS
+    ):
+        group = f"target.{parts[1]}.{parts[2].lower()}"
+        if len(parts) == 3:
+            return group, None
+        if parts[3]:
+            return group, parts[3]
+    return "", None
 
 
 def _cargo_manifest(text: str) -> tuple[bool, list[tuple[str, str, str]]]:
     """Return whether this is a workspace root and its dependency table entries."""
     section = ""
+    subtable_key: str | None = None
+    subtable_fields: dict[str, str] = {}
     workspace = False
-    entries = []
-    pending_key, pending_value = None, ""
+    entries: list[tuple[str, str, str]] = []
+    pending_key: str | None = None
+    pending_value = ""
+    ml_quote = ""
 
-    def save():
-        if pending_key is not None:
+    def save_entry() -> None:
+        if pending_key is None or not section:
+            return
+        if subtable_key is None:
             entries.append((section, pending_key, pending_value))
+        elif pending_key in {"package", "workspace"}:
+            subtable_fields[pending_key] = pending_value.strip()
+
+    def save_subtable() -> None:
+        if section and subtable_key is not None:
+            parts = [f"{k} = {v}" for k, v in subtable_fields.items()]
+            entries.append((section, subtable_key, ", ".join(parts)))
 
     for raw in text.splitlines() + [""]:
-        line = _toml_without_comment(raw).strip()
-        if line.startswith("[") and line.endswith("]"):
-            save()
-            pending_key, pending_value = None, ""
-            section = line.strip("[] ").lower()
-            workspace |= section == "workspace"
-            continue
+        line_raw, next_ml_quote = _toml_strip_comment(raw, ml_quote)
+        line = line_raw.strip()
         if pending_key is None:
-            match = re.match(r"([\w-]+)\s*=\s*(.*)$", line)
+            if line.startswith("[") and line.endswith("]"):
+                save_subtable()
+                subtable_key, subtable_fields = None, {}
+                ml_quote = ""
+                if line.startswith("[[") and line.endswith("]]"):
+                    section = ""
+                    continue
+                parts = _parse_toml_key_path(line[1:-1])
+                if not parts:
+                    section = ""
+                    continue
+                if len(parts) == 1 and parts[0].lower() == "workspace":
+                    workspace = True
+                    section = ""
+                    continue
+                section, subtable_key = _cargo_dependency_section(parts)
+                continue
+            match = re.match(r"""(?:"([^"]+)"|'([^']+)'|([\w-]+))\s*=\s*(.*)$""", line)
             if not match:
                 continue
-            pending_key, pending_value = match.groups()
+            pending_key = match.group(1) or match.group(2) or match.group(3)
+            pending_value = match.group(4)
             if pending_value.strip() and not _toml_value_incomplete(pending_value):
-                save()
-                pending_key, pending_value = None, ""
+                save_entry()
+                pending_key, pending_value, ml_quote = None, "", ""
+            else:
+                ml_quote = next_ml_quote
         else:
             pending_value += " " + line
             if not _toml_value_incomplete(pending_value):
-                save()
-                pending_key, pending_value = None, ""
+                save_entry()
+                pending_key, pending_value, ml_quote = None, "", ""
+            else:
+                ml_quote = next_ml_quote
+    save_subtable()
     return workspace, entries
 
 
@@ -343,8 +494,14 @@ def _toml_value_incomplete(value: str) -> bool:
             elif quote == '"' and value[i] == "\\":
                 escaped = True
             elif value.startswith(marker, i):
+                if triple:
+                    run = 0
+                    while i + run < len(value) and value[i + run] == quote:
+                        run += 1
+                    i += run - 1
+                else:
+                    i += len(marker) - 1
                 quote, triple = "", False
-                i += len(marker) - 1
         elif value.startswith('"""', i) or value.startswith("'''", i):
             quote, triple = value[i], True
             i += 2
@@ -515,8 +672,8 @@ def _rust_calls(text: str, name: str) -> list[tuple[int, int, str]]:
 
 
 def _rust_dependency_name(key: str, value: str) -> str:
-    package = re.search(r'\bpackage\s*=\s*"([^"]+)"', value)
-    return package.group(1) if package else key
+    package = re.search(r"""\bpackage\s*=\s*(?:"([^"]+)"|'([^']+)')""", value)
+    return (package.group(1) or package.group(2)) if package else key
 
 
 def _rust_first_string(args: str) -> str | None:
@@ -829,10 +986,9 @@ def detect_stack(root: Path, files: list[Path], texts: dict[Path, str] | None = 
         rel = p.relative_to(root).as_posix()
         for section, key, value in entries:
             if not (
-                section in {"dependencies", "dev-dependencies", "build-dependencies"}
+                section in _CARGO_DEP_SECTIONS
                 or section.startswith("target.")
-                and section.rsplit(".", 1)[-1]
-                in {"dependencies", "dev-dependencies", "build-dependencies"}
+                and section.rsplit(".", 1)[-1] in _CARGO_DEP_SECTIONS
             ):
                 continue
             if re.search(r"\bworkspace\s*=\s*true\b", value):
