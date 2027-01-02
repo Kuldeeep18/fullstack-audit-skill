@@ -165,3 +165,55 @@ def test_stack_reference_exists_and_is_linked():
         assert trap.lower() in text.lower()
     skill = (ROOT / "fullstack-audit" / "SKILL.md").read_text(encoding="utf-8")
     assert "references/stacks/sveltekit-nuxt-remix.md" in skill
+
+
+def test_multiline_nuxt_public_runtime_secret_reports_secret_line(tmp_path):
+    write(tmp_path, "nuxt.config.ts",
+          "export default defineNuxtConfig({\n"
+          "  runtimeConfig: {\n"
+          "    public: {\n"
+          "      apiBase: '/api',\n"
+          "      nested: { flag: true },\n"
+          "      apiSecret: process.env.API_SECRET,\n"
+          "    },\n"
+          "  },\n"
+          "});\n")
+    _, _, hotspots = scan(tmp_path)
+    hits = hotspots["hits"]["nuxt-public-runtime-secret"]
+    assert len(hits) == 1
+    assert hits[0]["loc"].endswith(":6")
+    assert "apiSecret:" in hits[0]["line"]
+
+
+def test_astro_set_html_and_vue_dom_url_sinks_and_safe_counterparts(tmp_path):
+    write(tmp_path, "src/pages/bio.astro",
+          "---\nconst html = '<b>hi</b>';\n---\n<div set:html={html}></div>\n")
+    write(tmp_path, "src/components/Link.vue",
+          '<template>\n'
+          '  <a :href="userUrl">u</a>\n'
+          '  <a v-bind:href="redirectLink">r</a>\n'
+          '  <img :src="avatarUrl" />\n'
+          '  <a :href="\'/safe-static\'">ok</a>\n'
+          '</template>\n')
+    write(tmp_path, "src/dom.js",
+          "el.href = userUrl;\n"
+          "el.setAttribute('href', redirectUrl);\n"
+          "el.href = '/docs';\n"
+          "el.setAttribute('href', 'https://example.com');\n")
+    _, _, hotspots = scan(tmp_path)
+    counts = hotspots["counts"]
+    assert counts["xss-framework-raw"] == 1
+    assert counts["xss-js-url"] == 5
+
+
+def test_client_price_destructuring_positive_and_negative(tmp_path):
+    write(tmp_path, "routes/checkout.js",
+          "export async function post(req) {\n"
+          "  const { price, amount, total } = req.body;\n"
+          "  const { discount } = await readBody(event);\n"
+          "  const { unitPrice: unit } = await request.json();\n"
+          "  const { price: catalogPrice } = catalogItem;\n"
+          "}\n")
+    _, _, hotspots = scan(tmp_path)
+    hits = hotspots["hits"]["client-price"]
+    assert [h["loc"].split(":")[-1] for h in hits] == ["2", "3", "4"]
