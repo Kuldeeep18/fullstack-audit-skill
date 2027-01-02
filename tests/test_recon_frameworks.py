@@ -165,3 +165,37 @@ def test_stack_reference_exists_and_is_linked():
         assert trap.lower() in text.lower()
     skill = (ROOT / "fullstack-audit" / "SKILL.md").read_text(encoding="utf-8")
     assert "references/stacks/sveltekit-nuxt-remix.md" in skill
+
+
+def test_nextjs_config_hotspots_positive_and_negative(tmp_path):
+    bad_dir = tmp_path / "bad"
+    write(bad_dir, "next.config.mjs",
+          "export default {\n"
+          "  images: { dangerouslyAllowSVG: true },\n"
+          "  experimental: { serverActions: { allowedOrigins: ['*'] } },\n"
+          "};\n")
+    _, _, bad_hotspots = scan(bad_dir)
+    assert bad_hotspots["counts"]["nextjs-dangerously-allow-svg"] == 1
+    assert bad_hotspots["counts"]["nextjs-server-actions-wildcard-origin"] == 1
+
+    good_dir = tmp_path / "good"
+    write(good_dir, "next.config.ts",
+          "export default {\n"
+          "  images: {\n"
+          "    dangerouslyAllowSVG: true,\n"
+          "    contentDispositionType: 'attachment',\n"
+          "    contentSecurityPolicy: \"default-src 'self'; script-src 'none'; sandbox;\",\n"
+          "  },\n"
+          "  experimental: { serverActions: { allowedOrigins: ['app.example.com'] } },\n"
+          "};\n")
+    _, _, good_hotspots = scan(good_dir)
+    assert good_hotspots["counts"]["nextjs-dangerously-allow-svg"] == 0
+    assert good_hotspots["counts"]["nextjs-server-actions-wildcard-origin"] == 0
+
+
+def test_nextjs_reference_documents_svg_and_allowed_origins():
+    ref = ROOT / "fullstack-audit" / "references" / "stacks" / "nextjs-react.md"
+    text = ref.read_text(encoding="utf-8")
+    assert "dangerouslyAllowSVG" in text
+    assert "contentDispositionType" in text
+    assert "allowedOrigins" in text

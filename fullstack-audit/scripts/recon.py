@@ -1752,6 +1752,22 @@ FILE_RULES = [
         RACE_COUPON_GUARD,
         "Check-then-act coupon/voucher/promo redemption with no visible lock, conditional UPDATE ... WHERE, or unique-constraint conflict handling in this file (race lead; verify DB constraints or caller transactions).",
     ),
+    (
+        "nextjs-dangerously-allow-svg",
+        "Next.js config",
+        JS,
+        R(r"\bdangerouslyAllowSVG\s*:\s*true\b"),
+        R(r"\A(?=[\s\S]*\bcontentDispositionType\s*:\s*['\"]attachment['\"])[\s\S]*\bcontentSecurityPolicy\s*:"),
+        "Next.js images.dangerouslyAllowSVG: true without contentDispositionType: 'attachment' and contentSecurityPolicy lets attackers serve active inline SVGs (stored XSS) through /_next/image.",
+    ),
+    (
+        "nextjs-server-actions-wildcard-origin",
+        "Next.js config",
+        JS,
+        R(r"\ballowedOrigins\s*:\s*\[[^\]]*['\"][^'\"]*\*[^'\"]*['\"]"),
+        None,
+        "Next.js serverActions.allowedOrigins contains a wildcard ('*' or '*.domain'), weakening built-in Server Action CSRF origin validation.",
+    ),
 ]
 
 # Where a FILE_RULES hit is reported. By default that is the first place the rule's own
@@ -1763,6 +1779,7 @@ FILE_RULE_LOCATORS = {
     "llm-unauthenticated-call": R(r"\b(?:chat\.completions\.create|messages\.create|responses\.create|generate_content|generateText|streamText)\s*\("),
     "race-non-atomic-balance": R(RACE_NON_ATOMIC_MUTATION, I),
     "race-coupon-redeem-toctou": R(RACE_COUPON_MUTATION, I),
+    "nextjs-server-actions-wildcard-origin": R(r"\ballowedOrigins\s*:"),
 }
 
 SECRET_RULES = [
@@ -2540,8 +2557,10 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
             record(rid, rel, lineno, lines[lineno - 1] if 0 < lineno <= len(lines) else "")
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:
+            if rid.startswith("nextjs-") and not p.name.startswith("next.config"):
+                continue
             found = must.search(text) if ext in exts else None
-            if found and not must_not.search(text):
+            if found and (must_not is None or not must_not.search(text)):
                 # Report the line that triggered *this* rule, not whichever line first
                 # matches a token of some other rule (a fetch( above the listener, <html
                 # above <head). The locator search starts where the match began.
