@@ -1043,3 +1043,41 @@ def test_commented_multiline_sink_is_not_flagged(tmp_path):
         "/*\nfs.readFile(\n  req.query.path,\n);\n*/\nconst ok = 1;\n",
     )
     assert "path-node" not in hits
+
+
+def test_php_mass_assignment_and_idor_static_and_instance_calls(tmp_path):
+    root = tmp_path / "php-app"
+    ctrl = root / "app" / "Http" / "Controllers" / "OrderController.php"
+    ctrl.parent.mkdir(parents=True)
+    ctrl.write_text(
+        "\n".join([
+            "<?php",
+            "class OrderController {",
+            "  public function show(int $id) { return Order::findOrFail($id); }",
+            "  public function peek(int $id) { return Order::find($id); }",
+            "  public function store(Request $request) { return Order::create($request->all()); }",
+            "  public function edit(Request $request, Order $order) { return $order->update($request->post()); }",
+            "  public function safeShow(Request $request, int $id) {",
+            "    return $request->user()->orders()->findOrFail($id);",
+            "  }",
+            "  public function safeUpdate(Request $request, Order $order) {",
+            "    return $order->update($request->validated());",
+            "  }",
+            "}",
+        ]) + "\n",
+        encoding="utf-8",
+    )
+
+    files = list(recon.walk(root))
+    texts = {p: recon.read_text(p) for p in files}
+    hotspots = recon.scan_hotspots(root, files, texts, max_per_rule=30)
+
+    idor_locs = {h["loc"] for h in hotspots["hits"]["idor-lookup"]}
+    assert "app/Http/Controllers/OrderController.php:3" in idor_locs
+    assert "app/Http/Controllers/OrderController.php:4" in idor_locs
+    assert "app/Http/Controllers/OrderController.php:8" not in idor_locs
+
+    ma_locs = {h["loc"] for h in hotspots["hits"]["mass-assignment"]}
+    assert "app/Http/Controllers/OrderController.php:5" in ma_locs
+    assert "app/Http/Controllers/OrderController.php:6" in ma_locs
+    assert "app/Http/Controllers/OrderController.php:11" not in ma_locs
