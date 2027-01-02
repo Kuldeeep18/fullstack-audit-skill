@@ -1538,7 +1538,7 @@ RULES = [
     ("xss-dom-innerhtml", "XSS", JS | MARKUP, R(r"\.(?:inner|outer)HTML\s*\+?=\s*(?!\s*(?:'[^'\\]*'|\"[^\"\\]*\"|`[^`$\\]*`)\s*;?\s*$)"), "DOM HTML sink: trace the value back to user/server data."),
     ("xss-dom-other", "XSS", JS | MARKUP, R(r"insertAdjacentHTML\(|document\.write(?:ln)?\(|\.html\(\s*[^)\s]"), "HTML sink (insertAdjacentHTML/document.write/jQuery .html)."),
     ("xss-framework-raw", "XSS", JS | MARKUP | PHP | PY | RB, R(r"v-html\s*=|\{@html\s|bypassSecurityTrust\w+\(|\{!!.*?!!\}|\|\s*safe\b|mark_safe\(|\bMarkup\(|\.html_safe\b|autoescape\s+(?:off|false)"), "Framework escape hatch for raw HTML."),
-    ("xss-php-echo", "XSS", PHP, R(r"(?:echo|print)\s*\(?\s*\$_(?:GET|POST|REQUEST|COOKIE|SERVER)"), "Echoing request data without escaping."),
+    ("xss-php-echo", "XSS", PHP, R(r"(?:echo\b|print\b|<\?=)\s*\(?\s*\$_(?:GET|POST|REQUEST|COOKIE|SERVER)"), "Echoing request data without escaping."),
     ("xss-js-url", "XSS", JS, R(r"(?:href|src|action)\s*=\s*\{\s*(?!['\"`/#])[\w.]*(?:url|link|href|website|redirect)\w*\s*\}", I), "User URL in href/src: javascript: URLs?"),
     # --- SQL / NoSQL ---
     ("sqli-template-literal", "SQL injection", JS, R(r"`[^`]*\b(?:select\s[^`]*\bfrom|insert\s+into|update\s+[\w\"`.]+\s+set|delete\s+from|where\s|order\s+by)\b[^`]*\$\{", I), "SQL built with template-literal interpolation."),
@@ -1567,7 +1567,7 @@ RULES = [
     ("path-php", "Path traversal / LFI", PHP, R(r"\b(?:include|require|include_once|require_once)\s*\(?\s*[^;]*\$_|(?:file_get_contents|fopen|readfile|unlink|file)\(\s*[^)]*\$_(?:GET|POST|REQUEST)"), "File include/access with request data."),
     ("upload", "File upload", JS | PY | PHP, R(r"originalname|getClientOriginalName\(|move_uploaded_file\(|\bmulter\(|request\.FILES|UploadFile\b|formidable\("), "Upload handling: type check, size limit, storage location, filename trust."),
     # --- Redirect ---
-    ("open-redirect", "Open redirect", JS | PY | PHP, R(r"\.redirect\(\s*(?:\d{3}\s*,\s*)?(?:req\.|request\.|params|query|ctx\.query|searchParams|next\b|returnUrl|redirectTo|url\b)|redirect\(\s*request\.(?:GET|args|query_params)|header\(\s*[\"']Location:\s*[\"']?\s*\.\s*\$_|(?:window\.)?location(?:\.href)?\s*=\s*[^;=]*(?:searchParams|location\.search|params\.get|query\.|hash)|['\"]?Location['\"]?\s*:\s*(?![\"'`/])[\w.]+\s*[,}]"), "Redirect target from user input: allowlisted?"),
+    ("open-redirect", "Open redirect", JS | PY | PHP, R(r"\.redirect\(\s*(?:\d{3}\s*,\s*)?(?:req\.|request\.|params|query|ctx\.query|searchParams|next\b|returnUrl|redirectTo|url\b)|NextResponse\.redirect\(\s*new\s+URL\(\s*(?!['\"`]/)(?!['\"]https?://)|HttpResponseRedirect\(\s*(?:request\.|next\b|next_url\b|return_?url\b|redirect_?to\b|target\b|url\b)|RedirectResponse\(\s*(?:url\s*=\s*)?(?:request\.|params\b|query\b|next\b|next_url\b|return_?url\b|redirect_?(?:to|url)\b|target\b|url\b(?!\s*=))|redirect\(\)->away\(\s*(?!['\"]https?://)\$|\bredirect\(\s*(?:\$request->|\$_(?:GET|POST|REQUEST))|redirect\(\s*request\.(?:GET|args|query_params)|header\(\s*[\"']Location:\s*[\"']?\s*\.\s*\$_|(?:window\.)?location(?:\.href)?\s*=\s*[^;=]*(?:searchParams|location\.search|params\.get|query\.|hash)|['\"]?Location['\"]?\s*:\s*(?![\"'`/])[\w.]+\s*[,}]"), "Redirect target from user input: allowlisted?"),
     # --- Deserialization / XXE / prototype pollution ---
     ("deserialize", "Insecure deserialization", PY | PHP | JS | RB, R(r"pickle\.loads?\(|yaml\.load\((?![^)]*(?:SafeLoader|safe_load))|yaml\.unsafe_load|\bunserialize\(|node-serialize|jsonpickle\.decode|Marshal\.load"), "Deserializing data: is it attacker-controlled?"),
     ("xxe", "XXE", JS | PY | PHP, R(r"resolve_entities\s*=\s*True|noent\s*:\s*true|LIBXML_NOENT|XMLParser\([^)]*resolve_entities"), "XML parser with external entities enabled."),
@@ -1577,7 +1577,7 @@ RULES = [
     ("jwt-decode", "Auth / JWT", JS | PY, R(r"\bjwt\.decode\(|jwtDecode\(|jwt_decode\("), "jwt.decode does not verify: is it used for an auth decision?"),
     ("jwt-weak", "Auth / JWT", JS | PY | PHP, R(r"algorithms\s*[:=]\s*\[?\s*[\"']none[\"']|verify_signature[\"']?\s*:\s*False|ignoreExpiration\s*:\s*true|verify\s*=\s*False\s*\)", I), "JWT verification weakened."),
     ("jwt-hardcoded-secret", "Auth / JWT", JS, R(r"jwt\.(?:sign|verify)\([^,]+,\s*[\"'`][^\"'`]+[\"'`]"), "JWT signed/verified with a literal secret."),
-    ("weak-hash", "Weak crypto", JS | PY | PHP, R(r"createHash\(\s*[\"'](?:md5|sha1)[\"']\)|hashlib\.(?:md5|sha1)\(|\b(?:md5|sha1)\s*\(\s*\$?\w*pass", I), "MD5/SHA-1: is it used for passwords or tokens?"),
+    ("weak-hash", "Weak crypto", JS | PY | PHP, R(r"createHash\(\s*[\"'](?:md5|sha1)[\"']\)|hashlib\.(?:md5|sha1)\(|\bhash\(\s*[\"'](?:md5|sha1)[\"']\s*,|\b(?:md5|sha1)\s*\(\s*\$?\w*pass", I), "MD5/SHA-1: is it used for passwords or tokens?"),
     ("weak-random-token", "Weak crypto", JS | PY | PHP, R(r"(?:token|secret|otp|reset|nonce|session|password|code|key)\w*\s*[:=][^;\n]*(?:Math\.random\(\)|random\.(?:randint|choice|random)\(|\brand\(|mt_rand\()", I), "Predictable randomness for a security value."),
     ("timing-unsafe-compare", "Weak crypto", JS | PY | PHP | RB, R(
         # secret-looking name on the left, right side not a literal or Enum.member
@@ -1589,6 +1589,8 @@ RULES = [
      "Signature/token compared with == or ===: use a constant-time compare (timingSafeEqual, compare_digest, hash_equals).", R(r"hmac|webhook|signature|secret|authoriz|csrf|headers", I)),
     ("csrf-exempt", "CSRF", PY | PHP | JS, R(r"csrf_exempt|validateCsrfTokens\(\s*except|protected\s+\$except\s*=\s*\[|csrf\s*:\s*false|csrfProtection\s*=\s*false", I), "CSRF protection disabled for some routes."),
     ("wp-nopriv", "Auth (WordPress)", PHP, R(r"wp_ajax_nopriv_|admin_post_nopriv_|['\"]permission_callback['\"]\s*=>\s*['\"]__return_true"), "Unauthenticated WordPress handler: nonce + capability checks?"),
+    ("wp-update-option", "Auth (WordPress)", PHP, R(r"\bupdate_option\s*\(\s*(?:\$_(?:GET|POST|REQUEST|COOKIE)|[^,)]+,\s*\$_(?:GET|POST|REQUEST|COOKIE))"), "WordPress update_option() with request data: verify nonce, capability check, and option name allowlist."),
+    ("php-extract", "Mass assignment", PHP, R(r"\bextract\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE|SERVER)\b(?!\s*,\s*EXTR_SKIP\b)"), "extract() on request superglobal overwrites local variables: use explicit key reads or EXTR_SKIP."),
     # --- Access control / mass assignment ---
     ("mass-assignment", "Mass assignment", JS | PY | PHP, R(r"\.(?:create|update|insert|findByIdAndUpdate|findOneAndUpdate|updateOne|updateMany|build|upsert|fill|forceFill)\(\s*(?:\{\s*)?(?:\.\.\.)?(?:req\.body|request\.(?:data|json|POST|form)|\$request->all\(\)|\$_POST)|Object\.assign\(\s*\w+\s*,\s*req\.body|\.\.\.req\.body|\$guarded\s*=\s*\[\s*\]|fields\s*=\s*[\"']__all__[\"']|\*\*request\.(?:data|json|POST|GET|form)"), "Whole request body written to a model: can users set role/owner/price?"),
     ("django-orm-kwargs", "Access control (lead)", PY, R(r"\.(?:filter|exclude|get)\s*\([^)\n]*\*\*\s*request\.(?:GET|POST|data)\b"), "Django ORM query unpacked directly from request kwargs: callers can filter on sensitive relations (e.g. user__password__startswith). Pass explicit allowlisted fields instead."),
@@ -2009,6 +2011,40 @@ _ML_CONCAT_SQLI = re.compile(
 )
 
 
+_ML_PHP_TAINT_INCLUDE = re.compile(
+    r"\$(?P<var>[A-Za-z_]\w*)\s*=\s*(?![^;\n]*\bbasename\s*\()[^;\n]*\$_(?:GET|POST|REQUEST|COOKIE)\b[^;]*;"
+    r"(?:[ \t]*\r?\n){1,3}[ \t]*(?P<sink>\b(?:include|require|include_once|require_once)\b[^;]*\$(?P=var)\b"
+    r"|\b(?:file_get_contents|fopen|readfile|unlink|file)\s*\([^)]*\$(?P=var)\b)",
+)
+_ML_PHP_INCLUDE = re.compile(
+    r"(?P<sink>\b(?:include|require|include_once|require_once)\b[^;]*\$_(?:GET|POST|REQUEST|COOKIE)\b"
+    r"|\b(?:file_get_contents|fopen|readfile|unlink|file)\s*\([^)]*\$_(?:GET|POST|REQUEST|COOKIE)\b)"
+)
+
+
+def multiline_php_lfi_hits(ext: str, text: str, seen: set[tuple[str, int]]) -> list[tuple[str, int]]:
+    """Detect two-line / multi-line PHP include/file-read LFI without duplicating single-line hits."""
+    if ext not in PHP or "\n" not in text:
+        return []
+    newlines = [m.start() for m in re.finditer("\n", text)]
+    out: list[tuple[str, int]] = []
+    emitted: set[tuple[str, int]] = set()
+
+    def add(offset: int) -> None:
+        lineno = bisect_left(newlines, offset) + 1
+        key = ("path-php", lineno)
+        if key not in seen and key not in emitted:
+            emitted.add(key)
+            out.append(key)
+
+    for m in _ML_PHP_TAINT_INCLUDE.finditer(text):
+        add(m.start("sink"))
+    for m in _ML_PHP_INCLUDE.finditer(text):
+        if "\n" in m.group(0):
+            add(m.start("sink"))
+    return out
+
+
 def multiline_sqli_hits(ext: str, text: str, seen: set[tuple[str, int]]) -> list[tuple[str, int]]:
     """Detect multi-line SQL interpolation without duplicating single-line RULES hits."""
     if "\n" not in text:
@@ -2303,6 +2339,9 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                     record(rid, rel, lineno, line)
 
         for rid, lineno in multiline_sqli_hits(ext, text, seen_rule_lines):
+            record(rid, rel, lineno, lines[lineno - 1] if 0 < lineno <= len(lines) else "")
+
+        for rid, lineno in multiline_php_lfi_hits(ext, text, seen_rule_lines):
             record(rid, rel, lineno, lines[lineno - 1] if 0 < lineno <= len(lines) else "")
 
         for rid, cat, exts, must, must_not, note in FILE_RULES:

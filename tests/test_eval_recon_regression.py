@@ -51,6 +51,7 @@ def test_php_web_audit_eval_regression(tmp_path: Path):
         "sqli-raw-api",
         "sqli-php-interp",
         "xss-framework-raw",
+        "path-php",
         "wp-nopriv",
         "deserialize",
         "mass-assignment",
@@ -59,6 +60,9 @@ def test_php_web_audit_eval_regression(tmp_path: Path):
         "secret-assignment",
     ):
         assert hotspots.get(rid, {}).get("count", 0) >= 1, rid
+
+    path_locs = {h["loc"] for h in hotspots["path-php"]["hits"]}
+    assert "app/Http/Controllers/UploadController.php:30" in path_locs
 
     # Safe calibration controls in OrderController.php must not fire SQLi or mass-assignment.
     sqli_locs = {h["loc"] for h in hotspots["sqli-raw-api"]["hits"]}

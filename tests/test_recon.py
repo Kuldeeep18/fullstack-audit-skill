@@ -810,3 +810,77 @@ def test_nextjs_hotspot_leads_positive_and_safe_controls(tmp_path):
         assert recon._is_nextjs_cve_2025_29927_vulnerable(bad) is True, bad
     for good in ("11.1.3", "12.3.5", "13.5.9", "14.2.25", "15.2.3", "16.0.0", "latest", "canary"):
         assert recon._is_nextjs_cve_2025_29927_vulnerable(good) is False, good
+
+
+def test_php_lfi_xss_hash_extract_update_option_and_open_redirects(tmp_path):
+    app = tmp_path / "mixedapp"
+    app.mkdir()
+
+    (app / "vuln.php").write_text(
+        "<?php\n"
+        "$page = $_GET['page'] ?? 'home';\n"
+        "include __DIR__ . '/views/' . $page . '.php';\n"
+        "$safePage = basename($_GET['page'] ?? 'home');\n"
+        "include __DIR__ . '/views/' . $safePage . '.php';\n"
+        "include __DIR__ . '/views/static.php';\n"
+        "?>\n"
+        "<?= $_GET['q'] ?>\n"
+        "<?= htmlspecialchars($_GET['q']) ?>\n"
+        "<?= 'static' ?>\n"
+        "<?php\n"
+        "$h1 = hash('md5', $pass);\n"
+        "$h2 = hash('sha1', $token);\n"
+        "$h3 = hash('sha256', $pass);\n"
+        "extract($_POST);\n"
+        "extract($_POST, EXTR_SKIP);\n"
+        "extract($safeArr);\n"
+        "update_option($_POST['opt'], $_POST['val']);\n"
+        "update_option('siteurl', $_POST['url']);\n"
+        "update_option('plugin_ver', '1.0.0');\n"
+        "return redirect()->away($request->input('next'));\n"
+        "return redirect($request->query('url'));\n"
+        "return redirect('/home');\n"
+        "return redirect()->away('https://example.com');\n"
+        "?>\n",
+        encoding="utf-8",
+    )
+
+    (app / "middleware.ts").write_text(
+        "import { NextResponse } from 'next/server';\n"
+        "export function middleware(request: Request) {\n"
+        "  const next = new URL(request.url).searchParams.get('next') || '/';\n"
+        "  if (next) return NextResponse.redirect(new URL(next, request.url));\n"
+        "  return NextResponse.redirect(new URL('/login', request.url));\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+    (app / "views.py").write_text(
+        "from django.http import HttpResponseRedirect\n"
+        "from fastapi.responses import RedirectResponse\n"
+        "def dj_bad(request):\n"
+        "    return HttpResponseRedirect(request.GET.get('next', '/'))\n"
+        "def dj_safe(request):\n"
+        "    return HttpResponseRedirect('/login/')\n"
+        "def fa_bad(request):\n"
+        "    return RedirectResponse(url=request.query_params.get('next'))\n"
+        "def fa_safe():\n"
+        "    return RedirectResponse(url='/login')\n",
+        encoding="utf-8",
+    )
+
+    _, data = run_recon(app, tmp_path)
+    hits = data["hotspots"]
+
+    assert [h["loc"] for h in hits["path-php"]["hits"]] == ["vuln.php:3"]
+    assert [h["loc"] for h in hits["xss-php-echo"]["hits"]] == ["vuln.php:8"]
+    assert [h["loc"] for h in hits["weak-hash"]["hits"]] == ["vuln.php:12", "vuln.php:13"]
+    assert [h["loc"] for h in hits["php-extract"]["hits"]] == ["vuln.php:15"]
+    assert [h["loc"] for h in hits["wp-update-option"]["hits"]] == ["vuln.php:18", "vuln.php:19"]
+    assert [h["loc"] for h in hits["open-redirect"]["hits"]] == [
+        "middleware.ts:4",
+        "views.py:4",
+        "views.py:8",
+        "vuln.php:21",
+        "vuln.php:22",
+    ]
