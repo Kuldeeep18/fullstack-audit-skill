@@ -2612,23 +2612,61 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
     return {"hits": hits, "counts": counts, "meta": meta}
 
 
+def _sql_schema_table(raw: str) -> tuple[str, str]:
+    """Return lowercase (schema, table) defaulting unqualified names to 'public'."""
+    parts = [p.strip().strip('"').lower() for p in raw.split(".") if p.strip()]
+    if len(parts) >= 2:
+        return parts[-2], parts[-1]
+    return "public", parts[0] if parts else ""
+
+
 def rls_gaps(root: Path, files: list[Path], texts: dict[Path, str]) -> list[str]:
-    created, enabled = {}, set()
-    norm = lambda t: t.replace('"', "").split(".")[-1].lower()  # noqa: E731
-    for p in files:
+    """Public-schema tables created without effective ENABLE ROW LEVEL SECURITY.
+
+    Reuses mask_sql() so SQL comments and string literals never hide missing RLS
+    (and comment markers inside single-quoted literals are ignored), tracks
+    (schema, table) keys so other schemas cannot mask public tables, and replays
+    CREATE, ALTER ... ENABLE/DISABLE, and DROP TABLE in sorted POSIX file order.
+    """
+    created: dict[tuple[str, str], str] = {}
+    rls_state: dict[tuple[str, str], bool] = {}
+    events_re = re.compile(
+        rf"\b(?P<create>create\s+(?:unlogged\s+)?table\s+(?:if\s+not\s+exists\s+)?(?P<ct>{SQL_NAME}))"
+        rf"|\b(?P<alter>alter\s+table\s+(?:only\s+)?(?:if\s+exists\s+)?(?P<at>{SQL_NAME})\s+(?P<act>enable|disable)\s+row\s+level\s+security\b)"
+        rf"|\b(?P<drop>drop\s+table\s+(?:if\s+exists\s+)?(?P<dt>[^;]+))",
+        re.I,
+    )
+    name_re = re.compile(rf"^\s*({SQL_NAME})")
+    for p in sorted(files, key=lambda f: f.relative_to(root).as_posix()):
         if p.suffix.lower() != ".sql":
             continue
         text = texts.get(p, "")
+        if "table" not in text.lower():
+            continue
         rel = p.relative_to(root).as_posix()
-        for m in re.finditer(r"create\s+table\s+(?:if\s+not\s+exists\s+)?([\w\".]+)", text, re.I):
-            name = m.group(1)
-            schema = name.replace('"', "").split(".")[0].lower() if "." in name else "public"
-            if schema in ("public",):
-                lineno = text[: m.start()].count("\n") + 1
-                created.setdefault(norm(name), f"{rel}:{lineno}")
-        for m in re.finditer(r"alter\s+table\s+(?:only\s+)?(?:if\s+exists\s+)?([\w\".]+)\s+enable\s+row\s+level\s+security", text, re.I):
-            enabled.add(norm(m.group(1)))
-    return [f"{t} (created at {loc})" for t, loc in sorted(created.items()) if t not in enabled]
+        code, plain = mask_sql(text)
+        for m in events_re.finditer(code):
+            if m.group("create"):
+                key = _sql_schema_table(plain[m.start("ct"):m.end("ct")])
+                if key[0] == "public" and key[1]:
+                    lineno = text[:m.start()].count("\n") + 1
+                    created.setdefault(key, f"{rel}:{lineno}")
+            elif m.group("alter"):
+                key = _sql_schema_table(plain[m.start("at"):m.end("at")])
+                rls_state[key] = m.group("act").lower() == "enable"
+            else:
+                for part in plain[m.start("dt"):m.end("dt")].split(","):
+                    nm = name_re.match(part)
+                    if not nm:
+                        continue
+                    key = _sql_schema_table(nm.group(1))
+                    created.pop(key, None)
+                    rls_state.pop(key, None)
+    return [
+        f"{table} (created at {loc})"
+        for (schema, table), loc in sorted(created.items())
+        if not rls_state.get((schema, table), False)
+    ]
 
 
 SQL_TOKEN = re.compile(

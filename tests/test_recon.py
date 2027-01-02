@@ -1043,3 +1043,83 @@ def test_commented_multiline_sink_is_not_flagged(tmp_path):
         "/*\nfs.readFile(\n  req.query.path,\n);\n*/\nconst ok = 1;\n",
     )
     assert "path-node" not in hits
+
+
+# --- rls_gaps (#62): comments, schemas, DISABLE RLS, DROP TABLE ----------------
+
+def _rls_run(root: Path, sql_files: dict[str, str]) -> list[str]:
+    for rel, content in sql_files.items():
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    files = list(recon.walk(root))
+    texts = {p: recon.read_text(p) for p in files}
+    return recon.rls_gaps(root, files, texts)
+
+
+def test_rls_gaps_ignores_line_and_block_commented_enable_rls(tmp_path):
+    gaps = _rls_run(tmp_path, {
+        "001.sql": (
+            "-- alter table public.orders enable row level security;\n"
+            "create table public.orders (id int);\n"
+            "create table public.notes (id int);\n"
+            "/* alter table public.notes enable row level security; */\n"
+            "create table public.safe_tbl (id int, tag text default '-- not a comment');\n"
+            "alter table public.safe_tbl enable row level security;\n"
+        ),
+    })
+    assert gaps == [
+        "notes (created at 001.sql:3)",
+        "orders (created at 001.sql:2)",
+    ]
+
+
+def test_rls_gaps_does_not_collide_across_schemas(tmp_path):
+    gaps = _rls_run(tmp_path, {
+        "001.sql": (
+            "create table public.users (id int);\n"
+            "alter table private.users enable row level security;\n"
+            "create table public.items (id int);\n"
+            'alter table "other"."items" enable row level security;\n'
+        ),
+    })
+    assert gaps == [
+        "items (created at 001.sql:3)",
+        "users (created at 001.sql:1)",
+    ]
+
+
+def test_rls_gaps_tracks_disable_and_reenable_chronologically(tmp_path):
+    gaps = _rls_run(tmp_path, {
+        "001_init.sql": (
+            "create table public.logs (id int);\n"
+            "alter table public.logs enable row level security;\n"
+            "create table public.audit (id int);\n"
+            "alter table public.audit enable row level security;\n"
+        ),
+        "002_disable.sql": (
+            "alter table public.logs disable row level security;\n"
+            "alter table public.audit disable row level security;\n"
+        ),
+        "003_reenable.sql": (
+            "alter table public.audit enable row level security;\n"
+        ),
+    })
+    assert gaps == ["logs (created at 001_init.sql:1)"]
+
+
+def test_rls_gaps_handles_drop_table_and_recreate(tmp_path):
+    gaps = _rls_run(tmp_path, {
+        "001.sql": (
+            "create table public.tmp_a (id int);\n"
+            "create table public.tmp_b (id int);\n"
+            "create table public.recreated (id int);\n"
+            "alter table public.recreated enable row level security;\n"
+        ),
+        "002.sql": (
+            "drop table if exists public.tmp_a, tmp_b cascade;\n"
+            "drop table public.recreated;\n"
+            "create table public.recreated (id int);\n"
+        ),
+    })
+    assert gaps == ["recreated (created at 002.sql:3)"]
