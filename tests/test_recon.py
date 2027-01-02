@@ -1137,3 +1137,24 @@ def test_find_routes_nestjs_prefix_does_not_leak_to_the_next_class(tmp_path):
     assert ("/billing/invoices", ("GET",)) in routes
     assert ("/diagnostics", ("GET",)) in routes
     assert not any(route == "/billing/diagnostics" for route, _ in routes)
+
+
+def test_find_routes_nestjs_runtime_method_argument_is_not_reported_as_root(tmp_path):
+    app = _write_nest_controller(
+        tmp_path,
+        "@Controller('orders')\n"
+        "export class OrdersController {\n"
+        "  @Get(ROUTE_PATH)\n"
+        "  dynamic() {}\n"
+        "\n"
+        "  @Get(PATHS.list)\n"
+        "  alsoDynamic() {}\n"
+        "\n"
+        "  @Post('bulk')\n"
+        "  bulk() {}\n"
+        "}\n",
+    )
+    _, data = run_recon(app, tmp_path)
+    routes = {(r["route"], tuple(r["methods"])) for r in data["routes"]["backend"]}
+    assert ("/orders/bulk", ("POST",)) in routes
+    assert not any(route in ("/orders", "/") for route, _ in routes)
