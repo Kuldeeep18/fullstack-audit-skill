@@ -2399,7 +2399,9 @@ def iac_hits(path: Path, text: str) -> list[tuple[str, int, str]]:
     return [(rid, n, lines[n - 1]) for rid, n in found]
 
 
-def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per_rule: int) -> dict:
+def scan_hotspots(
+    root: Path, files: list[Path], texts: dict[Path, str], max_per_rule: int | None
+) -> dict:
     hits: dict[str, list[dict]] = defaultdict(list)
     counts: Counter = Counter()
     meta: dict[str, tuple[str, str]] = {}
@@ -2420,9 +2422,12 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
     # (e.g. jwt-hardcoded-secret) never echo a raw secret in their line.
     file_secret_values: list[str] = []
 
+    def within_limit(rid):
+        return max_per_rule is None or len(hits[rid]) < max_per_rule
+
     def record(rid, rel, lineno, line):
         counts[rid] += 1
-        if len(hits[rid]) < max_per_rule:
+        if within_limit(rid):
             for value in sorted(file_secret_values, key=len, reverse=True):
                 if value in line:
                     line = line.replace(value, redact(value))
@@ -2576,7 +2581,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                         continue  # short identifiers, not secrets
                     shown = line.replace(value, redact(value))
                     counts[rid] += 1
-                    if len(hits[rid]) < max_per_rule:
+                    if within_limit(rid):
                         hits[rid].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
 
         if is_env:
@@ -2599,7 +2604,7 @@ def scan_hotspots(root: Path, files: list[Path], texts: dict[Path, str], max_per
                 specific_values.add((lineno, value))
                 shown = line.replace(value, redact(value))
                 counts["secret-assignment"] += 1
-                if len(hits["secret-assignment"]) < max_per_rule:
+                if within_limit("secret-assignment"):
                     hits["secret-assignment"].append({"loc": f"{rel}:{lineno}", "line": clip(shown), "test": is_test, "env_file": is_real_env, "env_template": is_env_tpl})
 
     split: dict[Path, list[str]] = {}
@@ -3213,6 +3218,17 @@ def load_baseline(path: str) -> dict:
     for field in ("rls_gaps", "env_files_tracked"):
         if field in data and not isinstance(data[field], list):
             raise ValueError(f"baseline file {path} field '{field}' must be a list")
+    for rid, entry in data["hotspots"].items():
+        if not isinstance(entry, dict):
+            continue
+        count = entry.get("count")
+        hits = entry.get("hits", [])
+        if isinstance(count, int) and not isinstance(count, bool) and isinstance(hits, list) and count > len(hits):
+            print(
+                f"warning: baseline rule {rid!r} is truncated "
+                f"(count={count}, hits={len(hits)}); omitted hits may be counted as new or resolved",
+                file=sys.stderr,
+            )
     return data
 
 
@@ -3222,6 +3238,7 @@ def diff_against_baseline(
     env_tracked: list[str],
     baseline: dict,
     baseline_path: str,
+    max_per_rule: int = 30,
 ) -> tuple[dict, list[str], list[str], dict]:
     """Filter current recon results to leads absent from ``baseline``."""
     base_fps = (
@@ -3253,7 +3270,8 @@ def diff_against_baseline(
                 new_count += 1
                 if not hit.get("test"):
                     new_non_test += 1
-                new_hits.setdefault(rid, []).append(hit)
+                if new_counts[rid] < max_per_rule:
+                    new_hits.setdefault(rid, []).append(hit)
                 new_counts[rid] += 1
 
     new_rls: list[str] = []
@@ -3511,14 +3529,20 @@ def main() -> int:
 
     stack = detect_stack(root, files, texts)
     routes = find_routes(root, files, texts)
-    hs = scan_hotspots(root, files, texts, args.max_per_rule)
+    # Baseline comparison needs every current hit; cap only the emitted new hits afterward.
+    hs = scan_hotspots(
+        root,
+        files,
+        texts,
+        None if baseline_data is not None else args.max_per_rule,
+    )
     rls = rls_gaps(root, files, texts)
     env_tracked = git_tracked_env(root)
 
     baseline_summary = None
     if baseline_data is not None:
         hs, rls, env_tracked, baseline_summary = diff_against_baseline(
-            hs, rls, env_tracked, baseline_data, args.baseline
+            hs, rls, env_tracked, baseline_data, args.baseline, args.max_per_rule
         )
 
     md = render_md(root, stack, inventory, routes, hs, rls, env_tracked)
